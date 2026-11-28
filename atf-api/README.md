@@ -4,7 +4,7 @@
 
 A reusable REST API library: request execution, bounded retries, response assertions
 and API test lifecycle. Coordinates: `com.ai:atf-api:1.0.0`; Java packages are now
-`com.api`. Existing behavior and public class names are preserved.
+`com.api`. Public class names remain stable; request and wait boundaries are described below.
 
 ```mermaid
 flowchart LR
@@ -77,6 +77,55 @@ requestWithoutAuth omits the configured ATF bearer token. It does not clear
 authentication or headers supplied through the consumer's REST Assured defaults.
 Construct requests after deliberate configuration changes; this boundary does
 not provide per-thread configuration isolation.
+
+## API settings and wait boundaries
+
+Polling reads the effective timeout for each invocation. Invalid timeouts,
+nonpositive intervals and null callbacks fail before observations. Sleep uses
+the remaining monotonic budget; it cannot extend a wait by the full poll interval.
+
+```mermaid
+flowchart LR
+    Settings["Current settings"] --> Admit["Validate inputs"]
+    Admit --> Observe["Caller callback"]
+    Observe --> Decide{"Match?"}
+    Decide -->|yes| Result["Return observation"]
+    Decide -->|no| Budget{"Time left?"}
+    Budget -->|no| Result
+    Budget -->|yes| Pause["Capped sleep"]
+    Pause --> Observe
+```
+
+<details>
+<summary>Legend: observation, scheduling and acceptance</summary>
+
+Arrows show one polling invocation. The helper returns the last observation
+when its budget expires; the validator decides acceptance. A callback can block,
+so its network/process deadline remains the consumer's responsibility.
+
+</details>
+
+<details>
+<summary>Classpath defaults and admitted settings</summary>
+
+| Setting | Default | Admission | Owner |
+|---|---:|---|---|
+| `api.wait.timeout.seconds` | `10` | `> 0` | [Polling](src/main/java/com/api/utils/WaitUtils.java) |
+| `api.rate.limit.max.retries` | `2` | `>= 0` | [Retries](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `api.rate.limit.retry.default.delay.seconds` | `5` | `> 0` | [Retries](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `api.rate.limit.retry.max.delay.seconds` | `65` | `> 0` | [Retries](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `console.details.enabled` | `true` | `true / false` | [Diagnostics](src/main/java/com/api/client/ApiConfigKeys.java) |
+
+The table is checked against declared source keys and Core framework.properties.
+System properties override shared configuration. If the API polling key is
+absent or blank, the legacy explicit.wait.seconds alias remains a fallback;
+without either value the helper uses 10 seconds.
+
+Configured retry durations are positive. The programmatic options factory
+retains zero-delay support but rejects null and negative durations. Boolean
+options accept true/false, ignoring case; malformed values fail explicitly.
+
+</details>
 
 ## Verification
 

@@ -1,4 +1,4 @@
-package com.atf.api.tests;
+package com.api.tests;
 
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;

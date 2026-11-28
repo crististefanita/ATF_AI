@@ -100,7 +100,7 @@ documented area and evidence, using the existing rubric.
 - Delivered: the existing
   [native provider check](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumProviderTest.java)
   selects exact v158CdpInfo. The existing
-  [browser fixture](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [browser fixture](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
   verifies actual browser/driver capabilities, CDP product, instantiated
   v158Domains and the launched binary against SE_BROWSER_PATH. Both positive
   probes and all four URL/method mismatch probes passed in full browser acceptance.

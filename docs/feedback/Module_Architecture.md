@@ -182,3 +182,34 @@ remain shared; target isolation does not imply thread-local configuration.
 Scores are evidence-backed review judgments, not coverage percentages.
 Final feedback-only checks and synchronization retain their own receipts.
 Production source equivalence binds them to the complete reactor qualification.
+
+<a id="m-005"></a>
+## M-005: Bounded API polling and source-backed configuration guidance
+
+Status: IN PROGRESS. Owner: API execution and documentation governance.
+Priority 90 (impact 91 / exposure 90 / urgency 88).
+Baseline quality 90 (correctness 91 / verification 86 / clarity 92).
+
+- Read polling configuration per invocation, reject invalid inputs before callbacks and cap sleeps to the remaining monotonic budget. Keep callback execution under caller-owned timeouts.
+- Reject malformed API option booleans and invalid factory durations while preserving supported zero-delay factory behavior.
+- Govern the API settings table against declared keys, classpath defaults, admission contracts and source owners, with precise diagnostics and repair controls.
+- Compare the inspected ATF-J4/Whist source and documentation without executing its dirty checkout or importing platform scope.
+- Preserve the method inventory, EN/RO structure and public runtime entry points. No Atlas, E2E expansion or emulators.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
+Closure requires original negative controls, repaired components, paired reactor and final-package consumer evidence.
+
+<a id="m-006"></a>
+## M-006: Two application package families in atf-tests
+
+Status: IN PROGRESS. Owner: application package ownership.
+Priority 91 (impact 93 / exposure 90 / urgency 88).
+Baseline quality 89 (correctness 92 / verification 87 / clarity 87).
+
+- Keep only com.api and com.ui package families below com in both application source sets; distinguish product components, opt-in journeys and retained provider integration.
+- Keep the installed-provider registry check in application integration: ServiceLoader requires both adapters. Neutral registry contracts stay in Core. Relocate the application lifecycle helper with its tests; replace the stale framework-only package description.
+- Migrate exact class identities, selections, source paths, reviewed inventories and current source links together. Preserve captured historical identities and reject mixed epochs.
+- Protect the package boundary through rejection/repair controls. Retain the same methods and application journeys; do not execute or add E2E flows.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
+Closure requires a bijective identity/owner migration, native owned selections, historical audit controls and paired documentation checks.

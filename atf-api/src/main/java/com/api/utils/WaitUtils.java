@@ -3,7 +3,7 @@ package com.api.utils;
 import com.support.config.ConfigManager;
 
 import java.time.Duration;
-import java.time.Instant;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 /**
@@ -13,22 +13,24 @@ public final class WaitUtils {
 
     private static final String API_WAIT_TIMEOUT_SECONDS_KEY = "api.wait.timeout.seconds";
     private static final String LEGACY_WAIT_TIMEOUT_SECONDS_KEY = "explicit.wait.seconds";
-    private static final int DEFAULT_WAIT_SECONDS = getExplicitWait();
 
     private WaitUtils() {
     }
 
     private static int getExplicitWait() {
-        String key = API_WAIT_TIMEOUT_SECONDS_KEY;
+        String key = ConfigManager.get(API_WAIT_TIMEOUT_SECONDS_KEY, null) == null
+                ? LEGACY_WAIT_TIMEOUT_SECONDS_KEY : API_WAIT_TIMEOUT_SECONDS_KEY;
         String value = ConfigManager.get(
                 API_WAIT_TIMEOUT_SECONDS_KEY,
                 ConfigManager.get(LEGACY_WAIT_TIMEOUT_SECONDS_KEY, "10")
         );
         try {
-            return Integer.parseInt(value);
+            int seconds = Integer.parseInt(value);
+            if (seconds <= 0) throw new NumberFormatException("Expected a positive timeout");
+            return seconds;
         } catch (Exception e) {
-            throw new RuntimeException(
-                    "Missing or invalid integer config key: " + key, e
+            throw new IllegalStateException(
+                    "Invalid positive integer config key: " + key + "=" + value, e
             );
         }
     }
@@ -37,18 +39,24 @@ public final class WaitUtils {
                                   java.util.function.Predicate<T> condition,
                                   Duration pollInterval) {
 
-        Instant end = Instant.now().plusSeconds(DEFAULT_WAIT_SECONDS);
-        T value;
-
-        do {
-            value = supplier.get();
+        Objects.requireNonNull(supplier, "supplier");
+        Objects.requireNonNull(condition, "condition");
+        Objects.requireNonNull(pollInterval, "pollInterval");
+        if (pollInterval.isNegative() || pollInterval.isZero()) {
+            throw new IllegalArgumentException("pollInterval must be positive: " + pollInterval);
+        }
+        long budget = Duration.ofSeconds(getExplicitWait()).toNanos();
+        long started = System.nanoTime();
+        while (true) {
+            T value = supplier.get();
             if (condition.test(value)) {
                 return value;
             }
-            sleep(pollInterval);
-        } while (Instant.now().isBefore(end));
-
-        return value;
+            long remaining = budget - (System.nanoTime() - started);
+            if (remaining <= 0) return value;
+            Duration available = Duration.ofNanos(remaining);
+            sleep(pollInterval.compareTo(available) > 0 ? available : pollInterval);
+        }
     }
 
     private static void sleep(Duration d) {

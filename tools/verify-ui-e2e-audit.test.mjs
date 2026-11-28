@@ -131,7 +131,13 @@ for(const engine of ['playwright','selenium']){
     assert.ok(result.classSetup.every(entry=>entry.orderedActions.length===8));
     const legacy=sourceChange(structuredClone(value),source=>{for(const name of ['RegistrationValidation','ProfileAccountValidation']){const current='atf-tests/src/main/java/com/ui/support/validation/'+name+'.java';source.manifest[current.replace('/src/main/','/src/test/')]=source.manifest[current];delete source.manifest[current];}});
     assert.equal(verifyUiE2eAudit(legacy).status,'PASSED','Original historical source owners remain auditable without rewriting their identity.');
-    const historical=rebind(JSON.parse(JSON.stringify(value)
+    const previous=rebind(JSON.parse(JSON.stringify(value)
+      .replaceAll('com.ui.tests.RegistrationTests','com.atf.ui.RegistrationTests')
+      .replaceAll('/com/ui/tests/RegistrationTests.java','/com/atf/ui/RegistrationTests.java')));
+    const previousBefore=JSON.stringify(previous);
+    assert.equal(verifyUiE2eAudit(previous).status,'PASSED','The prior flattened subjects remain auditable.');
+    assert.equal(JSON.stringify(previous),previousBefore,'Previous native records must remain unchanged.');
+    const historical=rebind(JSON.parse(JSON.stringify(previous)
       .replaceAll('com.atf.','com.ai.atf.').replaceAll('com.ui.','com.ai.ui.')
       .replaceAll('/com/atf/','/com/ai/atf/').replaceAll('/com/ui/','/com/ai/ui/')));
     const historicalBefore=JSON.stringify(historical);

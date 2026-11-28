@@ -49,9 +49,9 @@ belongs to atf-reporting.
 
 ## Verification
 
-[Registry checks](../../../../../../../atf-tests/src/test/java/com/atf/ui/component/registry/UiEngineRegistryContractTest.java),
+[Registry checks](../../../../../test/java/com/ui/engine/UiEngineRegistryTest.java),
 [boundary checks](../../../../../../../atf-governance/src/test/java/com/atf/ui/component/engine/UiEngineBoundaryContractTest.java)
-and [browser parity](../../../../../../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+and [browser parity](../../../../../../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
 protect composition and behavior. Run the focused checks and complete browser
 acceptance appropriate to the change, following
 [Testing](../../../../../../../docs/Testing.md).

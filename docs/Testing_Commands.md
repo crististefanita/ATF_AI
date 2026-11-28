@@ -250,7 +250,7 @@ Neither maintained framework suite silently opts into the public application.
 
 | Existing owner | Methods | Observed contract |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
+| [RegistrationTests](../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
 | [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
 | [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
 

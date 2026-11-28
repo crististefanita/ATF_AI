@@ -3,7 +3,7 @@
 <suite name="atf-tests browser" verbose="1" parallel="none">
     <test name="atf-tests browser">
         <classes>
-            <class name="com.atf.ui.component.parity.SeleniumPlaywrightLocatorParityContractTest"/>
+            <class name="com.ui.tests.integration.SeleniumPlaywrightLocatorParityContractTest"/>
         </classes>
     </test>
 </suite>

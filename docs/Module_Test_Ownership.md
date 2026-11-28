@@ -6,6 +6,12 @@ Each library verifies its own contracts. The application module keeps product
 helpers, existing journeys and the few checks that intentionally compose providers.
 Governance inspects the complete reactor rather than owning runtime components.
 
+The application module uses only com.api and com.ui package families under com,
+in both main and test. Its [package map](../atf-tests/README.md#package-map)
+distinguishes product checks, existing live journeys and provider integration.
+Installed-provider checks retain both adapters even when their imports reference
+only Core interfaces; inspect ServiceLoader behavior before moving their owner.
+
 | Owner | Existing checks and helpers |
 |---|---|
 | atf-core | Configuration, common UI/support contracts and shared test fixtures |

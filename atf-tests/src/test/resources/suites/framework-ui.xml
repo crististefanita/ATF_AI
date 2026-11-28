@@ -3,12 +3,12 @@
 <suite name="atf-tests ui" verbose="1" parallel="none">
     <test name="atf-tests ui">
         <classes>
-            <class name="com.atf.ui.component.InvoiceEvidenceContractTest"/>
-            <class name="com.atf.ui.component.RegistrationSubmissionContractTest"/>
-            <class name="com.atf.ui.component.RegistrationValidationContractTest"/>
-            <class name="com.atf.ui.component.UiEngineActionParityContractTest"/>
-            <class name="com.atf.ui.component.UiEngineCapabilityContractTest"/>
-            <class name="com.atf.ui.component.registry.UiEngineRegistryContractTest"/>
+            <class name="com.ui.tests.component.InvoiceEvidenceContractTest"/>
+            <class name="com.ui.tests.component.RegistrationSubmissionContractTest"/>
+            <class name="com.ui.tests.component.RegistrationValidationContractTest"/>
+            <class name="com.ui.tests.integration.UiEngineActionParityContractTest"/>
+            <class name="com.ui.tests.integration.UiEngineCapabilityContractTest"/>
+            <class name="com.ui.tests.integration.UiEngineRegistryContractTest"/>
         </classes>
     </test>
 </suite>

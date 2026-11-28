@@ -38,6 +38,24 @@ shared Core test JAR are test dependencies and do not enter the product helper J
 
 See [module test ownership](../docs/Module_Test_Ownership.md) for the complete map.
 
+## Package map
+
+Both Java source sets have only two families below com: api and ui.
+The packages describe application responsibility, not the module's build phase.
+
+| Package | Main sources | Test sources |
+|---|---|---|
+| com.api.support | Product endpoints, data and steps | None |
+| com.api.tests | Lifecycle support under lifecycle | Existing API journeys and lifecycle demonstrations |
+| com.ui.support | Product pages, actions, evidence and validation | None |
+| com.ui.tests | Shared application-test support | Existing UI journeys |
+| com.ui.tests.component | None | Product component checks with local inputs |
+| com.ui.tests.integration | None | Retained cross-provider and installed-registry checks |
+
+The registry integration requires both ServiceLoader providers even though it
+imports Core interfaces. Core's neutral registry checks use local provider
+fixtures instead. Keep that runtime dependency visible when assigning owners.
+
 ## Execution
 
 <details>

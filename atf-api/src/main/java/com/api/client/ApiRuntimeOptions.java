@@ -34,7 +34,7 @@ public final class ApiRuntimeOptions {
                         ApiConfigKeys.MAX_RATE_LIMIT_DELAY_SECONDS,
                         DEFAULT_MAX_RATE_LIMIT_DELAY_SECONDS
                 ),
-                Boolean.parseBoolean(require(ApiConfigKeys.CONSOLE_DETAILS_ENABLED))
+                configuredBoolean(ApiConfigKeys.CONSOLE_DETAILS_ENABLED)
         );
     }
 
@@ -47,12 +47,27 @@ public final class ApiRuntimeOptions {
         if (maxRateLimitRetries < 0) {
             throw new IllegalArgumentException("maxRateLimitRetries must be >= 0: " + maxRateLimitRetries);
         }
+        validateDuration("defaultRateLimitDelay", defaultRateLimitDelay);
+        validateDuration("maxRateLimitDelay", maxRateLimitDelay);
         return new ApiRuntimeOptions(
                 maxRateLimitRetries,
                 defaultRateLimitDelay,
                 maxRateLimitDelay,
                 consoleDetailsEnabled
         );
+    }
+
+    private static void validateDuration(String name, Duration value) {
+        if (value == null || value.isNegative()) {
+            throw new IllegalArgumentException(name + " must be non-null and nonnegative: " + value);
+        }
+    }
+
+    private static boolean configuredBoolean(String key) {
+        String value = require(key);
+        if ("true".equalsIgnoreCase(value)) return true;
+        if ("false".equalsIgnoreCase(value)) return false;
+        throw new IllegalStateException("Invalid boolean config key: " + key + "=" + value + "; expected true or false");
     }
 
     private static int configuredInt(String key, int defaultValue) {

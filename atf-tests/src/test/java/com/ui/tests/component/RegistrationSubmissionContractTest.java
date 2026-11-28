@@ -1,4 +1,4 @@
-package com.atf.ui.component;
+package com.ui.tests.component;
 
 import com.atf.ui.component.support.StubUiEngine;
 import com.atf.ui.component.support.UiEngineThreadLocalTestSupport;

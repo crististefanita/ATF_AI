@@ -117,14 +117,14 @@ that the process working directory contains a single src tree.
 
 ## Observable product evidence
 
-[Invoice evidence checks](../atf-tests/src/test/java/com/atf/ui/component/InvoiceEvidenceContractTest.java)
+[Invoice evidence checks](../atf-tests/src/test/java/com/ui/tests/component/InvoiceEvidenceContractTest.java)
 protect the exact customer row observed in the invoice list. Opening details
 with a creation-response ID still requires observing that matching row.
 Admin status evidence records the persisted selection after reopening the edit
 page and the matching order row. A persisted value and its visible label remain
 separate observations.
 
-[Registration submission checks](../atf-tests/src/test/java/com/atf/ui/component/RegistrationSubmissionContractTest.java)
+[Registration submission checks](../atf-tests/src/test/java/com/ui/tests/component/RegistrationSubmissionContractTest.java)
 protect one submission of one identity. Callers validate the observed result;
 a form error does not trigger an implicit replacement customer.
 

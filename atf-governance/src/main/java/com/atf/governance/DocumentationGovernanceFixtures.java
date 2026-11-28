@@ -93,6 +93,26 @@ final class DocumentationGovernanceFixtures {
             fixture.write(module + "/README.md", "# " + module + "\n\n## Overview\n\nModule scope.\n\n## Ownership\n\nOwn the contracts.\n"
                     + sections + "\n## Verification\n\nRun the maintained checks.\n");
         }
+        String[][] apiSettings = {
+                {"api.wait.timeout.seconds", "10", "> 0", "utils/WaitUtils.java"},
+                {"api.rate.limit.max.retries", "2", ">= 0", "client/ApiConfigKeys.java"},
+                {"api.rate.limit.retry.default.delay.seconds", "5", "> 0", "client/ApiConfigKeys.java"},
+                {"api.rate.limit.retry.max.delay.seconds", "65", "> 0", "client/ApiConfigKeys.java"},
+                {"console.details.enabled", "true", "true / false", "client/ApiConfigKeys.java"}
+        };
+        StringBuilder apiKeys = new StringBuilder("package com.api.client; class ApiConfigKeys {\n");
+        StringBuilder settingsTable = new StringBuilder("\n## API settings and wait boundaries\n\n| Setting | Default | Admission | Owner |\n|---|---|---|---|\n");
+        for (int index = 0; index < apiSettings.length; index++) {
+            String[] row = apiSettings[index];
+            append(fixture, "atf-core/src/main/resources/framework.properties", row[0] + "=" + row[1] + "\n");
+            String declaration = "static final String KEY_" + index + " = \"" + row[0] + "\";\n";
+            if (index == 0) fixture.write("atf-api/src/main/java/com/api/utils/WaitUtils.java", "package com.api.utils; class WaitUtils { " + declaration + "}\n");
+            else apiKeys.append(declaration);
+            settingsTable.append("| `").append(row[0]).append("` | `").append(row[1]).append("` | `")
+                    .append(row[2]).append("` | [Owner](src/main/java/com/api/").append(row[3]).append(") |\n");
+        }
+        fixture.write("atf-api/src/main/java/com/api/client/ApiConfigKeys.java", apiKeys.append("}\n").toString());
+        append(fixture, "atf-api/README.md", settingsTable.toString());
         for (String readme : List.of("atf-playwright/README.md", "atf-selenium/README.md")) {
             append(fixture, readme, "\n" + diagram()
                     + "\n```java compile\npublic class ConsumerExample { public void run() { System.getProperty(\"fixture\"); } }\n```\n");

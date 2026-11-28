@@ -273,6 +273,7 @@ public class BaseTestAPIContractTest {
                 "apiSleeperPreservesWaitPolicy"
         );
         AtfContractSteps.expected(contract);
+        assertPollingContracts();
 
         Assert.expectThrows(
                 IllegalArgumentException.class,
@@ -327,6 +328,59 @@ public class BaseTestAPIContractTest {
                 "API validation models are physically and logically owned by com.api.",
                 contract.repairHint()
         );
+    }
+
+    private static void assertPollingContracts() {
+        java.util.concurrent.atomic.AtomicInteger calls = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.function.Supplier<Integer> supplier = calls::incrementAndGet;
+        try (AtfRuntimeConfigSandbox settings = AtfRuntimeConfigSandbox.open()
+                .setSystemProperty("api.wait.timeout.seconds", "1")) {
+            Assert.assertEquals(com.api.utils.WaitUtils.waitUntil(supplier, value -> value == 1, Duration.ofMillis(1)), Integer.valueOf(1));
+            for (String invalid : List.of("-1", "0", "not-an-integer", "2147483648")) {
+                settings.setSystemProperty("api.wait.timeout.seconds", invalid);
+                calls.set(0);
+                IllegalStateException failure = Assert.expectThrows(IllegalStateException.class,
+                        () -> com.api.utils.WaitUtils.waitUntil(supplier, value -> true, Duration.ofMillis(1)));
+                Assert.assertTrue(failure.getMessage().contains("api.wait.timeout.seconds"));
+                Assert.assertEquals(calls.get(), 0, "Invalid current settings must fail before the supplier runs.");
+            }
+            settings.setSystemProperty("api.wait.timeout.seconds", "10");
+            for (Duration invalid : List.of(Duration.ZERO, Duration.ofMillis(-1))) {
+                calls.set(0);
+                Assert.expectThrows(IllegalArgumentException.class,
+                        () -> com.api.utils.WaitUtils.waitUntil(supplier, value -> true, invalid));
+                Assert.assertEquals(calls.get(), 0, "Invalid polling intervals must not invoke callbacks.");
+            }
+            Assert.expectThrows(NullPointerException.class,
+                    () -> com.api.utils.WaitUtils.waitUntil(supplier, value -> true, null));
+            Assert.expectThrows(NullPointerException.class,
+                    () -> com.api.utils.WaitUtils.waitUntil(null, value -> true, Duration.ofMillis(1)));
+            calls.set(0);
+            Assert.expectThrows(NullPointerException.class,
+                    () -> com.api.utils.WaitUtils.waitUntil(supplier, null, Duration.ofMillis(1)));
+            Assert.assertEquals(calls.get(), 0, "A missing condition must not invoke the supplier.");
+            IllegalStateException original = new IllegalStateException("supplier failure");
+            Assert.assertSame(Assert.expectThrows(IllegalStateException.class,
+                    () -> com.api.utils.WaitUtils.waitUntil(() -> { throw original; }, value -> true, Duration.ofMillis(1))), original);
+            java.util.concurrent.atomic.AtomicReference<Duration> observed = new java.util.concurrent.atomic.AtomicReference<>();
+            try (org.mockito.MockedStatic<ApiSleeper> sleep = org.mockito.Mockito.mockStatic(ApiSleeper.class)) {
+                sleep.when(() -> ApiSleeper.sleep(org.mockito.ArgumentMatchers.any(Duration.class), org.mockito.ArgumentMatchers.anyString()))
+                        .thenAnswer(invocation -> { observed.set(invocation.getArgument(0)); throw original; });
+                Assert.assertSame(Assert.expectThrows(IllegalStateException.class,
+                        () -> com.api.utils.WaitUtils.waitUntil(() -> 1, value -> false, Duration.ofDays(1))), original);
+                Assert.assertTrue(observed.get().compareTo(Duration.ofSeconds(10)) <= 0,
+                        "A long poll interval must be capped by the remaining wait budget, without sleeping in this component test.");
+            }
+            settings.clearSystemProperty("api.wait.timeout.seconds").clearConfig("api.wait.timeout.seconds")
+                    .setSystemProperty("explicit.wait.seconds", "1");
+            Assert.assertEquals(com.api.utils.WaitUtils.waitUntil(() -> 7, value -> true, Duration.ofMillis(1)), Integer.valueOf(7));
+            settings.setSystemProperty("explicit.wait.seconds", "invalid");
+            Assert.expectThrows(IllegalStateException.class,
+                    () -> com.api.utils.WaitUtils.waitUntil(supplier, value -> true, Duration.ofMillis(1)));
+            settings.setSystemProperty("api.wait.timeout.seconds", "1");
+            Assert.assertEquals(com.api.utils.WaitUtils.waitUntil(() -> 9, value -> true, Duration.ofMillis(1)), Integer.valueOf(9),
+                    "An explicit API timeout takes precedence and invalid settings must not poison the class.");
+        }
     }
 
     private static final class ExposedBaseTestAPI extends BaseTestAPI {

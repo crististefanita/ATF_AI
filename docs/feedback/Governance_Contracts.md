@@ -99,7 +99,7 @@ They are separate QA executions, not additional reactor cases.
 - Owner: existing
   [API execution regressions](../../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java),
   [reporting-session regressions](../../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
-  and [cross-engine parity fixture](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java).
+  and [cross-engine parity fixture](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java).
 - Original observation: retry policy/parser checks did not execute ApiRequestExecutor itself.
   No real browser network-response acceptance was recorded; capability, delegation
   and source checks could not establish observed request/response payloads.

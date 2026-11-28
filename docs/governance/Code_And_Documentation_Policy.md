@@ -495,3 +495,15 @@ global REST Assured base URI and bind the current configured target to each
 request. Existing component controls exercise changed/blank configuration and
 retained specifications; readiness diagnostics remain product-neutral.
 Other shared defaults retain the [documented consumer boundary](../../atf-api/README.md#request-target-isolation).
+
+Requirement GOV-APP-PACKAGES-001: atf-tests Java sources use only com.api or com.ui.
+Product components and opt-in journeys stay distinct from retained provider
+integration. Runtime dependency review includes ServiceLoader providers, not
+only imports. Exact namespace changes require bijective method/owner migration
+and coherent historical audit identities. See the [package map](../../atf-tests/README.md#package-map).
+
+Requirement DOC-API-CONFIG-001: the API guide lists every declared canonical
+setting exactly once with its source default, admitted relation and source
+owner. Fenced/comment examples cannot satisfy the table. Runtime component
+controls protect admission semantics; source governance checks the published
+facts and repair hints. See [API settings](../../atf-api/README.md#api-settings-and-wait-boundaries).

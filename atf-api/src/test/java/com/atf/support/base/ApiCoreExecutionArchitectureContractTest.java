@@ -257,6 +257,14 @@ public class ApiCoreExecutionArchitectureContractTest {
                 () -> ApiRuntimeOptions.of(retries, Duration.ZERO, Duration.ZERO, false));
         Assert.assertTrue(failure.getMessage().contains("maxRateLimitRetries"));
         Assert.assertTrue(failure.getMessage().contains(Integer.toString(retries)));
+        for (Duration invalid : java.util.Arrays.asList(null, Duration.ofMillis(-1))) {
+            IllegalArgumentException delay = Assert.expectThrows(IllegalArgumentException.class,
+                    () -> ApiRuntimeOptions.of(0, invalid, Duration.ZERO, false));
+            Assert.assertTrue(delay.getMessage().contains("defaultRateLimitDelay"));
+            IllegalArgumentException cap = Assert.expectThrows(IllegalArgumentException.class,
+                    () -> ApiRuntimeOptions.of(0, Duration.ZERO, invalid, false));
+            Assert.assertTrue(cap.getMessage().contains("maxRateLimitDelay"));
+        }
     }
 
     @Test
@@ -269,6 +277,16 @@ public class ApiCoreExecutionArchitectureContractTest {
             IllegalStateException failure = Assert.expectThrows(IllegalStateException.class, ApiRuntimeOptions::load);
             Assert.assertTrue(failure.getMessage().contains(ApiConfigKeys.MAX_RATE_LIMIT_RETRIES));
             Assert.assertTrue(failure.getMessage().contains("-1"));
+            settings.setSystemProperty(ApiConfigKeys.MAX_RATE_LIMIT_RETRIES, "0");
+            for (String invalid : java.util.List.of("not-a-boolean", "1")) {
+                settings.setSystemProperty(ApiConfigKeys.CONSOLE_DETAILS_ENABLED, invalid);
+                IllegalStateException flag = Assert.expectThrows(IllegalStateException.class, ApiRuntimeOptions::load);
+                Assert.assertTrue(flag.getMessage().contains(ApiConfigKeys.CONSOLE_DETAILS_ENABLED));
+            }
+            settings.setSystemProperty(ApiConfigKeys.CONSOLE_DETAILS_ENABLED, " TrUe ");
+            Assert.assertTrue(ApiRuntimeOptions.load().consoleDetailsEnabled());
+            settings.setSystemProperty(ApiConfigKeys.CONSOLE_DETAILS_ENABLED, " FALSE ");
+            Assert.assertFalse(ApiRuntimeOptions.load().consoleDetailsEnabled());
         }
     }
 

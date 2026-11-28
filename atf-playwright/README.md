@@ -135,7 +135,7 @@ The first command runs native provider/Core checks without starting a browser.
 
 | Behavior | Existing executable source |
 |---|---|
-| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
 | Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
 | Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
 

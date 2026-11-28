@@ -31,10 +31,10 @@ public final class ExtentRuntimeTags {
                 && !className.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (className.startsWith("com.atf.ui.")) {
+        if (className.startsWith("com.atf.ui.") || className.startsWith("com.ui.tests.")) {
             tags.add("ATF_UI");
         }
-        if (className.startsWith("com.atf.api.")) {
+        if (className.startsWith("com.atf.api.") || className.startsWith("com.api.tests.")) {
             tags.add("ATF_API");
         }
         if (className.startsWith("com.atf.reporting.")) {

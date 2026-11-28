@@ -7,14 +7,15 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
+The accepted API-boundary and application-package work is tracked below. Verified corrections retain their evidence and limits.
 
 Current review: [live source, documentation, Atlas/RAG and framework attributes](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-005 | Bound API polling and govern live configuration facts | API/documentation | 90 | 90 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-005) |
+| M-006 | Keep application packages under api/ui with explicit provider integration | Module ownership | 91 | 89 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-006) |
 
 
 The register is reserved for framework governance, stability and documentation.

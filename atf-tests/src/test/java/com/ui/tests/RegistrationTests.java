@@ -1,4 +1,4 @@
-package com.atf.ui;
+package com.ui.tests;
 
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;

@@ -1,4 +1,4 @@
-package com.atf.api.lifecycle;
+package com.api.tests.lifecycle;
 
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;

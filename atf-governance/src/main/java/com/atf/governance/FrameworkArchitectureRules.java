@@ -51,15 +51,15 @@ final class FrameworkArchitectureRules {
     // Exact manual-only exclusions: additions and removals require an explicit policy review.
     static final Map<String, String> SUITE_EXEMPTIONS = Map.ofEntries(
             Map.entry("com.api.tests.PositiveUserTests", "manual live API writes"),
-            Map.entry("com.atf.api.tests.EndToEndUserLifecycleTests", "manual live API lifecycle"),
-            Map.entry("com.atf.api.tests.NegativeUserTests", "manual live API writes"),
-            Map.entry("com.atf.api.lifecycle.BeforeClass_BeforeMethod_Test", "manual live API lifecycle"),
-            Map.entry("com.atf.api.lifecycle.BeforeClassMethod_After", "manual live API lifecycle"),
-            Map.entry("com.atf.api.lifecycle.BeforeTest_BeforeMethod_Test", "manual live API lifecycle"),
-            Map.entry("com.atf.api.lifecycle.BeforeTest_TestOne_AfterTest", "manual live API lifecycle"),
-            Map.entry("com.atf.api.lifecycle.BeforeTestOne_TestOne", "manual live API lifecycle"),
-            Map.entry("com.atf.api.lifecycle.BeforeTestOne_TestTwo", "manual live API lifecycle"),
-            Map.entry("com.atf.ui.RegistrationTests", "manual live browser journey"),
+            Map.entry("com.api.tests.EndToEndUserLifecycleTests", "manual live API lifecycle"),
+            Map.entry("com.api.tests.NegativeUserTests", "manual live API writes"),
+            Map.entry("com.api.tests.lifecycle.BeforeClass_BeforeMethod_Test", "manual live API lifecycle"),
+            Map.entry("com.api.tests.lifecycle.BeforeClassMethod_After", "manual live API lifecycle"),
+            Map.entry("com.api.tests.lifecycle.BeforeTest_BeforeMethod_Test", "manual live API lifecycle"),
+            Map.entry("com.api.tests.lifecycle.BeforeTest_TestOne_AfterTest", "manual live API lifecycle"),
+            Map.entry("com.api.tests.lifecycle.BeforeTestOne_TestOne", "manual live API lifecycle"),
+            Map.entry("com.api.tests.lifecycle.BeforeTestOne_TestTwo", "manual live API lifecycle"),
+            Map.entry("com.ui.tests.RegistrationTests", "manual live browser journey"),
             Map.entry("com.ui.tests.AccountAuthenticatedAreaTests", "manual authenticated browser journey"),
             Map.entry("com.ui.tests.ProfileContactAddressMemoryTests", "manual authenticated browser journey"),
             Map.entry("com.atf.reporting.failurefixtures.AfterMethodFailureFixture", "nested failure fixture"),
@@ -545,6 +545,8 @@ final class FrameworkArchitectureRules {
                         continue;
                     }
                     String namespace = declaration.group(1).replaceAll("\\s", "");
+                    if (module.equals("atf-tests") && !namespace.matches("com\\.(?:api|ui)(?:\\..*)?"))
+                        violations.add(location + "TESTS-NAMESPACE application sources belong only to com.api or com.ui; move library checks to their owner");
                     if (java.util.Arrays.stream(namespace.split("\\.")).anyMatch(part -> Set.of("ai", "core").contains(part)))
                         violations.add(location + "PACKAGE-NAMING remove ai/core package segments; use the owned API, UI, reporting, support or verification namespace");
                     Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());

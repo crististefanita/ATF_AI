@@ -38,6 +38,18 @@ public final class JavaSourceScanner {
         return selectRegions(translateUnicodeEscapes(Objects.requireNonNull(source, "source")), false, false, true);
     }
 
+    /** Literal static String values whose declaration prefix is executable code. */
+    static java.util.List<String> declaredStringValues(String source) {
+        String translated = translateUnicodeEscapes(Objects.requireNonNull(source, "source"));
+        String executable = maskNonCode(translated);
+        var declaration = Pattern.compile("static\\s+final\\s+String\\s+\\w+\\s*=\\s*\"([^\"]+)\"");
+        var prefix = Pattern.compile("static\\s+final\\s+String\\s+\\w+\\s*=");
+        var values = new java.util.ArrayList<String>();
+        var field = declaration.matcher(translated);
+        while (field.find()) if (prefix.matcher(executable.substring(field.start(), field.end())).find()) values.add(field.group(1));
+        return java.util.List.copyOf(values);
+    }
+
     /** Matches a literal-argument marker only when its prefix is executable Java, not an example. */
     public static boolean containsExecutableMarker(String source, String marker) {
         String translated = translateUnicodeEscapes(Objects.requireNonNull(source, "source"));

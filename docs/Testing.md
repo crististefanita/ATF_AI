@@ -39,7 +39,7 @@ flowchart LR
 
 The [API subset](../atf-api/src/test/resources/suites/framework-api.xml) owns
 local API selection. Provider-native checks observe resource rollback;
-[locator/network parity](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+[locator/network parity](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
 observes actual page state and a local server's request/response through both adapters.
 These are distinct proof levels, even when they protect the same abstraction.
 
@@ -168,7 +168,7 @@ separate from framework-ui and framework-browser.
 
 | Existing owner | Methods | Observed boundary |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Registration and invalid-input rejection |
+| [RegistrationTests](../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Registration and invalid-input rejection |
 | [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Account, profile, favorites, invoices and messages navigation |
 | [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact/address values observed in profile |
 
