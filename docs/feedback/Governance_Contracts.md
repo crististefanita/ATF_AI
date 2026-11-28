@@ -49,9 +49,9 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## G-002: Vizibilitatea surselor și responsabilitatea execuției
 
 - Responsabil: atf-tests,
-  [GovernanceFiles](../../atf-governance/src/main/java/com/ai/atf/governance/GovernanceFiles.java),
-  [FrameworkArchitectureRules](../../atf-governance/src/main/java/com/ai/atf/governance/FrameworkArchitectureRules.java)
-  și [regresiile de arhitectură existente](../../atf-governance/src/test/java/com/ai/atf/governance/FrameworkArchitectureGovernanceTest.java).
+  [GovernanceFiles](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java),
+  [FrameworkArchitectureRules](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java)
+  și [regresiile de arhitectură existente](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java).
 - Observație originală: excluderile globale după numele directoarelor puteau ascunde pachete sursă legale
   numite target sau artifacts. Politicile de pauză, consolă și întrerupere pentru întregul cod de execuție
   erau documentate sau verificate local, dar nu erau guvernate între module.
@@ -74,8 +74,8 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## G-003: Fapte executabile din documentație și ciclu de viață
 
 - Responsabil:
-  [regulile de documentație](../../atf-governance/src/main/java/com/ai/atf/governance/MarkdownDocumentationRules.java)
-  și [responsabilii tematici ai testelor de documentație](../../docs/governance/README.md)
+  [regulile de documentație](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java)
+  și [responsabilii tematici ai testelor de documentație](../governance/README.md)
   existente, ghidurile stabile și perechea canonică Living Architecture Markdown/HTML.
 - Observație originală: comenzile Maven din blocuri nu erau legate de selecții reale de profiluri/module/suite/teste,
   iar o valoare implicită documentată schimbată putea rămâne verde după simpla
@@ -101,9 +101,9 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## T-002: Execuție API efectivă și dovezi locale de rețea în browser
 
 - Responsabil:
-  [regresiile de execuție API](../../atf-tests/src/test/java/com/ai/atf/core/support/base/ApiCoreExecutionArchitectureContractTest.java),
-  [regresiile sesiunilor de raportare](../../atf-tests/src/test/java/com/ai/atf/core/reporting/regression/ReportingManagerSessionContractTest.java)
-  și [fixture-ul de paritate între motoare](../../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [regresiile de execuție API](../../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java),
+  [regresiile sesiunilor de raportare](../../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+  și [fixture-ul de paritate între motoare](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
   existente.
 - Observație originală: verificările politicii/parserului de reîncercare nu executau ApiRequestExecutor în sine.
   Nu era înregistrată nicio acceptanță reală a răspunsurilor de rețea în browser; verificările de capabilitate, delegare
@@ -130,7 +130,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## F-009: Bugetele negative de reîncercare API omit cererea
 
 - Responsabil: atf-core
-  [ApiRuntimeOptions](../../atf-api/src/main/java/com/ai/api/core/client/ApiRuntimeOptions.java)
+  [ApiRuntimeOptions](../../atf-api/src/main/java/com/api/client/ApiRuntimeOptions.java)
   și regresiile existente de execuție API legate în T-002.
 - Reproducere originală: crearea opțiunilor cu maxRateLimitRetries=-1 și executarea unei cereri
   al cărei furnizor incrementează un contor. Versiunea de referință compilată neschimbată a returnat
@@ -154,7 +154,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## G-004: Surse, comentarii și diagnostice redactate în engleză
 
 - Responsabil: JavaSourceScanner din atf-tests și
-  [regresiile sale existente de guvernanță lingvistică](../../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java),
+  [regresiile sale existente de guvernanță lingvistică](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
   împreună cu [ENG-001](../governance/Code_And_Documentation_Policy.md#english-source-and-comments)
   și guvernanța documentației ca responsabili ai contractului public.
 - Cerință: toți identificatorii de cod redactați, comentariile/Javadoc și mesajele framework-ului/testelor
@@ -186,8 +186,8 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## F-010: Schimbările repetate de configurație pierd valoarea originală absentă
 
 - Responsabil:
-  [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/ai/core/support/contract/ids/AtfRuntimeConfigSandbox.java),
-  [regresiile de configurație](../../atf-tests/src/test/java/com/ai/atf/core/support/config/ConfigManagerFileContractTest.java)
+  [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/support/contract/ids/AtfRuntimeConfigSandbox.java),
+  [regresiile de configurație](../../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
   existente și regresiile sesiunilor de raportare legate în T-002.
 - Observație originală: putIfAbsent tratează un instantaneu null existent ca absent. Pornind fără
   proprietate, setarea ei la A și apoi B înlocuiește instantaneul original null
@@ -210,7 +210,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## T-003: Regresia de succes a valorii de intrare depinde de latența planificatorului
 
 - Responsabil:
-  [WaitUtilsContractTest](../../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java)
+  [WaitUtilsContractTest](../../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
   existent;
   WaitUtils de producție este neschimbat.
 - Reproducere: modules-phase2-aggregate-readme-final.log înregistrează un eșec după

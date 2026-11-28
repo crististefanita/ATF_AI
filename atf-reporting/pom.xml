@@ -21,5 +21,52 @@
       <groupId>com.aventstack</groupId>
       <artifactId>extentreports</artifactId>
     </dependency>
+    <dependency>
+      <groupId>com.ai</groupId>
+      <artifactId>atf-playwright</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.ai</groupId>
+      <artifactId>atf-selenium</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.ai</groupId>
+      <artifactId>atf-core</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <classifier>tests</classifier>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-core</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+  <properties>
+    <atf.reporting.suite>src/test/resources/suites/framework-local.xml</atf.reporting.suite>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <failIfNoTests>${surefire.failIfNoSpecifiedTests}</failIfNoTests>
+          <suiteXmlFiles><suiteXmlFile>${atf.reporting.suite}</suiteXmlFile></suiteXmlFiles>
+          <systemPropertyVariables><framework.properties>framework.properties</framework.properties></systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile><id>browser</id><properties><atf.reporting.suite>src/test/resources/suites/framework-browser.xml</atf.reporting.suite></properties></profile>
+    <profile>
+      <id>aggregate</id>
+      <properties><atf.reporting.suite>src/test/resources/suites/framework-aggregate.xml</atf.reporting.suite><atf.core.aggregate.report.engine>extent</atf.core.aggregate.report.engine></properties>
+      <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><systemPropertyVariables><atf.core.aggregate.report.enabled>true</atf.core.aggregate.report.enabled><atf.core.aggregate.report.engine>${atf.core.aggregate.report.engine}</atf.core.aggregate.report.engine></systemPropertyVariables></configuration></plugin></plugins></build>
+    </profile>
+  </profiles>
 </project>

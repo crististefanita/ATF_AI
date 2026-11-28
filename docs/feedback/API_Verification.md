@@ -45,11 +45,11 @@ către GoRest și nu demonstrează funcționarea unei instalări externe.
 <a id="existing-gorest-journeys"></a>
 ## Scenariile GoRest existente
 
-[PositiveUserTests](../../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 păstrează cele două scenarii de scriere existente: creare cu validarea schemei
 și creare/așteptare/ștergere. Niciunul nu a fost selectat sau executat în această
 verificare. Valoarea auth.token inclusă este goală și nu s-a furnizat o suprascriere.
-[BaseTestAPI](../../atf-api/src/main/java/com/ai/api/core/BaseTestAPI.java)
+[BaseTestAPI](../../atf-api/src/main/java/com/api/BaseTestAPI.java)
 ridică SkipException când tokenul de scriere lipsește. Un token indisponibil sau
 un scenariu de scriere omis nu trebuie prezentat drept rezultat GoRest reușit.
 

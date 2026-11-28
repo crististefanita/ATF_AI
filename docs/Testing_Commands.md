@@ -25,9 +25,9 @@ mvn -B -ntp test
 
 </details>
 
-Comanda din rădăcină rulează verificările native ale bibliotecilor și
-[suita locală a framework-ului](../atf-tests/src/test/resources/suites/framework-local.xml)
-în atf-tests, plus [suita independentă de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml). Regresiile locale folosesc fixture-uri și dubluri
+Comanda din rădăcină rulează suitele locale ale bibliotecilor,
+[suita locală a aplicației/integrării](../atf-tests/src/test/resources/suites/framework-local.xml)
+și [suita independentă de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml). Regresiile locale folosesc fixture-uri și dubluri
 pentru configurație, execuție API, delegare UI și raportare. Exclud cazurile dependente
 de browser, fixture-urile cu eșec intenționat și scenariile live de aplicație.
 O compilare reușită sau o suită omisă nu reprezintă dovezi de execuție.
@@ -35,8 +35,8 @@ O compilare reușită sau o suită omisă nu reprezintă dovezi de execuție.
 <a id="selective-checks"></a>
 ## Verificări selective
 
-Folosește `-pl atf-tests -am` pentru a compila modulul testelor și bibliotecile sale
-dependente. Căile suitelor de mai jos sunt relative la modulul atf-tests:
+Selectează proprietarul real cu -pl și include dependențele sale cu -am.
+Căile suitelor sunt relative la proprietar; fiecare modul are proprietatea sa de selecție:
 
 <details>
 <summary>Rulează un subset UI/API existent sau o selecție de contracte numite</summary>
@@ -44,24 +44,24 @@ dependente. Căile suitelor de mai jos sunt relative la modulul atf-tests:
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
 mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-ui.xml" test
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-api.xml" test
+mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework-api.xml" test
 mvn -B -ntp -pl atf-tests -am "-Dtest=InvoiceEvidenceContractTest,RegistrationSubmissionContractTest,ConfigManagerFileContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
 Opțiunea filtrului de clasă permite modulelor din amonte să continue când clasa
-cerută există numai în atf-tests. Verifică dacă testele selectate din aval chiar
-s-au executat. Folosește suita [API](../atf-tests/src/test/resources/suites/framework-api.xml),
+cerută există numai într-un modul proprietar. Verifică dacă fiecare clasă cerută
+s-a executat. Folosește suita [API](../atf-api/src/test/resources/suites/framework-api.xml),
 [UI](../atf-tests/src/test/resources/suites/framework-ui.xml) sau
-[raportare](../atf-tests/src/test/resources/suites/framework-reporting.xml)
+[raportare](../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 pentru un subset menținut. Subseturile nu înlocuiesc rularea completă implicită de guvernanță.
 
 Subsetul API selectează BaseTestAPIContractTest și
 ApiCoreExecutionArchitectureContractTest. Verifică inițializarea framework-ului,
 pregătirea scrierii, bugetele reîncercărilor, ordinea apelurilor și propagarea eșecului
 cu fixture-uri și dubluri locale. Nu apelează serviciul GoRest. Clasa existentă
-[PositiveUserTests](../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 conține două scenarii opționale de scriere GoRest; ambele necesită auth.token.
 Un token gol determină omiterea lor în inițializarea comună, ceea ce nu reprezintă
 acceptanță API a aplicației trecută. Consemnează separat aceste două domenii de execuție.
@@ -207,10 +207,9 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 SE_OFFLINE controlează accesul la rețea al Selenium Manager; `-o` Maven controlează
 rezolvarea artefactelor Maven. Activează-le numai după punerea în cache a resurselor
-necesare. Profilul browser selectează
-[framework-browser.xml](../atf-tests/src/test/resources/suites/framework-browser.xml)
-numai în atf-tests; verificările native ale bibliotecilor rămân parte a rulării
-reactorului. Suita folosește pagini locale pentru paritatea motoarelor, capturi,
+necesare. Profilul browser selectează [suita browser reporting](../atf-reporting/src/test/resources/suites/framework-browser.xml)
+și [suita de paritate între furnizori](../atf-tests/src/test/resources/suites/framework-browser.xml).
+Ceilalți proprietari păstrează selecțiile locale în reactor. Suita folosește pagini locale pentru paritatea motoarelor, capturi,
 comportamentul ferestrei/zoomului și interacțiunile raportării.
 
 Păstrează capturile complete când inspectezi dovezile browserului. O schimbare de
@@ -226,15 +225,15 @@ Contractele Extent menținute și publicarea agregată sunt explicite:
 <summary>Rulează verificările Extent și acceptanța raportării agregate</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
+mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
 mvn -B -ntp -Paggregate test
 ```
 
 </details>
 
-[Suita raportării](../atf-tests/src/test/resources/suites/framework-reporting.xml)
+[Suita raportării](../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 verifică integrarea Extent.
-[Suita agregată](../atf-tests/src/test/resources/suites/framework-aggregate.xml)
+[Suita agregată](../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
 colectează cazuri executate și publică dovezi Extent. Inspectează
 artefactele generate împreună cu rezultatul TestNG: verifică numărătorile, stările,
 temporizarea, atașamentele și căile declarate ale rezultatelor.
@@ -263,9 +262,9 @@ browser. Nicio suită menținută de framework nu selectează tacit aplicația p
 
 | Responsabil existent | Metode | Contract observat |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/ai/atf/ui/RegistrationTests.java) | 6 | Înregistrare reușită și respingerea câmpurilor obligatorii, emailului, duplicatelor, parolei și telefonului |
-| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ai/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigare autentificată în cont, profil, favorite, facturi și mesaje |
-| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ai/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate de contact și adresă rămân observabile în profil |
+| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Înregistrare reușită și respingerea câmpurilor obligatorii, emailului, duplicatelor, parolei și telefonului |
+| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigare autentificată în cont, profil, favorite, facturi și mesaje |
+| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate de contact și adresă rămân observabile în profil |
 
 Folosește o copie temporară de validare și un istoric separat pentru fiecare
 comandă. Pregătește binarele browserelor conform secțiunilor de mai sus. URL-ul
@@ -331,7 +330,7 @@ Un rezultat de consistență PASSED păstrează rezultatele native originale PAS
 <a id="explicit-configuration"></a>
 ## Configurație explicită
 
-[ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java)
+[ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java)
 încarcă implicit resursa framework.properties din classpath. Un fișier explicit
 înlocuiește acea resursă; trebuie să ofere setările consumatorului selectat.
 Proprietățile JVM individuale au în continuare prioritate.
@@ -379,7 +378,7 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 | Rezultate Surefire/TestNG | target/surefire-reports al fiecărui modul testat |
 | Rezultate între module | atf-tests/target/surefire-reports |
 | Rapoarte Extent | atf-tests/target/reports |
-| Publicare agregată | atf-tests/target/atf-core-aggregate-report |
+| Publicare agregată | atf-reporting/target/atf-core-aggregate-report |
 
 Directorul agregat păstrează numele de compatibilitate. Proprietățile de execuție
 pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate
@@ -389,3 +388,5 @@ Consemnează în feedback punctul sursei, comanda exactă, suita selectată, num
 și căile externe ale artefactelor. Distinge dovezile bazei istorice, verificările
 nou executate, cazurile omise și verificările neexecutate. Un raport copiat sau un
 director redenumit nu reprezintă o rulare nouă.
+
+Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.

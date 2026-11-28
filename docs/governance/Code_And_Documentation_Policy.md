@@ -129,7 +129,7 @@ scutiri generale pentru date de test. Cazurile externe noi necesită revizia exp
 a responsabilului.
 
 Responsabilul executabil este
-[JavaSourceScannerTest](../../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java),
+[JavaSourceScannerTest](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
 inclusiv inspecția depozitului și cazurile de comentarii/nume/mesaje cu eșec intenționat.
 Responsabilii testelor de documentație protejează și cerința obligatorie,
 diagramele README și exemplele compilabile ale consumatorilor. Clasele sunt
@@ -411,7 +411,7 @@ src/test/java/com/ai/skills/codequality/tests/AtfCodeQualityAssertionDensityCont
 Pachete de execuție retrase:
 
 ```text
-src/main/java/com/ai/core/skills
+src/main/java/com/ai/skills
 src/main/java/com/ai/skills
 ```
 
@@ -503,9 +503,20 @@ completează verificările de sursă, fără a certifica automat sensul propozi�
 ## Responsabilitatea surselor de verificare
 
 Reactorul cu șapte module izolează REST Assured și validarea JSON Schema în atf-api.
-Core și bibliotecile de browser/raportare nu trebuie să depindă de implementarea API.
-În atf-governance și atf-tests, helperele TREBUIE împachetate din src/main/java;
-clasele care conțin adnotări TestNG @Test TREBUIE păstrate în src/test/java.
-Suitele XML selectează clase adnotate din propriul modul. Inventarul revizuit al
-metodelor acoperă ambele module de verificare; mutarea nu retrage un test.
-Datele fixture de produs și schemele sunt împachetate în atf-tests/src/main/resources.
+Core și adaptoarele browser/raportare rămân independente de implementarea API.
+Bibliotecile păstrează verificările și fixture-urile private în src/test/java.
+atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
+
+Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
+revizuit. Inventarele protejează 585 de metode existente și 113 proprietari de
+clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
+inventarului și digestului; o mutare nu retrage dovada.
+
+Cerința GOV-PACKAGE-001: pachetele Java proprii elimină segmentele exacte ai/core,
+iar căile corespund declarațiilor. Actualizează importurile, reflecția, serviciile
+și selecțiile împreună, apoi recompilează consumatorii.
+
+Fixture-urile Core partajate se consumă numai cu clasificatorul tests, tipul test-jar
+și scopul test. Mockito rămâne în scop test și nu poate intra în sursele de producție.
+Datele și schemele produsului aparțin atf-tests/src/main/resources.
+Vezi [responsabilitatea testelor](../Module_Test_Ownership.md) pentru limitele complete.

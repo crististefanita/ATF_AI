@@ -36,13 +36,13 @@ flowchart LR
 
 | Direcție | Responsabil de proiectare | Oracol observabil | Limita dovezii |
 |---|---|---|---|
-| API | [Executor de cereri](../atf-api/src/main/java/com/ai/api/core/client/ApiRequestExecutor.java) | Ordinea cererilor, bugetul de reîncercare și eroarea originală | Dublurile dovedesc contractele locale de execuție; GoRest necesită execuție separată |
-| Playwright | [Furnizor Playwright](../atf-playwright/src/main/java/com/ai/ui/core/engine/playwright/PlaywrightProvider.java) | Resurse dobândite, starea paginii și răspunsul real | Colaboratorii de componentă nu dovedesc comportamentul Chromium |
-| Selenium | [Furnizor Selenium](../atf-selenium/src/main/java/com/ai/ui/core/engine/selenium/SeleniumProvider.java) | Resurse dobândite, starea paginii și răspunsul real | Dovada browserului se leagă de binarul, driverul și CDP-ul tipizat selectate |
+| API | [Executor de cereri](../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) | Ordinea cererilor, bugetul de reîncercare și eroarea originală | Dublurile dovedesc contractele locale de execuție; GoRest necesită execuție separată |
+| Playwright | [Furnizor Playwright](../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Resurse dobândite, starea paginii și răspunsul real | Colaboratorii de componentă nu dovedesc comportamentul Chromium |
+| Selenium | [Furnizor Selenium](../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Resurse dobândite, starea paginii și răspunsul real | Dovada browserului se leagă de binarul, driverul și CDP-ul tipizat selectate |
 
-[Subsetul API](../atf-tests/src/test/resources/suites/framework-api.xml) deține
+[Subsetul API](../atf-api/src/test/resources/suites/framework-api.xml) deține
 selecția API locală. Testele native ale furnizorilor observă eliberarea resurselor
-la eșec; [paritatea locatorilor/rețelei](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+la eșec; [paritatea locatorilor/rețelei](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
 observă starea reală a paginii și cererea/răspunsul unui server local prin ambele adaptoare.
 Acestea sunt niveluri distincte de dovadă, chiar când protejează aceeași abstracție.
 
@@ -80,41 +80,40 @@ flowchart LR
 <a id="local-baseline"></a>
 ## Referința locală
 
-Reactorul implicit rulează testele native ale bibliotecilor,
-[suita independentă de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml)
-și [framework-local.xml](../atf-tests/src/test/resources/suites/framework-local.xml).
-Acoperă execuția API, delegarea/configurația UI, raportarea și guvernanța, fără
-selectarea implicită a claselor dependente de browser sau de aplicație.
+Reactorul implicit rulează suita locală a fiecărei biblioteci, [suita independentă
+de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml)
+și [suita locală a aplicației/integrării](../atf-tests/src/test/resources/suites/framework-local.xml).
+Proprietatea claselor implicite este explicită; clasele de test dependente nu sunt selectate implicit.
 
-- Observați bugetele, ordinea apelurilor și propagarea erorilor în testele API locale.
-- Observați opțiunile UI stricte, curățarea la închidere și eliberarea achizițiilor
-  parțiale prin colaboratori injectați pentru ambii furnizori.
-- Folosiți drept oracol starea independentă sau identitatea erorii; revenirea
-  dintr-o acțiune ori apelarea de două ori a aceluiași helper nu sunt dovezi suficiente.
-- Verificați controalele negative și corecția reală. Păstrați eșecul original.
+- API deține bugetele cererilor, ordinea apelurilor, ciclul de viață și propagarea eșecului original.
+- Core deține configurarea comună, delegarea UI și contractele neutre de suport.
+- Reporting deține integrarea backend-ului, dovezile emise și prezentarea componentelor.
+- Componentele aplicației și contractele între furnizori își păstrează subiectele proprii.
 
-Calificați separat infrastructura testelor: păstrați sursele deținute când excludeți
-rezultatele generate, repetați aserțiunile originale de ciclu de viață și înregistrați
-checkout-ul/codarea exacte. Repetarea locală oferă dovadă delimitată, nu o rată CI
-pe termen lung; vezi [T-007](feedback/Code_And_Documentation_Maturity.md#t-007).
+Separă rezultatele fixture-urilor de acceptanța unui mediu. Observă stare
+independentă sau identitatea eșecului, păstrează controalele negative și verifică
+repararea reală. [Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
 
-[Politica inventarului metodelor](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-protejează identitățile revizuite ale testelor; nu dovedește execuția.
-Consultați [rețeta referinței locale](Testing_Commands.md#local-baseline).
+[Politica inventarului](governance/Code_And_Documentation_Policy.md#existing-test-quality)
+fixează toate cele 585 de metode existente și 113 proprietari ai claselor executabile.
+Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_Commands.md#local-baseline).
+
 
 <a id="selective-checks"></a>
 ## Verificări selective
 
-| Domeniu | Selecție existentă | Întrebare de proiectare |
+| Zonă | Selecție existentă la proprietar | Întrebare de design |
 |---|---|---|
-| API | [Suita API](../atf-tests/src/test/resources/suites/framework-api.xml) | Sunt păstrate local inițializarea, pregătirea scrierilor, bugetele și erorile? |
-| UI | [Suita UI](../atf-tests/src/test/resources/suites/framework-ui.xml) | Își păstrează contractele acțiunile comune, opțiunile și ciclul de viață? |
-| Raportare | [Suita raportării](../atf-tests/src/test/resources/suites/framework-reporting.xml) | Păstrează adaptoarele structura rezultatelor și a dovezilor? |
+| API | [Suită API](../atf-api/src/test/resources/suites/framework-api.xml) | Se păstrează local inițializarea, pregătirea, bugetele și eșecurile? |
+| Core | [Suită locală Core](../atf-core/src/test/resources/suites/framework-local.xml) | Își păstrează contractele opțiunile, acțiunile și ciclul de viață comun? |
+| Reporting | [Suită reporting](../atf-reporting/src/test/resources/suites/framework-reporting.xml) | Păstrează adaptoarele rezultatele și structura dovezilor? |
+| Produs/integrare | [Suită locală a aplicației](../atf-tests/src/test/resources/suites/framework-local.xml) | Își păstrează oracolele componentele produsului și compunerea intenționată a furnizorilor? |
 
-Un filtru de clasă poate permite continuarea modulelor anterioare fără potriviri.
-Inspectați identitățile și rezultatele testelor cerute în modulul destinație;
-compilarea reușită este insuficientă. [Rețetele selective](Testing_Commands.md#selective-checks)
-păstrează distincte aceste selecții focalizate și referința locală completă.
+Un filtru de clase poate permite explicit continuarea modulelor din amonte fără
+potrivire. Inspectează identitățile cerute și rezultatele native; compilarea sau
+o selecție goală nu reprezintă dovadă suficientă. [Rețetele selective](Testing_Commands.md#selective-checks)
+declară proprietarul real și separă rezultatele focalizate de validarea completă.
+
 
 <a id="browser-preparation-and-checks"></a>
 ## Pregătirea browserelor și verificări
@@ -148,11 +147,18 @@ aplicației publice. Păstrați capturile complete și eșecurile originale.
 <a id="reporting-acceptance"></a>
 ## Acceptanța raportării
 
-[Subsetul raportării](../atf-tests/src/test/resources/suites/framework-reporting.xml)
-verifică integrarea; [suita agregată](../atf-tests/src/test/resources/suites/framework-aggregate.xml)
-colectează cazurile executate și publică Extent.
-Revizuiți numerele, stările, duratele și atașamentele față de rezultatele native
-folosind [rețetele raportării](Testing_Commands.md#reporting-acceptance).
+[Subsetul reporting](../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+verifică integrarea backend-ului. [Suita sa aggregate](../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
+păstrează exact clasele locale ale modulului reporting și publică Extent.
+Raportul acoperă acele componente, fără a reprezenta întregul reactor sau scenariile aplicației.
+
+Reconciliază stările, numărătorile, temporizarea și atașamentele cu rezultatele
+native originale. Celelalte module păstrează rapoartele lor Surefire. Subiectele
+de raport limitate la metadate furnizează intrări controlate pentru prezentare,
+fără a reprezenta o execuție a aplicației.
+
+Folosește [rețetele reporting](Testing_Commands.md#reporting-acceptance).
+
 
 <a id="application-journeys"></a>
 ## Scenariile aplicației
@@ -162,7 +168,7 @@ sau `base.url.api` pentru mediul intenționat; scrierile API necesită un
 `auth.token` explicit. Subsetul API local folosește fixture-uri/dubluri și nu
 trimite cereri GoRest.
 
-[PositiveUserTests](../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 conține două scrieri GoRest existente. Lipsa accesului poate produce SKIP la
 inițializare; acesta nu reprezintă acceptanța aplicației. Folosiți
 [condițiile aplicației](Testing_Commands.md#application-journeys).
@@ -176,9 +182,9 @@ separate de framework-ui și framework-browser.
 
 | Responsabil existent | Metode | Limită observată |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/ai/atf/ui/RegistrationTests.java) | 6 | Înregistrarea și respingerea datelor invalide |
-| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ai/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigarea în cont, profil, favorite, facturi și mesaje |
-| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ai/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate pentru contact/adresă observate în profil |
+| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Înregistrarea și respingerea datelor invalide |
+| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigarea în cont, profil, favorite, facturi și mesaje |
+| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate pentru contact/adresă observate în profil |
 
 - PASS al acțiunii înseamnă finalizare tehnică. PASS de business necesită validare
   separată așteptat/observat; un caz negativ trece când reușește oracolul de respingere.

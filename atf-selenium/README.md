@@ -9,14 +9,14 @@ Coordonatele sunt `com.ai:atf-selenium:1.0.0`.
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
-[Pachetul motorului Selenium](src/main/java/com/ai/ui/core/engine/selenium)
+[Pachetul motorului Selenium](src/main/java/com/ui/engine/selenium)
 gestionează ciclul de viață WebDriver, acțiunile și citirile elementelor, traducerea
 selectorilor, capturile de ecran, zoomul și dovezile de rețea. Modulul înregistrează
 UiEngineProvider prin ServiceLoader.
 
-[Furnizorul](src/main/java/com/ai/ui/core/engine/selenium/SeleniumProvider.java)
-creează [motorul](src/main/java/com/ai/ui/core/engine/selenium/SeleniumEngine.java);
-[sesiunea de browser](src/main/java/com/ai/ui/core/engine/selenium/SeleniumBrowserSession.java)
+[Furnizorul](src/main/java/com/ui/engine/selenium/SeleniumProvider.java)
+creează [motorul](src/main/java/com/ui/engine/selenium/SeleniumEngine.java);
+[sesiunea de browser](src/main/java/com/ui/engine/selenium/SeleniumBrowserSession.java)
 deleagă crearea ChromeDriver către fabrica de drivere a adaptorului.
 
 ```mermaid
@@ -49,7 +49,7 @@ WebDriver și celelalte tipuri ale SDK-ului Selenium rămân în acest adaptor.
 
 [Setările Core](../atf-core/src/main/resources/framework.properties) comune controlează
 execuția fără interfață vizibilă, dimensiunea ferestrei, zoomul, așteptările și capturile.
-[SeleniumChromeDriverFactory](src/main/java/com/ai/ui/core/engine/selenium/SeleniumChromeDriverFactory.java)
+[SeleniumChromeDriverFactory](src/main/java/com/ui/engine/selenium/SeleniumChromeDriverFactory.java)
 preferă un `webdriver.chrome.driver` explicit, apoi o cale utilizabilă către driverul din
 cache, apoi Selenium Manager. Leagă dovezile de acceptanță browser/driver de
 versiunile instalate efectiv.
@@ -71,9 +71,9 @@ Aceasta este o clasă ilustrativă completă pentru consumator, nu o selecție d
 Folosește acțiunile neutre Core și un fixture local de date:
 
 ```java compile
-import com.ai.ui.core.runtime.BaseTestUI;
-import com.ai.ui.core.runtime.DriverManager;
-import com.ai.ui.support.actions.UIActions;
+import com.ui.runtime.BaseTestUI;
+import com.ui.runtime.DriverManager;
+import com.ui.support.actions.UIActions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -110,7 +110,7 @@ ferestrelor inițiale închide exact acel driver. Un factory eșuat nu furnizeaz
 driver de închis. Păstrează RuntimeException sau Error original și atașează eșecul
 distinct al închiderii ca dovadă suprimată; un eșec nu se poate suprima pe sine.
 
-[Testul existent al furnizorului](src/test/java/com/ai/ui/core/engine/selenium/SeleniumProviderTest.java)
+[Testul existent al furnizorului](src/test/java/com/ui/engine/selenium/SeleniumProviderTest.java)
 injectează factory-ul și colaboratorii driverului fără pornirea Chrome. Succesul
 folosește și închide același driver deținut. Compatibilitatea browser/driver reală
 își păstrează limita separată de acceptanță nativă.
@@ -137,18 +137,18 @@ Prima comandă rulează verificările native ale furnizorului și Core fără a 
 - Fixture-urile selectate verifică **atât Selenium, cât și Playwright**; `ui.engine=selenium` nu limitează aceste cazuri parametrizate de paritate la un singur motor.
 - Ultima comandă selectează suita menținută de browser.
 - Urmează [pregătirea browserelor](../docs/Testing.md#browser-preparation-and-checks).
-- [Contractele interne](../atf-tests/src/test/java/com/ai/atf/ui/component/engine/SeleniumEngineInternalContractTest.java) și [paritatea locatorilor](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) protejează rezolvarea driverului și comportamentul comun.
+- [Contractele interne](src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java) și [paritatea locatorilor](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) protejează rezolvarea driverului și comportamentul comun.
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
-| Locatori, metodă/stare/corp din răspunsul local real și nepotriviri cu așteptare limitată | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Capturi de browser și setări ale ferestrei | [Contracte de verificare rapidă a capturilor](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Ciclul capturii finale și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Locatori, metodă/stare/corp din răspunsul local real și nepotriviri cu așteptare limitată | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Capturi de browser și setări ale ferestrei | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Ciclul capturii finale și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identificatorii din surse, comentariile, jurnalele și mesajele aserțiunilor **TREBUIE să fie în engleză**.
 Documentația canonică este în engleză; traducerile README în română urmează
 [contractul edițiilor](../docs/governance/Readme_Editions.md). Urmează [politica pentru cod și documentație](../docs/governance/Code_And_Documentation_Policy.md)
-și [cazurile de regresie ale scanerului de surse](../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java).
+și [cazurile de regresie ale scanerului de surse](../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java).
 
 [Matricea menținută browser/driver/CDP](../docs/Testing.md#selenium-pinned-manager-route)
 definește versiunile exacte și pregătirea portabilă. Folosește ruta Manager existentă,

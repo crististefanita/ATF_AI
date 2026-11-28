@@ -95,7 +95,7 @@ contracts:
     kind: contract
     area: API_LIFECYCLE
     owner: API package architecture
-    expected: Generic API runtime code lives under com.ai.api.core in atf-core; application API support lives under com.ai.api.support in atf-tests test sources.
+    expected: Generic API runtime code lives under com.api in atf-core; application API support lives under com.api.support in atf-tests test sources.
     observed: The test verifies the API runtime roots in atf-core and application support roots in atf-tests, and rejects legacy or generic packages under api.support.
     repairHint: Keep BaseTestAPI, HTTP clients, generic validators and utilities in atf-core; keep domain steps, services, models and factories in atf-tests test sources.
   - id: core.contract-narrative.base-api-console-hygiene
@@ -103,14 +103,14 @@ contracts:
     area: API_LIFECYCLE
     owner: API core console hygiene
     expected: API core routes diagnostic output through reporting helpers instead of writing directly to System.out.
-    observed: The test scans api.core sources for direct System.out usage.
+    observed: The test scans com.api sources for direct System.out usage.
     repairHint: Use StepLogger or ConsoleLogger from framework reporting utilities instead of System.out in API core.
   - id: core.contract-narrative.base-api-wait-centralization
     kind: contract
     area: API_LIFECYCLE
     owner: API core wait hygiene
     expected: API core centralizes Thread.sleep and interrupt handling in ApiSleeper.
-    observed: The test scans api.core sources for direct Thread.sleep usage outside ApiSleeper.
+    observed: The test scans com.api sources for direct Thread.sleep usage outside ApiSleeper.
     repairHint: Route API waits through ApiSleeper so interrupt handling stays explicit and consistent.
   - id: core.contract-narrative.base-api-wait-interrupt-policy
     kind: contract
@@ -123,9 +123,9 @@ contracts:
     kind: contract
     area: API_LIFECYCLE
     owner: API core validation model boundary
-    expected: Generic API validation DTOs must live physically and logically under api.core.validation.model, not api.support.model.
+    expected: Generic API validation DTOs must live physically and logically under com.api.validation.model, not api.support.model.
     observed: The test checks source package declarations, runtime class package names, and ResponseValidator imports.
-    repairHint: Keep generic error/validation response DTOs under api.core.validation.model; keep product/domain DTOs under api.support.model.
+    repairHint: Keep generic error/validation response DTOs under com.api.validation.model; keep product/domain DTOs under api.support.model.
   - id: core.contract-narrative.reporting-package-shape-suite
     kind: suite
     profile: REPORTING_CONTRACT
@@ -446,7 +446,7 @@ contracts:
     area: REPORTING_LIFECYCLE
     owner: ATF expected-failure contract style
     expected: Every ATF test marked with an expected-failure group declares metadata and uses the shared expected-failure helper.
-    observed: The test scans com.ai.atf sources for expected-failure groups and helper usage.
+    observed: The test scans com.atf sources for expected-failure groups and helper usage.
     repairHint: Replace raw Assert.expectThrows blocks in expected-failure tests with AtfExpectedFailure.expect(...).
   - id: core.contract-narrative.expected-failure-style-shared-narrative
     kind: contract
@@ -536,7 +536,7 @@ contracts:
     kind: contract
     area: UI_ENGINE
     owner: UI engine package boundary
-    expected: Selenium and Playwright imports stay inside com.ai.ui.core.engine so scenarios and product support remain browser-agnostic.
+    expected: Selenium and Playwright imports stay inside com.ui.engine so scenarios and product support remain browser-agnostic.
     observed: The test scans the four production module source roots and rejects browser-specific imports outside the UI engine package.
     repairHint: Move direct Selenium/Playwright usage behind UIEngine, UIActions, or an engine-specific adapter.
   - id: core.contract-narrative.ui-engine-capability-package-architecture

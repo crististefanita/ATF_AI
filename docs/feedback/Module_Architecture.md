@@ -92,3 +92,20 @@ Selecțiile pe sursa capturată trec 333 de cazuri de guvernanță, 373 locale a
 Șapte JAR-uri păstrează bytecode Java 11 și exclud toate cele 113 tipuri sursă adnotate existente. Cele 35 de fișiere sursă API își păstrează conținutul canonic original. Un consumator Maven separat încarcă doar artefactele ATF Core/API, cu REST Assured/schemă prezente și browser/Extent/Mockito absente; fără apeluri HTTP sau browser.
 
 Refuzurile de diagnostic originale rămân în dosarul extern, inclusiv responsabili de surse vechi, proză README densă, lipsa reviziei HTML complete și coliziunea cu identificatorul istoric de feedback. Verificările au fost adaptate noilor responsabili, fără eliminarea controalelor. Rulările finale ale ambelor ediții și sincronizarea au propriile dovezi.
+
+<a id="m-003"></a>
+## M-003: Teste deținute de module și pachete Java concise
+
+Stare: IN PROGRESS. Responsabil: arhitectura modulelor și reutilizarea API.
+Prioritate 93 (impact 94 / expunere 92 / urgență 90).
+Calitate inițială 84 (corectitudine 90 / verificare 82 / claritate 79).
+
+- Elimină segmentele exacte ai/core din sursele Java proprii, reflecție, servicii și selecțiile menținute. Păstrează identitățile Maven/configurării.
+- Mută testele existente ale bibliotecilor și fixture-urile private în modulele lor. Păstrează helperele produsului și scenariile existente în atf-tests, cu integrare explicită între furnizori.
+- Partajează helperele de verificare Core prin clasificatorul tests, în scop test. Păstrează fixture-urile și Mockito în afara JAR-urilor de producție.
+- Guvernează proprietarii suitelor, scopurile dependențelor, căile pachetelor, denumirea și toate cele 585 de metode existente. Păstrează controale negative și indicii aplicabile.
+- Validează un consumator extern Core/API, construirile locale pereche și selecțiile existente afectate pentru browser/raportare. Păstrează eșecurile originale și compară pachetele.
+- Actualizează documentația EN/RO și arhitectura vie Markdown/HTML. Păstrează identitățile istorice; nu regenera sau randa Atlas și nu adăuga E2E pentru aplicație.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-package-20261128.
+Închiderea cere echivalența surselor/metodelor, selecții explicite, reutilizare independentă și dovezi originale trecute înaintea sincronizării.

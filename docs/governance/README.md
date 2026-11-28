@@ -49,12 +49,12 @@ rămase și dovezile de închidere la limitele declarate.
 
 | Responsabil | Suprafața verificată în prezent | Ce demonstrează rezultatul |
 |---|---|---|
-| Arhitectură | [Regulile de arhitectură](../../atf-governance/src/main/java/com/ai/atf/governance/FrameworkArchitectureRules.java) și [fixture-urile existente](../../atf-governance/src/test/java/com/ai/atf/governance/FrameworkArchitectureGovernanceTest.java) | Limitele modulelor și furnizorilor, vizibilitatea surselor și regulile susținute de responsabilitate a execuției |
-| Documentație | [Regulile Markdown](../../atf-governance/src/main/java/com/ai/atf/governance/MarkdownDocumentationRules.java) și [testele README](../../atf-governance/src/test/java/com/ai/atf/governance/DocumentationRootGovernanceTest.java) | README, ediții, Living, structură, feedback și publicare au responsabili separați; ambele suite îi înscriu |
-| Lizibilitate | [Reguli pentru cititor și cazuri de componentă](../../atf-governance/src/test/java/com/ai/atf/governance/DocumentationReadabilityRulesTest.java) | Decizii în paragrafele strategiei, proză de referință limitată și rețete Maven pliate |
-| Prezentare | [Regulile diagramelor](../../atf-governance/src/main/java/com/ai/atf/governance/DocumentationPresentationRules.java) | Fluxuri orizontale, legende adiacente pliate și revizie desktop a geometriei |
-| Revizia edițiilor | [Controale de traducere](../../atf-governance/src/main/java/com/ai/atf/governance/DocumentationTranslationRules.java) | Semnale românești acceptate, blocuri englezești neschimbate și actualitatea amprentelor reviziei complete |
-| Inspecția surselor | [Fixture-urile scanerului Java](../../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java) | Regiuni lexicale susținute, politica markerilor cunoscuți pentru engleză și excepțiile exacte pentru date |
+| Arhitectură | [Regulile de arhitectură](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) și [fixture-urile existente](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) | Limitele modulelor și furnizorilor, vizibilitatea surselor și regulile susținute de responsabilitate a execuției |
+| Documentație | [Regulile Markdown](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java) și [testele README](../../atf-governance/src/test/java/com/atf/governance/DocumentationRootGovernanceTest.java) | README, ediții, Living, structură, feedback și publicare au responsabili separați; ambele suite îi înscriu |
+| Lizibilitate | [Reguli pentru cititor și cazuri de componentă](../../atf-governance/src/test/java/com/atf/governance/DocumentationReadabilityRulesTest.java) | Decizii în paragrafele strategiei, proză de referință limitată și rețete Maven pliate |
+| Prezentare | [Regulile diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationPresentationRules.java) | Fluxuri orizontale, legende adiacente pliate și revizie desktop a geometriei |
+| Revizia edițiilor | [Controale de traducere](../../atf-governance/src/main/java/com/atf/governance/DocumentationTranslationRules.java) | Semnale românești acceptate, blocuri englezești neschimbate și actualitatea amprentelor reviziei complete |
+| Inspecția surselor | [Fixture-urile scanerului Java](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java) | Regiuni lexicale susținute, politica markerilor cunoscuți pentru engleză și excepțiile exacte pentru date |
 | Comportament | Testele indicate de [harta de acoperire](../../atf-atlas/Coverage_Map.md) | Rezultatele observate explicite și limitele fixture-urilor |
 
 O politică scrisă nu este dovada unei verificări automate. Menține identificabile
@@ -99,3 +99,5 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 - Limita pentru celulele de tabel semnalează proza densă; nu înlocuiește revizuirea la lățimea randată.
 - Codul literal rămâne în engleză în ambele ediții, iar observațiile istorice își păstrează sursa și selecția capturate.
 - [Ghidul eșecurilor](Failure_Diagnostics.md) explică locația emisă, regula, indicația de remediere, responsabilul și comanda de reverificare.
+
+Vezi [responsabilitatea testelor și migrarea pachetelor](../Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.

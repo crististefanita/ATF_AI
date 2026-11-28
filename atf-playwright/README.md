@@ -9,14 +9,14 @@ pentru Java. Coordonatele sunt `com.ai:atf-playwright:1.0.0`.
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
-[Pachetul motorului Playwright](src/main/java/com/ai/ui/core/engine/playwright)
+[Pachetul motorului Playwright](src/main/java/com/ui/engine/playwright)
 gestionează ciclul de viață browser/context/pagină, acțiunile și citirile elementelor,
 traducerea locatorilor, capturile de ecran, zoomul și dovezile de rețea. Modulul
 înregistrează UiEngineProvider prin ServiceLoader.
 
-[Furnizorul](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightProvider.java)
-creează [motorul](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightEngine.java);
-[sesiunea de browser](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightBrowserSession.java)
+[Furnizorul](src/main/java/com/ui/engine/playwright/PlaywrightProvider.java)
+creează [motorul](src/main/java/com/ui/engine/playwright/PlaywrightEngine.java);
+[sesiunea de browser](src/main/java/com/ui/engine/playwright/PlaywrightBrowserSession.java)
 gestionează crearea și închiderea browserului, contextului și paginii Playwright.
 
 ```mermaid
@@ -71,9 +71,9 @@ o selecție de teste din depozit. Folosește API-ul neutru și o pagină locală
 fără dependență de o aplicație publică:
 
 ```java compile
-import com.ai.ui.core.runtime.BaseTestUI;
-import com.ai.ui.core.runtime.DriverManager;
-import com.ai.ui.support.actions.UIActions;
+import com.ui.runtime.BaseTestUI;
+import com.ui.runtime.DriverManager;
+import com.ui.support.actions.UIActions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -110,7 +110,7 @@ eliberează numai resursele achiziționate, în ordine inversă. Contextul persi
 deține browserul; închide contextul și Playwright, apoi elimină profilul temporar.
 Păstrează eșecul original și cauzele distincte de curățare ca excepții suprimate.
 
-[Testul existent al furnizorului](src/test/java/com/ai/ui/core/engine/playwright/PlaywrightProviderTest.java)
+[Testul existent al furnizorului](src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java)
 folosește o injecție de achiziție locală pachetului pentru succes, RuntimeException,
 Error și eșecuri de curățare, fără pornirea browserului. Închiderea normală păstrează
 primul eșec și continuă eliberarea celorlalte resurse. Terminarea proceselor reale
@@ -141,11 +141,11 @@ Prima comandă rulează verificările native ale furnizorului și Core fără a 
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
-| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identificatorii, comentariile, jurnalele și mesajele aserțiunilor **TREBUIE să fie în engleză**.
 Documentația canonică este în engleză; traducerile README în română urmează
 [contractul edițiilor](../docs/governance/Readme_Editions.md). Aplică [politica pentru cod și documentație](../docs/governance/Code_And_Documentation_Policy.md)
-și păstrează [fixture-uri relevante ale scanerului](../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java).
+și păstrează [fixture-uri relevante ale scanerului](../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java).

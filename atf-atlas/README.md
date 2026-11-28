@@ -53,7 +53,7 @@ cererea, operația, valoarea sau artefactul și rezultatul observat. Leagă impl
 de verificările pozitive și negative relevante, suită și limita rămasă.
 
 De exemplu,
-[regresia existentă a executorului de cereri](../atf-tests/src/test/java/com/ai/atf/core/support/base/ApiCoreExecutionArchitectureContractTest.java)
+[regresia existentă a executorului de cereri](../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java)
 descrie un răspuns limitat de frecvență, întârzierea înregistrată, o reîncercare și
 răspunsul final observat, păstrat neschimbat. Explică acest contract și criteriul
 său de verificare separat de o săgeată de dependență Core. Citirea testului nu
@@ -159,7 +159,7 @@ Rulează dintr-o copie izolată a reactorului, conform ghidului [Dezvoltare](../
 <summary>Rulează comenzile: Verificare</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>

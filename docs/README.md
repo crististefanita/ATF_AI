@@ -44,3 +44,5 @@ limitele originale ale execuției.
 - README-urile modulelor descriu utilizarea și verificarea; ghidurile pachetelor explică responsabilitățile locale.
 - [Atlasul](../atf-atlas/README.md) separat leagă capabilitățile de sursele și testele existente și de limitele dovezilor.
 - Trimite către acești responsabili în loc să copiezi contractele într-un alt ghid.
+
+Vezi [responsabilitatea testelor și migrarea pachetelor](Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.

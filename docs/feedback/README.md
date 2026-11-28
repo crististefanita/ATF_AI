@@ -16,7 +16,7 @@ Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framew
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-003 | Simplificarea pachetelor și mutarea verificărilor bibliotecilor la proprietar | Arhitectura modulelor | 93 | 84 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-003) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

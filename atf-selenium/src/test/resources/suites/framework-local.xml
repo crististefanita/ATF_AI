@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="atf-selenium local" verbose="1" parallel="none">
+    <test name="atf-selenium local">
+        <classes>
+            <class name="com.ui.engine.selenium.SeleniumObservationContractTest"/>
+            <class name="com.ui.engine.selenium.SeleniumProviderTest"/>
+            <class name="com.ui.engine.selenium.network.SeleniumNetworkObservationTest"/>
+            <class name="com.atf.ui.component.engine.SeleniumEngineInternalContractTest"/>
+        </classes>
+    </test>
+</suite>

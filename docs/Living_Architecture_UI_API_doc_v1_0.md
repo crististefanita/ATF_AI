@@ -57,9 +57,9 @@ rădăcina `com.ai` între module; un prefix comun nu permite o dependență inv
 | Modul Maven | Sursă gestionată | Contract principal pentru consumator |
 |---|---|---|
 | [atf-core](../atf-core/README.md) | Configurare comună, contracte UI și raportare neutră | UIEngine, ConfigManager, StepLogger, ReportingBackend |
-| [atf-api](../atf-api/README.md) | com.ai.api.core: execuție HTTP, aserțiuni și ciclu de viață API | ApiClient, ApiActions, BaseTestAPI |
-| [atf-playwright](../atf-playwright/README.md) | com.ai.ui.core.engine.playwright | UiEngineProvider Playwright |
-| [atf-selenium](../atf-selenium/README.md) | com.ai.ui.core.engine.selenium | UiEngineProvider Selenium |
+| [atf-api](../atf-api/README.md) | com.api: execuție HTTP, aserțiuni și ciclu de viață API | ApiClient, ApiActions, BaseTestAPI |
+| [atf-playwright](../atf-playwright/README.md) | com.ui.engine.playwright | UiEngineProvider Playwright |
+| [atf-selenium](../atf-selenium/README.md) | com.ui.engine.selenium | UiEngineProvider Selenium |
 | [atf-reporting](../atf-reporting/README.md) | Adaptoare Extent, ciclu de viață și generatoare agregate | ReportingBackend și operații ReportLogger |
 | [atf-governance](../atf-governance/README.md) | Main: reguli și helpere; test: verificări de guvernanță adnotate | Constatări despre surse/documentație și indicii de reparare |
 | [atf-tests](../atf-tests/README.md) | Main: helpere de framework/produs; test: verificări adnotate | Componente existente și scenarii explicite de aplicație |
@@ -67,10 +67,7 @@ rădăcina `com.ai` între module; un prefix comun nu permite o dependență inv
 Șapte module Maven separă contractele comune Core, execuția REST, adaptoarele de browser, raportarea, guvernanța și verificările existente. Bibliotecile de execuție depind de Core. Helperele de verificare se compilează din main; clasele TestNG sunt executate din test. [Atlasul exclusiv documentar](../atf-atlas/README.md) este o
 hartă de revizuire/responsabilități în afara reactorului Maven; nu oferă execuție Java sau furnizori.
 
-Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Clasele adnotate de componentă și aplicație rămân în src/test/java. UIActions și WaitUtils generice păstrează
-pachetele existente în Core pentru compatibilitate. Clasele SDK concrete ale browserelor
-rămân în adaptorul responsabil. Consumatorul selectează bibliotecile necesare;
-nu consumă atf-tests ca API de producție.
+Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Fiecare bibliotecă deține testele sale de componentă și fixture-urile private în src/test/java. Modulul aplicației păstrează testele aplicației și integrarea explicită între furnizori. UIActions și WaitUtils generice aparțin Core; clasele SDK concrete ale browserelor rămân în adaptorul lor. Consumatorul selectează bibliotecile runtime, fără a consuma suportul aplicației ca API de framework.
 
 <a id="configuration"></a>
 <a id="2-centralized-configuration"></a>
@@ -80,7 +77,7 @@ nu consumă atf-tests ca API de producție.
 <a id="loading-and-precedence"></a>
 ### Încărcare și precedență
 
-[ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java)
+[ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java)
 încarcă `framework.properties` din classpath sau un fișier explicit selectat prin
 `-Dframework.properties=...`. Sursa împachetată responsabilă este
 `atf-core/src/main/resources/framework.properties`. Încărcarea la execuție nu caută
@@ -172,22 +169,21 @@ Core poate executa fără o implementare a raportării. Instalarea atf-reporting
 
 ```mermaid
 flowchart LR
-    PW["atf-playwright"] --> Core["atf-core"]
+    API["atf-api"] --> Core["atf-core"]
+    PW["atf-playwright"] --> Core
     SE["atf-selenium"] --> Core
     Reporting["atf-reporting"] --> Core
-    Tests["atf-tests: domeniu de test"] --> PW
-    Tests --> SE
-    Tests --> Reporting
-    Tests --> Core
+    Tests["atf-tests"] --> Core
+    Tests --> API
+    Tests -. test .-> PW
+    Tests -. test .-> SE
+    Tests -. test .-> Reporting
 ```
 
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile înseamnă dependență, nu ordine de execuție. Core nu încarcă direct o clasă
-a unui furnizor de browser sau raportare. Descriptorii serviciilor Java aparțin
-furnizorilor. atf-tests verifică compoziția; nu este o dependență a unei biblioteci.
-Atlasul documentar lipsește intenționat din acest graf de execuție.
+Săgețile continue arată dependențe de compilare selectate; cele punctate, marcate test, arată adaptoarele folosite la verificare. Core rămâne independent de furnizori, iar descriptorii serviciilor aparțin adaptoarelor. atf-tests nu este dependența unei biblioteci; guvernanța și Atlasul documentar rămân în afara acestui graf runtime.
 
 </details>
 
@@ -218,18 +214,18 @@ rezultatului nativ din [publicarea rapoartelor](../artifacts/reports/README.md).
 
 | ID | Intenție arhivată / decizie curentă | Implementare | Verificări existente | Stare | Limitele dovezii |
 |---|---|---|---|---|---|
-| LD-01 | Secțiunea 3, Config: un singur responsabil al configurației; acces tipizat obligatoriu/opțional. | [ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java) | [Încărcarea configurației](../atf-tests/src/test/java/com/ai/atf/core/support/config/ConfigManagerFileContractTest.java) | MAINTAINED | Precedența și validarea aparțin sursei; acreditările apelantului și disponibilitatea mediului rămân separate. |
-| LD-02 | Secțiunea 3: aplicația folosește UIActions; motoarele furnizorilor dețin capabilități, nu decizii de afaceri. | [UIActions](../atf-core/src/main/java/com/ai/ui/support/actions/UIActions.java) | [Delegarea motorului](../atf-tests/src/test/java/com/ai/atf/ui/component/UiEngineDelegationContractTest.java) | MAINTAINED | Testele tehnice ale motorului pot apela direct interfața; scenariile aplicației nu se pot ramifica după SDK-ul furnizorului. |
-| LD-03 | Secțiunea 3: Selenium folosește așteptări prin fațadă; Playwright oferă așteptare automată nativă. | [UiActionWait](../atf-core/src/main/java/com/ai/ui/support/actions/UiActionWait.java) | [Paritatea acțiunilor și intrărilor](../atf-tests/src/test/java/com/ai/atf/ui/component/UiEngineActionParityContractTest.java) | MAINTAINED | Ambele căi de așteptare au contracte de componentă; browserul și produsul necesită execuție separată. |
-| LD-04 | Secțiunea 3, așteptări: WaitUtils observă condiții delimitate și nu emite independent FAIL. | [WaitUtils](../atf-core/src/main/java/com/ai/ui/support/wait/WaitUtils.java) | [Regresii ale așteptărilor delimitate](../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java) | MAINTAINED | WaitUtils nu emite FAIL; acțiunea/validarea deține verdictul. Expirarea interogării repetate nu este succes. |
-| LD-05 | Secțiunea 3: validările compară valori reale independente cu condiții de afaceri așteptate, în pași Validate expliciți. | [Validarea înregistrării](../atf-tests/src/main/java/com/ai/ui/support/validation/RegistrationValidation.java) și [validarea profilului](../atf-tests/src/main/java/com/ai/ui/support/validation/ProfileAccountValidation.java) | [Contractele validării înregistrării](../atf-tests/src/test/java/com/ai/atf/ui/component/RegistrationValidationContractTest.java) | MAINTAINED | Detaliile așteptat/observat și un verdict final explică aserțiunea; finalizarea acțiunii nu stabilește singură succesul de afaceri. |
-| LD-06 | Secțiunea 4, detalii și excepții: ascultătorul deține ciclul testului și păstrează eșecul real din afara unui pas de acțiune. | [Ascultător raportare](../atf-reporting/src/main/java/com/ai/core/reporting/listener/ReportingTestListener.java) și [BaseTestUI](../atf-core/src/main/java/com/ai/ui/core/runtime/BaseTestUI.java) | [Eșecurile ascultătorului](../atf-tests/src/test/java/com/ai/atf/core/reporting/lifecycle/TestListenerFailureContractTest.java) | MAINTAINED | Inițializarea/închiderea clasei sunt dovezi de configurație, nu teste de produs; păstrați domeniul original al eșecului. |
-| LD-07 | Secțiunile 3.5 și 4: detaliile cer un pas activ, un verdict final și suport pentru adâncime imbricată. | [StepLogger](../atf-core/src/main/java/com/ai/core/reporting/StepLogger.java) și [StepScope](../atf-core/src/main/java/com/ai/core/reporting/step/StepScope.java) | [Regresiile ciclului pașilor](../atf-tests/src/test/java/com/ai/atf/core/reporting/regression/StepLoggerContractTest.java) | MAINTAINED | Acțiunile imbricate trebuie să revină în domeniul validării; închiderea unui domeniu nefinalizat nu este PASS implicit. |
-| LD-08 | Secțiunea 4: o urmă a pasului eșuat și atașamente de eșec la nivel de test, deținute de ascultător. | [Gestionarul capturilor UI](../atf-core/src/main/java/com/ai/ui/core/reporting/UiScreenshotFailureHandler.java) și [registrul atașamentelor de eșec](../atf-core/src/main/java/com/ai/core/reporting/attachment/FailureAttachmentRegistry.java) | [Contractele atașamentelor de eșec](../atf-tests/src/test/java/com/ai/atf/core/reporting/attachment/FailureAttachmentRegistryTest.java) | MAINTAINED | Captura configurată a stării finale este distinctă de captura la eșec; lipsa atașamentelor nu transformă eșecul în succes. |
-| LD-09 | Secțiunea 4: fațadă neutră pentru dovezi; Reporting deține adaptoarele și ciclul de viață. | [ReportingManager](../atf-core/src/main/java/com/ai/core/reporting/ReportingManager.java) și [Backend implicit](../atf-reporting/src/main/java/com/ai/core/reporting/DefaultReportingBackend.java) | [Contractele gestionarului raportării](../atf-tests/src/test/java/com/ai/atf/core/reporting/regression/ReportingManagerSessionContractTest.java) | MAINTAINED | Absența backend-ului, configurația invalidă și diagnosticele adaptorului rămân distincte; fără alternativă tacită universală. |
-| LD-10 | Secțiunea 5: date unice din fabrici, independență de ordinea metodelor și ciclu explicit al fixture-ului comun. | [UserDataFactory](../atf-tests/src/main/java/com/ai/ui/support/factory/UserDataFactory.java) și [Componentă profil](../atf-tests/src/main/java/com/ai/ui/support/component/ProfileAccountComponent.java) | [Contractele trimiterii înregistrării](../atf-tests/src/test/java/com/ai/atf/ui/component/RegistrationSubmissionContractTest.java) | MAINTAINED | Contraexemplele cu date malformate rămân valide; fixture-urile cont/profil ale clasei doar citesc starea contului. |
-| LD-11 | Secțiunea 5, date de test: curățarea datelor create în aplicație rămâne obligatorie și trebuie să aibă propriul contract observabil. | [RegistrationService](../atf-tests/src/main/java/com/ai/ui/support/service/RegistrationService.java) și [Componentă profil](../atf-tests/src/main/java/com/ai/ui/support/component/ProfileAccountComponent.java) | [Contractele trimiterii înregistrării](../atf-tests/src/test/java/com/ai/atf/ui/component/RegistrationSubmissionContractTest.java) | PARTIAL | ACCOUNT_DELETION_NOT_IMPLEMENTED: demo-ul creează conturi fără ștergere; verificările trimiterii nu dovedesc curățarea. |
-| LD-12 | Secțiunile 4 și 5, independența motorului: selectează aceleași scenarii păstrate prin configurație pentru Playwright și Selenium. | [UIEngineRegistry](../atf-core/src/main/java/com/ai/ui/core/engine/UiEngineRegistry.java) | [Scenariile de înregistrare](../atf-tests/src/test/java/com/ai/atf/ui/RegistrationTests.java), [scenariile de cont](../atf-tests/src/test/java/com/ai/ui/tests/AccountAuthenticatedAreaTests.java) și [scenariile de profil](../atf-tests/src/test/java/com/ai/ui/tests/ProfileContactAddressMemoryTests.java) | MAINTAINED | SAME_RETAINED_SCENARIOS: ambele motoare selectează aceleași 16 metode; doar rezultatele native și observațiile dovedesc execuția. |
+| LD-01 | Secțiunea 3, Config: un singur responsabil al configurației; acces tipizat obligatoriu/opțional. | [ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java) | [Încărcarea configurației](../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java) | MAINTAINED | Precedența și validarea aparțin sursei; acreditările apelantului și disponibilitatea mediului rămân separate. |
+| LD-02 | Secțiunea 3: aplicația folosește UIActions; motoarele furnizorilor dețin capabilități, nu decizii de afaceri. | [UIActions](../atf-core/src/main/java/com/ui/support/actions/UIActions.java) | [Delegarea motorului](../atf-core/src/test/java/com/atf/ui/component/UiEngineDelegationContractTest.java) | MAINTAINED | Testele tehnice ale motorului pot apela direct interfața; scenariile aplicației nu se pot ramifica după SDK-ul furnizorului. |
+| LD-03 | Secțiunea 3: Selenium folosește așteptări prin fațadă; Playwright oferă așteptare automată nativă. | [UiActionWait](../atf-core/src/main/java/com/ui/support/actions/UiActionWait.java) | [Paritatea acțiunilor și intrărilor](../atf-tests/src/test/java/com/atf/ui/component/UiEngineActionParityContractTest.java) | MAINTAINED | Ambele căi de așteptare au contracte de componentă; browserul și produsul necesită execuție separată. |
+| LD-04 | Secțiunea 3, așteptări: WaitUtils observă condiții delimitate și nu emite independent FAIL. | [WaitUtils](../atf-core/src/main/java/com/ui/support/wait/WaitUtils.java) | [Regresii ale așteptărilor delimitate](../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java) | MAINTAINED | WaitUtils nu emite FAIL; acțiunea/validarea deține verdictul. Expirarea interogării repetate nu este succes. |
+| LD-05 | Secțiunea 3: validările compară valori reale independente cu condiții de afaceri așteptate, în pași Validate expliciți. | [Validarea înregistrării](../atf-tests/src/main/java/com/ui/support/validation/RegistrationValidation.java) și [validarea profilului](../atf-tests/src/main/java/com/ui/support/validation/ProfileAccountValidation.java) | [Contractele validării înregistrării](../atf-tests/src/test/java/com/atf/ui/component/RegistrationValidationContractTest.java) | MAINTAINED | Detaliile așteptat/observat și un verdict final explică aserțiunea; finalizarea acțiunii nu stabilește singură succesul de afaceri. |
+| LD-06 | Secțiunea 4, detalii și excepții: ascultătorul deține ciclul testului și păstrează eșecul real din afara unui pas de acțiune. | [Ascultător raportare](../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java) și [BaseTestUI](../atf-core/src/main/java/com/ui/runtime/BaseTestUI.java) | [Eșecurile ascultătorului](../atf-reporting/src/test/java/com/atf/reporting/lifecycle/TestListenerFailureContractTest.java) | MAINTAINED | Inițializarea/închiderea clasei sunt dovezi de configurație, nu teste de produs; păstrați domeniul original al eșecului. |
+| LD-07 | Secțiunile 3.5 și 4: detaliile cer un pas activ, un verdict final și suport pentru adâncime imbricată. | [StepLogger](../atf-core/src/main/java/com/reporting/StepLogger.java) și [StepScope](../atf-core/src/main/java/com/reporting/step/StepScope.java) | [Regresiile ciclului pașilor](../atf-core/src/test/java/com/atf/reporting/regression/StepLoggerContractTest.java) | MAINTAINED | Acțiunile imbricate trebuie să revină în domeniul validării; închiderea unui domeniu nefinalizat nu este PASS implicit. |
+| LD-08 | Secțiunea 4: o urmă a pasului eșuat și atașamente de eșec la nivel de test, deținute de ascultător. | [Gestionarul capturilor UI](../atf-core/src/main/java/com/ui/reporting/UiScreenshotFailureHandler.java) și [registrul atașamentelor de eșec](../atf-core/src/main/java/com/reporting/attachment/FailureAttachmentRegistry.java) | [Contractele atașamentelor de eșec](../atf-reporting/src/test/java/com/atf/reporting/attachment/FailureAttachmentRegistryTest.java) | MAINTAINED | Captura configurată a stării finale este distinctă de captura la eșec; lipsa atașamentelor nu transformă eșecul în succes. |
+| LD-09 | Secțiunea 4: fațadă neutră pentru dovezi; Reporting deține adaptoarele și ciclul de viață. | [ReportingManager](../atf-core/src/main/java/com/reporting/ReportingManager.java) și [Backend implicit](../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java) | [Contractele gestionarului raportării](../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java) | MAINTAINED | Absența backend-ului, configurația invalidă și diagnosticele adaptorului rămân distincte; fără alternativă tacită universală. |
+| LD-10 | Secțiunea 5: date unice din fabrici, independență de ordinea metodelor și ciclu explicit al fixture-ului comun. | [UserDataFactory](../atf-tests/src/main/java/com/ui/support/factory/UserDataFactory.java) și [Componentă profil](../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) | [Contractele trimiterii înregistrării](../atf-tests/src/test/java/com/atf/ui/component/RegistrationSubmissionContractTest.java) | MAINTAINED | Contraexemplele cu date malformate rămân valide; fixture-urile cont/profil ale clasei doar citesc starea contului. |
+| LD-11 | Secțiunea 5, date de test: curățarea datelor create în aplicație rămâne obligatorie și trebuie să aibă propriul contract observabil. | [RegistrationService](../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) și [Componentă profil](../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) | [Contractele trimiterii înregistrării](../atf-tests/src/test/java/com/atf/ui/component/RegistrationSubmissionContractTest.java) | PARTIAL | ACCOUNT_DELETION_NOT_IMPLEMENTED: demo-ul creează conturi fără ștergere; verificările trimiterii nu dovedesc curățarea. |
+| LD-12 | Secțiunile 4 și 5, independența motorului: selectează aceleași scenarii păstrate prin configurație pentru Playwright și Selenium. | [UIEngineRegistry](../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) | [Scenariile de înregistrare](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java), [scenariile de cont](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) și [scenariile de profil](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | MAINTAINED | SAME_RETAINED_SCENARIOS: ambele motoare selectează aceleași 16 metode; doar rezultatele native și observațiile dovedesc execuția. |
 
 Pentru fiecare scenariu UI selectat, pasul acțiunii consemnează intenția, locatorul
 și intrarea raportabilă; valorile etichetate ca parolă/secret sunt reprezentate prin
@@ -245,7 +241,7 @@ neașteptat de browser, acțiune, aserțiune sau configurație își păstrează
 real eșuat sau omis; consemnarea metadatelor contractului nu îl poate certifica.
 
 Responsabilul guvernanței principiilor living
-[LivingPrinciplesGovernanceTest](../atf-governance/src/test/java/com/ai/atf/governance/LivingPrinciplesGovernanceTest.java)
+[LivingPrinciplesGovernanceTest](../atf-governance/src/test/java/com/atf/governance/LivingPrinciplesGovernanceTest.java)
 verifică cele douăsprezece ID-uri, căile reale către surse/verificări și stările
 delimitate. Principiile absente sau duplicate și promovarea lacunei declarate de
 curățare sunt eșecuri de diagnostic. Aceste controale structurale nu stabilesc
@@ -386,10 +382,7 @@ promisiune mai puternică decât oferă sursa.
 <a id="global-and-module-constraints"></a>
 ### Restricții globale și de modul
 
-Bibliotecile de producție necesită dependențele lor de execuție. Lombok la compilare
-și dublurile/verificările destinate testelor au domenii distincte intenționate.
-atf-tests depinde de biblioteci în domeniul de test; interdicția arhivată asupra
-tuturor dependențelor de test și modulelor Maven separate nu se aplică.
+Bibliotecile de producție declară dependențele runtime. atf-tests folosește Core/API la compilare și adaptoarele browser/raportare în scop test. Fixture-urile Core partajate folosesc clasificatorul tests numai în scop test; Mockito rămâne tot în scop test. Fiecare suită proprie selectează clasele sale existente.
 
 Păstrează contractele publice mici, evită suprascrieri accidentale ale metodelor de
 ciclu de viață/monitor ale Object și explicitează responsabilitățile. Guvernanța surselor
@@ -679,7 +672,7 @@ endpoint-urilor, iar o dublură locală nu demonstrează acceptanța serviciului
 <a id="test-data-authentication-and-negative-fixtures"></a>
 ### Date de test, autentificare și fixture-uri negative
 
-Datele reutilizabile de fixture aparțin `atf-tests/src/main/resources/tests/testdata`
+Datele reutilizabile de fixture ale produsului aparțin `atf-tests/src/main/resources/tests/testdata`
 și fabricilor/constructorilor lor. DataGenerator existent deține valorile unice ale
 aplicației. JSON este formatul păstrat pentru exemplele comune de produs; testele
 unitare pot folosi dubluri în memorie, iar testele negative pot cere date literale
@@ -716,9 +709,7 @@ dovezile matricei browser/CDP. Fixture-urile locale nu stabilesc acceptanța apl
 
 Artefactele menținute obligatorii includ POM-urile părinte/module, README-urile
 modulelor, framework.properties Core, sursele bibliotecilor, resursele/suitele de
-test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii
-și descriptorii serviciilor. atf-tests ține sursele de verificare și nu oferă un API
-de framework pentru producție. Consumul curent înlocuiește coordonata monolitică
+test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii și descriptorii serviciilor, fără fixture-uri private de verificare. Clasificatorul tests din Core sprijină verificarea modulelor. atf-tests împachetează helperele aplicației și execută verificările păstrate ale aplicației/integrării furnizorilor. Consumul curent înlocuiește coordonata monolitică
 istorică descrisă în [migrarea consumatorului](../README.md#consumer-migration).
 
 <details>
@@ -764,14 +755,14 @@ propuse nu devin capabilități implementate de execuție numai fiindcă apar î
 
 | Contract | Responsabilul sursei | Responsabilul verificării existente |
 |---|---|---|
-| Configurație Core și suprascrieri | [ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java) | [Regresia configurației](../atf-tests/src/test/java/com/ai/atf/core/support/config/ConfigManagerFileContractTest.java) |
-| Selecție neutră a furnizorului de browser | [UiEngineRegistry](../atf-core/src/main/java/com/ai/ui/core/engine/UiEngineRegistry.java) | [Testele registrului Core](../atf-core/src/test/java/com/ai/ui/core/engine/UiEngineRegistryTest.java) și testele native ale adaptoarelor |
-| Rezolvarea ferestrei/zoomului | [UIWindowSizeResolver](../atf-core/src/main/java/com/ai/ui/core/engine/window/UIWindowSizeResolver.java) | [Zona contractelor UI](../atf-tests/src/test/java/com/ai/atf/ui/component) |
-| Așteptări și verdicte de acțiune | [UiActionWait](../atf-core/src/main/java/com/ai/ui/support/actions/UiActionWait.java) și [WaitUtils](../atf-core/src/main/java/com/ai/ui/support/wait/WaitUtils.java) | [Regresiile așteptărilor](../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java) |
-| Ciclul pașilor | [StepLogger](../atf-core/src/main/java/com/ai/core/reporting/StepLogger.java) și [StepScope](../atf-core/src/main/java/com/ai/core/reporting/step/StepScope.java) | [Regresiile raportării](../atf-tests/src/test/java/com/ai/atf/core/reporting) |
-| Raportarea apelurilor API | [ApiActions](../atf-api/src/main/java/com/ai/api/core/client/ApiActions.java) și [ApiExecutionReporter](../atf-api/src/main/java/com/ai/api/core/client/ApiExecutionReporter.java) | [Zona regresiilor API](../atf-tests/src/test/java/com/ai/atf/api) |
-| Raportare și atașamente | [ReportingTestListener](../atf-reporting/src/main/java/com/ai/core/reporting/listener/ReportingTestListener.java) și [gestionarul capturilor UI](../atf-core/src/main/java/com/ai/ui/core/reporting/UiScreenshotFailureHandler.java) | [Responsabilitățile testelor de raportare](../atf-tests/src/test/java/com/ai/atf/core/reporting/README.md) |
-| Guvernanța dependențelor/documentației | [Testele existente de guvernanță](../atf-governance/src/test/java/com/ai/atf/governance) | [Responsabilul guvernanței](../atf-governance/README.md) |
+| Configurație Core și suprascrieri | [ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java) | [Regresia configurației](../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java) |
+| Selecție neutră a furnizorului de browser | [UiEngineRegistry](../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) | [Testele registrului Core](../atf-core/src/test/java/com/ui/engine/UiEngineRegistryTest.java) și testele native ale adaptoarelor |
+| Rezolvarea ferestrei/zoomului | [UIWindowSizeResolver](../atf-core/src/main/java/com/ui/engine/window/UIWindowSizeResolver.java) | [Zona contractelor UI](../atf-tests/src/test/java/com/atf/ui/component) |
+| Așteptări și verdicte de acțiune | [UiActionWait](../atf-core/src/main/java/com/ui/support/actions/UiActionWait.java) și [WaitUtils](../atf-core/src/main/java/com/ui/support/wait/WaitUtils.java) | [Regresiile așteptărilor](../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java) |
+| Ciclul pașilor | [StepLogger](../atf-core/src/main/java/com/reporting/StepLogger.java) și [StepScope](../atf-core/src/main/java/com/reporting/step/StepScope.java) | [Regresiile raportării](../atf-reporting/src/test/java/com/atf/reporting) |
+| Raportarea apelurilor API | [ApiActions](../atf-api/src/main/java/com/api/client/ApiActions.java) și [ApiExecutionReporter](../atf-api/src/main/java/com/api/client/ApiExecutionReporter.java) | [Zona regresiilor API](../atf-api/src/test/java/com/atf/support/base) |
+| Raportare și atașamente | [ReportingTestListener](../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java) și [gestionarul capturilor UI](../atf-core/src/main/java/com/ui/reporting/UiScreenshotFailureHandler.java) | [Responsabilitățile testelor de raportare](../atf-reporting/src/test/java/com/atf/reporting/README.md) |
+| Guvernanța dependențelor/documentației | [Testele existente de guvernanță](../atf-governance/src/test/java/com/atf/governance) | [Responsabilul guvernanței](../atf-governance/README.md) |
 
 Harta identifică locațiile implementării și ale regresiilor păstrate. Nu afirmă
 că fiecare regulă a fost executată în fiecare mediu. Păstrează acceptanța deschisă,

@@ -143,8 +143,8 @@ descrie implementarea și aserțiunea efective.
   eliminat, dar starea interacțiunilor rămâne. Identitatea excepției originale
   este verificată independent. Referința inițială combinată păstrează 25 de cazuri,
   cu 7 trecute și 18 eșuate, pentru ciclul de viață și configurație.
-- Corecție: [BaseTestUI](../../atf-core/src/main/java/com/ai/ui/core/runtime/BaseTestUI.java)
-  curăță starea interacțiunilor în finally. [Contractul existent](../../atf-tests/src/test/java/com/ai/atf/core/support/base/BaseTestUIContractTest.java)
+- Corecție: [BaseTestUI](../../atf-core/src/main/java/com/ui/runtime/BaseTestUI.java)
+  curăță starea interacțiunilor în finally. [Contractul existent](../../atf-core/src/test/java/com/atf/support/base/BaseTestUIContractTest.java)
   verifică identitatea exactă a erorii, eliminarea motorului, starea curățată și
   repetarea închiderii fără un al doilea apel quit.
 - Dovezi curente: reactoarele complete implicite EN/RO au trecut fiecare 740/740, inclusiv 703 de cazuri atf-tests și 315 de guvernanță per ediție. Selecția focalizată a trecut 69/69; Node a trecut 203/203 per ediție. Verificarea documentelor pereche și revizia vizuală desktop au trecut.

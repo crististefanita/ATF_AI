@@ -13,50 +13,52 @@ flowchart LR
     SE["atf-selenium"] --> Core
     Reporting["atf-reporting"] --> Core
     Tests["atf-tests"] --> API
-    Tests --> PW
-    Tests --> SE
-    Tests --> Reporting
-    Tests --> Governance["atf-governance"]
-    Governance -. auditează .-> Core
+    Tests --> Core
+    Tests -. test .-> PW
+    Tests -. test .-> SE
+    Tests -. test .-> Reporting
+    Governance["atf-governance"] -. inspectează .-> Core
 ```
 
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată dependențe de compilare selectate; cele punctate arată inspecția sursei. Guvernanța are dependențe de test spre cele cinci biblioteci de execuție pentru descoperirea SPI și compilarea exemplelor. Core nu depinde de implementările API, browser sau raportare.
+Săgețile continue arată dependențe de compilare selectate. Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
+
+Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
 
 </details>
 
 | Modul | Responsabilitatea surselor |
 |---|---|
-| [atf-core](../atf-core/README.md) | com.ai.core.support, com.ai.core.reporting neutru, com.ai.ui.core neutru și UIActions |
-| [atf-api](../atf-api/README.md) | com.ai.api.core: execuție REST Assured, ciclu de viață API și contractele răspunsului |
-| [atf-playwright](../atf-playwright/README.md) | com.ai.ui.core.engine.playwright |
-| [atf-selenium](../atf-selenium/README.md) | com.ai.ui.core.engine.selenium |
+| [atf-core](../atf-core/README.md) | com.support, com.reporting neutru, com.ui neutru și UIActions |
+| [atf-api](../atf-api/README.md) | com.api: execuție REST Assured, ciclu de viață API și contractele răspunsului |
+| [atf-playwright](../atf-playwright/README.md) | com.ui.engine.playwright |
+| [atf-selenium](../atf-selenium/README.md) | com.ui.engine.selenium |
 | [atf-reporting](../atf-reporting/README.md) | Furnizori de raportare, adaptoare, ascultători, publicarea atașamentelor, audit de execuție și generatoare agregate |
 | [atf-governance](../atf-governance/README.md) | Reguli/helpere în main; teste de guvernanță adnotate și inventarul metodelor în test |
-| [atf-tests](../atf-tests/README.md) | Main: helpere de framework/produs; test: clase existente adnotate de componentă și aplicație |
+| [atf-tests](../atf-tests/README.md) | Main: helpere de produs; test: aplicație și integrare între furnizori |
 
-Pachetele își păstrează numele Java între module. Responsabilitățile modulelor,
-declarațiile dependențelor și importurile definesc împreună limitele.
+Pachetele elimină segmentele ai/core. Numele simple publice rămân, iar numele
+complet calificate se schimbă. Proprietarii, scopurile și importurile definesc limitele.
 
 <a id="provider-composition"></a>
 ## Compoziția furnizorilor
 
-[UIEngine](../atf-core/src/main/java/com/ai/ui/core/engine/UIEngine.java)
-este API-ul independent de browser. [UiEngineProvider](../atf-core/src/main/java/com/ai/ui/core/engine/UiEngineProvider.java)
+[UIEngine](../atf-core/src/main/java/com/ui/engine/UIEngine.java)
+este API-ul independent de browser. [UiEngineProvider](../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java)
 este descoperit prin Java ServiceLoader. Setarea `ui.engine` selectează un furnizor
 disponibil; JAR-ul adaptorului oferă implementarea și înregistrarea serviciului.
 Tipurile SDK-ului de browser rămân în modulul adaptorului responsabil.
 
 Core gestionează și ReportLogger, TestStatus, StepLogger și
-[SPI-ul ReportingBackend](../atf-core/src/main/java/com/ai/core/reporting/spi/ReportingBackend.java).
+[SPI-ul ReportingBackend](../atf-core/src/main/java/com/reporting/spi/ReportingBackend.java).
 Modulul de raportare oferă
-[DefaultReportingBackend](../atf-reporting/src/main/java/com/ai/core/reporting/DefaultReportingBackend.java)
+[DefaultReportingBackend](../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java)
 prin ServiceLoader. Fațada de compatibilitate
-[TestListener](../atf-core/src/main/java/com/ai/core/reporting/listener/TestListener.java)
+[TestListener](../atf-core/src/main/java/com/reporting/listener/TestListener.java)
 din Core transmite evenimentele TestNG către
-[ReportingTestListener](../atf-reporting/src/main/java/com/ai/core/reporting/listener/ReportingTestListener.java)
+[ReportingTestListener](../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java)
 concret al implementării. Integrarea Extent aparține atf-reporting;
 clasele de bază Core nu declară un ascultător de raportare al unui furnizor.
 
@@ -108,7 +110,7 @@ exclusiv API folosește infrastructura API Core fără o sesiune de browser.
 <a id="configuration-and-resources"></a>
 ## Configurație și resurse
 
-[ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java)
+[ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java)
 încarcă valorile implicite Core din classpath sau un fișier selectat explicit.
 Proprietățile JVM suprascriu setări individuale. Consumatorii trebuie să rezolve
 resursele împachetate din classpath; locațiile surselor servesc guvernanței dezvoltării.
@@ -120,14 +122,14 @@ fără să presupună că directorul curent al procesului conține un singur arb
 <a id="observable-product-evidence"></a>
 ## Dovezi observabile ale produsului
 
-[Verificările dovezilor de factură](../atf-tests/src/test/java/com/ai/atf/ui/component/InvoiceEvidenceContractTest.java)
+[Verificările dovezilor de factură](../atf-tests/src/test/java/com/atf/ui/component/InvoiceEvidenceContractTest.java)
 protejează rândul exact al clientului observat în lista facturilor. Deschiderea
 detaliilor cu un ID din răspunsul de creare necesită în continuare observarea
 rândului corespunzător. Dovada stării admin consemnează selecția persistată după
 redeschiderea paginii de editare și rândul comenzii corespunzătoare. Valoarea
 persistată și eticheta sa vizibilă rămân observații separate.
 
-[Verificările trimiterii înregistrării](../atf-tests/src/test/java/com/ai/atf/ui/component/RegistrationSubmissionContractTest.java)
+[Verificările trimiterii înregistrării](../atf-tests/src/test/java/com/atf/ui/component/RegistrationSubmissionContractTest.java)
 protejează o singură trimitere a unei singure identități. Apelanții validează
 rezultatul observat; o eroare de formular nu declanșează implicit un client înlocuitor.
 
@@ -143,3 +145,5 @@ Execuția obișnuită nu necesită rapoarte istorice sau fișiere de calibrare.
 [Testare](Testing.md) distinge rezultatele native, acceptanța aplicației și inspecția
 artefactelor. [Feedback-ul](feedback/README.md) consemnează verificările incomplete
 și corecțiile susținute de dovezi.
+
+Vezi [responsabilitatea testelor și migrarea pachetelor](Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.

@@ -12,15 +12,15 @@ Core oferă configurare, contracte și ciclu de viață UI, precum și raportare
 
 | Zonă | Punct de intrare și responsabilitate |
 |---|---|
-| Configurație | [ConfigManager](src/main/java/com/ai/core/support/config/ConfigManager.java), opțiuni tipizate și valori implicite din classpath |
-| Contracte UI | [UIEngine](src/main/java/com/ai/ui/core/engine/UIEngine.java), capabilități, locatori și valori de cerere/răspuns |
-| Compoziție UI | [UiEngineProvider](src/main/java/com/ai/ui/core/engine/UiEngineProvider.java), registru și fabrică |
-| Ciclu de viață UI | [BaseTestUI](src/main/java/com/ai/ui/core/runtime/BaseTestUI.java), sesiune și metadate de execuție |
-| Bibliotecă API | [BaseTestAPI](../atf-api/src/main/java/com/ai/api/core/BaseTestAPI.java), deținut de atf-api: execuție HTTP, reîncercări, interogare repetată și validare |
-| Contracte de raportare | [ReportLogger](src/main/java/com/ai/core/reporting/ReportLogger.java), TestStatus și [SPI ReportingBackend](src/main/java/com/ai/core/reporting/spi/ReportingBackend.java) |
-| Pași | [StepLogger](src/main/java/com/ai/core/reporting/StepLogger.java), domenii de pas, ieșire în consolă și delegare neutră către rapoarte |
+| Configurație | [ConfigManager](src/main/java/com/support/config/ConfigManager.java), opțiuni tipizate și valori implicite din classpath |
+| Contracte UI | [UIEngine](src/main/java/com/ui/engine/UIEngine.java), capabilități, locatori și valori de cerere/răspuns |
+| Compoziție UI | [UiEngineProvider](src/main/java/com/ui/engine/UiEngineProvider.java), registru și fabrică |
+| Ciclu de viață UI | [BaseTestUI](src/main/java/com/ui/runtime/BaseTestUI.java), sesiune și metadate de execuție |
+| Bibliotecă API | [BaseTestAPI](../atf-api/src/main/java/com/api/BaseTestAPI.java), deținut de atf-api: execuție HTTP, reîncercări, interogare repetată și validare |
+| Contracte de raportare | [ReportLogger](src/main/java/com/reporting/ReportLogger.java), TestStatus și [SPI ReportingBackend](src/main/java/com/reporting/spi/ReportingBackend.java) |
+| Pași | [StepLogger](src/main/java/com/reporting/StepLogger.java), domenii de pas, ieșire în consolă și delegare neutră către rapoarte |
 
-[Suportul Core](src/main/java/com/ai/core/support/README.md) gestionează primitivele
+[Suportul Core](src/main/java/com/support/README.md) gestionează primitivele
 reutilizabile de configurație, metadate, YAML și HTML. UIActions rămâne neutru în
 Core; paginile produsului, serviciile, fluxurile și aserțiunile de afaceri aparțin
 [atf-tests](../atf-tests/README.md).
@@ -33,7 +33,7 @@ Core nu depinde de alt modul ATF.
 - Consumatorii adaugă un adaptor de browser pentru execuție UI și atf-reporting pentru publicare Extent.
 - Java ServiceLoader descoperă implementările UiEngineProvider și ReportingBackend.
 - Semnăturile publice Core rămân independente de tipurile SDK-urilor furnizorilor.
-- Fațada neutră de compatibilitate [TestListener](src/main/java/com/ai/core/reporting/listener/TestListener.java) transmite evenimentele de ciclu de viață către implementarea selectată.
+- Fațada neutră de compatibilitate [TestListener](src/main/java/com/reporting/listener/TestListener.java) transmite evenimentele de ciclu de viață către implementarea selectată.
 
 Consultă [Arhitectură](../docs/Architecture.md) pentru compoziția furnizorilor și
 secvența de execuție.
@@ -88,9 +88,9 @@ originală rămâne primară, iar eșecurile distincte de curățare rămân dov
 
 </details>
 
-[Contractele existente pentru opțiuni UI](../atf-tests/src/test/java/com/ai/atf/ui/component/UiEngineRuntimeOptionsContractTest.java),
-[așteptare](../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java)
-și [lifecycle-ul de bază](../atf-tests/src/test/java/com/ai/atf/core/support/base/BaseTestUIContractTest.java)
+[Contractele existente pentru opțiuni UI](src/test/java/com/atf/ui/component/UiEngineRuntimeOptionsContractTest.java),
+[așteptare](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
+și [lifecycle-ul de bază](src/test/java/com/atf/support/base/BaseTestUIContractTest.java)
 verifică aceste limite fără pornirea unui browser. Testele native ale furnizorilor
 injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 
@@ -104,9 +104,9 @@ injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 | Cere o condiție | Învelișul pentru condiție ridică aserțiunea apelantului când nu s-a observat o potrivire | Erorile furnizorului și operațiile blocante păstrează propria limită de eșec |
 | Rulează Core fără raportare | Căutarea opțională nu găsește un jurnal; cererea explicită a unui jurnal eșuează clar | Callback-urile numai pentru consolă nu creează un raport Extent |
 
-[Componentele de așteptare](../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java)
-compară valorile și numărul observațiilor. [Raportarea numai cu Core](src/test/java/com/ai/core/reporting/ConsoleOnlyReportingContractTest.java)
-și [descoperirea furnizorilor](src/test/java/com/ai/core/reporting/spi/ReportingBackendLoaderTest.java)
+[Componentele de așteptare](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
+compară valorile și numărul observațiilor. [Raportarea numai cu Core](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
+și [descoperirea furnizorilor](src/test/java/com/reporting/spi/ReportingBackendLoaderTest.java)
 separă lipsa furnizorului, un furnizor și ambiguitatea înainte de construire.
 Backend-ul este selectat la inițializarea clasei; modificarea classpath-ului nu îl
 înlocuiește dinamic.
@@ -120,11 +120,13 @@ Dintr-o copie izolată a reactorului:
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test
-mvn -B -ntp -pl atf-tests -am "-Dtest=ConfigManagerFileContractTest,BaseTestAPIContractTest,BaseTestUIContractTest,UiEngineRuntimeOptionsContractTest,WaitUtilsContractTest,StepLoggerContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp -pl atf-core -am "-Dtest=ConfigManagerFileContractTest,BaseTestUIContractTest,UiEngineRuntimeOptionsContractTest,WaitUtilsContractTest,StepLoggerContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
-Prima comandă rulează verificările native Core; a doua selectează regresiile
-între module. [Testare](../docs/Testing.md) descrie verificările complete locale,
+Prima comandă rulează selecția completă a Core; a doua focalizează regresiile
+Core existente. [Testare](../docs/Testing.md) descrie verificările complete locale,
 de browser și de raportare.
+
+Testele și fixture-urile comune aparțin rădăcinii test a Core. Clasificatorul tests este partajat numai în scop test; [responsabilitatea testelor](../docs/Module_Test_Ownership.md) explică selecțiile și limitele artefactelor.

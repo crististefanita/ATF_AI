@@ -26,14 +26,14 @@ Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implem
 
 | Zonă | Responsabil |
 |---|---|
-| Conversie către furnizori | [Adaptoare](src/main/java/com/ai/core/reporting/adapters/README.md) |
-| Evenimente TestNG și rezultate de execuție | [Ascultător](src/main/java/com/ai/core/reporting/listener/README.md) |
-| Publicarea combinată a cazurilor executate | [Raportare agregată](src/main/java/com/ai/core/reporting/aggregate/README.md) |
+| Conversie către furnizori | [Adaptoare](src/main/java/com/reporting/adapters/README.md) |
+| Evenimente TestNG și rezultate de execuție | [Ascultător](src/main/java/com/reporting/listener/README.md) |
+| Publicarea combinată a cazurilor executate | [Raportare agregată](src/main/java/com/reporting/aggregate/README.md) |
 | Artefacte de execuție | Registre de atașamente, capturi, audit și HTML pentru rapoarte |
 
-[DefaultReportingBackend](src/main/java/com/ai/core/reporting/DefaultReportingBackend.java) implementează SPI-ul Core ReportingBackend și este descoperit prin ServiceLoader.
+[DefaultReportingBackend](src/main/java/com/reporting/DefaultReportingBackend.java) implementează SPI-ul Core ReportingBackend și este descoperit prin ServiceLoader.
 
-- [ReportingTestListener](src/main/java/com/ai/core/reporting/listener/ReportingTestListener.java) este ascultătorul concret al ciclului de viață, accesat prin fațada de compatibilitate Core.
+- [ReportingTestListener](src/main/java/com/reporting/listener/ReportingTestListener.java) este ascultătorul concret al ciclului de viață, accesat prin fațada de compatibilitate Core.
 - Core gestionează contractele neutre ReportLogger/TestStatus/pași și nu include adnotarea ascultătorului unui furnizor.
 
 <a id="dependencies-and-configuration"></a>
@@ -64,8 +64,8 @@ planificare, pixelii unui browser real sau siguranța distribuirii imaginilor.
 Hook-urile de atașare la eșec își diagnostichează erorile și continuă distribuirea
 către handler-ele sănătoase în fixture-ul selectat. Hook-urile stării de succes
 apelează direct handler-ele; testele cu handler-e sănătoase nu demonstrează
-recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Core](../atf-core/src/main/java/com/ai/core/reporting/attachment/)
-și [contractele existente pentru capturi](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/FinalUiScreenshotContractTest.java).
+recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment/)
+și [contractele existente pentru capturi](src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java).
 
 ## Verificare
 
@@ -76,7 +76,7 @@ Dintr-o copie izolată a reactorului:
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-reporting.xml" test
+mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" test
 mvn -B -ntp -Paggregate test
 ```
 
@@ -86,3 +86,5 @@ Verificările native protejează integrarea modulului; regresiile între module 
 ciclul de viață și prezentarea. [Testare](../docs/Testing.md) definește și verificările
 agregate și acceptanța artefactelor în browsere reale. Inspectează rapoartele și
 atașamentele emise, împreună cu rezultatul testelor.
+
+Testele de backend și fixture-urile private aparțin acestui modul. Raportul Extent aggregate reprezintă selecția locală reporting; celelalte module își păstrează rezultatele native separate. Vezi [responsabilitatea testelor](../docs/Module_Test_Ownership.md).

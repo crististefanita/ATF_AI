@@ -37,6 +37,14 @@
       <artifactId>atf-reporting</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.ai</groupId>
+      <artifactId>atf-core</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <classifier>tests</classifier>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
   <properties>
     <atf.governance.suite>src/test/resources/suites/framework-governance.xml</atf.governance.suite>
@@ -47,7 +55,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <failIfNoTests>true</failIfNoTests>
+          <failIfNoTests>${surefire.failIfNoSpecifiedTests}</failIfNoTests>
           <suiteXmlFiles>
             <suiteXmlFile>${atf.governance.suite}</suiteXmlFile>
           </suiteXmlFiles>

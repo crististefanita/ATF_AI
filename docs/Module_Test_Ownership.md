@@ -1,0 +1,108 @@
+<a id="module-test-ownership-and-package-migration"></a>
+# Responsabilitatea testelor pe module și migrarea pachetelor
+
+<a id="responsibilities"></a>
+## Responsabilități
+
+Fiecare bibliotecă își verifică propriile contracte. Modulul aplicației păstrează
+helperele produsului, scenariile existente și verificările care compun intenționat
+furnizori. Guvernanța inspectează întregul reactor, fără a deține componente runtime.
+
+| Proprietar | Verificări și helpere existente |
+|---|---|
+| atf-core | Configurare, contracte comune UI/suport și fixture-uri de test partajate |
+| atf-api | Execuția cererilor, ciclul de viață API și contractele locale ale răspunsului |
+| atf-playwright | Contractele native ale furnizorului Playwright |
+| atf-selenium | Contractele native ale furnizorului Selenium și ale motorului intern |
+| atf-reporting | Componente de raportare, fixture-uri de eșec, randare în browser și helpere de agregare |
+| atf-governance | Arhitectură, documentație, disciplina surselor și controale negative |
+| atf-tests | Helpere API/UI ale produsului, teste existente ale aplicației și integrare între furnizori |
+
+```mermaid
+flowchart LR
+    Libraries["Contractele bibliotecilor"] --> Owned["Suite deținute de module"]
+    Application["Aplicație și integrare între furnizori"] --> Product["Selecții atf-tests"]
+    Governance["Guvernanța reactorului"] --> Sources["Toate sursele și documentele"]
+```
+
+<details>
+<summary>Legendă: responsabilitatea verificării și dovada</summary>
+
+Săgețile arată responsabilitatea verificării. Rezultatele locale unei biblioteci
+protejează contractele declarate; componentele produsului și verificările dintre
+furnizori au subiecte distincte. Scenariile existente ale aplicației rămân selecții opționale explicite.
+
+</details>
+
+<a id="source-and-artifact-boundaries"></a>
+## Limitele surselor și artefactelor
+
+Modulele runtime păstrează codul de producție în main și verificările private în
+test. Fixture-urile se mută împreună cu testele și rămân în afara JAR-urilor de
+producție. Modulul aplicației împachetează helperele produsului din main;
+testele adnotate rămân în test. Guvernanța împachetează regulile reutilizabile
+din main și testele lor din test.
+
+Core atașează clasificatorul tests la process-test-classes. Celelalte module
+consumă acest JAR numai cu tipul test-jar și scopul test; Mockito rămâne în
+scopul test. Astfel partajăm helperele pentru surse și observații fără o
+dependență înapoi spre guvernanță sau modulul aplicației.
+
+```mermaid
+flowchart LR
+    Core["JAR-ul de producție Core"] --> Consumer["Consumator runtime"]
+    Fixtures["Clasificatorul tests din Core"] -. scop test .-> Checks["Verificări deținute de module"]
+    Checks --> Results["Rezultate native originale"]
+```
+
+<details>
+<summary>Legendă: classpath pentru execuție și verificare</summary>
+
+Săgeata continuă de execuție reprezintă o dependență normală de bibliotecă.
+Săgeata punctată există numai la verificare. JAR-ul de test partajat conține
+atât clasele de test Core, cât și fixture-uri; suitele explicite ale proprietarilor
+împiedică executarea implicită a acelor clase dependente în alt modul.
+
+</details>
+
+<a id="selection-and-reporting"></a>
+## Selecție și raportare
+
+Fiecare modul declară o suită implicită explicită și propria proprietate pentru
+selectarea suitei. Subseturile API și reporting stau la proprietar; selecțiile
+browser rămân în reporting și modulul integrării aplicației. Construirea implicită
+din rădăcină rulează o singură dată selecțiile locale și păstrează rezultate pe module.
+
+Profilul aggregate aparține acum modulului reporting. Raportul său Extent acoperă
+selecția locală a modulului reporting. Nu reprezintă întregul reactor; rapoartele
+Surefire originale rămân dovada celorlalți proprietari. Vezi
+[rețetele de execuție](Testing_Commands.md) pentru selecțiile exacte.
+
+<a id="java-package-migration"></a>
+## Migrarea pachetelor Java
+
+| Spațiu de nume anterior | Spațiu de nume curent |
+|---|---|
+| com.ai.api.core | com.api |
+| com.ai.ui.core | com.ui |
+| com.ai.core.reporting | com.reporting |
+| com.ai.core.support | com.support |
+| com.ai.atf.core | com.atf |
+| com.ai.atf.governance | com.atf.governance |
+
+Elimină segmentele exacte ai/core din toate pachetele Java proprii, inclusiv
+cele de suport imbricate. Actualizează împreună importurile, numele reflective,
+descriptorii de servicii și selecțiile explicite. Numele simple publice și
+comportamentul rămân; numele complet calificate se schimbă, iar consumatorii trebuie recompilați.
+
+Coordonatele Maven rămân com.ai:artifact:1.0.0, iar cheile de configurare își
+păstrează contractele. Construiește și instalează Core/API din același checkpoint
+validat când actualizezi depozitul local al unui consumator extern.
+
+Inventarul revizuit fixează acum 585 de metode existente: toate cele 561 de
+metode fixate anterior, cu numele migrate, plus 24 de metode native existente.
+Este extinderea inventarului, fără funcționalități suplimentare de test sau execuție E2E.
+
+Rapoartele istorice își păstrează clasele și hash-urile capturate. Componentele
+de audit acceptă subiecte istorice sau curente coerente și resping identități
+amestecate; o înregistrare originală nu este rescrisă ca să semene cu o rulare nouă.

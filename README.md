@@ -18,7 +18,7 @@ Adaptoarele implementează contractul UI, iar raportarea este opțională. Teste
 | [atf-selenium](atf-selenium/README.md) | Implementarea contractului UI prin Selenium |
 | [atf-reporting](atf-reporting/README.md) | Adaptoare de raportare TestNG și publicare agregată |
 | [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente |
-| [atf-tests](atf-tests/README.md) | Helpere de framework/produs în main; verificări adnotate existente în test |
+| [atf-tests](atf-tests/README.md) | Suport și verificări ale aplicației; integrare între furnizori |
 
 ```mermaid
 flowchart LR
@@ -27,17 +27,19 @@ flowchart LR
     SE["atf-selenium"] --> Core
     Reporting["atf-reporting"] --> Core
     Tests["atf-tests"] --> API
-    Tests --> PW
-    Tests --> SE
-    Tests --> Reporting
-    Tests --> Governance["atf-governance"]
-    Governance -. auditează .-> Core
+    Tests --> Core
+    Tests -. test .-> PW
+    Tests -. test .-> SE
+    Tests -. test .-> Reporting
+    Governance["atf-governance"] -. inspectează .-> Core
 ```
 
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată dependențe de compilare selectate; cele punctate arată inspecția sursei. Guvernanța are și dependențe de test spre bibliotecile de execuție, omise aici. Core nu expune tipuri REST Assured, Playwright, Selenium sau din SDK-ul de raportare. [Atlas](atf-atlas/README.md) este exclusiv documentație, în afara Maven, și leagă sursele de teste și limitele dovezilor.
+Săgețile continue arată dependențe de compilare selectate. Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
+
+Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent. [Atlas](atf-atlas/README.md) rămâne exclusiv documentație, în afara reactorului.
 
 </details>
 
@@ -102,6 +104,9 @@ Selecția implicită rulează verificări native ale modulelor și regresiile ex
 [framework.properties](atf-core/src/main/resources/framework.properties) furnizează valorile implicite din classpath; proprietățile JVM le suprascriu individual. Proprietatea JVM `framework.properties` poate indica un fișier existent, deținut de consumator. Setează `ui.engine` și `reporting.engine`; [configurația Core](atf-core/README.md#configuration) enumeră opțiunile.
 
 Înlocuiește vechiul `com.ai:test-framework` cu `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` pentru REST, adaptorul de browser necesar și opțional `com.ai:atf-reporting:1.0.0`. Fluxurile API nu au nevoie de browser sau modul de raportare. `atf-tests` conține verificările depozitului și fixture-urile produsului; nu este un API runtime pentru consumatori.
+
+
+Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com.atf. Vezi [migrarea și responsabilitatea testelor](docs/Module_Test_Ownership.md) pentru importuri, proprietari și limitele JAR-urilor.
 
 <a id="read-by-task"></a>
 ## Citește în funcție de sarcină

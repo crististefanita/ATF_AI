@@ -102,8 +102,8 @@ domeniul și dovezile documentate, folosind grila existentă.
   trebuie să fixeze executabilul, precum și versiunea driverului; un Chrome instalat
   care se întâmplă să aibă aceeași versiune nu este o dovadă echivalentă de selecție a binarului.
 - Livrat:
-  [verificarea furnizorului nativ](../../atf-selenium/src/test/java/com/ai/ui/core/engine/selenium/SeleniumProviderTest.java)
-  existentă selectează exact v158CdpInfo. [Fixture-ul de browser](../../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [verificarea furnizorului nativ](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumProviderTest.java)
+  existentă selectează exact v158CdpInfo. [Fixture-ul de browser](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
   existent verifică capabilitățile efective browser/driver, produsul CDP,
   v158Domains instanțiat și binarul lansat față de SE_BROWSER_PATH. Ambele sonde
   pozitive și toate cele patru sonde de nepotrivire URL/metodă au trecut în acceptanța completă de browser.
@@ -142,8 +142,8 @@ Referințe primare care susțin matricea și configurarea selectate:
   forme Windows/UNC/rădăcină de cont și căi derivate din mediu. Compilarea/testarea unei
   copii temporare relocate și păstrarea comparațiilor surselor.
 - Verificare:
-  [guvernanța căilor](../../atf-governance/src/main/java/com/ai/atf/governance/GovernanceFiles.java)
-  și [fixture-urile de arhitectură](../../atf-governance/src/test/java/com/ai/atf/governance/FrameworkArchitectureGovernanceTest.java)
+  [guvernanța căilor](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java)
+  și [fixture-urile de arhitectură](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java)
   existente verifică căile fixe în textul deținut și în literalii Java decodați. Rădăcinile dinamice ale utilizatorului/apelantului,
   rezolvarea JVM pentru temporare/directorul utilizatorului, căile HTTP/API și selectorii XPath expliciți
   rămân valide. Ambele copii acceptate, locală și agregată, au rulat cu succes

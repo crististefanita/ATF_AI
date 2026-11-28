@@ -3,23 +3,23 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Guvernanța codului, dependențelor și documentației are propriul modul Maven:
-`com.ai:atf-governance:1.0.0`. Regulile și helperele sunt împachetate din `src/main`;
-clasele existente adnotate cu `@Test` TestNG sunt executate din `src/test`.
+Guvernanța codului, dependențelor, selecțiilor și documentației are proprietar
+propriu: com.ai:atf-governance:1.0.0. Regulile reutilizabile se împachetează din
+main; contractele adnotate existente și controalele lor negative rulează din test.
 
 ```mermaid
 flowchart LR
-    Source["Cod și documentație live"] --> Rules["Reguli și helpere main"]
-    Rules --> Finding["Constatare cu responsabil și indiciu de reparare"]
-    Cases["Teste adnotate existente"] --> Rules
+    Source["Toate rădăcinile de surse proprii"] --> Rules["Reguli și limite explicite"]
+    Rules --> Finding["Constatare observată și indiciu de reparare"]
+    Cases["Controale negative deținute"] --> Rules
 ```
 
 <details>
-<summary>Legendă: inspecție și contraexemple independente</summary>
+<summary>Legendă: inspecție și controale independente</summary>
 
-Săgețile descriu inspecția surselor și apelarea regulilor. Testele existente verifică
-intrări valide, încălcări relevante și reparări reale. Constatarea indică un
-responsabil și o reverificare; nu dovedește cauza sau comportamentul aplicației la distanță.
+Săgețile arată inspecția și invocarea regulilor. O constatare identifică regula
+observată, proprietarul și reverificarea. Testele păstrează încălcarea și repararea
+reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 
 </details>
 
@@ -28,24 +28,21 @@ responsabil și o reverificare; nu dovedește cauza sau comportamentul aplicați
 
 | Rădăcină de surse | Responsabilitate |
 |---|---|
-| [src/main/java](src/main/java) | Reguli de arhitectură, documentație, traducere și analiză lexicală; căi comune ale surselor |
-| [src/test/java](src/test/java) | Contracte de guvernanță adnotate existente și controalele lor negative |
-| [Resurse de guvernanță](src/test/resources/governance) | Un inventar revizuit al metodelor din guvernanță și verificările framework-ului |
-| [Suita de guvernanță](src/test/resources/suites/framework-governance.xml) | Selecția implicită explicită a claselor |
+| [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
+| [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 585 de metode existente din cele șapte rădăcini de test |
+| [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
-JAR-ul helperelor main folosește JDK și TestNG. Bibliotecile de execuție sunt dependențe
-de test pentru descoperirea furnizorilor și compilarea exemplelor documentate; aceste
-dependențe de test nu devin dependențe ale consumatorilor JAR-ului de helpere.
-
-Helperele framework-ului și produsului aparțin [atf-tests](../atf-tests/README.md).
-Ambele module de verificare impun aceeași regulă: helpere în main,
-clase TestNG adnotate și fixture-uri adnotate imbricate în test.
+Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
+compilarea exemplelor documentate. Helperele pentru surse vin din clasificatorul
+tests al Core, în scop test. Niciuna dintre aceste categorii nu devine dependență
+runtime pentru consumatorii JAR-ului cu reguli.
 
 <a id="execution"></a>
 ## Execuție
 
 <details>
-<summary>Rulează guvernanța sau reactorul complet</summary>
+<summary>Rulează verificarea proprie sau întregul reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -54,11 +51,11 @@ mvn -B -ntp verify
 
 </details>
 
-Construirea din rădăcină rulează guvernanța înainte de atf-tests. Profilurile browser și
-aggregate schimbă selecția atf-tests; guvernanța păstrează propria suită implicită.
-Rulările filtrate oferă dovezi focalizate, fără a înlocui acceptanța reactorului complet.
+Testele bibliotecilor rulează la proprietar înaintea guvernanței. Profilele browser
+și aggregate păstrează selecții independente. Un rezultat focalizat furnizează
+dovada sa și nu înlocuiește validarea completă a reactorului.
 
-Folosește [politica](../docs/governance/Code_And_Documentation_Policy.md) și
-[procesul de diagnostic](../docs/governance/Failure_Diagnostics.md) pentru o încălcare.
-Păstrează rezultatele originale și califică repararea reală. [Testare](../docs/Testing.md)
-explică diferența dintre guvernanță, componente și acceptanța aplicației.
+Folosește [politica](../docs/governance/Code_And_Documentation_Policy.md),
+[responsabilitatea modulelor](../docs/Module_Test_Ownership.md) și
+[fluxul de diagnostic](../docs/governance/Failure_Diagnostics.md) pentru a inspecta
+un eșec. Păstrează rezultatele originale, verifică repararea și explică limita dovezii.
