@@ -280,7 +280,7 @@ doar pentru feedback și sincronizarea au dovezi separate legate de runtime.
 <a id="m-007"></a>
 ## M-007: Pachete de verificare ale bibliotecilor și limitele reutilizării API
 
-Stare: IN PROGRESS. Responsabil: arhitectura modulelor și verificarea API reutilizabilă.
+Stare: VERIFIED în limitele sursei locale, consumatorului împachetat și componentelor Extent. Responsabil: arhitectura modulelor și verificarea API reutilizabilă.
 Prioritate 90 (impact 92 / expunere 90 / urgență 85).
 Calitate inițială 90 (corectitudine 94 / verificare 88 / claritate 86).
 
@@ -293,10 +293,38 @@ Calitate inițială 90 (corectitudine 94 / verificare 88 / claritate 86).
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
 Închiderea cere controale negative/reparate, reactoare pereche, izolare în pachete, oracole ale consumatorului și legarea exactă a surselor/identităților.
 
+Calitate livrată 98 (corectitudine 98 / verificare 98 / claritate 97).
+Cele 135 de relocări Java păstrează 585 de identități de metode și 113 module
+proprietare. Din cele 134 de corpuri executabile/de suport, 125 rămân echivalente
+după maparea identităților, iar nouă au schimbări explicite revizuite de importuri,
+rute sursă, oracole sau etichete. Mutarea rămasă corectează o descriere de pachet.
+Ghidul privat al raportării urmează verificările; cele 55 de perechi de documente
+păstrează aceeași ierarhie.
+
+Lipsa inițială a controlului namespace-urilor produce eșec înainte de reparare.
+Eșecurile ulterioare de compilare/documentație au expus un fixture partajat
+package-private și rute vechi. Primele reactoare complete păstrează câte două
+eșecuri reale: un fixture negativ nu mai modifica subiectul mutat, iar textul
+API depășea bugetul de lectură. Controalele au fost reparate fără suprimări.
+Reactoarele finale curate trec câte 748 de cazuri, inclusiv 34 API și 340 de guvernanță.
+
+Trec toate cele 18 cazuri existente de randare locală Extent. Consumatorul Maven
+independent trece șapte controale negative, trei secvențe exacte de reîncercare
+și o secvență prin fațada publică, fără HTTP, browser sau execuție TestNG.
+Apelul său inițial de nivel inferior a expus necesitatea unui pas activ de
+raportare; proba eșuată este păstrată separat. Apelantul reparat deține ciclul
+pasului și păstrează excepția originală. Diferența dintre întârzierea implicită
+și plafonul antetului numeric rămâne neschimbată și documentată.
+
+Inspecția JAR-urilor ține toate cele 173 de tipuri private în afara artefactelor
+de producție. Sursa, suitele, reflecția și etichetele actuale migrează coerent;
+subiectele native istorice nu sunt rescrise. Nu se invocă generarea/randarea
+Atlas; sunt menținute doar rutele actuale către surse/documente.
+
 <a id="m-008"></a>
 ## M-008: Eliminarea rezultatului regenerabil după păstrarea dovezilor
 
-Stare: IN PROGRESS. Responsabil: retenția spațiului de lucru și dovezile mentenanței.
+Stare: VERIFIED la publicarea finală prin dovezile curățării limitate și păstrării. Responsabil: retenția spațiului de lucru și dovezile mentenanței.
 Prioritate 85 (impact 85 / expunere 88 / urgență 80).
 Calitate inițială 91 (corectitudine 94 / verificare 90 / claritate 88).
 
@@ -307,3 +335,16 @@ Calitate inițială 91 (corectitudine 94 / verificare 90 / claritate 88).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
 Închiderea cere dovada curățării limitate, sigilii istorice neschimbate, surse pereche/live curate și sincronizare legată de sursă.
+
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+Inventarul separă sursele, dovezile actuale, istoricul sigilat, referințele fixate
+și dependențele folosite. Curățarea elimină doar copiile de validare proprii
+iterației, rezultatul compilat/temporar și directoarele Java abandonate goale,
+după păstrarea XML-urilor originale și JAR-urilor acceptate. Un XML deja capturat
+este referit prin digest, fără a doua copie.
+
+Dovada curățării consemnează căile exacte, totalurile de fișiere/octeți și limitele
+de stocare păstrate. Verificările finale leagă sursele EN/RO/live curate, sigiliile
+anterioare, ambele ramuri sincronizate și cele 25 de fișiere live publicate păstrate.
+main_mcp și referința HTML/CSS rămân disponibile. Dovezile istorice și cache-urile
+utilizabile sunt păstrate intenționat; vechimea nu le face automat dispensabile.
