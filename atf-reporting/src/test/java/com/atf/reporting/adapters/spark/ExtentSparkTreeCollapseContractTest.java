@@ -9,7 +9,7 @@ import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.contract.ids.AtfTestGroups;
 import com.atf.reporting.adapters.support.ApiReportSubject;
 import com.atf.reporting.adapters.dom.ExtentSparkBrowserSession;
-import com.atf.reporting.adapters.support.UiReportSubject;
+import com.atf.ui.UiReportSubject;
 import com.support.config.ReportingConfigKeys;
 import com.reporting.listener.NoFrameworkReporting;
 import com.reporting.listener.TestListener;

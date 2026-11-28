@@ -16,7 +16,7 @@ import com.atf.reporting.adapters.audit.ExtentRuntimeStatusLedger;
 import com.atf.reporting.failurefixtures.AfterMethodFailureFixture;
 import com.atf.reporting.failurefixtures.BeforeMethodFailureFixture;
 import com.atf.reporting.failurefixtures.TestBodyFailureFixture;
-import com.atf.reporting.adapters.support.UiReportSubject;
+import com.atf.ui.UiReportSubject;
 import com.reporting.listener.NoFrameworkReporting;
 import com.reporting.listener.TestListener;
 import com.reporting.listener.internal.runtime.publish.ExtentRuntimeAuditRegistry;

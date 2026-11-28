@@ -46,7 +46,7 @@ final class ExtentSparkFailureTriageAssertions extends ExtentSparkPresentationCo
                         && category.contains("class=\"atf-runtime-failure-line\"")
                         && category.contains("<details class=\"atf-runtime-failure-details\"><summary>AssertionError: synthetic failure for dashboard contract</summary>")
                         && category.contains("<pre class=\"atf-runtime-failure-code\"><code>")
-                        && category.contains("Test reference: com.atf.reporting.adapters.support.UiReportSubject#runtime_audit_failed_one")
+                        && category.contains("Test reference: com.atf.ui.UiReportSubject#runtime_audit_failed_one")
                         && category.contains("Failure chain:")
                         && category.contains("Root cause detail:")
                         && category.contains("AssertionError: synthetic failure for dashboard contract")
@@ -135,7 +135,7 @@ final class ExtentSparkFailureTriageAssertions extends ExtentSparkPresentationCo
 
     static void assertFailureTabExposesTestReferenceAndRootCauseDetails(String category) {
         Assert.assertTrue(
-                category.contains("Test reference: com.atf.reporting.adapters.support.UiReportSubject#runtime_audit_failed_ui_navigation"),
+                category.contains("Test reference: com.atf.ui.UiReportSubject#runtime_audit_failed_ui_navigation"),
                 "Failure triage must link the failure to the exact Java test reference."
         );
         Assert.assertTrue(

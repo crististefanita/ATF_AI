@@ -39,6 +39,10 @@ test. Their fixtures move with their tests and stay outside production JARs.
 The application module packages its product helpers from main; annotated tests
 stay in test. Governance packages reusable rules from main and their tests from test.
 
+Reporting owns metadata-only API/UI subjects for its fixtures. The UI subject
+retains the represented UI namespace, so package grouping and semantic tags
+are verified without importing annotated application or API test classes.
+
 Core attaches a tests classifier at process-test-classes. Other modules consume
 that JAR only with type test-jar and test scope; Mockito remains test-scoped.
 This shares source-path and observation helpers without a dependency back to

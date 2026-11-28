@@ -12,7 +12,7 @@ import com.support.contract.ids.AtfTestGroups;
 import com.atf.reporting.adapters.support.ApiReportSubject;
 import com.atf.reporting.adapters.audit.ExtentRuntimeOverviewTables;
 import com.atf.reporting.adapters.support.ExtentAdapterContractSupport;
-import com.atf.reporting.adapters.support.UiReportSubject;
+import com.atf.ui.UiReportSubject;
 import com.support.config.ReportingConfigKeys;
 import com.reporting.listener.NoFrameworkReporting;
 import com.reporting.listener.TestListener;
