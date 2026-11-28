@@ -9,7 +9,7 @@ public final class AtfCoreAggregateArtifacts {
     private static final String FRAMEWORK_UNDER_TEST_DIR = "framework-under-test";
 
     public static final String ATF_TEST_PACKAGE = AtfSourcePaths.ATF_ROOT_PACKAGE;
-    public static final String TESTNG_SWEEP_LABEL = ATF_TEST_PACKAGE + " TestNG sweep";
+    public static final String TESTNG_SWEEP_LABEL = "atf-reporting owned local TestNG selection";
     public static final String EXTENT_ARTIFACT_DIR = AggregateReportFiles.EXTENT_ARTIFACT_DIR;
     public static final String EXTENT_REPORT_FILE = AggregateReportFiles.EXTENT_REPORT_FILE;
     public static final Path DEFAULT_EXTENT_RUNTIME_ROOT =

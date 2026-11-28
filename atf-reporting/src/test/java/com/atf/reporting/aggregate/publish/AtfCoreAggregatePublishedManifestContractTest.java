@@ -62,6 +62,9 @@ public class AtfCoreAggregatePublishedManifestContractTest {
                 "Published report bytes must match the observed runtime artifact.");
 
         String manifest = Files.readString(publishedManifest);
+        Assert.assertTrue(manifest.contains("# ATF Reporting Aggregate Report")
+                        && manifest.contains("atf-reporting owned local TestNG selection"),
+                "The reader must identify its reporting-module selection, without claiming a complete reactor sweep.");
         AggregateManifestInspector fields = AggregateManifestInspector.inspect(manifest);
         Assert.assertEquals(fields.field("Engine"), "extent");
         Assert.assertEquals(fields.field("Total test cases"), "1");
