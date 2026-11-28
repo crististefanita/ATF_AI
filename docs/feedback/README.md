@@ -9,15 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Lucrările acceptate pentru limitele API și pachetele aplicației sunt urmărite mai jos. Corecțiile verificate își păstrează dovezile și limitele.
+Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framework-ului](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| M-005 | Polling API limitat și fapte de configurare guvernate | API/documentație | 90 | 90 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-005) |
-| M-006 | Pachete ale aplicației în api/ui și integrare explicită între furnizori | Proprietari de module | 91 | 89 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-006) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -138,6 +137,8 @@ normalizarea prezentării nu reprezintă o nouă execuție.
 
 | ID | Comportament livrat | Verificare |
 |---|---|---|
+| M-006 | Familii api/ui ale aplicației, corpuri păstrate și audit istoric coerent; calitate 97 (98/97/96) | [Migrare și dovezi](Module_Architecture.md#m-006) |
+| M-005 | Polling pe invocare, opțiuni stricte și setări API legate de sursă; calitate 97 (98/97/96) | [Controale native, consumator și comparație Whist](Module_Architecture.md#m-005) |
 | M-004 | Izolarea URI-ului consumatorului, pregătire generică și versiuni coerente; calitate 96 (97/96/95) | Reactoare pereche cu 748 de cazuri, eșecuri originale și consumator independent; [limite](Module_Architecture.md#m-004) |
 | M-003 | Teste pe module, namespace-uri concise și metadate de raport delimitate; calitate 96 (97/96/95) | 748 de cazuri locale pereche, 58 Node pe ediție, 286 de cazuri existente de browser și reutilizare API independentă; [limite](Module_Architecture.md#m-003) |
 | M-002 | API izolat; guvernanță separată; helpere/main și teste adnotate/test impuse | 333 cazuri de guvernanță + 373 framework + 42 native; șapte JAR-uri și consumator API independent; [limite](Module_Architecture.md#m-002) |

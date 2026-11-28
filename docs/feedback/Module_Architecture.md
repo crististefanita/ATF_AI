@@ -193,7 +193,7 @@ Echivalența sursei de producție le leagă de validarea completă a reactorului
 <a id="m-005"></a>
 ## M-005: Polling API limitat și ghid de configurare bazat pe sursă
 
-Stare: IN PROGRESS. Responsabil: execuție API și guvernanța documentației.
+Stare: VERIFIED în limitele API/componentelor locale, sursei și consumatorului. Responsabil: execuție API și guvernanța documentației.
 Prioritate 90 (impact 91 / expunere 90 / urgență 88).
 Calitate inițială 90 (corectitudine 91 / verificare 86 / claritate 92).
 
@@ -206,10 +206,51 @@ Calitate inițială 90 (corectitudine 91 / verificare 86 / claritate 92).
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
 Închiderea cere controale negative originale, componente reparate, reactor pereche și dovada consumatorului cu pachetele finale.
 
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+Cinci invocări originale eșuate expun configurarea de polling memorată, admiterea
+opțiunilor invalide și lipsa regulii pentru namespace-ul aplicației. Selecția API
+reparată trece 29 de cazuri, iar controalele valorilor raportării trec trei cazuri.
+După repararea identităților fixture-urilor și legăturilor sursă, trec 127 de cazuri
+de arhitectură/documentație și două ale registrului instalat. Ele se suprapun
+reactoarelor complete pereche, care trec câte 748 de cazuri, fără eșecuri, erori
+sau cazuri omise. Toate cele 58 de componente ale uneltelor de audit trec cu trei epoci coerente.
+
+Consumatorul extern trece șase controale negative independente, inclusiv
+configurarea actuală de polling invalidă, opțiuni greșite și durate nule ale
+fabricii. Verifică recuperarea și compatibilitatea duratei zero fără apeluri
+HTTP/browser. Pachetele acceptate păstrează bytecode Java 11 și exclud tipurile
+private de test. Polling-ul limitează programarea și somnul; consumatorul limitează callback-urile.
+
+### Revizuirea surselor ATF-J4/Whist
+
+Sursa Whist inspectată este la de6441618b060ea408281d0b9b083330beb7b72f, cu 7 modificări
+de lucru capturate. Nu a rulat nicio suită Whist, platformă, emulator sau procedură
+de release/RAG. Modelele transferabile cele mai utile sunt starea locală evaluării,
+hărțile de compilare verificate față de declarații și proveniența JAR-urilor fizice
+ale consumatorului. Iterația aplică principiile la admiterea API și faptele setărilor.
+Nu copiază motorul jocului, sfera platformelor sau subsetul de scheme.
+
+| Axă a contractului inspectat | ATF_AI (1–100) | ATF-J4/Whist (1–100) |
+|---|---:|---:|
+| Responsabilitatea modulelor/surselor | 97 | 96 |
+| Reutilizare API/validare | 97 | 97 |
+| Guvernanța codului/pachetelor | 97 | 97 |
+| Claritatea documentației | 97 | 97 |
+| Controlul faptelor documentate din sursă | 97 | 97 |
+| Proiectarea controalelor negative | 97 | 98 |
+| Contracte de dovezi/proveniență | 96 | 98 |
+| Proiectarea compilării relocabile | 95 | 95 |
+
+Acestea sunt evaluări ale surselor, nu procente de acoperire, măsurători de
+performanță sau un verdict Whist actual de acceptanță. Dosarul extern păstrează
+hash-urile surselor selectate, sfera modificărilor locale, observațiile și limitele.
+Dovezile actuale de execuție ATF_AI și proiectarea contractelor Whist inspectate
+nu se combină într-un total de teste trecute sau un clasament general necondiționat.
+
 <a id="m-006"></a>
 ## M-006: Două familii de pachete ale aplicației în atf-tests
 
-Stare: IN PROGRESS. Responsabil: proprietarii pachetelor aplicației.
+Stare: VERIFIED în limitele migrării pachetelor, selecțiilor proprii și auditului istoric. Responsabil: proprietarii pachetelor aplicației.
 Prioritate 91 (impact 93 / expunere 90 / urgență 88).
 Calitate inițială 89 (corectitudine 92 / verificare 87 / claritate 87).
 
@@ -220,3 +261,18 @@ Calitate inițială 89 (corectitudine 92 / verificare 87 / claritate 87).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
 Închiderea cere migrare bijectivă a identităților/proprietarilor, selecții native proprii, controale de audit istoric și verificări ale documentelor pereche.
+
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+Toate cele 18 mutări Java sunt păstrate; 17 corpuri executabile/de suport sunt
+echivalente după înlocuirea identităților, iar o descriere de pachet este corectată.
+Inventarele migrează bijectiv la 585 de metode și 113 proprietari. Main are 11
+fișiere Java API și 30 UI; test are nouă API și zece UI. Registrul rămâne integrare
+cu furnizori instalați, păstrând dependența reală de ServiceLoader.
+
+Regula pachetelor respinge o a treia familie și validează repararea. Toate selecțiile
+implicite proprii trec. Componentele de audit păstrează subiectele vechi cu ai,
+aplatizate anterior și actuale ale aplicației fără rescrierea dovezilor capturate.
+Cele 55 de perechi de documente rămân aliniate, inclusiv arhitectura vie Markdown/HTML.
+S-au schimbat doar legături sursă menținute din harta de acoperire Atlas; generarea,
+renderer-ul, codul RAG și cititorul publicat rămân neschimbate. Verificările finale
+doar pentru feedback și sincronizarea au dovezi separate legate de runtime.
