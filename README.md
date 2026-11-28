@@ -1,12 +1,35 @@
 # ATF — UI and API test automation
 
-ATF runs REST API and browser UI tests in Java. Seven Maven modules separate shared contracts, REST execution, browser adapters, reporting, governance and checks. The parent is `com.ai:atf-parent:1.0.0`; compiled libraries target Java 11.
+ATF is a modular Java framework for REST API and browser test automation. REST Assured powers API checks; Playwright or Selenium supplies the browser engine. TestNG lifecycle hooks, optional Extent HTML reports and executable governance keep execution evidence, code and documentation aligned.
+
+<a id="technology-stack"></a>
+<details>
+<summary>Technology stack — roles and scope</summary>
+
+| Technology | Role in ATF | Owner / scope |
+|---|---|---|
+| Java + Maven | Reusable libraries and a seven-module build | [Parent build](pom.xml) |
+| TestNG | Suites, lifecycle hooks, groups and assertions | [atf-core](atf-core/README.md) |
+| REST Assured | HTTP execution and JSON Schema response contracts | [atf-api](atf-api/README.md) |
+| Playwright | Browser automation through the shared UI contract | [atf-playwright](atf-playwright/README.md) |
+| Selenium WebDriver | Alternative browser implementation of the UI contract | [atf-selenium](atf-selenium/README.md) |
+| ExtentReports | HTML reports and execution evidence | [atf-reporting](atf-reporting/README.md) · optional |
+| Mockito | Mocks for isolated component checks | [Module checks](docs/Module_Test_Ownership.md) · `test` |
+| Gson | API JSON payloads and Selenium log parsing | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
+| SnakeYAML Engine | Framework YAML contract metadata | [Core support](atf-core/src/main/java/com/support/README.md) |
+| Lombok | Compile-time code generation | [Compiler configuration](pom.xml) · `provided` |
+| SLF4J | Library diagnostics and a runtime logging binding | [atf-core](atf-core/README.md) |
+| Markdown + Mermaid | Project guides and architecture diagrams | [Documentation](docs/README.md) |
+
+Build identity: `com.ai:atf-parent:1.0.0`. The table selects the primary stack and
+supporting libraries; dependency and plugin versions belong to the
+[parent](pom.xml) and module POMs.
+
+</details>
 
 ## The design in one view
 
-A consumer test states what it observes. Core owns configuration, UI contracts and neutral reporting; atf-api owns REST execution.
-
-Browser adapters implement the UI contract and reporting is optional. Repository tests protect these boundaries.
+Core supplies configuration, UI contracts and neutral reporting interfaces. API execution, browser implementations and HTML publication have separate owners; governance checks protect those boundaries.
 
 | Module | Responsibility |
 |---|---|
@@ -43,7 +66,7 @@ Core exposes no REST Assured, Playwright, Selenium or Extent SDK types. [Atlas](
 
 ## How a check runs
 
-Choose REST API when no browser is needed. Choose UI when checks use a browser provider through Core's shared actions. Reporting can publish TestNG lifecycle evidence through an optional backend.
+A test supplies inputs and an expected outcome. The API client or selected browser provider records the observation; validators decide acceptance. An optional reporting backend preserves lifecycle and diagnostic evidence.
 
 ```mermaid
 flowchart LR
@@ -66,8 +89,6 @@ Solid arrows show the active contract path. Dotted arrows show optional TestNG l
 - **REST API:** add `atf-api`; the API base and client do not require a browser provider.
 - **Browser UI:** add one adapter and set `ui.engine` before TestNG setup. Use the concrete [Playwright](atf-playwright/README.md#consumer-example) or [Selenium](atf-selenium/README.md#consumer-example) example.
 - **Extent reports:** add `atf-reporting` when the consumer needs HTML reporting.
-
-The consumer examples live with their provider guides. This root page stays focused on framework composition and the reader's next decision.
 
 <a id="start"></a>
 ## Build and verify

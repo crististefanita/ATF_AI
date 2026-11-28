@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
+The accepted root-documentation review is tracked below. Verified corrections retain their evidence and limits.
 
 Current review: [library ownership, reusable API contracts and workspace retention](Module_Architecture.md#m-007).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-036 | Concise root introduction and governed technology orientation | Root documentation | 83 | 91 | IN PROGRESS | [Acceptance](Documentation_And_Translation_Review.md#d-036) |
 
 
 The register is reserved for framework governance, stability and documentation.

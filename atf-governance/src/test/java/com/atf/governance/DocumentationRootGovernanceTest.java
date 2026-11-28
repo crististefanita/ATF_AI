@@ -111,6 +111,8 @@ public class DocumentationRootGovernanceTest {
     public void rootReadmeStaysAnOrientationMapAndRoutesConsumerExamplesToTheirOwners() throws Exception {
         Path source = GovernanceFiles.root();
         assertValid(MarkdownDocumentationRules.validate(source));
+        assertValid(MarkdownDocumentationRules.validateTechnologyStack(source));
+        assertTechnologyStackControls(source);
         try (GovernanceFiles.Fixture fixture = documentation()) {
             String original = Files.readString(fixture.root.resolve("README.md"));
             fixture.write("README.md", original.replace("atf-playwright/README.md#consumer-example",
@@ -145,6 +147,79 @@ public class DocumentationRootGovernanceTest {
             fixture.write("README.md", original);
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
+    }
+
+    private static void assertTechnologyStackControls(Path source) throws Exception {
+        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
+            fixture.write("docs/governance/readme-edition.properties",
+                    Files.readString(source.resolve("docs/governance/readme-edition.properties")));
+            for (String module : GovernanceFiles.MODULES) {
+                fixture.write(module + "/pom.xml", Files.readString(source.resolve(module + "/pom.xml")));
+            }
+            fixture.write("pom.xml", Files.readString(source.resolve("pom.xml")));
+            String original = Files.readString(source.resolve("README.md"));
+            fixture.write("README.md", original);
+            assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+            int begin = original.indexOf("<a id=\"technology-stack\"></a>");
+            int end = original.indexOf("</details>", begin) + "</details>".length();
+            Assert.assertTrue(begin >= 0 && end > begin, "The technology fixture needs a real disclosure.");
+            String block = original.substring(begin, end);
+            String api = technologyRow(original, "REST Assured");
+            String mocks = technologyRow(original, "Mockito");
+            String extent = technologyRow(original, "ExtentReports");
+            String processor = technologyRow(original, "Lombok");
+            for (String broken : List.of(original.replace(block, ""),
+                    block + '\n' + original.replace(block, ""),
+                    original.replace(block, block.replace("<details>", "<details open>")),
+                    original.replace(block, block.replace("|---|---|---|", "")),
+                    original.replace(api, ""), original.replace(mocks, mocks + '\n' + mocks),
+                    original.replace(api, api.replace("atf-api/README.md", "atf-core/README.md")),
+                    original.replace(mocks, mocks.replace("`test`", "`compile`")),
+                    original.replace(processor, processor.replace("`provided`", "`runtime`")),
+                    original.replace(extent, extent.replace("ExtentReports", "Allure")),
+                    original.replace(extent, extent.replace("optional", "required").replace("opțional", "obligatoriu")),
+                    original.replace(block, "```markdown\n" + block + "\n```"),
+                    original.replace(block, "<!--\n" + block + "\n-->"))) {
+                Assert.assertNotEquals(broken, original, "A negative technology control must actually change its subject.");
+                fixture.write("README.md", broken);
+                List<String> findings = MarkdownDocumentationRules.validateTechnologyStack(fixture.root);
+                assertFinding(findings, "DOC-TECHNOLOGY-STACK");
+                String report = GovernanceFiles.problems(findings);
+                Assert.assertTrue(report.contains("Repair hint: Keep one closed three-column technology disclosure"));
+                Assert.assertTrue(report.contains("Owner: README.md#technology-stack"));
+                fixture.write("README.md", original);
+                assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+            }
+            fixture.write("README.md", original + "\n<!--\n" + mocks + "\n-->\n\n```markdown\n" + api + "\n```\n");
+            assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+            fixture.write("README.md", original);
+            String core = Files.readString(source.resolve("atf-core/pom.xml"));
+            for (String broken : List.of(core.replace("<scope>test</scope>", "<scope>compile</scope>"),
+                    core.replace("<scope>provided</scope>", "<scope>runtime</scope>"))) {
+                Assert.assertNotEquals(broken, core);
+                fixture.write("atf-core/pom.xml", broken);
+                assertFinding(MarkdownDocumentationRules.validateTechnologyStack(fixture.root), "DOC-TECHNOLOGY-STACK");
+                fixture.write("atf-core/pom.xml", core);
+                assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+            }
+            String apiPom = Files.readString(source.resolve("atf-api/pom.xml"));
+            Matcher active = Pattern.compile("(?s)<dependency>\\s*<groupId>io\\.rest-assured</groupId>\\s*"
+                    + "<artifactId>rest-assured</artifactId>\\s*</dependency>").matcher(apiPom);
+            Assert.assertTrue(active.find(), "The active dependency must be selected before simulating inactive declarations.");
+            for (String container : List.of("<dependencyManagement><dependencies>%s</dependencies></dependencyManagement>",
+                    "<profiles><profile><id>inactive-fixture</id><dependencies>%s</dependencies></profile></profiles>")) {
+                String broken = apiPom.replace(active.group(), "").replace("</project>", String.format(container, active.group()) + "</project>");
+                fixture.write("atf-api/pom.xml", broken);
+                assertFinding(MarkdownDocumentationRules.validateTechnologyStack(fixture.root), "DOC-TECHNOLOGY-STACK");
+            }
+            fixture.write("atf-api/pom.xml", apiPom);
+            assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+        }
+    }
+
+    private static String technologyRow(String source, String technology) {
+        return source.lines().filter(line -> line.startsWith("| " + technology + " |"))
+                .findFirst().orElseThrow(() -> new AssertionError("Missing real technology row: " + technology));
     }
 
     @Test

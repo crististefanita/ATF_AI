@@ -122,3 +122,18 @@ was changed. Existing generated readers and their failed observations remain
 at their original captured revisions. The closing documentation/edition check
 and final branch identities are preserved separately after this record is
 reconciled; copying or synchronizing source does not execute its tests again.
+
+<a id="d-036"></a>
+## D-036: Concise project identity and source-backed technology orientation
+
+Status: IN PROGRESS. Owner: root documentation and documentation governance.
+Priority 83 (impact 86 / exposure 82 / urgency 77).
+Baseline quality 91 (correctness 93 / verification 88 / clarity 91).
+
+- Explain what the framework does and how REST Assured, browser providers, TestNG, optional Extent and governance fit together in a concise introduction.
+- Place one three-column technology table in a closed disclosure after the introduction. Keep roles and module routes readable; leave exact library versions in their actual Maven owners.
+- Distinguish optional reporting, test-only mocks and provided compiler support. Verify active dependency declarations, source scopes and real documentation routes with constructive negative/repair controls.
+- Preserve the two architecture diagrams, existing test inventory and EN/RO meaning/structure. Keep runtime code, E2E and Atlas generation unchanged.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/readme-technology-20261128.
+Closure requires source-bound technology facts, real rejection/repair controls, paired documentation checks and clean synchronized branches.
