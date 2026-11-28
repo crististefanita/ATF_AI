@@ -167,6 +167,8 @@ public class DocumentationRootGovernanceTest {
             String api = technologyRow(original, "REST Assured");
             String mocks = technologyRow(original, "Mockito");
             String extent = technologyRow(original, "ExtentReports");
+            String extentScope = extent.substring(extent.lastIndexOf(" · ") + " · ".length(), extent.lastIndexOf('|')).strip();
+            Assert.assertFalse(extentScope.isBlank(), "The real optional scope must be selected before mutation.");
             String processor = technologyRow(original, "Lombok");
             for (String broken : List.of(original.replace(block, ""),
                     block + '\n' + original.replace(block, ""),
@@ -177,7 +179,7 @@ public class DocumentationRootGovernanceTest {
                     original.replace(mocks, mocks.replace("`test`", "`compile`")),
                     original.replace(processor, processor.replace("`provided`", "`runtime`")),
                     original.replace(extent, extent.replace("ExtentReports", "Allure")),
-                    original.replace(extent, extent.replace("optional", "required").replace("opțional", "obligatoriu")),
+                    original.replace(extent, extent.replace(extentScope, "required")),
                     original.replace(block, "```markdown\n" + block + "\n```"),
                     original.replace(block, "<!--\n" + block + "\n-->"))) {
                 Assert.assertNotEquals(broken, original, "A negative technology control must actually change its subject.");
