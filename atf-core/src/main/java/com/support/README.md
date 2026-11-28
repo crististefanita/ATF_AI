@@ -25,8 +25,8 @@ pentru rezolvarea resurselor de execuție.
 <a id="verification"></a>
 ## Verificare
 
-[Regresiile de configurație](../../../../test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
-și [regresiile YAML](../../../../test/java/com/atf/support/contracts/yaml)
+[Regresiile de configurație](../../../../test/java/com/support/config/ConfigManagerFileContractTest.java)
+și [regresiile YAML](../../../../test/java/com/support/contract/yaml)
 protejează aceste contracte în suita locală menținută.
 Folosește [Testare](../../../../../../docs/Testing.md) pentru execuția izolată
 a verificărilor native și între module.

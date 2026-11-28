@@ -3,9 +3,9 @@
 <suite name="atf-api local" verbose="1" parallel="none">
     <test name="atf-api local">
         <classes>
-            <class name="com.atf.reporting.regression.ConsoleSignatureContractTest"/>
-            <class name="com.atf.support.base.ApiCoreExecutionArchitectureContractTest"/>
-            <class name="com.atf.support.base.BaseTestAPIContractTest"/>
+            <class name="com.api.contract.ConsoleSignatureContractTest"/>
+            <class name="com.api.contract.ApiCoreExecutionArchitectureContractTest"/>
+            <class name="com.api.contract.BaseTestAPIContractTest"/>
         </classes>
     </test>
 </suite>

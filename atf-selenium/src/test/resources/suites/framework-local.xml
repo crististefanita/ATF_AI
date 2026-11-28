@@ -6,7 +6,7 @@
             <class name="com.ui.engine.selenium.SeleniumObservationContractTest"/>
             <class name="com.ui.engine.selenium.SeleniumProviderTest"/>
             <class name="com.ui.engine.selenium.network.SeleniumNetworkObservationTest"/>
-            <class name="com.atf.ui.component.engine.SeleniumEngineInternalContractTest"/>
+            <class name="com.ui.engine.selenium.SeleniumEngineInternalContractTest"/>
         </classes>
     </test>
 </suite>

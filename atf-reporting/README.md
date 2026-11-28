@@ -51,6 +51,13 @@ Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implem
 
 Raportarea obișnuită nu depinde de dovezi istorice sau de fișiere de calibrare.
 
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Componentele și helperele raportării folosesc com.reporting.contract; testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă nu poate conține teste executabile.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
 <a id="verification"></a>
 <a id="evidence-ownership-and-limits"></a>
 ## Proprietatea dovezilor și limitele lor
@@ -65,7 +72,7 @@ Hook-urile de atașare la eșec își diagnostichează erorile și continuă dis
 către handler-ele sănătoase în fixture-ul selectat. Hook-urile stării de succes
 apelează direct handler-ele; testele cu handler-e sănătoase nu demonstrează
 recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment/)
-și [contractele existente pentru capturi](src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java).
+și [contractele existente pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java).
 
 ## Verificare
 

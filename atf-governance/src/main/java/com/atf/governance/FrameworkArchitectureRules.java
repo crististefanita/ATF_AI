@@ -62,11 +62,11 @@ final class FrameworkArchitectureRules {
             Map.entry("com.ui.tests.RegistrationTests", "manual live browser journey"),
             Map.entry("com.ui.tests.AccountAuthenticatedAreaTests", "manual authenticated browser journey"),
             Map.entry("com.ui.tests.ProfileContactAddressMemoryTests", "manual authenticated browser journey"),
-            Map.entry("com.atf.reporting.failurefixtures.AfterMethodFailureFixture", "nested failure fixture"),
-            Map.entry("com.atf.reporting.failurefixtures.BeforeMethodFailureFixture", "nested failure fixture"),
-            Map.entry("com.atf.reporting.failurefixtures.LongReferenceFailureSignatureFixture", "nested failure fixture"),
-            Map.entry("com.atf.reporting.failurefixtures.RepeatedHttpStatusFailureSignatureFixture", "nested failure fixture"),
-            Map.entry("com.atf.reporting.failurefixtures.TestBodyFailureFixture", "nested failure fixture"));
+            Map.entry("com.reporting.contract.failurefixtures.AfterMethodFailureFixture", "nested failure fixture"),
+            Map.entry("com.reporting.contract.failurefixtures.BeforeMethodFailureFixture", "nested failure fixture"),
+            Map.entry("com.reporting.contract.failurefixtures.LongReferenceFailureSignatureFixture", "nested failure fixture"),
+            Map.entry("com.reporting.contract.failurefixtures.RepeatedHttpStatusFailureSignatureFixture", "nested failure fixture"),
+            Map.entry("com.reporting.contract.failurefixtures.TestBodyFailureFixture", "nested failure fixture"));
     private static final Pattern PACKAGE = Pattern.compile("\\bpackage\\s+([\\w$]+(?:\\s*\\.\\s*[\\w$]+)*)\\s*;");
     private static final Pattern IMPORT = Pattern.compile("\\bimport\\s+(?:static\\s+)?([\\w$]+(?:\\s*\\.\\s*(?:[\\w$]+|\\*))*)\\s*;");
     private static final Pattern QUALIFIED = Pattern.compile("[\\p{javaJavaIdentifierStart}][\\p{javaJavaIdentifierPart}]*"
@@ -547,6 +547,9 @@ final class FrameworkArchitectureRules {
                     String namespace = declaration.group(1).replaceAll("\\s", "");
                     if (module.equals("atf-tests") && !namespace.matches("com\\.(?:api|ui)(?:\\..*)?"))
                         violations.add(location + "TESTS-NAMESPACE application sources belong only to com.api or com.ui; move library checks to their owner");
+                    if (tree.equals("test") && !module.equals("atf-tests")
+                            && !verificationNamespace(module, namespace, file, Files.readString(file)))
+                        violations.add(location + "VERIFICATION-NAMESPACE private checks and fixtures must use their library's owned package family");
                     if (java.util.Arrays.stream(namespace.split("\\.")).anyMatch(part -> Set.of("ai", "core").contains(part)))
                         violations.add(location + "PACKAGE-NAMING remove ai/core package segments; use the owned API, UI, reporting, support or verification namespace");
                     Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
@@ -555,6 +558,26 @@ final class FrameworkArchitectureRules {
                 }
             }
         }
+    }
+
+    private static boolean verificationNamespace(String module, String namespace, Path file, String source) {
+        switch (module) {
+            case "atf-api": return inPackage(namespace, "com.api");
+            case "atf-core": return (inPackage(namespace, "com.support") || inPackage(namespace, "com.reporting")
+                    || inPackage(namespace, "com.ui")) && !inPackage(namespace, "com.ui.engine.selenium")
+                    && !inPackage(namespace, "com.ui.engine.playwright");
+            case "atf-playwright": return inPackage(namespace, "com.ui.engine.playwright");
+            case "atf-selenium": return inPackage(namespace, "com.ui.engine.selenium");
+            case "atf-reporting": return inPackage(namespace, "com.reporting")
+                    || namespace.equals("com.ui.tests.reporting") && file.getFileName().toString().equals("UiReportSubject.java")
+                    && !ownsTestAnnotation(source);
+            case "atf-governance": return inPackage(namespace, "com.atf.governance");
+            default: return false;
+        }
+    }
+
+    private static boolean inPackage(String namespace, String family) {
+        return namespace.equals(family) || namespace.startsWith(family + '.');
     }
 
     private static boolean ownsTestAnnotation(String source) {

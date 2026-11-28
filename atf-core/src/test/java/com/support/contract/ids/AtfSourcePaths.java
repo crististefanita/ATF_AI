@@ -42,14 +42,6 @@ public final class AtfSourcePaths {
     public static final Path MAIN_UI_CORE_ROOT = mainJavaPackage(UI_CORE_PACKAGE);
     public static final Path MAIN_API_ROOT = API_JAVA_ROOT.resolve(packagePath(API_ROOT_PACKAGE));
     public static final Path MAIN_API_CORE_ROOT = API_JAVA_ROOT.resolve(packagePath(API_CORE_PACKAGE));
-    public static final Path TEST_ATF_ROOT = testJavaPackage(BASE_PACKAGE);
-    public static final Path TEST_ATF_CORE_ROOT = testJavaPackage(ATF_ROOT_PACKAGE);
-    public static final Path TEST_ATF_CORE_REPORTING_ROOT = testJavaPackage(ATF_ROOT_PACKAGE + ".reporting");
-    public static final Path TEST_ATF_CORE_SUPPORT_ROOT = testJavaPackage(ATF_ROOT_PACKAGE + ".support");
-    public static final Path TEST_ATF_API_ROOT = testJavaPackage(API_ROOT_PACKAGE + ".tests");
-    public static final Path TEST_ATF_UI_ROOT = testJavaPackage(UI_ROOT_PACKAGE + ".tests");
-    public static final Path TEST_UI_TESTS_ROOT = testJavaPackage(UI_ROOT_PACKAGE + ".tests");
-    public static final Path TEST_API_TESTS_ROOT = testJavaPackage(API_ROOT_PACKAGE + ".tests");
     public static final Path TEST_CLASSES_ROOT = Path.of("target", "test-classes");
     public static final Path MAIN_CLASSES_ROOT = Path.of("target", "classes");
 
@@ -90,12 +82,6 @@ public final class AtfSourcePaths {
 
     public static Path supportJavaPackage(String packageName) {
         return SUPPORT_JAVA_ROOT.resolve(packagePath(packageName));
-    }
-
-    public static Path testJavaPackage(String packageName) {
-                String owner = packageName.startsWith("com.atf.reporting") ? "atf-reporting"
-                : packageName.startsWith("com.atf.support") || packageName.startsWith("com.atf.ui") || packageName.equals("com.atf") ? "atf-core" : "atf-tests";
-        return REACTOR_ROOT.resolve(owner).resolve("src/test/java").resolve(packagePath(packageName));
     }
 
     public static Path testResource(String relativePath) {

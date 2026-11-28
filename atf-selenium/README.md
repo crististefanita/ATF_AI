@@ -115,6 +115,13 @@ injectează factory-ul și colaboratorii driverului fără pornirea Chrome. Succ
 folosește și închide același driver deținut. Compatibilitatea browser/driver reală
 își păstrează limita separată de acceptanță nativă.
 
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Contractele furnizorului, observațiilor, rețelei și motorului intern folosesc com.ui.engine.selenium și subpachetele sale. Rămân teste private; paritatea între furnizori stă în integrarea aplicației.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
 <a id="verification"></a>
 ## Verificare
 
@@ -137,13 +144,13 @@ Prima comandă rulează verificările native ale furnizorului și Core fără a 
 - Fixture-urile selectate verifică **atât Selenium, cât și Playwright**; `ui.engine=selenium` nu limitează aceste cazuri parametrizate de paritate la un singur motor.
 - Ultima comandă selectează suita menținută de browser.
 - Urmează [pregătirea browserelor](../docs/Testing.md#browser-preparation-and-checks).
-- [Contractele interne](src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java) și [paritatea locatorilor](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) protejează rezolvarea driverului și comportamentul comun.
+- [Contractele interne](src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) și [paritatea locatorilor](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) protejează rezolvarea driverului și comportamentul comun.
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
 | Locatori, metodă/stare/corp din răspunsul local real și nepotriviri cu așteptare limitată | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Capturi de browser și setări ale ferestrei | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Ciclul capturii finale și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Capturi de browser și setări ale ferestrei | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Ciclul capturii finale și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identificatorii din surse, comentariile, jurnalele și mesajele aserțiunilor **TREBUIE să fie în engleză**.
 Documentația canonică este în engleză; traducerile README în română urmează

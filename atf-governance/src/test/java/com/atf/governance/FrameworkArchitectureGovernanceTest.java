@@ -879,6 +879,41 @@ public class FrameworkArchitectureGovernanceTest {
                     "package com.api.support.service; class Probe {}");
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
         }
+        String[][] verificationOwners = {
+                {"atf-api", "com.atf.support.base", "com.api.contract"},
+                {"atf-core", "com.atf.support.config", "com.support.config"},
+                {"atf-playwright", "com.atf.ui", "com.ui.engine.playwright"},
+                {"atf-selenium", "com.atf.ui.component", "com.ui.engine.selenium"},
+                {"atf-reporting", "com.atf.reporting", "com.reporting.contract"},
+                {"atf-governance", "com.atf.ui.component", "com.atf.governance.ui"},
+                {"atf-core", "com.ui.engine.selenium", "com.ui.engine"},
+                {"atf-reporting", "com.reportingExtra", "com.reporting.contract"}
+        };
+        for (String[] owner : verificationOwners) {
+            try (GovernanceFiles.Fixture fixture = reactor()) {
+                String misplaced = owner[0] + "/src/test/java/" + owner[1].replace('.', '/') + "/OwnedProbe.java";
+                fixture.write(misplaced, "package " + owner[1] + "; public class OwnedProbe { @org.testng.annotations.Test public void retained() {} }");
+                List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
+                assertFinding(findings, "VERIFICATION-NAMESPACE");
+                Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+                Files.delete(fixture.root.resolve(misplaced));
+                fixture.write(owner[0] + "/src/test/java/" + owner[2].replace('.', '/') + "/OwnedProbe.java",
+                        "package " + owner[2] + "; public class OwnedProbe { @org.testng.annotations.Test public void retained() {} }");
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
+        }
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            String metadata = "atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java";
+            fixture.write(metadata, "package com.ui.tests.reporting; public class UiReportSubject {}");
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write(metadata, "package com.ui.tests.reporting; public class UiReportSubject { "
+                    + "@org.testng.annotations.Test public void misplaced() {} }");
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "VERIFICATION-NAMESPACE");
+            Files.delete(fixture.root.resolve(metadata));
+            fixture.write("atf-reporting/src/test/java/com/ui/tests/reporting/OtherSubject.java",
+                    "package com.ui.tests.reporting; public class OtherSubject {}");
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "VERIFICATION-NAMESPACE");
+        }
     }
 
     @Test

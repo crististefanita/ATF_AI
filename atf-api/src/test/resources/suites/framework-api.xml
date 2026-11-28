@@ -3,8 +3,8 @@
 <suite name="atf-api api" verbose="1" parallel="none">
     <test name="atf-api api">
         <classes>
-            <class name="com.atf.support.base.BaseTestAPIContractTest"/>
-            <class name="com.atf.support.base.ApiCoreExecutionArchitectureContractTest"/>
+            <class name="com.api.contract.BaseTestAPIContractTest"/>
+            <class name="com.api.contract.ApiCoreExecutionArchitectureContractTest"/>
         </classes>
     </test>
 </suite>

@@ -132,6 +132,26 @@ booleene acceptă true/false indiferent de majuscule; valorile greșite eșueaz�
 
 </details>
 
+<a id="retry-delay-contract"></a>
+## Contractul întârzierii de reîncercare
+
+Parsarea Retry-After păstrează contractul numeric existent. Primul antet acceptat
+nevid este autoritar; o valoare greșită folosește întârzierea implicită, fără
+alegerea unui alias ulterior. Secundele întregi pozitive sunt plafonate prin
+maxRateLimitDelay. Valorile absente, nepozitive, prea mari numeric sau HTTP-date
+folosesc defaultRateLimitDelay neschimbat, chiar dacă depășește plafonul antetului pozitiv.
+
+Bugetul numără reîncercările după apelul inițial. Bugetul zero execută totuși
+o dată. Expirarea sau încheierea transportului nu reprezintă o aserțiune business;
+validatorii răspunsului decid dacă observația respectă contractul așteptat.
+
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Contractele locale existente stau sub com.api.contract, în afara JAR-ului de producție. Helperele și scenariile produsului rămân în atf-tests. Un framework extern consumă artefactele Core/API normale, fără clasificatorul de test Core.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
 <a id="verification"></a>
 ## Verificare
 

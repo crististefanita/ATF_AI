@@ -13,8 +13,8 @@
             <class name="com.atf.governance.DocumentationPublicationGovernanceTest"/>
             <class name="com.atf.governance.DocumentationReadabilityRulesTest"/>
             <class name="com.atf.governance.JavaSourceScannerTest"/>
-            <class name="com.atf.ui.component.UiCoreConfigOverrideDisciplineTest"/>
-            <class name="com.atf.ui.component.engine.UiEngineBoundaryContractTest"/>
+            <class name="com.atf.governance.ui.UiCoreConfigOverrideDisciplineTest"/>
+            <class name="com.atf.governance.ui.UiEngineBoundaryContractTest"/>
         </classes>
     </test>
 </suite>

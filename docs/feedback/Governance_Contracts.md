@@ -101,8 +101,8 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## T-002: Execuție API efectivă și dovezi locale de rețea în browser
 
 - Responsabil:
-  [regresiile de execuție API](../../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java),
-  [regresiile sesiunilor de raportare](../../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+  [regresiile de execuție API](../../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java),
+  [regresiile sesiunilor de raportare](../../atf-reporting/src/test/java/com/reporting/contract/regression/ReportingManagerSessionContractTest.java)
   și [fixture-ul de paritate între motoare](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
   existente.
 - Observație originală: verificările politicii/parserului de reîncercare nu executau ApiRequestExecutor în sine.
@@ -187,7 +187,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 
 - Responsabil:
   [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/support/contract/ids/AtfRuntimeConfigSandbox.java),
-  [regresiile de configurație](../../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
+  [regresiile de configurație](../../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java)
   existente și regresiile sesiunilor de raportare legate în T-002.
 - Observație originală: putIfAbsent tratează un instantaneu null existent ca absent. Pornind fără
   proprietate, setarea ei la A și apoi B înlocuiește instantaneul original null
@@ -210,7 +210,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## T-003: Regresia de succes a valorii de intrare depinde de latența planificatorului
 
 - Responsabil:
-  [WaitUtilsContractTest](../../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
+  [WaitUtilsContractTest](../../atf-core/src/test/java/com/ui/contract/WaitUtilsContractTest.java)
   existent;
   WaitUtils de producție este neschimbat.
 - Reproducere: modules-phase2-aggregate-readme-final.log înregistrează un eșec după

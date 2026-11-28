@@ -80,20 +80,23 @@ public final class SyntheticRuntimeInvocation {
     private static List<String> annotationTagsWithPackageTags(String className, List<String> explicitTags) {
         Set<String> tags = new LinkedHashSet<>();
         String normalizedClassName = className == null ? "" : className;
-        if (normalizedClassName.startsWith("com.atf.")
+        if (normalizedClassName.startsWith("com.support.") || normalizedClassName.startsWith("com.atf.")
                 && !normalizedClassName.startsWith("com.atf.ui.")
                 && !normalizedClassName.startsWith("com.atf.api.")
                 && !normalizedClassName.startsWith("com.atf.reporting.")
                 && !normalizedClassName.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (normalizedClassName.startsWith("com.atf.ui.") || normalizedClassName.startsWith("com.ui.tests.")) {
+        if (normalizedClassName.startsWith("com.atf.ui.") || normalizedClassName.startsWith("com.ui.tests.")
+                || normalizedClassName.startsWith("com.ui.contract.") || normalizedClassName.startsWith("com.ui.engine.")
+                || normalizedClassName.startsWith("com.ui.runtime.") || normalizedClassName.startsWith("com.ui.reporting.")) {
             tags.add("ATF_UI");
         }
-        if (normalizedClassName.startsWith("com.atf.api.") || normalizedClassName.startsWith("com.api.tests.")) {
+        if (normalizedClassName.startsWith("com.atf.api.") || normalizedClassName.startsWith("com.api.tests.")
+                || normalizedClassName.startsWith("com.api.contract.")) {
             tags.add("ATF_API");
         }
-        if (normalizedClassName.startsWith("com.atf.reporting.")) {
+        if (normalizedClassName.startsWith("com.atf.reporting.") || normalizedClassName.startsWith("com.reporting.")) {
             tags.add("ATF_REPORTING");
         }
         if (explicitTags != null) {

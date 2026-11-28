@@ -116,6 +116,13 @@ Error și eșecuri de curățare, fără pornirea browserului. Închiderea norma
 primul eșec și continuă eliberarea celorlalte resurse. Terminarea proceselor reale
 își păstrează limita separată de dovezi native de browser.
 
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Contractele furnizorului rămân sub com.ui.engine.playwright, lângă namespace-ul implementării. Accesul actual în pachet este intenționat; fixture-urile nu lărgesc API-ul runtime public.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
 <a id="verification"></a>
 ## Verificare
 
@@ -142,8 +149,8 @@ Prima comandă rulează verificările native ale furnizorului și Core fără a 
 | Comportament | Sursă executabilă existentă |
 |---|---|
 | Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identificatorii, comentariile, jurnalele și mesajele aserțiunilor **TREBUIE să fie în engleză**.
 Documentația canonică este în engleză; traducerile README în română urmează

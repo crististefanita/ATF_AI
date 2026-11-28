@@ -346,6 +346,10 @@ final class GovernanceFiles {
                 "The application module has a third package family or contains a misplaced framework check.",
                 "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",
                 "atf-tests/README.md#package-map", architecture);
+        help(result, "VERIFICATION-NAMESPACE",
+                "A private check or fixture is grouped outside its owning library's package family.",
+                "Use com.api for API; com.support, neutral com.ui and com.reporting for Core; the exact engine provider namespace for browser adapters; com.reporting for reporting; and com.atf.governance for governance. Keep package-private provider checks collocated. Only the exact metadata-only UiReportSubject may represent UI from reporting. Update imports, suite/reflection identities, reviewed inventories and current source links together; preserve captured history.",
+                "docs/Module_Test_Ownership.md#verification-package-map", architecture);
         help(result, "DOC-API-CONFIG",
                 "The API settings guide disagrees with declared keys, classpath defaults, admitted values or source ownership.",
                 "Inspect ApiConfigKeys, API WaitUtils and Core framework.properties together. Restore exactly one four-column row per supported key, with its live default, admission relation and linked source owner. Recheck invalid/repair component cases and both document editions.",

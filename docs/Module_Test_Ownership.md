@@ -91,6 +91,40 @@ selecția locală a modulului reporting. Nu reprezintă întregul reactor; rapoa
 Surefire originale rămân dovada celorlalți proprietari. Vezi
 [rețetele de execuție](Testing_Commands.md) pentru selecțiile exacte.
 
+<a id="verification-package-map"></a>
+## Harta pachetelor de verificare
+
+Pachetele descriu responsabilitatea; rădăcinile sursă descriu publicarea și execuția.
+Verificările private urmează familia bibliotecii. Testele furnizorilor pot rămâne
+în pachetul implementării pentru accesul package-private, fără lărgirea API-urilor.
+
+| Proprietar | Pachete de verificare privată | Sursă reprezentativă |
+|---|---|---|
+| atf-core | com.support, com.ui neutru, com.reporting | [Contractul configurării](../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
+| atf-api | com.api.contract | [Contractul execuției API](../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
+| atf-playwright | com.ui.engine.playwright | [Contractul furnizorului](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
+| atf-selenium | com.ui.engine.selenium | [Contractul motorului intern](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
+| atf-reporting | com.reporting.contract; com.reporting nativ | [Contractul publicării](../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
+| atf-governance | com.atf.governance și subgrupul ui | [Regula limitei UI](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
+| atf-tests | com.api.tests și com.ui.tests | [Harta pachetelor aplicației](../atf-tests/README.md#package-map) |
+
+Raportarea are o singură excepție precisă:
+[UiReportSubject](../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java),
+exclusiv metadate, reprezintă ciclul UI pentru componentele raportării. Nu conține
+teste executabile. Excepția nu permite alte clase UI sau metode adnotate în raportare.
+Fixture-urile private Core rămân în clasificatorul său de test; consumatorii runtime
+nu le primesc printr-o dependență obișnuită.
+
+VERIFICATION-NAMESPACE verifică familia modulului și limitele pachetelor, inclusiv
+prefixele asemănătoare. TESTS-NAMESPACE păstrează cele două familii ale aplicației.
+Diagnosticarea trimite aici cu indicații de reparare; potrivirea pachetului nu
+înlocuiește proprietarul revizuit, selecția suitei sau inspecția claselor împachetate.
+
+Etichetele actuale recunosc subiectele API/UI/raportare/suport aliniate și păstrează
+namespace-urile istorice. Metadatele sintetice au identitate sursă explicită;
+nicio înregistrare nativă capturată nu este redenumită. Verificările sursei rezolvă
+clase exacte, fără ghicirea proprietarului dintr-un prefix vechi.
+
 <a id="java-package-migration"></a>
 ## Migrarea pachetelor Java
 

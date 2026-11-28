@@ -276,3 +276,34 @@ Cele 55 de perechi de documente rămân aliniate, inclusiv arhitectura vie Markd
 S-au schimbat doar legături sursă menținute din harta de acoperire Atlas; generarea,
 renderer-ul, codul RAG și cititorul publicat rămân neschimbate. Verificările finale
 doar pentru feedback și sincronizarea au dovezi separate legate de runtime.
+
+<a id="m-007"></a>
+## M-007: Pachete de verificare ale bibliotecilor și limitele reutilizării API
+
+Stare: IN PROGRESS. Responsabil: arhitectura modulelor și verificarea API reutilizabilă.
+Prioritate 90 (impact 92 / expunere 90 / urgență 85).
+Calitate inițială 90 (corectitudine 94 / verificare 88 / claritate 86).
+
+- Aliniază verificările private API, Core, Selenium, raportare și guvernanță cu responsabilitatea modulului. Păstrează testele furnizorilor în pachetul implementării unde accesul contează; conservă metodele și modulele proprietare.
+- Guvernează namespace-urile verificărilor și ale surselor main. Permite în afara familiei raportării doar subiectul UI exact, exclusiv metadate, nu o excepție arbitrară pentru teste UI.
+- Actualizează împreună importurile, suitele, reflecția, rutele sursă, etichetele actuale și identitățile revizuite. Păstrează subiectele istorice capturate.
+- Verifică API într-un consumator independent fără părintele ATF, browser, Extent sau fixture-uri private. Păstrează diferența intenționată dintre întârzierea implicită și plafonul antetului pozitiv; documentează onest parsarea acceptată.
+- Corectează descrierea pachetului Core și aliniază ghidurile schimbate EN/RO. Generarea Atlas, extinderea E2E și emulatoarele rămân în afara iterației.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
+Închiderea cere controale negative/reparate, reactoare pereche, izolare în pachete, oracole ale consumatorului și legarea exactă a surselor/identităților.
+
+<a id="m-008"></a>
+## M-008: Eliminarea rezultatului regenerabil după păstrarea dovezilor
+
+Stare: IN PROGRESS. Responsabil: retenția spațiului de lucru și dovezile mentenanței.
+Prioritate 85 (impact 85 / expunere 88 / urgență 80).
+Calitate inițială 91 (corectitudine 94 / verificare 90 / claritate 88).
+
+- Inventariază spațiul fără urmărirea punctelor de reanalizare. Separă sursele menținute, dovezile active, referințele fixate, dosarele istorice sigilate și rezultatul regenerabil al compilării.
+- Elimină doar copiile de validare proprii, lansatoarele compilate, rezultatul temporar și directoarele sursă abandonate goale după păstrarea rezultatelor originale și JAR-urilor acceptate.
+- Păstrează main_mcp, ierarhia HTML/CSS de referință, cache-urile folosite și toate dovezile istorice sigilate. Consemnează zonele păstrate și eliminările măsurate; ștergerea nu echivalează cu maturitatea.
+- Actualizează indexurile spațiului, sincronizează ambele ramuri și verifică păstrarea artefactelor live publicate.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
+Închiderea cere dovada curățării limitate, sigilii istorice neschimbate, surse pereche/live curate și sincronizare legată de sursă.

@@ -16,7 +16,7 @@ temporizări și un descriptor gestionat de apelant.
 - [AggregateExtentPublicationPipeline](AggregateExtentPublicationPipeline.java): publicarea ordonată a secțiunilor raportului și a dovezilor.
 
 Biblioteca publică înregistrările observate.
-[Infrastructura de agregare a testelor](../../../../../test/java/com/atf/reporting/aggregate)
+[Infrastructura de agregare a testelor](../../../../../test/java/com/reporting/contract/aggregate)
 colectează cazurile framework-ului prin ascultătorul său TestNG și furnizează descriptorul.
 Publicarea păstrează dovezile rezultatelor și temporizării; nu deduce acceptanța
 din rapoarte istorice.

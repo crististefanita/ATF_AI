@@ -22,7 +22,7 @@ obișnuit de raportare; publicarea agregată are o selecție explicită proprie.
 <a id="verification"></a>
 ## Verificare
 
-[Regresiile adaptoarelor](../../../../../test/java/com/atf/reporting/adapters)
+[Regresiile adaptoarelor](../../../../../test/java/com/reporting/contract/adapters)
 acoperă conversia stărilor, directoarele, compoziția HTML și comportamentul Extent.
 [Testare](../../../../../../../docs/Testing.md) definește subseturile de raportare,
 verificările rapoartelor în browsere reale și inspecția artefactelor.

@@ -544,3 +544,10 @@ exact o dată, cu valoarea implicită din sursă, relația admisă și proprieta
 Exemplele din blocuri de cod/comentarii nu satisfac tabelul. Controalele runtime
 protejează admiterea; guvernanța sursei verifică faptele publicate și indiciile
 de reparare. Vezi [setările API](../../atf-api/README.md#api-settings-and-wait-boundaries).
+
+Cerința GOV-VERIFICATION-PACKAGES-001: testele și fixture-urile private ale
+bibliotecilor folosesc familiile proprii, cu limite exacte ale segmentelor.
+Componentele interne ale furnizorilor rămân colocate când accesul în pachet este
+intenționat. Singura excepție UI a raportării este UiReportSubject exact, exclusiv
+metadate; metodele adnotate sau alte clase sunt respinse. Vezi
+[pachetele de verificare](../Module_Test_Ownership.md#verification-package-map).

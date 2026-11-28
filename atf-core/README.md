@@ -88,11 +88,18 @@ originală rămâne primară, iar eșecurile distincte de curățare rămân dov
 
 </details>
 
-[Contractele existente pentru opțiuni UI](src/test/java/com/atf/ui/component/UiEngineRuntimeOptionsContractTest.java),
-[așteptare](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
-și [lifecycle-ul de bază](src/test/java/com/atf/support/base/BaseTestUIContractTest.java)
+[Contractele existente pentru opțiuni UI](src/test/java/com/ui/contract/UiEngineRuntimeOptionsContractTest.java),
+[așteptare](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
+și [lifecycle-ul de bază](src/test/java/com/ui/runtime/BaseTestUIContractTest.java)
 verifică aceste limite fără pornirea unui browser. Testele native ale furnizorilor
 injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
+
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Verificarea neutră urmează com.support, com.ui și com.reporting. Clasificatorul Core păstrează fixture-urile private; implementările browser/Extent nu intră în producție.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 <a id="verification"></a>
 <a id="observation-and-optional-reporting-boundaries"></a>
@@ -104,7 +111,7 @@ injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 | Cere o condiție | Învelișul pentru condiție ridică aserțiunea apelantului când nu s-a observat o potrivire | Erorile furnizorului și operațiile blocante păstrează propria limită de eșec |
 | Rulează Core fără raportare | Căutarea opțională nu găsește un jurnal; cererea explicită a unui jurnal eșuează clar | Callback-urile numai pentru consolă nu creează un raport Extent |
 
-[Componentele de așteptare](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
+[Componentele de așteptare](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
 compară valorile și numărul observațiilor. [Raportarea numai cu Core](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
 și [descoperirea furnizorilor](src/test/java/com/reporting/spi/ReportingBackendLoaderTest.java)
 separă lipsa furnizorului, un furnizor și ambiguitatea înainte de construire.

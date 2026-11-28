@@ -9,7 +9,7 @@ import com.api.support.model.UserResponse;
 import com.api.support.steps.UsersSteps;
 import com.api.validation.ResponseValidator;
 import com.support.contract.ids.AtfContractNarrativeIds;
-import com.atf.support.contract.failure.AtfExpectedFailure;
+import com.support.contract.failure.AtfExpectedFailure;
 import com.support.contract.failure.AtfExpectedFailureContractRef;
 import com.support.contract.ids.AtfContractSteps;
 import com.reporting.listener.TestListener;

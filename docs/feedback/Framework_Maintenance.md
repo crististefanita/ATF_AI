@@ -28,8 +28,8 @@ domeniul lor original. Comenzile curente aparțin [Testării](../Testing.md).
   ${ATF_WORK_ROOT}/runs/20261124-framework. Binarele și driverele rămân în
   ${ATF_WORK_ROOT}/cache. Contractele existente de
   [capabilitate](../../atf-tests/src/test/java/com/ui/tests/integration/UiEngineCapabilityContractTest.java),
-  [delegare](../../atf-core/src/test/java/com/atf/ui/component/UiEngineDelegationContractTest.java)
-  și [sursă Selenium](../../atf-selenium/src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java)
+  [delegare](../../atf-core/src/test/java/com/ui/contract/UiEngineDelegationContractTest.java)
+  și [sursă Selenium](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java)
   nu înlocuiesc o probă reală de răspuns de rețea în browser.
 - Dovezi curente: cazul existent de
   [paritate între motoare](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)

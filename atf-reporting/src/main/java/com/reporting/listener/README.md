@@ -24,7 +24,7 @@ să înlocuiască rezultatul original al testului.
 <a id="verification"></a>
 ## Verificare
 
-[Verificările ciclului de viață la eșec](../../../../../test/java/com/atf/reporting/lifecycle/TestListenerFailureContractTest.java)
-și [verificările sesiunilor](../../../../../test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+[Verificările ciclului de viață la eșec](../../../../../test/java/com/reporting/contract/lifecycle/TestListenerFailureContractTest.java)
+și [verificările sesiunilor](../../../../../test/java/com/reporting/contract/regression/ReportingManagerSessionContractTest.java)
 rulează în suita locală menținută. Verificările atașamentelor din browser necesită
 profilul browser explicit. Consultă [Testare](../../../../../../../docs/Testing.md).

@@ -38,6 +38,13 @@ compilarea exemplelor documentate. Helperele pentru surse vin din clasificatorul
 tests al Core, în scop test. Niciuna dintre aceste categorii nu devine dependență
 runtime pentru consumatorii JAR-ului cu reguli.
 
+<a id="verification-packages"></a>
+## Pachete de verificare
+
+Regulile și controalele private folosesc com.atf.governance. Verificările limitelor sursei UI stau în subgrupul ui: inspectează arhitectura, fără a deține comportamentul browser-ului. Aceeași familie de reguli guvernează namespace-urile de test ale tuturor modulelor.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
 <a id="execution"></a>
 ## Execuție
 
