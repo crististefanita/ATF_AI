@@ -126,7 +126,7 @@ reconciled; copying or synchronizing source does not execute its tests again.
 <a id="d-036"></a>
 ## D-036: Concise project identity and source-backed technology orientation
 
-Status: IN PROGRESS. Owner: root documentation and documentation governance.
+Status: VERIFIED within source facts, editorial rules and paired documentation scope. Owner: root documentation and documentation governance.
 Priority 83 (impact 86 / exposure 82 / urgency 77).
 Baseline quality 91 (correctness 93 / verification 88 / clarity 91).
 
@@ -137,3 +137,29 @@ Baseline quality 91 (correctness 93 / verification 88 / clarity 91).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/readme-technology-20261128.
 Closure requires source-bound technology facts, real rejection/repair controls, paired documentation checks and clean synchronized branches.
+
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+The introduction explains API/UI automation and the actual execution stack in
+three sentences. One closed three-column table maps twelve selected technologies
+to roles, source owners and scope; exact versions remain in the POMs. Repeated
+orientation prose is removed, and observation remains distinct from acceptance.
+
+DOC-TECHNOLOGY-STACK checks real rows, source routes and active direct dependency
+scopes. Controls reject an absent/fenced/commented overview, premature or open
+placement, malformed separation, missing/duplicate rows, wrong owners, retired
+reporting, required Extent and incorrect mock/compiler scopes. A managed-only or
+inactive-profile declaration cannot satisfy an active dependency. Real repairs
+clear findings and retain owned hints. Existing source diagrams stay unchanged.
+
+The original one-case negative run fails with a no-op rule. The first repaired
+selection exposes preserved Markdown cell padding; normalization fixes the parser
+without relaxing the facts. The first paired 340-case runs catch a localized test
+literal; deriving the label from document data repairs it without a language
+exception. Both final governance selections pass 340 cases,
+without failures, errors or skips. The 585-method/113-owner inventory, runtime
+code, POMs and Atlas remain unchanged; all 55 document pairs retain their routes.
+
+Structural/source checks complement human review of roles and translated meaning.
+They are not an exhaustive dependency catalogue or a visual certificate for every
+Markdown renderer. Final feedback/edition checks and synchronized branch identities
+are captured separately in the external dossier.

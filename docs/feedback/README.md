@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-The accepted root-documentation review is tracked below. Verified corrections retain their evidence and limits.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
-Current review: [library ownership, reusable API contracts and workspace retention](Module_Architecture.md#m-007).
+Current review: [concise project identity and source-backed technology orientation](Documentation_And_Translation_Review.md#d-036).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-036 | Concise root introduction and governed technology orientation | Root documentation | 83 | 91 | IN PROGRESS | [Acceptance](Documentation_And_Translation_Review.md#d-036) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
@@ -132,6 +132,7 @@ normalizing their presentation does not claim a fresh execution.
 
 | ID | Delivered behavior | Verification |
 |---|---|---|
+| D-036 | Concise root story and a closed source-backed technology overview; quality 97 (98/97/96) | [Source, scope and editorial controls](Documentation_And_Translation_Review.md#d-036) |
 | M-008 | Bounded workspace cleanup with original proof and references retained; quality 97 (98/97/96) | [Retention receipts](Module_Architecture.md#m-008) |
 | M-007 | Library-owned verification families, exact metadata exception and foreign API sequences; quality 98 (98/98/97) | [Migration and qualification](Module_Architecture.md#m-007) |
 | M-006 | Application api/ui families, preserved bodies and coherent historical audit; quality 97 (98/97/96) | [Migration and proof](Module_Architecture.md#m-006) |
