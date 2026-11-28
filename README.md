@@ -16,7 +16,7 @@ Browser adapters implement the UI contract and reporting is optional. Repository
 | [atf-selenium](atf-selenium/README.md) | Selenium implementation of the UI contract |
 | [atf-reporting](atf-reporting/README.md) | TestNG reporting adapters and aggregate publication |
 | [atf-governance](atf-governance/README.md) | Source, dependency and documentation rules with independent contracts |
-| [atf-tests](atf-tests/README.md) | Framework/product helpers in main; existing annotated checks in test |
+| [atf-tests](atf-tests/README.md) | Application support and checks; cross-provider integration |
 
 ```mermaid
 flowchart LR
@@ -25,17 +25,19 @@ flowchart LR
     SE["atf-selenium"] --> Core
     Reporting["atf-reporting"] --> Core
     Tests["atf-tests"] --> API
-    Tests --> PW
-    Tests --> SE
-    Tests --> Reporting
-    Tests --> Governance["atf-governance"]
-    Governance -. audits .-> Core
+    Tests --> Core
+    Tests -. test .-> PW
+    Tests -. test .-> SE
+    Tests -. test .-> Reporting
+    Governance["atf-governance"] -. inspects .-> Core
 ```
 
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show selected compile dependencies; dotted arrows show source inspection. Governance also has test-scoped runtime dependencies for its own contracts, omitted here. Core exposes no REST Assured, Playwright, Selenium or reporting SDK types. [Atlas](atf-atlas/README.md) is documentation-only, outside Maven, and maps source to tests and their evidence limits.
+Solid arrows show selected compile dependencies. Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
+
+Core exposes no REST Assured, Playwright, Selenium or Extent SDK types. [Atlas](atf-atlas/README.md) remains documentation-only, outside the reactor.
 
 </details>
 
@@ -96,6 +98,9 @@ Default runs native module checks and existing framework/governance regressions.
 [framework.properties](atf-core/src/main/resources/framework.properties) supplies classpath defaults; individual JVM properties override them. The JVM property `framework.properties` can point to an existing consumer-owned file. Set `ui.engine` and `reporting.engine`; [Core configuration](atf-core/README.md#configuration) lists the options.
 
 Replace historical `com.ai:test-framework` with `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` for REST, any required browser adapter and optional `com.ai:atf-reporting:1.0.0`. API flows need no browser or reporting module. `atf-tests` holds repository checks and product fixtures; it is not a consumer runtime API.
+
+
+Java packages now use com.api, com.ui, com.reporting, com.support and com.atf. See [migration and test ownership](docs/Module_Test_Ownership.md) for imports, owners and JAR boundaries.
 
 ## Read by task
 

@@ -22,17 +22,17 @@ mvn -B -ntp test
 
 </details>
 
-The root command runs native library checks and the
-[framework-local suite](../atf-tests/src/test/resources/suites/framework-local.xml)
-in atf-tests, plus the independent [governance suite](../atf-governance/src/test/resources/suites/framework-governance.xml). Local regressions use fixtures and doubles
+The root command runs each library-owned local suite, the
+[application/integration local suite](../atf-tests/src/test/resources/suites/framework-local.xml)
+and the independent [governance suite](../atf-governance/src/test/resources/suites/framework-governance.xml). Local regressions use fixtures and doubles
 for configuration, API execution, UI delegation and reporting. They exclude
 browser-dependent cases, intentional failure fixtures and live application
 journeys. A successful compile or a skipped suite is not execution evidence.
 
 ## Selective checks
 
-Use `-pl atf-tests -am` to build the test module and its library dependencies.
-Suite paths below are relative to the atf-tests module:
+Select the actual owner with -pl and include its dependencies with -am.
+Suite paths are relative to that owner; each module has its own suite property:
 
 <details>
 <summary>Run an existing UI/API subset or named contract selection</summary>
@@ -40,17 +40,17 @@ Suite paths below are relative to the atf-tests module:
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
 mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-ui.xml" test
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-api.xml" test
+mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework-api.xml" test
 mvn -B -ntp -pl atf-tests -am "-Dtest=InvoiceEvidenceContractTest,RegistrationSubmissionContractTest,ConfigManagerFileContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
 The class-filter flag lets upstream modules continue when the requested class
-exists only in atf-tests. Check that the selected downstream tests actually ran.
-Use the [API](../atf-tests/src/test/resources/suites/framework-api.xml),
+exists only in an owning module. Check that every requested class actually ran.
+Use the [API](../atf-api/src/test/resources/suites/framework-api.xml),
 [UI](../atf-tests/src/test/resources/suites/framework-ui.xml) or
-[reporting](../atf-tests/src/test/resources/suites/framework-reporting.xml) suite
+[reporting](../atf-reporting/src/test/resources/suites/framework-reporting.xml) suite
 for a maintained subset. These subsets do not replace the complete default
 governance run.
 
@@ -58,7 +58,7 @@ The API subset selects BaseTestAPIContractTest and
 ApiCoreExecutionArchitectureContractTest. It checks framework setup, write
 readiness, retry budgets, call ordering and failure propagation with local
 fixtures and doubles. It does not call the GoRest service. The existing
-[PositiveUserTests](../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 contains two opt-in GoRest write journeys; both require auth.token. An empty
 token causes the shared setup to skip them, which is not passing API application
 acceptance. Record these two execution scopes separately.
@@ -198,9 +198,9 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 SE_OFFLINE controls Selenium Manager network access; Maven's `-o` controls Maven
 artifact resolution. Enable them only after the required assets are cached.
-The browser profile selects
-[framework-browser.xml](../atf-tests/src/test/resources/suites/framework-browser.xml)
-only in atf-tests; native library checks remain part of the reactor run.
+The browser profile selects the existing [reporting browser suite](../atf-reporting/src/test/resources/suites/framework-browser.xml)
+and [provider parity suite](../atf-tests/src/test/resources/suites/framework-browser.xml).
+Other owners retain their local selections in the reactor run.
 The suite uses local pages to cover engine parity, screenshots, window/zoom
 behavior and reporting interactions.
 
@@ -215,15 +215,15 @@ The maintained Extent contracts and aggregate publication are explicit:
 <summary>Run Extent checks and aggregate reporting acceptance</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
+mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
 mvn -B -ntp -Paggregate test
 ```
 
 </details>
 
-The [reporting suite](../atf-tests/src/test/resources/suites/framework-reporting.xml)
+The [reporting suite](../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 checks Extent integration. The
-[aggregate suite](../atf-tests/src/test/resources/suites/framework-aggregate.xml)
+[aggregate suite](../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
 collects executed cases and publishes Extent evidence.
 Inspect the generated artifacts as well as the TestNG outcome: verify counts,
 statuses, timing, attachments and declared output paths.
@@ -250,9 +250,9 @@ Neither maintained framework suite silently opts into the public application.
 
 | Existing owner | Methods | Observed contract |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/ai/atf/ui/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
-| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ai/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
-| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ai/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
+| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
+| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
+| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
 
 Use a separate disposable validation copy and output history for each command.
 Prepare browser binaries using the sections above. The explicit URL below is
@@ -317,7 +317,7 @@ consistency result retains the original native PASS, FAIL and SKIP outcomes.
 
 ## Explicit configuration
 
-[ConfigManager](../atf-core/src/main/java/com/ai/core/support/config/ConfigManager.java)
+[ConfigManager](../atf-core/src/main/java/com/support/config/ConfigManager.java)
 loads the classpath framework.properties resource by default. An explicit file
 replaces that resource; it must provide the settings needed by the selected
 consumer. Individual JVM properties still take precedence.
@@ -364,7 +364,7 @@ Under the default configuration, paths are relative to the validation copy:
 | Surefire/TestNG results | Each tested module's target/surefire-reports |
 | Cross-module results | atf-tests/target/surefire-reports |
 | Extent reports | atf-tests/target/reports |
-| Aggregate publication | atf-tests/target/atf-core-aggregate-report |
+| Aggregate publication | atf-reporting/target/atf-core-aggregate-report |
 
 The aggregate directory retains its compatibility name. Runtime properties can
 redirect report output. Preserve a fresh copy or unique result directories for
@@ -374,3 +374,5 @@ Record the source checkpoint, exact command, selected suite, counts and external
 artifact paths in feedback. Distinguish historical baseline evidence, newly
 executed checks, skipped cases and unexecuted checks. A copied report or a
 renamed directory is not a new run.
+
+Current owners and the fixture classifier are explained in [test ownership](Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.

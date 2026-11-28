@@ -8,7 +8,7 @@ maintained recheck selection. Hints describe plausible corrections; they do not
 establish the root cause or authorize weakening a contract.
 
 The shared formatter belongs to
-[GovernanceFiles](../../atf-governance/src/main/java/com/ai/atf/governance/GovernanceFiles.java).
+[GovernanceFiles](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java).
 Architecture, documentation and English-source checks retain their existing
 validators and finding codes. Messages and comments remain English in both
 editions. This is existing test support, with no runtime service or rule module.

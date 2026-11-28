@@ -11,7 +11,7 @@ scope. Current execution commands belong to [Testing](../Testing.md).
   executable, capabilities and instantiated domain were checked, with no missing
   or nearest typed-CDP warning in the accepted run and no warning suppression.
 - Owner: [atf-selenium](../../atf-selenium/README.md), specifically its
-  [network implementation](../../atf-selenium/src/main/java/com/ai/ui/core/engine/selenium/network).
+  [network implementation](../../atf-selenium/src/main/java/com/ui/engine/selenium/network).
   [atf-tests](../../atf-tests/README.md) owns cross-adapter acceptance.
 - Original reproducer: the retained browser suite with
   `org.seleniumhq.selenium:selenium-java:4.45.0` and downloaded
@@ -25,12 +25,12 @@ scope. Current execution commands belong to [Testing](../Testing.md).
 - Historical evidence: framework-browser-02.log under
   ${ATF_WORK_ROOT}/runs/20261124-framework. Binaries and drivers remain under
   ${ATF_WORK_ROOT}/cache. Existing
-  [capability](../../atf-tests/src/test/java/com/ai/atf/ui/component/UiEngineCapabilityContractTest.java),
-  [delegation](../../atf-tests/src/test/java/com/ai/atf/ui/component/UiEngineDelegationContractTest.java)
-  and [Selenium source](../../atf-tests/src/test/java/com/ai/atf/ui/component/engine/SeleniumEngineInternalContractTest.java)
+  [capability](../../atf-tests/src/test/java/com/atf/ui/component/UiEngineCapabilityContractTest.java),
+  [delegation](../../atf-core/src/test/java/com/atf/ui/component/UiEngineDelegationContractTest.java)
+  and [Selenium source](../../atf-selenium/src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java)
   contracts do not replace a real browser network-response probe.
 - Current evidence: the existing
-  [cross-engine parity fixture](../../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [cross-engine parity fixture](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
   passed 2 positive response probes and 4 URL/method mismatch probes against its
   local server. The accepted standalone browser run passed 120 checks: 108 in
   atf-tests and 12 native library checks. The native exact-provider check and

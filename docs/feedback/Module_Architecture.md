@@ -87,3 +87,20 @@ The source-bound module selections pass 333 governance, 373 framework-local and 
 Seven JARs retain Java 11 bytecode and exclude all 113 existing annotated source types. The 35 API source files retain their original canonical bytes. A separate Maven consumer loads only Core/API ATF artifacts, with REST Assured/schema present and browser/Extent/Mockito absent; no HTTP or browser invocation.
 
 Original diagnostic refusals remain in the external dossier, including stale source owners, dense README prose, missing whole-HTML review and the historical feedback-ID collision. Source guards were adapted to the new owners, without dropping checks. Final paired reactor runs and synchronization retain their own receipts.
+
+<a id="m-003"></a>
+## M-003: Owned module tests and concise Java namespaces
+
+Status: IN PROGRESS. Owner: module architecture and API reuse.
+Priority 93 (impact 94 / exposure 92 / urgency 90).
+Baseline quality 84 (correctness 90 / verification 82 / clarity 79).
+
+- Remove exact ai/core package segments from owned Java sources, reflection, services and maintained selections. Keep Maven/configuration identities stable.
+- Relocate existing library tests and their private fixtures to their owning modules. Keep product helpers and retained journeys in atf-tests, with explicit cross-provider integration.
+- Share Core verification helpers through a test-scoped tests classifier. Keep production JARs free of fixtures and Mockito.
+- Govern all module suite owners, dependency scopes, package paths, naming and all 585 existing method identities. Retain negative controls and actionable repair hints.
+- Qualify a foreign Core/API consumer, paired local builds and the affected existing browser/reporting selections. Preserve original failures and compare package contents.
+- Update EN/RO documentation and Living Markdown/HTML. Preserve historical source identities; do not regenerate or render Atlas or add application E2E.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-package-20261128.
+Closure requires source/method equivalence, explicit owner selections, independent reuse and original passing evidence before synchronization.

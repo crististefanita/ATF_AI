@@ -19,7 +19,7 @@ function image(index){const header=Buffer.alloc(13);header.writeUInt32BE(1);head
 function fixture(options={}){
   const classes=[...new Set(retainedUiE2eInventory.map(entry=>entry.className))],expected={};
   for(const entry of retainedUiE2eInventory)(expected[entry.className]||=[]).push(entry.methodName);
-  const setupClasses=['com.ai.ui.tests.AccountAuthenticatedAreaTests','com.ai.ui.tests.ProfileContactAddressMemoryTests'];
+  const setupClasses=['com.ui.tests.AccountAuthenticatedAreaTests','com.ui.tests.ProfileContactAddressMemoryTests'];
   const firstNative=Object.fromEntries(classes.map(name=>[name,expected[name].slice().sort((left,right)=>left.localeCompare(right))[0]]));
   const engine=options.engine||'playwright',source={
     schemaVersion:1,role:'RETAINED_PRODUCT_E2E_EXECUTION',runId:'component-native-record-'+engine,engine,targetUrl:'https://application.example.test',
@@ -29,7 +29,7 @@ function fixture(options={}){
     screenshotPolicy:{enabled:true,failureOnly:false,captureFinalState:true},selectedClasses:classes,expectedProductMethods:expected,expectedProductCases:16,manifest:{}
   };
   for(const name of classes)source.manifest['atf-tests/src/test/java/'+name.replaceAll('.','/')+'.java']=sha(name);
-  for(const name of ['RegistrationValidation','ProfileAccountValidation'])source.manifest['atf-tests/src/main/java/com/ai/ui/support/validation/'+name+'.java']=sha(name);
+  for(const name of ['RegistrationValidation','ProfileAccountValidation'])source.manifest['atf-tests/src/main/java/com/ui/support/validation/'+name+'.java']=sha(name);
   let next=10;
   const captures=[],cases=[],htmlByClass=new Map(classes.map(name=>[name,[]]));
   const card=(id,label,status,details,terminals,children='')=>'<div class="card"><div class="card-header"><div class="card-toolbar"><span class="badge '+status.toLowerCase()+'-bg log">'+status+'</span></div><div class="card-title"><a class="node" id="'+id+'"><span>'+escape(label)+'</span></a></div></div><div class="collapse"><div class="card-body"><table><tbody>'
@@ -100,7 +100,7 @@ function fixture(options={}){
   }
   const configurationFailures=[];
   if(options.configurationFailure){
-    const entry={className:'com.ai.ui.tests.AccountAuthenticatedAreaTests',methodName:'createCustomerProfile',status:'FAIL'};configurationFailures.push(entry);
+    const entry={className:'com.ui.tests.AccountAuthenticatedAreaTests',methodName:'createCustomerProfile',status:'FAIL'};configurationFailures.push(entry);
     cases.push({...entry,xml:'<testcase classname="'+entry.className+'" name="'+entry.methodName+'"><error message="Original setup failed"/></testcase>'});
   }
   const totals={total:cases.length,passed:cases.filter(entry=>entry.status==='PASS').length,failed:cases.filter(entry=>entry.status==='FAIL').length,skipped:cases.filter(entry=>entry.status==='SKIP').length};
@@ -126,12 +126,20 @@ for(const engine of ['playwright','selenium']){
     assert.equal(result.methods.length,16);assert.equal(result.methods.filter(entry=>entry.screenshots===1).length,16);
     assert.ok(result.methods.every(entry=>entry.redactedInputs>=1&&entry.validationCoverage==='COMPLETE'));
     assert.deepEqual(result.classSetup.map(entry=>entry.state),['COMPLETE','COMPLETE']);
-    assert.equal(result.classSetup[0].setupSubject,'com.ai.ui.tests.AccountAuthenticatedAreaTests#accountFavoritesAreaIsReachable');
-    assert.equal(result.classSetup[1].setupSubject,'com.ai.ui.tests.ProfileContactAddressMemoryTests#profileKeepsRegisteredCityAndState');
+    assert.equal(result.classSetup[0].setupSubject,'com.ui.tests.AccountAuthenticatedAreaTests#accountFavoritesAreaIsReachable');
+    assert.equal(result.classSetup[1].setupSubject,'com.ui.tests.ProfileContactAddressMemoryTests#profileKeepsRegisteredCityAndState');
     assert.ok(result.classSetup.every(entry=>entry.orderedActions.length===8));
-    const legacy=sourceChange(structuredClone(value),source=>{for(const name of ['RegistrationValidation','ProfileAccountValidation']){const current='atf-tests/src/main/java/com/ai/ui/support/validation/'+name+'.java';source.manifest[current.replace('/src/main/','/src/test/')]=source.manifest[current];delete source.manifest[current];}});
+    const legacy=sourceChange(structuredClone(value),source=>{for(const name of ['RegistrationValidation','ProfileAccountValidation']){const current='atf-tests/src/main/java/com/ui/support/validation/'+name+'.java';source.manifest[current.replace('/src/main/','/src/test/')]=source.manifest[current];delete source.manifest[current];}});
     assert.equal(verifyUiE2eAudit(legacy).status,'PASSED','Original historical source owners remain auditable without rewriting their identity.');
-    const ambiguous=sourceChange(structuredClone(value),source=>{const current='atf-tests/src/main/java/com/ai/ui/support/validation/RegistrationValidation.java';source.manifest[current.replace('/src/main/','/src/test/')]=source.manifest[current];});
+    const historical=rebind(JSON.parse(JSON.stringify(value)
+      .replaceAll('com.atf.','com.ai.atf.').replaceAll('com.ui.','com.ai.ui.')
+      .replaceAll('/com/atf/','/com/ai/atf/').replaceAll('/com/ui/','/com/ai/ui/')));
+    const historicalBefore=JSON.stringify(historical);
+    assert.equal(verifyUiE2eAudit(historical).status,'PASSED','Historical packages retain their original native subject identities.');
+    assert.equal(JSON.stringify(historical),historicalBefore,'Never normalize or rewrite an original captured record.');
+    const mixed=sourceChange(structuredClone(value),source=>{source.selectedClasses[0]='com.ai.atf.ui.RegistrationTests';});
+    rejected(mixed,'E2E-SUBJECT');
+    const ambiguous=sourceChange(structuredClone(value),source=>{const current='atf-tests/src/main/java/com/ui/support/validation/RegistrationValidation.java';source.manifest[current.replace('/src/main/','/src/test/')]=source.manifest[current];});
     rejected(ambiguous,'E2E-SOURCE');
     assert.equal(JSON.stringify(value),before,'Pure reconciliation must leave every input unchanged.');
   });
@@ -156,9 +164,9 @@ test('engine, target, explicit screenshot policy and selected source owners cann
     source=>source.args[source.args.indexOf('-Dbase.url=https://application.example.test')]='-Dbase.url=https://other.example.test',
     source=>source.screenshotPolicy.captureFinalState=false,
     source=>delete source.harnessSha256,
-    source=>delete source.manifest['atf-tests/src/main/java/com/ai/ui/support/validation/RegistrationValidation.java']
+    source=>delete source.manifest['atf-tests/src/main/java/com/ui/support/validation/RegistrationValidation.java']
   ])rejected(sourceChange(fixture(),edit),'E2E-SOURCE');
-  rejected(sourceChange(fixture(),source=>source.selectedClasses=['com.ai.atf.governance.DocumentationGovernanceTest']),'E2E-SUBJECT');
+  rejected(sourceChange(fixture(),source=>source.selectedClasses=['com.atf.governance.DocumentationGovernanceTest']),'E2E-SUBJECT');
 });
 test('capture identities and exact original HTML/XML/source bytes are mandatory',()=>{
   for(const field of ['sourceManifestSha256','surefireXmlSha256','htmlSha256','sourceCommit','uiEngine','baseUrl','runId']){
@@ -183,23 +191,23 @@ test('captured navigation evidence must identify the declared application instea
   assert.ok(result.classSetup.every(entry=>entry.state==='NOT_REACHED'));
 });
 test('class setup missing from both original HTML and capture cannot be hidden by successful product bodies',()=>{
-  for(const className of ['com.ai.ui.tests.AccountAuthenticatedAreaTests','com.ai.ui.tests.ProfileContactAddressMemoryTests']){
+  for(const className of ['com.ui.tests.AccountAuthenticatedAreaTests','com.ui.tests.ProfileContactAddressMemoryTests']){
     rejected(fixture({omitSetupFor:className}),'E2E-SETUP');
   }
 });
 test('class setup must remain exactly once under the first native serialized method rather than capture inventory order',()=>{
-  const className='com.ai.ui.tests.AccountAuthenticatedAreaTests';
+  const className='com.ui.tests.AccountAuthenticatedAreaTests';
   rejected(fixture({duplicateSetupFor:className}),'E2E-SETUP');
   rejected(fixture({lateSetupFor:className}),'E2E-SETUP');
   rejected(fixture({wrongSetupParentFor:className}),'E2E-SETUP');
 });
 test('registration login and profile precondition observations cannot be borrowed from test-body actions',()=>{
-  const className='com.ai.ui.tests.ProfileContactAddressMemoryTests';
+  const className='com.ui.tests.ProfileContactAddressMemoryTests';
   rejected(fixture({setupOutside:className}),'E2E-SETUP');
   rejected(fixture({reorderedSetupFor:className}),'E2E-SETUP');
 });
 test('each meaningful setup phase remains independently required without demanding a fixed action count',()=>{
-  const className='com.ai.ui.tests.AccountAuthenticatedAreaTests';
+  const className='com.ui.tests.AccountAuthenticatedAreaTests';
   for(const phase of ['registration navigation','registration submission','login password action','login submission','profile navigation']){
     rejected(fixture({missingSetupPhase:{className,phase}}),'E2E-SETUP');
   }
@@ -207,7 +215,7 @@ test('each meaningful setup phase remains independently required without demandi
 test('duplicate, missing and unrelated native subjects cannot replace the retained inventory',()=>{
   const missing=fixture();missing.capture.methods.pop();rejected(missing,'E2E-SUBJECT');
   const duplicate=fixture();duplicate.capture.methods[1]=structuredClone(duplicate.capture.methods[0]);rejected(duplicate,'E2E-SUBJECT');
-  const unrelated=fixture();unrelated.capture.methods[0].className='com.ai.atf.ui.component.UiEngineActionParityContractTest';rejected(unrelated,'E2E-SUBJECT');
+  const unrelated=fixture();unrelated.capture.methods[0].className='com.atf.ui.component.UiEngineActionParityContractTest';rejected(unrelated,'E2E-SUBJECT');
   rejected(sourceChange(fixture(),source=>source.expectedProductMethods[retainedUiE2eInventory[0].className].pop()),'E2E-SUBJECT');
 });
 test('class collisions, borrowed method nodes and invented native IDs cannot prove ownership',()=>{

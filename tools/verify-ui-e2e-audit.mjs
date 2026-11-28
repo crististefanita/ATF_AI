@@ -3,9 +3,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
-const registration = 'com.ai.atf.ui.RegistrationTests';
-const account = 'com.ai.ui.tests.AccountAuthenticatedAreaTests';
-const profile = 'com.ai.ui.tests.ProfileContactAddressMemoryTests';
+const registration = 'com.atf.ui.RegistrationTests';
+const account = 'com.ui.tests.AccountAuthenticatedAreaTests';
+const profile = 'com.ui.tests.ProfileContactAddressMemoryTests';
 const item = (className, methodName, validations) => Object.freeze({className, methodName, validations:Object.freeze(validations)});
 const contact = ['Validate profile phone', 'Validate profile street'];
 const address = ['Validate profile postal code', 'Validate profile city', 'Validate profile state', 'Validate profile country'];
@@ -253,14 +253,14 @@ function pngMetadata(uri) {
   requireAudit(header&&data&&end&&width>0&&height>0,'E2E-SCREENSHOT','PNG','Screenshot must contain a nonempty PNG image.');
   return {sha256:digest(bytes),mimeType:'image/png',bytes:bytes.length,width,height};
 }
-function expectedMap() {
-  const result={};for(const entry of retainedUiE2eInventory)(result[entry.className]||=[]).push(entry.methodName);
+function expectedMap(entries = retainedUiE2eInventory) {
+  const result={};for(const entry of entries)(result[entry.className]||=[]).push(entry.methodName);
   return result;
 }
 const normalizedMap=value=>Object.entries(value).sort(([left],[right])=>left.localeCompare(right)).map(([name,methods])=>[name,Array.isArray(methods)?methods.slice().sort():methods]);
-function nativeConfiguration(entry) {
+function nativeConfiguration(entry, registration, account, profile, baseClass) {
   const regular=[registration,account,profile].includes(entry.className)&&['setUp','tearDown'].includes(entry.methodName);
-  return regular||entry.className==='com.ai.ui.core.runtime.BaseTestUI'&&['setUp','tearDown'].includes(entry.methodName)
+  return regular||entry.className===baseClass&&['setUp','tearDown'].includes(entry.methodName)
     ||entry.className===registration&&entry.methodName==='before'
     ||[account,profile].includes(entry.className)&&entry.methodName==='createCustomerProfile';
 }
@@ -279,7 +279,12 @@ export function verifyUiE2eAudit({sourceManifestText,surefireXml,extentHtml,capt
   argument('ui.screenshots.enabled','true');argument('ui.screenshots.on.failure.only','false');argument('ui.screenshots.capture.final.state','true');
   requireAudit(object(source.screenshotPolicy)&&source.screenshotPolicy.enabled===true&&source.screenshotPolicy.failureOnly===false&&source.screenshotPolicy.captureFinalState===true,'E2E-SOURCE','screenshotPolicy','Record the explicit final-state screenshot policy before execution.');
   requireAudit(shaPattern.test(source.harnessSha256||''),'E2E-SOURCE','harnessSha256','The original runner harness needs its source hash.');
-  const expected=expectedMap(),classes=Object.keys(expected).sort();
+  const historical=Array.isArray(source.selectedClasses)&&source.selectedClasses.some(name=>name.startsWith('com.ai.'));
+  const subjectClass=name=>historical?name.replace(/^com\.(atf|ui)\./,'com.ai.$1.'):name;
+  const registration=subjectClass('com.atf.ui.RegistrationTests'),account=subjectClass('com.ui.tests.AccountAuthenticatedAreaTests'),profile=subjectClass('com.ui.tests.ProfileContactAddressMemoryTests');
+  const entries=retainedUiE2eInventory.map(entry=>({...entry,className:subjectClass(entry.className)}));
+  const baseClass=historical?'com.ai.ui.core.runtime.BaseTestUI':'com.ui.runtime.BaseTestUI';
+  const expected=expectedMap(entries),classes=Object.keys(expected).sort();
   requireAudit(object(source.expectedProductMethods)&&same(normalizedMap(source.expectedProductMethods),normalizedMap(expected))&&source.expectedProductCases===16,'E2E-SUBJECT','source selection','The exact same sixteen retained subjects must be declared.');
   requireAudit(Array.isArray(source.selectedClasses)&&same(source.selectedClasses.slice().sort(),classes),'E2E-SUBJECT','selectedClasses','Select exactly the three retained product classes.');
   requireAudit(object(source.manifest),'E2E-SOURCE','manifest','Retain the original source-file manifest.');
@@ -287,9 +292,10 @@ export function verifyUiE2eAudit({sourceManifestText,surefireXml,extentHtml,capt
     requireAudit(shaPattern.test(source.manifest[file]||''),'E2E-SOURCE',file,'The executed test and validation owners require captured source hashes.');
   }
   for(const name of ['RegistrationValidation','ProfileAccountValidation']){
-    const owners=['main','test'].map(tree=>'atf-tests/src/'+tree+'/java/com/ai/ui/support/validation/'+name+'.java');
+    const owners=['com/ui','com/ai/ui'].flatMap(namespace=>['main','test'].map(tree=>'atf-tests/src/'+tree+'/java/'+namespace+'/support/validation/'+name+'.java'));
+    const expectedNamespace=historical?'/java/com/ai/ui/':'/java/com/ui/';
     const captured=owners.filter(file=>Object.hasOwn(source.manifest,file));
-    requireAudit(captured.length===1&&shaPattern.test(source.manifest[captured[0]]||''),'E2E-SOURCE',name,'Retain exactly one captured validation owner: current main or historical test source. Never relabel an earlier manifest or keep ambiguous duplicate owners.');
+    requireAudit(captured.length===1&&captured[0].includes(expectedNamespace)&&shaPattern.test(source.manifest[captured[0]]||''),'E2E-SOURCE',name,'Retain exactly one captured validation owner: current main or historical test source. Never relabel an earlier manifest or keep ambiguous duplicate owners.');
   }
   requireAudit(object(capture)&&capture.schemaVersion===1&&capture.captureMode==='NATIVE_CHROMIUM_DOM','E2E-DOM','capture','Use the native document capture contract.');
   for(const [field,actual]of Object.entries({runId:source.runId,sourceCommit:source.sourceCommit,uiEngine:source.engine,baseUrl:source.targetUrl})){
@@ -299,10 +305,10 @@ export function verifyUiE2eAudit({sourceManifestText,surefireXml,extentHtml,capt
     requireAudit(capture[field]===actual,'E2E-ID',field,'Capture must bind the exact original source manifest, XML and HTML bytes.');
   }
   requireAudit(shaPattern.test(capture.probeSha256||'')&&capture.reportMode==='runtime-audited','E2E-DOM','capture identity','Capture the native probe hash and actual runtime-audited report mode.');
-  const native=readSurefireUiResults(surefireXml),inventory=new Map(retainedUiE2eInventory.map(entry=>[key(entry),entry]));
+  const native=readSurefireUiResults(surefireXml),inventory=new Map(entries.map(entry=>[key(entry),entry]));
   const product=native.cases.filter(entry=>inventory.has(key(entry))),configurations=native.cases.filter(entry=>!inventory.has(key(entry)));
   requireAudit(product.length===16&&product.every(entry=>inventory.has(key(entry))),'E2E-SUBJECT','native XML','Every retained product subject must appear exactly once.');
-  requireAudit(configurations.every(nativeConfiguration),'E2E-SUBJECT','native XML','Unrelated tests cannot replace or extend the product acceptance selection.');
+  requireAudit(configurations.every(entry=>nativeConfiguration(entry,registration,account,profile,baseClass)),'E2E-SUBJECT','native XML','Unrelated tests cannot replace or extend the product acceptance selection.');
   const configurationCapture=capture.configurationFailures||[];
   requireAudit(Array.isArray(configurationCapture)&&configurationCapture.every(entry=>object(entry)&&typeof entry.className==='string'&&typeof entry.methodName==='string')&&same(configurationCapture.map(entry=>[key(entry),outcome(entry.status)]).sort(),configurations.map(entry=>[key(entry),entry.status]).sort()),'E2E-SUBJECT','configurationFailures','Preserve every additional native configuration outcome separately.');
   requireAudit(object(capture.totals)&&same(['total','passed','failed','skipped'].map(field=>capture.totals[field]),['total','passed','failed','skipped'].map(field=>native.totals[field])),'E2E-VERDICT','totals','Native Extent totals must agree with all XML outcomes, including configuration cases.');

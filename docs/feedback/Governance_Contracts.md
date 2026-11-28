@@ -47,9 +47,9 @@ They are separate QA executions, not additional reactor cases.
 ## G-002: Source visibility and execution ownership
 
 - Owner: atf-tests,
-  [GovernanceFiles](../../atf-governance/src/main/java/com/ai/atf/governance/GovernanceFiles.java),
-  [FrameworkArchitectureRules](../../atf-governance/src/main/java/com/ai/atf/governance/FrameworkArchitectureRules.java)
-  and [existing architecture regressions](../../atf-governance/src/test/java/com/ai/atf/governance/FrameworkArchitectureGovernanceTest.java).
+  [GovernanceFiles](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java),
+  [FrameworkArchitectureRules](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java)
+  and [existing architecture regressions](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java).
 - Original observation: global directory-name exclusions could hide legal source packages
   named target or artifacts. Whole-runtime pause, console and interrupt policies
   were documented or checked locally but not governed across modules.
@@ -71,8 +71,8 @@ They are separate QA executions, not additional reactor cases.
 ## G-003: Executable documentation facts and lifecycle
 
 - Owner: existing
-  [documentation rules](../../atf-governance/src/main/java/com/ai/atf/governance/MarkdownDocumentationRules.java)
-  and [focused documentation-test owners](../../docs/governance/README.md),
+  [documentation rules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java)
+  and [focused documentation-test owners](../governance/README.md),
   stable guides and the canonical Living Architecture Markdown/HTML pair.
 - Original observation: fenced Maven commands were not tied to real profile/module/suite/test
   selections, and a changed documented default could remain green after simply
@@ -97,9 +97,9 @@ They are separate QA executions, not additional reactor cases.
 ## T-002: Actual API execution and local browser network evidence
 
 - Owner: existing
-  [API execution regressions](../../atf-tests/src/test/java/com/ai/atf/core/support/base/ApiCoreExecutionArchitectureContractTest.java),
-  [reporting-session regressions](../../atf-tests/src/test/java/com/ai/atf/core/reporting/regression/ReportingManagerSessionContractTest.java)
-  and [cross-engine parity fixture](../../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java).
+  [API execution regressions](../../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java),
+  [reporting-session regressions](../../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+  and [cross-engine parity fixture](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java).
 - Original observation: retry policy/parser checks did not execute ApiRequestExecutor itself.
   No real browser network-response acceptance was recorded; capability, delegation
   and source checks could not establish observed request/response payloads.
@@ -124,7 +124,7 @@ They are separate QA executions, not additional reactor cases.
 ## F-009: Negative API retry budgets skip the request
 
 - Owner: atf-core
-  [ApiRuntimeOptions](../../atf-api/src/main/java/com/ai/api/core/client/ApiRuntimeOptions.java)
+  [ApiRuntimeOptions](../../atf-api/src/main/java/com/api/client/ApiRuntimeOptions.java)
   and the existing API execution regressions linked in T-002.
 - Original reproducer: create options with maxRateLimitRetries=-1 and execute a request
   whose supplier increments a counter. The unchanged compiled baseline returned
@@ -147,7 +147,7 @@ They are separate QA executions, not additional reactor cases.
 ## G-004: English authored source, comments and diagnostics
 
 - Owner: atf-tests JavaSourceScanner and its existing
-  [language-governance regressions](../../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java),
+  [language-governance regressions](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
   with [ENG-001](../governance/Code_And_Documentation_Policy.md#english-source-and-comments)
   and documentation governance as the public contract owners.
 - Requirement: all authored code identifiers, comments/Javadoc and framework/test
@@ -178,8 +178,8 @@ They are separate QA executions, not additional reactor cases.
 ## F-010: Repeated configuration changes lose an absent original value
 
 - Owner: existing
-  [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/ai/core/support/contract/ids/AtfRuntimeConfigSandbox.java),
-  [configuration regressions](../../atf-tests/src/test/java/com/ai/atf/core/support/config/ConfigManagerFileContractTest.java)
+  [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/support/contract/ids/AtfRuntimeConfigSandbox.java),
+  [configuration regressions](../../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
   and reporting-session regressions linked in T-002.
 - Original observation: putIfAbsent treats an existing null snapshot as absent. Starting with
   no property, setting it to A and then B replaces the original null snapshot
@@ -201,7 +201,7 @@ They are separate QA executions, not additional reactor cases.
 ## T-003: Input-value success regression depends on scheduler latency
 
 - Owner: existing
-  [WaitUtilsContractTest](../../atf-tests/src/test/java/com/ai/atf/ui/component/WaitUtilsContractTest.java);
+  [WaitUtilsContractTest](../../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java);
   production WaitUtils is unchanged.
 - Reproducer: modules-phase2-aggregate-readme-final.log records a failure after
   one empty value read. The success fixture requires two observations, polls at

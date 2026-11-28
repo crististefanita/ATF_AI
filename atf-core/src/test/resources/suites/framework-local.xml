@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="atf-core local" verbose="1" parallel="none">
+    <test name="atf-core local">
+        <classes>
+            <class name="com.reporting.ConsoleOnlyReportingContractTest"/>
+            <class name="com.reporting.spi.ReportingBackendLoaderTest"/>
+            <class name="com.ui.engine.UiEngineRegistryTest"/>
+            <class name="com.atf.support.base.BaseTestUIContractTest"/>
+            <class name="com.atf.support.config.ConfigManagerFileContractTest"/>
+            <class name="com.atf.support.contract.failure.AtfExpectedFailureContractTest"/>
+            <class name="com.atf.support.contracts.yaml.ContractIndexContractTest"/>
+            <class name="com.atf.support.contracts.yaml.SimpleYamlContractLoaderContractTest"/>
+            <class name="com.atf.support.contracts.yaml.YamlEnumsContractTest"/>
+            <class name="com.atf.support.contracts.yaml.YamlScalarListsContractTest"/>
+            <class name="com.atf.support.contracts.yaml.YamlScalarsContractTest"/>
+            <class name="com.atf.support.html.HtmlTableContractTest"/>
+            <class name="com.atf.ui.component.UiEngineDelegationContractTest"/>
+            <class name="com.atf.ui.component.UiEngineRuntimeOptionsContractTest"/>
+            <class name="com.atf.ui.component.WaitUtilsContractTest"/>
+            <class name="com.atf.ui.component.config.FrameworkRuntimeUiDefaultsContractTest"/>
+            <class name="com.atf.reporting.attachment.FinalStateAttachmentRegistryTest"/>
+            <class name="com.atf.reporting.regression.StepLoggerContractTest"/>
+            <class name="com.atf.reporting.window.UIWindowSizeResolverContractTest"/>
+        </classes>
+    </test>
+</suite>

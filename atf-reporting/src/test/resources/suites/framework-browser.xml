@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="atf-reporting browser" verbose="1" parallel="none">
+    <test name="atf-reporting browser">
+        <classes>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkListenerFixtureContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkReportModeContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkRuntimeAuditContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkRuntimeTimelineContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkShellStyleContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkStatusDropdownContractTest"/>
+            <class name="com.atf.reporting.adapters.spark.ExtentSparkTreeCollapseContractTest"/>
+            <class name="com.atf.reporting.adapters.tags.ExtentSparkRuntimeTagTablesContractTest"/>
+            <class name="com.atf.reporting.adapters.tags.ExtentSparkTagNavigationContractTest"/>
+            <class name="com.atf.reporting.screenshot.ExtentScreenshotArtifactSmokeTest"/>
+            <class name="com.atf.reporting.screenshot.UiEngineBrowserWindowContractSmokeTest"/>
+            <class name="com.atf.reporting.screenshot.UiEngineConfiguredRuntimeParityContractTest"/>
+            <class name="com.atf.reporting.screenshot.UiEngineScreenshotSmokeTest"/>
+            <class name="com.atf.reporting.window.UIZoomRuntimeReportingContractTest"/>
+        </classes>
+    </test>
+</suite>

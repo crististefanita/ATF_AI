@@ -108,7 +108,7 @@ explain local implementation responsibilities. The canonical
 [review policy](governance/Code_And_Documentation_Policy.md) owns the checklist;
 module guides describe only its concrete application.
 
-Governance in atf-tests checks module ownership, source boundaries and maintained
+Governance in atf-governance checks module ownership, source boundaries and maintained
 documentation. Changes to a guard should retain a useful failing fixture or
 behavioral regression; a source move alone does not justify weakening a
 boundary.

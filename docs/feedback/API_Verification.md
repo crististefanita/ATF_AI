@@ -40,11 +40,11 @@ order. They do not send requests to GoRest or prove an external deployment.
 
 ## Existing GoRest journeys
 
-[PositiveUserTests](../../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 retains its two existing write journeys: create with schema validation, and
 create/wait/delete. Neither was selected or executed in this verification.
 The bundled auth.token is empty, and no token override was supplied.
-[BaseTestAPI](../../atf-api/src/main/java/com/ai/api/core/BaseTestAPI.java)
+[BaseTestAPI](../../atf-api/src/main/java/com/api/BaseTestAPI.java)
 raises SkipException when the write token is absent. An unavailable token or
 a skipped write journey must not be presented as a passing GoRest result.
 

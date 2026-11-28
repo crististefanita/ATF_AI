@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No accepted implementation TODOs remain; bounded verified corrections are retained below.
+The accepted module/package migration is tracked below; historical verified corrections retain their scope.
 
 Current review: [live source, documentation, Atlas/RAG and framework attributes](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-003 | Simplify packages and move existing library verification to its owner | Module architecture | 93 | 84 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-003) |
 
 
 The register is reserved for framework governance, stability and documentation.

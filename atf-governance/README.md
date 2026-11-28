@@ -2,23 +2,23 @@
 
 ## Overview
 
-Code, dependency and documentation governance has its own Maven owner:
-`com.ai:atf-governance:1.0.0`. Rules and helpers are packaged from `src/main`;
-existing classes annotated with TestNG `@Test` execute from `src/test`.
+Code, dependency, test-selection and documentation governance has its own owner:
+com.ai:atf-governance:1.0.0. Reusable rules are packaged from main; existing
+annotated contracts and their negative controls execute from test.
 
 ```mermaid
 flowchart LR
-    Source["Live source and documents"] --> Rules["Main rules and helpers"]
-    Rules --> Finding["Owned finding and repair hint"]
-    Cases["Existing annotated tests"] --> Rules
+    Source["All owned source trees"] --> Rules["Rules and explicit boundaries"]
+    Rules --> Finding["Observed finding and repair hint"]
+    Cases["Owned negative controls"] --> Rules
 ```
 
 <details>
-<summary>Legend: inspection and independent counterexamples</summary>
+<summary>Legend: inspection and independent controls</summary>
 
-Arrows describe source inspection and rule invocation. Existing tests exercise
-valid inputs, meaningful violations and real repairs. A finding identifies an
-owner and a recheck; it does not prove a root cause or remote application behavior.
+Arrows show inspection and rule invocation. A finding identifies the observed
+rule, owner and recheck. Tests retain the violation and the real repair;
+inspection does not establish remote application behavior.
 
 </details>
 
@@ -26,23 +26,20 @@ owner and a recheck; it does not prove a root cause or remote application behavi
 
 | Source root | Responsibility |
 |---|---|
-| [src/main/java](src/main/java) | Architecture, documentation, translation and lexical rules; shared source paths |
-| [src/test/java](src/test/java) | Existing annotated governance contracts and their negative controls |
-| [governance resources](src/test/resources/governance) | One reviewed method inventory spanning governance and framework checks |
-| [governance suite](src/test/resources/suites/framework-governance.xml) | Explicit default class selection |
+| [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
+| [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
+| [Method inventory](src/test/resources/governance) | All 585 existing methods across seven module test trees |
+| [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
-The main helper JAR uses the JDK and TestNG. Runtime libraries are test dependencies
-for provider discovery and compilation of documented examples; those test dependencies
-do not become dependencies of consumers of this helper JAR.
-
-Framework and product helpers belong to [atf-tests](../atf-tests/README.md).
-Both verification modules enforce the same source-root rule: helpers in main,
-annotated TestNG classes and nested annotated fixtures in test.
+Runtime libraries are test dependencies for provider discovery and compilation
+of documented examples. Shared source-path helpers come from the test-scoped
+Core tests classifier. Neither dependency category becomes a runtime dependency
+of consumers of this rule JAR.
 
 ## Execution
 
 <details>
-<summary>Run governance or the complete reactor</summary>
+<summary>Run the owned gate or complete reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -51,11 +48,11 @@ mvn -B -ntp verify
 
 </details>
 
-The root build runs governance before atf-tests. The browser and aggregate profiles
-change the atf-tests selection; governance keeps its own default suite. Filtered
-runs are focused evidence, not substitutes for complete reactor acceptance.
+Library-local tests execute in their owners before governance. Module browser
+and aggregate profiles retain independent selections. A focused result supplies
+its own evidence and does not replace complete reactor qualification.
 
-Use the [policy](../docs/governance/Code_And_Documentation_Policy.md) and
+Use the [policy](../docs/governance/Code_And_Documentation_Policy.md),
+[module ownership](../docs/Module_Test_Ownership.md) and
 [diagnostic workflow](../docs/governance/Failure_Diagnostics.md) to inspect a failure.
-Preserve original outcomes and qualify the actual repair. [Testing](../docs/Testing.md)
-explains the difference between governance, components and application acceptance.
+Preserve original outcomes, verify the repair and keep its proof boundary explicit.

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="atf-reporting reporting" verbose="1" parallel="none">
+    <test name="atf-reporting reporting">
+        <classes>
+            <class name="com.atf.reporting.adapters.ExtentAdapterDirectoryContractTest"/>
+            <class name="com.atf.reporting.adapters.ExtentAdapterTest"/>
+            <class name="com.atf.reporting.adapters.ExtentHtmlPatchPipelineContractTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkCollapsePolicyComponentTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkFailureTriageCssComponentTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkRuntimeAuditCssComponentTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkSideNavSelectionCssComponentTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkThemeCompositionContractTest"/>
+            <class name="com.atf.reporting.adapters.css.ExtentSparkVisualTokensComponentTest"/>
+            <class name="com.atf.reporting.adapters.failure.ExtentSparkFailureTriageContractTest"/>
+            <class name="com.atf.reporting.adapters.visual.ExtentSparkStatusDropdownVisualReportTest"/>
+            <class name="com.atf.reporting.aggregate.AggregateExtentTestDisplayContractTest"/>
+            <class name="com.atf.reporting.aggregate.AtfCoreAggregateExtentContractTest"/>
+            <class name="com.atf.reporting.aggregate.command.AtfCoreAggregateRunCommandContractTest"/>
+            <class name="com.atf.reporting.aggregate.design.AggregateExtentWriterDesignContractTest"/>
+            <class name="com.atf.reporting.aggregate.parallel.AggregateParallelCollectionContractTest"/>
+            <class name="com.atf.reporting.aggregate.parallel.AggregateParallelExtentPublisherContractTest"/>
+            <class name="com.atf.reporting.aggregate.timing.AggregateExtentSummaryNodeTimingReconcilerContractTest"/>
+            <class name="com.atf.reporting.attachment.FailureAttachmentRegistryTest"/>
+            <class name="com.atf.reporting.html.HtmlClassMatcherContractTest"/>
+            <class name="com.atf.reporting.lifecycle.TestListenerFailureContractTest"/>
+            <class name="com.atf.reporting.listener.FailureSummaryPreviewContractTest"/>
+            <class name="com.atf.reporting.regression.ExtentHtmlPatchPlanContractTest"/>
+            <class name="com.atf.reporting.regression.ExtentRuntimeAuditValueObjectContractTest"/>
+            <class name="com.atf.reporting.regression.ExtentRuntimeReportLocatorContractTest"/>
+            <class name="com.atf.reporting.regression.NonBlockingDiagnosticContractTest"/>
+            <class name="com.atf.reporting.regression.ReportingManagerSessionContractTest"/>
+            <class name="com.atf.reporting.regression.RuntimeAuditPublisherCoordinatorContractTest"/>
+            <class name="com.atf.reporting.regression.overview.ExtentOverviewTopCardsTimingContractTest"/>
+            <class name="com.atf.reporting.regression.overview.ExtentPublishedOverviewInspectorContractTest"/>
+            <class name="com.atf.reporting.lifecycle.BeforeMethodMustNotCreateStandaloneTest"/>
+            <class name="com.atf.reporting.listener.TestDisplayNameContractTest"/>
+            <class name="com.atf.reporting.screenshot.FinalUiScreenshotContractTest"/>
+        </classes>
+    </test>
+</suite>

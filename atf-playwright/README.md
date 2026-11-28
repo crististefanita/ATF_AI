@@ -7,14 +7,14 @@ SDK. Its coordinates are `com.ai:atf-playwright:1.0.0`.
 
 ## Ownership and entry points
 
-The [Playwright engine package](src/main/java/com/ai/ui/core/engine/playwright)
+The [Playwright engine package](src/main/java/com/ui/engine/playwright)
 owns browser/context/page lifecycle, element actions and reads, locator
 translation, screenshots, zoom and network evidence. The module registers its
 UiEngineProvider through ServiceLoader.
 
-The [provider](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightProvider.java)
-creates the [engine](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightEngine.java);
-the [browser session](src/main/java/com/ai/ui/core/engine/playwright/PlaywrightBrowserSession.java)
+The [provider](src/main/java/com/ui/engine/playwright/PlaywrightProvider.java)
+creates the [engine](src/main/java/com/ui/engine/playwright/PlaywrightEngine.java);
+the [browser session](src/main/java/com/ui/engine/playwright/PlaywrightBrowserSession.java)
 owns Playwright browser/context/page creation and cleanup.
 
 ```mermaid
@@ -67,9 +67,9 @@ repository test selection. It uses the neutral API and a local data page, with
 no public application dependency:
 
 ```java compile
-import com.ai.ui.core.runtime.BaseTestUI;
-import com.ai.ui.core.runtime.DriverManager;
-import com.ai.ui.support.actions.UIActions;
+import com.ui.runtime.BaseTestUI;
+import com.ui.runtime.DriverManager;
+import com.ui.support.actions.UIActions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -105,7 +105,7 @@ resources in reverse order. A persistent context owns its browser; close the
 context and Playwright, then remove the temporary profile. Preserve the original
 failure and retain distinct cleanup causes as suppressed exceptions.
 
-The existing [provider test](src/test/java/com/ai/ui/core/engine/playwright/PlaywrightProviderTest.java)
+The existing [provider test](src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java)
 uses a package-local acquisition seam to exercise success, RuntimeException,
 Error and cleanup failures without browser launch. Normal close preserves its
 first failure while still closing later resources. Real process termination
@@ -135,11 +135,11 @@ The first command runs native provider/Core checks without starting a browser.
 
 | Behavior | Existing executable source |
 |---|---|
-| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identifiers, comments, logs and assertion messages **MUST be in English**.
 Canonical documentation is English; Romanian README translations follow the
 [edition contract](../docs/governance/Readme_Editions.md). Apply the [code/documentation policy](../docs/governance/Code_And_Documentation_Policy.md)
-and retain meaningful [scanner fixtures](../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java).
+and retain meaningful [scanner fixtures](../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java).

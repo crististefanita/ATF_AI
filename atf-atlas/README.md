@@ -49,7 +49,7 @@ operation, value/artifact and observed outcome. Link the implementation/support,
 positive and meaningful negative checks, suite and remaining boundary.
 
 For example, the existing
-[request-executor regression](../atf-tests/src/test/java/com/ai/atf/core/support/base/ApiCoreExecutionArchitectureContractTest.java)
+[request-executor regression](../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java)
 describes a rate-limited response, the recorded delay, a retry and the unchanged
 observed final response. Explain that contract and its oracle separately from a
 Core dependency arrow. Reading the test does not establish a fresh execution.
@@ -148,7 +148,7 @@ Run from an isolated reactor copy, following [Development](../docs/Development.m
 <summary>Run Verification commands</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>

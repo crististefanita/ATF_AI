@@ -98,9 +98,9 @@ documented area and evidence, using the existing rubric.
   must pin the executable as well as the driver version; an installed Chrome
   that happens to share the version is not equivalent binary-selection proof.
 - Delivered: the existing
-  [native provider check](../../atf-selenium/src/test/java/com/ai/ui/core/engine/selenium/SeleniumProviderTest.java)
+  [native provider check](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumProviderTest.java)
   selects exact v158CdpInfo. The existing
-  [browser fixture](../../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [browser fixture](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
   verifies actual browser/driver capabilities, CDP product, instantiated
   v158Domains and the launched binary against SE_BROWSER_PATH. Both positive
   probes and all four URL/method mismatch probes passed in full browser acceptance.
@@ -138,8 +138,8 @@ Primary references supporting the selected matrix and setup:
   Windows/UNC/account-root forms and environment-derived paths. Build/test a
   relocated disposable copy and retain source comparisons.
 - Verification: existing
-  [path governance](../../atf-governance/src/main/java/com/ai/atf/governance/GovernanceFiles.java)
-  and [architecture fixtures](../../atf-governance/src/test/java/com/ai/atf/governance/FrameworkArchitectureGovernanceTest.java)
+  [path governance](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java)
+  and [architecture fixtures](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java)
   check fixed paths in owned text and decoded Java literals. Dynamic home/caller
   roots, JVM temp/user-home resolution, HTTP/API paths and explicit XPath selectors
   remain valid. The accepted local and aggregate copies both ran successfully

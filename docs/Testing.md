@@ -33,13 +33,13 @@ flowchart LR
 
 | Lane | Design owner | Observable oracle | Proof limit |
 |---|---|---|---|
-| API | [Request executor](../atf-api/src/main/java/com/ai/api/core/client/ApiRequestExecutor.java) | Request order, retry budget and original failure | Doubles prove local execution contracts; GoRest needs separate execution |
-| Playwright | [Playwright provider](../atf-playwright/src/main/java/com/ai/ui/core/engine/playwright/PlaywrightProvider.java) | Acquired resources, page state and actual response | Component collaborators do not prove Chromium behavior |
-| Selenium | [Selenium provider](../atf-selenium/src/main/java/com/ai/ui/core/engine/selenium/SeleniumProvider.java) | Acquired resources, page state and actual response | Browser proof binds the selected binary, driver and typed CDP |
+| API | [Request executor](../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) | Request order, retry budget and original failure | Doubles prove local execution contracts; GoRest needs separate execution |
+| Playwright | [Playwright provider](../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Acquired resources, page state and actual response | Component collaborators do not prove Chromium behavior |
+| Selenium | [Selenium provider](../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Acquired resources, page state and actual response | Browser proof binds the selected binary, driver and typed CDP |
 
-The [API subset](../atf-tests/src/test/resources/suites/framework-api.xml) owns
+The [API subset](../atf-api/src/test/resources/suites/framework-api.xml) owns
 local API selection. Provider-native checks observe resource rollback;
-[locator/network parity](../atf-tests/src/test/java/com/ai/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+[locator/network parity](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
 observes actual page state and a local server's request/response through both adapters.
 These are distinct proof levels, even when they protect the same abstraction.
 
@@ -75,40 +75,40 @@ flowchart LR
 
 ## Local baseline
 
-The default reactor runs native library checks, the independent
+The default reactor runs each library's owned local suite, the independent
 [governance suite](../atf-governance/src/test/resources/suites/framework-governance.xml)
-and [framework-local.xml](../atf-tests/src/test/resources/suites/framework-local.xml).
-It covers API execution, UI delegation/configuration, reporting and governance
-without opting into browser-dependent or application classes.
+and the [application/integration local suite](../atf-tests/src/test/resources/suites/framework-local.xml).
+Default class ownership is explicit; dependency test classes are not selected implicitly.
 
-- Observe budgets, call ordering and failure propagation in local API checks.
-- Observe strict UI options, teardown cleanup and acquisition rollback through
-  injected collaborators for both providers.
-- Use independent state or failure identity as the oracle; returning from an
-  action or calling the same helper twice is insufficient proof.
-- Test negative controls and the real repair. Preserve the original failure.
+- API owns request budgets, call ordering, lifecycle and original failure propagation.
+- Core owns shared configuration, common UI delegation and neutral support contracts.
+- Reporting owns backend integration, emitted evidence and component presentation.
+- Application components and cross-provider contracts retain their own subjects.
 
-Qualify test infrastructure separately: retain owned sources when pruning generated
-output, repeat original lifecycle assertions and record the exact checkout/encoding.
-A local repeat is bounded evidence, not a long-term CI rate; see
-[T-007](feedback/Code_And_Documentation_Maturity.md#t-007).
+Keep fixture outcomes separate from deployment acceptance. Observe independent
+state or failure identity, retain negative controls and verify the actual repair.
+
+See [module test ownership](Module_Test_Ownership.md) for source and test-JAR boundaries.
 
 The [method inventory policy](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-protects reviewed test identities; it does not establish execution.
-See the [local baseline recipe](Testing_Commands.md#local-baseline).
+pins all 585 existing methods and 113 executable class owners. Inventory checks
+do not establish execution. Use the [local baseline recipe](Testing_Commands.md#local-baseline).
+
 
 ## Selective checks
 
-| Focus | Existing selection | Design question |
+| Focus | Existing owner selection | Design question |
 |---|---|---|
-| API | [API suite](../atf-tests/src/test/resources/suites/framework-api.xml) | Are setup, write readiness, budgets and failures preserved locally? |
-| UI | [UI suite](../atf-tests/src/test/resources/suites/framework-ui.xml) | Do common actions, options and lifecycle retain their contracts? |
-| Reporting | [Reporting suite](../atf-tests/src/test/resources/suites/framework-reporting.xml) | Do adapters preserve outcome and evidence structure? |
+| API | [API suite](../atf-api/src/test/resources/suites/framework-api.xml) | Are setup, readiness, budgets and failures preserved locally? |
+| Core | [Core local suite](../atf-core/src/test/resources/suites/framework-local.xml) | Do common options, actions and lifecycle retain their contracts? |
+| Reporting | [Reporting suite](../atf-reporting/src/test/resources/suites/framework-reporting.xml) | Do adapters preserve outcomes and evidence structure? |
+| Product/integration | [Application local suite](../atf-tests/src/test/resources/suites/framework-local.xml) | Do product components and deliberate provider composition retain their own oracles? |
 
-A class filter can let upstream modules with no match continue. Inspect the
-requested downstream test identities and outcomes; successful compilation is
-insufficient. The [selective recipes](Testing_Commands.md#selective-checks)
-keep these focused selections separate from the complete local baseline.
+A class filter can explicitly allow upstream modules with no match to continue.
+Inspect the requested identities and native outcomes; compilation or an empty
+selection is insufficient proof. [Selective recipes](Testing_Commands.md#selective-checks)
+state the real owner and keep focused results separate from full qualification.
+
 
 ## Browser preparation and checks
 
@@ -137,11 +137,17 @@ application acceptance. Preserve complete screenshots and original failures.
 
 ## Reporting acceptance
 
-The [reporting subset](../atf-tests/src/test/resources/suites/framework-reporting.xml)
-checks integration; the [aggregate suite](../atf-tests/src/test/resources/suites/framework-aggregate.xml)
-collects executed cases and publishes Extent.
-Review counts, statuses, timing and attachments against native results using the
-[reporting recipes](Testing_Commands.md#reporting-acceptance).
+The [reporting subset](../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+checks backend integration. Its [aggregate suite](../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
+retains exactly the reporting module's local class inventory and publishes Extent.
+The reader covers those component cases, not the complete reactor or application journeys.
+
+Reconcile statuses, counts, timing and attachments with the original native
+results. Other modules retain their own Surefire reports. Metadata-only report
+subjects supply controlled presentation inputs and do not represent an application execution.
+
+Use the [reporting recipes](Testing_Commands.md#reporting-acceptance).
+
 
 ## Application journeys
 
@@ -149,7 +155,7 @@ Existing application classes are opt-in. Configure the intended `base.url` or
 `base.url.api`; API writes require an explicit `auth.token`. The local API subset
 uses fixtures/doubles and makes no GoRest request.
 
-[PositiveUserTests](../atf-tests/src/test/java/com/ai/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 contains two existing GoRest writes. Missing credentials can produce setup SKIP;
 that is not application acceptance. Use the
 [application prerequisites](Testing_Commands.md#application-journeys).
@@ -162,9 +168,9 @@ separate from framework-ui and framework-browser.
 
 | Existing owner | Methods | Observed boundary |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/ai/atf/ui/RegistrationTests.java) | 6 | Registration and invalid-input rejection |
-| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ai/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Account, profile, favorites, invoices and messages navigation |
-| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ai/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact/address values observed in profile |
+| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Registration and invalid-input rejection |
+| [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Account, profile, favorites, invoices and messages navigation |
+| [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact/address values observed in profile |
 
 - Action PASS means technical completion. Business PASS needs a separate
   expected/actual validation; a negative case passes when its rejection oracle succeeds.

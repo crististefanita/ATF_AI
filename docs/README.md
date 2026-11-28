@@ -40,3 +40,5 @@ The [code and documentation policy](governance/Code_And_Documentation_Policy.md)
 - Module READMEs describe use and verification; package guides explain local responsibilities.
 - The separate [Atlas](../atf-atlas/README.md) connects capabilities to existing source/tests and their proof limits.
 - Link to these owners rather than copying their contracts into another guide.
+
+See [test ownership and package migration](Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.

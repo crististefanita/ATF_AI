@@ -24,14 +24,14 @@ Arrows show TestNG lifecycle and neutral Core step events reaching the Extent ba
 
 | Area | Owner |
 |---|---|
-| Vendor translation | [Adapters](src/main/java/com/ai/core/reporting/adapters/README.md) |
-| TestNG events and runtime outcomes | [Listener](src/main/java/com/ai/core/reporting/listener/README.md) |
-| Combined executed-case publication | [Aggregate reporting](src/main/java/com/ai/core/reporting/aggregate/README.md) |
+| Vendor translation | [Adapters](src/main/java/com/reporting/adapters/README.md) |
+| TestNG events and runtime outcomes | [Listener](src/main/java/com/reporting/listener/README.md) |
+| Combined executed-case publication | [Aggregate reporting](src/main/java/com/reporting/aggregate/README.md) |
 | Runtime artifacts | Attachment registries, screenshots, audit and report HTML |
 
-[DefaultReportingBackend](src/main/java/com/ai/core/reporting/DefaultReportingBackend.java) implements the Core ReportingBackend SPI and is discovered through ServiceLoader.
+[DefaultReportingBackend](src/main/java/com/reporting/DefaultReportingBackend.java) implements the Core ReportingBackend SPI and is discovered through ServiceLoader.
 
-- [ReportingTestListener](src/main/java/com/ai/core/reporting/listener/ReportingTestListener.java) is the concrete lifecycle listener, reached through Core's compatibility facade.
+- [ReportingTestListener](src/main/java/com/reporting/listener/ReportingTestListener.java) is the concrete lifecycle listener, reached through Core's compatibility facade.
 - Core owns the neutral ReportLogger/TestStatus/step contracts and carries no vendor listener annotation.
 
 ## Dependencies and configuration
@@ -58,8 +58,8 @@ They do not establish arbitrary scheduling, real browser pixels or safe sharing.
 Failure attachment hooks diagnose their errors and continue dispatching to the
 healthy handlers in the selected fixture. Success-state hooks dispatch directly;
 the healthy-handler tests do not establish recovery from every hook or logger
-failure. See the [Core attachment registries](../atf-core/src/main/java/com/ai/core/reporting/attachment/)
-and [existing screenshot contracts](../atf-tests/src/test/java/com/ai/atf/core/reporting/screenshot/FinalUiScreenshotContractTest.java).
+failure. See the [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment/)
+and [existing screenshot contracts](src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java).
 
 ## Verification
 
@@ -70,7 +70,7 @@ From an isolated reactor copy:
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
-mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framework-reporting.xml" test
+mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" test
 mvn -B -ntp -Paggregate test
 ```
 
@@ -80,3 +80,5 @@ Native checks protect module integration; cross-module regressions protect
 lifecycle and presentation behavior. [Testing](../docs/Testing.md) also defines
 aggregate and real-browser artifact acceptance. Inspect the emitted
 reports and attachments as well as the test result.
+
+Backend checks and private report fixtures belong to this module. The aggregate Extent reader represents the reporting local selection; other modules retain separate native results. See [test ownership](../docs/Module_Test_Ownership.md).

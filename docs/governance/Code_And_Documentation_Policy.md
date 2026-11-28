@@ -120,7 +120,7 @@ exceptions fail, and a production file cannot receive a blanket test-data
 exemption. New external-language cases need explicit owner review.
 
 The executable owner is
-[JavaSourceScannerTest](../../atf-governance/src/test/java/com/ai/atf/governance/JavaSourceScannerTest.java),
+[JavaSourceScannerTest](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
 including repository inspection and deliberate failing comment/name/message cases.
 The documentation-test owners protect this mandatory requirement, README diagrams
 and compilable consumer examples. The owners are listed explicitly in the local
@@ -380,7 +380,7 @@ src/test/java/com/ai/skills/codequality/tests/AtfCodeQualityAssertionDensityCont
 Retired runtime packages:
 
 ```text
-src/main/java/com/ai/core/skills
+src/main/java/com/ai/skills
 src/main/java/com/ai/skills
 ```
 
@@ -467,9 +467,20 @@ complement source verification without automatically certifying prose meaning.
 ## Verification source ownership
 
 The seven-module reactor isolates REST Assured and JSON Schema validation in atf-api.
-Core and browser/reporting libraries must not depend on that API implementation.
-In atf-governance and atf-tests, helpers MUST be packaged from src/main/java;
-classes containing TestNG @Test annotations MUST stay in src/test/java.
-Suite XML selects annotated classes from its own module. The reviewed method
-inventory spans both verification modules; relocation does not retire a test.
-Product fixture data and schemas are packaged in atf-tests/src/main/resources.
+Core and browser/reporting adapters remain independent of that API implementation.
+Libraries keep verification and private fixtures in src/test/java. atf-tests
+packages product helpers from main; governance packages reusable rules from main.
+
+Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
+reviewed owner. Inventories protect 585 existing methods and 113 class owners
+across all modules. Deliberate moves require review of source, suite, inventory
+and digest together; relocation does not retire proof.
+
+Requirement GOV-PACKAGE-001: owned Java packages omit exact ai/core segments,
+and source paths match declarations. Update imports, reflection, services and
+selections together, then recompile consumers.
+
+Shared Core fixtures require classifier tests, type test-jar and test scope.
+Mockito remains test-scoped and cannot enter production source. Product data
+and schemas belong to atf-tests/src/main/resources.
+See [test ownership](../Module_Test_Ownership.md) for the complete boundaries.
