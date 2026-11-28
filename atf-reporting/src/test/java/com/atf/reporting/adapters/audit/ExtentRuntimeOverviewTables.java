@@ -62,9 +62,9 @@ public final class ExtentRuntimeOverviewTables {
         );
         Assert.assertTrue(
                 dashboard.contains(runtimeTagTableAttribute(ExtentDataAttributes.TAG_TABLE_ANNOTATIONS))
-                        && dashboard.contains("ATF_CORE")
+                        && dashboard.contains("ATF_REPORTING")
                         && dashboard.contains("ATF_UI"),
-                "Overview annotation table must expose overlapping semantic tags such as ATF_CORE and ATF_UI."
+                "Overview annotation table must expose the represented reporting and UI subject tags."
         );
         Assert.assertFalse(
                 dashboard.contains("Other annotations / tags percentage total"),

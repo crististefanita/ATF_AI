@@ -80,16 +80,20 @@ public final class SyntheticRuntimeInvocation {
     private static List<String> annotationTagsWithPackageTags(String className, List<String> explicitTags) {
         Set<String> tags = new LinkedHashSet<>();
         String normalizedClassName = className == null ? "" : className;
-        if (normalizedClassName.contains(".atf.core.")) {
+        if (normalizedClassName.startsWith("com.atf.")
+                && !normalizedClassName.startsWith("com.atf.ui.")
+                && !normalizedClassName.startsWith("com.atf.api.")
+                && !normalizedClassName.startsWith("com.atf.reporting.")
+                && !normalizedClassName.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (normalizedClassName.contains(".atf.ui.")) {
+        if (normalizedClassName.startsWith("com.atf.ui.")) {
             tags.add("ATF_UI");
         }
-        if (normalizedClassName.contains(".atf.api.")) {
+        if (normalizedClassName.startsWith("com.atf.api.")) {
             tags.add("ATF_API");
         }
-        if (normalizedClassName.contains(".atf.reporting.")) {
+        if (normalizedClassName.startsWith("com.atf.reporting.")) {
             tags.add("ATF_REPORTING");
         }
         if (explicitTags != null) {

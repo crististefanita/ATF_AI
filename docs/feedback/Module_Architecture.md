@@ -104,3 +104,7 @@ Baseline quality 84 (correctness 90 / verification 82 / clarity 79).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-package-20261128.
 Closure requires source/method equivalence, explicit owner selections, independent reuse and original passing evidence before synchronization.
+
+Browser diagnostics exposed stale Core namespace tag inference after migration.
+Align live and fixture tag classification with exact current namespaces, retain
+the represented UI grouping and verify unrelated prefixes as negative controls.

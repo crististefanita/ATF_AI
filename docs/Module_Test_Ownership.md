@@ -43,6 +43,9 @@ Reporting owns metadata-only API/UI subjects for its fixtures. The UI subject
 retains the represented UI namespace, so package grouping and semantic tags
 are verified without importing annotated application or API test classes.
 
+Report tags follow the current exact namespaces. Core verification excludes the
+UI, API, reporting and governance namespaces; fixture tags use the same rule.
+
 Core attaches a tests classifier at process-test-classes. Other modules consume
 that JAR only with type test-jar and test scope; Mockito remains test-scoped.
 This shares source-path and observation helpers without a dependency back to
