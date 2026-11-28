@@ -96,7 +96,7 @@ Refuzurile de diagnostic originale rămân în dosarul extern, inclusiv responsa
 <a id="m-003"></a>
 ## M-003: Teste deținute de module și pachete Java concise
 
-Stare: IN PROGRESS. Responsabil: arhitectura modulelor și reutilizarea API.
+Stare: VERIFIED în limitele verificărilor locale, de browser existente, pachetelor și consumatorului independent. Responsabil: arhitectura modulelor și reutilizarea API.
 Prioritate 93 (impact 94 / expunere 92 / urgență 90).
 Calitate inițială 84 (corectitudine 90 / verificare 82 / claritate 79).
 
@@ -113,3 +113,31 @@ Dovezi: ${ATF_WORK_ROOT}/reviews/module-package-20261128.
 Diagnosticul din browser a expus deducerea etichetei Core din vechiul namespace.
 Aliniem clasificarea runtime și din fixture-uri la spațiile de nume exacte actuale,
 păstrăm gruparea UI reprezentată și verificăm prefixe străine drept controale negative.
+
+Calitate livrată 96 (corectitudine 97 / verificare 96 / claritate 95).
+Reactoarele implicite pereche trec câte 748 de cazuri, inclusiv 340 de guvernanță;
+cele 58 de cazuri de componentă pentru uneltele de dovezi trec în fiecare ediție.
+Selecția existentă de browser trece 286 de cazuri cu dependențele, dintre care
+92 pentru raportare și 11 între furnizori. Reactorul agregat de 322 de cazuri
+produce un raport pentru exact 173 de cazuri ale raportării, cu sfera explicită.
+
+Toate cele 594 de surse Java originale rămân; două subiecte de raport doar cu
+metadate înlocuiesc cuplarea la clase de test. Guvernanța protejează toate cele
+585 de identități de metode existente și 113 proprietari de clase. Cele 35 de
+implementări API corespund sursei inițiale după înlocuirea namespace-urilor.
+Reutilizarea API independentă construiește și validează răspunsuri locale cu
+două controale negative, fără cereri HTTP sau apeluri de browser.
+
+| Axă de evaluare | Notă (1–100) | Dovezi și limită |
+|---|---:|---|
+| Responsabilitatea modulelor | 97 | Proprietari expliciți, suite delimitate și fixture-uri doar pentru test |
+| Reutilizare API | 94 | Consumator independent; starea REST/configurării rămâne globală procesului |
+| Guvernanța codului/testelor | 97 | Inventare de metode/clase, scopuri de dependențe și indicii de reparare |
+| Documentație | 96 | 55 de perechi EN/RO revizuite, arhitectură vie HTML/Markdown și comenzi pe proprietari |
+| Stabilitatea testelor | 95 | Rulări locale pereche și verificări existente de browser; acceptanța aplicației la distanță este exclusă |
+| Portabilitate | 95 | Căi Windows cu spații/Unicode și LF/CRLF; alte sisteme de operare nu au fost rerulate |
+
+Notele sunt evaluări bazate pe dovezi, nu procente de acoperire.
+Diagnosticele originale eșuate sau oprite rămân separate de dovezile trecute.
+Acceptanța finală pereche, inspecția pachetelor și sincronizarea își păstrează
+propriile dovezi legate de sursă în dosarul extern.

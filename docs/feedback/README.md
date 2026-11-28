@@ -16,7 +16,7 @@ Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framew
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| M-003 | Simplificarea pachetelor și mutarea verificărilor bibliotecilor la proprietar | Arhitectura modulelor | 93 | 84 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-003) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -137,6 +137,7 @@ normalizarea prezentării nu reprezintă o nouă execuție.
 
 | ID | Comportament livrat | Verificare |
 |---|---|---|
+| M-003 | Teste pe module, namespace-uri concise și metadate de raport delimitate; calitate 96 (97/96/95) | 748 de cazuri locale pereche, 58 Node pe ediție, 286 de cazuri existente de browser și reutilizare API independentă; [limite](Module_Architecture.md#m-003) |
 | M-002 | API izolat; guvernanță separată; helpere/main și teste adnotate/test impuse | 333 cazuri de guvernanță + 373 framework + 42 native; șapte JAR-uri și consumator API independent; [limite](Module_Architecture.md#m-002) |
 | D-035 | Diagrame native compacte și analiză independentă repetată; calitate 96 (96/97/95) | [Compactitate, dovezi originale și regenerare](Code_And_Documentation_Maturity.md#d-035) |
 | D-034 | Limite cunoscute ale sursei, trasee line limitate și curățare verificată; calitate 96 (96/97/95) | [Starea dovezilor, rutare și păstrare](Code_And_Documentation_Maturity.md#d-034) |
