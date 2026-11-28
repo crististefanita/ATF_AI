@@ -145,7 +145,7 @@ propriile dovezi legate de sursă în dosarul extern.
 <a id="m-004"></a>
 ## M-004: Izolarea țintei consumatorului și artefacte de module coerente
 
-Stare: IN PROGRESS. Responsabil: reutilizare API și guvernanța modulelor.
+Stare: VERIFIED în limitele componentelor, reactorului pereche și consumatorului independent. Responsabil: reutilizare API și guvernanța modulelor.
 Prioritate 92 (impact 94 / expunere 90 / urgență 90).
 Calitate inițială 88 (corectitudine 87 / verificare 88 / claritate 90).
 
@@ -158,3 +158,34 @@ Calitate inițială 88 (corectitudine 87 / verificare 88 / claritate 90).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-reuse-20261128.
 Închiderea cere controalele originale eșuate, verificări proprii reparate, validare pereche și dovada consumatorului cu pachetele finale înainte de sincronizare.
+
+Calitate livrată 96 (corectitudine 97 / verificare 96 / claritate 95).
+Două controale originale eșuate demonstrează modificarea URI-ului consumatorului
+și versiunea internă nealiniată nedetectată. Selecția reparată trece 34 de
+cazuri API și 121 de arhitectură; ele se suprapun reactoarelor implicite pereche,
+care trec câte 748 de cazuri, inclusiv 340 de guvernanță.
+
+Consumatorul fără părintele ATF construiește trei specificații ATF și una proprie,
+verifică păstrarea țintei și comportamentul căii de bază moștenite și trece trei
+contracte pozitive de răspuns și trei controale negative. Nu efectuează apeluri
+HTTP/browser. Clasele și resursele Core/API acceptate corespund dependențelor
+efective ale consumatorului; tipurile private de test rămân în afara JAR-urilor de producție.
+
+Cele 585 de identități de metode, 113 proprietari de clase executabile, 596 de
+fișiere Java și 55 de perechi de documente revizuite rămân neschimbate numeric.
+Nu a rulat nicio selecție Atlas, browser sau E2E a aplicației. Celelalte valori
+implicite REST Assured și configurarea Core rămân comune; izolarea țintei nu
+înseamnă configurare locală firului de execuție.
+
+| Axă de evaluare | Notă (1–100) | Dovezi și limită |
+|---|---:|---|
+| Responsabilitatea modulelor | 97 | Proprietari existenți păstrați; părinți, versiuni și clasificatori de test controlați |
+| Reutilizare API | 96 | Ținta consumatorului păstrată; configurarea și celelalte valori implicite rămân comune |
+| Guvernanța codului/testelor | 97 | Respingerea originală, controale de reparare și diagnostice de versiune aplicabile |
+| Documentație | 96 | Limite exacte ale consumatorului și 55 de perechi EN/RO revizuite |
+| Stabilitatea testelor | 96 | Selecții existente pereche și controale negative independente; fără acceptanță la distanță |
+| Portabilitate | 95 | Rădăcini Windows independente cu Unicode/spații și LF/CRLF; alte sisteme nu au fost rerulate |
+
+Notele sunt evaluări bazate pe dovezi, nu procente de acoperire.
+Verificările finale doar pentru feedback și sincronizarea au propriile dovezi.
+Echivalența sursei de producție le leagă de validarea completă a reactorului.

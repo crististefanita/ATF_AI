@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Lucrările acceptate pentru izolarea consumatorului și coerența artefactelor sunt urmărite mai jos; corecțiile verificate își păstrează dovezile și limitele.
+Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framework-ului](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| M-004 | Păstrarea țintelor consumatorului și alinierea versiunilor modulelor | Guvernanță API/module | 92 | 88 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-004) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -137,6 +137,7 @@ normalizarea prezentării nu reprezintă o nouă execuție.
 
 | ID | Comportament livrat | Verificare |
 |---|---|---|
+| M-004 | Izolarea URI-ului consumatorului, pregătire generică și versiuni coerente; calitate 96 (97/96/95) | Reactoare pereche cu 748 de cazuri, eșecuri originale și consumator independent; [limite](Module_Architecture.md#m-004) |
 | M-003 | Teste pe module, namespace-uri concise și metadate de raport delimitate; calitate 96 (97/96/95) | 748 de cazuri locale pereche, 58 Node pe ediție, 286 de cazuri existente de browser și reutilizare API independentă; [limite](Module_Architecture.md#m-003) |
 | M-002 | API izolat; guvernanță separată; helpere/main și teste adnotate/test impuse | 333 cazuri de guvernanță + 373 framework + 42 native; șapte JAR-uri și consumator API independent; [limite](Module_Architecture.md#m-002) |
 | D-035 | Diagrame native compacte și analiză independentă repetată; calitate 96 (96/97/95) | [Compactitate, dovezi originale și regenerare](Code_And_Documentation_Maturity.md#d-035) |
