@@ -27,12 +27,12 @@ domeniul lor original. Comenzile curente aparțin [Testării](../Testing.md).
 - Dovezi istorice: framework-browser-02.log în
   ${ATF_WORK_ROOT}/runs/20261124-framework. Binarele și driverele rămân în
   ${ATF_WORK_ROOT}/cache. Contractele existente de
-  [capabilitate](../../atf-tests/src/test/java/com/atf/ui/component/UiEngineCapabilityContractTest.java),
+  [capabilitate](../../atf-tests/src/test/java/com/ui/tests/integration/UiEngineCapabilityContractTest.java),
   [delegare](../../atf-core/src/test/java/com/atf/ui/component/UiEngineDelegationContractTest.java)
   și [sursă Selenium](../../atf-selenium/src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java)
   nu înlocuiesc o probă reală de răspuns de rețea în browser.
 - Dovezi curente: cazul existent de
-  [paritate între motoare](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  [paritate între motoare](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
   a trecut 2 probe pozitive de răspuns și 4 probe de nepotrivire URL/metodă
   pe serverul său local. Rularea de browser separată acceptată a trecut 120 de
   verificări: 108 în atf-tests și 12 verificări native ale bibliotecilor.

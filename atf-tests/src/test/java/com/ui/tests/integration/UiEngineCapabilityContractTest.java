@@ -1,4 +1,4 @@
-package com.atf.ui.component;
+package com.ui.tests.integration;
 
 import com.reporting.listener.TestListener;
 import com.support.contract.AtfContractRef;

@@ -8,6 +8,12 @@ Fiecare bibliotecă își verifică propriile contracte. Modulul aplicației pă
 helperele produsului, scenariile existente și verificările care compun intenționat
 furnizori. Guvernanța inspectează întregul reactor, fără a deține componente runtime.
 
+Modulul aplicației folosește numai familiile com.api și com.ui sub com, atât în
+main, cât și în test. [Harta pachetelor](../atf-tests/README.md#package-map)
+distinge verificările produsului, scenariile live existente și integrarea între
+furnizori. Verificările furnizorilor instalați păstrează ambele adaptoare chiar
+când importă doar interfețe Core; inspectează ServiceLoader înainte să le muți proprietarul.
+
 | Proprietar | Verificări și helpere existente |
 |---|---|
 | atf-core | Configurare, contracte comune UI/suport și fixture-uri de test partajate |

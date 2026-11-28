@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
-const registration = 'com.atf.ui.RegistrationTests';
+const registration = 'com.ui.tests.RegistrationTests';
 const account = 'com.ui.tests.AccountAuthenticatedAreaTests';
 const profile = 'com.ui.tests.ProfileContactAddressMemoryTests';
 const item = (className, methodName, validations) => Object.freeze({className, methodName, validations:Object.freeze(validations)});
@@ -280,8 +280,11 @@ export function verifyUiE2eAudit({sourceManifestText,surefireXml,extentHtml,capt
   requireAudit(object(source.screenshotPolicy)&&source.screenshotPolicy.enabled===true&&source.screenshotPolicy.failureOnly===false&&source.screenshotPolicy.captureFinalState===true,'E2E-SOURCE','screenshotPolicy','Record the explicit final-state screenshot policy before execution.');
   requireAudit(shaPattern.test(source.harnessSha256||''),'E2E-SOURCE','harnessSha256','The original runner harness needs its source hash.');
   const historical=Array.isArray(source.selectedClasses)&&source.selectedClasses.some(name=>name.startsWith('com.ai.'));
-  const subjectClass=name=>historical?name.replace(/^com\.(atf|ui)\./,'com.ai.$1.'):name;
-  const registration=subjectClass('com.atf.ui.RegistrationTests'),account=subjectClass('com.ui.tests.AccountAuthenticatedAreaTests'),profile=subjectClass('com.ui.tests.ProfileContactAddressMemoryTests');
+  const previous=Array.isArray(source.selectedClasses)&&source.selectedClasses.includes('com.atf.ui.RegistrationTests');
+  const subjectClass=name=>name==='com.ui.tests.RegistrationTests'
+    ?historical?'com.ai.atf.ui.RegistrationTests':previous?'com.atf.ui.RegistrationTests':name
+    :historical?name.replace(/^com\.ui\./,'com.ai.ui.'):name;
+  const registration=subjectClass('com.ui.tests.RegistrationTests'),account=subjectClass('com.ui.tests.AccountAuthenticatedAreaTests'),profile=subjectClass('com.ui.tests.ProfileContactAddressMemoryTests');
   const entries=retainedUiE2eInventory.map(entry=>({...entry,className:subjectClass(entry.className)}));
   const baseClass=historical?'com.ai.ui.core.runtime.BaseTestUI':'com.ui.runtime.BaseTestUI';
   const expected=expectedMap(entries),classes=Object.keys(expected).sort();

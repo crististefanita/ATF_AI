@@ -141,7 +141,7 @@ Prima comandă rulează verificările native ale furnizorului și Core fără a 
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
-| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
 | Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
 | Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
 

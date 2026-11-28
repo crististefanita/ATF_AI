@@ -453,20 +453,20 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void suiteInventoryIgnoresNestedFixturesAndAcceptsClassLevelTests() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            fixture.write("atf-tests/src/test/java/com/atf/fixture/SuiteHelper.java",
-                    "package com.atf.fixture; public class SuiteHelper { "
+            fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/SuiteHelper.java",
+                    "package com.ui.tests.fixture; public class SuiteHelper { "
                             + "String example = \"@org.testng.annotations.Test\"; "
                             + "public static class Nested { @org.testng.annotations.Test public void fixture(){} } }");
-            fixture.write("atf-tests/src/test/java/com/atf/fixture/ClassScopedTest.java",
-                    "package com.atf.fixture; @org.testng.annotations.Test public class ClassScopedTest { public void runs(){} }");
-            addSuiteClass(fixture, "framework-local.xml", "com.atf.fixture.ClassScopedTest");
+            fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/ClassScopedTest.java",
+                    "package com.ui.tests.fixture; @org.testng.annotations.Test public class ClassScopedTest { public void runs(){} }");
+            addSuiteClass(fixture, "framework-local.xml", "com.ui.tests.fixture.ClassScopedTest");
             assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
         }
     }
 
     @DataProvider(name = "disabledMaintainedTests")
     public Object[][] disabledMaintainedTests() {
-        String type = "com.atf.fixture.SuiteProbeTest";
+        String type = "com.ui.tests.fixture.SuiteProbeTest";
         return new Object[][] {
                 {"@org.testng.annotations.Test(enabled = false) public class SuiteProbeTest { public void runs(){} }", type},
                 {"public class SuiteProbeTest { @org.testng.annotations.Test(enabled = false) public void runs(){} }", type + "#runs"},
@@ -490,8 +490,8 @@ public class FrameworkArchitectureGovernanceTest {
     @Test(dataProvider = "disabledMaintainedTests")
     public void maintainedSourceTestsCannotHideBehindDisabledOrIndirectFlags(String declaration, String owner) throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            String path = "atf-tests/src/test/java/com/atf/fixture/SuiteProbeTest.java";
-            fixture.write(path, "package com.atf.fixture; " + declaration);
+            String path = "atf-tests/src/test/java/com/ui/tests/fixture/SuiteProbeTest.java";
+            fixture.write(path, "package com.ui.tests.fixture; " + declaration);
             List<String> findings = FrameworkArchitectureRules.validateSuites(fixture.root);
             Assert.assertEquals(findings.size(), 1, GovernanceFiles.problems(findings));
             boolean invocations = declaration.contains("invocationCount");
@@ -505,8 +505,8 @@ public class FrameworkArchitectureGovernanceTest {
 
             // Repair the maintained test itself; do not change suite selections or add an exemption.
             fixture.write(path, owner.contains("#")
-                    ? "package com.atf.fixture; public class SuiteProbeTest { @org.testng.annotations.Test(enabled = (true), invocationCount = (0x2)) public void runs(){} }"
-                    : "package com.atf.fixture; @org.testng.annotations.Test(enabled = (true), invocationCount = (2)) public class SuiteProbeTest { public void runs(){} }");
+                    ? "package com.ui.tests.fixture; public class SuiteProbeTest { @org.testng.annotations.Test(enabled = (true), invocationCount = (0x2)) public void runs(){} }"
+                    : "package com.ui.tests.fixture; @org.testng.annotations.Test(enabled = (true), invocationCount = (2)) public class SuiteProbeTest { public void runs(){} }");
             assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
         }
     }
@@ -514,8 +514,8 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void enabledSourceTestsIgnoreExamplesOtherAnnotationsAndReviewedManualFixtures() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            fixture.write("atf-tests/src/test/java/com/atf/fixture/SuiteProbeTest.java",
-                    "package com.atf.fixture; import org.testng.annotations.Test; public class SuiteProbeTest { "
+            fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/SuiteProbeTest.java",
+                    "package com.ui.tests.fixture; import org.testng.annotations.Test; public class SuiteProbeTest { "
                             + "// @Test(enabled = false, invocationCount = 0) is an example only.\n"
                             + "String example = \"@Test(enabled = false, invocationCount = 0)\"; "
                             + "@interface OtherTest { boolean enabled() default true; int invocationCount() default 1; } "
@@ -525,8 +525,8 @@ public class FrameworkArchitectureGovernanceTest {
                     "package com.api.tests; @org.testng.annotations.Test(enabled = false, invocationCount = 0) "
                             + "public class PositiveUserTests { public void manualOnly(){} }");
             assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
-            fixture.write("atf-tests/src/test/java/com/atf/fixture/SuiteProbeTest.java",
-                    "package com.atf.fixture; import org.testng.annotations.*; public class SuiteProbeTest { "
+            fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/SuiteProbeTest.java",
+                    "package com.ui.tests.fixture; import org.testng.annotations.*; public class SuiteProbeTest { "
                             + "@interface Test { boolean enabled() default true; } "
                             + "@Test(enabled = false) public void unrelatedAnnotation(){} "
                             + "@org.testng.annotations.Test public void runs(){} }");
@@ -537,8 +537,8 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void suiteInventoryRejectsAnUnselectedRegression() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            fixture.write("atf-tests/src/test/java/com/atf/fixture/ForgottenTest.java",
-                    "package com.atf.fixture; public class ForgottenTest { @org.testng.annotations.Test public void omitted(){} }");
+            fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/ForgottenTest.java",
+                    "package com.ui.tests.fixture; public class ForgottenTest { @org.testng.annotations.Test public void omitted(){} }");
             assertFinding(FrameworkArchitectureRules.validateSuites(fixture.root), "SUITE-OMISSION");
         }
     }
@@ -546,8 +546,8 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void suiteInventoryRejectsDuplicateAndMissingClassReferences() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            addSuiteClass(fixture, "framework-api.xml", "com.atf.fixture.ApiProbeTest");
-            addSuiteClass(fixture, "framework-ui.xml", "com.atf.fixture.MissingTest");
+            addSuiteClass(fixture, "framework-api.xml", "com.ui.tests.fixture.ApiProbeTest");
+            addSuiteClass(fixture, "framework-ui.xml", "com.ui.tests.fixture.MissingTest");
             List<String> failures = FrameworkArchitectureRules.validateSuites(fixture.root);
             assertFinding(failures, "SUITE-DUPLICATE");
             assertFinding(failures, "SUITE-CLASS");
@@ -557,10 +557,10 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void suiteInventoryRejectsStaleExemptionsAndAccidentalLiveSelections() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            String removed = "com.atf.api.lifecycle.BeforeTestOne_TestTwo";
+            String removed = "com.api.tests.lifecycle.BeforeTestOne_TestTwo";
             Files.delete(fixture.root.resolve("atf-tests/src/test/java/" + removed.replace('.', '/') + ".java"));
             addSuiteClass(fixture, "framework-api.xml", "com.api.tests.PositiveUserTests");
-            String registration = "com.atf.ui.RegistrationTests";
+            String registration = "com.ui.tests.RegistrationTests";
             addSuiteClass(fixture, "framework-browser.xml", registration);
             List<String> failures = FrameworkArchitectureRules.validateSuites(fixture.root);
             assertFinding(failures, "SUITE-EXEMPTION-STALE");
@@ -574,9 +574,9 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void suiteInventoryRejectsAggregateDriftAndMethodFilters() throws Exception {
         try (GovernanceFiles.Fixture fixture = suiteFixture()) {
-            fixture.write("atf-reporting/src/test/java/com/atf/fixture/OtherTest.java",
-                    "package com.atf.fixture; public class OtherTest { @org.testng.annotations.Test public void retained(){} }");
-            addSuiteClass(fixture, "framework-local.xml", "com.atf.fixture.OtherTest", "atf-reporting");
+            fixture.write("atf-reporting/src/test/java/com/ui/tests/fixture/OtherTest.java",
+                    "package com.ui.tests.fixture; public class OtherTest { @org.testng.annotations.Test public void retained(){} }");
+            addSuiteClass(fixture, "framework-local.xml", "com.ui.tests.fixture.OtherTest", "atf-reporting");
             String local = Files.readString(fixture.root.resolve("atf-reporting/src/test/resources/suites/framework-local.xml"));
             fixture.write("atf-reporting/src/test/resources/suites/framework-local.xml",
                     local.replace("<classes>", "<groups><run><include name=\"fast\"/></run></groups><classes>"));
@@ -629,18 +629,18 @@ public class FrameworkArchitectureGovernanceTest {
             }
         }
         try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
-            String path = "atf-tests/src/test/java/com/atf/fixture/SampleTest.java";
-            fixture.write(path, "package com.atf.fixture; import org.testng.annotations.Test; "
+            String path = "atf-tests/src/test/java/com/ui/tests/fixture/SampleTest.java";
+            fixture.write(path, "package com.ui.tests.fixture; import org.testng.annotations.Test; "
                     + "class SampleTest { @Test public void preserved() {} "
                     + "@Test public void overloaded(String value) {} @Test public void overloaded(int value) {} }");
             List<String> sourceErrors = new java.util.ArrayList<>();
             Set<String> baseline = TestMethodInventoryRules.inventory(
                     fixture.root.resolve("atf-tests/src/test/java"), sourceErrors);
             assertValid(sourceErrors);
-            Assert.assertTrue(baseline.contains("com.atf.fixture.SampleTest#overloaded(String)"));
-            Assert.assertTrue(baseline.contains("com.atf.fixture.SampleTest#overloaded(int)"));
+            Assert.assertTrue(baseline.contains("com.ui.tests.fixture.SampleTest#overloaded(String)"));
+            Assert.assertTrue(baseline.contains("com.ui.tests.fixture.SampleTest#overloaded(int)"));
 
-            fixture.write(path, "package com.atf.fixture; import org.testng.annotations.Test; "
+            fixture.write(path, "package com.ui.tests.fixture; import org.testng.annotations.Test; "
                     + "class SampleTest { @Test public void overloaded(String value) {} "
                     + "@Test public void overloaded(int value) {} @Test public void replacement() {} }");
             Set<String> current = TestMethodInventoryRules.inventory(
@@ -673,6 +673,11 @@ public class FrameworkArchitectureGovernanceTest {
     @Test
     public void validatorAcceptsTheDeclaredModuleAndServiceGraph() throws Exception {
         try (GovernanceFiles.Fixture fixture = reactor()) {
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write("atf-tests/src/main/java/com/atf/Leftover.java", "package com.atf; class Leftover {}\n");
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "TESTS-NAMESPACE");
+            Files.delete(fixture.root.resolve("atf-tests/src/main/java/com/atf/Leftover.java"));
+            fixture.write("atf-tests/src/main/java/com/ui/support/ProductHelper.java", "package com.ui.support; class ProductHelper {}\n");
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
             String original = Files.readString(fixture.root.resolve("atf-api/pom.xml"));
             String core = dependency("atf-core", "compile");
@@ -784,15 +789,15 @@ public class FrameworkArchitectureGovernanceTest {
             assertFinding(FrameworkArchitectureRules.validate(fixture.root), "SDK-OWNERSHIP");
         }
         try (GovernanceFiles.Fixture fixture = reactor()) {
-            String owner = "atf-tests/src/main/java/com/atf/ProductHelper.java";
-            fixture.write(owner, "package com.atf; import com.reporting.DefaultReportingBackend; "
+            String owner = "atf-tests/src/main/java/com/ui/support/ProductHelper.java";
+            fixture.write(owner, "package com.ui.support; import com.reporting.DefaultReportingBackend; "
                     + "import com.aventstack.extentreports.ExtentReports; class ProductHelper {}");
             List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
             assertFinding(findings, "IMPORT-OWNERSHIP");
             assertFinding(findings, "SDK-OWNERSHIP");
             fixture.write("atf-api/src/main/java/com/api/client/ApiClient.java",
                     "package com.api.client; public final class ApiClient {}");
-            fixture.write(owner, "package com.atf; import com.api.client.ApiClient; class ProductHelper {}");
+            fixture.write(owner, "package com.ui.support; import com.api.client.ApiClient; class ProductHelper {}");
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
         }
         for (String group : List.of("org.seleniumhq.selenium", "com.microsoft.playwright", "com.aventstack", "org.mockito")) {
@@ -1098,8 +1103,8 @@ public class FrameworkArchitectureGovernanceTest {
 
     private static GovernanceFiles.Fixture suiteFixture() throws Exception {
         GovernanceFiles.Fixture fixture = reactor();
-        fixture.write("atf-tests/src/test/java/com/atf/fixture/SuiteProbeTest.java",
-                "package com.atf.fixture; public class SuiteProbeTest { @org.testng.annotations.Test public void runs(){} }");
+        fixture.write("atf-tests/src/test/java/com/ui/tests/fixture/SuiteProbeTest.java",
+                "package com.ui.tests.fixture; public class SuiteProbeTest { @org.testng.annotations.Test public void runs(){} }");
         for (String type : FrameworkArchitectureRules.SUITE_EXEMPTIONS.keySet()) {
             int separator = type.lastIndexOf('.');
             fixture.write("atf-tests/src/test/java/" + type.replace('.', '/') + ".java",
@@ -1108,17 +1113,17 @@ public class FrameworkArchitectureGovernanceTest {
         }
         String xml = "<!DOCTYPE suite SYSTEM \"https://testng.org/testng-1.0.dtd\">"
                 + "<suite name=\"fixture\"><test name=\"fixture\"><classes>"
-                + "<class name=\"com.atf.fixture.SuiteProbeTest\"/>"
+                + "<class name=\"com.ui.tests.fixture.SuiteProbeTest\"/>"
                 + "</classes></test></suite>";
         for (String module : GovernanceFiles.MODULES) {
-            String type = module.equals("atf-tests") ? "com.atf.fixture.SuiteProbeTest"
+            String type = module.equals("atf-tests") ? "com.ui.tests.fixture.SuiteProbeTest"
                     : module.equals("atf-governance") ? "com.atf.governance.GovernanceProbeTest"
-                    : "com.atf.fixture." + Character.toUpperCase(module.charAt(4)) + module.substring(5) + "ProbeTest";
+                    : "com.ui.tests.fixture." + Character.toUpperCase(module.charAt(4)) + module.substring(5) + "ProbeTest";
             if (!module.equals("atf-tests")) fixture.write(module + "/src/test/java/" + type.replace('.', '/') + ".java",
                     "package " + type.substring(0, type.lastIndexOf('.')) + "; public class " + type.substring(type.lastIndexOf('.') + 1)
                             + " { @org.testng.annotations.Test public void check(){} }");
             for (String suite : FrameworkArchitectureRules.OWNED_SUITES.get(module))
-                fixture.write(module + "/src/test/resources/suites/" + suite, xml.replace("com.atf.fixture.SuiteProbeTest", type));
+                fixture.write(module + "/src/test/resources/suites/" + suite, xml.replace("com.ui.tests.fixture.SuiteProbeTest", type));
         }
         return fixture;
     }

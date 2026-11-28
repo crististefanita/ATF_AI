@@ -42,7 +42,7 @@ flowchart LR
 
 [Subsetul API](../atf-api/src/test/resources/suites/framework-api.xml) deține
 selecția API locală. Testele native ale furnizorilor observă eliberarea resurselor
-la eșec; [paritatea locatorilor/rețelei](../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+la eșec; [paritatea locatorilor/rețelei](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
 observă starea reală a paginii și cererea/răspunsul unui server local prin ambele adaptoare.
 Acestea sunt niveluri distincte de dovadă, chiar când protejează aceeași abstracție.
 
@@ -182,7 +182,7 @@ separate de framework-ui și framework-browser.
 
 | Responsabil existent | Metode | Limită observată |
 |---|---:|---|
-| [RegistrationTests](../atf-tests/src/test/java/com/atf/ui/RegistrationTests.java) | 6 | Înregistrarea și respingerea datelor invalide |
+| [RegistrationTests](../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Înregistrarea și respingerea datelor invalide |
 | [AccountAuthenticatedAreaTests](../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigarea în cont, profil, favorite, facturi și mesaje |
 | [ProfileContactAddressMemoryTests](../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate pentru contact/adresă observate în profil |
 

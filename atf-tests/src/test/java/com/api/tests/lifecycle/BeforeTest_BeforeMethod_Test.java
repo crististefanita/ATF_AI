@@ -1,4 +1,4 @@
-package com.atf.api.lifecycle;
+package com.api.tests.lifecycle;
 
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
@@ -8,15 +8,16 @@ import com.api.support.steps.UsersSteps;
 import com.reporting.listener.TestListener;
 import io.restassured.response.Response;
 import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 @SuppressWarnings("ALL")
-@AtfContractSuiteRef(AtfContractNarrativeIds.Suite.BEFORE_TEST_ONE_TEST_ONE_SUITE)
-@AtfContractRef(AtfContractNarrativeIds.Contract.BEFORE_TEST_ONE_TEST_ONE_CLASS)
+@AtfContractSuiteRef(AtfContractNarrativeIds.Suite.BEFORE_TEST_BEFORE_METHOD_TEST_SUITE)
+@AtfContractRef(AtfContractNarrativeIds.Contract.BEFORE_TEST_BEFORE_METHOD_TEST_CLASS)
 @Listeners(TestListener.class)
-public class BeforeTestOne_TestOne extends ApiLifecycleContractSupport {
+public class BeforeTest_BeforeMethod_Test extends ApiLifecycleContractSupport {
 
     private UsersSteps users;
     private UserResponse created;
@@ -27,21 +28,22 @@ public class BeforeTestOne_TestOne extends ApiLifecycleContractSupport {
         created = users.createValidUser();
     }
 
-    @Test(description = "Delete previously created user",
-            groups = {"api", "api.lifecycle", "api.framework", "api.framework.lifecycle"})
-    @AtfContractRef(AtfContractNarrativeIds.Contract.BEFORE_TEST_ONE_TEST_ONE_DELETE_USER_4)
-    public void delete_user_4() {
+    @BeforeMethod(alwaysRun = true)
+    public void beforeMethodSetup() {
         Response getResp = users.waitUntilAvailable(created.id);
         Assert.assertEquals(getResp.getStatusCode(), 200);
+    }
 
+    @Test(description = "Delete previously created user",
+            groups = {"api", "api.lifecycle", "api.framework", "api.framework.lifecycle"})
+    @AtfContractRef(AtfContractNarrativeIds.Contract.BEFORE_TEST_BEFORE_METHOD_TEST_DELETE_USER_2)
+    public void delete_user_2() {
         Response deleteResp = users.deleteUser(created.id);
         Assert.assertEquals(deleteResp.getStatusCode(), 204);
         observedLifecycle(
-                "BeforeTest.create -> Test.wait -> Test.delete",
+                "BeforeTest.create -> BeforeMethod.wait -> Test.delete",
                 created.id,
-                getResp,
                 deleteResp
         );
     }
-
 }

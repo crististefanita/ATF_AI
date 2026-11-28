@@ -103,7 +103,7 @@ domeniul și dovezile documentate, folosind grila existentă.
   care se întâmplă să aibă aceeași versiune nu este o dovadă echivalentă de selecție a binarului.
 - Livrat:
   [verificarea furnizorului nativ](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumProviderTest.java)
-  existentă selectează exact v158CdpInfo. [Fixture-ul de browser](../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+  existentă selectează exact v158CdpInfo. [Fixture-ul de browser](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
   existent verifică capabilitățile efective browser/driver, produsul CDP,
   v158Domains instanțiat și binarul lansat față de SE_BROWSER_PATH. Ambele sonde
   pozitive și toate cele patru sonde de nepotrivire URL/metodă au trecut în acceptanța completă de browser.

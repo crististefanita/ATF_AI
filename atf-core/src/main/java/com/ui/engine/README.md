@@ -54,9 +54,9 @@ aparține atf-reporting.
 <a id="verification"></a>
 ## Verificare
 
-[Verificările registrului](../../../../../../../atf-tests/src/test/java/com/atf/ui/component/registry/UiEngineRegistryContractTest.java),
+[Verificările registrului](../../../../../test/java/com/ui/engine/UiEngineRegistryTest.java),
 [verificările limitelor](../../../../../../../atf-governance/src/test/java/com/atf/ui/component/engine/UiEngineBoundaryContractTest.java)
-și [paritatea browserelor](../../../../../../../atf-tests/src/test/java/com/atf/ui/component/parity/SeleniumPlaywrightLocatorParityContractTest.java)
+și [paritatea browserelor](../../../../../../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
 protejează compoziția și comportamentul. Rulează verificările focalizate și acceptanța
 completă de browser potrivită schimbării, conform
 [Testare](../../../../../../../docs/Testing.md).

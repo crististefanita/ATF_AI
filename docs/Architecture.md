@@ -122,14 +122,14 @@ fără să presupună că directorul curent al procesului conține un singur arb
 <a id="observable-product-evidence"></a>
 ## Dovezi observabile ale produsului
 
-[Verificările dovezilor de factură](../atf-tests/src/test/java/com/atf/ui/component/InvoiceEvidenceContractTest.java)
+[Verificările dovezilor de factură](../atf-tests/src/test/java/com/ui/tests/component/InvoiceEvidenceContractTest.java)
 protejează rândul exact al clientului observat în lista facturilor. Deschiderea
 detaliilor cu un ID din răspunsul de creare necesită în continuare observarea
 rândului corespunzător. Dovada stării admin consemnează selecția persistată după
 redeschiderea paginii de editare și rândul comenzii corespunzătoare. Valoarea
 persistată și eticheta sa vizibilă rămân observații separate.
 
-[Verificările trimiterii înregistrării](../atf-tests/src/test/java/com/atf/ui/component/RegistrationSubmissionContractTest.java)
+[Verificările trimiterii înregistrării](../atf-tests/src/test/java/com/ui/tests/component/RegistrationSubmissionContractTest.java)
 protejează o singură trimitere a unei singure identități. Apelanții validează
 rezultatul observat; o eroare de formular nu declanșează implicit un client înlocuitor.
 

@@ -20,7 +20,7 @@ import java.util.List;
 public class ExtentRuntimeAuditValueObjectContractTest {
 
     @Test
-    public void runtimeInvocationNormalizesNullableTextFields() {
+    public void runtimeInvocationNormalizesNullableTextFields() throws Exception {
         ExtentRuntimeInvocation invocation = new ExtentRuntimeInvocation(
                 " PASSED ",
                 " com.example.Test ",
@@ -35,6 +35,17 @@ public class ExtentRuntimeAuditValueObjectContractTest {
         Assert.assertEquals(invocation.methodName(), "shouldPass");
         Assert.assertEquals(invocation.failureDetail(), "");
         Assert.assertEquals(invocation.annotationTags(), List.of());
+        var method = com.reporting.adapters.extent.synthetic.SyntheticRuntimeInvocation.class
+                .getDeclaredMethod("annotationTagsWithPackageTags", String.class, List.class);
+        method.setAccessible(true);
+            for (String name : List.of("com.ui.tests.ProductCase", "com.api.tests.ProductCase",
+                    "com.ui.tested.Unrelated", "external.com.api.tests.Unrelated")) {
+                List<String> expected = name.startsWith("com.ui.tests.") ? List.of("ATF_UI")
+                        : name.startsWith("com.api.tests.") ? List.of("ATF_API") : List.of();
+                Assert.assertEquals(com.reporting.listener.internal.runtime.model.ExtentRuntimeTags.from(
+                        org.testng.internal.TestResult.newEmptyTestResult(), null, name), expected);
+                Assert.assertEquals(method.invoke(null, name, List.of()), expected);
+        }
     }
 
     @Test

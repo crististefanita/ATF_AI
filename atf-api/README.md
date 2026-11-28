@@ -82,6 +82,56 @@ autentificarea sau antetele furnizate prin valorile implicite REST Assured ale c
 Construiește cererile după modificări deliberate ale configurării; această limită
 nu oferă configurare izolată pe fir de execuție.
 
+<a id="api-settings-and-wait-boundaries"></a>
+## Setări API și limitele așteptării
+
+Polling-ul citește timeout-ul efectiv la fiecare invocare. Timeout-urile invalide,
+intervalele nepozitive și callback-urile nule sunt respinse înaintea observațiilor.
+Somnul folosește bugetul monoton rămas; nu prelungește așteptarea cu intervalul complet.
+
+```mermaid
+flowchart LR
+    Settings["Setări actuale"] --> Admit["Validează intrările"]
+    Admit --> Observe["Callback al consumatorului"]
+    Observe --> Decide{"Corespunde?"}
+    Decide -->|da| Result["Returnează observația"]
+    Decide -->|nu| Budget{"Timp rămas?"}
+    Budget -->|nu| Result
+    Budget -->|da| Pause["Somn limitat"]
+    Pause --> Observe
+```
+
+<details>
+<summary>Legendă: observație, programare și acceptanță</summary>
+
+Săgețile arată o invocare de polling. Helper-ul returnează ultima observație la
+expirarea bugetului; validatorul decide acceptanța. Un callback poate bloca,
+deci consumatorul limitează separat cererea de rețea sau procesul.
+
+</details>
+
+<details>
+<summary>Valori implicite din classpath și setări admise</summary>
+
+| Setare | Implicit | Admitere | Proprietar |
+|---|---:|---|---|
+| `api.wait.timeout.seconds` | `10` | `> 0` | [Polling](src/main/java/com/api/utils/WaitUtils.java) |
+| `api.rate.limit.max.retries` | `2` | `>= 0` | [Reîncercări](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `api.rate.limit.retry.default.delay.seconds` | `5` | `> 0` | [Reîncercări](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `api.rate.limit.retry.max.delay.seconds` | `65` | `> 0` | [Reîncercări](src/main/java/com/api/client/ApiConfigKeys.java) |
+| `console.details.enabled` | `true` | `true / false` | [Diagnostic](src/main/java/com/api/client/ApiConfigKeys.java) |
+
+Tabelul este verificat față de cheile declarate în sursă și framework.properties
+din Core. Proprietățile de sistem suprascriu configurarea comună. Când cheia API
+de polling lipsește sau este goală, explicit.wait.seconds rămâne alias de
+compatibilitate; fără ambele valori helper-ul folosește 10 secunde.
+
+Duratele configurate pentru reîncercări sunt pozitive. Fabrica programatică de
+opțiuni păstrează durata zero, dar respinge duratele nule și negative. Opțiunile
+booleene acceptă true/false indiferent de majuscule; valorile greșite eșuează explicit.
+
+</details>
+
 <a id="verification"></a>
 ## Verificare
 

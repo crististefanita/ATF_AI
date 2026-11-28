@@ -342,6 +342,14 @@ final class GovernanceFiles {
                 "An existing executable test moved away from its reviewed module or its owner declaration is missing or changed.",
                 "Inspect the exact class and intended library/application boundary. Restore its reviewed owner and suite, or review the deliberate move and owner inventory/digest together; never repin to hide a missing test.",
                 "docs/Module_Test_Ownership.md#responsibilities", architecture);
+        help(result, "TESTS-NAMESPACE",
+                "The application module has a third package family or contains a misplaced framework check.",
+                "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",
+                "atf-tests/README.md#package-map", architecture);
+        help(result, "DOC-API-CONFIG",
+                "The API settings guide disagrees with declared keys, classpath defaults, admitted values or source ownership.",
+                "Inspect ApiConfigKeys, API WaitUtils and Core framework.properties together. Restore exactly one four-column row per supported key, with its live default, admission relation and linked source owner. Recheck invalid/repair component cases and both document editions.",
+                "atf-api/README.md#api-settings-and-wait-boundaries", documentation);
         help(result, "TEST-DEPENDENCY-SCOPE",
                 "Mockito would enter a production compilation or consumer classpath.",
                 "Keep mocks and private fixtures in the owning module's test tree and declare Mockito with test scope. Recompile the module and inspect the actual consumer dependencies and production JAR.",

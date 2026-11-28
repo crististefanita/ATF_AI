@@ -9,14 +9,15 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
+Lucrările acceptate pentru limitele API și pachetele aplicației sunt urmărite mai jos. Corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framework-ului](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-005 | Polling API limitat și fapte de configurare guvernate | API/documentație | 90 | 90 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-005) |
+| M-006 | Pachete ale aplicației în api/ui și integrare explicită între furnizori | Proprietari de module | 91 | 89 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-006) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

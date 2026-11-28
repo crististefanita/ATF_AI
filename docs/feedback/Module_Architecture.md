@@ -189,3 +189,34 @@ implicite REST Assured și configurarea Core rămân comune; izolarea țintei nu
 Notele sunt evaluări bazate pe dovezi, nu procente de acoperire.
 Verificările finale doar pentru feedback și sincronizarea au propriile dovezi.
 Echivalența sursei de producție le leagă de validarea completă a reactorului.
+
+<a id="m-005"></a>
+## M-005: Polling API limitat și ghid de configurare bazat pe sursă
+
+Stare: IN PROGRESS. Responsabil: execuție API și guvernanța documentației.
+Prioritate 90 (impact 91 / expunere 90 / urgență 88).
+Calitate inițială 90 (corectitudine 91 / verificare 86 / claritate 92).
+
+- Citește configurarea polling-ului la fiecare invocare, respinge intrările invalide înaintea callback-urilor și limitează somnul la bugetul monoton rămas. Consumatorul limitează separat execuția callback-urilor.
+- Respinge booleenii API configurați greșit și duratele invalide din fabrică, păstrând comportamentul acceptat cu durată zero.
+- Guvernează tabelul API față de cheile declarate, valorile implicite din classpath, contractele de admitere și proprietarii sursă, cu diagnostice precise și controale de reparare.
+- Compară sursa și documentația inspectate ATF-J4/Whist fără să execuți checkout-ul modificat sau să imporți sfera platformelor.
+- Păstrează inventarul metodelor, structura EN/RO și intrările runtime publice. Fără Atlas, extindere E2E sau emulatoare.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
+Închiderea cere controale negative originale, componente reparate, reactor pereche și dovada consumatorului cu pachetele finale.
+
+<a id="m-006"></a>
+## M-006: Două familii de pachete ale aplicației în atf-tests
+
+Stare: IN PROGRESS. Responsabil: proprietarii pachetelor aplicației.
+Prioritate 91 (impact 93 / expunere 90 / urgență 88).
+Calitate inițială 89 (corectitudine 92 / verificare 87 / claritate 87).
+
+- Păstrează numai familiile com.api și com.ui sub com în ambele seturi de surse ale aplicației; distinge componentele produsului, scenariile opționale și integrarea existentă între furnizori.
+- Păstrează verificarea registrului cu furnizori instalați în integrarea aplicației: ServiceLoader cere ambele adaptoare. Contractele neutre ale registrului rămân în Core. Mută helper-ul de ciclu de viață al aplicației cu testele sale; înlocuiește descrierea veche exclusiv despre framework.
+- Migrează împreună identitățile exacte de clase, selecțiile, căile sursă, inventarele revizuite și legăturile curente. Păstrează identitățile istorice capturate și respinge epoci amestecate.
+- Protejează limita pachetelor prin respingere/reparare. Păstrează aceleași metode și scenarii ale aplicației; nu executa sau adăuga fluxuri E2E.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
+Închiderea cere migrare bijectivă a identităților/proprietarilor, selecții native proprii, controale de audit istoric și verificări ale documentelor pereche.

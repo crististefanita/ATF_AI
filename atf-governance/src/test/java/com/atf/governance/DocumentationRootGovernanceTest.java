@@ -41,6 +41,25 @@ public class DocumentationRootGovernanceTest {
             fixture.write("README.md", Files.readString(fixture.root.resolve("README.md"))
                     .replace("docs/Unavailable.md", "docs/Architecture.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            String api = Files.readString(fixture.root.resolve("atf-api/README.md"));
+            String row = api.lines().filter(line -> line.contains("`api.wait.timeout.seconds`")).findFirst().orElseThrow();
+            for (String broken : List.of(api.replace("`10`", "`11`"), api.replace(row, ""), api + row + "\n",
+                    api.replace(row, row.replace("`> 0`", "`>= 0`")), api.replace("utils/WaitUtils.java)", "client/ApiConfigKeys.java)"))) {
+                fixture.write("atf-api/README.md", broken);
+                List<String> rejected = MarkdownDocumentationRules.validate(fixture.root);
+                assertFinding(rejected, "DOC-API-CONFIG");
+                Assert.assertTrue(GovernanceFiles.problems(rejected).contains("Repair hint: Inspect ApiConfigKeys"));
+            }
+            fixture.write("atf-api/README.md", api + "\n<!--\n" + row + "\n-->\n\n```text\n" + row + "\n```\n");
+            append(fixture, "atf-api/src/main/java/com/api/client/ApiConfigKeys.java",
+                    "// static final String FAKE = \"api.fake\";\n");
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            fixture.write("atf-api/README.md", api);
+            String defaults = Files.readString(fixture.root.resolve("atf-core/src/main/resources/framework.properties"));
+            fixture.write("atf-core/src/main/resources/framework.properties", defaults.replace("api.wait.timeout.seconds=10", "api.wait.timeout.seconds=11"));
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-API-CONFIG");
+            fixture.write("atf-core/src/main/resources/framework.properties", defaults);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
     }
 

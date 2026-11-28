@@ -532,3 +532,15 @@ al consumatorului și fixează ținta configurată actuală pentru fiecare cerer
 Controalele existente de componentă verifică o configurare schimbată/goală și
 specificații păstrate; diagnosticele de pregătire rămân independente de produs.
 Celelalte valori comune păstrează [limita documentată a consumatorului](../../atf-api/README.md#request-target-isolation).
+
+Cerința GOV-APP-PACKAGES-001: sursele Java atf-tests folosesc numai com.api sau com.ui.
+Componentele produsului și scenariile opționale rămân distincte de integrarea
+existentă între furnizori. Revizuirea dependențelor runtime include furnizorii
+ServiceLoader, nu doar importurile. Schimbările de namespace cer migrare bijectivă
+a metodelor/proprietarilor și identități istorice coerente. Vezi [harta pachetelor](../../atf-tests/README.md#package-map).
+
+Cerința DOC-API-CONFIG-001: ghidul API prezintă fiecare setare canonică declarată
+exact o dată, cu valoarea implicită din sursă, relația admisă și proprietarul sursă.
+Exemplele din blocuri de cod/comentarii nu satisfac tabelul. Controalele runtime
+protejează admiterea; guvernanța sursei verifică faptele publicate și indiciile
+de reparare. Vezi [setările API](../../atf-api/README.md#api-settings-and-wait-boundaries).

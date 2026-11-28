@@ -41,6 +41,25 @@ JAR-ul de test Core sunt dependențe de test și nu intră în JAR-ul helperelor
 
 Vezi [responsabilitatea testelor](../docs/Module_Test_Ownership.md) pentru harta completă.
 
+<a id="package-map"></a>
+## Harta pachetelor
+
+Ambele seturi de surse Java au numai două familii sub com: api și ui.
+Pachetele descriu responsabilitatea aplicației, nu faza de compilare a modulului.
+
+| Pachet | Surse main | Surse test |
+|---|---|---|
+| com.api.support | Endpoint-uri, date și pași ai produsului | Niciuna |
+| com.api.tests | Suport de ciclu de viață în lifecycle | Scenarii API existente și demonstrații de ciclu de viață |
+| com.ui.support | Pagini, acțiuni, dovezi și validări ale produsului | Niciuna |
+| com.ui.tests | Suport partajat pentru testele aplicației | Scenarii UI existente |
+| com.ui.tests.component | Niciuna | Verificări de componentă ale produsului cu intrări locale |
+| com.ui.tests.integration | Niciuna | Verificări existente între furnizori și ale registrului instalat |
+
+Integrarea registrului cere ambii furnizori ServiceLoader, deși importă interfețe
+Core. Verificările neutre ale registrului din Core folosesc fixture-uri locale
+pentru furnizori. Păstrează vizibilă dependența runtime când atribui proprietari.
+
 <a id="execution"></a>
 ## Execuție
 

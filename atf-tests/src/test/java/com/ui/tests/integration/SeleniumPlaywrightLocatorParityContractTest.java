@@ -1,4 +1,4 @@
-package com.atf.ui.component.parity;
+package com.ui.tests.integration;
 
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractRef;

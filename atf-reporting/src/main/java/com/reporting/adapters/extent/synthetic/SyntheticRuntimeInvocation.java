@@ -87,10 +87,10 @@ public final class SyntheticRuntimeInvocation {
                 && !normalizedClassName.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (normalizedClassName.startsWith("com.atf.ui.")) {
+        if (normalizedClassName.startsWith("com.atf.ui.") || normalizedClassName.startsWith("com.ui.tests.")) {
             tags.add("ATF_UI");
         }
-        if (normalizedClassName.startsWith("com.atf.api.")) {
+        if (normalizedClassName.startsWith("com.atf.api.") || normalizedClassName.startsWith("com.api.tests.")) {
             tags.add("ATF_API");
         }
         if (normalizedClassName.startsWith("com.atf.reporting.")) {
