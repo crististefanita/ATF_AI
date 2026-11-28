@@ -1,6 +1,7 @@
 package com.atf.support.base;
 
 import com.api.BaseTestAPI;
+import com.api.client.ApiClient;
 import com.api.utils.ApiSleeper;
 import com.api.validation.model.ApiErrorMessage;
 import com.api.validation.model.ApiValidationError;
@@ -100,17 +101,42 @@ public class BaseTestAPIContractTest {
         AtfContractSteps.expected(contract);
 
         ExposedBaseTestAPI base = new ExposedBaseTestAPI();
-
+        String callerBaseUri = io.restassured.RestAssured.baseURI;
         try (AtfRuntimeConfigSandbox ignored = AtfRuntimeConfigSandbox.open()) {
+            io.restassured.RestAssured.baseURI = "https://caller.example.invalid";
+            ignored.setSystemProperty("base.url.api", "https://first.example.invalid");
+            ApiClient.init();
+            Assert.assertEquals(io.restassured.RestAssured.baseURI, "https://caller.example.invalid",
+                    "API initialization must preserve the consuming framework's REST Assured target.");
+            io.restassured.specification.RequestSpecification first = ApiClient.requestWithoutAuth();
+            ignored.setSystemProperty("base.url.api", "https://second.example.invalid");
+            io.restassured.specification.RequestSpecification second = ApiClient.requestWithoutAuth();
+            Assert.assertEquals(io.restassured.specification.SpecificationQuerier.query(first).getBaseUri(),
+                    "https://first.example.invalid", "An existing request must retain its selected target.");
+            Assert.assertEquals(io.restassured.specification.SpecificationQuerier.query(second).getBaseUri(),
+                    "https://second.example.invalid", "A new request must read the current target without a reset hook.");
+            ignored.setSystemProperty("base.url.api", " ");
+            Assert.expectThrows(IllegalStateException.class, ApiClient::init);
+            Assert.expectThrows(IllegalStateException.class, ApiClient::requestWithoutAuth);
+            ignored.setSystemProperty("base.url.api", "https://second.example.invalid");
+            ignored.setSystemProperty(AUTH_TOKEN, "token-for-contract");
+            Assert.assertEquals(io.restassured.specification.SpecificationQuerier.query(ApiClient.request())
+                    .getHeaders().getValue("Authorization"), "Bearer token-for-contract");
+            Assert.assertEquals(io.restassured.RestAssured.baseURI, "https://caller.example.invalid",
+                    "Request construction must not change the caller's target.");
+            ignored.clearSystemProperty(AUTH_TOKEN);
             ignored.setConfig(AUTH_TOKEN, "");
             SkipException skip = Assert.expectThrows(SkipException.class, base::requireToken);
             Assert.assertTrue(skip.getMessage().contains("auth.token"));
+            Assert.assertFalse(skip.getMessage().contains("GoRest"), "A reusable lifecycle must not name a sample product.");
 
             ignored.setConfig(AUTH_TOKEN, "token-for-contract");
             base.requireToken();
+        } finally {
+            io.restassured.RestAssured.baseURI = callerBaseUri;
         }
 
-        AtfContractSteps.observed("blank auth.token -> SkipException | non-blank auth.token -> write flow allowed");
+        AtfContractSteps.observed("request.targets=per-request | caller.baseURI=preserved | blank auth.token -> SkipException | non-blank auth.token -> write flow allowed");
         AtfContractSteps.verdict(
                 "API write readiness is explicit and recoverable in reports.",
                 contract.repairHint()

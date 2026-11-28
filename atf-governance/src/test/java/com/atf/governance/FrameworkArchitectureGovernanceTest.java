@@ -674,6 +674,53 @@ public class FrameworkArchitectureGovernanceTest {
     public void validatorAcceptsTheDeclaredModuleAndServiceGraph() throws Exception {
         try (GovernanceFiles.Fixture fixture = reactor()) {
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            String original = Files.readString(fixture.root.resolve("atf-api/pom.xml"));
+            String core = dependency("atf-core", "compile");
+            fixture.write("atf-api/pom.xml", original.replace(core, core.replace("1.0.0", "0.9.0")));
+            List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
+            assertFinding(findings, "DEPENDENCY-VERSION");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint:") && report.contains("docs/Module_Test_Ownership.md"),
+                    "Version drift must identify the coherent artifact checkpoint and its repair owner.");
+            for (String version : List.of("1.0.0", "${project.version}", "${pom.version}")) {
+                fixture.write("atf-api/pom.xml", original.replace(core, core.replace("1.0.0", version)));
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
+            fixture.write("atf-api/pom.xml", original.replace("<artifactId>atf-parent</artifactId>",
+                    "<artifactId>unrelated-parent</artifactId>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "MODULE-PARENT");
+            fixture.write("atf-api/pom.xml", original.replaceFirst("<version>1.0.0</version>", "<version>0.9.0</version>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "MODULE-PARENT");
+            fixture.write("atf-api/pom.xml", original.replace("<artifactId>atf-api</artifactId>",
+                    "<artifactId>atf-api</artifactId><version>0.9.0</version>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "MODULE-VERSION");
+            String oldManaged = "<dependencyManagement><dependencies>" + core.replace("1.0.0", "0.9.0")
+                    + "</dependencies></dependencyManagement>";
+            fixture.write("atf-api/pom.xml", original.replace("</project>", oldManaged + "</project>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "DEPENDENCY-VERSION");
+            fixture.write("atf-api/pom.xml", original.replace("</project>",
+                    "<profiles><profile><id>optional</id>" + oldManaged + "</profile></profiles></project>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "DEPENDENCY-VERSION");
+            String shared = dependency("atf-core", "test").replace("</dependency>",
+                    "<classifier>tests</classifier><type>test-jar</type></dependency>");
+            fixture.write("atf-api/pom.xml", original.replace("</dependencies>", shared + "</dependencies>"));
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write("atf-api/pom.xml", original.replace("</dependencies>",
+                    shared.replace("1.0.0", "0.9.0") + "</dependencies>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "DEPENDENCY-VERSION");
+            fixture.write("atf-api/pom.xml", original.replace("</dependencies>", shared + shared + "</dependencies>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "TEST-SUPPORT-DEPENDENCY");
+            fixture.write("atf-api/pom.xml", original);
+            String parent = Files.readString(fixture.root.resolve("pom.xml"));
+            fixture.write("pom.xml", parent.replace("</project>", oldManaged + "</project>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "DEPENDENCY-VERSION");
+            fixture.write("pom.xml", parent);
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write("pom.xml", parent.replace("<artifactId>atf-parent</artifactId>",
+                    "<artifactId>unrelated-parent</artifactId>"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PARENT-COORDINATE");
+            fixture.write("pom.xml", parent);
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
         }
     }
 

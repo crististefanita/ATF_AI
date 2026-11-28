@@ -135,3 +135,20 @@ These are evidence-backed review judgments, not coverage percentages.
 Original failed and aborted diagnostics remain separate from passing evidence.
 Final paired acceptance, package inspection and synchronization retain their
 own source-bound receipts in the external dossier.
+
+<a id="m-004"></a>
+## M-004: Consumer target isolation and coherent module artifacts
+
+Status: IN PROGRESS. Owner: API reuse and module governance.
+Priority 92 (impact 94 / exposure 90 / urgency 90).
+Baseline quality 88 (correctness 87 / verification 88 / clarity 90).
+
+- Preserve the consuming framework's REST Assured base URI. Each API request must read its current configured target and retain that target independently of later changes.
+- Keep readiness and authentication diagnostics generic; sample-product names belong to product support.
+- Reject mismatched module parents, internal artifact versions and duplicate shared test dependencies, including inactive profiles and dependency management.
+- Extend existing component cases with rejection, repair and caller-state controls. Preserve the existing methods, classes and application journeys.
+- Qualify a parent-free consumer against the final Core/API packages, with request/response negative oracles and no HTTP calls.
+- Review the same documentation facts in EN/RO; preserve unrelated published evidence and main_mcp. No Atlas or E2E expansion.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-reuse-20261128.
+Closure requires original failing controls, repaired owned checks, paired qualification and final-package consumer evidence before synchronization.

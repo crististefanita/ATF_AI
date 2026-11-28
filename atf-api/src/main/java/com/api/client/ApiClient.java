@@ -7,26 +7,15 @@ import io.restassured.specification.RequestSpecification;
 import static io.restassured.http.ContentType.JSON;
 
 public final class ApiClient {
-    private static volatile boolean initialized = false;
-
     private ApiClient() {
     }
 
     public static synchronized void init() {
-        if (initialized) return;
-        String baseUrl = ConfigManager.require("base.url.api");
-        if (baseUrl.isBlank()) {
-            throw new IllegalStateException("base.url.api is required in framework.properties");
-        }
-        RestAssured.baseURI = baseUrl;
-        initialized = true;
+        ConfigManager.require("base.url.api");
     }
 
     public static RequestSpecification request() {
-        init();
-        RequestSpecification req = RestAssured.given()
-                .contentType(JSON)
-                .accept(JSON);
+        RequestSpecification req = requestWithoutAuth();
 
         String token = ConfigManager.require("auth.token");
         if (!token.isBlank()) {
@@ -36,8 +25,8 @@ public final class ApiClient {
     }
 
     public static RequestSpecification requestWithoutAuth() {
-        init();
         return RestAssured.given()
+                .baseUri(ConfigManager.require("base.url.api"))
                 .contentType(JSON)
                 .accept(JSON);
     }

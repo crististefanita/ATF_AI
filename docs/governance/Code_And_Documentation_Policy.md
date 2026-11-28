@@ -484,3 +484,14 @@ Shared Core fixtures require classifier tests, type test-jar and test scope.
 Mockito remains test-scoped and cannot enter production source. Product data
 and schemas belong to atf-tests/src/main/resources.
 See [test ownership](../Module_Test_Ownership.md) for the complete boundaries.
+
+Requirement GOV-MODULE-002: module parents, explicit module versions and internal
+artifact versions must align with the declared reactor checkpoint. Inspect direct
+and managed dependencies in all profiles, including shared test classifiers;
+duplicate Core test dependencies require correction. See [artifact coherence](../Module_Test_Ownership.md#coherent-artifact-versions).
+
+Requirement API-REUSE-001: request construction must preserve the consumer's
+global REST Assured base URI and bind the current configured target to each
+request. Existing component controls exercise changed/blank configuration and
+retained specifications; readiness diagnostics remain product-neutral.
+Other shared defaults retain the [documented consumer boundary](../../atf-api/README.md#request-target-isolation).

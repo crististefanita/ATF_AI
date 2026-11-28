@@ -61,6 +61,23 @@ A completed request supplies an observation; response assertions decide acceptan
 
 For another test runner, reuse the client and validators with a caller-owned lifecycle. BaseTestAPI retains its existing TestNG hooks.
 
+## Request target isolation
+
+ApiClient.init validates base.url.api without changing RestAssured.baseURI.
+Each request reads the current configured target into its own specification;
+an earlier specification keeps its original target after a configuration change.
+
+| State | Owner and boundary |
+|---|---|
+| API base URI | Explicitly selected per request; caller's global base URI is preserved |
+| Configuration and token | Shared Core configuration; coordinate concurrent changes |
+| Other REST Assured defaults | Still inherited from the consumer, including base path and authentication defaults |
+
+requestWithoutAuth omits the configured ATF bearer token. It does not clear
+authentication or headers supplied through the consumer's REST Assured defaults.
+Construct requests after deliberate configuration changes; this boundary does
+not provide per-thread configuration isolation.
+
 ## Verification
 
 The [existing API subset](src/test/resources/suites/framework-api.xml) and default local API contracts execute in this module. Application-specific API journeys remain in atf-tests. Source ownership is checked by [atf-governance](../atf-governance/README.md).
@@ -78,4 +95,4 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 These local contracts do not establish remote API authorization or application writes.
 See [Testing](../docs/Testing.md) for selection and evidence boundaries.
 
-Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/Module_Test_Ownership.md#java-package-migration). The client retains shared configuration and process-level REST Assured state; coordinate concurrent configuration changes in the consumer lifecycle.
+Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/Module_Test_Ownership.md#java-package-migration). Build Core/API from the same qualified checkpoint; see [artifact coherence](../docs/Module_Test_Ownership.md#coherent-artifact-versions).

@@ -107,3 +107,25 @@ inventory expansion, not additional test functionality or E2E execution.
 Historical reports keep their captured classes and source hashes. Audit
 components accept coherent historical or current subjects and reject mixed
 identities; an original record is never rewritten to resemble a newer run.
+
+## Coherent artifact versions
+
+Every module inherits com.ai:atf-parent at the reactor's declared version.
+An explicit module version must match it. Internal dependencies use the managed
+version, the reactor's literal version, project.version or pom.version;
+dependency management and inactive profiles obey the same alignment.
+
+The Core tests classifier also uses that checkpoint and appears at most once
+per dependency context. Ownership and version checks complement each other:
+test scope does not make an older fixture JAR compatible with current Core.
+
+| Check | Proof and limit |
+|---|---|
+| Source governance | Rejects declared parent/version drift, including profiles and managed dependencies |
+| Packaging | Inspects actual production and test JARs, including packaged resources |
+| Foreign consumer | Resolves without the ATF parent and exercises the actual Core/API payload |
+
+A matching Maven version alone does not prove identical local package bytes.
+Rebuild the parent, Core and API from one qualified checkpoint; compare the
+consumer's resolved payload with those accepted packages. Packaging with
+skipTests is producer preparation, not another test execution.

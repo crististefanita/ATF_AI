@@ -346,13 +346,17 @@ final class GovernanceFiles {
                 "Mockito would enter a production compilation or consumer classpath.",
                 "Keep mocks and private fixtures in the owning module's test tree and declare Mockito with test scope. Recompile the module and inspect the actual consumer dependencies and production JAR.",
                 "docs/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
+        help(result, "MODULE-PARENT MODULE-VERSION DEPENDENCY-VERSION",
+                "A module or internal artifact can resolve outside the coherent reactor checkpoint.",
+                "Use the reactor's com.ai:atf-parent and inherit its version. Align internal dependencies and dependencyManagement in every profile, including the Core tests classifier; rebuild Core/API together and recheck the actual consumer packages.",
+                "docs/Module_Test_Ownership.md#coherent-artifact-versions", architecture);
         help(result, "API-DEPENDENCY",
                 "A reusable API runtime dependency would pull browser, HTML backend or mock classes into a foreign consumer.",
                 "Inspect the owning POM and every profile. Keep browser/reporting integration in its test owner, use test scope for verification-only dependencies, and recheck the actual foreign consumer classpath.",
                 "atf-api/README.md#consumer-integration", architecture);
         help(result, "TEST-SUPPORT-DEPENDENCY",
-                "Shared verification classes are declared with an unsupported classifier, artifact type or runtime scope.",
-                "Use com.ai:atf-core with classifier tests, type test-jar and test scope. Keep the standard Core artifact as the production dependency; inspect packaged JARs and rerun the owned suites.",
+                "Shared verification classes are duplicated or use an unsupported classifier, artifact type or runtime scope.",
+                "Declare the Core tests classifier once per dependency context, with type test-jar and test scope. Keep the standard Core artifact as the production dependency; inspect packaged JARs and rerun the owned suites.",
                 "docs/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
         help(result, "DOC-MISSING DOC-MODULE DOC-OWNER DOC-AGENT-CONTROL DOC-ATLAS-BOUNDARY",
                 "A maintained documentation owner is missing or contains material outside its declared purpose.",

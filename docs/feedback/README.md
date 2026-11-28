@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
+The accepted consumer-isolation and artifact-coherence work is tracked below; verified corrections retain their evidence and limits.
 
 Current review: [live source, documentation, Atlas/RAG and framework attributes](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-004 | Preserve consumer targets and align module artifact versions | API/module governance | 92 | 88 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-004) |
 
 
 The register is reserved for framework governance, stability and documentation.
@@ -238,6 +238,6 @@ Desktop browser acceptance criteria and explicitly historical correction receipt
    active rows and an empty declaration cannot coexist. Keep external observations,
    withdrawn scope and verified proof separate from implementation work.
 
-The machine-readable declaration is `<!-- feedback:empty -->`. Empty means
+The machine-readable declaration is `| M-004 | Preserve consumer targets and align module artifact versions | API/module governance | 92 | 88 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-004) |`. Empty means
 no accepted implementation item is recorded; it does not certify defect-free
 code, completed external work or an implemented PARTIAL living principle.
