@@ -551,3 +551,12 @@ Componentele interne ale furnizorilor rămân colocate când accesul în pachet 
 intenționat. Singura excepție UI a raportării este UiReportSubject exact, exclusiv
 metadate; metodele adnotate sau alte clase sunt respinse. Vezi
 [pachetele de verificare](../Module_Test_Ownership.md#verification-package-map).
+
+Cerința DOC-TECHNOLOGY-001: README-ul principal prezintă concis framework-ul real
+și păstrează un singur tabel selectiv cu trei coloane într-o zonă colapsată după
+introducere. Rândurile numesc modulul responsabil și rolul în execuție; raportarea
+opțională, mock-urile de test și suportul compilatorului cu provided rămân explicite.
+Verifică declarațiile Maven directe active, fără exemple gestionate sau inactive.
+Versiunile exacte rămân în sursele de compilare; controalele structurale completează
+revizuirea umană a rolurilor și a sensului EN/RO. Vezi
+[tehnologiile](../../README.md#technology-stack).

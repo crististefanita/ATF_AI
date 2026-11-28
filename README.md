@@ -1,14 +1,37 @@
 <a id="atf--ui-and-api-test-automation"></a>
 # ATF — automatizarea testelor UI și API
 
-ATF rulează teste API REST și UI în browser, scrise în Java. Cele șapte module Maven separă contractele comune, execuția REST, adaptoarele de browser, raportarea, guvernanța și verificările. Proiectul părinte este `com.ai:atf-parent:1.0.0`; bibliotecile compilate țintesc Java 11.
+ATF este un framework Java modular pentru automatizarea testelor API REST și UI în browser. REST Assured susține verificările API, iar Playwright sau Selenium furnizează motorul de browser. Ciclul de viață TestNG, rapoartele HTML Extent opționale și guvernanța executabilă mențin coerente dovezile execuției, codul și documentația.
+
+<a id="technology-stack"></a>
+<details>
+<summary>Tehnologii — roluri și utilizare</summary>
+
+| Tehnologie | Rol în ATF | Responsabil / utilizare |
+|---|---|---|
+| Java + Maven | Biblioteci reutilizabile și compilare în șapte module | [Proiect părinte](pom.xml) |
+| TestNG | Suite, hook-uri de ciclu de viață, grupuri și aserțiuni | [atf-core](atf-core/README.md) |
+| REST Assured | Execuție HTTP și contracte JSON Schema ale răspunsului | [atf-api](atf-api/README.md) |
+| Playwright | Automatizare în browser prin contractul UI comun | [atf-playwright](atf-playwright/README.md) |
+| Selenium WebDriver | Implementare alternativă a contractului UI în browser | [atf-selenium](atf-selenium/README.md) |
+| ExtentReports | Rapoarte HTML și dovezi ale execuției | [atf-reporting](atf-reporting/README.md) · opțional |
+| Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/Module_Test_Ownership.md) · `test` |
+| Gson | Date JSON pentru API și parsarea logurilor Selenium | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
+| SnakeYAML Engine | Metadatele contractelor YAML ale framework-ului | [Suport Core](atf-core/src/main/java/com/support/README.md) |
+| Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |
+| SLF4J | Diagnosticarea bibliotecilor și implementarea jurnalizării la execuție | [atf-core](atf-core/README.md) |
+| Markdown + Mermaid | Ghidurile proiectului și diagrame de arhitectură | [Documentație](docs/README.md) |
+
+Identitatea compilării: `com.ai:atf-parent:1.0.0`. Tabelul selectează tehnologiile
+principale și bibliotecile de suport; versiunile dependențelor și plugin-urilor
+aparțin POM-ului [părinte](pom.xml) și POM-urilor modulelor.
+
+</details>
 
 <a id="the-design-in-one-view"></a>
 ## Designul într-o singură imagine
 
-Un test consumator declară ce observă. Core deține configurarea, contractele UI și raportarea neutră; atf-api deține execuția REST.
-
-Adaptoarele implementează contractul UI, iar raportarea este opțională. Testele depozitului protejează aceste limite.
+Core oferă configurarea, contractele UI și interfețele neutre de raportare. Execuția API, implementările de browser și publicarea HTML au responsabili separați; verificările de guvernanță protejează aceste limite.
 
 | Modul | Responsabilitate |
 |---|---|
@@ -46,7 +69,7 @@ Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Exten
 <a id="how-a-check-runs"></a>
 ## Cum rulează o verificare
 
-Alege API REST când nu este necesar un browser. Alege UI când verificările folosesc un furnizor de browser prin acțiunile comune Core. Raportarea poate publica ciclul de viață TestNG printr-un backend opțional.
+Un test furnizează date de intrare și un rezultat așteptat. Clientul API sau furnizorul de browser ales înregistrează observația; validatorii decid acceptanța. Un backend opțional de raportare păstrează dovezile ciclului de viață și diagnosticarea.
 
 ```mermaid
 flowchart LR
@@ -70,8 +93,6 @@ Săgețile continue arată calea contractului ales. Cele punctate arată raporta
 - **API REST:** adaugă `atf-api`; baza și clientul API nu necesită un furnizor de browser.
 - **UI în browser:** adaugă un adaptor și setează `ui.engine` înaintea inițializării TestNG. Folosește exemplul concret [Playwright](atf-playwright/README.md#consumer-example) sau [Selenium](atf-selenium/README.md#consumer-example).
 - **Rapoarte Extent:** adaugă `atf-reporting` când consumatorul are nevoie de raportare HTML.
-
-Exemplele consumatorului se află în ghidurile furnizorilor. Această pagină rădăcină rămâne axată pe alcătuirea framework-ului și următoarea decizie a cititorului.
 
 <a id="start"></a>
 <a id="build-and-verify"></a>

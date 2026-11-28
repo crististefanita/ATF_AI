@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -145,6 +146,126 @@ final class MarkdownDocumentationRules {
             violations.add("docs/governance/Code_And_Documentation_Policy.md:1 DOC-ENGLISH-REQUIREMENT retain the explicit mandatory English source/comment contract");
         }
         return violations;
+    }
+
+    static List<String> validateTechnologyStack(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Path file = root.resolve("README.md");
+        if (!Files.isRegularFile(file)) return List.of("README.md:1 DOC-TECHNOLOGY-STACK missing root guide");
+        String raw = Files.readString(file);
+        Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(raw);
+        StringBuffer masked = new StringBuffer();
+        while (comments.find()) comments.appendReplacement(masked,
+                Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
+        comments.appendTail(masked);
+        List<String> lines = withoutFences(List.of(masked.toString().split("\\R", -1)), root, file,
+                findings, new HashSet<>());
+        List<Integer> anchors = new ArrayList<>();
+        for (int index = 0; index < lines.size(); index++) {
+            if (lines.get(index).strip().equals("<a id=\"technology-stack\"></a>")) anchors.add(index);
+        }
+        if (anchors.size() != 1) {
+            findings.add("README.md:1 DOC-TECHNOLOGY-STACK retain exactly one real technology-stack disclosure");
+            return findings;
+        }
+        int anchor = anchors.get(0), opening = anchor + 1;
+        while (opening < lines.size() && lines.get(opening).isBlank()) opening++;
+        int closing = opening + 1;
+        while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
+        String location = "README.md:" + (anchor + 1) + " DOC-TECHNOLOGY-STACK ";
+        boolean afterSection = lines.subList(0, anchor).stream().anyMatch(line -> line.stripLeading().startsWith("## "));
+        boolean hasIntroduction = lines.subList(0, anchor).stream().map(String::strip)
+                .anyMatch(line -> !line.isEmpty() && !line.startsWith("#") && !line.startsWith("<"));
+        if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
+                || closing >= lines.size() || afterSection || !hasIntroduction) {
+            findings.add(location + "place the technology table in one closed disclosure after the introduction");
+            return findings;
+        }
+        String[][] technologies = {
+                {"Java + Maven", "pom.xml", "", ""},
+                {"TestNG", "atf-core/README.md", "", ""},
+                {"REST Assured", "atf-api/README.md", "", ""},
+                {"Playwright", "atf-playwright/README.md", "", ""},
+                {"Selenium WebDriver", "atf-selenium/README.md", "", ""},
+                {"ExtentReports", "atf-reporting/README.md", "", "optional"},
+                {"Mockito", "docs/Module_Test_Ownership.md", "", "test"},
+                {"Gson", "atf-api/README.md", "atf-selenium/README.md", ""},
+                {"SnakeYAML Engine", "atf-core/src/main/java/com/support/README.md", "", ""},
+                {"Lombok", "pom.xml", "", "provided"},
+                {"SLF4J", "atf-core/README.md", "", ""},
+                {"Markdown + Mermaid", "docs/README.md", "", ""}
+        };
+        java.util.Map<String, List<String>> rows = new java.util.LinkedHashMap<>();
+        int headers = 0;
+        for (int index = opening + 1; index < closing; index++) {
+            String line = lines.get(index);
+            if (line.strip().startsWith("<details")) findings.add(location + "keep the technology disclosure unnested");
+            if (!isTableRow(line) || isTableSeparator(line)) continue;
+            List<String> cells = tableCells(line).stream().map(String::strip).collect(Collectors.toList());
+            if (cells.size() != 3 || cells.stream().anyMatch(String::isBlank)) {
+                findings.add("README.md:" + (index + 1) + " DOC-TECHNOLOGY-STACK use three nonempty technology, role and owner/scope cells");
+                continue;
+            }
+            if (Set.of("Technology", "Tehnologie").contains(cells.get(0))) {
+                headers++;
+                if (index + 1 >= closing || !isTableSeparator(lines.get(index + 1))
+                        || tableCells(lines.get(index + 1)).size() != 3)
+                    findings.add(location + "retain the three-column Markdown table separator");
+                continue;
+            }
+            if (rows.putIfAbsent(cells.get(0), cells) != null) findings.add(location + "duplicate technology " + cells.get(0));
+        }
+        if (headers != 1) findings.add(location + "retain one three-column technology table header");
+        Set<String> expected = Arrays.stream(technologies).map(row -> row[0]).collect(Collectors.toSet());
+        for (String name : rows.keySet()) if (!expected.contains(name)) findings.add(location + "review unowned technology " + name);
+        for (String[] technology : technologies) {
+            List<String> row = rows.get(technology[0]);
+            if (row == null) { findings.add(location + "missing technology " + technology[0]); continue; }
+            if (!row.get(2).contains("](" + technology[1] + ")")
+                    || !technology[2].isEmpty() && !row.get(2).contains("](" + technology[2] + ")"))
+                findings.add(location + technology[0] + " needs its actual owner route " + technology[1]);
+            if (technology[3].equals("optional")) {
+                if (!row.get(2).matches(".* · (?:optional|opțional)")) findings.add(location + "ExtentReports must retain its optional backend scope");
+            } else if (!technology[3].isEmpty() && !row.get(2).endsWith('`' + technology[3] + '`')) {
+                findings.add(location + technology[0] + " must retain scope " + technology[3]);
+            }
+        }
+        String[][] declarations = {
+                {"atf-core", "org.testng", "testng", "compile"},
+                {"atf-api", "io.rest-assured", "rest-assured", "compile"},
+                {"atf-api", "io.rest-assured", "json-schema-validator", "compile"},
+                {"atf-playwright", "com.microsoft.playwright", "playwright", "compile"},
+                {"atf-selenium", "org.seleniumhq.selenium", "selenium-java", "compile"},
+                {"atf-reporting", "com.aventstack", "extentreports", "compile"},
+                {"atf-api", "com.google.code.gson", "gson", "compile"},
+                {"atf-selenium", "com.google.code.gson", "gson", "compile"},
+                {"atf-core", "org.snakeyaml", "snakeyaml-engine", "compile"},
+                {"atf-core", "org.slf4j", "slf4j-api", "compile"},
+                {"atf-core", "org.slf4j", "slf4j-simple", "runtime"},
+                {"atf-core", "org.mockito", "mockito-core", "test"},
+                {"atf-core", "org.projectlombok", "lombok", "provided"}
+        };
+        java.util.Map<String, String> active = new java.util.LinkedHashMap<>();
+        for (String module : GovernanceFiles.MODULES) {
+            Path pom = root.resolve(module + "/pom.xml");
+            if (!Files.isRegularFile(pom)) { findings.add(location + "missing declaration owner " + module + "/pom.xml"); continue; }
+            for (org.w3c.dom.Element dependency : GovernanceFiles.children(
+                    GovernanceFiles.child(GovernanceFiles.pom(pom), "dependencies"), "dependency")) {
+                String group = GovernanceFiles.text(dependency, "groupId", "");
+                String artifact = GovernanceFiles.text(dependency, "artifactId", "");
+                String scope = GovernanceFiles.text(dependency, "scope", "compile");
+                active.put(module + ':' + group + ':' + artifact, scope);
+                if ((group.equals("org.mockito") && artifact.equals("mockito-core") && !scope.equals("test"))
+                        || (group.equals("org.projectlombok") && artifact.equals("lombok") && !scope.equals("provided")))
+                    findings.add(location + module + "/pom.xml contradicts the documented " + artifact + " scope: " + scope);
+            }
+        }
+        for (String[] declaration : declarations) {
+            String key = declaration[0] + ':' + declaration[1] + ':' + declaration[2];
+            if (!declaration[3].equals(active.get(key))) findings.add(location + "expected active " + key + " with scope " + declaration[3]
+                    + "; observed " + active.getOrDefault(key, "absent; managed or inactive declarations do not qualify"));
+        }
+        return findings;
     }
 
     static List<String> validateApiSettings(Path root, List<String> lines) throws Exception {

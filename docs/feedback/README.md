@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
+Revizuirea acceptată a documentației principale este urmărită mai jos. Corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [responsabilitatea bibliotecilor, contractele API reutilizabile și retenția spațiului](Module_Architecture.md#m-007).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-036 | Introducere concisă și prezentare guvernată a tehnologiilor | Documentația principală | 83 | 91 | IN PROGRESS | [Acceptanță](Documentation_And_Translation_Review.md#d-036) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

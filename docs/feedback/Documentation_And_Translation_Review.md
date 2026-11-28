@@ -128,3 +128,18 @@ observațiile lor eșuate rămân la reviziile originale capturate. Verificarea
 de închidere a documentației/edițiilor și identitățile finale ale ramurilor
 sunt păstrate separat după reconcilierea acestei înregistrări; copierea sau
 sincronizarea sursei nu execută din nou testele acesteia.
+
+<a id="d-036"></a>
+## D-036: Identitatea concisă a proiectului și tehnologiile susținute de surse
+
+Stare: IN PROGRESS. Responsabil: documentația principală și guvernanța documentației.
+Prioritate 83 (impact 86 / expunere 82 / urgență 77).
+Calitate inițială 91 (corectitudine 93 / verificare 88 / claritate 91).
+
+- Explică într-o introducere concisă scopul framework-ului și relația dintre REST Assured, furnizorii de browser, TestNG, Extent opțional și guvernanță.
+- Plasează un singur tabel cu trei coloane într-o zonă colapsată după introducere. Păstrează lizibile rolurile și rutele către module; versiunile exacte rămân la proprietarii Maven reali.
+- Distinge raportarea opțională, mock-urile exclusiv pentru teste și suportul compilatorului cu provided. Verifică declarațiile active, scope-urile sursă și rutele documentare reale prin controale negative/reparate constructive.
+- Păstrează cele două diagrame de arhitectură, inventarul testelor și sensul/structura EN/RO. Codul runtime, E2E și generarea Atlas rămân neschimbate.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/readme-technology-20261128.
+Închiderea cere fapte tehnologice legate de sursă, controale reale de respingere/reparare, verificări documentare pereche și ramuri curate sincronizate.

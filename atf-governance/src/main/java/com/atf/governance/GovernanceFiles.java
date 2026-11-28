@@ -402,6 +402,10 @@ final class GovernanceFiles {
                 "Documented execution/configuration differs from the source-owned declaration.",
                 "Compare the reported command/default with the actual POM, suite and resource; correct the stale owner instead of changing runtime defaults to fit prose.",
                 policy + "#portable-paths-and-executable-facts", documentation);
+        help(result, "DOC-TECHNOLOGY-STACK",
+                "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
+                "Keep one closed three-column technology disclosure after the introduction. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
+                "README.md#technology-stack", documentation);
         help(result, "DOC-README-EXAMPLE DOC-JAVA-COMPILE",
                 "A required consumer example is absent or does not compile against the current public API.",
                 "Inspect the compiler evidence and repair the example at its README owner; retain a useful consumer assertion and the maintained compile fence.",
