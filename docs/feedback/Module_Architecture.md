@@ -186,7 +186,7 @@ Production source equivalence binds them to the complete reactor qualification.
 <a id="m-005"></a>
 ## M-005: Bounded API polling and source-backed configuration guidance
 
-Status: IN PROGRESS. Owner: API execution and documentation governance.
+Status: VERIFIED within local API/component, source and consumer scope. Owner: API execution and documentation governance.
 Priority 90 (impact 91 / exposure 90 / urgency 88).
 Baseline quality 90 (correctness 91 / verification 86 / clarity 92).
 
@@ -199,10 +199,51 @@ Baseline quality 90 (correctness 91 / verification 86 / clarity 92).
 Evidence: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
 Closure requires original negative controls, repaired components, paired reactor and final-package consumer evidence.
 
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+Five original failed invocations expose cached polling configuration, invalid
+option admission and the absent application namespace rule. The repaired API
+selection passes 29 cases and reporting value controls pass three cases.
+After stale fixture identities and source links are repaired, 127 architecture/
+documentation and two installed-registry cases pass. These selections overlap
+the complete paired reactors, which pass 748 cases each with zero failures,
+errors or skips. All 58 audit-tool components pass with three coherent identity epochs.
+
+The foreign consumer passes six independent negative oracles, including invalid
+current polling configuration, malformed options and null factory durations.
+It also checks recovery and zero-delay compatibility without HTTP/browser calls.
+The accepted packages preserve Java 11 bytecode and exclude private test types.
+Polling bounds its scheduling and sleep; callback execution remains caller-owned.
+
+### Source review of ATF-J4/Whist
+
+Whist's inspected source is at de6441618b060ea408281d0b9b083330beb7b72f, with 7 captured
+working changes. No Whist suite, platform, emulator or release/RAG workflow ran.
+Its strongest transferable patterns are evaluation-local state, factual build
+maps checked against declarations, and physical consumer JAR provenance.
+This iteration applies those principles to API admission and settings facts.
+It does not copy the game engine, platform surface or schema subset.
+
+| Inspected contract axis | ATF_AI (1–100) | ATF-J4/Whist (1–100) |
+|---|---:|---:|
+| Module/source ownership | 97 | 96 |
+| API/validation reuse | 97 | 97 |
+| Code/package governance | 97 | 97 |
+| Documentation clarity | 97 | 97 |
+| Documented-source fact controls | 97 | 97 |
+| Negative-oracle design | 97 | 98 |
+| Evidence/provenance contracts | 96 | 98 |
+| Relocatable-build design | 95 | 95 |
+
+These are source-review judgments, not coverage, performance measurements or
+a current Whist acceptance verdict. The external dossier preserves selected
+source hashes, dirty-state scope, observations and remaining proof limits.
+ATF_AI's current execution evidence and Whist's inspected contract design must
+not be combined into one pass count or an unqualified overall ranking.
+
 <a id="m-006"></a>
 ## M-006: Two application package families in atf-tests
 
-Status: IN PROGRESS. Owner: application package ownership.
+Status: VERIFIED within package migration, owned selections and historical audit scope. Owner: application package ownership.
 Priority 91 (impact 93 / exposure 90 / urgency 88).
 Baseline quality 89 (correctness 92 / verification 87 / clarity 87).
 
@@ -213,3 +254,18 @@ Baseline quality 89 (correctness 92 / verification 87 / clarity 87).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-api-packages-20261128.
 Closure requires a bijective identity/owner migration, native owned selections, historical audit controls and paired documentation checks.
+
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+All 18 Java moves are retained; 17 executable/support bodies are equivalent after
+identity substitution and one package description is corrected. Method/class
+inventories migrate bijectively at 585 methods and 113 owners. Main has 11 API
+and 30 UI Java files; test has nine API and ten UI files. The registry remains
+an installed-provider integration, preserving its real ServiceLoader dependency.
+
+The package guard rejects a third family and validates its repair. All owned
+default selections pass. Audit components retain legacy ai, previous flattened
+and current application subjects without rewriting captured evidence.
+The 55 document pairs remain aligned, including Living Markdown/HTML. Only
+maintained source links in the Atlas coverage map changed; no Atlas generation,
+renderer, RAG code or published reader changed. Final feedback-only checks and
+synchronization retain separate runtime-bound receipts.
