@@ -61,6 +61,12 @@ A completed request supplies an observation; response assertions decide acceptan
 
 For another test runner, reuse the client and validators with a caller-owned lifecycle. BaseTestAPI retains its existing TestNG hooks.
 
+ApiActions owns the report step for a complete call and records transport
+completion; response validators still decide acceptance. Direct use of
+ApiRequestExecutor requires an active caller-owned step: start it through
+ApiExecutionReporter, then complete or fail it while preserving the original
+exception. This lower-level contract does not require TestNG execution.
+
 ## Request target isolation
 
 ApiClient.init validates base.url.api without changing RestAssured.baseURI.
@@ -129,9 +135,11 @@ options accept true/false, ignoring case; malformed values fail explicitly.
 
 ## Retry delay contract
 
-Retry-After parsing retains the existing numeric contract. The first nonblank
+[RetryAfterParser](src/main/java/com/api/client/RetryAfterParser.java) retains the existing numeric contract. The first nonblank
 supported header is authoritative; a malformed value uses the configured fallback
-rather than selecting a later alias. Positive integer seconds are capped by
+rather than selecting a later alias.
+
+Positive integer seconds are capped by
 maxRateLimitDelay. Missing, nonpositive, overflowing and HTTP-date values use
 defaultRateLimitDelay unchanged, even when it exceeds the positive-header cap.
 
