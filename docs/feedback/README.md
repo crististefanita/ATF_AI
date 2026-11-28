@@ -7,15 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-The accepted library-package and workspace-retention work is tracked below. Verified corrections retain their evidence and limits.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
-Current review: [live source, documentation, Atlas/RAG and framework attributes](Code_And_Documentation_Maturity.md#cross-project-assessment).
+Current review: [library ownership, reusable API contracts and workspace retention](Module_Architecture.md#m-007).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| M-007 | Align library verification packages and prove API reuse | Module architecture | 90 | 90 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-007) |
-| M-008 | Clear owned disposable workspace output after proof preservation | Workspace retention | 85 | 91 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-008) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
@@ -133,6 +132,8 @@ normalizing their presentation does not claim a fresh execution.
 
 | ID | Delivered behavior | Verification |
 |---|---|---|
+| M-008 | Bounded workspace cleanup with original proof and references retained; quality 97 (98/97/96) | [Retention receipts](Module_Architecture.md#m-008) |
+| M-007 | Library-owned verification families, exact metadata exception and foreign API sequences; quality 98 (98/98/97) | [Migration and qualification](Module_Architecture.md#m-007) |
 | M-006 | Application api/ui families, preserved bodies and coherent historical audit; quality 97 (98/97/96) | [Migration and proof](Module_Architecture.md#m-006) |
 | M-005 | Invocation-local polling, strict options and source-backed API settings; quality 97 (98/97/96) | [Native controls, consumer and Whist comparison](Module_Architecture.md#m-005) |
 | M-004 | Caller URI isolation, generic readiness and coherent module versions; quality 96 (97/96/95) | Paired 748-case reactors, original failures and independent consumer; [scope](Module_Architecture.md#m-004) |

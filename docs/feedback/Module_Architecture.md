@@ -273,7 +273,7 @@ synchronization retain separate runtime-bound receipts.
 <a id="m-007"></a>
 ## M-007: Library-owned verification packages and API reuse boundaries
 
-Status: IN PROGRESS. Owner: module architecture and reusable API verification.
+Status: VERIFIED within local source, packaged consumer and Extent component scope. Owner: module architecture and reusable API verification.
 Priority 90 (impact 92 / exposure 90 / urgency 85).
 Baseline quality 90 (correctness 94 / verification 88 / clarity 86).
 
@@ -286,10 +286,36 @@ Baseline quality 90 (correctness 94 / verification 88 / clarity 86).
 Evidence: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
 Closure requires negative/repaired governance, paired reactors, packaged isolation, foreign-consumer oracles and exact source/identity binding.
 
+Delivered quality 98 (correctness 98 / verification 98 / clarity 97).
+The 135 Java relocations preserve 585 method identities and 113 module owners.
+Of the 134 executable/support bodies, 125 remain equivalent after identity
+mapping and nine have explicitly reviewed import, source-route, oracle or tag
+changes. The remaining move corrects a package description. The private reporting
+guide follows its checks; all 55 document pairs retain the same hierarchy.
+
+The original missing namespace control fails before repair. Later compiler and
+documentation failures exposed a package-private shared fixture and stale source
+routes. The first full reactors each retain two real failures: a negative fixture
+no longer mutated its moved subject, and API prose exceeded the reading budget.
+Those controls were repaired without suppressing findings. Final clean reactors
+pass 748 cases per edition, including 34 API and 340 governance cases each.
+
+All 18 existing local Extent rendering cases pass. The independent Maven consumer
+passes seven negative oracles, three exact retry sequences and a public-facade
+sequence without HTTP, browser or TestNG execution. Its initial low-level call
+exposed the required active report step; that failed probe is retained separately.
+The repaired caller owns the step lifecycle and preserves the original callback
+exception. Numeric header fallback/cap behavior stays unchanged and documented.
+
+Actual JAR inspection keeps all 173 private verification types outside production
+artifacts. Source, suite, reflection and current tag migrations remain aligned;
+historical native subjects are not rewritten. Atlas generation/rendering is not
+invoked; only current source/document routes are maintained.
+
 <a id="m-008"></a>
 ## M-008: Remove disposable workspace output after preserving proof
 
-Status: IN PROGRESS. Owner: workspace retention and maintenance evidence.
+Status: VERIFIED at final publication through the bounded cleanup and preservation receipts. Owner: workspace retention and maintenance evidence.
 Priority 85 (impact 85 / exposure 88 / urgency 80).
 Baseline quality 91 (correctness 94 / verification 90 / clarity 88).
 
@@ -300,3 +326,16 @@ Baseline quality 91 (correctness 94 / verification 90 / clarity 88).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
 Closure requires a bounded cleanup receipt, unchanged prior seals, clean paired/live sources and source-bound synchronization.
+
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+The workspace inventory distinguishes source, current proof, sealed history,
+pinned references and in-use dependencies. Cleanup removes only this iteration's
+owned validation copies, compiled/temporary output and empty abandoned Java
+directories after original XML and qualified JARs are retained. An already
+captured XML file is referenced by digest instead of copied a second time.
+
+The cleanup receipt records exact removed paths, file/byte totals and any retained
+storage boundary. Final integrity checks bind clean EN/RO/live sources, prior
+seals, both synchronized branches and the 25 preserved published live files.
+main_mcp and its reference HTML/CSS remain available. Historical evidence and
+usable caches are retained deliberately; age alone does not make them disposable.
