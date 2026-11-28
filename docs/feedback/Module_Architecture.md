@@ -91,7 +91,7 @@ Original diagnostic refusals remain in the external dossier, including stale sou
 <a id="m-003"></a>
 ## M-003: Owned module tests and concise Java namespaces
 
-Status: IN PROGRESS. Owner: module architecture and API reuse.
+Status: VERIFIED within owned local, existing browser, package and independent-consumer scope. Owner: module architecture and API reuse.
 Priority 93 (impact 94 / exposure 92 / urgency 90).
 Baseline quality 84 (correctness 90 / verification 82 / clarity 79).
 
@@ -108,3 +108,30 @@ Closure requires source/method equivalence, explicit owner selections, independe
 Browser diagnostics exposed stale Core namespace tag inference after migration.
 Align live and fixture tag classification with exact current namespaces, retain
 the represented UI grouping and verify unrelated prefixes as negative controls.
+
+Delivered quality 96 (correctness 97 / verification 96 / clarity 95).
+The paired default reactors pass 748 cases each, including 340 governance cases;
+58 evidence-tool component cases pass in each edition. The existing browser
+selection passes 286 cases including upstream checks, with 92 reporting and
+11 cross-provider cases. The 322-case aggregate reactor produces a reader for
+exactly 173 reporting-owned cases, with an explicit module scope.
+
+All 594 original Java sources remain; two metadata-only report subjects replace
+test-binary coupling. All 585 existing method identities and 113 class owners
+are governed. The 35 API implementations match their original source after
+namespace substitution. Independent API reuse builds and validates local
+responses with two negative oracles, without HTTP or browser calls.
+
+| Review axis | Score (1–100) | Evidence and limit |
+|---|---:|---|
+| Module ownership | 97 | Explicit owners, scoped suites and test-only fixtures |
+| API reuse | 94 | Independent consumer; process-wide REST/configuration state remains |
+| Code/test governance | 97 | Method/class inventories, dependency scopes and repair hints |
+| Documentation | 96 | 55 reviewed EN/RO pairs, Living HTML/Markdown and owned commands |
+| Test stability | 95 | Paired local runs and existing browser checks; remote application acceptance excluded |
+| Portability | 95 | Windows paths with spaces/Unicode and LF/CRLF; other operating systems not rerun |
+
+These are evidence-backed review judgments, not coverage percentages.
+Original failed and aborted diagnostics remain separate from passing evidence.
+Final paired acceptance, package inspection and synchronization retain their
+own source-bound receipts in the external dossier.
