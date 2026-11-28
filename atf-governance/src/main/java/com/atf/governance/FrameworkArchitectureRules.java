@@ -288,9 +288,14 @@ final class FrameworkArchitectureRules {
         List<String> violations = new ArrayList<>();
         validatePackages(root, violations);
         Element parent = GovernanceFiles.pom(root.resolve("pom.xml"));
+        String reactorVersion = GovernanceFiles.text(parent, "version", "");
+        validateManagedVersions(parent, "pom.xml", reactorVersion, violations);
         validateReportingScope(parent, "pom.xml", violations);
         if (!"com.ai".equals(GovernanceFiles.text(parent, "groupId", ""))) {
             violations.add("pom.xml: PARENT-COORDINATE expected groupId com.ai");
+        }
+        if (!"atf-parent".equals(GovernanceFiles.text(parent, "artifactId", "")) || reactorVersion.isBlank()) {
+            violations.add("pom.xml: PARENT-COORDINATE expected atf-parent and an explicit reactor version");
         }
         List<String> declared = GovernanceFiles.children(GovernanceFiles.child(parent, "modules"), "module")
                 .stream().map(value -> value.getTextContent().strip()).collect(Collectors.toList());
@@ -318,7 +323,7 @@ final class FrameworkArchitectureRules {
                 violations.add(module + "/pom.xml: MISSING-MODULE");
                 continue;
             }
-            validatePom(module, GovernanceFiles.pom(pom), graph.get(module), violations);
+            validatePom(module, GovernanceFiles.pom(pom), reactorVersion, graph.get(module), violations);
         }
         for (String module : graph.keySet()) detectCycle(module, graph, new LinkedHashSet<>(), violations);
         Map<String, Source> sources = inventory(root, violations);
@@ -327,13 +332,23 @@ final class FrameworkArchitectureRules {
         return violations.stream().distinct().collect(Collectors.toList());
     }
 
-    private static void validatePom(String module, Element pom, Set<String> reactorEdges, List<String> violations) {
+    private static void validatePom(String module, Element pom, String reactorVersion, Set<String> reactorEdges, List<String> violations) {
         String location = module + "/pom.xml: ";
         validateReportingScope(pom, module + "/pom.xml", violations);
         if (!module.equals(GovernanceFiles.text(pom, "artifactId", ""))) {
             violations.add(location + "ARTIFACT expected " + module);
         }
         Element parent = GovernanceFiles.child(pom, "parent");
+        if (!"com.ai".equals(GovernanceFiles.text(parent, "groupId", ""))
+                || !"atf-parent".equals(GovernanceFiles.text(parent, "artifactId", ""))
+                || !reactorVersion.equals(GovernanceFiles.text(parent, "version", ""))) {
+            violations.add(location + "MODULE-PARENT expected com.ai:atf-parent:" + reactorVersion);
+        }
+        String ownVersion = GovernanceFiles.text(pom, "version", reactorVersion);
+        if (!reactorVersion.equals(ownVersion)) {
+            violations.add(location + "MODULE-VERSION inherit the reactor version " + reactorVersion + "; found " + ownVersion);
+        }
+        validateManagedVersions(pom, module + "/pom.xml", reactorVersion, violations);
         if (!"com.ai".equals(GovernanceFiles.text(pom, "groupId", GovernanceFiles.text(parent, "groupId", "")))) {
             violations.add(location + "MODULE-COORDINATE expected groupId com.ai");
         }
@@ -355,6 +370,7 @@ final class FrameworkArchitectureRules {
             String contextLocation = module + "/pom.xml" + profileLabel(pom, context) + ": ";
             validateBuild(GovernanceFiles.child(context, "build"), contextLocation, violations);
             Map<String, String> internal = new LinkedHashMap<>();
+            boolean sharedTests = false;
             for (Element dependency : GovernanceFiles.children(GovernanceFiles.child(context, "dependencies"), "dependency")) {
                 String artifact = GovernanceFiles.text(dependency, "artifactId", "");
                 String group = GovernanceFiles.text(dependency, "groupId", "");
@@ -364,11 +380,16 @@ final class FrameworkArchitectureRules {
                     violations.add(contextLocation + "DEPENDENCY-COORDINATE use explicit group/artifact identifiers for the static ownership inventory: " + group + ':' + artifact);
                 }
                 if (GovernanceFiles.MODULES.contains(artifact)) {
+                    validateInternalVersion(dependency, contextLocation, reactorVersion, true, violations);
                     boolean ownGroup = group.equals("com.ai") || group.equals("${project.groupId}") || group.equals("${pom.groupId}");
                     if (!ownGroup) violations.add(contextLocation + "DEPENDENCY-COORDINATE expected com.ai:" + artifact + "; found " + group + ':' + artifact);
                     String classifier = GovernanceFiles.text(dependency, "classifier", "");
                     String type = GovernanceFiles.text(dependency, "type", "jar");
                     if (!classifier.isEmpty() || !type.equals("jar")) {
+                        if (artifact.equals("atf-core") && classifier.equals("tests") && type.equals("test-jar")) {
+                            if (sharedTests) violations.add(contextLocation + "TEST-SUPPORT-DEPENDENCY duplicate Core tests classifier");
+                            sharedTests = true;
+                        }
                         if (!artifact.equals("atf-core") || !classifier.equals("tests") || !type.equals("test-jar") || !scope.equals("test") || module.equals("atf-core"))
                             violations.add(contextLocation + "TEST-SUPPORT-DEPENDENCY only the Core tests classifier is shared, with type test-jar and test scope");
                         reactorEdges.add(artifact);
@@ -398,6 +419,27 @@ final class FrameworkArchitectureRules {
                 violations.add(contextLocation + "DEPENDENCY-DIRECTION expected " + expected + "; found " + internal);
             }
         }
+    }
+
+    private static void validateManagedVersions(Element pom, String location, String reactorVersion, List<String> violations) {
+        for (Element context : configurations(pom)) {
+            Element managed = GovernanceFiles.child(context, "dependencyManagement");
+            for (Element dependency : GovernanceFiles.children(GovernanceFiles.child(managed, "dependencies"), "dependency")) {
+                if (GovernanceFiles.MODULES.contains(GovernanceFiles.text(dependency, "artifactId", ""))) {
+                    validateInternalVersion(dependency, location + profileLabel(pom, context) + " [dependencyManagement]: ",
+                            reactorVersion, false, violations);
+                }
+            }
+        }
+    }
+
+    private static void validateInternalVersion(Element dependency, String location, String reactorVersion,
+                                                boolean inheritedAllowed, List<String> violations) {
+        String version = GovernanceFiles.text(dependency, "version", "");
+        if ((inheritedAllowed && version.isEmpty()) || reactorVersion.equals(version)
+                || version.equals("${project.version}") || version.equals("${pom.version}")) return;
+        violations.add(location + "DEPENDENCY-VERSION " + GovernanceFiles.text(dependency, "artifactId", "")
+                + " must use the reactor version " + reactorVersion + " or project.version; found " + version);
     }
 
     /** Every declared profile must preserve boundaries, even when inactive in this invocation. */

@@ -141,3 +141,20 @@ Notele sunt evaluări bazate pe dovezi, nu procente de acoperire.
 Diagnosticele originale eșuate sau oprite rămân separate de dovezile trecute.
 Acceptanța finală pereche, inspecția pachetelor și sincronizarea își păstrează
 propriile dovezi legate de sursă în dosarul extern.
+
+<a id="m-004"></a>
+## M-004: Izolarea țintei consumatorului și artefacte de module coerente
+
+Stare: IN PROGRESS. Responsabil: reutilizare API și guvernanța modulelor.
+Prioritate 92 (impact 94 / expunere 90 / urgență 90).
+Calitate inițială 88 (corectitudine 87 / verificare 88 / claritate 90).
+
+- Păstrează URI-ul de bază REST Assured al framework-ului consumator. Fiecare cerere API citește ținta configurată actuală și o păstrează independent de modificările ulterioare.
+- Păstrează generice diagnosticele pentru pregătire și autentificare; denumirile produsului demonstrativ aparțin suportului de produs.
+- Respinge părinți de module nealiniați, versiuni interne diferite și dependențe partajate de test duplicate, inclusiv în profiluri inactive și gestionarea dependențelor.
+- Extinde cazurile de componentă existente cu respingere, reparare și controale asupra stării consumatorului. Păstrează metodele, clasele și scenariile existente ale aplicației.
+- Validează un consumator fără părintele ATF față de pachetele finale Core/API, cu controale negative pentru cereri/răspunsuri și fără apeluri HTTP.
+- Revizuiește aceleași fapte documentate în EN/RO; păstrează dovezile publicate fără legătură și main_mcp. Fără Atlas sau extindere E2E.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-reuse-20261128.
+Închiderea cere controalele originale eșuate, verificări proprii reparate, validare pereche și dovada consumatorului cu pachetele finale înainte de sincronizare.

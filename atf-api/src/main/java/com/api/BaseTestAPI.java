@@ -19,7 +19,7 @@ public abstract class BaseTestAPI {
     protected void requireTokenForWrites() {
         String token = ConfigManager.get("auth.token", "");
         if (token.isBlank()) {
-            throw new SkipException("auth.token is not set; GoRest write operations require a token");
+            throw new SkipException("auth.token is not set; authenticated API write operations require a token");
         }
     }
 }

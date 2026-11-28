@@ -113,3 +113,26 @@ Este extinderea inventarului, fără funcționalități suplimentare de test sau
 Rapoartele istorice își păstrează clasele și hash-urile capturate. Componentele
 de audit acceptă subiecte istorice sau curente coerente și resping identități
 amestecate; o înregistrare originală nu este rescrisă ca să semene cu o rulare nouă.
+
+<a id="coherent-artifact-versions"></a>
+## Versiuni coerente ale artefactelor
+
+Fiecare modul moștenește com.ai:atf-parent la versiunea declarată a reactorului.
+O versiune explicită a modulului trebuie să corespundă. Dependențele interne
+folosesc versiunea gestionată, versiunea literală a reactorului, project.version
+sau pom.version; gestionarea dependențelor și profilurile inactive respectă aceeași aliniere.
+
+Clasificatorul tests din Core folosește același checkpoint și apare cel mult o
+dată pe context de dependențe. Verificările de proprietar și versiune se completează:
+scopul test nu face compatibil un JAR de fixture-uri vechi cu versiunea Core actuală.
+
+| Verificare | Dovadă și limită |
+|---|---|
+| Guvernanța surselor | Respinge părinți/versiuni declarate nealiniate, inclusiv profiluri și dependențe gestionate |
+| Împachetare | Inspectează JAR-urile reale de producție și test, inclusiv resursele împachetate |
+| Consumator extern | Rezolvă fără părintele ATF și exercită conținutul efectiv Core/API |
+
+Aceeași versiune Maven nu dovedește singură conținut local identic.
+Reconstruiește părintele, Core și API dintr-un singur checkpoint validat;
+compară conținutul rezolvat de consumator cu pachetele acceptate. Împachetarea
+cu skipTests pregătește producătorul, fără să reprezinte altă execuție de teste.

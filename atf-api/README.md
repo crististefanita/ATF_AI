@@ -64,6 +64,24 @@ O cerere finalizată oferă o observație; aserțiunile răspunsului decid accep
 
 Pentru un alt motor de testare, reutilizează clientul și validatorii cu un ciclu de viață definit de consumator. BaseTestAPI păstrează hook-urile TestNG existente.
 
+<a id="request-target-isolation"></a>
+## Izolarea țintei cererii
+
+ApiClient.init validează base.url.api fără să modifice RestAssured.baseURI.
+Fiecare cerere citește ținta configurată actuală în propria specificație;
+o specificație anterioară își păstrează ținta după o modificare a configurării.
+
+| Stare | Proprietar și limită |
+|---|---|
+| URI-ul de bază API | Selectat explicit pe cerere; URI-ul global al consumatorului este păstrat |
+| Configurare și token | Configurare Core comună; coordonează modificările concurente |
+| Alte valori implicite REST Assured | Moștenite în continuare de la consumator, inclusiv calea de bază și autentificarea implicită |
+
+requestWithoutAuth omite token-ul bearer configurat în ATF. Nu elimină
+autentificarea sau antetele furnizate prin valorile implicite REST Assured ale consumatorului.
+Construiește cererile după modificări deliberate ale configurării; această limită
+nu oferă configurare izolată pe fir de execuție.
+
 <a id="verification"></a>
 ## Verificare
 
@@ -82,4 +100,4 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 Contractele locale nu stabilesc autorizarea API la distanță sau scrierea în aplicație.
 Vezi [Testare](../docs/Testing.md) pentru selecție și limitele dovezilor.
 
-Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/Module_Test_Ownership.md#java-package-migration). Clientul păstrează configurarea comună și starea REST Assured la nivel de proces; coordonează modificările concurente ale configurării în ciclul de viață al consumatorului.
+Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/Module_Test_Ownership.md#java-package-migration). Construiește Core/API din același checkpoint validat; vezi [coerența artefactelor](../docs/Module_Test_Ownership.md#coherent-artifact-versions).

@@ -520,3 +520,15 @@ Fixture-urile Core partajate se consumă numai cu clasificatorul tests, tipul te
 și scopul test. Mockito rămâne în scop test și nu poate intra în sursele de producție.
 Datele și schemele produsului aparțin atf-tests/src/main/resources.
 Vezi [responsabilitatea testelor](../Module_Test_Ownership.md) pentru limitele complete.
+
+Cerința GOV-MODULE-002: părinții modulelor, versiunile explicite ale modulelor și
+versiunile artefactelor interne trebuie aliniate checkpoint-ului declarat al reactorului.
+Inspectează dependențele directe și gestionate în toate profilurile, inclusiv
+clasificatorii de test partajați; corectează dependențele Core de test duplicate.
+Vezi [coerența artefactelor](../Module_Test_Ownership.md#coherent-artifact-versions).
+
+Cerința API-REUSE-001: construirea cererilor păstrează URI-ul global REST Assured
+al consumatorului și fixează ținta configurată actuală pentru fiecare cerere.
+Controalele existente de componentă verifică o configurare schimbată/goală și
+specificații păstrate; diagnosticele de pregătire rămân independente de produs.
+Celelalte valori comune păstrează [limita documentată a consumatorului](../../atf-api/README.md#request-target-isolation).

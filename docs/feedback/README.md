@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri de implementare acceptate; corecțiile verificate în limitele declarate sunt păstrate mai jos.
+Lucrările acceptate pentru izolarea consumatorului și coerența artefactelor sunt urmărite mai jos; corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [sursa live, documentația, Atlas/RAG și atributele framework-ului](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-004 | Păstrarea țintelor consumatorului și alinierea versiunilor modulelor | Guvernanță API/module | 92 | 88 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-004) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -244,6 +244,6 @@ Criteriile de acceptanță pentru browser desktop și dovezile corecțiilor expl
    delimitate; rândurile active și declarația de golire nu pot coexista. Separă observațiile
    externe, domeniul retras și dovezile verificate de lucrările de implementare.
 
-Declarația citită automat este `<!-- feedback:empty -->`. Gol înseamnă că
+Declarația citită automat este `| M-004 | Păstrarea țintelor consumatorului și alinierea versiunilor modulelor | Guvernanță API/module | 92 | 88 | IN PROGRESS | [Acceptanță](Module_Architecture.md#m-004) |`. Gol înseamnă că
 nu este înregistrat un element de implementare acceptat; nu certifică un cod fără
 defecte, finalizarea lucrului extern sau implementarea unui principiu Living PARTIAL.
