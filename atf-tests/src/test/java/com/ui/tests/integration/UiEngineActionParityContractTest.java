@@ -10,7 +10,7 @@ import com.reporting.listener.TestListener;
 import com.reporting.ReportLogger;
 import com.reporting.ReportingManager;
 import com.reporting.StepLogger;
-import com.atf.ui.component.support.UiEngineThreadLocalTestSupport;
+import com.ui.contract.support.UiEngineThreadLocalTestSupport;
 import com.ui.engine.UIEngine;
 import com.ui.engine.playwright.PlaywrightEngine;
 import com.ui.engine.selenium.SeleniumEngine;

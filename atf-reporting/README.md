@@ -59,7 +59,13 @@ Failure attachment hooks diagnose their errors and continue dispatching to the
 healthy handlers in the selected fixture. Success-state hooks dispatch directly;
 the healthy-handler tests do not establish recovery from every hook or logger
 failure. See the [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment/)
-and [existing screenshot contracts](src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java).
+and [existing screenshot contracts](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java).
+
+## Verification packages
+
+Report components and helpers use com.reporting.contract; the native backend test stays collocated in com.reporting. One metadata-only UI subject represents UI lifecycle in report fixtures. That exact exception cannot contain executable tests.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 ## Verification
 

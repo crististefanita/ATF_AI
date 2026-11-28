@@ -3,20 +3,20 @@
 <suite name="atf-reporting browser" verbose="1" parallel="none">
     <test name="atf-reporting browser">
         <classes>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkListenerFixtureContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkReportModeContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkRuntimeAuditContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkRuntimeTimelineContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkShellStyleContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkStatusDropdownContractTest"/>
-            <class name="com.atf.reporting.adapters.spark.ExtentSparkTreeCollapseContractTest"/>
-            <class name="com.atf.reporting.adapters.tags.ExtentSparkRuntimeTagTablesContractTest"/>
-            <class name="com.atf.reporting.adapters.tags.ExtentSparkTagNavigationContractTest"/>
-            <class name="com.atf.reporting.screenshot.ExtentScreenshotArtifactSmokeTest"/>
-            <class name="com.atf.reporting.screenshot.UiEngineBrowserWindowContractSmokeTest"/>
-            <class name="com.atf.reporting.screenshot.UiEngineConfiguredRuntimeParityContractTest"/>
-            <class name="com.atf.reporting.screenshot.UiEngineScreenshotSmokeTest"/>
-            <class name="com.atf.reporting.window.UIZoomRuntimeReportingContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkListenerFixtureContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkReportModeContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkRuntimeAuditContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkRuntimeTimelineContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkShellStyleContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkStatusDropdownContractTest"/>
+            <class name="com.reporting.contract.adapters.spark.ExtentSparkTreeCollapseContractTest"/>
+            <class name="com.reporting.contract.adapters.tags.ExtentSparkRuntimeTagTablesContractTest"/>
+            <class name="com.reporting.contract.adapters.tags.ExtentSparkTagNavigationContractTest"/>
+            <class name="com.reporting.contract.screenshot.ExtentScreenshotArtifactSmokeTest"/>
+            <class name="com.reporting.contract.screenshot.UiEngineBrowserWindowContractSmokeTest"/>
+            <class name="com.reporting.contract.screenshot.UiEngineConfiguredRuntimeParityContractTest"/>
+            <class name="com.reporting.contract.screenshot.UiEngineScreenshotSmokeTest"/>
+            <class name="com.reporting.contract.window.UIZoomRuntimeReportingContractTest"/>
         </classes>
     </test>
 </suite>

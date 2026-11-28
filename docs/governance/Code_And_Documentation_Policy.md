@@ -507,3 +507,9 @@ setting exactly once with its source default, admitted relation and source
 owner. Fenced/comment examples cannot satisfy the table. Runtime component
 controls protect admission semantics; source governance checks the published
 facts and repair hints. See [API settings](../../atf-api/README.md#api-settings-and-wait-boundaries).
+
+Requirement GOV-VERIFICATION-PACKAGES-001: private library tests and fixtures use
+their owned package families, with exact segment boundaries. Provider internals
+stay collocated when package access is intentional. Reporting's sole UI exception
+is the exact metadata-only UiReportSubject; an annotated method or another class
+is rejected. See [verification packages](../Module_Test_Ownership.md#verification-package-map).

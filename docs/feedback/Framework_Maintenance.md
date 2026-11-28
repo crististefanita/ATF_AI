@@ -26,8 +26,8 @@ scope. Current execution commands belong to [Testing](../Testing.md).
   ${ATF_WORK_ROOT}/runs/20261124-framework. Binaries and drivers remain under
   ${ATF_WORK_ROOT}/cache. Existing
   [capability](../../atf-tests/src/test/java/com/ui/tests/integration/UiEngineCapabilityContractTest.java),
-  [delegation](../../atf-core/src/test/java/com/atf/ui/component/UiEngineDelegationContractTest.java)
-  and [Selenium source](../../atf-selenium/src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java)
+  [delegation](../../atf-core/src/test/java/com/ui/contract/UiEngineDelegationContractTest.java)
+  and [Selenium source](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java)
   contracts do not replace a real browser network-response probe.
 - Current evidence: the existing
   [cross-engine parity fixture](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)

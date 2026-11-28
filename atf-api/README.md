@@ -127,6 +127,24 @@ options accept true/false, ignoring case; malformed values fail explicitly.
 
 </details>
 
+## Retry delay contract
+
+Retry-After parsing retains the existing numeric contract. The first nonblank
+supported header is authoritative; a malformed value uses the configured fallback
+rather than selecting a later alias. Positive integer seconds are capped by
+maxRateLimitDelay. Missing, nonpositive, overflowing and HTTP-date values use
+defaultRateLimitDelay unchanged, even when it exceeds the positive-header cap.
+
+The retry budget counts retries after the initial call. A zero budget still
+executes once. Expiry or transport completion is not a business assertion;
+response validators decide whether the observation meets the expected contract.
+
+## Verification packages
+
+Existing local contracts live under com.api.contract, outside the production JAR. Product helpers and journeys stay in atf-tests. A foreign framework consumes the normal Core/API artifacts without the Core tests classifier.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
 ## Verification
 
 The [existing API subset](src/test/resources/suites/framework-api.xml) and default local API contracts execute in this module. Application-specific API journeys remain in atf-tests. Source ownership is checked by [atf-governance](../atf-governance/README.md).

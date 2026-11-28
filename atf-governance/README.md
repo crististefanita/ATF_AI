@@ -36,6 +36,12 @@ of documented examples. Shared source-path helpers come from the test-scoped
 Core tests classifier. Neither dependency category becomes a runtime dependency
 of consumers of this rule JAR.
 
+## Verification packages
+
+Rules and private controls use com.atf.governance. UI source-boundary checks live in its ui subgroup: they inspect architecture rather than own browser behavior. The same rule family governs every module test namespace.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
 ## Execution
 
 <details>

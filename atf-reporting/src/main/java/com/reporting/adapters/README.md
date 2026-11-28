@@ -18,7 +18,7 @@ engine; aggregate publication has its own explicit selection.
 
 ## Verification
 
-[Adapter regressions](../../../../../test/java/com/atf/reporting/adapters)
+[Adapter regressions](../../../../../test/java/com/reporting/contract/adapters)
 cover status translation, directories, HTML composition and Extent behavior.
 [Testing](../../../../../../../docs/Testing.md) defines reporting subsets,
 real-browser report checks and artifact inspection.

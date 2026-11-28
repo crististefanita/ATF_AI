@@ -6,22 +6,22 @@
             <class name="com.reporting.ConsoleOnlyReportingContractTest"/>
             <class name="com.reporting.spi.ReportingBackendLoaderTest"/>
             <class name="com.ui.engine.UiEngineRegistryTest"/>
-            <class name="com.atf.support.base.BaseTestUIContractTest"/>
-            <class name="com.atf.support.config.ConfigManagerFileContractTest"/>
-            <class name="com.atf.support.contract.failure.AtfExpectedFailureContractTest"/>
-            <class name="com.atf.support.contracts.yaml.ContractIndexContractTest"/>
-            <class name="com.atf.support.contracts.yaml.SimpleYamlContractLoaderContractTest"/>
-            <class name="com.atf.support.contracts.yaml.YamlEnumsContractTest"/>
-            <class name="com.atf.support.contracts.yaml.YamlScalarListsContractTest"/>
-            <class name="com.atf.support.contracts.yaml.YamlScalarsContractTest"/>
-            <class name="com.atf.support.html.HtmlTableContractTest"/>
-            <class name="com.atf.ui.component.UiEngineDelegationContractTest"/>
-            <class name="com.atf.ui.component.UiEngineRuntimeOptionsContractTest"/>
-            <class name="com.atf.ui.component.WaitUtilsContractTest"/>
-            <class name="com.atf.ui.component.config.FrameworkRuntimeUiDefaultsContractTest"/>
-            <class name="com.atf.reporting.attachment.FinalStateAttachmentRegistryTest"/>
-            <class name="com.atf.reporting.regression.StepLoggerContractTest"/>
-            <class name="com.atf.reporting.window.UIWindowSizeResolverContractTest"/>
+            <class name="com.ui.runtime.BaseTestUIContractTest"/>
+            <class name="com.support.config.ConfigManagerFileContractTest"/>
+            <class name="com.support.contract.failure.AtfExpectedFailureContractTest"/>
+            <class name="com.support.contract.yaml.ContractIndexContractTest"/>
+            <class name="com.support.contract.yaml.SimpleYamlContractLoaderContractTest"/>
+            <class name="com.support.contract.yaml.YamlEnumsContractTest"/>
+            <class name="com.support.contract.yaml.YamlScalarListsContractTest"/>
+            <class name="com.support.contract.yaml.YamlScalarsContractTest"/>
+            <class name="com.support.html.HtmlTableContractTest"/>
+            <class name="com.ui.contract.UiEngineDelegationContractTest"/>
+            <class name="com.ui.contract.UiEngineRuntimeOptionsContractTest"/>
+            <class name="com.ui.contract.WaitUtilsContractTest"/>
+            <class name="com.ui.contract.config.FrameworkRuntimeUiDefaultsContractTest"/>
+            <class name="com.reporting.attachment.FinalStateAttachmentRegistryTest"/>
+            <class name="com.reporting.step.StepLoggerContractTest"/>
+            <class name="com.ui.engine.window.UIWindowSizeResolverContractTest"/>
         </classes>
     </test>
 </suite>

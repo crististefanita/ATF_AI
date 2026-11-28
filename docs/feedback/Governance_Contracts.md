@@ -97,8 +97,8 @@ They are separate QA executions, not additional reactor cases.
 ## T-002: Actual API execution and local browser network evidence
 
 - Owner: existing
-  [API execution regressions](../../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java),
-  [reporting-session regressions](../../atf-reporting/src/test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+  [API execution regressions](../../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java),
+  [reporting-session regressions](../../atf-reporting/src/test/java/com/reporting/contract/regression/ReportingManagerSessionContractTest.java)
   and [cross-engine parity fixture](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java).
 - Original observation: retry policy/parser checks did not execute ApiRequestExecutor itself.
   No real browser network-response acceptance was recorded; capability, delegation
@@ -179,7 +179,7 @@ They are separate QA executions, not additional reactor cases.
 
 - Owner: existing
   [AtfRuntimeConfigSandbox](../../atf-core/src/main/java/com/support/contract/ids/AtfRuntimeConfigSandbox.java),
-  [configuration regressions](../../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
+  [configuration regressions](../../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java)
   and reporting-session regressions linked in T-002.
 - Original observation: putIfAbsent treats an existing null snapshot as absent. Starting with
   no property, setting it to A and then B replaces the original null snapshot
@@ -201,7 +201,7 @@ They are separate QA executions, not additional reactor cases.
 ## T-003: Input-value success regression depends on scheduler latency
 
 - Owner: existing
-  [WaitUtilsContractTest](../../atf-core/src/test/java/com/atf/ui/component/WaitUtilsContractTest.java);
+  [WaitUtilsContractTest](../../atf-core/src/test/java/com/ui/contract/WaitUtilsContractTest.java);
   production WaitUtils is unchanged.
 - Reproducer: modules-phase2-aggregate-readme-final.log records a failure after
   one empty value read. The success fixture requires two observations, polls at

@@ -269,3 +269,34 @@ The 55 document pairs remain aligned, including Living Markdown/HTML. Only
 maintained source links in the Atlas coverage map changed; no Atlas generation,
 renderer, RAG code or published reader changed. Final feedback-only checks and
 synchronization retain separate runtime-bound receipts.
+
+<a id="m-007"></a>
+## M-007: Library-owned verification packages and API reuse boundaries
+
+Status: IN PROGRESS. Owner: module architecture and reusable API verification.
+Priority 90 (impact 92 / exposure 90 / urgency 85).
+Baseline quality 90 (correctness 94 / verification 88 / clarity 86).
+
+- Align private API, Core, Selenium, reporting and governance checks with their module responsibility. Keep collocated provider tests where package access matters; preserve the same methods and module owners.
+- Govern verification namespaces as well as main sources. Allow only the exact metadata-only UI reporting subject outside the reporting family, not an arbitrary UI test exemption.
+- Update imports, suites, reflection, source routes, current report tags and reviewed identities together. Keep historical captured subjects intact.
+- Verify reusable API behavior in an independent consumer without ATF parent, browser, Extent or private test fixtures. Preserve the intentional distinction between retry fallback and positive-header cap; document supported parsing honestly.
+- Correct the Core package description and align all changed owner guides in EN/RO. Keep Atlas generation, E2E expansion and emulators outside this iteration.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
+Closure requires negative/repaired governance, paired reactors, packaged isolation, foreign-consumer oracles and exact source/identity binding.
+
+<a id="m-008"></a>
+## M-008: Remove disposable workspace output after preserving proof
+
+Status: IN PROGRESS. Owner: workspace retention and maintenance evidence.
+Priority 85 (impact 85 / exposure 88 / urgency 80).
+Baseline quality 91 (correctness 94 / verification 90 / clarity 88).
+
+- Inventory the workspace without following reparse points. Distinguish maintained source, active evidence, pinned references, historical sealed dossiers and reproducible build output.
+- Remove only owned disposable checkouts, compiled launchers, temporary output and empty abandoned source directories after original results and accepted JARs are retained.
+- Preserve main_mcp, its reference HTML/CSS hierarchy, caches in use and all sealed historical evidence. Record retained areas and measured removals rather than equating deletion with maturity.
+- Keep workspace indexes current, synchronize both branches and verify the published live artifacts remain unchanged.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-boundaries-20261128.
+Closure requires a bounded cleanup receipt, unchanged prior seals, clean paired/live sources and source-bound synchronization.

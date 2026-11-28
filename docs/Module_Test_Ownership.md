@@ -86,6 +86,39 @@ reporting module's local selection. It does not represent the complete reactor;
 the reactor's original Surefire reports remain the evidence for other owners.
 See the [command cookbook](Testing_Commands.md) for exact selections.
 
+## Verification package map
+
+Package names describe responsibility; source sets describe publication and execution.
+Private checks follow their library family. Provider tests may stay in the exact
+implementation package to observe package-private behavior without widening APIs.
+
+| Owner | Private verification packages | Representative source |
+|---|---|---|
+| atf-core | com.support, neutral com.ui, com.reporting | [Configuration contract](../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
+| atf-api | com.api.contract | [API execution contract](../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
+| atf-playwright | com.ui.engine.playwright | [Provider contract](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
+| atf-selenium | com.ui.engine.selenium | [Internal engine contract](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
+| atf-reporting | com.reporting.contract; native com.reporting | [Publication contract](../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
+| atf-governance | com.atf.governance and its ui subgroup | [UI boundary rule](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
+| atf-tests | com.api.tests and com.ui.tests | [Application package map](../atf-tests/README.md#package-map) |
+
+Reporting has one precise exception: the metadata-only
+[UiReportSubject](../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java)
+represents a UI lifecycle for report components. It contains no executable test.
+The exception does not permit other UI classes or annotated methods in reporting.
+Core's private fixtures remain in its test classifier; runtime consumers do not
+receive those fixtures through a normal dependency.
+
+VERIFICATION-NAMESPACE checks the module family and package boundary, including
+lookalike prefixes. TESTS-NAMESPACE retains the two application families. Findings
+link back here with repair guidance; matching a package does not replace the
+reviewed module owner, suite selection or actual packaged-class inspection.
+
+Current report tags recognize the aligned API/UI/reporting/support subjects and
+retain historical namespace support. Synthetic metadata has an explicit source
+identity; no captured native record is renamed. Source checks resolve exact
+class identities rather than guessing an owner from an obsolete package prefix.
+
 ## Java package migration
 
 | Previous namespace | Current namespace |

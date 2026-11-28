@@ -110,6 +110,12 @@ injects the factory and driver collaborators without starting Chrome. Success
 still uses and closes the same owned driver. Real browser/driver compatibility
 retains its separate native acceptance boundary.
 
+## Verification packages
+
+Provider, observation, network and internal-engine contracts all use com.ui.engine.selenium and its subpackages. They remain private tests; cross-provider parity stays in application integration.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
 ## Verification
 
 From an isolated reactor copy:
@@ -131,13 +137,13 @@ The first command runs native provider/Core checks without starting Chrome.
 - The selected fixtures exercise **both Selenium and Playwright**; `ui.engine=selenium` does not restrict those parameterized parity cases to one engine.
 - The final command selects the maintained browser suite.
 - Follow [browser preparation](../docs/Testing.md#browser-preparation-and-checks).
-- [Internal contracts](src/test/java/com/atf/ui/component/engine/SeleniumEngineInternalContractTest.java) and [locator parity](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) protect driver resolution and shared behavior.
+- [Internal contracts](src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) and [locator parity](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) protect driver resolution and shared behavior.
 
 | Behavior | Existing executable source |
 |---|---|
 | Locators, actual local response method/status/body and bounded mismatches | [Locator/network parity contracts](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Browser screenshots and window settings | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Final screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Browser screenshots and window settings | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Final screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 
 Source identifiers, comments, logs and assertion messages **MUST be in English**.
 Canonical documentation is English; Romanian README translations follow the

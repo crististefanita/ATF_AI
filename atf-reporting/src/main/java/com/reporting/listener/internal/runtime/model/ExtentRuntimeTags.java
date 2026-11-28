@@ -24,20 +24,23 @@ public final class ExtentRuntimeTags {
     }
 
     private static void addPackageTags(Set<String> tags, String className) {
-        if (className.startsWith("com.atf.")
+        if (className.startsWith("com.support.") || className.startsWith("com.atf.")
                 && !className.startsWith("com.atf.ui.")
                 && !className.startsWith("com.atf.api.")
                 && !className.startsWith("com.atf.reporting.")
                 && !className.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (className.startsWith("com.atf.ui.") || className.startsWith("com.ui.tests.")) {
+        if (className.startsWith("com.atf.ui.") || className.startsWith("com.ui.tests.")
+                || className.startsWith("com.ui.contract.") || className.startsWith("com.ui.engine.")
+                || className.startsWith("com.ui.runtime.") || className.startsWith("com.ui.reporting.")) {
             tags.add("ATF_UI");
         }
-        if (className.startsWith("com.atf.api.") || className.startsWith("com.api.tests.")) {
+        if (className.startsWith("com.atf.api.") || className.startsWith("com.api.tests.")
+                || className.startsWith("com.api.contract.")) {
             tags.add("ATF_API");
         }
-        if (className.startsWith("com.atf.reporting.")) {
+        if (className.startsWith("com.atf.reporting.") || className.startsWith("com.reporting.")) {
             tags.add("ATF_REPORTING");
         }
     }

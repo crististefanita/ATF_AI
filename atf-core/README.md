@@ -83,9 +83,9 @@ and distinct cleanup failures remain suppressed evidence.
 
 </details>
 
-The existing [UI option contracts](src/test/java/com/atf/ui/component/UiEngineRuntimeOptionsContractTest.java),
-[wait contracts](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
-and [base lifecycle contracts](src/test/java/com/atf/support/base/BaseTestUIContractTest.java)
+The existing [UI option contracts](src/test/java/com/ui/contract/UiEngineRuntimeOptionsContractTest.java),
+[wait contracts](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
+and [base lifecycle contracts](src/test/java/com/ui/runtime/BaseTestUIContractTest.java)
 exercise these boundaries without starting a browser. Native adapter provider
 tests inject acquisition failures; they do not establish live-site acceptance.
 
@@ -97,11 +97,17 @@ tests inject acquisition failures; they do not establish live-site acceptance.
 | Require a condition | The condition wrapper raises the caller assertion when no match was observed | Supplier errors and blocking operations keep their own failure boundary |
 | Run Core without reporting | Optional logger lookup is absent; explicitly requiring a logger fails clearly | Console-only callbacks do not create an Extent report |
 
-The [wait components](src/test/java/com/atf/ui/component/WaitUtilsContractTest.java)
+The [wait components](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
 compare values and observation counts. [Core-only reporting](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
 and [provider discovery](src/test/java/com/reporting/spi/ReportingBackendLoaderTest.java)
 separate no provider, one provider and ambiguity before construction. The backend
 is selected during class initialization; classpath changes do not hot-replace it.
+
+## Verification packages
+
+Neutral verification follows com.support, com.ui and com.reporting. The Core tests classifier retains private fixtures; no browser or Extent implementation moves into production.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 ## Verification
 

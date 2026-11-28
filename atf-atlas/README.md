@@ -49,7 +49,7 @@ operation, value/artifact and observed outcome. Link the implementation/support,
 positive and meaningful negative checks, suite and remaining boundary.
 
 For example, the existing
-[request-executor regression](../atf-api/src/test/java/com/atf/support/base/ApiCoreExecutionArchitectureContractTest.java)
+[request-executor regression](../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java)
 describes a rate-limited response, the recorded delay, a retry and the unchanged
 observed final response. Explain that contract and its oracle separately from a
 Core dependency arrow. Reading the test does not establish a fresh execution.

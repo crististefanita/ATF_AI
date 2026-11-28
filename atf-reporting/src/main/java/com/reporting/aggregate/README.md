@@ -13,7 +13,7 @@ descriptor.
 - [AggregateExtentPublicationPipeline](AggregateExtentPublicationPipeline.java): ordered publication of report sections and evidence.
 
 The library publishes observed records. The
-[test aggregate infrastructure](../../../../../test/java/com/atf/reporting/aggregate)
+[test aggregate infrastructure](../../../../../test/java/com/reporting/contract/aggregate)
 collects framework cases through its TestNG listener and supplies the descriptor.
 Publication preserves outcome and timing evidence; it does not infer acceptance
 from historical reports.

@@ -50,7 +50,7 @@ belongs to atf-reporting.
 ## Verification
 
 [Registry checks](../../../../../test/java/com/ui/engine/UiEngineRegistryTest.java),
-[boundary checks](../../../../../../../atf-governance/src/test/java/com/atf/ui/component/engine/UiEngineBoundaryContractTest.java)
+[boundary checks](../../../../../../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java)
 and [browser parity](../../../../../../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
 protect composition and behavior. Run the focused checks and complete browser
 acceptance appropriate to the change, following

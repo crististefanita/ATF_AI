@@ -20,7 +20,7 @@ original test outcome.
 
 ## Verification
 
-[Failure lifecycle checks](../../../../../test/java/com/atf/reporting/lifecycle/TestListenerFailureContractTest.java)
-and [session checks](../../../../../test/java/com/atf/reporting/regression/ReportingManagerSessionContractTest.java)
+[Failure lifecycle checks](../../../../../test/java/com/reporting/contract/lifecycle/TestListenerFailureContractTest.java)
+and [session checks](../../../../../test/java/com/reporting/contract/regression/ReportingManagerSessionContractTest.java)
 run in the maintained local suite. Browser attachment checks require the explicit
 browser profile. See [Testing](../../../../../../../docs/Testing.md).

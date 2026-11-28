@@ -1,7 +1,7 @@
 package com.ui.tests.component;
 
-import com.atf.ui.component.support.StubUiEngine;
-import com.atf.ui.component.support.UiEngineThreadLocalTestSupport;
+import com.ui.contract.support.StubUiEngine;
+import com.ui.contract.support.UiEngineThreadLocalTestSupport;
 import com.reporting.StepLogger;
 import com.ui.support.actions.AccountInvoiceActions;
 import com.ui.support.model.AccountInvoiceContext;

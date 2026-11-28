@@ -21,8 +21,8 @@ fallback.
 
 ## Verification
 
-[Configuration regressions](../../../../test/java/com/atf/support/config/ConfigManagerFileContractTest.java)
-and [YAML regressions](../../../../test/java/com/atf/support/contracts/yaml)
+[Configuration regressions](../../../../test/java/com/support/config/ConfigManagerFileContractTest.java)
+and [YAML regressions](../../../../test/java/com/support/contract/yaml)
 protect these contracts in the maintained local suite.
 Use [Testing](../../../../../../docs/Testing.md) for isolated native and
 cross-module execution.

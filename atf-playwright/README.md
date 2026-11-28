@@ -111,6 +111,12 @@ Error and cleanup failures without browser launch. Normal close preserves its
 first failure while still closing later resources. Real process termination
 retains its separate native-browser proof boundary.
 
+## Verification packages
+
+Provider contracts stay under com.ui.engine.playwright beside their implementation namespace. Their current package access is deliberate; test fixtures do not widen the public runtime API.
+
+See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
 ## Verification
 
 From an isolated reactor copy:
@@ -136,8 +142,8 @@ The first command runs native provider/Core checks without starting a browser.
 | Behavior | Existing executable source |
 |---|---|
 | Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
-| Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/UiEngineScreenshotSmokeTest.java) |
-| Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/atf/reporting/screenshot/FinalUiScreenshotContractTest.java) |
+| Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
+| Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 
 Identifiers, comments, logs and assertion messages **MUST be in English**.
 Canonical documentation is English; Romanian README translations follow the

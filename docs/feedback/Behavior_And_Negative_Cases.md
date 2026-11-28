@@ -140,7 +140,7 @@ describes the actual implementation and assertion.
   25 cases, 7 passed and 18 failed across lifecycle and configuration contracts.
 - Correction: [BaseTestUI](../../atf-core/src/main/java/com/ui/runtime/BaseTestUI.java)
   clears interaction state in finally. The existing
-  [lifecycle contract](../../atf-core/src/test/java/com/atf/support/base/BaseTestUIContractTest.java)
+  [lifecycle contract](../../atf-core/src/test/java/com/ui/runtime/BaseTestUIContractTest.java)
   verifies exact failure identity, engine removal, cleared interaction state and
   repeated teardown without a second quit.
 - Current evidence: complete EN/RO default reactors passed 740/740 each, including 703 atf-tests cases and 315 governance cases per edition. The focused selection passed 69/69; Node passed 203/203 per edition. The paired document probe and native desktop review passed.
