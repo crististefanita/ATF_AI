@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-The accepted consumer-isolation and artifact-coherence work is tracked below; verified corrections retain their evidence and limits.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
 Current review: [live source, documentation, Atlas/RAG and framework attributes](Code_And_Documentation_Maturity.md#cross-project-assessment).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| M-004 | Preserve consumer targets and align module artifact versions | API/module governance | 92 | 88 | IN PROGRESS | [Acceptance](Module_Architecture.md#m-004) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
@@ -132,6 +132,7 @@ normalizing their presentation does not claim a fresh execution.
 
 | ID | Delivered behavior | Verification |
 |---|---|---|
+| M-004 | Caller URI isolation, generic readiness and coherent module versions; quality 96 (97/96/95) | Paired 748-case reactors, original failures and independent consumer; [scope](Module_Architecture.md#m-004) |
 | M-003 | Owned module tests, concise namespaces and scoped report metadata; quality 96 (97/96/95) | 748 paired local cases, 58 Node per edition, 286 existing browser cases and independent API reuse; [scope](Module_Architecture.md#m-003) |
 | M-002 | API isolated; governance separated; helpers/main and annotated tests/test enforced | 333 governance + 373 framework + 42 native cases; seven JARs and independent API consumer; [scope](Module_Architecture.md#m-002) |
 | D-035 | Compact native diagrams and independently repeated source intake; quality 96 (96/97/95) | [Density, original proof and regeneration](Code_And_Documentation_Maturity.md#d-035) |

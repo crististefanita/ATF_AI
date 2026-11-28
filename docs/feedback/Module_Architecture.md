@@ -139,7 +139,7 @@ own source-bound receipts in the external dossier.
 <a id="m-004"></a>
 ## M-004: Consumer target isolation and coherent module artifacts
 
-Status: IN PROGRESS. Owner: API reuse and module governance.
+Status: VERIFIED within component, paired reactor and independent-consumer scope. Owner: API reuse and module governance.
 Priority 92 (impact 94 / exposure 90 / urgency 90).
 Baseline quality 88 (correctness 87 / verification 88 / clarity 90).
 
@@ -152,3 +152,33 @@ Baseline quality 88 (correctness 87 / verification 88 / clarity 90).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-reuse-20261128.
 Closure requires original failing controls, repaired owned checks, paired qualification and final-package consumer evidence before synchronization.
+
+Delivered quality 96 (correctness 97 / verification 96 / clarity 95).
+Two original failing controls demonstrate caller URI mutation and undetected
+internal version drift. The repaired selection passes 34 API and 121
+architecture cases; these overlap the paired default reactors, which pass
+748 cases each including 340 governance cases.
+
+The parent-free consumer builds three ATF specifications and one caller
+specification, checks target retention and inherited base-path behavior, and
+passes three positive response contracts and three negative oracles. It makes
+no HTTP/browser call. Accepted Core/API class and resource payloads match the
+actual consumer dependencies; private test types remain outside production JARs.
+
+The 585 method identities, 113 executable class owners, 596 Java files and
+55 reviewed document pairs remain unchanged in number. No Atlas, browser or
+application E2E selection ran. Other REST Assured defaults and Core configuration
+remain shared; target isolation does not imply thread-local configuration.
+
+| Review axis | Score (1–100) | Evidence and limit |
+|---|---:|---|
+| Module ownership | 97 | Existing owners retained; coherent parents, versions and test classifiers guarded |
+| API reuse | 96 | Caller target preserved; shared configuration and other defaults remain |
+| Code/test governance | 97 | Original rejection, repair controls and actionable version diagnostics |
+| Documentation | 96 | Exact consumer boundaries and 55 reviewed EN/RO pairs |
+| Test stability | 96 | Paired existing selections and independent negative controls; no remote acceptance |
+| Portability | 95 | Independent Windows Unicode/space roots and LF/CRLF; other systems not rerun |
+
+Scores are evidence-backed review judgments, not coverage percentages.
+Final feedback-only checks and synchronization retain their own receipts.
+Production source equivalence binds them to the complete reactor qualification.
