@@ -47,6 +47,9 @@ Raportarea deține subiecte API/UI doar cu metadate pentru fixture-urile sale.
 Subiectul UI păstrează spațiul de nume UI reprezentat, astfel încât gruparea pe
 pachete și etichetele semantice sunt verificate fără clase de test adnotate ale aplicației sau API-ului.
 
+Etichetele rapoartelor urmează exact spațiile de nume actuale. Verificarea Core
+exclude spațiile UI, API, raportare și guvernanță; fixture-urile aplică aceeași regulă.
+
 Core atașează clasificatorul tests la process-test-classes. Celelalte module
 consumă acest JAR numai cu tipul test-jar și scopul test; Mockito rămâne în
 scopul test. Astfel partajăm helperele pentru surse și observații fără o

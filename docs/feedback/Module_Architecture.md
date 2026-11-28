@@ -109,3 +109,7 @@ Calitate inițială 84 (corectitudine 90 / verificare 82 / claritate 79).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-package-20261128.
 Închiderea cere echivalența surselor/metodelor, selecții explicite, reutilizare independentă și dovezi originale trecute înaintea sincronizării.
+
+Diagnosticul din browser a expus deducerea etichetei Core din vechiul namespace.
+Aliniem clasificarea runtime și din fixture-uri la spațiile de nume exacte actuale,
+păstrăm gruparea UI reprezentată și verificăm prefixe străine drept controale negative.

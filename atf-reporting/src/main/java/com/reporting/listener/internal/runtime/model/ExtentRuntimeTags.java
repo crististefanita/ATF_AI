@@ -24,16 +24,20 @@ public final class ExtentRuntimeTags {
     }
 
     private static void addPackageTags(Set<String> tags, String className) {
-        if (className.contains(".atf.core.")) {
+        if (className.startsWith("com.atf.")
+                && !className.startsWith("com.atf.ui.")
+                && !className.startsWith("com.atf.api.")
+                && !className.startsWith("com.atf.reporting.")
+                && !className.startsWith("com.atf.governance.")) {
             tags.add("ATF_CORE");
         }
-        if (className.contains(".atf.ui.")) {
+        if (className.startsWith("com.atf.ui.")) {
             tags.add("ATF_UI");
         }
-        if (className.contains(".atf.api.")) {
+        if (className.startsWith("com.atf.api.")) {
             tags.add("ATF_API");
         }
-        if (className.contains(".atf.reporting.")) {
+        if (className.startsWith("com.atf.reporting.")) {
             tags.add("ATF_REPORTING");
         }
     }

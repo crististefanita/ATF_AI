@@ -44,6 +44,26 @@ public class ExtentSparkRuntimeAuditContractTest extends ExtentSparkPresentation
 
     @Test
     public void extent_runtime_audit_rewrites_dashboard_pass_fail_counts_from_testng_inventory() throws Exception {
+        ITestResult subject = result("package_tag_contract", ApiReportSubject.class, ITestResult.SUCCESS);
+        java.util.Map<String, List<String>> subjects = java.util.Map.of(
+                "com.atf.config.ConfigurationSubject", List.of("ATF_CORE"),
+                "com.atf.ui.UiSubject", List.of("ATF_UI"),
+                "com.atf.api.ApiSubject", List.of("ATF_API"),
+                "com.atf.reporting.ReportSubject", List.of("ATF_REPORTING"),
+                "com.atf.governance.GovernanceSubject", List.of(),
+                "external.com.atf.ui.UnrelatedSubject", List.of(),
+                "com.atfui.UnrelatedSubject", List.of());
+        java.lang.reflect.Method fixtureTags = com.reporting.adapters.extent.synthetic.SyntheticRuntimeInvocation.class
+                .getDeclaredMethod("annotationTagsWithPackageTags", String.class, List.class);
+        fixtureTags.setAccessible(true);
+        for (var entry : subjects.entrySet()) {
+            Assert.assertEquals(
+                    com.reporting.listener.internal.runtime.model.ExtentRuntimeTags.from(subject, null, entry.getKey()),
+                    entry.getValue(), "Live runtime tags must respect the current exact namespace: " + entry.getKey());
+            Assert.assertEquals(
+                    fixtureTags.invoke(null, entry.getKey(), List.of()),
+                    entry.getValue(), "Fixture tags must agree with live runtime tags: " + entry.getKey());
+        }
         String html = runtimeAuditedDashboardHtml();
 
         ExtentRuntimeAuditDashboardAssertions.assertPassFailCountsFromTestNgInventory(html);
