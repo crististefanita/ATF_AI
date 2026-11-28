@@ -132,7 +132,7 @@ sincronizarea sursei nu execută din nou testele acesteia.
 <a id="d-036"></a>
 ## D-036: Identitatea concisă a proiectului și tehnologiile susținute de surse
 
-Stare: IN PROGRESS. Responsabil: documentația principală și guvernanța documentației.
+Stare: VERIFIED în limitele faptelor sursă, regulilor editoriale și documentației pereche. Responsabil: documentația principală și guvernanța documentației.
 Prioritate 83 (impact 86 / expunere 82 / urgență 77).
 Calitate inițială 91 (corectitudine 93 / verificare 88 / claritate 91).
 
@@ -143,3 +143,31 @@ Calitate inițială 91 (corectitudine 93 / verificare 88 / claritate 91).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/readme-technology-20261128.
 Închiderea cere fapte tehnologice legate de sursă, controale reale de respingere/reparare, verificări documentare pereche și ramuri curate sincronizate.
+
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+Introducerea explică în trei propoziții automatizarea API/UI și tehnologiile reale
+ale execuției. Un singur tabel colapsat cu trei coloane mapează douăsprezece
+tehnologii selectate la roluri, responsabili sursă și utilizare; versiunile exacte
+rămân în POM-uri. Repetițiile sunt eliminate, iar observația rămâne distinctă de acceptanță.
+
+DOC-TECHNOLOGY-STACK verifică rândurile reale, rutele sursă și scope-urile
+dependențelor directe active. Controalele resping prezentarea absentă, delimitată
+ca exemplu sau comentată, poziționarea prematură/deschisă, separatorul greșit,
+rândurile lipsă/duplicate, responsabilii greșiți, raportarea retrasă, Extent
+obligatoriu și scope-urile greșite ale mock-urilor/compilatorului. O declarație
+doar gestionată sau într-un profil inactiv nu înlocuiește dependența activă.
+Reparațiile reale elimină constatările și păstrează hint-uri cu responsabil.
+Diagramele sursă existente rămân neschimbate.
+
+Rularea negativă inițială de un caz eșuează cu o regulă fără efect. Prima selecție
+reparată expune spațiile celulelor Markdown; normalizarea corectează parserul
+fără relaxarea faptelor. Primele rulări pereche de 340 de cazuri detectează un
+literal localizat în test; preluarea etichetei din datele documentului îl repară,
+fără excepții de limbă. Ambele selecții finale de guvernanță trec 340 de cazuri,
+fără eșecuri, erori sau omiteri. Inventarul de 585 de metode/113 proprietari,
+codul runtime, POM-urile și Atlas rămân neschimbate; toate cele 55 de perechi își păstrează rutele.
+
+Controalele structurale/sursă completează revizuirea umană a rolurilor și sensului
+tradus. Nu reprezintă un catalog exhaustiv al dependențelor sau un certificat
+vizual pentru orice renderer Markdown. Verificările finale de feedback/ediție
+și identitățile ramurilor sincronizate sunt capturate separat în dosarul extern.

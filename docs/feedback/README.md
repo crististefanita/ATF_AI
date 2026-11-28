@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Revizuirea acceptată a documentației principale este urmărită mai jos. Corecțiile verificate își păstrează dovezile și limitele.
+Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
 
-Revizuirea curentă: [responsabilitatea bibliotecilor, contractele API reutilizabile și retenția spațiului](Module_Architecture.md#m-007).
+Revizuirea curentă: [identitatea concisă a proiectului și tehnologiile susținute de surse](Documentation_And_Translation_Review.md#d-036).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| D-036 | Introducere concisă și prezentare guvernată a tehnologiilor | Documentația principală | 83 | 91 | IN PROGRESS | [Acceptanță](Documentation_And_Translation_Review.md#d-036) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -137,6 +137,7 @@ normalizarea prezentării nu reprezintă o nouă execuție.
 
 | ID | Comportament livrat | Verificare |
 |---|---|---|
+| D-036 | Poveste principală concisă și prezentare colapsată a tehnologiilor, legată de surse; calitate 97 (98/97/96) | [Controale sursă, scope și editoriale](Documentation_And_Translation_Review.md#d-036) |
 | M-008 | Curățare limitată, cu dovezile originale și referințele păstrate; calitate 97 (98/97/96) | [Dovezi de retenție](Module_Architecture.md#m-008) |
 | M-007 | Familii de verificare ale bibliotecilor, excepție exactă de metadate și secvențe API externe; calitate 98 (98/98/97) | [Migrare și calificare](Module_Architecture.md#m-007) |
 | M-006 | Familii api/ui ale aplicației, corpuri păstrate și audit istoric coerent; calitate 97 (98/97/96) | [Migrare și dovezi](Module_Architecture.md#m-006) |
