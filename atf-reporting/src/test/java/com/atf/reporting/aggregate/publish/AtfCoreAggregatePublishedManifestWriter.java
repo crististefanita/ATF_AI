@@ -46,10 +46,10 @@ final class AtfCoreAggregatePublishedManifestWriter {
             AggregateTimingSummary timing
     ) {
         List<String> lines = new ArrayList<>();
-        lines.add("# ATF Core Aggregate Report");
+        lines.add("# ATF Reporting Aggregate Report");
         lines.add("");
         lines.add("This folder is the configured aggregate reporting artifact for the `"
-                + AtfCoreAggregateArtifacts.ATF_TEST_PACKAGE + "` TestNG sweep.");
+                + AtfCoreAggregateArtifacts.testNgSweepLabel() + "`.");
         lines.add("Adapter-local reports may exist elsewhere, but they are support artifacts, not the final audit surface.");
         lines.add("Each aggregate test node includes TestNG status plus available `@AtfContract` and `@AtfContractSuite` metadata.");
         lines.add("");

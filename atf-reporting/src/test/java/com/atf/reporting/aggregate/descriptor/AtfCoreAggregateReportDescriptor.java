@@ -11,9 +11,9 @@ public final class AtfCoreAggregateReportDescriptor {
 
     public static AggregateReportDescriptor create() {
         return AggregateReportDescriptor.builder()
-                .testTitle("ATF Core Aggregate Summary")
-                .description("One audit surface for all ATF core test cases in "
-                        + AtfCoreAggregateArtifacts.ATF_TEST_PACKAGE + ".")
+                .testTitle("ATF Reporting Aggregate Summary")
+                .description("One audit surface for reporting-owned local component cases. "
+                        + "Other reactor modules retain separate native results.")
                 .scopeLabel(AtfCoreAggregateArtifacts.testNgSweepLabel())
                 .fragmentationReason(
                         "Extent runtime reports can be fragmented by adapter-isolation contract tests; "
