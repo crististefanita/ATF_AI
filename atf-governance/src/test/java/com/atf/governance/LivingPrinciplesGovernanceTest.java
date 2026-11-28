@@ -76,7 +76,7 @@ public class LivingPrinciplesGovernanceTest {
                 changed = canonical.replace(first, String.join("|", cells)); break;
             }
             case "helper-as-check": changed = canonical.replace(first, first.replace(
-                    "../atf-core/src/test/java/com/atf/support/config/ConfigManagerFileContractTest.java",
+                    "../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java",
                     "../atf-tests/src/main/java/com/ui/support/factory/UserDataFactory.java")); break;
             case "fenced-row": changed = canonical.replace(last + "\n", "") + "\n```markdown\n" + last + "\n```\n"; break;
             case "duplicate-section": changed = canonical.replace("<a id=\"retained-principles\"></a>",
