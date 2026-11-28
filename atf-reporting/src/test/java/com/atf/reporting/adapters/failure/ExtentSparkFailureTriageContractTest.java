@@ -13,7 +13,7 @@ import com.atf.reporting.failurefixtures.LongReferenceFailureSignatureFixture;
 import com.atf.reporting.failurefixtures.TestBodyFailureFixture;
 import com.atf.reporting.regression.StepLoggerContractTest;
 import com.atf.reporting.adapters.ExtentSparkPresentationContractSupport;
-import com.atf.reporting.adapters.support.UiReportSubject;
+import com.atf.ui.UiReportSubject;
 import com.reporting.listener.NoFrameworkReporting;
 import com.reporting.listener.internal.runtime.publish.ExtentRuntimeAuditRegistry;
 import com.reporting.adapters.ExtentAdapter;

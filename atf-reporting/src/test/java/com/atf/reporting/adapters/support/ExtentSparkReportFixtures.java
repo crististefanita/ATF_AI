@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public final class ExtentSparkReportFixtures {
     private static final String API_POSITIVE_USER_TESTS = "com.api.tests.PositiveUserTests";
-    private static final String UI_REGISTRATION_TESTS = "com.atf.reporting.adapters.support.UiReportSubject";
+    private static final String UI_REGISTRATION_TESTS = "com.atf.ui.UiReportSubject";
     private static final String UI_REGISTRATION_AUDIT_TESTS = "com.atf.ui.RegistrationAuditTests";
     private static final String UI_DEFAULTS_CONTRACT_TEST =
             "com.atf.ui.component.config.FrameworkRuntimeUiDefaultsContractTest";
@@ -144,7 +144,7 @@ public final class ExtentSparkReportFixtures {
                 .flushFindAndPublishRuntimeAudit(
                         screenshotTitle,
                         List.of(SyntheticRuntimeInvocation.passed(
-                                "com.atf.reporting.adapters.support.UiReportSubject",
+                                "com.atf.ui.UiReportSubject",
                                 "final_screenshot_overview_contract",
                                 System.currentTimeMillis()
                         ))
@@ -286,7 +286,7 @@ public final class ExtentSparkReportFixtures {
                 .step("TEST BODY")
                 .fail("controlled failure", "synthetic failure for dashboard contract")
                 .end(TestStatus.FAIL)
-                .test("com.atf.reporting.adapters.support.UiReportSubject", "runtime_audit_skipped_one",
+                .test("com.atf.ui.UiReportSubject", "runtime_audit_skipped_one",
                         "Runtime audit dashboard fixture")
                 .step("TEST BODY")
                 .detail("controlled skipped test case")
@@ -305,13 +305,13 @@ public final class ExtentSparkReportFixtures {
                                         start + 1
                                 ),
                                 SyntheticRuntimeInvocation.failed(
-                                        "com.atf.reporting.adapters.support.UiReportSubject",
+                                        "com.atf.ui.UiReportSubject",
                                         "runtime_audit_failed_one",
                                         start + 2,
                                         "synthetic failure for dashboard contract"
                                 ),
                                 SyntheticRuntimeInvocation.skipped(
-                                        "com.atf.reporting.adapters.support.UiReportSubject",
+                                        "com.atf.ui.UiReportSubject",
                                         "runtime_audit_skipped_one",
                                         start + 3
                                 )

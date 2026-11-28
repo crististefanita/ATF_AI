@@ -1,4 +1,4 @@
-package com.atf.reporting.adapters.support;
+package com.atf.ui;
 
 import com.support.contract.AtfContractRef;
 import com.support.contract.AtfContractSuiteRef;

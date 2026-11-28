@@ -43,6 +43,10 @@ producție. Modulul aplicației împachetează helperele produsului din main;
 testele adnotate rămân în test. Guvernanța împachetează regulile reutilizabile
 din main și testele lor din test.
 
+Raportarea deține subiecte API/UI doar cu metadate pentru fixture-urile sale.
+Subiectul UI păstrează spațiul de nume UI reprezentat, astfel încât gruparea pe
+pachete și etichetele semantice sunt verificate fără clase de test adnotate ale aplicației sau API-ului.
+
 Core atașează clasificatorul tests la process-test-classes. Celelalte module
 consumă acest JAR numai cu tipul test-jar și scopul test; Mockito rămâne în
 scopul test. Astfel partajăm helperele pentru surse și observații fără o
