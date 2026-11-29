@@ -296,7 +296,7 @@ screen or accessibility requirement. Human review remains part of acceptance.
 <a id="d-039"></a>
 ## D-039: Capture identity and concise module guidance
 
-Status: IN PROGRESS. Owner: rendering governance and module guides.
+Status: VERIFIED within documentation and capture-identity scope. Owner: rendering governance and module guides.
 Priority 85 (impact 88 / exposure 85 / urgency 78).
 Baseline quality 93 (correctness 91 / verification 93 / clarity 95).
 
@@ -307,3 +307,53 @@ Baseline quality 93 (correctness 91 / verification 93 / clarity 95).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-render-contract-20261129.
 No Atlas/runtime changes, new E2E or emulators.
+
+Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
+
+The six library/governance guides collapse repeated verification-package notes,
+retaining stable anchors and private boundaries. The application API/UI package
+map and verification decisions stay visible. Six source controls reject missing,
+duplicate, exposed and example-only substitutes for the real disclosure.
+
+The component requires schema 2 and compares manifest, renderer, Markdown/HTML
+and loaded DOM source identity. The real negative case changes a relationship
+while retaining its labels: the old checker accepted stale measurements; the
+current checker rejects them. A historical format is refused without altering
+its bytes; historical evidence is not relabelled as current acceptance.
+
+Diagnostics name the view, diagram, label/cell and measured values. The CLI
+rejects malformed JSON, changed source/assets, unsafe names, ambiguous arguments
+and overwriting results. All 49 component cases pass in both editions, including
+real repairs and preservation of an existing result.
+
+Fresh Chromium captures cover 28 paired views at 1000 and 1440. Input and loaded
+source identities are recorded before measurement; the minimum label remains
+approximately 13.6 px, without clipping or page/table overflow. Focused governance
+passes 68 cases; the extended selection passes 340 per edition. After this
+closure, feedback, presentation and edition checks run against final source.
+
+All 55 pairs, 585 Java methods and 113 executable owners remain aligned. Runtime,
+POMs and Atlas are unchanged. Cleanup retains original evidence and removes only
+owned temporary classes and directories; compacted history, main_mcp and other
+projects remain protected.
+
+<details>
+<summary>Scores of 1–100 and evidence boundary</summary>
+
+| Axis | Before | Now |
+|---|---:|---:|
+| Module purpose and ownership | 97 | 97 |
+| Module technology traceability | 98 | 98 |
+| Diagrams and legends | 97 | 97 |
+| Concision and progressive detail | 97 | 98 |
+| Reusable capture identity checks | 93 | 98 |
+| Actionable rendering diagnostics | 94 | 98 |
+| Paired documentation correspondence | 98 | 98 |
+| Root README orientation | 97 | 97 |
+
+Scores are review judgments over this component and documentation, not coverage
+percentages. Declared identity and geometry do not authenticate a hostile producer
+or certify every renderer, screen or relationship meaning. Visual/source review
+remains required.
+
+</details>

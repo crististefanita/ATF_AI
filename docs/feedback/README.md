@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-One accepted rendering-contract review is in progress.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
 Current review: [capture identity and concise module guidance](Documentation_And_Translation_Review.md#d-039).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-039 | Capture identity and precise repair diagnostics | Rendering governance / module guides | 85 | 93 | IN PROGRESS | [Review](Documentation_And_Translation_Review.md#d-039) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
