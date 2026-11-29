@@ -167,7 +167,7 @@ are captured separately in the external dossier.
 <a id="d-037"></a>
 ## D-037: Module roles and complete direct-dependency scope
 
-Status: IN PROGRESS. Owner: module documentation and documentation governance.
+Status: VERIFIED within source-backed documentation and governance scope. Owner: module documentation and documentation governance.
 Priority 81 (impact 84 / exposure 81 / urgency 74).
 Baseline quality 90 (correctness 89 / verification 88 / clarity 93).
 
@@ -178,3 +178,49 @@ Baseline quality 90 (correctness 89 / verification 88 / clarity 93).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-readmes-20261129.
 Closure requires real negative/repair controls, native paired test results and synchronized main/main_RO.
+
+Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
+
+The seven module guides explain purpose and all 45 direct declarations in the
+default module POM configuration. Three-column tables distinguish compile,
+runtime, provided and test, including the private Core classifier. Core has its
+own composition diagram; legends, complete browser examples and commands stay
+collapsed. Three package guides clarify Core listener ownership, step contracts
+and aggregate publication.
+
+DOC-MODULE-TECHNOLOGY rejects table and source drift through 90 negative controls
+in the existing test. A disabled rule produces the expected native failure; the
+repaired rule passes. An initial invocation with an incorrectly split PowerShell
+argument stops before tests and is preserved separately. Both complete governance
+selections pass 340 cases without failures, errors or skips.
+
+The 585-method/113-owner inventory, execution runtime, POMs and Atlas remain
+unchanged. All 55 document pairs retain code, structure and technical routes.
+The final feedback/edition verification is captured separately after this closure.
+These results do not rerun the entire runtime or product journeys.
+
+<details>
+<summary>Focused documentation comparison — ATF_AI / ATF-J0 / ATF-J1</summary>
+
+Scores of 1–100 are review judgments over selected source, not coverage
+percentages or whole-project runtime verdicts. J0 and J1 have recorded working
+changes; the files read are retained in the external dossier. Their tests were
+not run in this review.
+
+| Axis | ATF_AI | ATF-J0 | ATF-J1 |
+|---|---:|---:|---:|
+| Root README orientation | 97 | 94 | 96 |
+| Root technology overview | 98 | 95 | 94 |
+| Module purpose and ownership | 97 | 94 | 96 |
+| Module technology and scope traceability | 98 | 90 | 91 |
+| Reusable consumer guidance | 96 | 95 | 94 |
+| Diagram meaning and legends | 94 | 91 | 94 |
+| Concision and progressive detail | 96 | 90 | 93 |
+| Executable documentation governance | 97 | 95 | 96 |
+
+Automatic controls complement human review of role and diagram meaning; they do
+not certify every sentence or rendering in every Markdown reader. The diagram
+score retains that explicit limit. The root README and its technology overview
+were rechecked; their content remains stable.
+
+</details>

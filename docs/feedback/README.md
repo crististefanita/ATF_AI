@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-One accepted documentation review is in progress.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
 Current review: [module roles and source-backed technology guides](Documentation_And_Translation_Review.md#d-037).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-037 | Module roles and complete direct-dependency scope | Module guides / documentation governance | 81 | 90 | IN PROGRESS | [Review](Documentation_And_Translation_Review.md#d-037) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
