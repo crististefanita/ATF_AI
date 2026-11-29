@@ -124,10 +124,15 @@ retroactive inventate nu permit închiderea.
 Dintr-un reactor izolat, furnizează cealaltă ediție prin
 `ATF_DOCS_PEER_ROOT` și reproduce eșecul curent:
 
+<details>
+<summary>Reproduce verificarea existentă a documentației cu ediția pereche explicită</summary>
+
 ```powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
 mvn -B -ntp -pl atf-governance -am '-Dtest=DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy' '-Dsurefire.failIfNoSpecifiedTests=false' "-Datf.docs.peer.root=$peerRoot" test
 ```
+
+</details>
 
 Repară D-041 și D-040 la responsabilii lor, apoi rulează selecția completă
 [pentru documentația în pereche](../governance/Readme_Editions.md#existing-executable-checks)
