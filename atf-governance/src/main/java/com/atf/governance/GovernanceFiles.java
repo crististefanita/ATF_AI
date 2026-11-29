@@ -428,7 +428,7 @@ final class GovernanceFiles {
                 "docs/Living_Architecture_UI_API_doc_v1_0.md", documentation);
         help(result, "DOC-EDITION DOC-EDITION-ANCHOR DOC-EDITION-CONTENT DOC-EDITION-INVENTORY DOC-EDITION-PAIR DOC-EDITION-PARITY DOC-EDITION-FACTS",
                 "The declared documentation edition or its source/translation identity is inconsistent.",
-                "Restore the exact en/ro policy or reconcile the reported pair; compare the reported protected-item ordinal and preserve fenced/inline code, numeric table facts, commands, links, anchors, topology and non-document source, then run the explicit peer check. Review prose meaning separately.",
+                "Restore the exact en/ro policy or reconcile the reported pair. Inspect the contract-item EN/RO observations, missing alias targets or protected-item ordinal; preserve node identity/shape, directed edges, rendering directives, fenced/inline code, numeric facts, commands, links and non-document source. Then run the explicit peer check and confirm its peer property in native XML. Review prose meaning separately.",
                 "docs/governance/Readme_Editions.md", documentation);
         help(result, "DOC-LIVING-PRINCIPLES",
                 "A retained living-architecture principle, real owner/check route or declared proof limit drifted.",

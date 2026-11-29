@@ -20,7 +20,7 @@ anterioare; acea rulare s-a oprit la guvernanță înainte de executarea modulul
 <a id="d-040-reconcile-the-actual-edition-differences"></a>
 ## D-040: Alinierea diferențelor reale dintre ediții
 
-Stare: TODO. Responsabili: ownerii documentelor afectate și
+Stare: IN PROGRESS. Responsabili: ownerii documentelor afectate și
 [politica edițiilor](../governance/Readme_Editions.md).
 Prioritate 87 (impact 90 / expunere 88 / urgență 80).
 Calitate inițială 78 (corectitudine 80 / verificare 76 / claritate 78).
@@ -50,7 +50,7 @@ Acceptanță:
 <a id="d-041-calibrate-mermaid-and-anchor-comparison"></a>
 ## D-041: Calibrarea comparației Mermaid și a ancorelor
 
-Stare: TODO. Responsabil:
+Stare: IN PROGRESS. Responsabil:
 [MarkdownDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java),
 în special `readmeContract` și `anchors`, împreună cu
 [controalele edițiilor](../../atf-governance/src/test/java/com/atf/governance/DocumentationEditionGovernanceTest.java) și
@@ -89,7 +89,7 @@ repetă verificarea perechii reale. Diferențele D-040 rămase trebuie să răm�
 <a id="d-042-keep-qualification-and-feedback-evidence-current"></a>
 ## D-042: Menținerea la zi a calificării și a dovezilor din feedback
 
-Stare: TODO. Responsabili: [checkpoint-urile de dezvoltare](../Development.md),
+Stare: IN PROGRESS. Responsabili: [checkpoint-urile de dezvoltare](../Development.md),
 [registrul activ](README.md#active-todos) și
 [contractul reviziei traducerii](../governance/Readme_Editions.md).
 Prioritate 83 (impact 86 / expunere 82 / urgență 75).
@@ -140,3 +140,9 @@ Repară D-041 și D-040 la responsabilii lor, apoi rulează selecția completă
 dispunerile vizibile schimbate cu procedura curentă de randare legată de sursă. Abia
 apoi închide D-042. Acest backlog cere întreținerea contractelor existente, fără
 un flux nou de produs sau o funcție nouă de execuție.
+
+Revizuirea curentă păstrează selecția completă de 183 de cazuri, cu un eșec pe ediție și
+controalele noi în dosarul `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
+Regulile corectate păstrează formele, muchiile și sufixele duplicatelor reale.
+Aliasurile reale, ordinea secțiunilor și rutele sunt reparate; criteriile rămân
+active până la calificarea completă cu pereche explicită în ambele direcții.

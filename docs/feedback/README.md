@@ -16,9 +16,9 @@ Revizuire activă: [paritatea edițiilor și criterii de remediere](Documentatio
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| D-040 | [Structura, rutele și aliasurile reale ale edițiilor](Documentation_Edition_Parity.md#d-040) | Responsabilii documentelor | 87 | 78 | TODO | Eliminarea diferențelor reale și păstrarea contractelor sursă/responsabil |
-| D-041 | [Calibrarea comparației Mermaid și a ancorelor](Documentation_Edition_Parity.md#d-041) | Regulile documentației | 86 | 80 | TODO | Fixture-uri pozitive, negative și reparate; deriva reală rămâne vizibilă |
-| D-042 | [Calificarea curentă și dovezile din feedback](Documentation_Edition_Parity.md#d-042) | Procesul edițiilor | 83 | 76 | TODO | Gate complet cu pereche explicită, revizie actuală și închidere delimitată |
+| D-040 | [Structura, rutele și aliasurile reale ale edițiilor](Documentation_Edition_Parity.md#d-040) | Responsabilii documentelor | 87 | 78 | IN PROGRESS | Eliminarea diferențelor reale și păstrarea contractelor sursă/responsabil |
+| D-041 | [Calibrarea comparației Mermaid și a ancorelor](Documentation_Edition_Parity.md#d-041) | Regulile documentației | 86 | 80 | IN PROGRESS | Fixture-uri pozitive, negative și reparate; deriva reală rămâne vizibilă |
+| D-042 | [Calificarea curentă și dovezile din feedback](Documentation_Edition_Parity.md#d-042) | Procesul edițiilor | 83 | 76 | IN PROGRESS | Gate complet cu pereche explicită, revizie actuală și închidere delimitată |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

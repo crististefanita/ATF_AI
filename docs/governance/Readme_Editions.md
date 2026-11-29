@@ -109,6 +109,32 @@ rândurile tabelelor sunt unități de proză separate. Respinge unitățile ide
 cu cel puțin 12 cuvinte alfabetice. Detectarea lingvistică locală folosește
 același prag și vocabularul de marcaje cunoscute, cu limitele finite precizate mai sus.
 
+<a id="comparison-calibration-and-proof"></a>
+## Calibrarea comparației și dovezile
+
+| Observație | Contract păstrat | Reparare |
+|---|---|---|
+| Etichete Mermaid traduse | ID-uri de nod, forme, muchii direcționate și directive de randare | Tradu textul explicativ din nodul pătrat sau de decizie acceptat |
+| Ancoră explicită lângă un titlu | Numerotarea independentă a titlurilor și ținta explicită | Păstrează ținta și sufixele duplicatelor reale de titlu |
+| Diferență structurală | Primul element diferit al contractului și valorile EN/RO | Aliniază secțiunea, detaliile colapsate sau ruta corespondentă |
+| Alias lipsă | Țintele exacte lipsă din engleză | Adaugă fiecare alias la secțiunea tradusă corespondentă |
+
+[Contractul GitHub pentru ancore explicite](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#custom-anchors)
+separă aceste ținte de numerotarea automată a titlurilor. Fixture-urile acoperă
+o țintă cu același nume, titluri repetate și coliziuni de sufix.
+
+Normalizarea Mermaid modifică doar etichetele explicative; comenzile, valorile
+literale și topologia rămân stricte. Fiecare mutație reală trebuie să eșueze,
+iar restaurarea să treacă.
+
+Calificarea păstrează ambele commit-uri înghețate, selecția, codul de ieșire și
+XML-ul original. Confirmă că `atf.docs.peer.root` ajunge la JVM-ul nativ al testelor
+și indică instantaneul pereche selectat.
+
+O proprietate vizibilă doar în lansator, sau lipsa proprietății native, limitează
+dovada la verificări locale. Păstrează rezultatele vechi în acea sferă; folosește
+dovezi noi ale perechii pentru acceptanța completă.
+
 <a id="whole-document-review"></a>
 <a id="whole-document-review-1"></a>
 ## Revizuirea întregului document

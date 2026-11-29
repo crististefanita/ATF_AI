@@ -584,6 +584,7 @@ Vezi [ghidul API](../../atf-api/README.md#module-technologies),
 [diagnosticele cu indicii](Failure_Diagnostics.md).
 
 <a id="module-diagram-rendering"></a>
+<a id="module-diagrams-and-rendering-review"></a>
 ## Diagramele modulelor și verificarea randării
 
 Cerința DOC-MODULE-DIAGRAM-001: harta principală rămâne deschisă în prezentarea
@@ -617,6 +618,7 @@ argumente ambigue și suprascrierea unui rezultat existent. Verificările numeri
 completează inspecția vizuală și compararea sensului cu sursa.
 
 <a id="verification-package-disclosures"></a>
+<a id="collapsed-verification-package-details"></a>
 ## Detalii colapsate despre pachetele de verificare
 
 Cerința DOC-PACKAGE-DISCLOSURE-001: cele șase ghiduri de bibliotecă/guvernanță

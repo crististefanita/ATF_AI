@@ -247,6 +247,11 @@ public class DocumentationStructureGovernanceTest {
 
     @Test
     public void validatorAcceptsDuplicateHeadingAnchorsExplicitAnchorsAndEncodedPaths() throws Exception {
+        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of(
+                        "<a id=\"module-boundary\"></a>", "## Module boundary", "## Module boundary",
+                        "## Module boundary-1", "## Module boundary")),
+                Set.of("module-boundary", "module-boundary-1", "module-boundary-1-1", "module-boundary-2"),
+                "Custom anchors do not consume GitHub heading counters; real heading collisions still receive unique suffixes.");
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "docs/Architecture.md", "\n## Details\n\n## Details\n\n<a id=\"stable-contract\"></a>\n");
             fixture.write("docs/Space guide.md", "# Space guide\n\n## Runtime\n");

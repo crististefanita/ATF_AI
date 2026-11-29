@@ -42,10 +42,9 @@ Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implem
 
 </details>
 
-
-<a id="ownership-and-entry-points"></a>
 Vezi [rapoartele Extent și dovezile](../artifacts/reports/README.md#extent-readers) pentru schema publicării, locațiile cititorilor și modul de corelare cu XML-ul, sursa și auditul.
 
+<a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
 | Zonă | Responsabil |
@@ -70,18 +69,6 @@ Vezi [rapoartele Extent și dovezile](../artifacts/reports/README.md#extent-read
 
 Raportarea obișnuită nu depinde de dovezi istorice sau de fișiere de calibrare.
 
-<a id="verification-packages"></a>
-<details>
-<summary>Pachete de verificare și fixture-uri private</summary>
-
-Componentele și helperele raportării folosesc com.reporting.contract; testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă nu poate conține teste executabile.
-
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
-
-<a id="verification"></a>
-
-</details>
-
 <a id="evidence-ownership-and-limits"></a>
 ## Proprietatea dovezilor și limitele lor
 
@@ -97,6 +84,17 @@ apelează direct handler-ele; testele cu handler-e sănătoase nu demonstrează
 recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment/)
 și [contractele existente pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java).
 
+<a id="verification-packages"></a>
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
+
+Componentele și helperele raportării folosesc com.reporting.contract; testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă nu poate conține teste executabile.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
+
+<a id="verification"></a>
 ## Verificare
 
 Dintr-o copie izolată a reactorului:

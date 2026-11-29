@@ -130,6 +130,7 @@ sunt păstrate separat după reconcilierea acestei înregistrări; copierea sau
 sincronizarea sursei nu execută din nou testele acesteia.
 
 <a id="d-036"></a>
+<a id="d-036-concise-project-identity-and-source-backed-technology-orientation"></a>
 ## D-036: Identitatea concisă a proiectului și tehnologiile susținute de surse
 
 Stare: VERIFIED în limitele faptelor sursă, regulilor editoriale și documentației pereche. Responsabil: documentația principală și guvernanța documentației.
@@ -173,6 +174,7 @@ vizual pentru orice renderer Markdown. Verificările finale de feedback/ediție
 și identitățile ramurilor sincronizate sunt capturate separat în dosarul extern.
 
 <a id="d-037"></a>
+<a id="d-037-module-roles-and-complete-direct-dependency-scope"></a>
 ## D-037: Rolurile modulelor și scopul tuturor dependențelor directe
 
 Stare: VERIFIED în sfera documentației și a guvernanței bazate pe surse. Responsabil: documentația modulelor și guvernanța documentației.
@@ -235,6 +237,7 @@ prezentarea sa tehnologică au fost reverificate; conținutul lor rămâne stabi
 </details>
 
 <a id="d-038"></a>
+<a id="d-038-compact-diagrams-and-browser-reviewed-readability"></a>
 ## D-038: Diagrame compacte și lizibilitate verificată în browser
 
 Stare: VERIFIED în sfera sursei și a randării documentației. Responsabil: ghidurile modulelor și guvernanța prezentării.
@@ -303,6 +306,7 @@ ecran ori cerință de accesibilitate. Revizuirea umană rămâne parte din acce
 </details>
 
 <a id="d-039"></a>
+<a id="d-039-capture-identity-and-concise-module-guidance"></a>
 ## D-039: Identitatea capturilor și explicații concise ale modulelor
 
 Stare: VERIFIED în sfera documentației și a identității capturilor. Responsabil: guvernanța randării și ghidurile modulelor.

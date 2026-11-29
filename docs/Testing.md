@@ -80,8 +80,8 @@ flowchart LR
 <a id="local-baseline"></a>
 ## Referința locală
 
-Reactorul implicit rulează suita locală a fiecărei biblioteci, [suita independentă
-de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml)
+Reactorul implicit rulează suita locală a fiecărei biblioteci,
+[suita independentă de guvernanță](../atf-governance/src/test/resources/suites/framework-governance.xml)
 și [suita locală a aplicației/integrării](../atf-tests/src/test/resources/suites/framework-local.xml).
 Proprietatea claselor implicite este explicită; clasele de test dependente nu sunt selectate implicit.
 
@@ -92,12 +92,13 @@ Proprietatea claselor implicite este explicită; clasele de test dependente nu s
 
 Separă rezultatele fixture-urilor de acceptanța unui mediu. Observă stare
 independentă sau identitatea eșecului, păstrează controalele negative și verifică
-repararea reală. [Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
+repararea reală.
+
+[Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
 
 [Politica inventarului](governance/Code_And_Documentation_Policy.md#existing-test-quality)
 fixează toate cele 585 de metode existente și 113 proprietari ai claselor executabile.
 Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_Commands.md#local-baseline).
-
 
 <a id="selective-checks"></a>
 ## Verificări selective
@@ -113,7 +114,6 @@ Un filtru de clase poate permite explicit continuarea modulelor din amonte făr�
 potrivire. Inspectează identitățile cerute și rezultatele native; compilarea sau
 o selecție goală nu reprezintă dovadă suficientă. [Rețetele selective](Testing_Commands.md#selective-checks)
 declară proprietarul real și separă rezultatele focalizate de validarea completă.
-
 
 <a id="browser-preparation-and-checks"></a>
 ## Pregătirea browserelor și verificări
@@ -158,7 +158,6 @@ de raport limitate la metadate furnizează intrări controlate pentru prezentare
 fără a reprezenta o execuție a aplicației.
 
 Folosește [rețetele reporting](Testing_Commands.md#reporting-acceptance).
-
 
 <a id="application-journeys"></a>
 ## Scenariile aplicației

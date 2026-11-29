@@ -94,6 +94,7 @@ Selecțiile pe sursa capturată trec 333 de cazuri de guvernanță, 373 locale a
 Refuzurile de diagnostic originale rămân în dosarul extern, inclusiv responsabili de surse vechi, proză README densă, lipsa reviziei HTML complete și coliziunea cu identificatorul istoric de feedback. Verificările au fost adaptate noilor responsabili, fără eliminarea controalelor. Rulările finale ale ambelor ediții și sincronizarea au propriile dovezi.
 
 <a id="m-003"></a>
+<a id="m-003-owned-module-tests-and-concise-java-namespaces"></a>
 ## M-003: Teste deținute de module și pachete Java concise
 
 Stare: VERIFIED în limitele verificărilor locale, de browser existente, pachetelor și consumatorului independent. Responsabil: arhitectura modulelor și reutilizarea API.
@@ -143,6 +144,7 @@ Acceptanța finală pereche, inspecția pachetelor și sincronizarea își păst
 propriile dovezi legate de sursă în dosarul extern.
 
 <a id="m-004"></a>
+<a id="m-004-consumer-target-isolation-and-coherent-module-artifacts"></a>
 ## M-004: Izolarea țintei consumatorului și artefacte de module coerente
 
 Stare: VERIFIED în limitele componentelor, reactorului pereche și consumatorului independent. Responsabil: reutilizare API și guvernanța modulelor.
@@ -191,6 +193,7 @@ Verificările finale doar pentru feedback și sincronizarea au propriile dovezi.
 Echivalența sursei de producție le leagă de validarea completă a reactorului.
 
 <a id="m-005"></a>
+<a id="m-005-bounded-api-polling-and-source-backed-configuration-guidance"></a>
 ## M-005: Polling API limitat și ghid de configurare bazat pe sursă
 
 Stare: VERIFIED în limitele API/componentelor locale, sursei și consumatorului. Responsabil: execuție API și guvernanța documentației.
@@ -221,6 +224,7 @@ fabricii. Verifică recuperarea și compatibilitatea duratei zero fără apeluri
 HTTP/browser. Pachetele acceptate păstrează bytecode Java 11 și exclud tipurile
 private de test. Polling-ul limitează programarea și somnul; consumatorul limitează callback-urile.
 
+<a id="source-review-of-atf-j4whist"></a>
 ### Revizuirea surselor ATF-J4/Whist
 
 Sursa Whist inspectată este la de6441618b060ea408281d0b9b083330beb7b72f, cu 7 modificări
@@ -248,6 +252,7 @@ Dovezile actuale de execuție ATF_AI și proiectarea contractelor Whist inspecta
 nu se combină într-un total de teste trecute sau un clasament general necondiționat.
 
 <a id="m-006"></a>
+<a id="m-006-two-application-package-families-in-atf-tests"></a>
 ## M-006: Două familii de pachete ale aplicației în atf-tests
 
 Stare: VERIFIED în limitele migrării pachetelor, selecțiilor proprii și auditului istoric. Responsabil: proprietarii pachetelor aplicației.
@@ -278,6 +283,7 @@ renderer-ul, codul RAG și cititorul publicat rămân neschimbate. Verificările
 doar pentru feedback și sincronizarea au dovezi separate legate de runtime.
 
 <a id="m-007"></a>
+<a id="m-007-library-owned-verification-packages-and-api-reuse-boundaries"></a>
 ## M-007: Pachete de verificare ale bibliotecilor și limitele reutilizării API
 
 Stare: VERIFIED în limitele sursei locale, consumatorului împachetat și componentelor Extent. Responsabil: arhitectura modulelor și verificarea API reutilizabilă.
@@ -322,6 +328,7 @@ subiectele native istorice nu sunt rescrise. Nu se invocă generarea/randarea
 Atlas; sunt menținute doar rutele actuale către surse/documente.
 
 <a id="m-008"></a>
+<a id="m-008-remove-disposable-workspace-output-after-preserving-proof"></a>
 ## M-008: Eliminarea rezultatului regenerabil după păstrarea dovezilor
 
 Stare: VERIFIED la publicarea finală prin dovezile curățării limitate și păstrării. Responsabil: retenția spațiului de lucru și dovezile mentenanței.

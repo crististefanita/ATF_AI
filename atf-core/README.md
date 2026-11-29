@@ -45,7 +45,6 @@ Săgețile continue arată configurarea și ciclul de viață care folosește mo
 
 </details>
 
-
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
@@ -128,18 +127,6 @@ Validarea precedă alocarea. Ramura de eșec eliberează numai resursele dobând
 verifică aceste limite fără pornirea unui browser. Testele native ale furnizorilor
 injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 
-<a id="verification-packages"></a>
-<details>
-<summary>Pachete de verificare și fixture-uri private</summary>
-
-Verificarea neutră urmează com.support, com.ui și com.reporting. Clasificatorul Core păstrează fixture-urile private; implementările browser/Extent nu intră în producție.
-
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
-
-<a id="verification"></a>
-
-</details>
-
 <a id="observation-and-optional-reporting-boundaries"></a>
 ## Limitele observației și ale raportării opționale
 
@@ -156,6 +143,17 @@ separă lipsa furnizorului, un furnizor și ambiguitatea înainte de construire.
 Backend-ul este selectat la inițializarea clasei; modificarea classpath-ului nu îl
 înlocuiește dinamic.
 
+<a id="verification-packages"></a>
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
+
+Verificarea neutră urmează com.support, com.ui și com.reporting. Clasificatorul Core păstrează fixture-urile private; implementările browser/Extent nu intră în producție.
+
+Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
+
+<a id="verification"></a>
 ## Verificare
 
 Dintr-o copie izolată a reactorului:

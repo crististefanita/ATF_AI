@@ -223,7 +223,17 @@ public class DocumentationEditionGovernanceTest {
                 {"mvn -B -ntp test", "mvn -B -ntp verify", "DOC-EDITION-PARITY"},
                 {"<details>", "<details open>", "DOC-EDITION-PARITY"},
                 {"../pom.xml", "../missing.xml", "DOC-EDITION-PARITY"},
-                {"<a id=\"testing\"></a>\n", "", "DOC-EDITION-ANCHOR"}
+                {"[Governance](../atf-governance/README.md)\n", "", "DOC-EDITION-PARITY"},
+                {"<a id=\"testing\"></a>\n", "", "DOC-EDITION-ANCHOR"},
+                {"Match -->|yes| Done", "Match -->|yes| Source", "DOC-EDITION-PARITY"},
+                {"    Budget --> Match\n", "", "DOC-EDITION-PARITY"},
+                {"Match{\"Gata?\"}", "Other{\"Gata?\"}", "DOC-EDITION-PARITY"},
+                {"Match{\"Gata?\"}", "Match[\"Gata?\"]", "DOC-EDITION-PARITY"},
+                {"Budget{\"Buget disponibil?\"}", "Budget{{\"Buget disponibil?\"}}", "DOC-EDITION-PARITY"},
+                {"flowchart LR", "flowchart TD", "DOC-EDITION-PARITY"},
+                {"fill:#eef", "fill:#fee", "DOC-EDITION-PARITY"},
+                {"<a id=\"module-boundary\"></a>\n", "", "DOC-EDITION-ANCHOR"},
+                {"<a id=\"repeated-section-1\"></a>\n", "", "DOC-EDITION-ANCHOR"}
         };
     }
 
@@ -231,14 +241,36 @@ public class DocumentationEditionGovernanceTest {
     public void nonReadmeTranslationProtectsRealTechnicalBoundariesAndRepair(String before, String after, String rule) throws Exception {
         try (GovernanceFiles.Fixture en = documentation(); GovernanceFiles.Fixture ro = documentation()) {
             ro.write("docs/governance/readme-edition.properties", "language=ro\n");
-            String tail = "\n\nSelect `ui.engine`.\n\n| Cases |\n|---:|\n| 16 |\n\n[Build](../pom.xml)\n\n<details>\n<summary>Run local checks</summary>\n\n```powershell\nmvn -B -ntp test\n```\n\n</details>\n";
-            en.write("docs/Testing.md", "# Testing" + tail);
-            String translated = "<a id=\"testing\"></a>\n# Testare" + tail;
+            String tail = "\n\nSelect `ui.engine`.\n\n| Cases |\n|---:|\n| 16 |\n\n[Build](../pom.xml)\n\n[Governance](../atf-governance/README.md)\n\n<details>\n<summary>Run local checks</summary>\n\n```powershell\nmvn -B -ntp test\n```\n\n</details>\n";
+            String graph = "\n<a id=\"module-boundary\"></a>\n## Module boundary\n\n```mermaid\nflowchart LR\n"
+                    + "    Source[\"Input\"] --> Match{\"Ready?\"}\n"
+                    + "    Match -->|yes| Done[\"Observation\"]\n"
+                    + "    Match -->|no| Budget{\"Budget remains?\"}\n"
+                    + "    Budget --> Match\n    classDef decision fill:#eef\n```\n"
+                    + "\n## Repeated section\n\nFirst decision.\n\n## Repeated section\n\nSecond decision.\n";
+            en.write("docs/Testing.md", "# Testing" + tail + graph);
+            String translatedGraph = graph.replace("## Module boundary", "## Granița modulului")
+                    .replace("[\"Input\"]", "[\"Intrare\"]").replace("{\"Ready?\"}", "{\"Gata?\"}")
+                    .replace("[\"Observation\"]", "[\"Observație\"]")
+                    .replace("{\"Budget remains?\"}", "{\"Buget disponibil?\"}")
+                    .replaceFirst("## Repeated section", "<a id=\"repeated-section\"></a>\n## Secțiune repetată")
+                    .replace("## Repeated section", "<a id=\"repeated-section-1\"></a>\n## Secțiune repetată")
+                    .replace("First decision.", "Prima decizie.").replace("Second decision.", "A doua decizie.");
+            String translated = "<a id=\"testing\"></a>\n# Testare" + tail + translatedGraph;
             ro.write("docs/Testing.md", translated);
             assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
             Assert.assertTrue(translated.contains(before), "The selected counterexample must mutate its input.");
             ro.write("docs/Testing.md", translated.replace(before, after));
-            assertFinding(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root), rule);
+            List<String> findings = MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root);
+            assertFinding(findings, rule);
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+            if (rule.equals("DOC-EDITION-PARITY")) {
+                Assert.assertTrue(findings.stream().anyMatch(finding -> finding.contains("contract item=")
+                        && finding.contains("EN=") && finding.contains("RO=")), "Structural drift identifies the differing observation.");
+            } else if (rule.equals("DOC-EDITION-ANCHOR")) {
+                Assert.assertTrue(findings.stream().anyMatch(finding -> finding.contains("missing=")),
+                        "An alias repair needs the actual missing target, including genuine heading suffixes.");
+            }
             ro.write("docs/Testing.md", translated);
             assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
         }
