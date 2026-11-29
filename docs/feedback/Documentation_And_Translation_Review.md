@@ -400,3 +400,29 @@ At this checkpoint, incoming edition feedback retained D-040–D-042 as active.
 D-043 addresses report navigation and its changed source; local selections and
 reviewed digests retain their scope. The [later paired repair](Documentation_Edition_Parity.md)
 records fresh complete qualification separately.
+
+
+<a id="d-044"></a>
+## D-044: root orientation and source-grounded technologies
+
+Status: IN PROGRESS.
+Owner: root README and documentation governance.
+Priority 77 (impact 80 / exposure 75 / urgency 70).
+Baseline quality 87 (correctness 94 / verification 86 / clarity 79).
+
+The atf-j0 model puts local orientation before detail. Our README already
+had verified technologies, but the table preceded the sections and lacked
+“At a glance”. The adaptation retains the real seven-module architecture.
+
+- One visible map explains responsibilities before the secondary detail.
+- The closed technology disclosure separates runtime, reporting and verification.
+- Tests reject hidden, repeated, late or wrong-language orientation.
+- Owners, active declarations and scopes retain their strict checks.
+- Every negative control must be repaired and rechecked with useful hints.
+
+Acceptance: complete edition checks with an explicit peer, negative and repaired
+controls, then local Chromium inspection at 1000 and 1440.
+No E2E is added, no Atlas is regenerated and no emulator is used.
+Structural governance does not automatically certify every role description.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/readme-orientation-20261129`.
