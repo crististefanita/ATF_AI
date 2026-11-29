@@ -417,9 +417,10 @@ păstrează separat calificarea completă nouă.
 
 
 <a id="d-044"></a>
+<a id="d-044-root-orientation-and-source-grounded-technologies"></a>
 ## D-044: orientare principală și tehnologii corelate cu sursa
 
-Stare: IN PROGRESS.
+Stare: VERIFIED.
 Responsabil: README principal și guvernanța documentației.
 Prioritate 77 (impact 80 / expunere 75 / urgență 70).
 Calitate inițială 87 (corectitudine 94 / verificare 86 / claritate 79).
@@ -440,3 +441,20 @@ Nu se adaugă E2E, nu se regenerează Atlas și nu se folosesc emulatoare.
 Guvernanța structurală nu certifică automat fiecare sens al descrierilor.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/readme-orientation-20261129`.
+
+Corecție verificată: cele două secțiuni urmează structura atf-j0, fără copierea
+tehnologiilor sau arhitecturii sale. Prima selecție de 344 de cazuri în fiecare
+ediție respinge aliasul englez lipsă din noua înregistrare tradusă. Acesta este
+reparat fără slăbirea regulii; celelalte 343 de cazuri trec.
+Controalele suplimentare pentru încadrarea în detalii și poziția titlului trec
+prin invocarea directă a metodei existente, separată de rezultatele Maven.
+Perechea finală comisă repetă verificarea înainte de sincronizare; rezultatul
+original și limitele inspecției vizuale rămân în dosar.
+
+Patru vederi Chromium, în ambele limbi la 1000 și 1440, păstrează identitatea
+sursei și stările închisă/deschisă. Tabelele au șapte module și 13 tehnologii,
+fără depășirea paginii sau a celulelor. Inspecția folosește o gazdă Markdown
+locală, fără a pretinde echivalență exactă cu stilul GitHub.
+
+Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
+Scorul evaluează această orientare și guvernanța ei, nu acceptanța produsului.

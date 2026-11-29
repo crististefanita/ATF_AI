@@ -194,7 +194,7 @@ final class MarkdownDocumentationRules {
                 if (index >= start && index < end && depths[index] == 0) map = index;
             }
         }
-        if (maps != 1 || map < 0) {
+        if (maps != 1 || map < 0 || lines.subList(start, map).stream().anyMatch(line -> line.contains("<details"))) {
             findings.add(rule + "keep the single open two-column module map inside the orientation section");
             return findings;
         }
@@ -240,15 +240,20 @@ final class MarkdownDocumentationRules {
         List<String> sections = lines.subList(0, anchor).stream().map(String::strip)
                 .filter(line -> line.startsWith("## ")).collect(Collectors.toList());
         boolean inOrientation = sections.equals(List.of(romanian ? "## Pe scurt" : "## At a glance"));
+        int enclosingDisclosures = 0;
+        for (String line : lines.subList(0, anchor)) {
+            Matcher tags = Pattern.compile("</?details\\b[^>]*>", Pattern.CASE_INSENSITIVE).matcher(line);
+            while (tags.find()) enclosingDisclosures += tags.group().startsWith("</") ? -1 : 1;
+        }
         if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
-                || closing >= lines.size() || !inOrientation
+                || closing >= lines.size() || !inOrientation || enclosingDisclosures != 0
                 || lines.subList(opening, Math.min(closing, lines.size())).stream().anyMatch(line -> line.strip().startsWith("## "))) {
             findings.add(location + "place the closed technology disclosure inside the first orientation section");
             return findings;
         }
         String summary = romanian ? "<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>"
                 : "<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>";
-        if (lines.subList(opening + 1, closing).stream().filter(line -> line.strip().equals(summary)).count() != 1
+        if (!lines.subList(opening + 1, closing).stream().filter(line -> !line.isBlank()).findFirst().orElse("").strip().equals(summary)
                 || lines.subList(opening + 1, closing).stream().filter(line -> line.contains("<summary")).count() != 1)
             findings.add(location + "use one bold localized summary naming runtime, reporting and verification");
         String[][] technologies = {
