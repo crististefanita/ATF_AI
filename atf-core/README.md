@@ -30,11 +30,11 @@ Coordonate: `com.ai:atf-core:1.0.0`. [Părintele](../pom.xml) stabilește ținta
 
 ```mermaid
 flowchart LR
+    Adapter["Adaptor de browser"] -. implementează .-> UI
     Consumer["Teste consumatoare"] --> Config["Configurare"]
     Consumer --> Lifecycle["Ciclu de viață UI"]
     Lifecycle --> UI["Motor UI neutru"]
     Lifecycle --> Reports["Contracte de raportare"]
-    Adapter["Adaptor de browser"] -. implementează .-> UI
     Backend["Implementare opțională"] -. implementează .-> Reports
 ```
 

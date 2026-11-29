@@ -71,3 +71,18 @@ test('a real source label change requires new browser evidence', () => {
   for (const page of data.capture.pages.filter(page => page.name === name)) page.diagrams[0].labels[1].text = 'Adapter';
   assert.equal(reviewReadmeRendering(data).status, 'PASSED');
 });
+
+test('accepts the real one-pixel collapsed-border measurement without hiding overflow', () => {
+  const data = fixture();
+  data.capture.pages[0].tables[0].width = 573.9375;
+  data.capture.pages[0].tables[0].overflow = -1;
+  assert.equal(reviewReadmeRendering(data).status, 'PASSED');
+  data.capture.pages[0].tables[0].overflow = 2;
+  assert.ok(reviewReadmeRendering(data).findings.some(f => f.code === 'README-RENDER-TABLE'));
+});
+
+test('rejects an impossible negative table delta beyond border rounding', () => {
+  const data = fixture();
+  data.capture.pages[0].tables[0].overflow = -2;
+  assert.ok(reviewReadmeRendering(data).findings.some(f => f.code === 'README-RENDER-TABLE'));
+});

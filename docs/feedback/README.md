@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-O revizuire de lizibilitate acceptată este în curs.
+Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
 
 Revizuirea curentă: [diagrame compacte și lizibilitate verificată în browser](Documentation_And_Translation_Review.md#d-038).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| D-038 | Hărți compacte și randarea README-urilor | Ghiduri de module / guvernanța documentației | 79 | 93 | IN PROGRESS | [Revizuire](Documentation_And_Translation_Review.md#d-038) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

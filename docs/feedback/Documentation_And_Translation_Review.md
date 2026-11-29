@@ -237,7 +237,7 @@ prezentarea sa tehnologică au fost reverificate; conținutul lor rămâne stabi
 <a id="d-038"></a>
 ## D-038: Diagrame compacte și lizibilitate verificată în browser
 
-Stare: IN PROGRESS. Responsabil: ghidurile modulelor și guvernanța prezentării.
+Stare: VERIFIED în sfera sursei și a randării documentației. Responsabil: ghidurile modulelor și guvernanța prezentării.
 Prioritate 79 (impact 82 / expunere 79 / urgență 72).
 Calitate inițială 93 (corectitudine 96 / verificare 87 / claritate 95).
 
@@ -248,3 +248,56 @@ Calitate inițială 93 (corectitudine 96 / verificare 87 / claritate 95).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-readability-20261129.
 Închiderea cere capturi revizuite, controale negative/reparații reale și rezultate native pentru ambele ediții.
+
+Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
+
+Toate cele șapte module au harta deschisă în prezentarea generală, cu 4–8
+responsabilități și etichete scurte. Core distinge folosirea contractului de
+ciclul de viață și păstrează cauza inițială pe ramura eșecului de achiziție.
+Hărțile adaptoarelor explică selecția detaliată în legendă; sondarea API păstrează
+cinci noduri, decizia, expirarea bugetului și pauza limitată.
+
+Cele 28 de combinații modul/limbă/lățime sunt măsurate în Chromium real, la
+1000 și 1440. Toate cele nouă diagrame au fost inspectate vizual în ambele
+limbi. Eticheta minimă efectivă este aproximativ 13,6 px, față de 10,6 px
+inițial; pagina și tabelele deschise nu depășesc lățimea.
+
+Un traseu Core care intersecta zona adaptorului a trecut măsurătorile numerice;
+inspecția vizuală a corectat ordinea nodurilor fără schimbarea relațiilor. Patru
+vederi Core au fost refăcute, iar celelalte 24 sunt reutilizate numai după
+identitatea exactă a sursei și HTML-ului. Capturile originale rămân păstrate.
+
+Guvernanța adaugă 12 controale de sursă în testul existent și o componentă
+reutilizabilă cu 29 de teste. Respinge capturi lipsă, etichete care nu corespund
+sursei, text mic, tăieri și geometrie invalidă. O primă verificare prea strictă
+a respins diferența legitimă de -1 px produsă de bordurile colapsate; componenta
+are acum un control separat pentru această măsurătoare reală și pentru depășirea
+pozitivă. Observațiile nereușite și reparația sunt păstrate distinct.
+
+Selecția extinsă inițială trece câte 340 de cazuri în EN/RO; componenta reparată
+trece câte 29. După închiderea acestui feedback, selecția extinsă este rerulată
+pe sursa finală. Cele 55 de perechi, 585 de metode Java și 113 responsabili
+executabili rămân aliniate. Codul runtime, POM-urile și Atlasul sunt neschimbate.
+
+<details>
+<summary>Reevaluarea documentației — note 1–100</summary>
+
+Notele sunt judecăți de revizuire, nu procente de acoperire. Scorurile comparative
+J0/J1 din D-037 rămân legate de sursele capturate atunci; nu sunt verdicte noi
+de execuție.
+
+| Axă | Înainte | Acum |
+|---|---:|---:|
+| Orientarea README-ului principal | 97 | 97 |
+| Prezentarea tehnologiilor în README-ul principal | 98 | 98 |
+| Scopul și responsabilitățile modulelor | 97 | 97 |
+| Trasabilitatea tehnologiilor și scopurilor pe module | 98 | 98 |
+| Ghidarea consumatorului reutilizabil | 96 | 96 |
+| Sensul diagramelor și legende | 94 | 97 |
+| Concizie și detalii progresive | 96 | 97 |
+| Guvernanța executabilă a documentației | 97 | 98 |
+
+Limitele sursei și geometria nu certifică sensul sau fiecare renderer, font,
+ecran ori cerință de accesibilitate. Revizuirea umană rămâne parte din acceptanță.
+
+</details>
