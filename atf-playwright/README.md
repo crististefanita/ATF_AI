@@ -1,13 +1,20 @@
 # atf-playwright
 
-<a id="overview"></a>
-## Prezentare generală
-
 Adaptorul Playwright implementează contractele UI din Core cu Playwright. Consumatorii păstrează UIActions neutre și aleg acest furnizor înaintea pornirii ciclului de viață al browserului.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Sesiuni Playwright prin contractul UI neutru |
+| Limita integrării | Selectează furnizorul înainte ca Core să pornească sesiunea clasei |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Achiziție, eliberare și observații; fără pornirea browserului |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|

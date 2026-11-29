@@ -1,13 +1,20 @@
 # atf-api
 
-<a id="overview"></a>
-## Prezentare generală
-
 API oferă execuție HTTP reutilizabilă, reîncercări limitate, sondare și aserțiuni asupra răspunsurilor în `com.api`. Consumatorii dețin endpoint-urile și rezultatele de business așteptate; Core oferă configurarea partajată și raportarea neutră.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Observații HTTP, reîncercări limitate și aserțiuni ale răspunsului |
+| Limita integrării | Consumatorii furnizează endpoint-uri, autorizare și așteptări de business |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Responsabilități API/Core, ciclu de viață și contracte de consolă |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|

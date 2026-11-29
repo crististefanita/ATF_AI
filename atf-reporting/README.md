@@ -1,13 +1,20 @@
 # atf-reporting
 
-<a id="overview"></a>
-## Prezentare generală
-
 Reporting implementează contractul neutru ReportingBackend din Core și traduce evenimentele TestNG de ciclu de viață și pașii în HTML Extent. Deține sesiunile de raportare, atașamentele și publicarea; codul de test deține acceptanța.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | HTML Extent, atașamente și publicare agregată |
+| Limita integrării | Testele dețin acceptanța; backend-ul publică dovezile furnizate |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Contractele backend-ului, listener-ului, agregării și HTML-ului |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|

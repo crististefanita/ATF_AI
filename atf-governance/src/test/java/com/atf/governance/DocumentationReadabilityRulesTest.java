@@ -31,10 +31,16 @@ public class DocumentationReadabilityRulesTest {
                 + "B --> C[\"Engine\"]\nC --> D[\"Session\"]\n```\n";
         String legend = "\n<details>\n<summary>Legend: resource ownership</summary>\n\n"
                 + "Arrows show creation and calls; the engine closes its owned session.\n</details>\n";
-        String prefix = "# Module\n\n## Overview\n\nThe module supplies one reusable adapter.\n\n";
+        String prefix = "# Module\n\nThe module supplies one reusable adapter.\n\n"
+                + "<a id=\"overview\"></a>\n<a id=\"at-a-glance\"></a>\n## At a glance\n\n"
+                + "| Decision | Contract |\n|---|---|\n| Result | Neutral browser execution. |\n"
+                + "| Consumer boundary | The consumer owns business assertions. |\n"
+                + "| Verify | [Local suite](src/test/resources/suites/framework-local.xml) with local fixtures. |\n\n"
+                + "<a id=\"module-technologies\"></a>\n<details>\n<summary>Technologies</summary>\n\nPrivate declarations.\n</details>\n\n";
         String notes = "\n<a id=\"verification-packages\"></a>\n<details>\n<summary>Verification packages and private fixtures</summary>\n\nOwned test packages.\n</details>\n";
         String original = prefix + diagram + legend + notes;
         String location = "atf-playwright/README.md";
+        assertModuleOrientationControls(location, original);
         Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
         List<String> sparse = List.of("A[\"Consumer\"]", "A[\"Consumer\"] --> B[\"Provider\"]",
                 "A[\"Consumer\"] --> B[\"Provider\"]\nB --> C[\"Engine\"]");
@@ -53,6 +59,7 @@ public class DocumentationReadabilityRulesTest {
             assertFinding(findings, "DOC-MODULE-DIAGRAM", "DOC-MODULE-DIAGRAM");
             String report = GovernanceFiles.problems(findings);
             Assert.assertTrue(report.contains("Repair hint: Show the first map openly"));
+            Assert.assertTrue(report.contains("DocumentationReadabilityRulesTest"));
             Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering"));
         }
         for (String broken : List.of(prefix + "<details>\n<summary>Hidden map</summary>\n\n" + diagram + legend + "\n</details>\n",
@@ -77,8 +84,47 @@ public class DocumentationReadabilityRulesTest {
             List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
             assertFinding(findings, "DOC-PACKAGE-DISCLOSURE", "DOC-PACKAGE-DISCLOSURE");
             Assert.assertTrue(GovernanceFiles.problems(findings).contains("#verification-package-disclosures"));
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("DocumentationReadabilityRulesTest"));
         }
         Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
+    }
+
+    private static void assertModuleOrientationControls(String location, String original) {
+        String result = "| Result | Neutral browser execution. |";
+        for (String broken : List.of(original.replace("## At a glance", "## Overview"),
+                original.replace("## At a glance", MarkdownDocumentationRules.moduleOrientationLabels(true).heading),
+                original.replace("## At a glance", "## Details\n\n## At a glance"),
+                original.replace("<a id=\"at-a-glance\"></a>", ""),
+                original.replace("<a id=\"overview\"></a>", ""),
+                original.replace("The module supplies one reusable adapter.", ""),
+                original.replace("The module supplies one reusable adapter.", "<!-- The module supplies one reusable adapter. -->"),
+                original.replace("The module supplies one reusable adapter.", "```text\nThe module supplies one reusable adapter.\n```"),
+                original.replace(result, ""), original.replace(result, result + '\n' + result),
+                original.replace(result, result + "\n\n"),
+                original.replace(result, "| Decision | Contract |\n|---|---|\n" + result),
+                original.replace(result, "| Result | |"),
+                original.replace(result, "<details>\n<summary>Result</summary>\n" + result + "\n</details>"),
+                original.replace(result, "<!--\n" + result + "\n-->"),
+                original.replace(result, "```text\n" + result + "\n```"),
+                original.replace("framework-local.xml", "framework-browser.xml"),
+                original.replace("| Consumer boundary |", "| Detail |"),
+                original.replace("## At a glance", "<details>\n<summary>Hidden</summary>\n\n## At a glance") + "\n</details>\n")) {
+            Assert.assertNotEquals(broken, original, "The orientation control must mutate real input.");
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-MODULE-ORIENTATION", "DOC-MODULE-ORIENTATION");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Restore the concise introduction"));
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("DocumentationReadabilityRulesTest"));
+            Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty(),
+                    "Restoring real source must clear the finding.");
+        }
+        MarkdownDocumentationRules.ModuleOrientationLabels labels = MarkdownDocumentationRules.moduleOrientationLabels(true);
+        String romanian = original.replace("## At a glance", labels.heading)
+                .replace("| Decision | Contract |", labels.header).replace("| Result |", "| " + labels.keys.get(0) + " |")
+                .replace("| Consumer boundary |", "| " + labels.keys.get(1) + " |")
+                .replace("| Verify |", "| " + labels.keys.get(2) + " |");
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(romanian.split("\\n", -1))).isEmpty());
+        String decoys = "<!--\n## Details\n-->\n\n```text\n## Details\n```\n\n";
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of((decoys + original).split("\\n", -1))).isEmpty());
     }
 
     @Test

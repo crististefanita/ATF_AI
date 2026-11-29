@@ -580,6 +580,14 @@ limbi. Vezi [orientarea](../../README.md#at-a-glance) și
 <a id="module-technology-and-boundary-guides"></a>
 ## Tehnologiile și granițele din ghidurile modulelor
 
+Cerința DOC-MODULE-ORIENTATION-001: ghidul fiecărui modul Maven începe cu scopul
+concis și relația cu consumatorul, apoi Pe scurt ca prim H2 vizibil (At a glance
+în engleză). Păstrează țintele overview și at-a-glance. Un tabel compact cu două
+coloane Decizie/Contract numește rezultatul, limita integrării și selecția locală
+de verificare cu link, înaintea tabelului colapsabil de tehnologii. Prima hartă
+de responsabilități rămâne vizibilă, cu săgețile explicate în legenda închisă.
+Controalele sursei și randării completează revizia contractelor reale.
+
 Cerința DOC-MODULE-TECHNOLOGY-001: fiecare README de modul începe cu scopul și
 relația sa cu consumatorii. Un tabel tehnologic colapsat, cu trei coloane, urmează
 prezentării generale: tehnologie, rol concis și scop Maven exact. Include toate

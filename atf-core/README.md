@@ -1,13 +1,20 @@
 # atf-core
 
-<a id="overview"></a>
-## Prezentare generală
-
 Core oferă configurare, contracte UI independente de browser, ciclu de viață și interfețe neutre de raportare. Consumatorii aleg implementările de browser și raportare prin module separate.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Configurare neutră, ciclu de viață UI și contracte de raportare |
+| Limita integrării | Sesiunile de browser și publicarea HTML folosesc furnizori selectați separat |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Configurare, așteptări, ciclu de viață și pași |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|

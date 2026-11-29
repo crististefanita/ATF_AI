@@ -9,7 +9,7 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri acceptate pentru această revizie. D-044 păstrează criteriile, corecția și dovezile originale.
+Nu mai există TODO-uri acceptate. Criteriile verificate, corecțiile și dovezile originale rămân la responsabilii reviziilor.
 
 Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_Review.md#d-044); [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 

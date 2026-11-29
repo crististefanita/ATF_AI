@@ -1,16 +1,23 @@
 # atf-tests
 
-<a id="overview"></a>
-## Prezentare generală
-
 Acest modul deține helperele API/UI ale produsului și verificările existente ale
 aplicației. Testele de componentă ale bibliotecilor stau în bibliotecile lor;
 [guvernanța](../atf-governance/README.md) are proprietar separat. Verificările de
 integrare rămase compun ambii furnizori de browser.
 
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Suport de produs, verificări ale aplicației și integrarea furnizorilor |
+| Limita integrării | Componentele bibliotecilor rămân la responsabili; scenariile cer selecție explicită |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Componente de produs și integrarea furnizorilor |
+
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|
@@ -34,17 +41,18 @@ Coordonate: `com.ai:atf-tests:1.0.0`. [Părintele](../pom.xml) stabilește țint
 
 ```mermaid
 flowchart LR
-    Product["Helpere de produs"] --> Local["Componente aplicație"]
-    Product --> Journeys["Scenarii existente"]
-    Providers["Adaptoare de browser"] --> Integration["Integrarea furnizorilor"]
+    Local["Componente aplicație"] --> Product["Helpere de produs"]
+    Journeys["Scenarii existente"] --> Product
+    Integration["Integrarea furnizorilor"] --> Providers["Adaptoare de browser"]
 ```
 
 <details>
 <summary>Legendă: responsabilitate și limita execuției</summary>
 
-Săgețile arată colaboratorii observați de verificare. Componentele folosesc
-intrări locale; integrarea compară intenționat furnizorii. Scenariile existente
-ale aplicației cer mediul și identitățile proprii și rămân selecții explicite.
+Săgețile pleacă din verificări către colaboratorii folosiți. Componentele și
+scenariile aplicației folosesc helperele de produs; integrarea compune adaptoarele
+de browser. Intrările locale verifică componentele, iar scenariile aplicației
+cer mediul și identitățile proprii și rămân selecții explicite.
 
 </details>
 

@@ -1,13 +1,20 @@
 # atf-governance
 
-<a id="overview"></a>
-## Prezentare generală
-
 Guvernanța protejează granițele modulelor, disciplina surselor, selecția testelor și documentația. Regulile reutilizabile stau în main; verificările adnotate și controalele de respingere/reparare rulează din test.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Constatări cu regulă, indicație de corecție și reverificare |
+| Limita integrării | Inspecția sursei și fixture-urile controlate verifică contractele declarate |
+| Verificare | [Suita locală](src/test/resources/suites/framework-governance.xml): Arhitectură, documentație și controale de încălcare/corecție |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|

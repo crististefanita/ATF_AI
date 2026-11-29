@@ -1,13 +1,20 @@
 # atf-selenium
 
-<a id="overview"></a>
-## Prezentare generală
-
 Adaptorul Selenium implementează contractele UI din Core cu WebDriver și deține achiziția sesiunii Chrome. Consumatorii păstrează UIActions neutre și aleg acest furnizor înaintea pornirii ciclului de viață al browserului.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## Pe scurt
+
+| Decizie | Contract |
+|---|---|
+| Rezultat | Sesiuni Chrome prin contractul UI neutru |
+| Limita integrării | Core selectează furnizorul; adaptorul deține resursele WebDriver |
+| Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Componentele furnizorului, motorului și rețelei; fără pornirea browserului |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Tehnologii — roluri și scopuri Maven</summary>
+<summary><strong>Tehnologii — roluri și scopuri Maven</strong></summary>
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|
