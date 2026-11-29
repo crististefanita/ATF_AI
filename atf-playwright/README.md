@@ -127,11 +127,15 @@ Error and cleanup failures without browser launch. Normal close preserves its
 first failure while still closing later resources. Real process termination
 retains its separate native-browser proof boundary.
 
-## Verification packages
+<a id="verification-packages"></a>
+<details>
+<summary>Verification packages and private fixtures</summary>
 
 Provider contracts stay under com.ui.engine.playwright beside their implementation namespace. Their current package access is deliberate; test fixtures do not widen the public runtime API.
 
 See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
+</details>
 
 ## Verification
 

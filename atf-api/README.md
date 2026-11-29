@@ -167,11 +167,15 @@ The retry budget counts retries after the initial call. A zero budget still
 executes once. Expiry or transport completion is not a business assertion;
 response validators decide whether the observation meets the expected contract.
 
-## Verification packages
+<a id="verification-packages"></a>
+<details>
+<summary>Verification packages and private fixtures</summary>
 
 Existing local contracts live under com.api.contract, outside the production JAR. Product helpers and journeys stay in atf-tests. A foreign framework consumes the normal Core/API artifacts without the Core tests classifier.
 
 See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
+</details>
 
 ## Verification
 

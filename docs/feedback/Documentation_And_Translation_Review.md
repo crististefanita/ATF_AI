@@ -292,3 +292,18 @@ Source budgets and geometry do not certify meaning or every renderer, font,
 screen or accessibility requirement. Human review remains part of acceptance.
 
 </details>
+
+<a id="d-039"></a>
+## D-039: Capture identity and concise module guidance
+
+Status: IN PROGRESS. Owner: rendering governance and module guides.
+Priority 85 (impact 88 / exposure 85 / urgency 78).
+Baseline quality 93 (correctness 91 / verification 93 / clarity 95).
+
+- The reproduced negative case shows the old checker accepts unchanged measurements after a relationship changes when labels stay identical. Earlier evidence with an explicit identity ledger remains bound to its revisions; the reusable component needs stronger checks.
+- Bind measurements to Markdown/HTML bytes, the source actually loaded into the DOM and the renderer used. Reject historical formats without fresh evidence.
+- Include observed values and the cell/label position in diagnostics. Check CLI errors, real repairs and preservation of original observations.
+- Collapse repeated verification-package explanations while preserving anchors and ownership; inspect paired rendering and clear temporary outputs.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-render-contract-20261129.
+No Atlas/runtime changes, new E2E or emulators.

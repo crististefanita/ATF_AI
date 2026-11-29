@@ -137,11 +137,15 @@ and [provider discovery](src/test/java/com/reporting/spi/ReportingBackendLoaderT
 separate no provider, one provider and ambiguity before construction. The backend
 is selected during class initialization; classpath changes do not hot-replace it.
 
-## Verification packages
+<a id="verification-packages"></a>
+<details>
+<summary>Verification packages and private fixtures</summary>
 
 Neutral verification follows com.support, com.ui and com.reporting. The Core tests classifier retains private fixtures; no browser or Extent implementation moves into production.
 
 See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
+</details>
 
 ## Verification
 

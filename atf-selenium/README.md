@@ -126,11 +126,15 @@ injects the factory and driver collaborators without starting Chrome. Success
 still uses and closes the same owned driver. Real browser/driver compatibility
 retains its separate native acceptance boundary.
 
-## Verification packages
+<a id="verification-packages"></a>
+<details>
+<summary>Verification packages and private fixtures</summary>
 
 Provider, observation, network and internal-engine contracts all use com.ui.engine.selenium and its subpackages. They remain private tests; cross-provider parity stays in application integration.
 
 See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
+</details>
 
 ## Verification
 

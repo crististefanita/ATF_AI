@@ -566,3 +566,23 @@ arrow meaning; a size budget cannot justify invented relationships.
 
 See the [Core map](../../atf-core/README.md#module-boundary) and
 [verification strategy](../Testing.md).
+
+Requirement DOC-RENDER-IDENTITY-002: current acceptance requires schema 2 for inputs
+and capture. Bind each view to Markdown/HTML SHA-256, the source actually loaded
+into the DOM and pinned renderer identity; bind the capture to the exact inputs.
+Identical labels do not prove identical relationships or routing. Do not rewrite
+a historical result's metadata to present it as a fresh capture.
+
+Diagnostics identify the view, diagram, label or cell, with actual values and
+the repair owner. The CLI rejects malformed JSON, changed source/assets, ambiguous
+arguments and overwriting existing results. Numerical checks complement visual
+inspection and comparison of meaning with source.
+
+<a id="verification-package-disclosures"></a>
+## Collapsed verification-package details
+
+Requirement DOC-PACKAGE-DISCLOSURE-001: the six library/governance guides retain
+the verification-packages anchor immediately before a default-closed disclosure.
+Preserve its owner route and private-fixture boundary. Verification decisions
+and the application API/UI package map remain visible; disclosure does not hide
+prerequisites needed to choose a selection.

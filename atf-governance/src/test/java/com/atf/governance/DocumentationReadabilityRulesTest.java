@@ -32,7 +32,8 @@ public class DocumentationReadabilityRulesTest {
         String legend = "\n<details>\n<summary>Legend: resource ownership</summary>\n\n"
                 + "Arrows show creation and calls; the engine closes its owned session.\n</details>\n";
         String prefix = "# Module\n\n## Overview\n\nThe module supplies one reusable adapter.\n\n";
-        String original = prefix + diagram + legend;
+        String notes = "\n<a id=\"verification-packages\"></a>\n<details>\n<summary>Verification packages and private fixtures</summary>\n\nOwned test packages.\n</details>\n";
+        String original = prefix + diagram + legend + notes;
         String location = "atf-playwright/README.md";
         Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
         List<String> sparse = List.of("A[\"Consumer\"]", "A[\"Consumer\"] --> B[\"Provider\"]",
@@ -67,6 +68,17 @@ public class DocumentationReadabilityRulesTest {
                 List.of((original + "\n<!--\n" + diagram + "\n-->\n").split("\\n", -1))).isEmpty());
         Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty(),
                 "A real source repair must clear the module findings.");
+        for (String broken : List.of(original.replace(notes, ""), original + notes,
+                original.replace(notes, notes.replace("<details>", "<details open>")),
+                original.replace(notes, "<!--\n" + notes + "\n-->"),
+                original.replace(notes, "```text\n" + notes + "\n```\n"),
+                original.replace(notes, notes.replace("<details>", "An unrelated paragraph.\n\n<details>")))) {
+            Assert.assertNotEquals(broken, original);
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-PACKAGE-DISCLOSURE", "DOC-PACKAGE-DISCLOSURE");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("#verification-package-disclosures"));
+        }
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
     }
 
     @Test

@@ -58,11 +58,15 @@ of documented examples. Shared source-path helpers come from the test-scoped
 Core tests classifier. Neither dependency category becomes a runtime dependency
 of consumers of this rule JAR.
 
-## Verification packages
+<a id="verification-packages"></a>
+<details>
+<summary>Verification packages and private fixtures</summary>
 
 Rules and private controls use com.atf.governance. UI source-boundary checks live in its ui subgroup: they inspect architecture rather than own browser behavior. The same rule family governs every module test namespace.
 
 See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+
+</details>
 
 ## Execution
 
@@ -89,7 +93,7 @@ Preserve original outcomes, verify the repair and keep its proof boundary explic
 
 The [review component](tools/readme-rendering.mjs) compares local captures with
 source labels and checks effective text size, clipping, tables and the paired
-desktop-width matrix. Node.js runs these optional verification tools; it is not
+desktop-width matrix. Node.js 18+ runs these optional verification tools; it is not
 a Maven runtime dependency of the rule library.
 
 <details>
@@ -99,9 +103,19 @@ a Maven runtime dependency of the rule library.
 node --test atf-governance/tools/readme-rendering.test.mjs
 ```
 
-The CLI checks the identity of Markdown and HTML files retained beside inputs.json.
-Supply --inputs, --capture and --out for a new result; preserve original failed
-observations. Captures and semantic review remain in the external feedback dossier,
-with the [policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+Acceptance uses schema 2. A capture retains manifest and renderer identity and,
+for each view, Markdown/HTML digests and the source loaded into the DOM. A changed
+relationship requires fresh capture even when the labels remain identical.
+
+| Evidence | Comparison | On mismatch |
+|---|---|---|
+| Markdown / HTML | Reviewed files, capture and loaded DOM source | Rebuild reader and recapture |
+| Renderer | Pinned assets actually used by capture | Reload the exact versions |
+| Geometry | Identified label/cell and measured value | Repair content and inspect visually |
+
+The CLI verifies files retained beside inputs.json. Supply --inputs, --capture
+and a new --out; failures include observed values, meaning, repair guidance and
+an owner. Existing results are never overwritten. Historical captures remain
+bound to their revisions, with the [policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>
