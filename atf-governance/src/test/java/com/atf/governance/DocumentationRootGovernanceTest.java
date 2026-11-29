@@ -177,7 +177,10 @@ public class DocumentationRootGovernanceTest {
             for (String broken : List.of(original.replace(block, ""),
                     block + '\n' + original.replace(block, ""),
                     original.replace(block, "") + '\n' + block,
+                    original.replace(block, "<details>\n<summary>Outer</summary>\n\n" + block + "\n</details>"),
                     original.replace(block, block.replaceAll("<summary>.*?</summary>", "<summary>Dependencies</summary>")),
+                    original.replace(block, block.replaceAll("(<summary>.*?</summary>)", "\n")
+                            .replace("</details>", block.lines().filter(line -> line.startsWith("<summary>")).findFirst().orElseThrow() + "\n</details>")),
                     original.replace(block, block.replace("<strong>", "").replace("</strong>", "")),
                     original.replace(block, block.replace("<details>", "<details open>")),
                     original.replace(block, block.replace("|---|---|---|", "")),
@@ -239,6 +242,7 @@ public class DocumentationRootGovernanceTest {
         for (String broken : List.of(original.replace(heading, "## Project details"),
                 original.replace(heading, otherHeading), original.replace(heading, "## Details\n\n" + heading),
                 original.replace("<a id=\"at-a-glance\"></a>", ""), original.replace(purpose, ""),
+                original.replace(purpose, "<details>\n<summary>Purpose</summary>\n\n" + purpose + "\n</details>"),
                 original.replace(block, "<details>\n<summary>Modules</summary>\n\n" + block + "\n</details>\n"),
                 original.replace(block, "```markdown\n" + block + "\n```\n"),
                 original.replace(block, "<!--\n" + block + "\n-->\n"),

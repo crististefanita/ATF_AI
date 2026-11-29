@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-D-044 checks root README orientation and technologies. Closed criteria retain their original evidence.
+No accepted TODO remains for this review. D-044 retains its criteria, correction and original evidence.
 
-Verified review: [edition parity and repair criteria](Documentation_Edition_Parity.md).
+Verified reviews: [orientation and technologies](Documentation_And_Translation_Review.md#d-044); [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-044 | Source-grounded orientation and technologies | Root README / governance | 77 | 87 | IN PROGRESS | [Criteria](Documentation_And_Translation_Review.md#d-044) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.

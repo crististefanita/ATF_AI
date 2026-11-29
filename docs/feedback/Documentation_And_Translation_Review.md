@@ -405,7 +405,7 @@ records fresh complete qualification separately.
 <a id="d-044"></a>
 ## D-044: root orientation and source-grounded technologies
 
-Status: IN PROGRESS.
+Status: VERIFIED.
 Owner: root README and documentation governance.
 Priority 77 (impact 80 / exposure 75 / urgency 70).
 Baseline quality 87 (correctness 94 / verification 86 / clarity 79).
@@ -426,3 +426,20 @@ No E2E is added, no Atlas is regenerated and no emulator is used.
 Structural governance does not automatically certify every role description.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/readme-orientation-20261129`.
+
+Verified correction: the two sections follow the atf-j0 structure without copying
+its technologies or architecture. The first 344-case selection in each edition
+rejects the missing English alias on the new translated feedback record. It is
+repaired without weakening the rule; the other 343 cases pass.
+Additional enclosing-disclosure and summary-position controls pass through
+direct invocation of the existing method, separate from Maven results.
+The final committed pair repeats the gate before synchronization; its original
+outcome and the visual inspection limits remain in the dossier.
+
+Four Chromium views, both languages at 1000 and 1440, preserve source identity
+and closed/expanded states. Tables contain seven modules and 13 technologies,
+without page or cell overflow. Inspection uses a local Markdown host and does
+not claim exact equivalence to GitHub styling.
+
+Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
+The score assesses this orientation and its governance, not product acceptance.
