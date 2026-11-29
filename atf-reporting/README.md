@@ -25,9 +25,12 @@ Coordonate: `com.ai:atf-reporting:1.0.0`. [Părintele](../pom.xml) stabilește �
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
 ```mermaid
 flowchart LR
-    Events["Evenimente TestNG"] --> Backend["Backend raportare"]
+    Events["Evenimente TestNG"] --> Backend["Backend de raportare"]
     Steps["Pași Core"] --> Backend
     Backend --> Extent["HTML Extent"]
 ```
@@ -38,6 +41,7 @@ flowchart LR
 Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implementarea Extent. Modulul deține publicarea, sesiunile, atașamentele și finalizarea. Acceptanța agregată produce un cititor Extent separat din cazurile executate.
 
 </details>
+
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare

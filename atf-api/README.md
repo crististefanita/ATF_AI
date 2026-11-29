@@ -25,11 +25,14 @@ Coordonate: `com.ai:atf-api:1.0.0`. [Părintele](../pom.xml) stabilește ținta 
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
 ```mermaid
 flowchart LR
-    Consumer["Verificări API ale consumatorului"] --> API["atf-api"]
+    Consumer["Verificări API"] --> API["atf-api"]
     API --> HTTP["REST Assured"]
-    API --> Core["Configurare Core și raportare neutră"]
+    API --> Core["Contracte Core"]
 ```
 
 <details>
@@ -40,6 +43,7 @@ contractele răspunsurilor; Core oferă configurarea și raportarea neutră. Ada
 de browser și Extent sunt opțiuni independente. Endpoint-urile și datele de produs aparțin consumatorului.
 
 </details>
+
 
 <a id="ownership"></a>
 ## Responsabilități
@@ -115,14 +119,12 @@ Somnul folosește bugetul monoton rămas; nu prelungește așteptarea cu interva
 
 ```mermaid
 flowchart LR
-    Settings["Setări actuale"] --> Admit["Validează intrările"]
-    Admit --> Observe["Callback al consumatorului"]
-    Observe --> Decide{"Corespunde?"}
-    Decide -->|da| Result["Returnează observația"]
-    Decide -->|nu| Budget{"Timp rămas?"}
+    Admit["Validează intrările"] --> Observe["Observă răspunsul"]
+    Observe --> Match{"Potrivire?"}
+    Match -->|da| Result["Întoarce observația"]
+    Match -->|nu| Budget{"Buget rămas?"}
     Budget -->|nu| Result
-    Budget -->|da| Pause["Somn limitat"]
-    Pause --> Observe
+    Budget -->|pauză limitată| Observe
 ```
 
 <details>

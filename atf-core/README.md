@@ -25,22 +25,26 @@ Coordonate: `com.ai:atf-core:1.0.0`. [Părintele](../pom.xml) stabilește ținta
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
 ```mermaid
 flowchart LR
     Consumer["Teste consumatoare"] --> Config["Configurare"]
-    Consumer --> UI["Contracte UI neutre"]
-    UI --> Lifecycle["Ciclu de viață UI"]
+    Consumer --> Lifecycle["Ciclu de viață UI"]
+    Lifecycle --> UI["Motor UI neutru"]
     Lifecycle --> Reports["Contracte de raportare"]
-    Adapter["Adaptor de browser"] -. implements .-> UI
-    Backend["Implementare opțională"] -. implements .-> Reports
+    Adapter["Adaptor de browser"] -. implementează .-> UI
+    Backend["Implementare opțională"] -. implementează .-> Reports
 ```
 
 <details>
 <summary>Legendă: compoziție și granița dependențelor</summary>
 
-Săgețile continue arată compoziția consumatorului și utilizarea ciclului de viață. Săgețile punctate arată implementări externe ale contractelor Core; Core nu depinde de niciuna. Execuția API aparține [atf-api](../atf-api/README.md).
+Săgețile continue arată configurarea și ciclul de viață care folosește motorul UI neutru și evenimentele de raportare. Săgețile punctate arată implementări externe ale contractelor Core; Core nu depinde de niciuna. Execuția API aparține [atf-api](../atf-api/README.md).
 
 </details>
+
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
@@ -104,21 +108,17 @@ Limita pentru booleeni acoperă headless, detaliile consolei, metadatele runtime
 
 ```mermaid
 flowchart LR
-    Config["Validați opțiunile"] --> Acquire["Dobândiți sesiunea"]
-    Acquire --> Ready["Folosiți sesiunea"]
-    Acquire -->|eșec| Rollback["Eliberați părțile dobândite"]
-    Ready --> Close["Închideți și curățați"]
-    Rollback --> Cause["Păstrați cauza originală"]
-    Close --> Cause
+    Config["Validează opțiunile"] --> Acquire["Deschide sesiunea"]
+    Acquire --> Ready["Folosește sesiunea"]
+    Acquire -->|eșec| Rollback["Eliberează resursele"]
+    Ready --> Close["Închide și curăță"]
+    Rollback --> Cause["Cauza inițială"]
 ```
 
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile descriu responsabilitatea lifecycle-ului. Validarea precede alocarea.
-Rollback-ul eliberează numai resursele achiziționate; închiderea la nivel de clasă
-curăță starea interacțiunilor chiar dacă motorul aruncă o excepție. Excepția
-originală rămâne primară, iar eșecurile distincte de curățare rămân dovezi suprimate.
+Validarea precedă alocarea. Ramura de eșec eliberează numai resursele dobândite și păstrează cauza inițială, cu eșecurile distincte de curățare suprimate. Închiderea normală eliberează sesiunea și curăță starea interacțiunilor chiar dacă motorul aruncă o excepție.
 
 </details>
 

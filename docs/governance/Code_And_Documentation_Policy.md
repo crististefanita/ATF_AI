@@ -582,3 +582,25 @@ confunda dependențele tranzitive, gestionate sau din profiluri inactive cu decl
 Vezi [ghidul API](../../atf-api/README.md#module-technologies),
 [proprietarii testelor](../Module_Test_Ownership.md) și
 [diagnosticele cu indicii](Failure_Diagnostics.md).
+
+<a id="module-diagram-rendering"></a>
+## Diagramele modulelor și verificarea randării
+
+Cerința DOC-MODULE-DIAGRAM-001: harta principală rămâne deschisă în prezentarea
+generală, înaintea detaliilor despre responsabili și configurare. Fiecare diagramă
+de modul folosește 4–8 responsabilități etichetate explicit; eticheta are cel mult
+două linii ne-goale, fiecare de maximum 24 de caractere. Contractele și relațiile
+din cod decid sensul săgeților; limita de dimensiune nu justifică relații inventate.
+
+- Folosește flux orizontal și legendă colapsată imediat după diagramă. Mută
+  inventarul claselor în tabelul responsabililor, fără să dublezi harta.
+- Verifică ambele ediții în Chromium desktop real la 1000 și 1440, cu detaliile
+  închise și deschise. La aceste dimensiuni, urmărește etichete de minimum 13 px,
+  fără tăieri sau depășire orizontală a paginii și tabelelor.
+- Păstrează sursa exactă, versiunile rendererului, capturile și geometria măsurată.
+  Verifică separat că un defect introdus controlat este detectat și repararea trece.
+- Limitele sursei și măsurătorile de browser completează revizuirea umană; nu
+  certifică sensul fiecărei fraze sau orice renderer, font ori ecran.
+
+Vezi [harta Core](../../atf-core/README.md#module-boundary) și
+[strategia de verificare](../Testing.md).

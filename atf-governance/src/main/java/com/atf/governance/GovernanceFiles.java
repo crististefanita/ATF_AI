@@ -406,6 +406,10 @@ final class GovernanceFiles {
                 "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
                 "Keep one closed three-column technology disclosure after the introduction. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
                 "README.md#technology-stack", documentation);
+        help(result, "DOC-MODULE-DIAGRAM DOC-MODULE-OVERVIEW",
+                "A module responsibility map is hidden, too late, too sparse or too dense to orient the reader.",
+                "Show the first map openly under Overview, before detailed owner sections. Use 4–8 explicitly labelled responsibilities, each with at most two nonempty lines of 24 characters. Keep the flow horizontal and explain arrows and exact classes in the adjacent closed legend. Preserve source meaning; inspect EN/RO at 1000 and 1440 desktop widths, including expanded tables and effective label size. Source budgets do not prove rendered geometry or semantic truth.",
+                policy + "#module-diagram-rendering", documentation);
         help(result, "DOC-MODULE-TECHNOLOGY",
                 "A module guide misstates or hides its direct technologies, verification dependencies or Maven scopes.",
                 "Restore one closed three-column disclosure after the module overview. Compare every active direct POM declaration, including the Core tests classifier, with its named role and exact scope; managed, inactive and transitive declarations do not qualify. Correct the actual module/POM route, keep precise versions in Maven and rerun the real negative and repaired fixture in both editions. Review role meaning separately.",

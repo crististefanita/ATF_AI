@@ -233,3 +233,18 @@ Scorul diagramelor păstrează explicit această limită. README-ul principal ș
 prezentarea sa tehnologică au fost reverificate; conținutul lor rămâne stabil.
 
 </details>
+
+<a id="d-038"></a>
+## D-038: Diagrame compacte și lizibilitate verificată în browser
+
+Stare: IN PROGRESS. Responsabil: ghidurile modulelor și guvernanța prezentării.
+Prioritate 79 (impact 82 / expunere 79 / urgență 72).
+Calitate inițială 93 (corectitudine 96 / verificare 87 / claritate 95).
+
+- Verifică fiecare README de modul în Chromium real la lățimi desktop de 1440 și 1000, cu detaliile închise și deschise.
+- Corectează sensul săgeților din Core și arată harta modulului înaintea explicațiilor detaliate; păstrează responsabilitățile și limitele sursei.
+- Scurtează diagramele fără a pierde deciziile și cazurile negative; guvernează dimensiunea hărții și etichetele cu indicii concrete.
+- Compară EN/RO și verifică geometria randată, tabelele și exemplele existente. Fără schimbări Atlas, E2E noi sau emulatoare.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-readability-20261129.
+Închiderea cere capturi revizuite, controale negative/reparații reale și rezultate native pentru ambele ediții.

@@ -25,11 +25,14 @@ Coordonate: `com.ai:atf-governance:1.0.0`. [Părintele](../pom.xml) stabilește 
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
 ```mermaid
 flowchart LR
-    Source["Toate rădăcinile de surse proprii"] --> Rules["Reguli și limite explicite"]
-    Rules --> Finding["Constatare observată și indiciu de reparare"]
-    Cases["Controale negative deținute"] --> Rules
+    Source["Surse proprii"] --> Rules["Reguli și granițe"]
+    Rules --> Finding["Constatare + indiciu"]
+    Cases["Controale negative"] --> Rules
 ```
 
 <details>
@@ -40,6 +43,7 @@ observată, proprietarul și reverificarea. Testele păstrează încălcarea și
 reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 
 </details>
+
 
 <a id="ownership"></a>
 ## Responsabilități
@@ -84,3 +88,25 @@ Folosește [politica](../docs/governance/Code_And_Documentation_Policy.md),
 [responsabilitatea modulelor](../docs/Module_Test_Ownership.md) și
 [fluxul de diagnostic](../docs/governance/Failure_Diagnostics.md) pentru a inspecta
 un eșec. Păstrează rezultatele originale, verifică repararea și explică limita dovezii.
+
+<a id="rendered-documentation-review"></a>
+## Verificarea documentației randate
+
+[Componenta de verificare](tools/readme-rendering.mjs) compară capturile locale
+cu etichetele sursei și verifică dimensiunea textului, tăierile, tabelele și
+matricea EN/RO de lățimi desktop. Node.js execută aceste unelte opționale de
+verificare; nu este o dependență Maven de execuție a bibliotecii de reguli.
+
+<details>
+<summary>Rulează controalele componentei de randare</summary>
+
+```powershell
+node --test atf-governance/tools/readme-rendering.test.mjs
+```
+
+CLI-ul verifică identitatea fișierelor Markdown și HTML păstrate lângă inputs.json.
+Folosește --inputs, --capture și --out pentru un rezultat nou; nu suprascrie
+observațiile inițiale. Capturile și revizuirea sensului rămân în dosarul extern
+de feedback, cu limitele din [politică](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+
+</details>

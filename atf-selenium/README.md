@@ -23,6 +23,24 @@ Coordonate: `com.ai:atf-selenium:1.0.0`. [Părintele](../pom.xml) stabilește ț
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
+```mermaid
+flowchart LR
+    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor Selenium"]
+    Provider --> Engine["Motor Selenium"]
+    Actions["UIActions neutre"] --> Engine
+    Engine --> Session["Sesiune Chrome"]
+```
+
+<details>
+<summary>Legendă: selecție și responsabilitatea sesiunii</summary>
+
+Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire. Furnizorul creează motorul Selenium, iar UIActions îl folosește prin contractul neutru. Motorul deține sesiunea; tipurile SDK rămân în adaptor.
+
+</details>
+
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
@@ -36,25 +54,6 @@ creează [motorul](src/main/java/com/ui/engine/selenium/SeleniumEngine.java);
 [sesiunea de browser](src/main/java/com/ui/engine/selenium/SeleniumBrowserSession.java)
 deleagă crearea ChromeDriver către fabrica de drivere a adaptorului.
 
-```mermaid
-flowchart LR
-    Lifecycle["Ciclu de viață UI Core"] --> Factory["UIEngineFactory"]
-    Factory -. ServiceLoader .-> Provider["SeleniumProvider"]
-    Provider --> Engine["SeleniumEngine"]
-    Actions["UIActions"] --> Engine
-    Engine --> Session["Sesiune Chrome"]
-```
-
-<details>
-<summary>Legendă: relații și limita dovezii</summary>
-
-Nodul ciclului de viață reprezintă BaseTestUI/DriverManager; sesiunea Chrome aparține
-SeleniumBrowserSession și fabricii sale de drivere. Săgețile continue arată crearea
-sau delegarea; cea punctată arată descoperirea furnizorului. Consumatorii folosesc
-UIEngine/UIActions din Core și aleg `ui.engine=selenium`.
-WebDriver și celelalte tipuri ale SDK-ului Selenium rămân în acest adaptor.
-
-</details>
 
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație

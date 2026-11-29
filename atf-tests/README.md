@@ -29,11 +29,14 @@ Coordonate: `com.ai:atf-tests:1.0.0`. [Părintele](../pom.xml) stabilește țint
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
 ```mermaid
 flowchart LR
-    Product["Helpere de produs în main"] --> Local["Verificări ale componentelor aplicației"]
-    Product --> Journeys["Scenarii existente opționale"]
-    Providers["Ambele adaptoare browser"] --> Integration["Contracte între furnizori"]
+    Product["Helpere de produs"] --> Local["Componente aplicație"]
+    Product --> Journeys["Scenarii existente"]
+    Providers["Adaptoare de browser"] --> Integration["Integrarea furnizorilor"]
 ```
 
 <details>
@@ -44,6 +47,7 @@ intrări locale; integrarea compară intenționat furnizorii. Scenariile existen
 ale aplicației cer mediul și identitățile proprii și rămân selecții explicite.
 
 </details>
+
 
 <a id="ownership"></a>
 ## Responsabilități

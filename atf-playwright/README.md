@@ -22,6 +22,24 @@ Coordonate: `com.ai:atf-playwright:1.0.0`. [Părintele](../pom.xml) stabilește 
 
 </details>
 
+<a id="module-boundary"></a>
+### Granița modulului
+
+```mermaid
+flowchart LR
+    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor Playwright"]
+    Provider --> Engine["Motor Playwright"]
+    Actions["UIActions neutre"] --> Engine
+    Engine --> Session["Sesiune de browser"]
+```
+
+<details>
+<summary>Legendă: selecție și responsabilitatea sesiunii</summary>
+
+Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire. Furnizorul creează motorul Playwright, iar UIActions îl folosește prin contractul neutru. Motorul deține sesiunea; tipurile SDK rămân în adaptor.
+
+</details>
+
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
@@ -35,24 +53,6 @@ creează [motorul](src/main/java/com/ui/engine/playwright/PlaywrightEngine.java)
 [sesiunea de browser](src/main/java/com/ui/engine/playwright/PlaywrightBrowserSession.java)
 gestionează crearea și închiderea browserului, contextului și paginii Playwright.
 
-```mermaid
-flowchart LR
-    Lifecycle["Ciclu de viață UI Core"] --> Factory["UIEngineFactory"]
-    Factory -. ServiceLoader .-> Provider["PlaywrightProvider"]
-    Provider --> Engine["PlaywrightEngine"]
-    Actions["UIActions"] --> Engine
-    Engine --> Session["Sesiune browser și pagină"]
-```
-
-<details>
-<summary>Legendă: relații și limita dovezii</summary>
-
-Nodul ciclului de viață reprezintă BaseTestUI/DriverManager. Săgețile continue arată
-crearea sau delegarea; săgeata punctată arată descoperirea furnizorului. Consumatorii
-folosesc UIEngine/UIActions din Core și aleg `ui.engine=playwright`.
-Tipurile SDK-ului Playwright rămân în acest adaptor.
-
-</details>
 
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație
