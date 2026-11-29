@@ -397,5 +397,10 @@ Nu se regenerează Atlas sau rapoarte, nu se adaugă E2E și nu se folosesc emul
 Verificările Java existente se rulează pe commiturile finale; rezultatele lor
 originale sunt păstrate în dosarul reviziei, separat de rezultatele produsului.
 
+Prima selecție de 112 cazuri pe ediție a respins două unități de lectură dense.
+Repararea separă responsabilitatea căilor de sfera publicației, iar citirea
+dovezilor de limitele distribuirii. Eșecurile originale rămân alături de rularea
+corectată; succesul randării nu a stabilit singur respectarea regulilor de proză.
+
 Dovezi: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Notele privesc ghidul și verificarea sa, nu acoperirea sau acceptanța produsului.

@@ -39,6 +39,7 @@ Niciuna dintre aceste operații nu execută teste sau schimbă un FAIL în PASS.
 Prima locație este relativă la directorul de lucru al producătorului; locațiile
 `current` sunt relative la acest ghid. Deschide `current/index.html` pentru
 navigare și `current/README.md` pentru selecții, rezultate, revizii și limite.
+
 Acești cititori generați există numai într-o publicație populată, nu într-o
 copie curată a sursei. „Curent” înseamnă selectat pentru cititori, nu executat pe HEAD.
 
@@ -70,7 +71,9 @@ dețin acest comportament. Căile relative sunt rezolvate de procesul producăto
 | Sunt dovezile corelate? | Auditul și inventarul publicației | Coerența și amprentele nu certifică exhaustiv pixelii sau aserțiunile |
 
 Păstrează separat PASS, FAIL și SKIP. Capturile încorporate și resursele relative
-rămân împreună cu raportul. Unele rapoarte Extent păstrate folosesc resurse CDN;
+rămân împreună cu raportul.
+
+Unele rapoarte Extent păstrate folosesc resurse CDN;
 prezența unui singur HTML nu garantează funcționarea offline. Citește limitele și
 observațiile de partajare din `current/README.md` înainte de distribuire.
 
