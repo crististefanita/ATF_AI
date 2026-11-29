@@ -3,9 +3,44 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Core oferă configurare, contracte și ciclu de viață UI, precum și raportare neutră, fără dependențe SDK REST Assured, Selenium, Playwright sau Extent. Coordonatele sunt
-`com.ai:atf-core:1.0.0`; compilarea Java 11 este moștenită de la
-[atf-parent](../pom.xml).
+Core oferă configurare, contracte UI independente de browser, ciclu de viață și interfețe neutre de raportare. Consumatorii aleg implementările de browser și raportare prin module separate.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| TestNG | Hook-uri de ciclu de viață și contracte de test | `compile` |
+| SnakeYAML Engine | Citirea metadatelor structurate ale contractelor | `compile` |
+| Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
+| SLF4J API | Fațadă neutră de jurnalizare | `compile` |
+| SLF4J Simple | Implementarea implicită de jurnalizare la execuție | `runtime` |
+| Apache Commons Lang | Utilitare partajate pentru șiruri | `compile` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-core:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
+
+```mermaid
+flowchart LR
+    Consumer["Teste consumatoare"] --> Config["Configurare"]
+    Consumer --> UI["Contracte UI neutre"]
+    UI --> Lifecycle["Ciclu de viață UI"]
+    Lifecycle --> Reports["Contracte de raportare"]
+    Adapter["Adaptor de browser"] -. implements .-> UI
+    Backend["Implementare opțională"] -. implements .-> Reports
+```
+
+<details>
+<summary>Legendă: compoziție și granița dependențelor</summary>
+
+Săgețile continue arată compoziția consumatorului și utilizarea ciclului de viață. Săgețile punctate arată implementări externe ale contractelor Core; Core nu depinde de niciuna. Execuția API aparține [atf-api](../atf-api/README.md).
+
+</details>
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
@@ -16,7 +51,6 @@ Core oferă configurare, contracte și ciclu de viață UI, precum și raportare
 | Contracte UI | [UIEngine](src/main/java/com/ui/engine/UIEngine.java), capabilități, locatori și valori de cerere/răspuns |
 | Compoziție UI | [UiEngineProvider](src/main/java/com/ui/engine/UiEngineProvider.java), registru și fabrică |
 | Ciclu de viață UI | [BaseTestUI](src/main/java/com/ui/runtime/BaseTestUI.java), sesiune și metadate de execuție |
-| Bibliotecă API | [BaseTestAPI](../atf-api/src/main/java/com/api/BaseTestAPI.java), deținut de atf-api: execuție HTTP, reîncercări, interogare repetată și validare |
 | Contracte de raportare | [ReportLogger](src/main/java/com/reporting/ReportLogger.java), TestStatus și [SPI ReportingBackend](src/main/java/com/reporting/spi/ReportingBackend.java) |
 | Pași | [StepLogger](src/main/java/com/reporting/StepLogger.java), domenii de pas, ieșire în consolă și delegare neutră către rapoarte |
 

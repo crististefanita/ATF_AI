@@ -268,6 +268,124 @@ final class MarkdownDocumentationRules {
         return findings;
     }
 
+    static List<String> validateModuleTechnologies(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Map<String, String> labels = Map.ofEntries(
+                Map.entry("com.ai:atf-core", "Core"), Map.entry("com.ai:atf-api", "API"),
+                Map.entry("com.ai:atf-playwright", "Playwright adapter"),
+                Map.entry("com.ai:atf-selenium", "Selenium adapter"),
+                Map.entry("com.ai:atf-reporting", "Reporting backend"),
+                Map.entry("org.testng:testng", "TestNG"), Map.entry("org.snakeyaml:snakeyaml-engine", "SnakeYAML Engine"),
+                Map.entry("org.projectlombok:lombok", "Lombok"), Map.entry("org.slf4j:slf4j-api", "SLF4J API"),
+                Map.entry("org.slf4j:slf4j-simple", "SLF4J Simple"),
+                Map.entry("org.apache.commons:commons-lang3", "Apache Commons Lang"),
+                Map.entry("org.mockito:mockito-core", "Mockito"), Map.entry("io.rest-assured:rest-assured", "REST Assured"),
+                Map.entry("io.rest-assured:json-schema-validator", "JSON Schema validator"),
+                Map.entry("com.google.code.gson:gson", "Gson"), Map.entry("com.microsoft.playwright:playwright", "Playwright"),
+                Map.entry("org.seleniumhq.selenium:selenium-java", "Selenium Java"),
+                Map.entry("com.aventstack:extentreports", "ExtentReports"));
+        for (String module : GovernanceFiles.MODULES) {
+            Path file = root.resolve(module + "/README.md"), pom = root.resolve(module + "/pom.xml");
+            String location = module + "/README.md:1 DOC-MODULE-TECHNOLOGY ";
+            if (!Files.isRegularFile(file) || !Files.isRegularFile(pom)) {
+                findings.add(location + "retain the module guide and its direct declaration owner");
+                continue;
+            }
+            Map<String, String> expected = new LinkedHashMap<>();
+            for (org.w3c.dom.Element dependency : GovernanceFiles.children(
+                    GovernanceFiles.child(GovernanceFiles.pom(pom), "dependencies"), "dependency")) {
+                String key = GovernanceFiles.text(dependency, "groupId", "") + ':'
+                        + GovernanceFiles.text(dependency, "artifactId", "");
+                String classifier = GovernanceFiles.text(dependency, "classifier", "");
+                String type = GovernanceFiles.text(dependency, "type", "jar");
+                String label = labels.get(key);
+                if (key.equals("com.ai:atf-core") && classifier.equals("tests") && type.equals("test-jar")) {
+                    label = "Core fixtures";
+                } else if (!classifier.isEmpty() || !type.equals("jar")) {
+                    label = null;
+                }
+                if (label == null) {
+                    findings.add(location + "review the technology catalogue for active declaration " + key
+                            + " classifier=" + classifier + " type=" + type);
+                } else if (expected.putIfAbsent(label, GovernanceFiles.text(dependency, "scope", "compile")) != null) {
+                    findings.add(location + "duplicate active declaration for " + label);
+                }
+            }
+            String raw = Files.readString(file);
+            Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(raw);
+            StringBuffer masked = new StringBuffer();
+            while (comments.find()) comments.appendReplacement(masked,
+                    Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
+            comments.appendTail(masked);
+            List<String> lines = withoutFences(List.of(masked.toString().split("\\R", -1)), root, file,
+                    new ArrayList<>(), new HashSet<>());
+            List<Integer> anchors = new ArrayList<>();
+            for (int index = 0; index < lines.size(); index++) {
+                if (lines.get(index).strip().equals("<a id=\"module-technologies\"></a>")) anchors.add(index);
+            }
+            if (anchors.size() != 1) {
+                findings.add(location + "retain exactly one real module-technologies disclosure");
+                continue;
+            }
+            int anchor = anchors.get(0), opening = anchor + 1, closing = opening + 1;
+            while (opening < lines.size() && lines.get(opening).isBlank()) opening++;
+            closing = opening + 1;
+            while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
+            long headings = lines.subList(0, anchor).stream().filter(line -> line.startsWith("## ")).count();
+            if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>") || closing >= lines.size()
+                    || headings != 1 || !lines.subList(0, anchor).stream()
+                    .anyMatch(line -> !line.isBlank() && !line.startsWith("#") && !line.startsWith("<"))) {
+                findings.add(location + "place one closed technology disclosure after the module overview and before detailed sections");
+                continue;
+            }
+            Map<String, String> observed = new LinkedHashMap<>();
+            int headers = 0;
+            boolean owner = false;
+            for (int index = opening + 1; index < closing; index++) {
+                String line = lines.get(index).strip();
+                owner |= line.contains("](pom.xml)");
+                if (line.startsWith("<details")) findings.add(location + "keep the technology disclosure unnested");
+                if (!isTableRow(line) || isTableSeparator(line)) continue;
+                List<String> cells = tableCells(line).stream().map(String::strip).collect(Collectors.toList());
+                if (cells.size() != 3 || cells.stream().anyMatch(String::isBlank)) {
+                    findings.add(location + "use three nonempty technology, role and Maven scope cells");
+                    continue;
+                }
+                String label = cells.get(0).replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1");
+                if (Set.of("Technology", "Tehnologie").contains(label)) {
+                    headers++;
+                    if (index + 1 >= closing || !isTableSeparator(lines.get(index + 1))
+                            || tableCells(lines.get(index + 1)).size() != 3)
+                        findings.add(location + "retain the three-column Markdown table separator");
+                    continue;
+                }
+                if (!cells.get(2).matches("`(?:compile|runtime|provided|test)`"))
+                    findings.add(location + label + " needs one explicit Maven scope");
+                if (observed.putIfAbsent(label, cells.get(2).replace("`", "")) != null)
+                    findings.add(location + "duplicate technology " + label);
+                if (Set.of("Core", "API", "Playwright adapter", "Selenium adapter", "Reporting backend").contains(label)) {
+                    String artifact = labels.entrySet().stream().filter(entry -> entry.getValue().equals(label))
+                            .map(Map.Entry::getKey).findFirst().orElseThrow().substring("com.ai:".length());
+                    if (!cells.get(0).contains("](../" + artifact + "/README.md)"))
+                        findings.add(location + label + " needs its actual module owner route");
+                } else if (label.equals("Core fixtures")
+                        && !cells.get(0).contains("](../docs/Module_Test_Ownership.md)")) {
+                    findings.add(location + "Core fixtures need the private verification owner route");
+                }
+            }
+            if (headers != 1 || !owner) findings.add(location + "retain one table header and the owning pom.xml route");
+            for (Map.Entry<String, String> dependency : expected.entrySet()) {
+                if (!dependency.getValue().equals(observed.get(dependency.getKey())))
+                    findings.add(location + dependency.getKey() + " expects active direct scope " + dependency.getValue()
+                            + "; observed " + observed.getOrDefault(dependency.getKey(), "absent"));
+            }
+            for (String technology : observed.keySet()) {
+                if (!expected.containsKey(technology)) findings.add(location + "unowned or transitive-only technology " + technology);
+            }
+        }
+        return findings;
+    }
+
     static List<String> validateApiSettings(Path root, List<String> lines) throws Exception {
         List<String> findings = new ArrayList<>();
         String location = "atf-api/README.md:1 DOC-API-CONFIG ";

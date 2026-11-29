@@ -3,8 +3,25 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Adaptorul Selenium implementează contractele UI Core folosind Selenium WebDriver.
-Coordonatele sunt `com.ai:atf-selenium:1.0.0`.
+Adaptorul Selenium implementează contractele UI din Core cu WebDriver și deține achiziția sesiunii Chrome. Consumatorii păstrează UIActions neutre și aleg acest furnizor înaintea pornirii ciclului de viață al browserului.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
+| Selenium Java | Implementarea WebDriver și a sesiunii Chrome | `compile` |
+| Gson | JSON pentru dovezile de rețea | `compile` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-selenium:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
@@ -42,11 +59,6 @@ WebDriver și celelalte tipuri ale SDK-ului Selenium rămân în acest adaptor.
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație
 
-| Dependență | Scop |
-|---|---|
-| [atf-core](../atf-core/README.md) | API UI neutru, SPI pentru furnizori, configurație și metadate de execuție |
-| Selenium Java | Implementarea browserului și a driverului |
-
 [Setările Core](../atf-core/src/main/resources/framework.properties) comune controlează
 execuția fără interfață vizibilă, dimensiunea ferestrei, zoomul, așteptările și capturile.
 [SeleniumChromeDriverFactory](src/main/java/com/ui/engine/selenium/SeleniumChromeDriverFactory.java)
@@ -60,6 +72,9 @@ versiunile instalate efectiv.
 Instalează `com.ai:atf-selenium:1.0.0` în proiectul consumator; Core este tranzitiv.
 Adaugă `com.ai:atf-reporting:1.0.0` când sunt necesare dovezi publicate în rapoarte.
 Configurează consumatorul înainte de pornirea TestNG:
+
+<details>
+<summary>Configurația completă și exemplul de consumator</summary>
 
 ```properties example
 ui.engine=selenium
@@ -101,6 +116,8 @@ public class SeleniumUiExampleTest extends BaseTestUI {
 Metodele moștenite creează și închid sesiunea de browser asociată firului de execuție.
 Codul de acțiuni și aserțiuni este comun cu [exemplul Playwright](../atf-playwright/README.md#consumer-example);
 furnizorul instalat și setarea `ui.engine` de dinaintea inițializării selectează adaptorul.
+
+</details>
 
 <a id="acquisition-failure-and-cleanup"></a>
 ## Eșecul achiziției și curățarea

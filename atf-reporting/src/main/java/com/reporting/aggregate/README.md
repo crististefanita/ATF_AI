@@ -24,10 +24,17 @@ din rapoarte istorice.
 <a id="verification"></a>
 ## Verificare
 
-Rulează `mvn -B -ntp -Paggregate test` dintr-o copie izolată a reactorului. Profilul
-selectează suita menținută de agregare din atf-tests și publică atât Extent,
-HTML. Locația implicită a rezultatului agregat este
-atf-tests/target/atf-core-aggregate-report.
+Profilul aggregate selectează suita din [atf-reporting](../../../../../../pom.xml), cu rezultatele native în modulul responsabil. Directorul implicit al raportului este
+atf-reporting/target/atf-core-aggregate-report-extent.
+
+<details>
+<summary>Comanda de publicare agregată</summary>
+
+```powershell
+mvn -B -ntp -Paggregate test
+```
+
+</details>
 
 Verifică numărătorile, stările, temporizările și atașamentele generate. Comenzile complete,
 locațiile artefactelor și regulile pentru dovezi aparțin ghidului

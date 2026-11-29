@@ -8,6 +8,27 @@ aplicației. Testele de componentă ale bibliotecilor stau în bibliotecile lor;
 [guvernanța](../atf-governance/README.md) are proprietar separat. Verificările de
 integrare rămase compun ambii furnizori de browser.
 
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
+| [API](../atf-api/README.md) | Execuție HTTP reutilizabilă și aserțiuni asupra răspunsului | `compile` |
+| [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Reporting backend](../atf-reporting/README.md) | Verificări ale integrării opționale Extent | `test` |
+| Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-tests:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
+
 ```mermaid
 flowchart LR
     Product["Helpere de produs în main"] --> Local["Verificări ale componentelor aplicației"]

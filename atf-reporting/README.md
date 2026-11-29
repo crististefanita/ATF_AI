@@ -3,9 +3,27 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Reporting furnizează implementarea Core ReportingBackend, integrarea ciclului de viață
-TestNG și publicarea Extent. Coordonatele sunt
-`com.ai:atf-reporting:1.0.0`.
+Reporting implementează contractul neutru ReportingBackend din Core și traduce evenimentele TestNG de ciclu de viață și pașii în HTML Extent. Deține sesiunile de raportare, atașamentele și publicarea; codul de test deține acceptanța.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
+| ExtentReports | Publicare HTML, pași și atașamente | `compile` |
+| [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-reporting:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
 
 ```mermaid
 flowchart LR
@@ -38,11 +56,6 @@ Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implem
 
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație
-
-| Dependență | Scop |
-|---|---|
-| [atf-core](../atf-core/README.md) | SPI de raportare, pași, configurație și dovezi de execuție |
-| ExtentReports | Implementarea raportului HTML |
 
 [Valorile implicite Core](../atf-core/src/main/resources/framework.properties) selectează `reporting.engine=extent` și `reports.dir=target/reports`.
 

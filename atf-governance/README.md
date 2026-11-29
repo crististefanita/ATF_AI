@@ -3,9 +3,27 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Guvernanța codului, dependențelor, selecțiilor și documentației are proprietar
-propriu: com.ai:atf-governance:1.0.0. Regulile reutilizabile se împachetează din
-main; contractele adnotate existente și controalele lor negative rulează din test.
+Guvernanța protejează granițele modulelor, disciplina surselor, selecția testelor și documentația. Regulile reutilizabile stau în main; verificările adnotate și controalele de respingere/reparare rulează din test.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| TestNG | Hook-uri de ciclu de viață și contracte de test | `compile` |
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `test` |
+| [API](../atf-api/README.md) | Execuție HTTP reutilizabilă și aserțiuni asupra răspunsului | `test` |
+| [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
+| [Reporting backend](../atf-reporting/README.md) | Verificări ale integrării opționale Extent | `test` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-governance:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
 
 ```mermaid
 flowchart LR

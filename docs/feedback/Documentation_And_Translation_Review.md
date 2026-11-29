@@ -171,3 +171,18 @@ Controalele structurale/sursă completează revizuirea umană a rolurilor și se
 tradus. Nu reprezintă un catalog exhaustiv al dependențelor sau un certificat
 vizual pentru orice renderer Markdown. Verificările finale de feedback/ediție
 și identitățile ramurilor sincronizate sunt capturate separat în dosarul extern.
+
+<a id="d-037"></a>
+## D-037: Rolurile modulelor și scopul tuturor dependențelor directe
+
+Stare: IN PROGRESS. Responsabil: documentația modulelor și guvernanța documentației.
+Prioritate 81 (impact 84 / expunere 81 / urgență 74).
+Calitate inițială 90 (corectitudine 89 / verificare 88 / claritate 93).
+
+- Prezintă concis scopul fiecărui modul, cu o diagramă deschisă a responsabilităților și legendă colapsată.
+- Documentează toate dependențele directe active într-un tabel tehnologic colapsat cu trei coloane; distinge scopurile de execuție, compilare și verificare privată.
+- Verifică declarațiile față de POM-ul responsabil, păstrează exemplele sursă și corectează responsabilitatea învechită a raportului agregat.
+- Păstrează sensul EN/RO, legăturile sursă și inventarul testelor existente; califică ambele ediții fără E2E noi sau emulatoare.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-readmes-20261129.
+Închiderea cere controale reale de respingere/reparare, rezultate native în ambele ediții și main/main_RO sincronizate.

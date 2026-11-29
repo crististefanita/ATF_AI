@@ -406,6 +406,10 @@ final class GovernanceFiles {
                 "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
                 "Keep one closed three-column technology disclosure after the introduction. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
                 "README.md#technology-stack", documentation);
+        help(result, "DOC-MODULE-TECHNOLOGY",
+                "A module guide misstates or hides its direct technologies, verification dependencies or Maven scopes.",
+                "Restore one closed three-column disclosure after the module overview. Compare every active direct POM declaration, including the Core tests classifier, with its named role and exact scope; managed, inactive and transitive declarations do not qualify. Correct the actual module/POM route, keep precise versions in Maven and rerun the real negative and repaired fixture in both editions. Review role meaning separately.",
+                policy + "#module-technology-and-boundary-guides", documentation);
         help(result, "DOC-README-EXAMPLE DOC-JAVA-COMPILE",
                 "A required consumer example is absent or does not compile against the current public API.",
                 "Inspect the compiler evidence and repair the example at its README owner; retain a useful consumer assertion and the maintained compile fence.",

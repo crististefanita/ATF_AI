@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
+O revizuire de documentație acceptată este în curs.
 
-Revizuirea curentă: [identitatea concisă a proiectului și tehnologiile susținute de surse](Documentation_And_Translation_Review.md#d-036).
+Revizuire curentă: [rolurile modulelor și ghiduri tehnologice bazate pe surse](Documentation_And_Translation_Review.md#d-037).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-037 | Rolurile modulelor și scopul tuturor dependențelor directe | Ghiduri de module / guvernanța documentației | 81 | 90 | IN PROGRESS | [Revizuire](Documentation_And_Translation_Review.md#d-037) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

@@ -3,8 +3,24 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Adaptorul Playwright implementează contractele UI Core folosind SDK-ul Playwright
-pentru Java. Coordonatele sunt `com.ai:atf-playwright:1.0.0`.
+Adaptorul Playwright implementează contractele UI din Core cu Playwright. Consumatorii păstrează UIActions neutre și aleg acest furnizor înaintea pornirii ciclului de viață al browserului.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
+| Playwright | Sesiuni de browser, acțiuni și observații | `compile` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-playwright:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
@@ -41,11 +57,6 @@ Tipurile SDK-ului Playwright rămân în acest adaptor.
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație
 
-| Dependență | Scop |
-|---|---|
-| [atf-core](../atf-core/README.md) | API UI neutru, SPI pentru furnizori, configurație și metadate de execuție |
-| SDK Playwright pentru Java | Implementarea browserului și revizia fixată a acestuia |
-
 [Valorile implicite Core](../atf-core/src/main/resources/framework.properties) selectează Playwright cu execuție fără interfață vizibilă.
 
 - Cheile UI comune controlează dimensiunea ferestrei, zoomul, așteptările și capturile.
@@ -59,6 +70,9 @@ Instalează `com.ai:atf-playwright:1.0.0` în proiectul consumator; acesta aduce
 tranzitiv. Raportarea este opțională și provine din `com.ai:atf-reporting:1.0.0`.
 Configurează consumatorul înainte de pornirea TestNG, prin fișierul său de configurație
 sau prin proprietăți JVM echivalente:
+
+<details>
+<summary>Configurația completă și exemplul de consumator</summary>
 
 ```properties example
 ui.engine=playwright
@@ -101,6 +115,8 @@ public class PlaywrightUiExampleTest extends BaseTestUI {
 BaseTestUI gestionează metodele sesiunii la nivel de clasă. Setează motorul înainte
 de inițializare, nu după pornirea unei metode de test. Același cod de acțiuni și
 aserțiuni funcționează și cu [configurația Selenium](../atf-selenium/README.md#consumer-example).
+
+</details>
 
 <a id="acquisition-failure-and-cleanup"></a>
 ## Eșecul achiziției și curățarea

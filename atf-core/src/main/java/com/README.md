@@ -12,11 +12,11 @@ pașii din consolă și delegarea sesiunilor.
 ## Puncte de intrare
 
 - [Suport Core](support/README.md): primitive de configurație, metadate, YAML și HTML.
+- [Contracte UI](ui/engine/README.md): API neutru, selecția furnizorului și granițele adaptoarelor.
 - [ReportLogger](reporting/ReportLogger.java): operații de raportare independente de Extent.
 - [StepLogger](reporting/StepLogger.java): domenii ale pașilor, ieșire în consolă și delegare către rapoarte.
 
-Implementările de raportare, ascultătorii TestNG și publicarea se află în
-[atf-reporting](../../../../../atf-reporting/README.md).
+[atf-reporting](../../../../../atf-reporting/README.md) deține ascultătorul TestNG concret și publicarea. Core păstrează fațada neutră de compatibilitate [TestListener](reporting/listener/TestListener.java).
 Semnăturile publice Core rămân independente de SDK-urile furnizorilor de browser și raportare.
 
 <a id="verification"></a>

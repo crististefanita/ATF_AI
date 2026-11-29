@@ -14,12 +14,13 @@ ciclu de viață, pași, redare Extent, atașamente, audit de execuție
 
 | Zonă | Exemplu |
 |---|---|
-| Delegarea pașilor și starea | [StepLoggerContractTest](../../../../../../../atf-core/src/test/java/com/reporting/step/StepLoggerContractTest.java) |
 | Izolarea suitei și a sesiunii | [ReportingManagerSessionContractTest](../../reporting/contract/regression/ReportingManagerSessionContractTest.java) |
 | Păstrarea eșecului din ciclul de viață | [TestListenerFailureContractTest](../../reporting/contract/lifecycle/TestListenerFailureContractTest.java) |
 | Publicarea prin furnizori | [adaptoare](adapters) |
 | Numărători, temporizare și publicare agregată | [agregare](aggregate) |
 | Atașamente din browsere reale | [capturi](screenshot) |
+
+Contractele neutre ale pașilor rămân în [atf-core](../../../../../../../atf-core/src/test/java/com/reporting/step/StepLoggerContractTest.java); tabelul de mai sus enumeră verificările deținute de Reporting.
 
 Păstrează explicite fixture-urile de eșec așteptat și rezultatul original al testului
 când diagnosticele raportării eșuează. O regresie focalizată trebuie să protejeze

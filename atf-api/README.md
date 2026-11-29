@@ -3,9 +3,27 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Bibliotecă REST API reutilizabilă: execuția cererilor, reîncercări limitate, aserțiuni
-asupra răspunsurilor și ciclul de viață API. Coordonate: `com.ai:atf-api:1.0.0`;
-pachetele sunt acum `com.api`. Comportamentul și numele simple ale claselor publice sunt păstrate.
+API oferă execuție HTTP reutilizabilă, reîncercări limitate, sondare și aserțiuni asupra răspunsurilor în `com.api`. Consumatorii dețin endpoint-urile și rezultatele de business așteptate; Core oferă configurarea partajată și raportarea neutră.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Tehnologii — roluri și scopuri Maven</summary>
+
+| Tehnologie | Rol în modul | Scop Maven |
+|---|---|---|
+| [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
+| REST Assured | Specificații de cerere și execuție HTTP | `compile` |
+| JSON Schema validator | Aserțiuni asupra schemei răspunsului | `compile` |
+| Gson | Serializarea și parsarea JSON | `compile` |
+| Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
+
+`compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
+
+Coordonate: `com.ai:atf-api:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+
+</details>
 
 ```mermaid
 flowchart LR

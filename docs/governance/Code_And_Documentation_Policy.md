@@ -560,3 +560,25 @@ Verifică declarațiile Maven directe active, fără exemple gestionate sau inac
 Versiunile exacte rămân în sursele de compilare; controalele structurale completează
 revizuirea umană a rolurilor și a sensului EN/RO. Vezi
 [tehnologiile](../../README.md#technology-stack).
+
+<a id="module-technology-and-boundary-guides"></a>
+## Tehnologiile și granițele din ghidurile modulelor
+
+Cerința DOC-MODULE-TECHNOLOGY-001: fiecare README de modul începe cu scopul și
+relația sa cu consumatorii. Un tabel tehnologic colapsat, cu trei coloane, urmează
+prezentării generale: tehnologie, rol concis și scop Maven exact. Include toate
+dependențele directe active din POM, inclusiv fixture-urile Core private; nu
+confunda dependențele tranzitive, gestionate sau din profiluri inactive cu declarații directe.
+
+- Diagrama responsabilităților rămâne deschisă, cu legendă colapsată și săgeți
+  care disting utilizarea de implementarea unui contract.
+- Tabelele mici numesc responsabilul real; versiunile precise rămân în POM-uri.
+- Exemplele complete și comenzile de execuție stau în zone colapsate implicit;
+  alegerea furnizorului, premisele și limita dovezii rămân vizibile.
+- Guvernanța verifică rânduri reale, scopuri, clasificatori și legături către
+  responsabili. Controalele resping deriva și verifică repararea reală. Sensul
+  rolurilor și lizibilitatea diagramelor cer în continuare revizuire umană.
+
+Vezi [ghidul API](../../atf-api/README.md#module-technologies),
+[proprietarii testelor](../Module_Test_Ownership.md) și
+[diagnosticele cu indicii](Failure_Diagnostics.md).
