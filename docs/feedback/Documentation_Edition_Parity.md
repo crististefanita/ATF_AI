@@ -120,10 +120,15 @@ retroactive results qualify as closure.
 From an isolated reactor root, supply the other edition through
 `ATF_DOCS_PEER_ROOT` and reproduce the current failure:
 
+<details>
+<summary>Reproduce the existing explicit-peer documentation check</summary>
+
 ```powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
 mvn -B -ntp -pl atf-governance -am '-Dtest=DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy' '-Dsurefire.failIfNoSpecifiedTests=false' "-Datf.docs.peer.root=$peerRoot" test
 ```
+
+</details>
 
 Repair D-041 and D-040 in their owners, then run the complete
 [paired documentation selection](../governance/Readme_Editions.md#existing-executable-checks)
