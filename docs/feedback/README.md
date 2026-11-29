@@ -9,14 +9,16 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
+Verificarea explicită a edițiilor a reprodus lacune. Păstrează active cele trei criterii de remediere de mai jos până la trecerea verificărilor proprii de acceptanță.
 
-Revizuire curentă: [cititorii Extent și orientarea în dovezi](Documentation_And_Translation_Review.md#d-040).
+Revizuire activă: [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-040 | [Structura, rutele și aliasurile reale ale edițiilor](Documentation_Edition_Parity.md#d-040) | Responsabilii documentelor | 87 | 78 | TODO | Eliminarea diferențelor reale și păstrarea contractelor sursă/responsabil |
+| D-041 | [Calibrarea comparației Mermaid și a ancorelor](Documentation_Edition_Parity.md#d-041) | Regulile documentației | 86 | 80 | TODO | Fixture-uri pozitive, negative și reparate; deriva reală rămâne vizibilă |
+| D-042 | [Calificarea curentă și dovezile din feedback](Documentation_Edition_Parity.md#d-042) | Procesul edițiilor | 83 | 76 | TODO | Gate complet cu pereche explicită, revizie actuală și închidere delimitată |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
@@ -27,6 +29,9 @@ Rândurile istorice de verificare descriu reviziile capturate. Raportarea curent
 <details>
 <summary>Decizii de domeniu și observații externe păstrate</summary>
 
+- [D-043](Documentation_And_Translation_Review.md#d-043) păstrează corecția verificată a ghidului Extent; nu închide criteriile active ale edițiilor.
+
+- [D-039](Documentation_And_Translation_Review.md#d-039) își păstrează sfera verificată pentru identitatea capturilor; lacunele edițiilor curente au propriile criterii active.
 - [G-014](Atlas_Depth_And_Assessment.md#g-014) păstrează un eșec J1 capturat. Este o observație externă, fără verdict J1 curent sau obligație de implementare ATF_AI.
 - [F-011](Behavior_And_Negative_Cases.md#f-011) este verificat; reperele vechi nu redeschid corecția de componentă finalizată.
 - [LD-11](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) declară în continuare lipsa ștergerii datelor aplicației. Rămâne o limită PARTIAL a dovezii, în afara implementării E2E noi.

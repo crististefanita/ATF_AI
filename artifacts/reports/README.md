@@ -1,4 +1,5 @@
 <a id="report-archives"></a>
+<a id="extent-reports-and-evidence"></a>
 # Rapoarte Extent și dovezi
 
 <a id="overview"></a>
@@ -28,6 +29,7 @@ Niciuna dintre aceste operații nu execută teste sau schimbă un FAIL în PASS.
 </details>
 
 <a id="extent-readers"></a>
+<a id="where-to-read-extent-reports"></a>
 ## Unde se citesc rapoartele Extent
 
 | Cititor | Locație relativă | Semnificație |
@@ -62,6 +64,7 @@ dețin acest comportament. Căile relative sunt rezolvate de procesul producăto
 </details>
 
 <a id="reading-evidence"></a>
+<a id="how-to-read-the-evidence"></a>
 ## Cum se citesc dovezile
 
 | Întrebare | Citește | Limită |

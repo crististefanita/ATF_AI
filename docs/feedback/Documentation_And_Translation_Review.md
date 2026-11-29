@@ -367,8 +367,8 @@ Inspecția vizuală și compararea cu sursa rămân obligatorii.
 
 </details>
 
-<a id="d-040"></a>
-## D-040: Cititorii Extent și orientarea în dovezi
+<a id="d-043"></a>
+## D-043: Cititorii Extent și orientarea în dovezi
 
 Stare: VERIFIED în sfera ghidurilor, a reviziei vizuale și a publicației existente.
 Responsabil: ghidul rapoartelor și modulul Reporting.
@@ -404,3 +404,7 @@ corectată; succesul randării nu a stabilit singur respectarea regulilor de pro
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Notele privesc ghidul și verificarea sa, nu acoperirea sau acceptanța produsului.
+
+Feedback-ul integrat păstrează D-040–D-042 active. D-043 privește orientarea în
+rapoarte și sursa modificată; selecțiile locale și amprentele revizuite nu
+stabilesc validarea completă a corespondenței dintre ediții.
