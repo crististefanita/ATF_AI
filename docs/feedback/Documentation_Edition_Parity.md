@@ -20,7 +20,7 @@ anterioare; acea rulare s-a oprit la guvernanță înainte de executarea modulul
 <a id="d-040-reconcile-the-actual-edition-differences"></a>
 ## D-040: Alinierea diferențelor reale dintre ediții
 
-Stare: IN PROGRESS. Responsabili: ownerii documentelor afectate și
+Stare: VERIFIED. Responsabili: ownerii documentelor afectate și
 [politica edițiilor](../governance/Readme_Editions.md).
 Prioritate 87 (impact 90 / expunere 88 / urgență 80).
 Calitate inițială 78 (corectitudine 80 / verificare 76 / claritate 78).
@@ -46,11 +46,26 @@ Acceptanță:
 - Închide punctul după eliminarea independentă a diferențelor documentare reale.
   D-041 deține semnalele de normalizare; D-042 deține calificarea completă a perechii.
 
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+
+Corecție verificată: explicațiile despre observații din Core și despre dovezi din
+Reporting preced acum detaliile pachetelor private în ambele ediții. Aliasurile
+verificării/responsabilității selectează secțiunea corespondentă în afara detaliilor
+închise. Eticheta legăturii de guvernanță din Testing rămâne pe o singură linie;
+ambele rute ale suitelor implicite sunt vizibile. Living HTML selectează acum
+responsabilul guvernanței indicat deja de Markdown. Treisprezece aliasuri engleze
+reale identifică secțiunile traduse corespondente din istoric/politică; nu s-a
+adăugat un sufix artificial pentru module-boundary.
+
+Lipsa rutelor către responsabili, detaliile schimbate și eliminarea aliasurilor
+reale sunt respinse, iar restaurările trec. Randarea nouă legată de sursă acoperă
+28 de vederi de module și patru Living; stilurile dedicate esențiale rămân neschimbate.
+
 <a id="d-041"></a>
 <a id="d-041-calibrate-mermaid-and-anchor-comparison"></a>
 ## D-041: Calibrarea comparației Mermaid și a ancorelor
 
-Stare: IN PROGRESS. Responsabil:
+Stare: VERIFIED. Responsabil:
 [MarkdownDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java),
 în special `readmeContract` și `anchors`, împreună cu
 [controalele edițiilor](../../atf-governance/src/test/java/com/atf/governance/DocumentationEditionGovernanceTest.java) și
@@ -85,11 +100,28 @@ Abordare și controale:
 Închide după trecerea fixture-urilor pozitive/negative și a reparărilor lor, apoi
 repetă verificarea perechii reale. Diferențele D-040 rămase trebuie să rămână vizibile.
 
+Calitate livrată 98 (corectitudine 99 / verificare 99 / claritate 95).
+
+Corecție verificată: țintele explicite nu mai consumă numărătoarea automată a
+titlurilor. Permalink-ul real al Core din GitHub și contractul său documentat
+calibrează fixture-ul; titlurile repetate și coliziunile reale de sufix păstrează
+obligația țintelor lor reale. Răspunsul brut al API-ului Markdown este păstrat cu
+limita lipsei ID-urilor de titlu și nu este folosit drept acel oracol.
+
+Etichetele explicative pătrate/de decizie se pot traduce, păstrând stricte ID-urile,
+formele, muchiile direcționate, directivele de dispunere, comenzile și literalii.
+Schimbarea unui dreptunghi în cilindru este respinsă. Constatările structurale
+indică primul element EN/RO al contractului; constatările de ancoră listează exact
+aliasurile lipsă și oferă indicii de reparare cu responsabil. Cele 16 invocări
+focalizate originale eșuează pe regulile vechi; selecția corectată trece 16, iar
+selecția întărită de 18 cazuri include controale pentru ruta responsabilului și
+cilindru. Fiecare mutație este restaurată și verificată din nou.
+
 <a id="d-042"></a>
 <a id="d-042-keep-qualification-and-feedback-evidence-current"></a>
 ## D-042: Menținerea la zi a calificării și a dovezilor din feedback
 
-Stare: IN PROGRESS. Responsabili: [checkpoint-urile de dezvoltare](../Development.md),
+Stare: VERIFIED. Responsabili: [checkpoint-urile de dezvoltare](../Development.md),
 [registrul activ](README.md#active-todos) și
 [contractul reviziei traducerii](../governance/Readme_Editions.md).
 Prioritate 83 (impact 86 / expunere 82 / urgență 75).
@@ -118,6 +150,21 @@ niciun punct acceptat; nu reprezintă un verdict de absență a defectelor.
 metadatele reviziei sunt actuale. Eșecurile ignorate, regulile slăbite sau rezultatele
 retroactive inventate nu permit închiderea.
 
+Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
+
+Corecție verificată: selecția completă documentată pentru pereche, împreună cu
+verificările arhitecturii și scanerului de surse, trece 343 de cazuri în fiecare
+direcție pe commit-uri candidate înghețate. XML-ul nativ original conține intrarea
+reală a perechii pentru ambele ediții. Controalele de formă întărite trec 18 cazuri;
+perechea finală comisă este verificată din nou cu proiecția mai strictă și cu
+metadatele actuale ale reviziei.
+
+Auditul istoric păstrează selecțiile anterioare de 340/112 cazuri în sfera locală
+când perechea nu ajungea în XML-ul nativ. Eșecurile explicite anterioare, controalele
+Node și randarea își păstrează rezultatele și sferele originale. Niciun octet sau
+verdict vechi nu este rescris. Calibrarea reutilizabilă și dovada intrării native
+aparțin [contractului edițiilor](../governance/Readme_Editions.md#comparison-calibration-and-proof).
+
 <a id="reproduce-and-close"></a>
 ## Reproducere și închidere
 
@@ -141,8 +188,8 @@ dispunerile vizibile schimbate cu procedura curentă de randare legată de surs�
 apoi închide D-042. Acest backlog cere întreținerea contractelor existente, fără
 un flux nou de produs sau o funcție nouă de execuție.
 
-Revizuirea curentă păstrează selecția completă de 183 de cazuri, cu un eșec pe ediție și
-controalele noi în dosarul `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
-Regulile corectate păstrează formele, muchiile și sufixele duplicatelor reale.
-Aliasurile reale, ordinea secțiunilor și rutele sunt reparate; criteriile rămân
-active până la calificarea completă cu pereche explicită în ambele direcții.
+Dovezi curente: `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
+Cele trei criterii sunt verificate în sferele declarate. Commit-urile finale,
+proprietatea nativă a perechii, selecțiile și rezultatele originale sunt păstrate
+în dosar; egalitatea tehnică nu certifică automat fiecare nuanță a traducerii.
+Nu se adaugă E2E, nu se regenerează Atlas și nu se folosesc emulatoare.

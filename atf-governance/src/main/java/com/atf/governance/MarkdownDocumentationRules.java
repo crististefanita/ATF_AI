@@ -775,7 +775,7 @@ final class MarkdownDocumentationRules {
             } else if (fence != null) {
                 String content = line;
                 if (language.equals("mermaid") && !line.strip().startsWith("%%")) {
-                    content = content.replaceAll("(\\w+)\\[[^\\[\\]]*]", "$1[label]")
+                    content = content.replaceAll("(\\w+)\\[(?:\"(?:\\\\.|[^\"\\\\])*\"|[^\\[\\](){}/\\\\\"]+)]", "$1[label]")
                             .replaceAll("(\\w+)\\{[^{}\\r\\n]*}", "$1{label}").replaceAll("\\|[^|]+\\|", "|label|")
                             .replaceAll("-\\. [^.]+ \\.->", "-. label .->")
                             .replaceAll("(participant \\w+ as ).+", "$1label").replaceAll("(->>|-->>)(\\w+):.*", "$1$2:label");

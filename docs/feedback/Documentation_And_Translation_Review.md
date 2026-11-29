@@ -410,6 +410,7 @@ corectată; succesul randării nu a stabilit singur respectarea regulilor de pro
 Dovezi: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Notele privesc ghidul și verificarea sa, nu acoperirea sau acceptanța produsului.
 
-Feedback-ul integrat păstrează D-040–D-042 active. D-043 privește orientarea în
-rapoarte și sursa modificată; selecțiile locale și amprentele revizuite nu
-stabilesc validarea completă a corespondenței dintre ediții.
+La acest checkpoint, feedback-ul integrat păstra D-040–D-042 active. D-043
+privește orientarea în rapoarte și sursa modificată; selecțiile locale și
+amprentele revizuite își păstrează sfera. [Corecția ulterioară a perechii](Documentation_Edition_Parity.md)
+păstrează separat calificarea completă nouă.
