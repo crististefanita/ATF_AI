@@ -6,6 +6,27 @@ Application-owned API/UI helpers and existing application checks live here.
 Library component tests belong to their library; [governance](../atf-governance/README.md)
 has a separate owner. The remaining provider integration checks compose both adapters.
 
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
+| [API](../atf-api/README.md) | Reusable HTTP execution and response assertions | `compile` |
+| [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
+| [Reporting backend](../atf-reporting/README.md) | Optional Extent integration checks | `test` |
+| Lombok | Compile-time generated accessors and logging | `provided` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
+
 ```mermaid
 flowchart LR
     Product["Product helpers in main"] --> Local["Application component checks"]

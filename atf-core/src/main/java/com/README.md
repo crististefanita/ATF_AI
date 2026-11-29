@@ -9,11 +9,11 @@ console steps and session delegation.
 ## Entry points
 
 - [Core support](support/README.md): configuration, metadata, YAML and HTML primitives.
+- [UI contracts](ui/engine/README.md): neutral API, provider selection and adapter boundaries.
 - [ReportLogger](reporting/ReportLogger.java): report operations independent of Extent.
 - [StepLogger](reporting/StepLogger.java): step scopes, console output and report delegation.
 
-Reporting implementations, TestNG listeners and publication live in
-[atf-reporting](../../../../../atf-reporting/README.md).
+[atf-reporting](../../../../../atf-reporting/README.md) owns the concrete TestNG listener and publication. Core retains the neutral [TestListener](reporting/listener/TestListener.java) compatibility facade.
 Core public signatures remain independent of browser and reporting vendor SDKs.
 
 ## Verification

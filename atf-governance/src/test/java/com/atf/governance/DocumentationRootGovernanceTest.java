@@ -113,6 +113,8 @@ public class DocumentationRootGovernanceTest {
         assertValid(MarkdownDocumentationRules.validate(source));
         assertValid(MarkdownDocumentationRules.validateTechnologyStack(source));
         assertTechnologyStackControls(source);
+        assertValid(MarkdownDocumentationRules.validateModuleTechnologies(source));
+        assertModuleTechnologyControls(source);
         try (GovernanceFiles.Fixture fixture = documentation()) {
             String original = Files.readString(fixture.root.resolve("README.md"));
             fixture.write("README.md", original.replace("atf-playwright/README.md#consumer-example",
@@ -216,6 +218,73 @@ public class DocumentationRootGovernanceTest {
             }
             fixture.write("atf-api/pom.xml", apiPom);
             assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
+        }
+    }
+
+    private static void assertModuleTechnologyControls(Path source) throws Exception {
+        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
+            fixture.write("docs/governance/readme-edition.properties",
+                    Files.readString(source.resolve("docs/governance/readme-edition.properties")));
+            for (String module : GovernanceFiles.MODULES) {
+                fixture.write(module + "/pom.xml", Files.readString(source.resolve(module + "/pom.xml")));
+                fixture.write(module + "/README.md", Files.readString(source.resolve(module + "/README.md")));
+            }
+            assertValid(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root));
+            for (String module : GovernanceFiles.MODULES) {
+                String path = module + "/README.md", original = Files.readString(fixture.root.resolve(path));
+                int begin = original.indexOf("<a id=\"module-technologies\"></a>"), end = original.indexOf("</details>", begin) + 10;
+                Assert.assertTrue(begin >= 0 && end > begin, "Select a real module technology disclosure before mutation.");
+                String block = original.substring(begin, end);
+                String row = block.lines().filter(line -> line.startsWith("| ") && line.contains("| `")).findFirst().orElseThrow();
+                String scope = row.substring(row.lastIndexOf("| `") + 3, row.lastIndexOf("` |"));
+                String changedScope = scope.equals("test") ? "compile" : "test";
+                for (String broken : List.of(original.replace(block, ""),
+                        block + '\n' + original.replace(block, ""),
+                        original.replace(block, block.replace("<details>", "<details open>")),
+                        original.replace(block, block.replace("|---|---|---|", "")),
+                        original.replace(block, block.replace("](pom.xml)", "](../pom.xml)")),
+                        original.replace(row, ""), original.replace(row, row + '\n' + row),
+                        original.replace(row, row.replace('`' + scope + '`', '`' + changedScope + '`')),
+                        original.replace(row, row.replaceAll("\\| [^|]+ \\| `", "| | `")),
+                        original.replace(row, row + "\n| Unowned SDK | Invented execution | `compile` |"),
+                        original.replace(block, "```markdown\n" + block + "\n```"),
+                        original.replace(block, "<!--\n" + block + "\n-->"))) {
+                    Assert.assertNotEquals(broken, original, "A module negative control must change its real subject.");
+                    fixture.write(path, broken);
+                    List<String> findings = MarkdownDocumentationRules.validateModuleTechnologies(fixture.root);
+                    assertFinding(findings, "DOC-MODULE-TECHNOLOGY");
+                    String report = GovernanceFiles.problems(findings);
+                    Assert.assertTrue(report.contains("Observed: " + path + ":"));
+                    Assert.assertTrue(report.contains("Repair hint: Restore one closed three-column disclosure"));
+                    Assert.assertTrue(report.contains("#module-technology-and-boundary-guides"));
+                    fixture.write(path, original);
+                    assertValid(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root));
+                }
+                fixture.write(path, original + "\n<!--\n" + row + "\n-->\n\n```markdown\n" + row + "\n```\n");
+                assertValid(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root));
+                fixture.write(path, original);
+            }
+            String apiPath = "atf-api/pom.xml", api = Files.readString(fixture.root.resolve(apiPath));
+            Matcher active = Pattern.compile("(?s)<dependency>\\s*<groupId>io\\.rest-assured</groupId>\\s*"
+                    + "<artifactId>rest-assured</artifactId>\\s*</dependency>").matcher(api);
+            Assert.assertTrue(active.find(), "Select the actual direct declaration before mutating its source.");
+            for (String container : List.of("<dependencyManagement><dependencies>%s</dependencies></dependencyManagement>",
+                    "<profiles><profile><id>inactive-module-fixture</id><dependencies>%s</dependencies></profile></profiles>")) {
+                fixture.write(apiPath, api.replace(active.group(), "").replace("</project>", String.format(container, active.group()) + "</project>"));
+                assertFinding(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root), "DOC-MODULE-TECHNOLOGY");
+            }
+            for (String declaration : List.of(active.group().replace("</dependency>", "<scope>test</scope></dependency>"),
+                    active.group().replace("io.rest-assured", "unowned.fixture"),
+                    active.group().replace("</dependency>", "<classifier>private</classifier></dependency>"))) {
+                fixture.write(apiPath, api.replace(active.group(), declaration));
+                assertFinding(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root), "DOC-MODULE-TECHNOLOGY");
+            }
+            fixture.write(apiPath, api);
+            String guidePath = "atf-api/README.md", guide = Files.readString(fixture.root.resolve(guidePath));
+            fixture.write(guidePath, guide.replace("](../atf-core/README.md)", "](../atf-reporting/README.md)"));
+            assertFinding(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root), "DOC-MODULE-TECHNOLOGY");
+            fixture.write(guidePath, guide);
+            assertValid(MarkdownDocumentationRules.validateModuleTechnologies(fixture.root));
         }
     }
 

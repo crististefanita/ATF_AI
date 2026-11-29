@@ -2,8 +2,24 @@
 
 ## Overview
 
-The Playwright adapter implements Core UI contracts with the Playwright Java
-SDK. Its coordinates are `com.ai:atf-playwright:1.0.0`.
+The Playwright adapter implements Core UI contracts with Playwright. Consumers keep neutral UIActions and select this provider before the browser lifecycle starts.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
+| Playwright | Browser sessions, actions and observations | `compile` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-playwright:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
 
 ## Ownership and entry points
 
@@ -38,11 +54,6 @@ Playwright SDK types stay inside this adapter.
 
 ## Dependencies and configuration
 
-| Dependency | Purpose |
-|---|---|
-| [atf-core](../atf-core/README.md) | Neutral UI API, provider SPI, configuration and runtime metadata |
-| Playwright Java SDK | Browser implementation and pinned browser revision |
-
 [Core defaults](../atf-core/src/main/resources/framework.properties) select Playwright with headless execution.
 
 - Shared UI keys control window size, zoom, waits and screenshots.
@@ -55,6 +66,9 @@ Install `com.ai:atf-playwright:1.0.0` in the consumer project; it brings Core
 transitively. Reporting is optional and comes from `com.ai:atf-reporting:1.0.0`.
 Configure the consumer before TestNG starts, using its configuration file or
 equivalent JVM properties:
+
+<details>
+<summary>Complete configuration and consumer example</summary>
 
 ```properties example
 ui.engine=playwright
@@ -97,6 +111,8 @@ public class PlaywrightUiExampleTest extends BaseTestUI {
 BaseTestUI owns the class-scoped session hooks. Set the engine before setup,
 rather than changing it after a test method has started. The same consumer
 action/assertion code also works with the [Selenium configuration](../atf-selenium/README.md#consumer-example).
+
+</details>
 
 ## Acquisition failure and cleanup
 

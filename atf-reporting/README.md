@@ -2,9 +2,27 @@
 
 ## Overview
 
-Reporting supplies the Core ReportingBackend implementation, TestNG lifecycle
-integration and Extent publication. Its coordinates are
-`com.ai:atf-reporting:1.0.0`.
+Reporting implements Core’s neutral ReportingBackend contract and translates TestNG lifecycle and step events into Extent HTML. It owns report sessions, attachments and publication; test code owns acceptance.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| Lombok | Compile-time generated accessors and logging | `provided` |
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
+| ExtentReports | HTML publication, steps and attachments | `compile` |
+| [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-reporting:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
 
 ```mermaid
 flowchart LR
@@ -35,11 +53,6 @@ Arrows show TestNG lifecycle and neutral Core step events reaching the Extent ba
 - Core owns the neutral ReportLogger/TestStatus/step contracts and carries no vendor listener annotation.
 
 ## Dependencies and configuration
-
-| Dependency | Purpose |
-|---|---|
-| [atf-core](../atf-core/README.md) | Reporting SPI, steps, configuration and runtime evidence |
-| ExtentReports | HTML report implementation |
 
 [Core defaults](../atf-core/src/main/resources/framework.properties) select `reporting.engine=extent` and `reports.dir=target/reports`.
 

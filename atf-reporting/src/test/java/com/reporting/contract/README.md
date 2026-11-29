@@ -11,12 +11,13 @@ and aggregate publication.
 
 | Area | Example |
 |---|---|
-| Step delegation and state | [StepLoggerContractTest](../../../../../../../atf-core/src/test/java/com/reporting/step/StepLoggerContractTest.java) |
 | Suite/session isolation | [ReportingManagerSessionContractTest](../../reporting/contract/regression/ReportingManagerSessionContractTest.java) |
 | Lifecycle failure preservation | [TestListenerFailureContractTest](../../reporting/contract/lifecycle/TestListenerFailureContractTest.java) |
 | Vendor publication | [adapters](adapters) |
 | Aggregate counts, timing and publication | [aggregate](aggregate) |
 | Real-browser attachments | [screenshot](screenshot) |
+
+Neutral step contracts stay in [atf-core](../../../../../../../atf-core/src/test/java/com/reporting/step/StepLoggerContractTest.java); the table above lists Reporting-owned checks.
 
 Keep expected failure fixtures explicit and preserve the original test outcome
 when reporting diagnostics fail. A focused regression should protect observable

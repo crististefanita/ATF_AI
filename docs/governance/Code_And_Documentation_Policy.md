@@ -522,3 +522,25 @@ remain explicit. Check active direct Maven declarations, not managed or inactive
 examples. Exact versions remain in the build owners; structural checks complement
 human review of role descriptions and EN/RO meaning. See the
 [technology stack](../../README.md#technology-stack).
+
+<a id="module-technology-and-boundary-guides"></a>
+## Module technology and boundary guides
+
+Requirement DOC-MODULE-TECHNOLOGY-001: every module README starts with its purpose
+and consumer relationship. One closed three-column technology table follows the
+overview: technology, concise role and exact Maven scope. Include every active
+direct POM dependency, including private Core fixtures; do not confuse transitive,
+managed or inactive-profile dependencies with direct declarations.
+
+- Keep the responsibility diagram open, with a closed legend and arrows that
+  distinguish use from implementation of a contract.
+- Small tables name the actual owner; precise versions remain in POMs.
+- Complete examples and execution commands stay collapsed by default; provider
+  choice, prerequisites and proof boundaries remain visible.
+- Governance checks real rows, scopes, classifiers and owner routes. Controls
+  reject drift and verify a real repair. Role meaning and diagram readability
+  still require human review.
+
+See the [API guide](../../atf-api/README.md#module-technologies),
+[test owners](../Module_Test_Ownership.md) and
+[diagnostic hints](Failure_Diagnostics.md).

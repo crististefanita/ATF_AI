@@ -20,9 +20,17 @@ from historical reports.
 
 ## Verification
 
-Run `mvn -B -ntp -Paggregate test` from an isolated reactor copy. The profile
-selects the maintained aggregate suite in atf-tests and publishes Extent HTML. The default aggregate output is
-atf-tests/target/atf-core-aggregate-report.
+The aggregate profile selects the suite in [atf-reporting](../../../../../../pom.xml), with native results in the owning module. The default report directory is
+atf-reporting/target/atf-core-aggregate-report-extent.
+
+<details>
+<summary>Aggregate publication command</summary>
+
+```powershell
+mvn -B -ntp -Paggregate test
+```
+
+</details>
 
 Check the generated counts, statuses, timing and attachments. Full commands,
 artifact locations and evidence rules belong to

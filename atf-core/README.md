@@ -2,9 +2,44 @@
 
 ## Overview
 
-Core provides configuration, UI lifecycle/contracts and neutral reporting without REST Assured, Selenium, Playwright or Extent SDK dependencies. Its coordinates are
-`com.ai:atf-core:1.0.0`; it inherits Java 11 compilation from
-[atf-parent](../pom.xml).
+Core supplies configuration, browser-neutral UI contracts and lifecycle, and neutral reporting interfaces. Consumers choose browser and reporting implementations through separate modules.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| TestNG | Lifecycle hooks and test contracts | `compile` |
+| SnakeYAML Engine | Read structured contract metadata | `compile` |
+| Lombok | Compile-time generated accessors and logging | `provided` |
+| SLF4J API | Neutral logging facade | `compile` |
+| SLF4J Simple | Default runtime logging binding | `runtime` |
+| Apache Commons Lang | Shared string utilities | `compile` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-core:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
+
+```mermaid
+flowchart LR
+    Consumer["Consumer tests"] --> Config["Configuration"]
+    Consumer --> UI["Neutral UI contracts"]
+    UI --> Lifecycle["UI lifecycle"]
+    Lifecycle --> Reports["Reporting contracts"]
+    Adapter["Browser adapter"] -. implements .-> UI
+    Backend["Optional backend"] -. implements .-> Reports
+```
+
+<details>
+<summary>Legend: composition and dependency boundary</summary>
+
+Solid arrows show consumer composition and lifecycle use. Dotted arrows show external implementations of Core contracts; Core does not depend on either implementation. API execution belongs to [atf-api](../atf-api/README.md).
+
+</details>
 
 ## Ownership and entry points
 
@@ -14,7 +49,6 @@ Core provides configuration, UI lifecycle/contracts and neutral reporting withou
 | UI contracts | [UIEngine](src/main/java/com/ui/engine/UIEngine.java), capabilities, locators and request/response values |
 | UI composition | [UiEngineProvider](src/main/java/com/ui/engine/UiEngineProvider.java), registry and factory |
 | UI lifecycle | [BaseTestUI](src/main/java/com/ui/runtime/BaseTestUI.java), session and runtime metadata |
-| API library | [BaseTestAPI](../atf-api/src/main/java/com/api/BaseTestAPI.java), owned by atf-api: HTTP execution, retries, polling and validation |
 | Reporting contracts | [ReportLogger](src/main/java/com/reporting/ReportLogger.java), TestStatus and [ReportingBackend SPI](src/main/java/com/reporting/spi/ReportingBackend.java) |
 | Steps | [StepLogger](src/main/java/com/reporting/StepLogger.java), scopes, console output and neutral report delegation |
 

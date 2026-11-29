@@ -2,8 +2,25 @@
 
 ## Overview
 
-The Selenium adapter implements Core UI contracts with Selenium WebDriver.
-Its coordinates are `com.ai:atf-selenium:1.0.0`.
+The Selenium adapter implements Core UI contracts with WebDriver and owns Chrome session acquisition. Consumers keep neutral UIActions and select this provider before the browser lifecycle starts.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
+| Selenium Java | WebDriver and Chrome session implementation | `compile` |
+| Gson | JSON for network evidence | `compile` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-selenium:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
 
 ## Ownership and entry points
 
@@ -39,11 +56,6 @@ WebDriver and other Selenium SDK types stay inside this adapter.
 
 ## Dependencies and configuration
 
-| Dependency | Purpose |
-|---|---|
-| [atf-core](../atf-core/README.md) | Neutral UI API, provider SPI, configuration and runtime metadata |
-| Selenium Java | Browser and driver implementation |
-
 Shared [Core settings](../atf-core/src/main/resources/framework.properties)
 control headless execution, window size, zoom, waits and screenshots.
 [SeleniumChromeDriverFactory](src/main/java/com/ui/engine/selenium/SeleniumChromeDriverFactory.java)
@@ -56,6 +68,9 @@ the actual installed versions.
 Install `com.ai:atf-selenium:1.0.0` in the consumer project; Core is transitive.
 Add `com.ai:atf-reporting:1.0.0` when published report evidence is required.
 Configure the consumer before TestNG starts:
+
+<details>
+<summary>Complete configuration and consumer example</summary>
 
 ```properties example
 ui.engine=selenium
@@ -97,6 +112,8 @@ public class SeleniumUiExampleTest extends BaseTestUI {
 The inherited hooks create and close the thread-owned browser session. The
 action/assertion code is shared with the [Playwright example](../atf-playwright/README.md#consumer-example);
 the installed provider and the pre-setup `ui.engine` setting select the adapter.
+
+</details>
 
 ## Acquisition failure and cleanup
 

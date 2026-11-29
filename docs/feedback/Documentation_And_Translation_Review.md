@@ -163,3 +163,18 @@ Structural/source checks complement human review of roles and translated meaning
 They are not an exhaustive dependency catalogue or a visual certificate for every
 Markdown renderer. Final feedback/edition checks and synchronized branch identities
 are captured separately in the external dossier.
+
+<a id="d-037"></a>
+## D-037: Module roles and complete direct-dependency scope
+
+Status: IN PROGRESS. Owner: module documentation and documentation governance.
+Priority 81 (impact 84 / exposure 81 / urgency 74).
+Baseline quality 90 (correctness 89 / verification 88 / clarity 93).
+
+- Keep each module purpose concise, with an open responsibility diagram and a closed legend.
+- Document all active direct dependencies in a closed three-column technology table; distinguish runtime, compiler and private verification scopes.
+- Check declarations against the owning POM, preserve source examples and correct stale aggregate-report ownership.
+- Retain EN/RO meaning, source routes and the existing test inventory; qualify both editions without new E2E or emulators.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-readmes-20261129.
+Closure requires real negative/repair controls, native paired test results and synchronized main/main_RO.

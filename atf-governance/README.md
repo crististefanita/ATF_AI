@@ -2,9 +2,27 @@
 
 ## Overview
 
-Code, dependency, test-selection and documentation governance has its own owner:
-com.ai:atf-governance:1.0.0. Reusable rules are packaged from main; existing
-annotated contracts and their negative controls execute from test.
+Governance protects module boundaries, source discipline, test selection and documentation. Reusable rules live in main; annotated checks and negative/repair controls execute from test.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| TestNG | Lifecycle hooks and test contracts | `compile` |
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `test` |
+| [API](../atf-api/README.md) | Reusable HTTP execution and response assertions | `test` |
+| [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
+| [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
+| [Reporting backend](../atf-reporting/README.md) | Optional Extent integration checks | `test` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
 
 ```mermaid
 flowchart LR

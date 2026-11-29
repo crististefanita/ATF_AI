@@ -2,9 +2,27 @@
 
 ## Overview
 
-A reusable REST API library: request execution, bounded retries, response assertions
-and API test lifecycle. Coordinates: `com.ai:atf-api:1.0.0`; Java packages are now
-`com.api`. Public class names remain stable; request and wait boundaries are described below.
+API provides reusable HTTP execution, bounded retries, polling and response assertions in `com.api`. Consumers own endpoints and expected business outcomes; Core supplies shared configuration and neutral reporting.
+
+<a id="module-technologies"></a>
+<details>
+<summary>Technologies — roles and Maven scopes</summary>
+
+| Technology | Role in this module | Maven scope |
+|---|---|---|
+| [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
+| REST Assured | Request specifications and HTTP execution | `compile` |
+| JSON Schema validator | Response schema assertions | `compile` |
+| Gson | JSON serialization and parsing | `compile` |
+| Lombok | Compile-time generated accessors and logging | `provided` |
+| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| Mockito | Isolated collaborator substitution in owned tests | `test` |
+
+`compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
+
+Coordinates: `com.ai:atf-api:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+
+</details>
 
 ```mermaid
 flowchart LR
