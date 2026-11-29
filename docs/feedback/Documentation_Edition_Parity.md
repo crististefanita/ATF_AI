@@ -18,7 +18,7 @@ that run stopped at governance before the application test module executed.
 <a id="d-040"></a>
 ## D-040: Reconcile the actual edition differences
 
-Status: IN PROGRESS. Owner: the affected document owners and the
+Status: VERIFIED. Owner: the affected document owners and the
 [edition policy](../governance/Readme_Editions.md).
 Priority 87 (impact 90 / exposure 88 / urgency 80).
 Baseline quality 78 (correctness 80 / verification 76 / clarity 78).
@@ -44,10 +44,24 @@ Acceptance:
 - Close this item after the real document differences are independently cleared.
   D-041 owns normalization signals; D-042 owns complete pair qualification.
 
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+
+Verified correction: Core observation guidance and Reporting evidence now precede
+their private package disclosures in both editions. Verification/ownership aliases
+select the matching section outside closed details. The Testing governance link
+keeps its label on one line; both default-suite owner routes are visible. Living
+HTML now selects the governance owner already named by its Markdown. Thirteen
+real English aliases identify their corresponding translated history/policy
+sections; no artificial module-boundary suffix was added.
+
+Missing owner routes, changed disclosures and removed real aliases are rejected
+and their restorations pass. Fresh source-bound rendering covers 28 module views
+and four Living views; the essential dedicated styles remain unchanged.
+
 <a id="d-041"></a>
 ## D-041: Calibrate Mermaid and anchor comparison
 
-Status: IN PROGRESS. Owner:
+Status: VERIFIED. Owner:
 [MarkdownDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java),
 especially `readmeContract` and `anchors`, with existing
 [edition controls](../../atf-governance/src/test/java/com/atf/governance/DocumentationEditionGovernanceTest.java) and
@@ -83,10 +97,26 @@ Repair approach and controls:
 Close after positive/negative fixtures and their repairs pass, then repeat the
 real paired check. Remaining D-040 differences must stay visible.
 
+Delivered quality 98 (correctness 99 / verification 99 / clarity 95).
+
+Verified correction: custom targets no longer consume automatic heading counters.
+The actual GitHub Core permalink and its documented naming contract calibrate
+the fixture; genuine repeated and suffix-colliding headings still need their
+real targets. The raw Markdown API response is retained with its missing-heading
+ID limitation and is not used as that oracle.
+
+Square/decision display labels can translate while IDs, shapes, directed edges,
+layout directives, commands and literals stay strict. A rectangle changed into
+a cylinder is rejected. Structural findings include the first EN/RO contract
+item; anchor findings list the exact missing aliases, with owned repair hints.
+The original 16 focused invocations fail on the old rules; the corrected selection
+passes 16, and the tightened 18-case selection includes owner-route and cylinder
+controls. Every mutation is restored and checked again.
+
 <a id="d-042"></a>
 ## D-042: Keep qualification and feedback evidence current
 
-Status: IN PROGRESS. Owner: [development checkpoints](../Development.md), the
+Status: VERIFIED. Owner: [development checkpoints](../Development.md), the
 [active register](README.md#active-todos) and
 [translation review contract](../governance/Readme_Editions.md).
 Priority 83 (impact 86 / exposure 82 / urgency 75).
@@ -115,6 +145,20 @@ Close after both editions pass the documented complete peer selection and their
 review metadata is current. No ignored failures, weakened rules or invented
 retroactive results qualify as closure.
 
+Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
+
+Verified correction: the complete documented pair selection plus architecture
+and source-scanner guards passes 343 cases in each direction on frozen candidate
+commits. Original native XML contains the actual peer input for both editions.
+The tightened shape controls pass 18 cases; the final committed pair is checked
+again with that stricter projection and current review metadata.
+
+The historical audit keeps the earlier 340/112-case selections local-only when
+the peer did not reach native XML. Earlier explicit-peer failures, Node controls
+and rendering retain their original outcomes and scopes. No old bytes or verdicts
+are rewritten. Reusable calibration and native-input proof belong to the
+[edition contract](../governance/Readme_Editions.md#comparison-calibration-and-proof).
+
 ## Reproduce and close
 
 From an isolated reactor root, supply the other edition through
@@ -137,8 +181,8 @@ changed visible layouts with the current source-bound rendering procedure. Only
 then close D-042. This backlog requests maintenance of existing contracts, with
 no new product flow or runtime feature.
 
-The current review retains the complete 183-case selection with one failure per edition and
-new regression controls in `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
-Corrected rules retain shapes, edges and genuine duplicate-heading suffixes.
-Real aliases, section order and routes are repaired; the criteria stay active
-until complete explicit-peer qualification succeeds in both directions.
+Current evidence: `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
+The three criteria are verified within their declared scopes. Final commits,
+native peer property, selections and original results are retained in the dossier;
+technical equality does not automatically certify every translation nuance.
+No E2E is added, no Atlas is regenerated and no emulator is used.

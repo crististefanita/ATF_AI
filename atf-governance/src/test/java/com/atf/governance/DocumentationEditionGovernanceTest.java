@@ -229,6 +229,7 @@ public class DocumentationEditionGovernanceTest {
                 {"    Budget --> Match\n", "", "DOC-EDITION-PARITY"},
                 {"Match{\"Gata?\"}", "Other{\"Gata?\"}", "DOC-EDITION-PARITY"},
                 {"Match{\"Gata?\"}", "Match[\"Gata?\"]", "DOC-EDITION-PARITY"},
+                {"Source[\"Intrare\"]", "Source[(\"Intrare\")]", "DOC-EDITION-PARITY"},
                 {"Budget{\"Buget disponibil?\"}", "Budget{{\"Buget disponibil?\"}}", "DOC-EDITION-PARITY"},
                 {"flowchart LR", "flowchart TD", "DOC-EDITION-PARITY"},
                 {"fill:#eef", "fill:#fee", "DOC-EDITION-PARITY"},

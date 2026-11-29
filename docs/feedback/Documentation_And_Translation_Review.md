@@ -396,6 +396,7 @@ rendering success alone did not establish prose-policy acceptance.
 Evidence: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Scores assess the guide and its verification, not product coverage or acceptance.
 
-The incoming edition feedback retains D-040–D-042 as active. D-043 addresses
-report navigation and its changed source only; local selections and reviewed
-digests do not establish complete cross-edition qualification.
+At this checkpoint, incoming edition feedback retained D-040–D-042 as active.
+D-043 addresses report navigation and its changed source; local selections and
+reviewed digests retain their scope. The [later paired repair](Documentation_Edition_Parity.md)
+records fresh complete qualification separately.

@@ -7,16 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-The explicit edition check has reproduced gaps. Keep the three repair criteria below active until their own acceptance checks pass.
+No accepted TODO remains for this review. D-040–D-042 retain their criteria, corrections and original evidence in the verified record.
 
-Active review: [edition parity and repair criteria](Documentation_Edition_Parity.md).
+Verified review: [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-040 | [Actual edition structure, routes and aliases](Documentation_Edition_Parity.md#d-040) | Document owners | 87 | 78 | IN PROGRESS | Clear real differences and preserve source/owner contracts |
-| D-041 | [Mermaid and anchor comparison calibration](Documentation_Edition_Parity.md#d-041) | Documentation rules | 86 | 80 | IN PROGRESS | Positive, negative and repaired fixtures; keep real drift visible |
-| D-042 | [Current qualification and feedback evidence](Documentation_Edition_Parity.md#d-042) | Edition workflow | 83 | 76 | IN PROGRESS | Complete explicit-peer gate, current review and scoped closure |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.
