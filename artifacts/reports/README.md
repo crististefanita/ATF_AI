@@ -39,6 +39,7 @@ Neither operation executes tests or changes a FAIL into PASS.
 The first location is relative to the producer's working directory; `current`
 locations are relative to this guide. Open `current/index.html` for navigation
 and `current/README.md` for selections, outcomes, revisions and limits.
+
 These generated readers exist only in a populated publication, not in a clean
 source checkout. “Current” means selected for readers, not executed against HEAD.
 
@@ -70,7 +71,9 @@ own this behavior. Relative paths resolve in the producing process.
 | Does the proof agree? | Audit and publication inventory | Consistency and hashes do not exhaustively certify pixels or assertions |
 
 Keep PASS, FAIL and SKIP distinct. Embedded screenshots and relative assets stay
-with their report. Some retained Extent readers use CDN assets; one HTML file
+with their report.
+
+Some retained Extent readers use CDN assets; one HTML file
 does not guarantee offline operation. Read the limits and sharing observations
 in `current/README.md` before distributing a report.
 

@@ -388,5 +388,10 @@ No Atlas or report is regenerated, no E2E is added and no emulator is used.
 Existing Java checks run against final commits; their original results belong
 to the review dossier, separately from product outcomes.
 
+The first 112-case selection in each edition rejected two dense reading units.
+The repair separates path ownership from publication scope, and evidence reading
+from distribution limits. Original failures remain alongside the corrected run;
+rendering success alone did not establish prose-policy acceptance.
+
 Evidence: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Scores assess the guide and its verification, not product coverage or acceptance.
