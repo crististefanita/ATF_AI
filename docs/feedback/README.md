@@ -9,7 +9,7 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
-Current review: [capture identity and concise module guidance](Documentation_And_Translation_Review.md#d-039).
+Current review: [Extent readers and evidence navigation](Documentation_And_Translation_Review.md#d-040).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|

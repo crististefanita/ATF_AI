@@ -357,3 +357,36 @@ or certify every renderer, screen or relationship meaning. Visual/source review
 remains required.
 
 </details>
+
+<a id="d-040"></a>
+## D-040: Extent readers and evidence navigation
+
+Status: VERIFIED within guide, visual-review and existing-publication scope.
+Owner: report guide and Reporting module.
+Priority 75 (impact 80 / exposure 75 / urgency 60).
+Baseline quality 84 (correctness 90 / verification 85 / clarity 75).
+Delivered quality 97 (correctness 98 / verification 97 / clarity 96).
+
+The earlier guide led with archive formats and lacked a map of Extent readers.
+Location, configured naming and XML/source correlation required separate searches;
+collection and verification commands were exposed by default.
+
+- The reports guide opens with an LR map and collapsed legend: run, HTML/XML, preservation and explicit selection.
+- Tables distinguish ordinary output from retained Playwright/Selenium UI readers and explain steps, native result, source and audit.
+- Defaults and filename rules link to live owners. Locations are relative to the producer or guide, without author-machine dependencies.
+- Historical formats and commands are collapsed; the Reporting README links to the single reader guide.
+
+Eight paired Chromium views at 1000 and 1440 retain source/HTML/DOM identity,
+without page/table overflow or clipped labels. The minimum label is 16 px.
+Visual review inspects both report guides at 1000. Layout validation accepts the
+clean source checkouts and existing publication; all 25 retained generated files
+remain byte-identical.
+
+The guide does not present historical reports as HEAD execution. Extent remains
+the active backend; XML, screenshot limits and CDN assets retain distinct meanings.
+No Atlas or report is regenerated, no E2E is added and no emulator is used.
+Existing Java checks run against final commits; their original results belong
+to the review dossier, separately from product outcomes.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
+Scores assess the guide and its verification, not product coverage or acceptance.

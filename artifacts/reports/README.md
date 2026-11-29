@@ -1,11 +1,85 @@
-# Report archives
+<a id="report-archives"></a>
+# Extent reports and evidence
 
+<a id="overview"></a>
 ## Overview
 
-Preserve completed ATF outputs by their specific purpose without changing report
-bytes or losing relative assets. The [collector](../../tools/collect-artifacts.mjs)
-uses Node 20+ built-ins and has no Maven/runtime-library dependency. Run it after
-the producing commands finish, from any checkout that contains this tool.
+Extent presents outcomes, steps and attachments from runs that use the
+[Reporting module](../../atf-reporting/README.md). Native XML retains the
+execution result; the source manifest identifies the code that ran.
+
+```mermaid
+flowchart LR
+    Run["Reporting-enabled run"] --> Extent["Extent HTML"]
+    Run --> Native["Native XML"]
+    Extent --> History["External history"]
+    Native --> History
+    History --> Current["Current selection"]
+```
+
+<details>
+<summary>Legend: production, preservation and selection</summary>
+
+Arrows follow outputs from the same completed run. Extent explains steps;
+XML and executed source retain the result and identity. Collection copies
+original bytes; publication selects explicitly bound readers and proof.
+Neither operation executes tests or changes a FAIL into PASS.
+
+</details>
+
+<a id="extent-readers"></a>
+## Where to read Extent reports
+
+| Reader | Relative location | Meaning |
+|---|---|---|
+| Ordinary run | `target/reports/ExtentReport_<timestamp>.html` | Steps and results from the reporting-enabled run |
+| Retained Playwright UI | `current/e2e/playwright/ExtentReport.html` | The existing UI selection, with adjacent proof |
+| Retained Selenium UI | `current/e2e/selenium/ExtentReport.html` | The same UI selection, executed through Selenium |
+
+The first location is relative to the producer's working directory; `current`
+locations are relative to this guide. Open `current/index.html` for navigation
+and `current/README.md` for selections, outcomes, revisions and limits.
+These generated readers exist only in a populated publication, not in a clean
+source checkout. “Current” means selected for readers, not executed against HEAD.
+
+<details>
+<summary>File naming and other Extent reader roles</summary>
+
+[Core defaults](../../atf-core/src/main/resources/framework.properties) select
+`reporting.engine=extent`, `reports.dir=target/reports` and
+`reports.timestamp.enabled=true`. `reports.timestamp.format` controls the
+timestamp. Without timestamps, the name is `ExtentReport.html`;
+`reports.file.name` can explicitly select a safe HTML filename.
+[Reporting settings](../../atf-reporting/src/main/java/com/reporting/adapters/extent/config/ExtentReportSettings.java)
+and [filename rules](../../atf-reporting/src/main/java/com/reporting/adapters/extent/config/ExtentReportFiles.java)
+own this behavior. Relative paths resolve in the producing process.
+
+- [Aggregate reporting](../../atf-reporting/src/main/java/com/reporting/aggregate/README.md) produces a separate reader from executed-case records; it stays in complete history unless explicitly selected.
+- `current/atlas-construction/ExtentReport.html` is a retained derived maintenance reader. It binds component, rendering and publisher proof; it is not product acceptance or a new MCP run.
+- Extent is the active reporting backend. Historical collector formats, including Allure, do not activate additional backends.
+
+</details>
+
+<a id="reading-evidence"></a>
+## How to read the evidence
+
+| Question | Read | Boundary |
+|---|---|---|
+| What happened? | The Extent case, steps and attachments | An action step PASS does not replace business validation |
+| What was executed? | Native XML and source manifest | Revision and selection may predate current source |
+| Does the proof agree? | Audit and publication inventory | Consistency and hashes do not exhaustively certify pixels or assertions |
+
+Keep PASS, FAIL and SKIP distinct. Embedded screenshots and relative assets stay
+with their report. Some retained Extent readers use CDN assets; one HTML file
+does not guarantee offline operation. Read the limits and sharing observations
+in `current/README.md` before distributing a report.
+
+<details>
+<summary>Technical archive classification</summary>
+
+The [collector](../../tools/collect-artifacts.mjs) uses Node 20+ built-ins. Run it
+only after producers finish. Categories describe file location and format,
+without deciding test outcomes.
 
 | Category | Observed producer/output | Interpretation |
 |---|---|---|
@@ -31,8 +105,9 @@ The collector visits the supplied root and immediate POM-bearing modules.
 - Aggregate/Allure trees retain their producer category; other media is indexed as browser evidence.
 - Classification describes location and format, not a verdict.
 
-Current ATF runs publish Extent. The Allure format in the format table identifies retained or external producer data; it is not an active ATF reporting backend.
+</details>
 
+<a id="ownership"></a>
 ## Ownership
 
 The caller supplies the completed validation root, a distinct archive root and a unique portable run ID.
@@ -70,10 +145,14 @@ Existing run IDs are rejected without overwriting.
 - Preserve that partial evidence and use a new ID for a corrected collection.
 - The collector does not delete source files, follow linked report trees or rewrite old evidence.
 
+<a id="collection"></a>
 ## Collection
 
 Resolve the work root as described in [Development](../../docs/Development.md).
 The inputs below refer to an existing completed run, its log and source manifest:
+
+<details>
+<summary>Collect a completed run and retain provenance</summary>
 
 ```powershell
 $snapshotRoot = (Resolve-Path -LiteralPath $env:ATF_ARTIFACT_SOURCE -ErrorAction Stop).Path
@@ -86,6 +165,8 @@ $runId = $env:ATF_ARTIFACT_RUN_ID
 node tools/collect-artifacts.mjs --source "$snapshotRoot" --output "$archiveRoot" --run-id "$runId" --revision "$($provenance.sourceCommit)" --evidence "$runLog" --evidence "$sourceManifest"
 ```
 
+</details>
+
 The revision is caller-declared and the source manifest is retained; collection alone cannot prove which source produced an old report.
 
 - For a configured custom reports.dir, external Surefire output or other report destination, repeat --include with category=existing-path.
@@ -97,6 +178,7 @@ Open index.html for category navigation. Some producer sites need a local HTTP
 server; serve the whole bundle when required by that format. The collector does
 not install a server, regenerate reports or reinterpret failures as successes.
 
+<a id="current-selection-and-history"></a>
 ## Current selection and history
 
 Select only the native XML/TAP, executed-source manifests and final verification receipts needed for the current summary.
@@ -120,6 +202,7 @@ Relocate a complete history snapshot together.
 - A source copy without Git metadata is reading context, not a substitute for canonical Git verification.
 - Retire an old current selection only after its intact external archive is verified.
 
+<a id="retained-ui-report-publication"></a>
 ## Retained UI report publication
 
 The explicit retained-product selection may publish one original reports/current/e2e/playwright/ExtentReport.html and one original reports/current/e2e/selenium/ExtentReport.html.
@@ -146,9 +229,13 @@ same retained methods and the two browser commands. The
 [living principles](../../docs/Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 own responsibilities and proof limits, including the demo-data cleanup gap.
 
+<a id="verification"></a>
 ## Verification
 
 From the reactor root, with Node 20+ available:
+
+<details>
+<summary>Run collector, publication and audit checks</summary>
 
 ```powershell
 $artifactRoot = Join-Path (Get-Location).Path 'artifacts'
@@ -156,6 +243,8 @@ node --test tools/collect-artifacts.test.mjs
 node --test tools/verify-ui-e2e-audit.test.mjs
 node tools/collect-artifacts.mjs --check-layout "$artifactRoot"
 ```
+
+</details>
 
 These filesystem/CLI regressions cover byte/asset fidelity, real failed reports,
 empty categories, overwrite refusal, invalid IDs, recursive destinations, linked
