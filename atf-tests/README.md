@@ -1,14 +1,22 @@
 # atf-tests
 
-## Overview
-
 Application-owned API/UI helpers and existing application checks live here.
 Library component tests belong to their library; [governance](../atf-governance/README.md)
 has a separate owner. The remaining provider integration checks compose both adapters.
 
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Product support, application checks and provider integration |
+| Consumer boundary | Library components stay in their owners; journeys need explicit selection |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Product components and provider integration |
+
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|
@@ -32,17 +40,18 @@ Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11
 
 ```mermaid
 flowchart LR
-    Product["Product helpers"] --> Local["Application components"]
-    Product --> Journeys["Existing journeys"]
-    Providers["Browser adapters"] --> Integration["Provider integration"]
+    Local["Application components"] --> Product["Product helpers"]
+    Journeys["Existing journeys"] --> Product
+    Integration["Provider integration"] --> Providers["Browser adapters"]
 ```
 
 <details>
 <summary>Legend: responsibility and execution boundary</summary>
 
-Arrows show which collaborators a check observes. Component checks use local
-inputs; integration checks deliberately compare providers. Existing application
-journeys require their deployment and identities and remain explicitly selected.
+Arrows run from checks to the collaborators they use. Application components
+and journeys use product helpers; integration checks compose browser adapters.
+Local inputs qualify components, while application journeys require their
+deployment and identities and remain explicitly selected.
 
 </details>
 

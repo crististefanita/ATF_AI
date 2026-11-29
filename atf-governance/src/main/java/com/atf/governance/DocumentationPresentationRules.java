@@ -32,6 +32,7 @@ final class DocumentationPresentationRules {
         int packageAnchors = 0;
         boolean awaitingPackageDisclosure = false;
         List<String> body = new ArrayList<>();
+        List<String> moduleOrientation = new ArrayList<>();
         for (int index = 0; index < lines.size(); index++) {
             String line = lines.get(index);
             Matcher marker = FENCE.matcher(line);
@@ -57,6 +58,7 @@ final class DocumentationPresentationRules {
                 comment = !comment;
             }
             String text = visible.toString().strip();
+            if (module && detailsDepth == 0 && !FENCE.matcher(text).matches()) moduleOrientation.add(text);
             if (awaitingPackageDisclosure && !text.isBlank()) {
                 if (detailsDepth != 0 || !DETAILS.matcher(text).matches()
                         || DocumentationReadabilityRules.hasOpenAttribute(text.substring("<details".length())))
@@ -81,9 +83,55 @@ final class DocumentationPresentationRules {
                 body.clear();
             }
         }
+        if (module) inspectModuleOrientation(relative, moduleOrientation, findings);
         if (module && diagramCount == 0) findings.add(relative + ":1 DOC-MODULE-OVERVIEW retain an open responsibility map under the overview");
         if (packageNotes && (packageAnchors != 1 || awaitingPackageDisclosure)) findings.add(relative + ":1 DOC-PACKAGE-DISCLOSURE retain exactly one real verification-packages anchor and its closed disclosure");
         return findings;
+    }
+
+    private static void inspectModuleOrientation(String relative, List<String> lines, List<String> findings) {
+        String rule = relative + ":1 DOC-MODULE-ORIENTATION ";
+        int section = -1;
+        for (int index = 0; index < lines.size(); index++) {
+            if (lines.get(index).startsWith("## ")) { section = index; break; }
+        }
+        MarkdownDocumentationRules.ModuleOrientationLabels labels = MarkdownDocumentationRules.moduleOrientationLabels(
+                section >= 0 && lines.get(section).equals(MarkdownDocumentationRules.moduleOrientationLabels(true).heading));
+        String heading = labels.heading;
+        String alias = "<a id=\"at-a-glance\"></a>", legacy = "<a id=\"overview\"></a>";
+        int technology = lines.indexOf("<a id=\"module-technologies\"></a>");
+        boolean introduced = section > 0 && lines.subList(0, section).stream()
+                .anyMatch(line -> !line.isBlank() && !line.startsWith("#") && !line.startsWith("<") && !line.startsWith("|"));
+        if (section < 0 || !lines.get(section).equals(heading) || !introduced || technology <= section
+                || lines.stream().filter(heading::equals).count() != 1
+                || lines.stream().filter(alias::equals).count() != 1 || lines.indexOf(alias) >= section
+                || lines.stream().filter(legacy::equals).count() != 1 || lines.indexOf(legacy) >= section) {
+            findings.add(rule + "keep the visible purpose, stable overview/at-a-glance targets and first At a glance section before technology details");
+            return;
+        }
+        List<String> keys = labels.keys;
+        String header = labels.header;
+        Map<String, String> rows = new LinkedHashMap<>();
+        boolean malformed = false;
+        for (String line : lines.subList(section + 1, technology)) {
+            if (!line.startsWith("|") || line.equals(header) || line.matches("\\|[ :|\\-]+\\|")) continue;
+            String[] cells = line.split("\\|", -1);
+            if (cells.length != 4 || !keys.contains(cells[1].strip()) || cells[2].isBlank()
+                    || rows.putIfAbsent(cells[1].strip(), cells[2].strip()) != null) malformed = true;
+        }
+        String suite = relative.equals("atf-governance/README.md") ? "framework-governance.xml" : "framework-local.xml";
+        int table = lines.indexOf(header);
+        boolean contiguous = table > section && table + 4 < technology
+                && lines.get(table + 1).matches("\\|[ :|\\-]+\\|");
+        for (int index = 0; contiguous && index < keys.size(); index++) {
+            String[] cells = lines.get(table + index + 2).split("\\|", -1);
+            contiguous = cells.length == 4 && cells[1].strip().equals(keys.get(index));
+        }
+        if (malformed || !contiguous || !new ArrayList<>(rows.keySet()).equals(keys)
+                || lines.subList(section + 1, technology).stream().filter(header::equals).count() != 1
+                || !rows.getOrDefault(keys.get(2), "").contains("](src/test/resources/suites/" + suite + ")")) {
+            findings.add(rule + "show one two-column result, consumer boundary and linked owned-suite table before the technology disclosure");
+        }
     }
 
     private static void inspectModuleMap(String relative, int opening, List<String> body, List<String> findings) {

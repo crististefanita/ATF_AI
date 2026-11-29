@@ -1,12 +1,20 @@
 # atf-reporting
 
-## Overview
-
 Reporting implements Core’s neutral ReportingBackend contract and translates TestNG lifecycle and step events into Extent HTML. It owns report sessions, attachments and publication; test code owns acceptance.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Extent HTML, attachments and aggregate publication |
+| Consumer boundary | Tests own acceptance; the backend publishes their supplied evidence |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Backend, listener, aggregate and HTML contracts |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

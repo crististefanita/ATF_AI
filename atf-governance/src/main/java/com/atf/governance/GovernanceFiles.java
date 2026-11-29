@@ -248,6 +248,7 @@ final class GovernanceFiles {
                 "DocumentationRootGovernanceTest", "DocumentationEditionGovernanceTest",
                 "LivingPrinciplesGovernanceTest", "DocumentationStructureGovernanceTest",
                 "FeedbackGovernanceTest", "DocumentationPublicationGovernanceTest");
+        String modulePresentation = documentation + ",DocumentationReadabilityRulesTest";
         String policy = "docs/governance/Code_And_Documentation_Policy.md";
         String structure = "docs/Architecture.md";
         help(result, "SUITE-DISABLED",
@@ -417,11 +418,15 @@ final class GovernanceFiles {
         help(result, "DOC-PACKAGE-DISCLOSURE",
                 "Secondary library verification-package guidance is exposed, hidden in an example or no longer reachable through its stable anchor.",
                 "Restore one real verification-packages anchor immediately before a closed details block in the owning library/governance README. Keep the existing package owner link and private-fixture boundary. Leave the real verification decision and application API/UI package map visible; inspect both editions after repair.",
-                policy + "#verification-package-disclosures", documentation);
+                policy + "#verification-package-disclosures", modulePresentation);
+        help(result, "DOC-MODULE-ORIENTATION",
+                "A module guide lacks visible purpose, result, consumer boundary or an owned verification route.",
+                "Restore the concise introduction and first open At a glance section (Pe scurt in Romanian), with stable overview/at-a-glance targets. Put one two-column Decision/Contract table with Result, Consumer boundary and Verify before the technology disclosure. Link the actual owned local suite, preserve incoming routes and inspect both editions after the real repair.",
+                policy + "#module-technology-and-boundary-guides", modulePresentation);
         help(result, "DOC-MODULE-DIAGRAM DOC-MODULE-OVERVIEW",
                 "A module responsibility map is hidden, too late, too sparse or too dense to orient the reader.",
-                "Show the first map openly under Overview, before detailed owner sections. Use 4–8 explicitly labelled responsibilities, each with at most two nonempty lines of 24 characters. Keep the flow horizontal and explain arrows and exact classes in the adjacent closed legend. Preserve source meaning; inspect EN/RO at 1000 and 1440 desktop widths, including expanded tables and effective label size. Source budgets do not prove rendered geometry or semantic truth.",
-                policy + "#module-diagram-rendering", documentation);
+                "Show the first map openly under At a glance, before detailed owner sections. Use 4–8 explicitly labelled responsibilities, each with at most two nonempty lines of 24 characters. Keep the flow horizontal and explain arrows and exact classes in the adjacent closed legend. Preserve source meaning; inspect EN/RO at 1000 and 1440 desktop widths, including expanded tables and effective label size. Source budgets do not prove rendered geometry or semantic truth.",
+                policy + "#module-diagram-rendering", modulePresentation);
         help(result, "DOC-MODULE-TECHNOLOGY",
                 "A module guide misstates or hides its direct technologies, verification dependencies or Maven scopes.",
                 "Restore one closed three-column disclosure after the module overview. Compare every active direct POM declaration, including the Core tests classifier, with its named role and exact scope; managed, inactive and transitive declarations do not qualify. Correct the actual module/POM route, keep precise versions in Maven and rerun the real negative and repaired fixture in both editions. Review role meaning separately.",

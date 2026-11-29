@@ -1,12 +1,20 @@
 # atf-core
 
-## Overview
-
 Core supplies configuration, browser-neutral UI contracts and lifecycle, and neutral reporting interfaces. Consumers choose browser and reporting implementations through separate modules.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Neutral configuration, UI lifecycle and reporting contracts |
+| Consumer boundary | Browser sessions and HTML publication use separately selected providers |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Configuration, waits, lifecycle and steps |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

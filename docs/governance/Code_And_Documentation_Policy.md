@@ -541,6 +541,14 @@ in both languages. See [orientation](../../README.md#at-a-glance) and the
 <a id="module-technology-and-boundary-guides"></a>
 ## Module technology and boundary guides
 
+Requirement DOC-MODULE-ORIENTATION-001: each Maven module guide starts with a
+concise purpose and consumer relationship, then At a glance as its first open
+H2 (Pe scurt in Romanian). Preserve overview and at-a-glance targets. A compact
+two-column Decision/Contract table names the result, consumer boundary and
+linked local verification selection before the closed technology table. Keep
+the first responsibility map visible and explain arrows in its closed legend.
+Source and rendering controls complement review of actual contracts.
+
 Requirement DOC-MODULE-TECHNOLOGY-001: every module README starts with its purpose
 and consumer relationship. One closed three-column technology table follows the
 overview: technology, concise role and exact Maven scope. Include every active

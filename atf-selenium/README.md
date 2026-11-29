@@ -1,12 +1,20 @@
 # atf-selenium
 
-## Overview
-
 The Selenium adapter implements Core UI contracts with WebDriver and owns Chrome session acquisition. Consumers keep neutral UIActions and select this provider before the browser lifecycle starts.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Chrome sessions behind the neutral UI contract |
+| Consumer boundary | Core selects the provider; the adapter owns WebDriver resources |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Provider, engine and network components; no browser launch |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

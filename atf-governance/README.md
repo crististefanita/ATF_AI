@@ -1,12 +1,20 @@
 # atf-governance
 
-## Overview
-
 Governance protects module boundaries, source discipline, test selection and documentation. Reusable rules live in main; annotated checks and negative/repair controls execute from test.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Owned findings with rule, repair hint and recheck |
+| Consumer boundary | Source inspection and controlled fixtures qualify declared contracts |
+| Verify | [Local suite](src/test/resources/suites/framework-governance.xml): Architecture, documentation and negative/repair controls |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

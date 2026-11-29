@@ -59,6 +59,24 @@ final class MarkdownDocumentationRules {
 
     static Pattern languageMarkers() { return ROMANIAN_PROSE; }
 
+    /** Localized schema values are data, shared by presentation rules and their controls. */
+    static ModuleOrientationLabels moduleOrientationLabels(boolean romanian) {
+        return romanian
+                ? new ModuleOrientationLabels("## Pe scurt", "| Decizie | Contract |", List.of("Rezultat", "Limita integrării", "Verificare"))
+                : new ModuleOrientationLabels("## At a glance", "| Decision | Contract |", List.of("Result", "Consumer boundary", "Verify"));
+    }
+
+    static final class ModuleOrientationLabels {
+        final String heading;
+        final String header;
+        final List<String> keys;
+        private ModuleOrientationLabels(String heading, String header, List<String> keys) {
+            this.heading = heading;
+            this.header = header;
+            this.keys = keys;
+        }
+    }
+
     static List<String> validate(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
         String edition = readmeEdition(root, violations);
@@ -118,7 +136,9 @@ final class MarkdownDocumentationRules {
             }
             if (GovernanceFiles.MODULES.stream().anyMatch(module -> relative.equals(module + "/README.md"))
                     || relative.equals("atf-atlas/README.md") || ARTIFACT_GUIDES.contains(relative)) {
-                for (String section : List.of("Overview", "Ownership", "Verification|Execution")) {
+                String orientation = GovernanceFiles.MODULES.stream().anyMatch(module -> relative.equals(module + "/README.md"))
+                        ? "Overview|At a glance" : "Overview";
+                for (String section : List.of(orientation, "Ownership", "Verification|Execution")) {
                     if (visible.stream().map(MarkdownDocumentationRules::canonicalReadmeLine)
                             .noneMatch(line -> line.matches("^## (?:" + section + ")(?:\\s.*)?$"))) {
                         violations.add(relative + ":1 DOC-OWNER missing owner section: " + section);

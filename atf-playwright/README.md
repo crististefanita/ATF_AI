@@ -1,12 +1,20 @@
 # atf-playwright
 
-## Overview
-
 The Playwright adapter implements Core UI contracts with Playwright. Consumers keep neutral UIActions and select this provider before the browser lifecycle starts.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | Playwright sessions behind the neutral UI contract |
+| Consumer boundary | Select the provider before Core starts the class-scoped session |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Provider acquisition, cleanup and observations; no browser launch |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

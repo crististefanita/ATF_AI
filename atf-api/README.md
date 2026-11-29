@@ -1,12 +1,20 @@
 # atf-api
 
-## Overview
-
 API provides reusable HTTP execution, bounded retries, polling and response assertions in `com.api`. Consumers own endpoints and expected business outcomes; Core supplies shared configuration and neutral reporting.
+
+<a id="overview"></a>
+<a id="at-a-glance"></a>
+## At a glance
+
+| Decision | Contract |
+|---|---|
+| Result | HTTP observations, bounded retries and response assertions |
+| Consumer boundary | Consumers supply endpoints, authorization and business expectations |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): API/Core ownership, lifecycle and console contracts |
 
 <a id="module-technologies"></a>
 <details>
-<summary>Technologies — roles and Maven scopes</summary>
+<summary><strong>Technology stack — roles and Maven scopes</strong></summary>
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|

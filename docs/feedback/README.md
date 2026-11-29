@@ -7,7 +7,7 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No accepted TODO remains for this review. D-044 retains its criteria, correction and original evidence.
+No accepted TODO remains. Verified criteria, corrections and original evidence stay with their review owners.
 
 Verified reviews: [orientation and technologies](Documentation_And_Translation_Review.md#d-044); [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
