@@ -175,7 +175,7 @@ vizual pentru orice renderer Markdown. Verificările finale de feedback/ediție
 <a id="d-037"></a>
 ## D-037: Rolurile modulelor și scopul tuturor dependențelor directe
 
-Stare: IN PROGRESS. Responsabil: documentația modulelor și guvernanța documentației.
+Stare: VERIFIED în sfera documentației și a guvernanței bazate pe surse. Responsabil: documentația modulelor și guvernanța documentației.
 Prioritate 81 (impact 84 / expunere 81 / urgență 74).
 Calitate inițială 90 (corectitudine 89 / verificare 88 / claritate 93).
 
@@ -186,3 +186,50 @@ Calitate inițială 90 (corectitudine 89 / verificare 88 / claritate 93).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-readmes-20261129.
 Închiderea cere controale reale de respingere/reparare, rezultate native în ambele ediții și main/main_RO sincronizate.
+
+Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
+
+Cele șapte ghiduri de module prezintă concis scopul și toate cele 45 de declarații
+directe din configurația implicită a POM-urilor. Tabelele cu trei coloane disting
+compile, runtime, provided și test, inclusiv clasificatorul privat Core. Core are
+o diagramă proprie de compoziție; legendele, exemplele complete de browser și
+comenzile rămân colapsate. Trei ghiduri de pachete clarifică responsabilitatea
+ascultătorului Core, a contractelor de pași și a publicării agregate.
+
+DOC-MODULE-TECHNOLOGY respinge deriva tabelului și a sursei prin 90 de controale
+negative în testul existent. O regulă dezactivată produce eșecul nativ așteptat;
+regula reparată trece. O invocare inițială cu un argument PowerShell separat
+greșit se oprește înainte de teste și este păstrată distinct. Ambele selecții
+complete de guvernanță trec câte 340 de cazuri, fără eșecuri, erori sau omiteri.
+
+Inventarul de 585 de metode și 113 responsabili executabili, codul de execuție,
+POM-urile și Atlasul rămân neschimbate. Toate cele 55 de perechi de documente
+păstrează codul, structura și legăturile tehnice. Verificarea finală a feedback-ului
+și a edițiilor este capturată separat după această închidere. Aceste rezultate
+nu rerulează întregul runtime sau scenariile de produs.
+
+<details>
+<summary>Comparație focalizată a documentației — ATF_AI / ATF-J0 / ATF-J1</summary>
+
+Notele 1–100 sunt judecăți de revizuire a surselor selectate, nu procente de
+acoperire sau verdicte de execuție pentru proiecte întregi. J0 și J1 au modificări
+locale înregistrate; fișierele citite sunt păstrate în dosarul extern. Nu le-am
+rulat testele în această revizuire.
+
+| Axă | ATF_AI | ATF-J0 | ATF-J1 |
+|---|---:|---:|---:|
+| Orientarea README-ului principal | 97 | 94 | 96 |
+| Prezentarea tehnologiilor în README-ul principal | 98 | 95 | 94 |
+| Scopul și responsabilitățile modulelor | 97 | 94 | 96 |
+| Trasabilitatea tehnologiilor și scopurilor pe module | 98 | 90 | 91 |
+| Ghidarea consumatorului reutilizabil | 96 | 95 | 94 |
+| Sensul diagramelor și legende | 94 | 91 | 94 |
+| Concizie și detalii progresive | 96 | 90 | 93 |
+| Guvernanța executabilă a documentației | 97 | 95 | 96 |
+
+Controalele automate completează revizuirea umană a sensului rolurilor și a
+diagramelor; nu certifică fiecare formulare sau randarea în orice cititor Markdown.
+Scorul diagramelor păstrează explicit această limită. README-ul principal și
+prezentarea sa tehnologică au fost reverificate; conținutul lor rămâne stabil.
+
+</details>
