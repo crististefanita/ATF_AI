@@ -9,14 +9,14 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri acceptate pentru această revizie. D-040–D-042 își păstrează criteriile, corecțiile și dovezile originale în înregistrarea verificată.
+D-044 verifică orientarea și tehnologiile din README-ul principal. Criteriile închise își păstrează dovezile originale.
 
 Revizuire verificată: [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-044 | Orientare și tehnologii corelate cu sursa | README principal / guvernanță | 77 | 87 | IN PROGRESS | [Criterii](Documentation_And_Translation_Review.md#d-044) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

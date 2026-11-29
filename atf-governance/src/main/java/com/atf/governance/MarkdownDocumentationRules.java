@@ -148,18 +148,81 @@ final class MarkdownDocumentationRules {
         return violations;
     }
 
-    static List<String> validateTechnologyStack(Path root) throws Exception {
-        List<String> findings = new ArrayList<>();
-        Path file = root.resolve("README.md");
-        if (!Files.isRegularFile(file)) return List.of("README.md:1 DOC-TECHNOLOGY-STACK missing root guide");
+    private static List<String> visibleRootReadme(Path root, Path file, List<String> findings) throws Exception {
         String raw = Files.readString(file);
         Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(raw);
         StringBuffer masked = new StringBuffer();
         while (comments.find()) comments.appendReplacement(masked,
                 Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
         comments.appendTail(masked);
-        List<String> lines = withoutFences(List.of(masked.toString().split("\\R", -1)), root, file,
-                findings, new HashSet<>());
+        return withoutFences(List.of(masked.toString().split("\\R", -1)), root, file, findings, new HashSet<>());
+    }
+
+    static List<String> validateAtAGlance(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Path file = root.resolve("README.md");
+        String rule = "README.md:1 DOC-README-AT-A-GLANCE ";
+        if (!Files.isRegularFile(file)) return List.of(rule + "missing root orientation");
+        List<String> lines = visibleRootReadme(root, file, findings);
+        String heading = readmeEdition(root, findings).equals("ro") ? "## Pe scurt" : "## At a glance";
+        List<Integer> sections = new ArrayList<>(), orientations = new ArrayList<>(), aliases = new ArrayList<>();
+        int depth = 0;
+        int[] depths = new int[lines.size()];
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index).strip();
+            depths[index] = depth;
+            if (line.matches("##\\s+.*")) sections.add(index);
+            if (line.equals(heading)) orientations.add(index);
+            if (line.equals("<a id=\"at-a-glance\"></a>")) aliases.add(index);
+            Matcher tags = Pattern.compile("</?details\\b[^>]*>", Pattern.CASE_INSENSITIVE).matcher(line);
+            while (tags.find()) depth += tags.group().startsWith("</") ? -1 : 1;
+        }
+        if (orientations.size() != 1 || sections.isEmpty() || !orientations.get(0).equals(sections.get(0))
+                || depths[orientations.get(0)] != 0 || aliases.size() != 1
+                || aliases.get(0) >= orientations.get(0) || depths[aliases.get(0)] != 0
+                || lines.subList(0, sections.get(0)).stream().anyMatch(line -> line.contains("<details"))) {
+            findings.add(rule + "use one open first " + heading + " with its stable at-a-glance target, before disclosures");
+            return findings;
+        }
+        int start = orientations.get(0) + 1, end = sections.size() > 1 ? sections.get(1) : lines.size();
+        int map = -1, maps = 0;
+        for (int index = 0; index + 1 < lines.size(); index++) {
+            List<String> header = tableCells(lines.get(index)).stream()
+                    .map(MarkdownDocumentationRules::canonicalModuleHeader).collect(Collectors.toList());
+            if (header.equals(List.of("Module", "Responsibility")) && isTableSeparator(lines.get(index + 1))) {
+                maps++;
+                if (index >= start && index < end && depths[index] == 0) map = index;
+            }
+        }
+        if (maps != 1 || map < 0) {
+            findings.add(rule + "keep the single open two-column module map inside the orientation section");
+            return findings;
+        }
+        String prose = lines.subList(start, map).stream().map(String::strip)
+                .filter(line -> !line.isEmpty() && !line.startsWith("<")).collect(Collectors.joining(" "));
+        int words = prose.isBlank() ? 0 : prose.split("\\s+").length;
+        if (words < 8 || words > 60) findings.add(rule + "introduce purpose and ownership in 8–60 words before the module map");
+        List<String> modules = new ArrayList<>();
+        int row = map + 2;
+        while (row < end && isTableRow(lines.get(row))) {
+            List<String> cells = tableCells(lines.get(row));
+            if (cells.size() != 2 || cells.get(1).isBlank()) findings.add(rule + "retain a concise responsibility for each module");
+            modules.add(cells.isEmpty() ? "" : cells.get(0).strip());
+            row++;
+        }
+        List<String> expected = GovernanceFiles.MODULES.stream()
+                .map(module -> "[" + module + "](" + module + "/README.md)").collect(Collectors.toList());
+        if (!modules.equals(expected)) findings.add(rule + "match the seven actual module owners and their local README routes");
+        if (!lines.subList(row, end).contains("<a id=\"technology-stack\"></a>"))
+            findings.add(rule + "place the secondary technology disclosure after the module map in this section");
+        return findings;
+    }
+
+    static List<String> validateTechnologyStack(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Path file = root.resolve("README.md");
+        if (!Files.isRegularFile(file)) return List.of("README.md:1 DOC-TECHNOLOGY-STACK missing root guide");
+        List<String> lines = visibleRootReadme(root, file, findings);
         List<Integer> anchors = new ArrayList<>();
         for (int index = 0; index < lines.size(); index++) {
             if (lines.get(index).strip().equals("<a id=\"technology-stack\"></a>")) anchors.add(index);
@@ -173,14 +236,21 @@ final class MarkdownDocumentationRules {
         int closing = opening + 1;
         while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
         String location = "README.md:" + (anchor + 1) + " DOC-TECHNOLOGY-STACK ";
-        boolean afterSection = lines.subList(0, anchor).stream().anyMatch(line -> line.stripLeading().startsWith("## "));
-        boolean hasIntroduction = lines.subList(0, anchor).stream().map(String::strip)
-                .anyMatch(line -> !line.isEmpty() && !line.startsWith("#") && !line.startsWith("<"));
+        boolean romanian = readmeEdition(root, findings).equals("ro");
+        List<String> sections = lines.subList(0, anchor).stream().map(String::strip)
+                .filter(line -> line.startsWith("## ")).collect(Collectors.toList());
+        boolean inOrientation = sections.equals(List.of(romanian ? "## Pe scurt" : "## At a glance"));
         if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
-                || closing >= lines.size() || afterSection || !hasIntroduction) {
-            findings.add(location + "place the technology table in one closed disclosure after the introduction");
+                || closing >= lines.size() || !inOrientation
+                || lines.subList(opening, Math.min(closing, lines.size())).stream().anyMatch(line -> line.strip().startsWith("## "))) {
+            findings.add(location + "place the closed technology disclosure inside the first orientation section");
             return findings;
         }
+        String summary = romanian ? "<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>"
+                : "<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>";
+        if (lines.subList(opening + 1, closing).stream().filter(line -> line.strip().equals(summary)).count() != 1
+                || lines.subList(opening + 1, closing).stream().filter(line -> line.contains("<summary")).count() != 1)
+            findings.add(location + "use one bold localized summary naming runtime, reporting and verification");
         String[][] technologies = {
                 {"Java + Maven", "pom.xml", "", ""},
                 {"TestNG", "atf-core/README.md", "", ""},
@@ -193,7 +263,8 @@ final class MarkdownDocumentationRules {
                 {"SnakeYAML Engine", "atf-core/src/main/java/com/support/README.md", "", ""},
                 {"Lombok", "pom.xml", "", "provided"},
                 {"SLF4J", "atf-core/README.md", "", ""},
-                {"Markdown + Mermaid", "docs/README.md", "", ""}
+                {"Markdown + Mermaid", "docs/README.md", "", ""},
+                {"Node.js", "atf-governance/tools/readme-rendering.test.mjs", "", ""}
         };
         java.util.Map<String, List<String>> rows = new java.util.LinkedHashMap<>();
         int headers = 0;

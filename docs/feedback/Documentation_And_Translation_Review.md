@@ -414,3 +414,29 @@ La acest checkpoint, feedback-ul integrat păstra D-040–D-042 active. D-043
 privește orientarea în rapoarte și sursa modificată; selecțiile locale și
 amprentele revizuite își păstrează sfera. [Corecția ulterioară a perechii](Documentation_Edition_Parity.md)
 păstrează separat calificarea completă nouă.
+
+
+<a id="d-044"></a>
+## D-044: orientare principală și tehnologii corelate cu sursa
+
+Stare: IN PROGRESS.
+Responsabil: README principal și guvernanța documentației.
+Prioritate 77 (impact 80 / expunere 75 / urgență 70).
+Calitate inițială 87 (corectitudine 94 / verificare 86 / claritate 79).
+
+Modelul atf-j0 pune orientarea locală înaintea detaliilor. README-ul nostru
+avea deja tehnologii verificate, dar tabelul preceda secțiunile și lipsea
+„Pe scurt”. Adaptarea păstrează arhitectura reală cu șapte module.
+
+- O singură hartă vizibilă explică responsabilitățile înaintea detaliilor.
+- Zona tehnologică închisă separă execuția, raportarea și verificarea.
+- Testele resping orientarea ascunsă, repetată, târzie sau în limba greșită.
+- Proprietarii, declarațiile active și scope-urile păstrează verificările stricte.
+- Fiecare control negativ trebuie reparat și reverificat cu indicii utile.
+
+Acceptanță: verificarea completă a edițiilor cu pereche explicită, controale
+negative și reparate, apoi inspecție Chromium locală la 1000 și 1440.
+Nu se adaugă E2E, nu se regenerează Atlas și nu se folosesc emulatoare.
+Guvernanța structurală nu certifică automat fiecare sens al descrierilor.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/readme-orientation-20261129`.

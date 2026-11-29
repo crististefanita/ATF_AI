@@ -404,8 +404,12 @@ final class GovernanceFiles {
                 policy + "#portable-paths-and-executable-facts", documentation);
         help(result, "DOC-TECHNOLOGY-STACK",
                 "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
-                "Keep one closed three-column technology disclosure after the introduction. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
+                "Keep one closed three-column technology disclosure after the open module map inside At a glance / Pe scurt. Use the bold localized runtime, reporting and verification summary. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
                 "README.md#technology-stack", documentation);
+        help(result, "DOC-README-AT-A-GLANCE",
+                "The root README hides, duplicates or misplaces its local orientation, or no longer maps the real module owners.",
+                "Keep At a glance / Pe scurt as the first open H2 with the at-a-glance target. Explain purpose and ownership in 8–60 words, then show the single two-column seven-module map with real owner links and responsibilities. Place the closed technology disclosure after it, before the next H2. Comments and fenced examples do not satisfy the contract. Restore the failing case, rerun both editions and inspect the rendered meaning and layout.",
+                "README.md#at-a-glance", documentation);
         help(result, "DOC-PACKAGE-DISCLOSURE",
                 "Secondary library verification-package guidance is exposed, hidden in an example or no longer reachable through its stable anchor.",
                 "Restore one real verification-packages anchor immediately before a closed details block in the owning library/governance README. Keep the existing package owner link and private-fixture boundary. Leave the real verification decision and application API/UI package map visible; inspect both editions after repair.",

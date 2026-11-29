@@ -3,9 +3,24 @@
 
 ATF este un framework Java modular pentru automatizarea testelor API REST și UI în browser. REST Assured susține verificările API, iar Playwright sau Selenium furnizează motorul de browser. Ciclul de viață TestNG, rapoartele HTML Extent opționale și guvernanța executabilă mențin coerente dovezile execuției, codul și documentația.
 
+<a id="at-a-glance"></a>
+## Pe scurt
+
+Cele șapte module separă contractele reutilizabile, execuția, raportarea și verificarea. Testele aplicației compun aceste biblioteci; guvernanța protejează granițele lor.
+
+| Modul | Responsabilitate |
+|---|---|
+| [atf-core](atf-core/README.md) | Configurare, contracte UI, ciclu de viață și SPI de raportare |
+| [atf-api](atf-api/README.md) | Execuție REST Assured reutilizabilă, reîncercări și aserțiuni ale răspunsului |
+| [atf-playwright](atf-playwright/README.md) | Implementarea contractului UI prin Playwright |
+| [atf-selenium](atf-selenium/README.md) | Implementarea contractului UI prin Selenium |
+| [atf-reporting](atf-reporting/README.md) | Adaptoare de raportare TestNG și publicare agregată |
+| [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente |
+| [atf-tests](atf-tests/README.md) | Suport și verificări ale aplicației; integrare între furnizori |
+
 <a id="technology-stack"></a>
 <details>
-<summary>Tehnologii — roluri și utilizare</summary>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
 
 | Tehnologie | Rol în ATF | Responsabil / utilizare |
 |---|---|---|
@@ -21,6 +36,7 @@ ATF este un framework Java modular pentru automatizarea testelor API REST și UI
 | Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |
 | SLF4J | Diagnosticarea bibliotecilor și implementarea jurnalizării la execuție | [atf-core](atf-core/README.md) |
 | Markdown + Mermaid | Ghidurile proiectului și diagrame de arhitectură | [Documentație](docs/README.md) |
+| Node.js | Verificări de componente pentru randarea documentației | [Guvernanța randării](atf-governance/tools/readme-rendering.test.mjs) |
 
 Identitatea compilării: `com.ai:atf-parent:1.0.0`. Tabelul selectează tehnologiile
 principale și bibliotecile de suport; versiunile dependențelor și plugin-urilor
@@ -32,16 +48,6 @@ aparțin POM-ului [părinte](pom.xml) și POM-urilor modulelor.
 ## Designul într-o singură imagine
 
 Core oferă configurarea, contractele UI și interfețele neutre de raportare. Execuția API, implementările de browser și publicarea HTML au responsabili separați; verificările de guvernanță protejează aceste limite.
-
-| Modul | Responsabilitate |
-|---|---|
-| [atf-core](atf-core/README.md) | Configurare, contracte UI, ciclu de viață și SPI de raportare |
-| [atf-api](atf-api/README.md) | Execuție REST Assured reutilizabilă, reîncercări și aserțiuni ale răspunsului |
-| [atf-playwright](atf-playwright/README.md) | Implementarea contractului UI prin Playwright |
-| [atf-selenium](atf-selenium/README.md) | Implementarea contractului UI prin Selenium |
-| [atf-reporting](atf-reporting/README.md) | Adaptoare de raportare TestNG și publicare agregată |
-| [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente |
-| [atf-tests](atf-tests/README.md) | Suport și verificări ale aplicației; integrare între furnizori |
 
 ```mermaid
 flowchart LR

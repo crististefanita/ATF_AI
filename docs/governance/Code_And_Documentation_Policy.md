@@ -552,13 +552,26 @@ intenționat. Singura excepție UI a raportării este UiReportSubject exact, exc
 metadate; metodele adnotate sau alte clase sunt respinse. Vezi
 [pachetele de verificare](../Module_Test_Ownership.md#verification-package-map).
 
-Cerința DOC-TECHNOLOGY-001: README-ul principal prezintă concis framework-ul real
-și păstrează un singur tabel selectiv cu trei coloane într-o zonă colapsată după
-introducere. Rândurile numesc modulul responsabil și rolul în execuție; raportarea
-opțională, mock-urile de test și suportul compilatorului cu provided rămân explicite.
-Verifică declarațiile Maven directe active, fără exemple gestionate sau inactive.
-Versiunile exacte rămân în sursele de compilare; controalele structurale completează
-revizuirea umană a rolurilor și a sensului EN/RO. Vezi
+Cerința DOC-README-ORIENTATION-001: README-ul principal începe cu o introducere
+concisă, apoi cu primul H2 vizibil, „Pe scurt” („At a glance” în EN).
+Explică scopul și responsabilitățile în 8–60 de cuvinte și prezintă o singură
+hartă deschisă, cu două coloane, pentru cele șapte module reale. Păstrează
+responsabilitățile concise, rutele locale și ancora stabilă `at-a-glance`.
+Comentariile, exemplele și secțiunile ascunse nu satisfac orientarea.
+
+Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
+tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
+este „Tehnologii — execuție, raportare și verificare”; ediția EN folosește
+titlul echivalent. Fiecare rând numește rolul și responsabilul real. Raportarea
+opțională, mock-urile doar pentru teste și suportul de compilare provided rămân explicite.
+
+Verifică declarațiile Maven directe și active, nu exemplele gestionate sau
+inactive; Node.js verifică randarea documentației, fără rol în execuția Java.
+Versiunile exacte rămân în fișierele responsabile de compilare. Diagrama de
+arhitectură urmează în secțiunea proprie; nu repeta inventarul modulelor.
+Indiciile de reparare identifică regula, responsabilul și reverificarea.
+Revizuirea sensului și a randării completează guvernanța structurală, în ambele
+limbi. Vezi [orientarea](../../README.md#at-a-glance) și
 [tehnologiile](../../README.md#technology-stack).
 
 <a id="module-technology-and-boundary-guides"></a>

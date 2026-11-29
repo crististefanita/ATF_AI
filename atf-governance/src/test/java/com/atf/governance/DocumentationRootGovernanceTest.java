@@ -111,6 +111,7 @@ public class DocumentationRootGovernanceTest {
     public void rootReadmeStaysAnOrientationMapAndRoutesConsumerExamplesToTheirOwners() throws Exception {
         Path source = GovernanceFiles.root();
         assertValid(MarkdownDocumentationRules.validate(source));
+        assertValid(MarkdownDocumentationRules.validateAtAGlance(source));
         assertValid(MarkdownDocumentationRules.validateTechnologyStack(source));
         assertTechnologyStackControls(source);
         assertValid(MarkdownDocumentationRules.validateModuleTechnologies(source));
@@ -161,6 +162,7 @@ public class DocumentationRootGovernanceTest {
             fixture.write("pom.xml", Files.readString(source.resolve("pom.xml")));
             String original = Files.readString(source.resolve("README.md"));
             fixture.write("README.md", original);
+            assertAtAGlanceControls(fixture, original);
             assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
             int begin = original.indexOf("<a id=\"technology-stack\"></a>");
             int end = original.indexOf("</details>", begin) + "</details>".length();
@@ -174,6 +176,9 @@ public class DocumentationRootGovernanceTest {
             String processor = technologyRow(original, "Lombok");
             for (String broken : List.of(original.replace(block, ""),
                     block + '\n' + original.replace(block, ""),
+                    original.replace(block, "") + '\n' + block,
+                    original.replace(block, block.replaceAll("<summary>.*?</summary>", "<summary>Dependencies</summary>")),
+                    original.replace(block, block.replace("<strong>", "").replace("</strong>", "")),
                     original.replace(block, block.replace("<details>", "<details open>")),
                     original.replace(block, block.replace("|---|---|---|", "")),
                     original.replace(api, ""), original.replace(mocks, mocks + '\n' + mocks),
@@ -219,6 +224,41 @@ public class DocumentationRootGovernanceTest {
             fixture.write("atf-api/pom.xml", apiPom);
             assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
         }
+    }
+
+    private static void assertAtAGlanceControls(GovernanceFiles.Fixture fixture, String original) throws Exception {
+        assertValid(MarkdownDocumentationRules.validateAtAGlance(fixture.root));
+        String heading = original.contains("## At a glance") ? "## At a glance" : "## Pe scurt";
+        String otherHeading = heading.equals("## At a glance") ? "## Pe scurt" : "## At a glance";
+        int begin = original.indexOf("<a id=\"at-a-glance\"></a>"), end = original.indexOf("<a id=\"technology-stack\"></a>");
+        Assert.assertTrue(begin >= 0 && end > begin, "Select the real open orientation before mutation.");
+        String block = original.substring(begin, end);
+        int table = block.indexOf("| ");
+        String purpose = block.substring(block.indexOf(heading) + heading.length(), table).strip();
+        String module = block.lines().filter(line -> line.startsWith("| [atf-api]")).findFirst().orElseThrow();
+        for (String broken : List.of(original.replace(heading, "## Project details"),
+                original.replace(heading, otherHeading), original.replace(heading, "## Details\n\n" + heading),
+                original.replace("<a id=\"at-a-glance\"></a>", ""), original.replace(purpose, ""),
+                original.replace(block, "<details>\n<summary>Modules</summary>\n\n" + block + "\n</details>\n"),
+                original.replace(block, "```markdown\n" + block + "\n```\n"),
+                original.replace(block, "<!--\n" + block + "\n-->\n"),
+                original.replace(block, block + block), original.replace(module, ""),
+                original.replace(module, module.replace("atf-api/README.md", "atf-core/README.md")),
+                original.replace(module, "| [atf-api](atf-api/README.md) | |"),
+                original.replace(block, block.substring(0, table)) + '\n' + block.substring(table))) {
+            Assert.assertNotEquals(broken, original, "An orientation control must change the real source.");
+            fixture.write("README.md", broken);
+            List<String> findings = MarkdownDocumentationRules.validateAtAGlance(fixture.root);
+            assertFinding(findings, "DOC-README-AT-A-GLANCE");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint: Keep At a glance / Pe scurt"));
+            Assert.assertTrue(report.contains("Owner: README.md#at-a-glance"));
+            fixture.write("README.md", original);
+            assertValid(MarkdownDocumentationRules.validateAtAGlance(fixture.root));
+        }
+        fixture.write("README.md", original + "\n<!--\n" + block + "\n-->\n\n```markdown\n" + block + "\n```\n");
+        assertValid(MarkdownDocumentationRules.validateAtAGlance(fixture.root));
+        fixture.write("README.md", original);
     }
 
     private static void assertModuleTechnologyControls(Path source) throws Exception {
