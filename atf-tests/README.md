@@ -27,11 +27,14 @@ Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
 ```mermaid
 flowchart LR
-    Product["Product helpers in main"] --> Local["Application component checks"]
-    Product --> Journeys["Existing opt-in journeys"]
-    Providers["Both browser adapters"] --> Integration["Cross-provider contracts"]
+    Product["Product helpers"] --> Local["Application components"]
+    Product --> Journeys["Existing journeys"]
+    Providers["Browser adapters"] --> Integration["Provider integration"]
 ```
 
 <details>
@@ -42,6 +45,7 @@ inputs; integration checks deliberately compare providers. Existing application
 journeys require their deployment and identities and remain explicitly selected.
 
 </details>
+
 
 ## Ownership
 

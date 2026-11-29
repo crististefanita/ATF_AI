@@ -544,3 +544,25 @@ managed or inactive-profile dependencies with direct declarations.
 See the [API guide](../../atf-api/README.md#module-technologies),
 [test owners](../Module_Test_Ownership.md) and
 [diagnostic hints](Failure_Diagnostics.md).
+
+<a id="module-diagram-rendering"></a>
+## Module diagrams and rendering review
+
+Requirement DOC-MODULE-DIAGRAM-001: keep the first map open under the overview,
+before detailed ownership and configuration. Each module diagram uses 4–8
+explicitly labelled responsibilities; a label has at most two nonempty lines,
+each no longer than 24 characters. Live contracts and relationships determine
+arrow meaning; a size budget cannot justify invented relationships.
+
+- Use horizontal flow and an adjacent closed legend. Move the class inventory
+  to the owner table instead of duplicating the map.
+- Review both editions in real desktop Chromium at 1000 and 1440, with details
+  closed and expanded. At these sizes, require effective labels of at least 13 px,
+  without clipping or horizontal overflow of the page and tables.
+- Retain exact source, renderer versions, captures and measured geometry.
+  Independently verify that a controlled defect is rejected and a real repair passes.
+- Source budgets and browser measurements complement human review; they do not
+  certify every sentence or every renderer, font and screen.
+
+See the [Core map](../../atf-core/README.md#module-boundary) and
+[verification strategy](../Testing.md).

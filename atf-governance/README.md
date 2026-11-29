@@ -24,11 +24,14 @@ Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) sets the Ja
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
 ```mermaid
 flowchart LR
-    Source["All owned source trees"] --> Rules["Rules and explicit boundaries"]
-    Rules --> Finding["Observed finding and repair hint"]
-    Cases["Owned negative controls"] --> Rules
+    Source["Owned source trees"] --> Rules["Rules and boundaries"]
+    Rules --> Finding["Finding + repair hint"]
+    Cases["Negative controls"] --> Rules
 ```
 
 <details>
@@ -39,6 +42,7 @@ rule, owner and recheck. Tests retain the violation and the real repair;
 inspection does not establish remote application behavior.
 
 </details>
+
 
 ## Ownership
 
@@ -80,3 +84,24 @@ Use the [policy](../docs/governance/Code_And_Documentation_Policy.md),
 [module ownership](../docs/Module_Test_Ownership.md) and
 [diagnostic workflow](../docs/governance/Failure_Diagnostics.md) to inspect a failure.
 Preserve original outcomes, verify the repair and keep its proof boundary explicit.
+
+## Rendered documentation review
+
+The [review component](tools/readme-rendering.mjs) compares local captures with
+source labels and checks effective text size, clipping, tables and the paired
+desktop-width matrix. Node.js runs these optional verification tools; it is not
+a Maven runtime dependency of the rule library.
+
+<details>
+<summary>Run rendering component controls</summary>
+
+```powershell
+node --test atf-governance/tools/readme-rendering.test.mjs
+```
+
+The CLI checks the identity of Markdown and HTML files retained beside inputs.json.
+Supply --inputs, --capture and --out for a new result; preserve original failed
+observations. Captures and semantic review remain in the external feedback dossier,
+with the [policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+
+</details>

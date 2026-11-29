@@ -21,6 +21,24 @@ Coordinates: `com.ai:atf-playwright:1.0.0`. The [parent](../pom.xml) sets the Ja
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
+```mermaid
+flowchart LR
+    Lifecycle["Core UI lifecycle"] -. discovery .-> Provider["Playwright provider"]
+    Provider --> Engine["Playwright engine"]
+    Actions["Neutral UIActions"] --> Engine
+    Engine --> Session["Browser session"]
+```
+
+<details>
+<summary>Legend: selection and session ownership</summary>
+
+Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery. The provider creates the Playwright engine; UIActions uses it through the neutral contract. The engine owns its session; SDK types stay in the adapter.
+
+</details>
+
 ## Ownership and entry points
 
 The [Playwright engine package](src/main/java/com/ui/engine/playwright)
@@ -33,24 +51,6 @@ creates the [engine](src/main/java/com/ui/engine/playwright/PlaywrightEngine.jav
 the [browser session](src/main/java/com/ui/engine/playwright/PlaywrightBrowserSession.java)
 owns Playwright browser/context/page creation and cleanup.
 
-```mermaid
-flowchart LR
-    Lifecycle["Core UI lifecycle"] --> Factory["UIEngineFactory"]
-    Factory -. ServiceLoader .-> Provider["PlaywrightProvider"]
-    Provider --> Engine["PlaywrightEngine"]
-    Actions["UIActions"] --> Engine
-    Engine --> Session["Browser and page session"]
-```
-
-<details>
-<summary>Legend: relationships and proof boundary</summary>
-
-The lifecycle node is BaseTestUI/DriverManager. Solid arrows show creation or
-delegation; the dotted arrow shows provider discovery. Consumers use Core
-UIEngine/UIActions and choose `ui.engine=playwright`.
-Playwright SDK types stay inside this adapter.
-
-</details>
 
 ## Dependencies and configuration
 

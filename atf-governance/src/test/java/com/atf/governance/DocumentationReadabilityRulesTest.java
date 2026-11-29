@@ -23,6 +23,50 @@ public class DocumentationReadabilityRulesTest {
         }
         findings.addAll(DocumentationReadabilityRules.validateTestingStrategy(Files.readAllLines(root.resolve("docs/Testing.md"))));
         Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
+        assertModuleDiagramControls();
+    }
+
+    private static void assertModuleDiagramControls() {
+        String diagram = "```mermaid\nflowchart LR\nA[\"Consumer\"] --> B[\"Provider\"]\n"
+                + "B --> C[\"Engine\"]\nC --> D[\"Session\"]\n```\n";
+        String legend = "\n<details>\n<summary>Legend: resource ownership</summary>\n\n"
+                + "Arrows show creation and calls; the engine closes its owned session.\n</details>\n";
+        String prefix = "# Module\n\n## Overview\n\nThe module supplies one reusable adapter.\n\n";
+        String original = prefix + diagram + legend;
+        String location = "atf-playwright/README.md";
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
+        List<String> sparse = List.of("A[\"Consumer\"]", "A[\"Consumer\"] --> B[\"Provider\"]",
+                "A[\"Consumer\"] --> B[\"Provider\"]\nB --> C[\"Engine\"]");
+        for (String body : sparse) {
+            String broken = prefix + "```mermaid\nflowchart LR\n" + body + "\n```\n" + legend;
+            assertFinding(DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1))),
+                    "DOC-MODULE-DIAGRAM", "explicitly labelled nodes");
+        }
+        for (String broken : List.of(original.replace("Engine", "An excessively long implementation label"),
+                original.replace("Engine", "First<br/>Second<br/>Third"),
+                original.replace("Engine", "First<br/><br/>Second"),
+                original.replace("B --> C", "A[\"Different meaning\"]\nB --> C"),
+                original.replace("C --> D", "E[\"One\"] --> F[\"Two\"]\nF --> G[\"Three\"]\nG --> H[\"Four\"]\nH --> I[\"Five\"]\nC --> D"))) {
+            Assert.assertNotEquals(broken, original, "The diagram control must change a real source fact.");
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-MODULE-DIAGRAM", "DOC-MODULE-DIAGRAM");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint: Show the first map openly"));
+            Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering"));
+        }
+        for (String broken : List.of(prefix + "<details>\n<summary>Hidden map</summary>\n\n" + diagram + legend + "\n</details>\n",
+                prefix + "## Detailed implementation\n\n" + diagram + legend,
+                prefix + "```text\n" + diagram + "\n```\n",
+                prefix + "<!--\n" + diagram + legend + "\n-->\n")) {
+            assertFinding(DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1))),
+                    "DOC-MODULE-OVERVIEW", "DOC-MODULE-OVERVIEW");
+        }
+        String wrapped = original.replace("Engine", "Neutral<br/>engine");
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(wrapped.split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate(location,
+                List.of((original + "\n<!--\n" + diagram + "\n-->\n").split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty(),
+                "A real source repair must clear the module findings.");
     }
 
     @Test

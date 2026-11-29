@@ -24,6 +24,9 @@ Coordinates: `com.ai:atf-reporting:1.0.0`. The [parent](../pom.xml) sets the Jav
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
 ```mermaid
 flowchart LR
     Events["TestNG events"] --> Backend["Reporting backend"]
@@ -37,6 +40,7 @@ flowchart LR
 Arrows show TestNG lifecycle and neutral Core step events reaching the Extent backend. This module owns publication, sessions, attachments and finalization. Aggregate acceptance produces a separate Extent reader from executed case records.
 
 </details>
+
 
 ## Ownership and entry points
 

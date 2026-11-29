@@ -24,11 +24,14 @@ Coordinates: `com.ai:atf-api:1.0.0`. The [parent](../pom.xml) sets the Java 11 t
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
 ```mermaid
 flowchart LR
     Consumer["Consumer API checks"] --> API["atf-api"]
     API --> HTTP["REST Assured"]
-    API --> Core["Core configuration and neutral reporting"]
+    API --> Core["Core contracts"]
 ```
 
 <details>
@@ -39,6 +42,7 @@ Core supplies configuration and neutral reporting. Browser adapters and Extent
 are independent choices. Product endpoints and business fixtures belong to the consumer.
 
 </details>
+
 
 ## Ownership
 
@@ -110,14 +114,12 @@ the remaining monotonic budget; it cannot extend a wait by the full poll interva
 
 ```mermaid
 flowchart LR
-    Settings["Current settings"] --> Admit["Validate inputs"]
-    Admit --> Observe["Caller callback"]
-    Observe --> Decide{"Match?"}
-    Decide -->|yes| Result["Return observation"]
-    Decide -->|no| Budget{"Time left?"}
+    Admit["Validate inputs"] --> Observe["Observe response"]
+    Observe --> Match{"Match?"}
+    Match -->|yes| Result["Return observation"]
+    Match -->|no| Budget{"Budget remains?"}
     Budget -->|no| Result
-    Budget -->|yes| Pause["Capped sleep"]
-    Pause --> Observe
+    Budget -->|capped sleep| Observe
 ```
 
 <details>

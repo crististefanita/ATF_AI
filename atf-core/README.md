@@ -24,11 +24,14 @@ Coordinates: `com.ai:atf-core:1.0.0`. The [parent](../pom.xml) sets the Java 11 
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
 ```mermaid
 flowchart LR
     Consumer["Consumer tests"] --> Config["Configuration"]
-    Consumer --> UI["Neutral UI contracts"]
-    UI --> Lifecycle["UI lifecycle"]
+    Consumer --> Lifecycle["UI lifecycle"]
+    Lifecycle --> UI["Neutral UI engine"]
     Lifecycle --> Reports["Reporting contracts"]
     Adapter["Browser adapter"] -. implements .-> UI
     Backend["Optional backend"] -. implements .-> Reports
@@ -37,9 +40,10 @@ flowchart LR
 <details>
 <summary>Legend: composition and dependency boundary</summary>
 
-Solid arrows show consumer composition and lifecycle use. Dotted arrows show external implementations of Core contracts; Core does not depend on either implementation. API execution belongs to [atf-api](../atf-api/README.md).
+Solid arrows show configuration and the lifecycle using a neutral UI engine and reporting events. Dotted arrows show external implementations of Core contracts; Core does not depend on either implementation. API execution belongs to [atf-api](../atf-api/README.md).
 
 </details>
+
 
 ## Ownership and entry points
 
@@ -102,18 +106,14 @@ flowchart LR
     Config["Validate options"] --> Acquire["Acquire session"]
     Acquire --> Ready["Use session"]
     Acquire -->|failure| Rollback["Release acquired parts"]
-    Ready --> Close["Close and clear state"]
-    Rollback --> Cause["Preserve original cause"]
-    Close --> Cause
+    Ready --> Close["Close + clear state"]
+    Rollback --> Cause["Original cause"]
 ```
 
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows describe lifecycle ownership. Validation precedes allocation. Acquisition
-rollback releases only acquired resources; class teardown clears interaction
-state even when engine shutdown throws. The original exception remains primary,
-and distinct cleanup failures remain suppressed evidence.
+Validation precedes allocation. The failure branch releases only acquired resources and preserves the original cause, with distinct cleanup failures suppressed. Normal teardown closes the session and clears interaction state even when engine shutdown throws.
 
 </details>
 

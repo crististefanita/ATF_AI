@@ -2,6 +2,8 @@ package com.atf.governance;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -12,6 +14,7 @@ final class DocumentationPresentationRules {
     private static final Pattern NESTED_DIRECTION = Pattern.compile("^direction\\s+(LR|RL|TB|TD|BT)\\b");
     private static final Pattern DETAILS = Pattern.compile("(?i)^<details(?:\\s[^>]*)?>\\s*$");
     private static final Pattern SUMMARY = Pattern.compile("(?is)<summary\\b[^>]*>(.*?)</summary\\s*>");
+    private static final Pattern NODE = Pattern.compile("\\b([A-Za-z_]\\w*)\\s*(?:\\[|\\{)\\s*\"([^\"\\r\\n]+)\"\\s*(?:]|})");
 
     private DocumentationPresentationRules() { }
 
@@ -21,6 +24,10 @@ final class DocumentationPresentationRules {
         boolean mermaid = false;
         boolean comment = false;
         int opening = 0;
+        int headings = 0;
+        int detailsDepth = 0;
+        int diagramCount = 0;
+        boolean module = GovernanceFiles.MODULES.stream().anyMatch(owner -> relative.equals(owner + "/README.md"));
         List<String> body = new ArrayList<>();
         for (int index = 0; index < lines.size(); index++) {
             String line = lines.get(index);
@@ -31,6 +38,7 @@ final class DocumentationPresentationRules {
                     if (mermaid) {
                         inspectDirection(relative, opening, body, findings);
                         inspectLegend(relative, lines, index + 1, findings);
+                        if (module) inspectModuleMap(relative, opening, body, findings);
                     }
                     fence = null;
                 } else body.add(line);
@@ -45,15 +53,47 @@ final class DocumentationPresentationRules {
                 cursor = boundary + (comment ? 3 : 4);
                 comment = !comment;
             }
+            String text = visible.toString().strip();
+            if (text.startsWith("## ")) headings++;
+            if (DETAILS.matcher(text).matches()) detailsDepth++;
+            if (text.matches("(?i)</details\\s*>")) detailsDepth = Math.max(0, detailsDepth - 1);
             marker = FENCE.matcher(visible);
             if (marker.matches()) {
                 fence = marker.group(1);
                 mermaid = marker.group(2).strip().equals("mermaid");
+                if (mermaid && module && diagramCount++ == 0 && (headings != 1 || detailsDepth != 0))
+                    findings.add(relative + ":" + (index + 1)
+                            + " DOC-MODULE-OVERVIEW show the first map outside disclosures under the overview, before detailed ownership/configuration sections");
                 opening = index + 1;
                 body.clear();
             }
         }
+        if (module && diagramCount == 0) findings.add(relative + ":1 DOC-MODULE-OVERVIEW retain an open responsibility map under the overview");
         return findings;
+    }
+
+    private static void inspectModuleMap(String relative, int opening, List<String> body, List<String> findings) {
+        Map<String, String> nodes = new LinkedHashMap<>();
+        for (int index = 0; index < body.size(); index++) {
+            String line = body.get(index).strip();
+            if (line.startsWith("%%")) continue;
+            Matcher node = NODE.matcher(line);
+            while (node.find()) {
+                String label = node.group(2);
+                String previous = nodes.putIfAbsent(node.group(1), label);
+                if (previous != null && !previous.equals(label)) findings.add(relative + ":" + (opening + index + 1)
+                        + " DOC-MODULE-DIAGRAM one node must retain one meaning: " + node.group(1));
+                String[] rows = label.split("(?i)<br\\s*/?\\s*>", -1);
+                boolean longLine = java.util.Arrays.stream(rows).map(value -> value.replaceAll("<[^>]*>", "").strip())
+                        .anyMatch(value -> value.isBlank() || value.codePointCount(0, value.length()) > 24);
+                if (rows.length > 2 || longLine) findings.add(relative + ":" + (opening + index + 1)
+                        + " DOC-MODULE-DIAGRAM label for " + node.group(1)
+                        + " exceeds two nonempty lines of 24 characters; name the responsibility briefly and explain exact classes in the legend or owner table");
+            }
+        }
+        if (nodes.size() < 4 || nodes.size() > 8) findings.add(relative + ":" + opening
+                + " DOC-MODULE-DIAGRAM observed " + nodes.size()
+                + " explicitly labelled nodes; retain 4–8 meaningful responsibilities and move the class inventory to the owner table; then inspect actual rendering");
     }
 
     private static void inspectDirection(String relative, int line, List<String> body, List<String> findings) {

@@ -22,6 +22,24 @@ Coordinates: `com.ai:atf-selenium:1.0.0`. The [parent](../pom.xml) sets the Java
 
 </details>
 
+<a id="module-boundary"></a>
+### Module boundary
+
+```mermaid
+flowchart LR
+    Lifecycle["Core UI lifecycle"] -. discovery .-> Provider["Selenium provider"]
+    Provider --> Engine["Selenium engine"]
+    Actions["Neutral UIActions"] --> Engine
+    Engine --> Session["Chrome session"]
+```
+
+<details>
+<summary>Legend: selection and session ownership</summary>
+
+Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery. The provider creates the Selenium engine; UIActions uses it through the neutral contract. The engine owns its session; SDK types stay in the adapter.
+
+</details>
+
 ## Ownership and entry points
 
 The [Selenium engine package](src/main/java/com/ui/engine/selenium)
@@ -34,25 +52,6 @@ creates the [engine](src/main/java/com/ui/engine/selenium/SeleniumEngine.java);
 the [browser session](src/main/java/com/ui/engine/selenium/SeleniumBrowserSession.java)
 delegates ChromeDriver creation to the adapter's driver factory.
 
-```mermaid
-flowchart LR
-    Lifecycle["Core UI lifecycle"] --> Factory["UIEngineFactory"]
-    Factory -. ServiceLoader .-> Provider["SeleniumProvider"]
-    Provider --> Engine["SeleniumEngine"]
-    Actions["UIActions"] --> Engine
-    Engine --> Session["Chrome session"]
-```
-
-<details>
-<summary>Legend: relationships and proof boundary</summary>
-
-The lifecycle node is BaseTestUI/DriverManager; Chrome session belongs to
-SeleniumBrowserSession and its driver factory. Solid arrows show creation or
-delegation; the dotted arrow shows provider discovery. Consumers use Core
-UIEngine/UIActions and choose `ui.engine=selenium`.
-WebDriver and other Selenium SDK types stay inside this adapter.
-
-</details>
 
 ## Dependencies and configuration
 

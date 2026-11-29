@@ -224,3 +224,18 @@ score retains that explicit limit. The root README and its technology overview
 were rechecked; their content remains stable.
 
 </details>
+
+<a id="d-038"></a>
+## D-038: Compact diagrams and browser-reviewed readability
+
+Status: IN PROGRESS. Owner: module guides and presentation governance.
+Priority 79 (impact 82 / exposure 79 / urgency 72).
+Baseline quality 93 (correctness 96 / verification 87 / clarity 95).
+
+- Inspect every module README in real Chromium at desktop widths 1440 and 1000, with details closed and expanded.
+- Correct Core arrow meaning and show the module map before detailed explanations; retain source ownership and proof limits.
+- Shorten diagrams without losing decisions or negative cases; govern map size and labels with concrete repair hints.
+- Compare EN/RO and check rendered geometry, tables and existing examples. No Atlas changes, new E2E or emulators.
+
+Evidence: ${ATF_WORK_ROOT}/reviews/module-readability-20261129.
+Closure requires reviewed captures, real negative/repair controls and native results for both editions.
