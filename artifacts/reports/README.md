@@ -1,13 +1,85 @@
 <a id="report-archives"></a>
-# Arhive de rapoarte
+# Rapoarte Extent și dovezi
 
 <a id="overview"></a>
 ## Prezentare generală
 
-Păstrează rezultatele ATF încheiate după scopul lor specific, fără a modifica octeții
-rapoartelor sau a pierde resursele relative. [Colectorul](../../tools/collect-artifacts.mjs)
-folosește funcțiile incluse în Node 20+ și nu depinde de Maven sau de bibliotecile de execuție.
-Rulează-l după terminarea comenzilor producătoare, din orice copie care conține unealta.
+Extent prezintă rezultatele, pașii și atașamentele rulărilor care folosesc
+[modulul Reporting](../../atf-reporting/README.md). XML-ul nativ păstrează
+rezultatul execuției; manifestul sursei arată ce cod a fost executat.
+
+```mermaid
+flowchart LR
+    Run["Rulare cu Reporting"] --> Extent["HTML Extent"]
+    Run --> Native["XML nativ"]
+    Extent --> History["Istoric extern"]
+    Native --> History
+    History --> Current["Selecție curentă"]
+```
+
+<details>
+<summary>Legendă: producere, păstrare și selecție</summary>
+
+Săgețile urmăresc ieșirile aceleiași rulări încheiate. Extent explică pașii;
+XML-ul și sursa executată păstrează rezultatul și identitatea. Colectarea copiază
+octeții originali, iar publicarea selectează cititori și dovezi legate explicit.
+Niciuna dintre aceste operații nu execută teste sau schimbă un FAIL în PASS.
+
+</details>
+
+<a id="extent-readers"></a>
+## Unde se citesc rapoartele Extent
+
+| Cititor | Locație relativă | Semnificație |
+|---|---|---|
+| Rulare obișnuită | `target/reports/ExtentReport_<timestamp>.html` | Pașii și rezultatele rulării cu Reporting |
+| UI Playwright păstrat | `current/e2e/playwright/ExtentReport.html` | Selecția UI existentă, cu dovezi alăturate |
+| UI Selenium păstrat | `current/e2e/selenium/ExtentReport.html` | Aceeași selecție UI, executată prin Selenium |
+
+Prima locație este relativă la directorul de lucru al producătorului; locațiile
+`current` sunt relative la acest ghid. Deschide `current/index.html` pentru
+navigare și `current/README.md` pentru selecții, rezultate, revizii și limite.
+Acești cititori generați există numai într-o publicație populată, nu într-o
+copie curată a sursei. „Curent” înseamnă selectat pentru cititori, nu executat pe HEAD.
+
+<details>
+<summary>Configurarea numelui și alte tipuri de cititori Extent</summary>
+
+[Valorile implicite Core](../../atf-core/src/main/resources/framework.properties)
+selectează `reporting.engine=extent`, `reports.dir=target/reports` și
+`reports.timestamp.enabled=true`. `reports.timestamp.format` controlează
+marcajul temporal. Fără timestamp, numele este `ExtentReport.html`;
+`reports.file.name` poate selecta explicit un nume HTML sigur.
+[Setările Reporting](../../atf-reporting/src/main/java/com/reporting/adapters/extent/config/ExtentReportSettings.java)
+și [regulile numelui](../../atf-reporting/src/main/java/com/reporting/adapters/extent/config/ExtentReportFiles.java)
+dețin acest comportament. Căile relative sunt rezolvate de procesul producător.
+
+- [Raportarea agregată](../../atf-reporting/src/main/java/com/reporting/aggregate/README.md) produce un cititor separat din înregistrările cazurilor executate; acesta rămâne în istoricul complet dacă nu este selectat explicit.
+- `current/atlas-construction/ExtentReport.html` este un cititor derivat de mentenanță păstrat. Reunește dovezi de componente, randare și publicare; nu este acceptanță de produs sau o rulare MCP nouă.
+- Extent este implementarea activă de raportare. Formatele istorice ale colectorului, inclusiv Allure, nu activează alte implementări.
+
+</details>
+
+<a id="reading-evidence"></a>
+## Cum se citesc dovezile
+
+| Întrebare | Citește | Limită |
+|---|---|---|
+| Ce s-a întâmplat? | Cazul, pașii și atașamentele Extent | Un pas de acțiune PASS nu substituie validarea business |
+| Ce a fost executat? | XML nativ și manifestul sursei | Revizia și selecția pot fi mai vechi decât sursa curentă |
+| Sunt dovezile corelate? | Auditul și inventarul publicației | Coerența și amprentele nu certifică exhaustiv pixelii sau aserțiunile |
+
+Păstrează separat PASS, FAIL și SKIP. Capturile încorporate și resursele relative
+rămân împreună cu raportul. Unele rapoarte Extent păstrate folosesc resurse CDN;
+prezența unui singur HTML nu garantează funcționarea offline. Citește limitele și
+observațiile de partajare din `current/README.md` înainte de distribuire.
+
+<details>
+<summary>Clasificarea tehnică a arhivei</summary>
+
+[Colectorul](../../tools/collect-artifacts.mjs) folosește Node 20+ și funcțiile sale
+incluse. Rulează numai după terminarea producătorilor. Categoriile descriu
+locația și formatul fișierelor, fără a decide rezultatul testelor.
 
 | Categorie | Producător/rezultat observat | Interpretare |
 |---|---|---|
@@ -33,9 +105,9 @@ Colectorul parcurge rădăcina furnizată și modulele imediate care au POM.
 - Arborii aggregate/Allure își păstrează categoria producătorului; celelalte fișiere media sunt indexate ca dovezi de browser.
 - Clasificarea descrie locația și formatul, nu un verdict.
 
-<a id="ownership"></a>
-Execuțiile ATF curente publică Extent. Formatul Allure din tabelul formatelor identifică date păstrate sau produse extern; nu este o implementare activă de raportare ATF.
+</details>
 
+<a id="ownership"></a>
 ## Responsabilități
 
 Apelantul furnizează rădăcina validării încheiate, o rădăcină distinctă de arhivare și un ID de rulare portabil, unic.
@@ -73,11 +145,15 @@ ID-urile existente sunt respinse fără suprascriere.
 - Păstrează acele dovezi parțiale și folosește un ID nou pentru colectarea corectată.
 - Colectorul nu șterge surse, nu urmărește arbori de raportare legați și nu rescrie dovezi vechi.
 
+
 <a id="collection"></a>
 ## Colectare
 
 Rezolvă rădăcina de lucru conform ghidului [Dezvoltare](../../docs/Development.md).
 Intrările de mai jos indică o rulare existentă încheiată, jurnalul și manifestul surselor sale:
+
+<details>
+<summary>Colectează o rulare încheiată și păstrează proveniența</summary>
 
 ```powershell
 $snapshotRoot = (Resolve-Path -LiteralPath $env:ATF_ARTIFACT_SOURCE -ErrorAction Stop).Path
@@ -90,6 +166,8 @@ $runId = $env:ATF_ARTIFACT_RUN_ID
 node tools/collect-artifacts.mjs --source "$snapshotRoot" --output "$archiveRoot" --run-id "$runId" --revision "$($provenance.sourceCommit)" --evidence "$runLog" --evidence "$sourceManifest"
 ```
 
+</details>
+
 Revizia este declarată de apelant, iar manifestul surselor este păstrat; colectarea singură nu poate demonstra ce sursă a produs un raport vechi.
 
 - Pentru un reports.dir personalizat, rezultate Surefire externe sau altă destinație, repetă --include cu category=existing-path.
@@ -100,6 +178,7 @@ Revizia este declarată de apelant, iar manifestul surselor este păstrat; colec
 Deschide index.html pentru navigare pe categorii. Unele site-uri producătoare necesită
 un server HTTP local; servește întregul pachet când formatul o cere. Colectorul nu
 instalează un server, nu regenerează rapoarte și nu transformă eșecurile în succese.
+
 
 <a id="current-selection-and-history"></a>
 ## Selecția curentă și istoricul
@@ -124,6 +203,7 @@ Mută împreună un instantaneu complet de istoric.
 - Păstrează contextul surselor și indexurile originale.
 - O copie a surselor fără metadate Git este context de lectură, fără a substitui verificarea Git canonică.
 - Retrage o selecție curentă veche numai după verificarea arhivei sale externe intacte.
+
 
 <a id="retained-ui-report-publication"></a>
 ## Publicarea rapoartelor UI păstrate
@@ -152,10 +232,14 @@ aceleași metode păstrate și cele două comenzi de browser.
 [Principiile vii](../../docs/Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 gestionează responsabilitățile și limitele dovezilor, inclusiv lacuna privind curățarea datelor demonstrative.
 
+
 <a id="verification"></a>
 ## Verificare
 
 Din rădăcina reactorului, cu Node 20+ disponibil:
+
+<details>
+<summary>Rulează verificările colectorului, publicației și auditului</summary>
 
 ```powershell
 $artifactRoot = Join-Path (Get-Location).Path 'artifacts'
@@ -163,6 +247,8 @@ node --test tools/collect-artifacts.test.mjs
 node --test tools/verify-ui-e2e-audit.test.mjs
 node tools/collect-artifacts.mjs --check-layout "$artifactRoot"
 ```
+
+</details>
 
 Aceste regresii de sistem de fișiere și CLI acoperă fidelitatea octeților/resurselor,
 rapoarte reale eșuate, categorii goale, refuzul suprascrierii, ID-uri invalide, destinații

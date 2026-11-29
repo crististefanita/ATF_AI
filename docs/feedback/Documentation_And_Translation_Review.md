@@ -366,3 +366,36 @@ producător ostil și nu certifică orice renderer, ecran sau sens al relațiilo
 Inspecția vizuală și compararea cu sursa rămân obligatorii.
 
 </details>
+
+<a id="d-040"></a>
+## D-040: Cititorii Extent și orientarea în dovezi
+
+Stare: VERIFIED în sfera ghidurilor, a reviziei vizuale și a publicației existente.
+Responsabil: ghidul rapoartelor și modulul Reporting.
+Prioritate 75 (impact 80 / expunere 75 / urgență 60).
+Calitate inițială 84 (corectitudine 90 / verificare 85 / claritate 75).
+Calitate livrată 97 (corectitudine 98 / verificare 97 / claritate 96).
+
+Ghidul anterior începea cu formatele arhivei și nu avea o schemă pentru cititorii
+Extent. Locația, numele configurat și corelarea cu XML-ul/sursa necesitau căutări
+separate; comenzile de colectare și verificare erau expuse implicit.
+
+- Ghidul rapoartelor începe cu o hartă LR deschisă și legendă colapsată: rulare, HTML/XML, păstrare și selecție explicită.
+- Tabelele disting raportul obișnuit de cititorii UI Playwright/Selenium și explică pașii, rezultatul nativ, sursa și auditul.
+- Valorile implicite și regulile numelui trimit la proprietarii live. Locațiile sunt relative la producător sau la ghid, fără dependență de calculatorul autorului.
+- Formatele istorice și comenzile sunt colapsate; README-ul Reporting trimite la ghidul unic al cititorilor.
+
+Opt vederi Chromium EN/RO la 1000 și 1440 păstrează identitatea sursei/HTML/DOM,
+fără depășirea paginii/tabelelor sau etichete tăiate. Eticheta minimă este 16 px.
+Revizia vizuală verifică ambele ghiduri de rapoarte la 1000. Verificarea structurii
+acceptă copiile curate ale sursei și publicația existentă; toate cele 25 de
+fișiere generate păstrate rămân identice.
+
+Ghidul nu declară rapoartele istorice ca rulări pe HEAD. Extent rămâne implementarea
+activă; XML-ul, limitele capturilor și resursele CDN păstrează semnificații distincte.
+Nu se regenerează Atlas sau rapoarte, nu se adaugă E2E și nu se folosesc emulatoare.
+Verificările Java existente se rulează pe commiturile finale; rezultatele lor
+originale sunt păstrate în dosarul reviziei, separat de rezultatele produsului.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
+Notele privesc ghidul și verificarea sa, nu acoperirea sau acceptanța produsului.

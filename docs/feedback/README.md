@@ -11,7 +11,7 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 
 Nu mai există TODO-uri active în sfera acceptată. Corecțiile verificate își păstrează dovezile și limitele.
 
-Revizuirea curentă: [identitatea capturilor și explicații concise ale modulelor](Documentation_And_Translation_Review.md#d-039).
+Revizuire curentă: [cititorii Extent și orientarea în dovezi](Documentation_And_Translation_Review.md#d-040).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|

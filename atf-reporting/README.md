@@ -44,6 +44,8 @@ Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implem
 
 
 <a id="ownership-and-entry-points"></a>
+Vezi [rapoartele Extent și dovezile](../artifacts/reports/README.md#extent-readers) pentru schema publicării, locațiile cititorilor și modul de corelare cu XML-ul, sursa și auditul.
+
 ## Responsabilități și puncte de intrare
 
 | Zonă | Responsabil |
