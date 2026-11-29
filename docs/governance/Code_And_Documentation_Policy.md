@@ -213,6 +213,16 @@ configuration and setup are visible beside the example.
 Place the dependency map under the design section and the API/UI execution map
 under the check-run section; governance verifies both diagram locations.
 
+Requirement DOC-ROOT-OVERVIEW-001: after the concise project introduction, the
+first visible H2 is At a glance (Pe scurt in Romanian). Keep one visible
+two-column map of the seven linked module owners and responsibilities in that
+section. Follow it with the closed technology disclosure, then the existing
+design and execution maps. Comments, examples and collapsed copies cannot replace
+the overview; keep detailed module contracts at their own guides.
+
+Keep the purpose and ownership introduction within 8–60 words before the map,
+with the stable `at-a-glance` target.
+
 Requirement DOC-PRESENT-001: use one diagram for one question: dependency,
 runtime flow or lifecycle order. Maintained flowcharts, including explicit subgraph directions, use compact `LR` reading;
 sequence, state and class diagrams retain their semantic direction. Simplify
@@ -514,13 +524,6 @@ stay collocated when package access is intentional. Reporting's sole UI exceptio
 is the exact metadata-only UiReportSubject; an annotated method or another class
 is rejected. See [verification packages](../Module_Test_Ownership.md#verification-package-map).
 
-Requirement DOC-README-ORIENTATION-001: the root README starts with a concise
-introduction, then its first open H2, “At a glance” (“Pe scurt” in RO).
-Explain purpose and ownership in 8–60 words and show one open two-column map of
-the seven real modules. Keep responsibilities concise, routes local and the
-`at-a-glance` target stable. Comments, examples and hidden sections do not
-satisfy orientation.
-
 Requirement DOC-TECHNOLOGY-001: after the map, in the same section, keep one
 three-column technology table in a disclosure closed by default. The bold summary
 is “Technology stack — runtime, reporting and verification”; RO uses the
@@ -528,7 +531,7 @@ equivalent translated summary. Each row names its real role and owner. Optional
 reporting, test-only mocks and provided compiler support remain explicit.
 
 Check active direct Maven declarations, not managed or inactive examples;
-Node.js verifies documentation rendering, with no Java runtime role. Exact
+Node.js verifies documentation rendering and owns standalone Atlas maintenance tools, with no Java runtime role. Exact
 versions remain in the build owners. The architecture diagram follows in its
 own section; do not repeat the module inventory. Repair hints identify the rule,
 owner and recheck. Meaning and rendering review complement structural governance

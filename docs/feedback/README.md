@@ -25,9 +25,9 @@ Historical verification rows describe their captured revisions. Current reportin
 <details>
 <summary>Retained scope decisions and external observations</summary>
 
-- [D-043](Documentation_And_Translation_Review.md#d-043) records the completed Extent guide repair; it does not close the active edition criteria.
+- [D-043](Documentation_And_Translation_Review.md#d-043) retains the completed Extent guide repair within its captured scope.
 
-- [D-039](Documentation_And_Translation_Review.md#d-039) retains its verified capture-identity scope; current edition gaps have their own active criteria.
+- [D-039](Documentation_And_Translation_Review.md#d-039) retains its verified capture-identity scope; the [edition repair record](Documentation_Edition_Parity.md) owns the separate pair qualification.
 - [G-014](Atlas_Depth_And_Assessment.md#g-014) preserves a captured J1 failure. It is an external observation, with no current J1 verdict or ATF_AI implementation obligation.
 - [F-011](Behavior_And_Negative_Cases.md#f-011) is verified; older checkpoints do not reopen its completed component correction.
 - [LD-11](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) still discloses absent application-data deletion. It remains a PARTIAL proof boundary, outside new E2E implementation scope.

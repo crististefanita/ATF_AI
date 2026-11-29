@@ -149,13 +149,8 @@ final class MarkdownDocumentationRules {
     }
 
     private static List<String> visibleRootReadme(Path root, Path file, List<String> findings) throws Exception {
-        String raw = Files.readString(file);
-        Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(raw);
-        StringBuffer masked = new StringBuffer();
-        while (comments.find()) comments.appendReplacement(masked,
-                Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
-        comments.appendTail(masked);
-        return withoutFences(List.of(masked.toString().split("\\R", -1)), root, file, findings, new HashSet<>());
+        return withoutFences(List.of(maskRootComments(Files.readString(file)).split("\\R", -1)),
+                root, file, findings, new HashSet<>());
     }
 
     static List<String> validateAtAGlance(Path root) throws Exception {
@@ -174,7 +169,7 @@ final class MarkdownDocumentationRules {
             if (line.matches("##\\s+.*")) sections.add(index);
             if (line.equals(heading)) orientations.add(index);
             if (line.equals("<a id=\"at-a-glance\"></a>")) aliases.add(index);
-            Matcher tags = Pattern.compile("</?details\\b[^>]*>", Pattern.CASE_INSENSITIVE).matcher(line);
+            Matcher tags = Pattern.compile("</?details\\b[^>]*>", Pattern.CASE_INSENSITIVE).matcher(withoutInlineCode(List.of(line)).get(0));
             while (tags.find()) depth += tags.group().startsWith("</") ? -1 : 1;
         }
         if (orientations.size() != 1 || sections.isEmpty() || !orientations.get(0).equals(sections.get(0))
@@ -185,36 +180,22 @@ final class MarkdownDocumentationRules {
             return findings;
         }
         int start = orientations.get(0) + 1, end = sections.size() > 1 ? sections.get(1) : lines.size();
-        int map = -1, maps = 0;
-        for (int index = 0; index + 1 < lines.size(); index++) {
-            List<String> header = tableCells(lines.get(index)).stream()
-                    .map(MarkdownDocumentationRules::canonicalModuleHeader).collect(Collectors.toList());
-            if (header.equals(List.of("Module", "Responsibility")) && isTableSeparator(lines.get(index + 1))) {
-                maps++;
-                if (index >= start && index < end && depths[index] == 0) map = index;
-            }
+        RootOverview overview = rootOverview(lines);
+        int map = -1;
+        for (int index = start; index + 1 < end; index++) {
+            if (tableCells(lines.get(index)).stream().map(MarkdownDocumentationRules::canonicalModuleHeader)
+                    .collect(Collectors.toList()).equals(List.of("Module", "Responsibility"))
+                    && isTableSeparator(lines.get(index + 1))) { map = index; break; }
         }
-        if (maps != 1 || map < 0 || lines.subList(start, map).stream().anyMatch(line -> line.contains("<details"))) {
-            findings.add(rule + "keep the single open two-column module map inside the orientation section");
+        if (!overview.orientation || !overview.moduleMap || !overview.technologySection || map < 0
+                || lines.subList(start, map).stream().anyMatch(line -> line.contains("<details"))) {
+            findings.add(rule + "keep the single open two-column module map before technology detail inside orientation");
             return findings;
         }
         String prose = lines.subList(start, map).stream().map(String::strip)
                 .filter(line -> !line.isEmpty() && !line.startsWith("<")).collect(Collectors.joining(" "));
         int words = prose.isBlank() ? 0 : prose.split("\\s+").length;
         if (words < 8 || words > 60) findings.add(rule + "introduce purpose and ownership in 8–60 words before the module map");
-        List<String> modules = new ArrayList<>();
-        int row = map + 2;
-        while (row < end && isTableRow(lines.get(row))) {
-            List<String> cells = tableCells(lines.get(row));
-            if (cells.size() != 2 || cells.get(1).isBlank()) findings.add(rule + "retain a concise responsibility for each module");
-            modules.add(cells.isEmpty() ? "" : cells.get(0).strip());
-            row++;
-        }
-        List<String> expected = GovernanceFiles.MODULES.stream()
-                .map(module -> "[" + module + "](" + module + "/README.md)").collect(Collectors.toList());
-        if (!modules.equals(expected)) findings.add(rule + "match the seven actual module owners and their local README routes");
-        if (!lines.subList(row, end).contains("<a id=\"technology-stack\"></a>"))
-            findings.add(rule + "place the secondary technology disclosure after the module map in this section");
         return findings;
     }
 
@@ -236,6 +217,7 @@ final class MarkdownDocumentationRules {
         int closing = opening + 1;
         while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
         String location = "README.md:" + (anchor + 1) + " DOC-TECHNOLOGY-STACK ";
+        RootOverview overview = rootOverview(lines);
         boolean romanian = readmeEdition(root, findings).equals("ro");
         List<String> sections = lines.subList(0, anchor).stream().map(String::strip)
                 .filter(line -> line.startsWith("## ")).collect(Collectors.toList());
@@ -247,6 +229,7 @@ final class MarkdownDocumentationRules {
         }
         if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
                 || closing >= lines.size() || !inOrientation || enclosingDisclosures != 0
+                || !overview.orientation || !overview.moduleMap || !overview.technologySection
                 || lines.subList(opening, Math.min(closing, lines.size())).stream().anyMatch(line -> line.strip().startsWith("## "))) {
             findings.add(location + "place the closed technology disclosure inside the first orientation section");
             return findings;
@@ -269,7 +252,7 @@ final class MarkdownDocumentationRules {
                 {"Lombok", "pom.xml", "", "provided"},
                 {"SLF4J", "atf-core/README.md", "", ""},
                 {"Markdown + Mermaid", "docs/README.md", "", ""},
-                {"Node.js", "atf-governance/tools/readme-rendering.test.mjs", "", ""}
+                {"Node.js", "atf-governance/tools/readme-rendering.mjs", "tools/verify-atlas.mjs", "maintenance"}
         };
         java.util.Map<String, List<String>> rows = new java.util.LinkedHashMap<>();
         int headers = 0;
@@ -302,6 +285,9 @@ final class MarkdownDocumentationRules {
                 findings.add(location + technology[0] + " needs its actual owner route " + technology[1]);
             if (technology[3].equals("optional")) {
                 if (!row.get(2).matches(".* · (?:optional|opțional)")) findings.add(location + "ExtentReports must retain its optional backend scope");
+            } else if (technology[3].equals("maintenance")) {
+                if (!row.get(2).matches(".* · (?:maintenance|mentenanță)"))
+                    findings.add(location + "Node.js must retain its standalone maintenance scope");
             } else if (!technology[3].isEmpty() && !row.get(2).endsWith('`' + technology[3] + '`')) {
                 findings.add(location + technology[0] + " must retain scope " + technology[3]);
             }
@@ -529,8 +515,66 @@ final class MarkdownDocumentationRules {
         return "en";
     }
 
+    private static String maskRootComments(String source) {
+        Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(source);
+        StringBuffer visible = new StringBuffer();
+        while (comments.find()) comments.appendReplacement(visible,
+                Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
+        comments.appendTail(visible);
+        return visible.toString();
+    }
+
+    /** Projects visible orientation once for the root-map and technology guards. */
+    private static RootOverview rootOverview(List<String> lines) {
+        List<String> expected = GovernanceFiles.MODULES.stream()
+                .map(module -> "[" + module + "](" + module + "/README.md)").collect(Collectors.toList());
+        int technology = lines.size();
+        for (int index = 0; index < lines.size(); index++) {
+            if (lines.get(index).strip().equals("<a id=\"technology-stack\"></a>")) { technology = index; break; }
+        }
+        String section = "", firstSection = "";
+        int depth = 0, maps = 0;
+        boolean moduleMap = false, technologySection = false;
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index).strip();
+            Matcher details = Pattern.compile("(?i)<(/?)details\\b[^>]*>")
+                    .matcher(withoutInlineCode(List.of(line)).get(0));
+            while (details.find()) depth = details.group(1).isEmpty() ? depth + 1 : Math.max(0, depth - 1);
+            if (index == technology) technologySection = depth == 0 && section.equals("## At a glance");
+            if (depth == 0 && line.matches("^##\\s+.*")) {
+                section = canonicalReadmeLine(line.replaceFirst("^##\\s+", "## "));
+                if (firstSection.isEmpty()) firstSection = section;
+            }
+            if (index + 1 >= lines.size() || !tableCells(line).stream()
+                    .map(MarkdownDocumentationRules::canonicalModuleHeader).collect(Collectors.toList())
+                    .equals(List.of("Module", "Responsibility")) || !isTableSeparator(lines.get(index + 1))) continue;
+            maps++;
+            List<String> modules = new ArrayList<>();
+            int row = index + 2;
+            while (row < lines.size() && isTableRow(lines.get(row))) {
+                List<String> cells = tableCells(lines.get(row));
+                modules.add(cells.size() == 2 && !cells.get(1).isBlank() ? cells.get(0).strip() : "");
+                row++;
+            }
+            if (depth == 0 && section.equals("## At a glance") && index < technology && row <= technology)
+                moduleMap = modules.equals(expected);
+        }
+        return new RootOverview(firstSection.equals("## At a glance"), moduleMap && maps == 1, technologySection);
+    }
+
+    private static final class RootOverview {
+        private final boolean orientation;
+        private final boolean moduleMap;
+        private final boolean technologySection;
+        private RootOverview(boolean orientation, boolean moduleMap, boolean technologySection) {
+            this.orientation = orientation;
+            this.moduleMap = moduleMap;
+            this.technologySection = technologySection;
+        }
+    }
+
     private static String canonicalReadmeLine(String line) {
-        return line.replace("## Designul într-o singură imagine", "## The design in one view")
+        return line.replace("## Pe scurt", "## At a glance").replace("## Designul într-o singură imagine", "## The design in one view")
                 .replace("## Cum rulează o verificare", "## How a check runs")
                 .replace("## Cum alegi calea consumatorului", "## How to choose a consumer route")
                 .replace("## Construiește și verifică", "## Build and verify")
@@ -581,30 +625,12 @@ final class MarkdownDocumentationRules {
             violations.add(location(root, file, 0) + "DOC-README-EXAMPLE-PLACEMENT keep compilable provider examples in their adapter READMEs; use the root guide for orientation and routes");
         }
 
-        List<String> expectedModules = GovernanceFiles.MODULES.stream()
-                .map(module -> "[" + module + "](" + module + "/README.md)").collect(Collectors.toList());
-        boolean moduleTable = false;
-        for (int index = 0; index + 1 < visible.size(); index++) {
-            List<String> header = tableCells(visible.get(index)).stream()
-                    .map(MarkdownDocumentationRules::canonicalModuleHeader)
-                    .map(String::strip).collect(Collectors.toList());
-            if (!header.equals(List.of("Module", "Responsibility"))
-                    || !isTableSeparator(visible.get(index + 1))) continue;
-            List<String> rows = new ArrayList<>();
-            int row = index + 2;
-            while (row < visible.size() && isTableRow(visible.get(row))) {
-                List<String> cells = tableCells(visible.get(row));
-                if (cells.size() == 2) rows.add(cells.get(0).strip());
-                else rows.add("");
-                row++;
-            }
-            if (rows.equals(expectedModules)) {
-                moduleTable = true;
-                break;
-            }
+        RootOverview overview = rootOverview(List.of(maskRootComments(String.join("\n", visible)).split("\n", -1)));
+        if (!overview.orientation) {
+            violations.add(location(root, file, 0) + "DOC-README-ORIENTATION start with a visible At a glance section before secondary details");
         }
-        if (!moduleTable) {
-            violations.add(location(root, file, 0) + "DOC-README-MODULE-TABLE summarize the seven Maven module owners in a two-column Module/Responsibility table");
+        if (!overview.moduleMap) {
+            violations.add(location(root, file, 0) + "DOC-README-MODULE-TABLE keep one visible two-column seven-module map in At a glance before the technology disclosure");
         }
 
         Set<String> diagramSections = rootDiagramSections(source);

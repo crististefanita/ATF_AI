@@ -443,3 +443,8 @@ not claim exact equivalence to GitHub styling.
 
 Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
 The score assesses this orientation and its governance, not product acceptance.
+
+Concurrent publication integration retains the shared orientation projection,
+generic-fixture controls, Node.js maintenance scope and historical feedback
+clarifications. The original qualified pair passes 344 cases per edition; the
+new integrated pair retains its own evidence before publication. No branch is forced.

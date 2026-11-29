@@ -35,11 +35,10 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | Lombok | Compile-time code generation | [Compiler configuration](pom.xml) · `provided` |
 | SLF4J | Library diagnostics and a runtime logging binding | [atf-core](atf-core/README.md) |
 | Markdown + Mermaid | Project guides and architecture diagrams | [Documentation](docs/README.md) |
-| Node.js | Component checks for documentation rendering | [Rendering governance](atf-governance/tools/readme-rendering.test.mjs) |
+| Node.js | Documentation rendering checks and Atlas maintenance | [Rendering checks](atf-governance/tools/readme-rendering.mjs) · [Atlas tools](tools/verify-atlas.mjs) · maintenance |
 
-Build identity: `com.ai:atf-parent:1.0.0`. The table selects the primary stack and
-supporting libraries; dependency and plugin versions belong to the
-[parent](pom.xml) and module POMs.
+Build identity: `com.ai:atf-parent:1.0.0`. Dependency and plugin versions belong
+to the [parent](pom.xml) and module POMs. Node.js runs standalone maintenance tools.
 
 </details>
 
