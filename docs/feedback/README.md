@@ -7,14 +7,16 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
+The explicit edition check has reproduced gaps. Keep the three repair criteria below active until their own acceptance checks pass.
 
-Current review: [capture identity and concise module guidance](Documentation_And_Translation_Review.md#d-039).
+Active review: [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| D-040 | [Actual edition structure, routes and aliases](Documentation_Edition_Parity.md#d-040) | Document owners | 87 | 78 | TODO | Clear real differences and preserve source/owner contracts |
+| D-041 | [Mermaid and anchor comparison calibration](Documentation_Edition_Parity.md#d-041) | Documentation rules | 86 | 80 | TODO | Positive, negative and repaired fixtures; keep real drift visible |
+| D-042 | [Current qualification and feedback evidence](Documentation_Edition_Parity.md#d-042) | Edition workflow | 83 | 76 | TODO | Complete explicit-peer gate, current review and scoped closure |
 
 
 The register is reserved for framework governance, stability and documentation.
@@ -25,6 +27,7 @@ Historical verification rows describe their captured revisions. Current reportin
 <details>
 <summary>Retained scope decisions and external observations</summary>
 
+- [D-039](Documentation_And_Translation_Review.md#d-039) retains its verified capture-identity scope; current edition gaps have their own active criteria.
 - [G-014](Atlas_Depth_And_Assessment.md#g-014) preserves a captured J1 failure. It is an external observation, with no current J1 verdict or ATF_AI implementation obligation.
 - [F-011](Behavior_And_Negative_Cases.md#f-011) is verified; older checkpoints do not reopen its completed component correction.
 - [LD-11](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) still discloses absent application-data deletion. It remains a PARTIAL proof boundary, outside new E2E implementation scope.
