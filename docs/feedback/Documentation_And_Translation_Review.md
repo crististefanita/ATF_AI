@@ -368,6 +368,7 @@ Inspecția vizuală și compararea cu sursa rămân obligatorii.
 </details>
 
 <a id="d-043"></a>
+<a id="d-043-extent-readers-and-evidence-navigation"></a>
 ## D-043: Cititorii Extent și orientarea în dovezi
 
 Stare: VERIFIED în sfera ghidurilor, a reviziei vizuale și a publicației existente.
