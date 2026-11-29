@@ -174,11 +174,14 @@ o dată. Expirarea sau încheierea transportului nu reprezintă o aserțiune bus
 validatorii răspunsului decid dacă observația respectă contractul așteptat.
 
 <a id="verification-packages"></a>
-## Pachete de verificare
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
 
 Contractele locale existente stau sub com.api.contract, în afara JAR-ului de producție. Helperele și scenariile produsului rămân în atf-tests. Un framework extern consumă artefactele Core/API normale, fără clasificatorul de test Core.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
 
 <a id="verification"></a>
 ## Verificare

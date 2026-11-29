@@ -28,6 +28,9 @@ final class DocumentationPresentationRules {
         int detailsDepth = 0;
         int diagramCount = 0;
         boolean module = GovernanceFiles.MODULES.stream().anyMatch(owner -> relative.equals(owner + "/README.md"));
+        boolean packageNotes = module && !relative.equals("atf-tests/README.md");
+        int packageAnchors = 0;
+        boolean awaitingPackageDisclosure = false;
         List<String> body = new ArrayList<>();
         for (int index = 0; index < lines.size(); index++) {
             String line = lines.get(index);
@@ -54,6 +57,16 @@ final class DocumentationPresentationRules {
                 comment = !comment;
             }
             String text = visible.toString().strip();
+            if (awaitingPackageDisclosure && !text.isBlank()) {
+                if (detailsDepth != 0 || !DETAILS.matcher(text).matches()
+                        || DocumentationReadabilityRules.hasOpenAttribute(text.substring("<details".length())))
+                    findings.add(relative + ":" + (index + 1) + " DOC-PACKAGE-DISCLOSURE keep the stable verification-packages anchor immediately before one closed disclosure; leave essential verification decisions visible");
+                awaitingPackageDisclosure = false;
+            }
+            if (packageNotes && text.equals("<a id=\"verification-packages\"></a>")) {
+                packageAnchors++;
+                awaitingPackageDisclosure = true;
+            }
             if (text.startsWith("## ")) headings++;
             if (DETAILS.matcher(text).matches()) detailsDepth++;
             if (text.matches("(?i)</details\\s*>")) detailsDepth = Math.max(0, detailsDepth - 1);
@@ -69,6 +82,7 @@ final class DocumentationPresentationRules {
             }
         }
         if (module && diagramCount == 0) findings.add(relative + ":1 DOC-MODULE-OVERVIEW retain an open responsibility map under the overview");
+        if (packageNotes && (packageAnchors != 1 || awaitingPackageDisclosure)) findings.add(relative + ":1 DOC-PACKAGE-DISCLOSURE retain exactly one real verification-packages anchor and its closed disclosure");
         return findings;
     }
 

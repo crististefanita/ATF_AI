@@ -604,3 +604,23 @@ din cod decid sensul săgeților; limita de dimensiune nu justifică relații in
 
 Vezi [harta Core](../../atf-core/README.md#module-boundary) și
 [strategia de verificare](../Testing.md).
+
+Cerința DOC-RENDER-IDENTITY-002: acceptanța curentă cere schema 2 pentru manifest
+și captură. Leagă fiecare vedere de SHA-256 al fișierelor Markdown/HTML, de sursa
+încărcată efectiv în DOM și de rendererul fixat; leagă captura de manifestul exact.
+Etichetele identice nu dovedesc relații sau trasee identice. Nu rescrie metadatele
+unui rezultat istoric pentru a-l prezenta drept o captură nouă.
+
+Diagnosticele numesc vederea, diagrama, eticheta sau celula, cu valorile efective
+și responsabilul reparării. CLI-ul respinge JSON invalid, surse/asset-uri schimbate,
+argumente ambigue și suprascrierea unui rezultat existent. Verificările numerice
+completează inspecția vizuală și compararea sensului cu sursa.
+
+<a id="verification-package-disclosures"></a>
+## Detalii colapsate despre pachetele de verificare
+
+Cerința DOC-PACKAGE-DISCLOSURE-001: cele șase ghiduri de bibliotecă/guvernanță
+păstrează ancora verification-packages imediat înaintea detaliilor colapsate
+implicit. Nu elimina responsabilul sau limita fixture-urilor private. Deciziile
+de verificare și harta API/UI a aplicației rămân vizibile; colapsarea nu ascunde
+premise necesare pentru alegerea unei selecții.

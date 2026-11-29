@@ -61,11 +61,14 @@ tests al Core, în scop test. Niciuna dintre aceste categorii nu devine dependen
 runtime pentru consumatorii JAR-ului cu reguli.
 
 <a id="verification-packages"></a>
-## Pachete de verificare
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
 
 Regulile și controalele private folosesc com.atf.governance. Verificările limitelor sursei UI stau în subgrupul ui: inspectează arhitectura, fără a deține comportamentul browser-ului. Aceeași familie de reguli guvernează namespace-urile de test ale tuturor modulelor.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
 
 <a id="execution"></a>
 ## Execuție
@@ -94,7 +97,7 @@ un eșec. Păstrează rezultatele originale, verifică repararea și explică li
 
 [Componenta de verificare](tools/readme-rendering.mjs) compară capturile locale
 cu etichetele sursei și verifică dimensiunea textului, tăierile, tabelele și
-matricea EN/RO de lățimi desktop. Node.js execută aceste unelte opționale de
+matricea EN/RO de lățimi desktop. Node.js 18+ execută aceste unelte opționale de
 verificare; nu este o dependență Maven de execuție a bibliotecii de reguli.
 
 <details>
@@ -104,9 +107,20 @@ verificare; nu este o dependență Maven de execuție a bibliotecii de reguli.
 node --test atf-governance/tools/readme-rendering.test.mjs
 ```
 
-CLI-ul verifică identitatea fișierelor Markdown și HTML păstrate lângă inputs.json.
-Folosește --inputs, --capture și --out pentru un rezultat nou; nu suprascrie
-observațiile inițiale. Capturile și revizuirea sensului rămân în dosarul extern
-de feedback, cu limitele din [politică](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+Acceptanța folosește schema 2. Captura păstrează identitatea manifestului, a
+rendererului și, pentru fiecare vedere, a fișierelor Markdown/HTML și a sursei
+încărcate în DOM. O schimbare de relație cere captură nouă chiar dacă etichetele
+rămân identice.
+
+| Dovadă | Comparație | Dacă nu corespunde |
+|---|---|---|
+| Markdown / HTML | Fișierele revizuite, captura și sursa din DOM | Regenerează cititorul și captura |
+| Renderer | Asset-urile fixate și folosite de captură | Reîncarcă versiunile exacte |
+| Geometrie | Eticheta/celula identificată și valoarea măsurată | Corectează conținutul și verifică vizual |
+
+CLI-ul verifică fișierele păstrate lângă inputs.json. Folosește --inputs,
+--capture și un --out nou; erorile oferă valoarea observată, explicația, indiciul
+de reparare și responsabilul. Rezultatele existente nu sunt suprascrise.
+Capturile istorice rămân legate de reviziile lor, cu [limitele politicii](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>

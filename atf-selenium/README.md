@@ -132,11 +132,14 @@ folosește și închide același driver deținut. Compatibilitatea browser/drive
 își păstrează limita separată de acceptanță nativă.
 
 <a id="verification-packages"></a>
-## Pachete de verificare
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
 
 Contractele furnizorului, observațiilor, rețelei și motorului intern folosesc com.ui.engine.selenium și subpachetele sale. Rămân teste private; paritatea între furnizori stă în integrarea aplicației.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
 
 <a id="verification"></a>
 ## Verificare

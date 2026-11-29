@@ -301,3 +301,18 @@ Limitele sursei și geometria nu certifică sensul sau fiecare renderer, font,
 ecran ori cerință de accesibilitate. Revizuirea umană rămâne parte din acceptanță.
 
 </details>
+
+<a id="d-039"></a>
+## D-039: Identitatea capturilor și explicații concise ale modulelor
+
+Stare: IN PROGRESS. Responsabil: guvernanța randării și ghidurile modulelor.
+Prioritate 85 (impact 88 / expunere 85 / urgență 78).
+Calitate inițială 93 (corectitudine 91 / verificare 93 / claritate 95).
+
+- Cazul negativ reprodus arată că vechiul verificator acceptă măsurători nemodificate după schimbarea unei relații, dacă etichetele rămân identice. Dovezile anterioare cu registru explicit de identitate rămân legate de reviziile lor; componenta reutilizabilă cere întărire.
+- Leagă măsurătorile de fișierele Markdown/HTML, de sursa încărcată efectiv în DOM și de rendererul folosit. Respinge versiunile istorice fără dovezi noi.
+- Include valorile observate și poziția celulei/etichetei în diagnostice. Verifică erorile CLI, repararea reală și păstrarea observațiilor inițiale.
+- Colapsează explicațiile repetitive despre pachetele de verificare, păstrând ancorele și responsabilitățile; verifică randarea EN/RO și curăță ieșirile temporare.
+
+Dovezi: ${ATF_WORK_ROOT}/reviews/module-render-contract-20261129.
+Fără schimbări Atlas/runtime, E2E noi sau emulatoare.

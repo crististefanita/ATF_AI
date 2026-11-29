@@ -129,13 +129,17 @@ verifică aceste limite fără pornirea unui browser. Testele native ale furnizo
 injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 
 <a id="verification-packages"></a>
-## Pachete de verificare
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
 
 Verificarea neutră urmează com.support, com.ui și com.reporting. Clasificatorul Core păstrează fixture-urile private; implementările browser/Extent nu intră în producție.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 <a id="verification"></a>
+
+</details>
+
 <a id="observation-and-optional-reporting-boundaries"></a>
 ## Limitele observației și ale raportării opționale
 

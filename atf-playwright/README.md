@@ -133,11 +133,14 @@ primul eșec și continuă eliberarea celorlalte resurse. Terminarea proceselor 
 își păstrează limita separată de dovezi native de browser.
 
 <a id="verification-packages"></a>
-## Pachete de verificare
+<details>
+<summary>Pachete de verificare și fixture-uri private</summary>
 
 Contractele furnizorului rămân sub com.ui.engine.playwright, lângă namespace-ul implementării. Accesul actual în pachet este intenționat; fixture-urile nu lărgesc API-ul runtime public.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+
+</details>
 
 <a id="verification"></a>
 ## Verificare
