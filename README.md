@@ -36,11 +36,10 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |
 | SLF4J | Diagnosticarea bibliotecilor și implementarea jurnalizării la execuție | [atf-core](atf-core/README.md) |
 | Markdown + Mermaid | Ghidurile proiectului și diagrame de arhitectură | [Documentație](docs/README.md) |
-| Node.js | Verificări de componente pentru randarea documentației | [Guvernanța randării](atf-governance/tools/readme-rendering.test.mjs) |
+| Node.js | Verificarea randării documentației și mentenanța Atlas | [Verificări de randare](atf-governance/tools/readme-rendering.mjs) · [Utilitare Atlas](tools/verify-atlas.mjs) · mentenanță |
 
-Identitatea compilării: `com.ai:atf-parent:1.0.0`. Tabelul selectează tehnologiile
-principale și bibliotecile de suport; versiunile dependențelor și plugin-urilor
-aparțin POM-ului [părinte](pom.xml) și POM-urilor modulelor.
+Identitate build: `com.ai:atf-parent:1.0.0`. Versiunile dependențelor și plugin-urilor
+aparțin [părintelui](pom.xml) și POM-urilor modulelor. Node.js rulează utilitare independente de mentenanță.
 
 </details>
 

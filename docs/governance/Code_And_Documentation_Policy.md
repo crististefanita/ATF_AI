@@ -231,6 +231,16 @@ configurația și inițializarea furnizorului.
 Plasează harta dependențelor sub secțiunea despre design și diagrama execuției
 API/UI sub secțiunea despre rularea verificării; guvernanța confirmă ambele poziții.
 
+Cerința DOC-ROOT-OVERVIEW-001: după introducerea concisă a proiectului, primul
+H2 vizibil este At a glance (Pe scurt în română). Păstrează în acea secțiune
+o singură hartă vizibilă cu două coloane pentru cele șapte module legate și
+responsabilitățile lor. Urmează tabelul tehnologiilor colapsat, apoi hărțile
+existente de design și execuție. Comentariile, exemplele și copiile colapsate nu
+înlocuiesc prezentarea; contractele detaliate ale modulelor rămân în ghidurile proprii.
+
+Păstrează explicația scopului și a responsabilităților în 8–60 de cuvinte,
+înaintea hărții, și ancora stabilă `at-a-glance`.
+
 Cerința DOC-PRESENT-001: folosește o diagramă pentru o întrebare: dependență,
 flux de execuție sau ciclu de viață. Fluxurile întreținute, inclusiv direcțiile explicite ale subgrafurilor, folosesc citire compactă
 `LR`; diagramele de secvență, stare și clase își păstrează direcția semantică.
@@ -552,13 +562,6 @@ intenționat. Singura excepție UI a raportării este UiReportSubject exact, exc
 metadate; metodele adnotate sau alte clase sunt respinse. Vezi
 [pachetele de verificare](../Module_Test_Ownership.md#verification-package-map).
 
-Cerința DOC-README-ORIENTATION-001: README-ul principal începe cu o introducere
-concisă, apoi cu primul H2 vizibil, „Pe scurt” („At a glance” în EN).
-Explică scopul și responsabilitățile în 8–60 de cuvinte și prezintă o singură
-hartă deschisă, cu două coloane, pentru cele șapte module reale. Păstrează
-responsabilitățile concise, rutele locale și ancora stabilă `at-a-glance`.
-Comentariile, exemplele și secțiunile ascunse nu satisfac orientarea.
-
 Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
 tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
 este „Tehnologii — execuție, raportare și verificare”; ediția EN folosește
@@ -566,7 +569,7 @@ titlul echivalent. Fiecare rând numește rolul și responsabilul real. Raportar
 opțională, mock-urile doar pentru teste și suportul de compilare provided rămân explicite.
 
 Verifică declarațiile Maven directe și active, nu exemplele gestionate sau
-inactive; Node.js verifică randarea documentației, fără rol în execuția Java.
+inactive; Node.js verifică randarea documentației și susține unelte autonome de mentenanță Atlas, fără rol în execuția Java.
 Versiunile exacte rămân în fișierele responsabile de compilare. Diagrama de
 arhitectură urmează în secțiunea proprie; nu repeta inventarul modulelor.
 Indiciile de reparare identifică regula, responsabilul și reverificarea.

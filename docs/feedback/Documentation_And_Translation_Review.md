@@ -458,3 +458,8 @@ locală, fără a pretinde echivalență exactă cu stilul GitHub.
 
 Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
 Scorul evaluează această orientare și guvernanța ei, nu acceptanța produsului.
+
+Integrarea publicării paralele păstrează proiecția comună a orientării, controalele
+fixturii generale, mentenanța Node.js și clarificările istorice de feedback.
+Perechea calificată inițial trece 344 de cazuri în fiecare ediție; noua pereche
+integrată are dovezi proprii înainte de publicare. Nicio ramură nu este forțată.
