@@ -151,7 +151,6 @@ ID-urile existente sunt respinse fără suprascriere.
 - Păstrează acele dovezi parțiale și folosește un ID nou pentru colectarea corectată.
 - Colectorul nu șterge surse, nu urmărește arbori de raportare legați și nu rescrie dovezi vechi.
 
-
 <a id="collection"></a>
 ## Colectare
 
@@ -185,7 +184,6 @@ Deschide index.html pentru navigare pe categorii. Unele site-uri producătoare n
 un server HTTP local; servește întregul pachet când formatul o cere. Colectorul nu
 instalează un server, nu regenerează rapoarte și nu transformă eșecurile în succese.
 
-
 <a id="current-selection-and-history"></a>
 ## Selecția curentă și istoricul
 
@@ -209,7 +207,6 @@ Mută împreună un instantaneu complet de istoric.
 - Păstrează contextul surselor și indexurile originale.
 - O copie a surselor fără metadate Git este context de lectură, fără a substitui verificarea Git canonică.
 - Retrage o selecție curentă veche numai după verificarea arhivei sale externe intacte.
-
 
 <a id="retained-ui-report-publication"></a>
 ## Publicarea rapoartelor UI păstrate
@@ -237,7 +234,6 @@ Fiecare fișier selectat declară uiEngine, runId și sourceRevision în publica
 aceleași metode păstrate și cele două comenzi de browser.
 [Principiile vii](../../docs/Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 gestionează responsabilitățile și limitele dovezilor, inclusiv lacuna privind curățarea datelor demonstrative.
-
 
 <a id="verification"></a>
 ## Verificare
