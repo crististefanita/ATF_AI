@@ -117,6 +117,7 @@ public class DocumentationRootGovernanceTest {
         assertModuleTechnologyControls(source);
         try (GovernanceFiles.Fixture fixture = documentation()) {
             String original = Files.readString(fixture.root.resolve("README.md"));
+            assertRootOverviewControls(fixture, original);
             fixture.write("README.md", original.replace("atf-playwright/README.md#consumer-example",
                     "atf-playwright/README.md#missing-example"));
             List<String> findings = MarkdownDocumentationRules.validate(fixture.root);
@@ -151,6 +152,46 @@ public class DocumentationRootGovernanceTest {
         }
     }
 
+    private static void assertRootOverviewControls(GovernanceFiles.Fixture fixture, String original) throws Exception {
+        int start = original.indexOf("## At a glance");
+        int end = original.indexOf("\n## ", start + 3);
+        Assert.assertTrue(start >= 0 && end > start, "Select the real overview before mutation.");
+        String overview = original.substring(start, end);
+        int tableStart = overview.indexOf("| Module | Responsibility |");
+        String table = overview.substring(tableStart).stripTrailing();
+        for (String broken : List.of(original.replace("## At a glance", "## Overview"),
+                original.replace(overview, "<details>\n<summary>Overview</summary>\n" + overview + "\n</details>\n"),
+                original.replace(overview, "<!--\n" + overview + "\n-->\n"),
+                original.replace(overview, "```markdown\n" + overview + "```\n"))) {
+            Assert.assertNotEquals(broken, original);
+            fixture.write("README.md", broken);
+            List<String> findings = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(findings, "DOC-README-ORIENTATION");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Owner: README.md#at-a-glance"));
+        }
+        String core = original.lines().filter(line -> line.startsWith("| [atf-core]")).findFirst().orElseThrow();
+        for (String broken : List.of(original.replace(table, ""), original.replace(table, "") + "\n" + table,
+                original.replace(table, table + "\n\n" + table),
+                original.replace(table, "<details>\n<summary>Modules</summary>\n\n" + table + "\n</details>"),
+                original.replace(core, core.replaceFirst("\\|[^|]+\\|$", "| |")))) {
+            Assert.assertNotEquals(broken, original);
+            fixture.write("README.md", broken);
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-README-MODULE-TABLE");
+        }
+        String livingPath = "docs/Living_Architecture_UI_API_doc_v1_0.html";
+        String living = Files.readString(fixture.root.resolve(livingPath));
+        fixture.write(livingPath, living.replace("lang=\"en\"", "lang=\"ro\""));
+        fixture.write("docs/governance/readme-edition.properties", "language=ro\n");
+        fixture.write("README.md", original.replace("## At a glance", "## Pe scurt"));
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        fixture.write("docs/governance/readme-edition.properties", "language=en\n");
+        fixture.write(livingPath, living);
+        fixture.write("README.md", original + "\n<!--\n" + overview + "\n-->\n\n```markdown\n" + overview + "```\n");
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        fixture.write("README.md", original);
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+    }
+
     private static void assertTechnologyStackControls(Path source) throws Exception {
         try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
             fixture.write("docs/governance/readme-edition.properties",
@@ -159,7 +200,7 @@ public class DocumentationRootGovernanceTest {
                 fixture.write(module + "/pom.xml", Files.readString(source.resolve(module + "/pom.xml")));
             }
             fixture.write("pom.xml", Files.readString(source.resolve("pom.xml")));
-            String original = Files.readString(source.resolve("README.md"));
+            String original = Files.readString(source.resolve("README.md")).replace("\r\n", "\n");
             fixture.write("README.md", original);
             assertValid(MarkdownDocumentationRules.validateTechnologyStack(fixture.root));
             int begin = original.indexOf("<a id=\"technology-stack\"></a>");
@@ -172,11 +213,27 @@ public class DocumentationRootGovernanceTest {
             String extentScope = extent.substring(extent.lastIndexOf(" · ") + " · ".length(), extent.lastIndexOf('|')).strip();
             Assert.assertFalse(extentScope.isBlank(), "The real optional scope must be selected before mutation.");
             String processor = technologyRow(original, "Lombok");
+            String maintenance = technologyRow(original, "Node.js");
+            String moduleHeader = original.contains("| Module | Responsibility |")
+                    ? "| Module | Responsibility |" : "| Modul | Responsabilitate |";
+            String overviewHeading = original.contains("## At a glance") ? "## At a glance" : "## Pe scurt";
+            String maintenanceScope = maintenance.substring(maintenance.lastIndexOf(" · ") + 3, maintenance.lastIndexOf('|')).strip();
+            Assert.assertFalse(maintenanceScope.isBlank());
+            int mapStart = original.indexOf(moduleHeader);
+            int mapEnd = original.indexOf("\n\n", mapStart);
+            Assert.assertTrue(mapStart >= 0 && mapEnd > mapStart);
+            String moduleMap = original.substring(mapStart, mapEnd);
             for (String broken : List.of(original.replace(block, ""),
                     block + '\n' + original.replace(block, ""),
                     original.replace(block, block.replace("<details>", "<details open>")),
                     original.replace(block, block.replace("|---|---|---|", "")),
-                    original.replace(api, ""), original.replace(mocks, mocks + '\n' + mocks),
+                    original.replace(api, ""), original.replace(maintenance, ""),
+                    original.replace(maintenance, maintenance.replace(" · " + maintenanceScope + " |", " · runtime |")),
+                    original.replace(maintenance, maintenance.replace("atf-governance/tools/readme-rendering.mjs", "pom.xml")),
+                    original.replace(block, "") + "\n" + block,
+                    original.replace(block, "").replace(overviewHeading, overviewHeading + "\n\n" + block),
+                    original.replace(moduleMap, ""),
+                    original.replace(mocks, mocks + '\n' + mocks),
                     original.replace(api, api.replace("atf-api/README.md", "atf-core/README.md")),
                     original.replace(mocks, mocks.replace("`test`", "`compile`")),
                     original.replace(processor, processor.replace("`provided`", "`runtime`")),

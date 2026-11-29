@@ -213,6 +213,13 @@ configuration and setup are visible beside the example.
 Place the dependency map under the design section and the API/UI execution map
 under the check-run section; governance verifies both diagram locations.
 
+Requirement DOC-ROOT-OVERVIEW-001: after the concise project introduction, the
+first visible H2 is At a glance (Pe scurt in Romanian). Keep one visible
+two-column map of the seven linked module owners and responsibilities in that
+section. Follow it with the closed technology disclosure, then the existing
+design and execution maps. Comments, examples and collapsed copies cannot replace
+the overview; keep detailed module contracts at their own guides.
+
 Requirement DOC-PRESENT-001: use one diagram for one question: dependency,
 runtime flow or lifecycle order. Maintained flowcharts, including explicit subgraph directions, use compact `LR` reading;
 sequence, state and class diagrams retain their semantic direction. Simplify
@@ -516,9 +523,10 @@ is rejected. See [verification packages](../Module_Test_Ownership.md#verificatio
 
 Requirement DOC-TECHNOLOGY-001: the root README introduces the real framework
 concisely and keeps one curated three-column technology overview in a closed
-disclosure after that introduction. Technology rows name their module owner and
+disclosure after the visible module overview. Technology rows name their module owner and
 execution role; optional reporting, test-only mocks and provided compiler support
-remain explicit. Check active direct Maven declarations, not managed or inactive
+remain explicit. Node.js identifies standalone maintenance scripts, separately
+from Maven runtime dependencies. Check active direct Maven declarations, not managed or inactive
 examples. Exact versions remain in the build owners; structural checks complement
 human review of role descriptions and EN/RO meaning. See the
 [technology stack](../../README.md#technology-stack).

@@ -2,9 +2,23 @@
 
 ATF is a modular Java framework for REST API and browser test automation. REST Assured powers API checks; Playwright or Selenium supplies the browser engine. TestNG lifecycle hooks, optional Extent HTML reports and executable governance keep execution evidence, code and documentation aligned.
 
+## At a glance
+
+The seven Maven modules separate neutral contracts, execution providers, reporting and verification.
+
+| Module | Responsibility |
+|---|---|
+| [atf-core](atf-core/README.md) | Configuration, UI contracts, lifecycle and reporting SPI |
+| [atf-api](atf-api/README.md) | Reusable REST Assured execution, retries and response assertions |
+| [atf-playwright](atf-playwright/README.md) | Playwright implementation of the UI contract |
+| [atf-selenium](atf-selenium/README.md) | Selenium implementation of the UI contract |
+| [atf-reporting](atf-reporting/README.md) | TestNG reporting adapters and aggregate publication |
+| [atf-governance](atf-governance/README.md) | Source, dependency and documentation rules with independent contracts |
+| [atf-tests](atf-tests/README.md) | Application support and checks; cross-provider integration |
+
 <a id="technology-stack"></a>
 <details>
-<summary>Technology stack — roles and scope</summary>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
 
 | Technology | Role in ATF | Owner / scope |
 |---|---|---|
@@ -20,26 +34,16 @@ ATF is a modular Java framework for REST API and browser test automation. REST A
 | Lombok | Compile-time code generation | [Compiler configuration](pom.xml) · `provided` |
 | SLF4J | Library diagnostics and a runtime logging binding | [atf-core](atf-core/README.md) |
 | Markdown + Mermaid | Project guides and architecture diagrams | [Documentation](docs/README.md) |
+| Node.js | Documentation rendering checks and Atlas maintenance | [Rendering checks](atf-governance/tools/readme-rendering.mjs) · [Atlas tools](tools/verify-atlas.mjs) · maintenance |
 
-Build identity: `com.ai:atf-parent:1.0.0`. The table selects the primary stack and
-supporting libraries; dependency and plugin versions belong to the
-[parent](pom.xml) and module POMs.
+Build identity: `com.ai:atf-parent:1.0.0`. Dependency and plugin versions belong
+to the [parent](pom.xml) and module POMs. Node.js runs standalone maintenance tools.
 
 </details>
 
 ## The design in one view
 
 Core supplies configuration, UI contracts and neutral reporting interfaces. API execution, browser implementations and HTML publication have separate owners; governance checks protect those boundaries.
-
-| Module | Responsibility |
-|---|---|
-| [atf-core](atf-core/README.md) | Configuration, UI contracts, lifecycle and reporting SPI |
-| [atf-api](atf-api/README.md) | Reusable REST Assured execution, retries and response assertions |
-| [atf-playwright](atf-playwright/README.md) | Playwright implementation of the UI contract |
-| [atf-selenium](atf-selenium/README.md) | Selenium implementation of the UI contract |
-| [atf-reporting](atf-reporting/README.md) | TestNG reporting adapters and aggregate publication |
-| [atf-governance](atf-governance/README.md) | Source, dependency and documentation rules with independent contracts |
-| [atf-tests](atf-tests/README.md) | Application support and checks; cross-provider integration |
 
 ```mermaid
 flowchart LR
