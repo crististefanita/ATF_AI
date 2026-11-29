@@ -390,6 +390,10 @@ final class GovernanceFiles {
                 "The root project guide exposes translated-branch administration instead of reader decisions.",
                 "Move translated-branch names and routes to docs/governance/Readme_Editions.md; keep the root guide focused on project purpose, composition and owner routes. Repair both maintained editions without hiding branch references in comments, encoded URLs or examples.",
                 policy + "#reader-orientation-and-diagrams", documentation);
+        help(result, "DOC-README-ORIENTATION",
+                "The root overview is absent, hidden or follows detailed sections.",
+                "Place At a glance (Pe scurt in Romanian) as the first visible H2, with the linked module map before the closed technology disclosure; keep examples and comments outside the orientation contract.",
+                "README.md#at-a-glance", documentation);
         help(result, "DOC-README-DIAGRAM DOC-README-MODULE-TABLE DOC-README-ROUTE DOC-README-EXAMPLE-PLACEMENT",
                 "The root README no longer serves as a compact map to module owners, consumer routes and detailed guides.",
                 "Restore the two-column seven-module map, dependency diagram under the design section and API/UI flow under check execution; restore required reader routes and section anchors, and keep compilable examples in the Playwright/Selenium owner guides.",
@@ -403,8 +407,8 @@ final class GovernanceFiles {
                 "Compare the reported command/default with the actual POM, suite and resource; correct the stale owner instead of changing runtime defaults to fit prose.",
                 policy + "#portable-paths-and-executable-facts", documentation);
         help(result, "DOC-TECHNOLOGY-STACK",
-                "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
-                "Keep one closed three-column technology disclosure after the introduction. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Keep precise versions in their POM owners and verify the repaired case in both editions.",
+                "The root technology overview is missing, too exposed or inconsistent with its declared owner and scope.",
+                "Keep one closed three-column technology disclosure after the visible At a glance module overview. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Identify Node.js as standalone maintenance at its script owners. Keep precise versions in their POM owners and verify the repaired case in both editions.",
                 "README.md#technology-stack", documentation);
         help(result, "DOC-PACKAGE-DISCLOSURE",
                 "Secondary library verification-package guidance is exposed, hidden in an example or no longer reachable through its stable anchor.",

@@ -231,6 +231,13 @@ configurația și inițializarea furnizorului.
 Plasează harta dependențelor sub secțiunea despre design și diagrama execuției
 API/UI sub secțiunea despre rularea verificării; guvernanța confirmă ambele poziții.
 
+Cerința DOC-ROOT-OVERVIEW-001: după introducerea concisă a proiectului, primul
+H2 vizibil este At a glance (Pe scurt în română). Păstrează în acea secțiune
+o singură hartă vizibilă cu două coloane pentru cele șapte module legate și
+responsabilitățile lor. Urmează tabelul tehnologiilor colapsat, apoi hărțile
+existente de design și execuție. Comentariile, exemplele și copiile colapsate nu
+înlocuiesc prezentarea; contractele detaliate ale modulelor rămân în ghidurile proprii.
+
 Cerința DOC-PRESENT-001: folosește o diagramă pentru o întrebare: dependență,
 flux de execuție sau ciclu de viață. Fluxurile întreținute, inclusiv direcțiile explicite ale subgrafurilor, folosesc citire compactă
 `LR`; diagramele de secvență, stare și clase își păstrează direcția semantică.
@@ -554,8 +561,9 @@ metadate; metodele adnotate sau alte clase sunt respinse. Vezi
 
 Cerința DOC-TECHNOLOGY-001: README-ul principal prezintă concis framework-ul real
 și păstrează un singur tabel selectiv cu trei coloane într-o zonă colapsată după
-introducere. Rândurile numesc modulul responsabil și rolul în execuție; raportarea
+prezentarea vizibilă a modulelor. Rândurile numesc modulul responsabil și rolul în execuție; raportarea
 opțională, mock-urile de test și suportul compilatorului cu provided rămân explicite.
+Node.js identifică utilitarele independente de mentenanță, separat de dependențele Maven de execuție.
 Verifică declarațiile Maven directe active, fără exemple gestionate sau inactive.
 Versiunile exacte rămân în sursele de compilare; controalele structurale completează
 revizuirea umană a rolurilor și a sensului EN/RO. Vezi

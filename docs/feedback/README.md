@@ -27,9 +27,9 @@ Rândurile istorice de verificare descriu reviziile capturate. Raportarea curent
 <details>
 <summary>Decizii de domeniu și observații externe păstrate</summary>
 
-- [D-043](Documentation_And_Translation_Review.md#d-043) păstrează corecția verificată a ghidului Extent; nu închide criteriile active ale edițiilor.
+- [D-043](Documentation_And_Translation_Review.md#d-043) păstrează repararea încheiată a ghidului Extent în limitele sferei capturate.
 
-- [D-039](Documentation_And_Translation_Review.md#d-039) își păstrează sfera verificată pentru identitatea capturilor; lacunele edițiilor curente au propriile criterii active.
+- [D-039](Documentation_And_Translation_Review.md#d-039) își păstrează sfera verificată a identității capturilor; [înregistrarea reparării edițiilor](Documentation_Edition_Parity.md) deține calificarea separată a perechii.
 - [G-014](Atlas_Depth_And_Assessment.md#g-014) păstrează un eșec J1 capturat. Este o observație externă, fără verdict J1 curent sau obligație de implementare ATF_AI.
 - [F-011](Behavior_And_Negative_Cases.md#f-011) este verificat; reperele vechi nu redeschid corecția de componentă finalizată.
 - [LD-11](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) declară în continuare lipsa ștergerii datelor aplicației. Rămâne o limită PARTIAL a dovezii, în afara implementării E2E noi.
