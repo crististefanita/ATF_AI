@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-One accepted readability review is in progress.
+No active framework TODO remains in the accepted scope. Verified corrections retain their evidence and limits.
 
 Current review: [compact diagrams and browser-reviewed readability](Documentation_And_Translation_Review.md#d-038).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| D-038 | Compact module maps and rendered README readability | Module guides / documentation governance | 79 | 93 | IN PROGRESS | [Review](Documentation_And_Translation_Review.md#d-038) |
+<!-- feedback:empty -->
 
 
 The register is reserved for framework governance, stability and documentation.

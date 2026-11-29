@@ -228,7 +228,7 @@ were rechecked; their content remains stable.
 <a id="d-038"></a>
 ## D-038: Compact diagrams and browser-reviewed readability
 
-Status: IN PROGRESS. Owner: module guides and presentation governance.
+Status: VERIFIED within documentation source and rendered-review scope. Owner: module guides and presentation governance.
 Priority 79 (impact 82 / exposure 79 / urgency 72).
 Baseline quality 93 (correctness 96 / verification 87 / clarity 95).
 
@@ -239,3 +239,56 @@ Baseline quality 93 (correctness 96 / verification 87 / clarity 95).
 
 Evidence: ${ATF_WORK_ROOT}/reviews/module-readability-20261129.
 Closure requires reviewed captures, real negative/repair controls and native results for both editions.
+
+Delivered quality 97 (correctness 98 / verification 98 / clarity 95).
+
+All seven modules show the open map under Overview, with 4–8 responsibilities
+and short labels. Core separates contract use from lifecycle and retains the
+original cause on the failed-acquisition branch. Adapter maps explain detailed
+selection in the legend; API polling retains five nodes, matching, budget expiry
+and capped sleep.
+
+All 28 module/edition/width combinations are measured in real Chromium at
+1000 and 1440. All nine diagrams were visually inspected in both languages.
+The minimum effective label is approximately 13.6 px, versus an initial 10.6 px;
+the page and expanded tables remain inside their available width.
+
+One Core route crossed the adapter region while passing numerical measurements;
+visual inspection corrected node ordering without changing relationships. Four
+Core views were re-rendered; the other 24 are reused only after exact source and
+HTML identity checks. Original captures remain preserved.
+
+Governance adds 12 source controls inside the existing test and a reusable
+component with 29 tests. It rejects missing views, labels inconsistent with source,
+small text, clipping and invalid geometry. An initially over-strict check rejected
+the legitimate -1 px delta caused by collapsed borders; the component now tests
+that real measurement separately from positive overflow. Failed observations and
+the repair remain distinct.
+
+The initial extended selection passes 340 cases per edition; the repaired
+component passes 29 per edition. After this feedback closure, the extended gate
+is rerun against final source. All 55 pairs, 585 Java methods and 113 executable
+owners remain aligned. Execution runtime, POMs and Atlas are unchanged.
+
+<details>
+<summary>Documentation reassessment — scores of 1–100</summary>
+
+Scores are review judgments, not coverage percentages. Comparative J0/J1 scores
+in D-037 remain bound to the previously captured sources; they are not new
+runtime verdicts.
+
+| Axis | Before | Now |
+|---|---:|---:|
+| Root README orientation | 97 | 97 |
+| Root technology overview | 98 | 98 |
+| Module purpose and ownership | 97 | 97 |
+| Module technology and scope traceability | 98 | 98 |
+| Reusable consumer guidance | 96 | 96 |
+| Diagram meaning and legends | 94 | 97 |
+| Concision and progressive detail | 96 | 97 |
+| Executable documentation governance | 97 | 98 |
+
+Source budgets and geometry do not certify meaning or every renderer, font,
+screen or accessibility requirement. Human review remains part of acceptance.
+
+</details>

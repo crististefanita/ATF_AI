@@ -29,11 +29,11 @@ Coordinates: `com.ai:atf-core:1.0.0`. The [parent](../pom.xml) sets the Java 11 
 
 ```mermaid
 flowchart LR
+    Adapter["Browser adapter"] -. implements .-> UI
     Consumer["Consumer tests"] --> Config["Configuration"]
     Consumer --> Lifecycle["UI lifecycle"]
     Lifecycle --> UI["Neutral UI engine"]
     Lifecycle --> Reports["Reporting contracts"]
-    Adapter["Browser adapter"] -. implements .-> UI
     Backend["Optional backend"] -. implements .-> Reports
 ```
 

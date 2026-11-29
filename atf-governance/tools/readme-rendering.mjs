@@ -75,8 +75,9 @@ export function reviewReadmeRendering({ inputs, capture, documents }) {
     if (!Array.isArray(page.tables) || !page.tables.length) invalid(subject, 'Missing expanded technology/owner tables.');
     else page.tables.forEach((table, index) => {
       if (!table || typeof table !== 'object') { invalid(subject, 'Malformed table geometry.'); return; }
-      if (!finite(table.width) || table.width <= 0 || table.width > page.width - 24 || !finite(table.overflow) || table.overflow < 0 || table.overflow > 1 || !Array.isArray(table.cells) || !table.cells.length) add('README-RENDER-TABLE', `${subject}/table-${index + 1}`, 'Missing or escaping table geometry.', 'Open the real disclosure, balance concise columns and retain the measured table and cells.');
-      for (const cell of Array.isArray(table.cells) ? table.cells : []) if (!cell || !finite(cell.width) || !finite(cell.height) || cell.width <= 0 || cell.height <= 0 || !finite(cell.overflow) || cell.overflow < 0 || cell.overflow > 1) add('README-RENDER-TABLE', `${subject}/table-${index + 1}`, 'Clipped or unmeasured cell.', 'Shorten the cell or move secondary explanation below the table. Recapture the expanded table.');
+      // Collapsed borders can make the integer scrollWidth-clientWidth delta -1 without any overflow.
+      if (!finite(table.width) || table.width <= 0 || table.width > page.width - 24 || !finite(table.overflow) || table.overflow < -1 || table.overflow > 1 || !Array.isArray(table.cells) || !table.cells.length) add('README-RENDER-TABLE', `${subject}/table-${index + 1}`, 'Missing or escaping table geometry.', 'Open the real disclosure, balance concise columns and retain the measured table and cells.');
+      for (const cell of Array.isArray(table.cells) ? table.cells : []) if (!cell || !finite(cell.width) || !finite(cell.height) || cell.width <= 0 || cell.height <= 0 || !finite(cell.overflow) || cell.overflow < -1 || cell.overflow > 1) add('README-RENDER-TABLE', `${subject}/table-${index + 1}`, 'Clipped or unmeasured cell.', 'Shorten the cell or move secondary explanation below the table. Recapture the expanded table.');
     });
   }
   for (const name of names) for (const width of [1000, 1440]) if (!seen.has(`${name}@${width}`)) invalid(`${name}@${width}`, 'Missing required desktop view.');
