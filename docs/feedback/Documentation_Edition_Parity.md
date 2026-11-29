@@ -18,7 +18,7 @@ that run stopped at governance before the application test module executed.
 <a id="d-040"></a>
 ## D-040: Reconcile the actual edition differences
 
-Status: TODO. Owner: the affected document owners and the
+Status: IN PROGRESS. Owner: the affected document owners and the
 [edition policy](../governance/Readme_Editions.md).
 Priority 87 (impact 90 / exposure 88 / urgency 80).
 Baseline quality 78 (correctness 80 / verification 76 / clarity 78).
@@ -47,7 +47,7 @@ Acceptance:
 <a id="d-041"></a>
 ## D-041: Calibrate Mermaid and anchor comparison
 
-Status: TODO. Owner:
+Status: IN PROGRESS. Owner:
 [MarkdownDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java),
 especially `readmeContract` and `anchors`, with existing
 [edition controls](../../atf-governance/src/test/java/com/atf/governance/DocumentationEditionGovernanceTest.java) and
@@ -86,7 +86,7 @@ real paired check. Remaining D-040 differences must stay visible.
 <a id="d-042"></a>
 ## D-042: Keep qualification and feedback evidence current
 
-Status: TODO. Owner: [development checkpoints](../Development.md), the
+Status: IN PROGRESS. Owner: [development checkpoints](../Development.md), the
 [active register](README.md#active-todos) and
 [translation review contract](../governance/Readme_Editions.md).
 Priority 83 (impact 86 / exposure 82 / urgency 75).
@@ -136,3 +136,9 @@ in both directions. Preserve the existing rendering component controls and revie
 changed visible layouts with the current source-bound rendering procedure. Only
 then close D-042. This backlog requests maintenance of existing contracts, with
 no new product flow or runtime feature.
+
+The current review retains the complete 183-case selection with one failure per edition and
+new regression controls in `${ATF_WORK_ROOT}/reviews/edition-parity-20261129`.
+Corrected rules retain shapes, edges and genuine duplicate-heading suffixes.
+Real aliases, section order and routes are repaired; the criteria stay active
+until complete explicit-peer qualification succeeds in both directions.

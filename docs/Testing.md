@@ -94,7 +94,6 @@ The [method inventory policy](governance/Code_And_Documentation_Policy.md#existi
 pins all 585 existing methods and 113 executable class owners. Inventory checks
 do not establish execution. Use the [local baseline recipe](Testing_Commands.md#local-baseline).
 
-
 ## Selective checks
 
 | Focus | Existing owner selection | Design question |
@@ -108,7 +107,6 @@ A class filter can explicitly allow upstream modules with no match to continue.
 Inspect the requested identities and native outcomes; compilation or an empty
 selection is insufficient proof. [Selective recipes](Testing_Commands.md#selective-checks)
 state the real owner and keep focused results separate from full qualification.
-
 
 ## Browser preparation and checks
 
@@ -147,7 +145,6 @@ results. Other modules retain their own Surefire reports. Metadata-only report
 subjects supply controlled presentation inputs and do not represent an application execution.
 
 Use the [reporting recipes](Testing_Commands.md#reporting-acceptance).
-
 
 ## Application journeys
 

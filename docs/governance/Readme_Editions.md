@@ -104,6 +104,30 @@ URLs; headings, list items and table rows are separate prose units. It rejects
 matching units with at least 12 letter words. Local language detection uses the
 same threshold and known-marker vocabulary, with its finite limits stated above.
 
+## Comparison calibration and proof
+
+| Observation | Contract retained | Repair |
+|---|---|---|
+| Translated Mermaid labels | Node IDs, shapes, directed edges and rendering directives | Translate display text within the supported square or decision node |
+| Custom anchor beside a heading | Independent heading numbering and the explicit target | Preserve the target; retain genuine duplicate-heading suffixes |
+| Structural drift | First differing contract item and EN/RO values | Reconcile the matching section, disclosure or route |
+| Missing alias | Exact missing English targets | Add each alias at its corresponding translated section |
+
+GitHub's [custom-anchor contract](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#custom-anchors)
+keeps custom targets outside automatic heading numbering. Regression fixtures
+cover a same-named target, repeated headings and suffix collisions.
+
+Mermaid normalization changes explanatory labels only; commands, literals and
+topology remain strict. Each real mutation must fail and its restoration must pass.
+
+Qualification records both frozen commits, the selection, exit code and original
+XML. Confirm that `atf.docs.peer.root` reaches the native test JVM and resolves
+to the selected peer snapshot.
+
+A property visible only in a launcher, or an absent native peer property, limits
+the receipt to local checks. Preserve old outcomes at that scope; use fresh
+paired evidence for complete acceptance.
+
 <a id="whole-document-review"></a>
 ## Whole-document review
 

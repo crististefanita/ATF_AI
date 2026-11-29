@@ -41,7 +41,6 @@ Arrows show TestNG lifecycle and neutral Core step events reaching the Extent ba
 
 </details>
 
-
 See [Extent reports and evidence](../artifacts/reports/README.md#extent-readers) for the publication map, reader locations and how XML, source and audit establish context.
 
 ## Ownership and entry points

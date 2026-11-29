@@ -44,7 +44,6 @@ Solid arrows show configuration and the lifecycle using a neutral UI engine and 
 
 </details>
 
-
 ## Ownership and entry points
 
 | Area | Entry point and responsibility |

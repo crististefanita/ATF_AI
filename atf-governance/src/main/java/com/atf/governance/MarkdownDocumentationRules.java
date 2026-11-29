@@ -716,8 +716,13 @@ final class MarkdownDocumentationRules {
             Path en = english.get(relative), ro = romanian.get(relative);
             if (relative.endsWith(".md")) {
                 List<String> enLines = Files.readAllLines(en), roLines = Files.readAllLines(ro);
-                if (!readmeContract(enLines).equals(readmeContract(roLines))) {
-                    violations.add(relative + ": DOC-EDITION-PARITY preserve structure, commands, links and diagram topology");
+                List<String> enContract = readmeContract(enLines), roContract = readmeContract(roLines);
+                if (!enContract.equals(roContract)) {
+                    int mismatch = 0;
+                    while (mismatch < Math.min(enContract.size(), roContract.size())
+                            && enContract.get(mismatch).equals(roContract.get(mismatch))) mismatch++;
+                    violations.add(relative + ": DOC-EDITION-PARITY preserve structure, commands, links and diagram topology; contract item="
+                            + (mismatch + 1) + "; EN=" + contractItem(enContract, mismatch) + "; RO=" + contractItem(roContract, mismatch));
                 }
                 List<String> enFacts = readmeProtectedFacts(enLines), roFacts = readmeProtectedFacts(roLines);
                 if (!enFacts.equals(roFacts)) {
@@ -727,8 +732,10 @@ final class MarkdownDocumentationRules {
                     violations.add(relative + ": DOC-EDITION-FACTS preserve inline code and numeric table facts; first differing protected item="
                             + (mismatch + 1) + "; English items=" + enFacts.size() + "; Romanian items=" + roFacts.size());
                 }
-                if (!anchors(roLines).containsAll(anchors(enLines))) {
-                    violations.add(relative + ": DOC-EDITION-ANCHOR retain English heading anchors as compatibility aliases");
+                Set<String> missingAnchors = new java.util.TreeSet<>(anchors(enLines));
+                missingAnchors.removeAll(anchors(roLines));
+                if (!missingAnchors.isEmpty()) {
+                    violations.add(relative + ": DOC-EDITION-ANCHOR retain English heading anchors as compatibility aliases; missing=" + missingAnchors);
                 }
             } else if (relative.equals(LIVING + ".html")) {
                 violations.addAll(DocumentationTranslationRules.validateHtmlParity(en, ro));
@@ -748,6 +755,12 @@ final class MarkdownDocumentationRules {
         return violations;
     }
 
+    private static String contractItem(List<String> contract, int index) {
+        if (index >= contract.size()) return "<end>";
+        String item = contract.get(index);
+        return '"' + item.substring(0, Math.min(item.length(), 160)) + '"';
+    }
+
     private static List<String> readmeContract(List<String> lines) {
         List<String> result = new ArrayList<>();
         String fence = null, language = "";
@@ -762,7 +775,8 @@ final class MarkdownDocumentationRules {
             } else if (fence != null) {
                 String content = line;
                 if (language.equals("mermaid") && !line.strip().startsWith("%%")) {
-                    content = content.replaceAll("(\\w+)\\[[^\\[\\]]*]", "$1[label]").replaceAll("\\|[^|]+\\|", "|label|")
+                    content = content.replaceAll("(\\w+)\\[[^\\[\\]]*]", "$1[label]")
+                            .replaceAll("(\\w+)\\{[^{}\\r\\n]*}", "$1{label}").replaceAll("\\|[^|]+\\|", "|label|")
                             .replaceAll("-\\. [^.]+ \\.->", "-. label .->")
                             .replaceAll("(participant \\w+ as ).+", "$1label").replaceAll("(->>|-->>)(\\w+):.*", "$1$2:label");
                 }
@@ -1762,6 +1776,7 @@ final class MarkdownDocumentationRules {
 
     static Set<String> anchors(List<String> lines) {
         Set<String> anchors = new HashSet<>();
+        Set<String> headingAnchors = new HashSet<>();
         Map<String, Integer> duplicates = new HashMap<>();
         String fence = null;
         for (String line : lines) {
@@ -1785,8 +1800,10 @@ final class MarkdownDocumentationRules {
                         .strip().replace(' ', '-');
                 int duplicate = duplicates.getOrDefault(slug, 0);
                 String unique = duplicate == 0 ? slug : slug + '-' + duplicate;
-                while (anchors.contains(unique)) unique = slug + '-' + (++duplicate);
+                // Custom targets do not reserve GitHub's automatic heading counter.
+                while (headingAnchors.contains(unique)) unique = slug + '-' + (++duplicate);
                 duplicates.put(slug, duplicate + 1);
+                headingAnchors.add(unique);
                 anchors.add(unique);
             }
         }
