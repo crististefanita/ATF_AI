@@ -358,8 +358,8 @@ remains required.
 
 </details>
 
-<a id="d-040"></a>
-## D-040: Extent readers and evidence navigation
+<a id="d-043"></a>
+## D-043: Extent readers and evidence navigation
 
 Status: VERIFIED within guide, visual-review and existing-publication scope.
 Owner: report guide and Reporting module.
@@ -395,3 +395,7 @@ rendering success alone did not establish prose-policy acceptance.
 
 Evidence: ${ATF_WORK_ROOT}/reviews/extent-report-guide-20261129.
 Scores assess the guide and its verification, not product coverage or acceptance.
+
+The incoming edition feedback retains D-040–D-042 as active. D-043 addresses
+report navigation and its changed source only; local selections and reviewed
+digests do not establish complete cross-edition qualification.

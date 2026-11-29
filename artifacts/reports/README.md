@@ -1,7 +1,6 @@
 <a id="report-archives"></a>
 # Extent reports and evidence
 
-<a id="overview"></a>
 ## Overview
 
 Extent presents outcomes, steps and attachments from runs that use the
@@ -110,7 +109,6 @@ The collector visits the supplied root and immediate POM-bearing modules.
 
 </details>
 
-<a id="ownership"></a>
 ## Ownership
 
 The caller supplies the completed validation root, a distinct archive root and a unique portable run ID.
@@ -148,7 +146,6 @@ Existing run IDs are rejected without overwriting.
 - Preserve that partial evidence and use a new ID for a corrected collection.
 - The collector does not delete source files, follow linked report trees or rewrite old evidence.
 
-<a id="collection"></a>
 ## Collection
 
 Resolve the work root as described in [Development](../../docs/Development.md).
@@ -181,7 +178,6 @@ Open index.html for category navigation. Some producer sites need a local HTTP
 server; serve the whole bundle when required by that format. The collector does
 not install a server, regenerate reports or reinterpret failures as successes.
 
-<a id="current-selection-and-history"></a>
 ## Current selection and history
 
 Select only the native XML/TAP, executed-source manifests and final verification receipts needed for the current summary.
@@ -205,7 +201,6 @@ Relocate a complete history snapshot together.
 - A source copy without Git metadata is reading context, not a substitute for canonical Git verification.
 - Retire an old current selection only after its intact external archive is verified.
 
-<a id="retained-ui-report-publication"></a>
 ## Retained UI report publication
 
 The explicit retained-product selection may publish one original reports/current/e2e/playwright/ExtentReport.html and one original reports/current/e2e/selenium/ExtentReport.html.
@@ -232,7 +227,6 @@ same retained methods and the two browser commands. The
 [living principles](../../docs/Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 own responsibilities and proof limits, including the demo-data cleanup gap.
 
-<a id="verification"></a>
 ## Verification
 
 From the reactor root, with Node 20+ available:
