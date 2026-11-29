@@ -305,7 +305,7 @@ ecran ori cerință de accesibilitate. Revizuirea umană rămâne parte din acce
 <a id="d-039"></a>
 ## D-039: Identitatea capturilor și explicații concise ale modulelor
 
-Stare: IN PROGRESS. Responsabil: guvernanța randării și ghidurile modulelor.
+Stare: VERIFIED în sfera documentației și a identității capturilor. Responsabil: guvernanța randării și ghidurile modulelor.
 Prioritate 85 (impact 88 / expunere 85 / urgență 78).
 Calitate inițială 93 (corectitudine 91 / verificare 93 / claritate 95).
 
@@ -316,3 +316,53 @@ Calitate inițială 93 (corectitudine 91 / verificare 93 / claritate 95).
 
 Dovezi: ${ATF_WORK_ROOT}/reviews/module-render-contract-20261129.
 Fără schimbări Atlas/runtime, E2E noi sau emulatoare.
+
+Calitate livrată 97 (corectitudine 98 / verificare 98 / claritate 95).
+
+Cele șase ghiduri de bibliotecă/guvernanță colapsează explicațiile repetate despre
+pachetele de verificare, cu ancorele și limitele private intacte. Harta API/UI a
+aplicației și deciziile de verificare rămân vizibile. Șase controale de sursă
+resping lipsa, duplicarea, expunerea și exemplele care pretind a fi secțiuni reale.
+
+Componenta cere schema 2 și compară identitatea manifestului, rendererului,
+fișierelor Markdown/HTML și sursei încărcate în DOM. Cazul negativ real schimbă
+o relație cu etichete identice: verificatorul anterior accepta măsurători vechi;
+cel actual le respinge. Un format istoric este respins fără modificarea
+octeților săi; dovezile istorice nu sunt redenumite drept acceptanță curentă.
+
+Diagnosticele indică vederea, diagrama, eticheta/celula și valorile măsurate. CLI-ul
+respinge JSON invalid, surse/asset-uri schimbate, nume nesigure, argumente ambigue
+și suprascrierea rezultatelor. Cele 49 de teste de componentă trec în ambele
+ediții, inclusiv reparări reale și păstrarea unui rezultat existent.
+
+Capturi Chromium noi acoperă 28 de combinații EN/RO la 1000 și 1440. Manifestul
+și sursa efectivă sunt identificate înaintea măsurătorilor; eticheta minimă rămâne
+aproximativ 13,6 px, fără tăieri sau depășirea paginii/tabelelor. Verificarea
+focalizată trece 68 de cazuri; selecția extinsă trece 340 pe ediție. După această
+închidere, feedback-ul, prezentarea și edițiile sunt verificate pe sursa finală.
+
+Cele 55 de perechi, 585 de metode Java și 113 responsabili executabili rămân
+aliniate. Runtime-ul, POM-urile și Atlasul sunt neschimbate. Curățenia păstrează
+dovezile originale și elimină numai clasele și directoarele temporare proprii;
+istoricul deja compactat, main_mcp și celelalte proiecte rămân protejate.
+
+<details>
+<summary>Note 1–100 și limita dovezii</summary>
+
+| Axă | Înainte | Acum |
+|---|---:|---:|
+| Scopul și responsabilitățile modulelor | 97 | 97 |
+| Trasabilitatea tehnologiilor pe module | 98 | 98 |
+| Diagrame și legende | 97 | 97 |
+| Concizie și detalii progresive | 97 | 98 |
+| Identitatea capturilor în componenta reutilizabilă | 93 | 98 |
+| Diagnostice de randare cu indicii precise | 94 | 98 |
+| Corespondența documentației EN/RO | 98 | 98 |
+| Orientarea README-ului principal | 97 | 97 |
+
+Notele sunt judecăți de revizuire pe această componentă și documentație, nu
+procente de acoperire. Identitatea declarată și geometria nu autentifică un
+producător ostil și nu certifică orice renderer, ecran sau sens al relațiilor.
+Inspecția vizuală și compararea cu sursa rămân obligatorii.
+
+</details>
