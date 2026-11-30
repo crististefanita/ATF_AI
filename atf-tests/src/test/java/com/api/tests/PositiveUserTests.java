@@ -1,7 +1,6 @@
 package com.api.tests;
 
 import com.api.support.user.validation.UserValidation;
-
 import com.api.BaseTestAPI;
 import com.api.support.model.UserResponse;
 import com.api.support.steps.UsersSteps;

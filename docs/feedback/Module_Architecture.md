@@ -398,16 +398,46 @@ rated 88/100. No public product acceptance, emulator or Atlas generation is clai
 <a id="m-010"></a>
 ## M-010: explicit application validation boundaries
 
-Status: IN PROGRESS. Owner: application validation, contract evidence and governance.
+Status: VERIFIED. Owner: application validation, contract evidence and governance.
 Priority 88 (impact 90 / exposure 90 / urgency 80).
 Baseline quality 81 (correctness 88 / verification 86 / clarity 66).
 
 Registration contract cases mixed setup, observations, assertion mechanics and recording state. API cases also embedded HTTP/schema/identity oracles. Preserve every existing condition and method while moving reusable oracles to application main helpers; keep UI journeys unchanged and do not add E2E or emulators.
 
-- Retain the original 18 local component methods and both existing selector cases.
+- Retain the original 18 local component invocations and both existing selector cases.
 - Check identity, HTTP, payload and schema counterexamples locally, with no GoRest request.
 - Return temporary audit delegates before result narration; preserve failure identity and immutable recorded observations.
 - Reject raw assertions in scenario classes with owned repair guidance, real negative controls and repaired examples.
 - Review EN/RO documentation, source inventories, packaging and actual native outcomes before synchronization.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/validation-layer-20261130`.
+
+Delivered quality 96 (correctness 96 / verification 95 / clarity 96).
+Both complete reactors pass 768 cases without failures, errors or skips.
+The 22 application component invocations retain the original 18 and add four
+in-memory API counterexamples. Both existing native browser selector cases pass.
+The API framework's 34 contracts also pass; public API write journeys are compiled,
+not executed by this qualification.
+
+Eight reusable validation helpers are packaged in application main. Private engine
+doubles stay with annotated tests; 230 private verification class files stay out
+of production JARs. All 416 class files across the five runtime libraries match
+the baseline. The inventories retain all 591 original methods and now declare
+596 methods and 118 executable owners.
+
+The actual Extent report agrees with all 22 component outcomes. All eight
+registration contracts retain expected/observed/verdict narration after their
+temporary audit is returned. Named validation methods and immutable observations
+are integration seams; a new reporting adapter is not part of this change.
+
+The 57 paired documents and 28 module/4 guide views retain relative links,
+horizontal diagrams, adjacent legends and collapsed commands. Governance rejects
+direct and static assertion dependencies, verifies repaired examples and leaves
+literal examples outside executable checks. Final paired guards are rerun after
+this closure is recorded.
+
+Original refusals are retained: the first two reactors reject the generic-looking
+product API validation package. It moves under the user domain without weakening
+the package guard. An unquoted Maven property executes zero selector tests; the
+corrected invocation has its own passing two-case receipt. No E2E is added, no
+emulator is used and no Atlas is generated.

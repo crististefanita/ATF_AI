@@ -1,7 +1,6 @@
 package com.api.tests;
 
 import com.api.support.user.validation.UserValidation;
-
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
 import com.api.BaseTestAPI;

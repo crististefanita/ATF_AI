@@ -32,11 +32,15 @@ public class RegistrationValidationContractTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        try { if (audit != null) audit.close(); }
-        finally { UiEngineThreadLocalTestSupport.setEngineForCurrentThread(null); }
+        try {
+            if (audit != null) audit.close();
+        } finally {
+            UiEngineThreadLocalTestSupport.setEngineForCurrentThread(null);
+        }
     }
 
-    @Test public void redirected_to_login_contract_waits_for_url_and_login_button() {
+    @Test
+    public void redirected_to_login_contract_waits_for_url_and_login_button() {
         SequencedTextUiEngine engine = bind(new SequencedTextUiEngine().withCurrentUrl("https://practicesoftwaretesting.com/auth/login"));
         audit.verify(() -> {
             validation.assertRedirectedToLogin();
@@ -44,17 +48,26 @@ public class RegistrationValidationContractTest {
         });
     }
 
-    @Test public void any_error_validation_retries_until_error_text_is_present() {
+    @Test
+    public void any_error_validation_retries_until_error_text_is_present() {
         SequencedTextUiEngine engine = bind(new SequencedTextUiEngine().withTextSequence(RegisterPage.ANY_ERROR, "", "", "Email already exists"));
-        audit.verify(() -> { validation.assertAnyErrorVisibleOrPresent(); verify.genericError(audit, engine); });
+        audit.verify(() -> {
+            validation.assertAnyErrorVisibleOrPresent();
+            verify.genericError(audit, engine);
+        });
     }
 
-    @Test public void password_error_validation_waits_for_expected_message_fragment() {
+    @Test
+    public void password_error_validation_waits_for_expected_message_fragment() {
         SequencedTextUiEngine engine = bind(new SequencedTextUiEngine().withTextSequence(RegisterPage.PASSWORD_ERROR, "", "Password must be longer than 6 characters"));
-        audit.verify(() -> { validation.assertPasswordErrorContains("longer than 6"); verify.passwordMessage(audit, engine); });
+        audit.verify(() -> {
+            validation.assertPasswordErrorContains("longer than 6");
+            verify.passwordMessage(audit, engine);
+        });
     }
 
-    @Test public void phone_error_validation_surfaces_clear_assertion_when_expected_text_never_appears() {
+    @Test
+    public void phone_error_validation_surfaces_clear_assertion_when_expected_text_never_appears() {
         SequencedTextUiEngine engine = bind(new SequencedTextUiEngine().withTextSequence(RegisterPage.PHONE_ERROR, "", ""));
         audit.verify(() -> {
             AssertionError failure = verify.rejection(() -> validation.assertPhoneErrorContains("Phone number is invalid", Duration.ofSeconds(1)));
@@ -62,25 +75,32 @@ public class RegistrationValidationContractTest {
         });
     }
 
-    @Test public void registration_form_url_validation_distinguishes_register_from_login() {
+    @Test
+    public void registration_form_url_validation_distinguishes_register_from_login() {
         SequencedTextUiEngine engine = bind(new SequencedTextUiEngine());
-        audit.verify(() -> { validation.assertStillOnRegister(); verify.registerPage(audit); });
+        audit.verify(() -> {
+            validation.assertStillOnRegister();
+            verify.registerPage(audit);
+        });
         engine.withCurrentUrl("https://practicesoftwaretesting.com/auth/login");
         audit = ValidationAudit.record();
         audit.verify(() -> verify.leftRegisterPage(audit, verify.rejection(validation::assertStillOnRegister)));
     }
 
-    @Test public void registration_error_surface_has_a_failed_validation_and_no_success_verdict() {
+    @Test
+    public void registration_error_surface_has_a_failed_validation_and_no_success_verdict() {
         bind(new SequencedTextUiEngine().withTextSequence(RegisterPage.ANY_ERROR, "Email already exists"));
         audit.verify(() -> verify.registerErrorSurface(audit, verify.rejection(validation::assertRedirectedToLogin)));
     }
 
-    @Test public void unrelated_nonempty_error_cannot_be_reported_as_duplicate_email_acceptance() {
+    @Test
+    public void unrelated_nonempty_error_cannot_be_reported_as_duplicate_email_acceptance() {
         bind(new SequencedTextUiEngine().withTextSequence(RegisterPage.ANY_ERROR, "Password is invalid"));
         audit.verify(() -> verify.unrelatedEmailError(audit, verify.rejection(validation::assertDuplicateEmailRejected)));
     }
 
-    @Test public void validation_preserves_the_original_engine_assertion_and_records_no_false_pass() {
+    @Test
+    public void validation_preserves_the_original_engine_assertion_and_records_no_false_pass() {
         AssertionError original = new AssertionError("Independent engine observation failed");
         bind(new SequencedTextUiEngine().withTextFailure(original));
         audit.verify(() -> {

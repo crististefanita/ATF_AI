@@ -1,6 +1,5 @@
 package com.api.tests.lifecycle;
 
-
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
