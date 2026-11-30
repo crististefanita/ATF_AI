@@ -1,8 +1,8 @@
 package com.api.tests.component;
 
 import com.api.support.model.UserResponse;
-import com.api.support.validation.UserValidation;
-import com.api.support.validation.UserValidationContract;
+import com.api.support.user.validation.UserValidation;
+import com.api.support.user.validation.UserValidationContract;
 import com.reporting.StepLogger;
 import com.api.utils.JsonUtils;
 import java.util.List;

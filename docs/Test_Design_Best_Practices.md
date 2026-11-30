@@ -133,7 +133,7 @@ eșecului și contraexemplele când extragi aceste verificări.
 
 | Responsabilitate | Proprietar menținut |
 |---|---|
-| Acceptanța produsului API | [UserValidation](../atf-tests/src/main/java/com/api/support/validation/UserValidation.java) |
+| Acceptanța produsului API | [UserValidation](../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
 | Oracolele auditului înregistrării | [RegistrationContractValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
 | Datele trimise și invariantele copiilor | [RegistrationSubmissionValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
 | Dovezile facturilor și selectorii exacți | [Dovezi](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectori](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |

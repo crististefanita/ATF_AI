@@ -353,7 +353,7 @@ final class GovernanceFiles {
                 "docs/Module_Test_Ownership.md#application-test-subjects", architecture);
         help(result, "APPLICATION-VALIDATION-LAYER",
                 "An application test mixes scenario orchestration with low-level acceptance assertions.",
-                "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
+                "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.user.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
                 "docs/Test_Design_Best_Practices.md#application-validation-layer", architecture);
         help(result, "TESTS-NAMESPACE",
                 "The application module has a third package family or contains a misplaced framework check.",

@@ -81,8 +81,9 @@ Pachetele descriu responsabilitatea aplicației, nu faza de compilare a modululu
 
 | Pachet | Surse main | Surse test |
 |---|---|---|
-| com.api.support | Endpoint-uri, date și pași ai produsului | Niciuna |
+| com.api.support | Endpoint-uri, date, pași și validări ale produsului | Niciuna |
 | com.api.tests | Suport de ciclu de viață în lifecycle | Scenarii API existente și demonstrații de ciclu de viață |
+| com.api.tests.component | Niciuna | Contraexemple locale pentru validare, fără cereri HTTP |
 | com.ui.support | Pagini, acțiuni, dovezi și validări ale produsului | Niciuna |
 | com.ui.tests | Suport partajat pentru testele aplicației | Scenarii UI existente |
 | com.ui.tests.component | Niciuna | Verificări de componentă ale produsului cu intrări locale |
