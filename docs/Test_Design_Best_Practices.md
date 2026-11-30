@@ -134,7 +134,7 @@ conditions, failure identity and negative examples when extracting them.
 
 | Responsibility | Maintained owner |
 |---|---|
-| API product acceptance | [UserValidation](../atf-tests/src/main/java/com/api/support/validation/UserValidation.java) |
+| API product acceptance | [UserValidation](../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
 | Registration audit oracles | [RegistrationContractValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
 | Submission data and copy invariants | [RegistrationSubmissionValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
 | Invoice evidence and exact selectors | [Evidence](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectors](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |

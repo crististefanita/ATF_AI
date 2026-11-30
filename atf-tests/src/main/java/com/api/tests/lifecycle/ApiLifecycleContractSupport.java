@@ -1,7 +1,7 @@
 package com.api.tests.lifecycle;
 
 import com.api.BaseTestAPI;
-import com.api.support.validation.UserValidation;
+import com.api.support.user.validation.UserValidation;
 import com.support.contract.ids.AtfContractSteps;
 import io.restassured.response.Response;
 

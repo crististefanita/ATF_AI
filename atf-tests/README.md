@@ -79,8 +79,9 @@ The packages describe application responsibility, not the module's build phase.
 
 | Package | Main sources | Test sources |
 |---|---|---|
-| com.api.support | Product endpoints, data and steps | None |
+| com.api.support | Product endpoints, data, steps and validation | None |
 | com.api.tests | Lifecycle support under lifecycle | Existing API journeys and lifecycle demonstrations |
+| com.api.tests.component | None | Local validation counterexamples without HTTP requests |
 | com.ui.support | Product pages, actions, evidence and validation | None |
 | com.ui.tests | Shared application-test support | Existing UI journeys |
 | com.ui.tests.component | None | Product component checks with local inputs |

@@ -1,4 +1,4 @@
-package com.api.support.validation;
+package com.api.support.user.validation;
 
 import com.api.support.model.UserResponse;
 import io.restassured.response.Response;
