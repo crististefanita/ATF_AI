@@ -339,3 +339,30 @@ storage boundary. Final integrity checks bind clean EN/RO/live sources, prior
 seals, both synchronized branches and the 25 preserved published live files.
 main_mcp and its reference HTML/CSS remain available. Historical evidence and
 usable caches are retained deliberately; age alone does not make them disposable.
+
+
+<a id="m-009"></a>
+## M-009: application subjects and owned framework contracts
+
+Status: IN PROGRESS.
+Owner: Core, adapters, governance and testing documentation.
+Priority 88 (impact 90 / exposure 90 / urgency 80).
+Baseline quality 80 (correctness 88 / verification 84 / clarity 66).
+
+Four atf-tests classes protected framework contracts. The locator class mixed
+two adapters and product pages. The action contract repeated try/finally for
+context, action and validation inside the same method.
+
+- Move neutral contracts to Core and native contracts to their own adapter.
+- Keep provider comparisons in governance and product selectors in atf-tests.
+- Preserve the 11 browser invocations and every existing oracle; update inventories and suites together.
+- Use invocation-owned context, separate assertions and AfterMethod(alwaysRun=true); do not weaken expectations or budgets.
+- Reject contracts without an application subject and absent/duplicated cleanup; provide repair hints.
+- Preserve EN/RO documentation and diagrams, fixture packaging and synchronized publication.
+
+The first baseline selection executes 45 cases; one cold Playwright startup
+exceeds the existing 60-second cap before observation. Its original outcome
+remains FAIL; the prepared-runtime rerun has separate evidence.
+No E2E is added, no emulator is used and no Atlas is regenerated.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/test-ownership-20261130`.

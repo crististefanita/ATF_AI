@@ -14,10 +14,12 @@ atf-core|com.support.contract.yaml.YamlEnumsContractTest
 atf-core|com.support.contract.yaml.YamlScalarListsContractTest
 atf-core|com.support.contract.yaml.YamlScalarsContractTest
 atf-core|com.support.html.HtmlTableContractTest
+atf-core|com.ui.contract.UiEngineActionContractTest
 atf-core|com.ui.contract.UiEngineDelegationContractTest
 atf-core|com.ui.contract.UiEngineRuntimeOptionsContractTest
 atf-core|com.ui.contract.WaitUtilsContractTest
 atf-core|com.ui.contract.config.FrameworkRuntimeUiDefaultsContractTest
+atf-core|com.ui.contract.support.UiActionAuditFixtureTest
 atf-core|com.ui.engine.UiEngineRegistryTest
 atf-core|com.ui.engine.window.UIWindowSizeResolverContractTest
 atf-core|com.ui.runtime.BaseTestUIContractTest
@@ -32,7 +34,11 @@ atf-governance|com.atf.governance.FrameworkArchitectureGovernanceTest
 atf-governance|com.atf.governance.JavaSourceScannerTest
 atf-governance|com.atf.governance.LivingPrinciplesGovernanceTest
 atf-governance|com.atf.governance.ui.UiCoreConfigOverrideDisciplineTest
+atf-governance|com.atf.governance.ui.UiEngineAdapterActionContractTest
 atf-governance|com.atf.governance.ui.UiEngineBoundaryContractTest
+atf-governance|com.atf.governance.ui.UiEngineCapabilityContractTest
+atf-governance|com.atf.governance.ui.UiEngineRegistryContractTest
+atf-playwright|com.ui.engine.playwright.PlaywrightBrowserContractTest
 atf-playwright|com.ui.engine.playwright.PlaywrightObservationContractTest
 atf-playwright|com.ui.engine.playwright.PlaywrightProviderTest
 atf-reporting|com.reporting.ReportingBackendServiceTest
@@ -89,6 +95,7 @@ atf-reporting|com.reporting.contract.screenshot.UiEngineBrowserWindowContractSmo
 atf-reporting|com.reporting.contract.screenshot.UiEngineConfiguredRuntimeParityContractTest
 atf-reporting|com.reporting.contract.screenshot.UiEngineScreenshotSmokeTest
 atf-reporting|com.reporting.contract.window.UIZoomRuntimeReportingContractTest
+atf-selenium|com.ui.engine.selenium.SeleniumBrowserContractTest
 atf-selenium|com.ui.engine.selenium.SeleniumEngineInternalContractTest
 atf-selenium|com.ui.engine.selenium.SeleniumObservationContractTest
 atf-selenium|com.ui.engine.selenium.SeleniumProviderTest
@@ -106,9 +113,6 @@ atf-tests|com.ui.tests.AccountAuthenticatedAreaTests
 atf-tests|com.ui.tests.ProfileContactAddressMemoryTests
 atf-tests|com.ui.tests.RegistrationTests
 atf-tests|com.ui.tests.component.InvoiceEvidenceContractTest
+atf-tests|com.ui.tests.component.InvoiceSelectorContractTest
 atf-tests|com.ui.tests.component.RegistrationSubmissionContractTest
 atf-tests|com.ui.tests.component.RegistrationValidationContractTest
-atf-tests|com.ui.tests.integration.SeleniumPlaywrightLocatorParityContractTest
-atf-tests|com.ui.tests.integration.UiEngineActionParityContractTest
-atf-tests|com.ui.tests.integration.UiEngineCapabilityContractTest
-atf-tests|com.ui.tests.integration.UiEngineRegistryContractTest

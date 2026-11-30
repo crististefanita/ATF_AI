@@ -8,9 +8,9 @@ Governance inspects the complete reactor rather than owning runtime components.
 
 The application module uses only com.api and com.ui package families under com,
 in both main and test. Its [package map](../atf-tests/README.md#package-map)
-distinguishes product checks, existing live journeys and provider integration.
-Installed-provider checks retain both adapters even when their imports reference
-only Core interfaces; inspect ServiceLoader behavior before moving their owner.
+distinguishes product checks, existing live journeys and product selector checks.
+Installed-provider checks retain both adapters in governance, even when their
+imports reference only Core interfaces. Provider-native suites load one adapter.
 
 | Owner | Existing checks and helpers |
 |---|---|
@@ -20,12 +20,12 @@ only Core interfaces; inspect ServiceLoader behavior before moving their owner.
 | atf-selenium | Native Selenium provider and internal engine contracts |
 | atf-reporting | Reporting components, failure fixtures, browser rendering and aggregate helpers |
 | atf-governance | Architecture, documentation, source discipline and negative controls |
-| atf-tests | Product API/UI helpers, retained application tests and cross-provider integration |
+| atf-tests | Product API/UI helpers, retained application tests and product selector checks |
 
 ```mermaid
 flowchart LR
     Libraries["Library contracts"] --> Owned["Owned test suites"]
-    Application["Application and provider integration"] --> Product["atf-tests selections"]
+    Application["Application and product selector checks"] --> Product["atf-tests selections"]
     Governance["Reactor governance"] --> Sources["All source and documents"]
 ```
 
@@ -33,7 +33,7 @@ flowchart LR
 <summary>Legend: test responsibility and proof</summary>
 
 Arrows show verification responsibility. Library-local results protect their
-declared contracts; product components and cross-provider checks have separate
+declared contracts; product components and product selector checks have separate
 subjects. Existing application journeys remain explicit opt-in selections.
 
 </details>
@@ -78,7 +78,7 @@ of those dependency classes in another module.
 
 Each module declares an explicit default suite and its own suite property.
 API and reporting subsets live with their owner; browser selections remain in
-reporting and the application integration module. The root default build runs
+reporting, each provider and product selector selections. The root default build runs
 the owned local selections once and retains separate per-module results.
 
 The aggregate profile now belongs to reporting. Its Extent reader covers the
@@ -119,6 +119,29 @@ retain historical namespace support. Synthetic metadata has an explicit source
 identity; no captured native record is renamed. Source checks resolve exact
 class identities rather than guessing an owner from an obsolete package prefix.
 
+<a id="application-test-subjects"></a>
+## Application test subjects
+
+Requirement TEST-OWNER-001: atf-tests owns product behavior. Annotated tests
+use an application main type: model, page, service or test support. Governance
+rejects framework-only contracts even after renaming; unused imports, comments
+and example strings do not prove the subject. This structural criterion is
+necessary evidence; review the actual assertion meaning as well.
+
+| Subject | Owner | Existing check |
+|---|---|---|
+| Neutral actions and audit | Core | [Actions](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Selenium locators and responses | Selenium | [Browser](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
+| Playwright locators and responses | Playwright | [Browser](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
+| Compatibility and discovery | Governance | [Registry](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
+| Product-page selectors | atf-tests | [Invoices](../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
+
+API lifecycle methods use GoRest and product types, so they stay in atf-tests.
+The 11 existing browser invocations split into 5 Selenium, 4 Playwright and
+2 product-selector checks. Two parameterized methods now have entry points in
+each adapter; these are not new scenarios. The inventory has 591 methods and
+117 owners, including two new governance and two fixture-lifetime checks.
+
 ## Java package migration
 
 | Previous namespace | Current namespace |
@@ -139,7 +162,7 @@ Maven coordinates remain com.ai:artifact:1.0.0 and configuration keys retain
 their existing contracts. Build and install Core/API from the same qualified
 checkpoint when refreshing a foreign consumer's local repository.
 
-The reviewed inventory now pins 585 existing methods: all 561 previously pinned
+The earlier package checkpoint pinned 585 existing methods: all 561 previously pinned
 methods, with their migrated names, plus 24 existing native methods. This is an
 inventory expansion, not additional test functionality or E2E execution.
 

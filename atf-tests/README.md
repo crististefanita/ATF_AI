@@ -1,8 +1,8 @@
 # atf-tests
 
-Application-owned API/UI helpers and existing application checks live here.
-Library component tests belong to their library; [governance](../atf-governance/README.md)
-has a separate owner. The remaining provider integration checks compose both adapters.
+This module owns API/UI helpers and application checks. Library contracts stay
+with their owners; structural adapter comparisons belong to
+[governance](../atf-governance/README.md).
 
 <a id="overview"></a>
 <a id="at-a-glance"></a>
@@ -10,9 +10,9 @@ has a separate owner. The remaining provider integration checks compose both ada
 
 | Decision | Contract |
 |---|---|
-| Result | Product support, application checks and provider integration |
+| Result | Product support and application checks |
 | Consumer boundary | Library components stay in their owners; journeys need explicit selection |
-| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Product components and provider integration |
+| Verify | [Local suite](src/test/resources/suites/framework-local.xml): Product components |
 
 <a id="module-technologies"></a>
 <details>
@@ -42,14 +42,14 @@ Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11
 flowchart LR
     Local["Application components"] --> Product["Product helpers"]
     Journeys["Existing journeys"] --> Product
-    Integration["Provider integration"] --> Providers["Browser adapters"]
+    Selectors["Invoice selectors"] --> Pages["Product pages"]
 ```
 
 <details>
 <summary>Legend: responsibility and execution boundary</summary>
 
 Arrows run from checks to the collaborators they use. Application components
-and journeys use product helpers; integration checks compose browser adapters.
+and journeys use product helpers; selector checks protect application pages.
 Local inputs qualify components, while application journeys require their
 deployment and identities and remain explicitly selected.
 
@@ -63,8 +63,8 @@ deployment and identities and remain explicitly selected.
 | [API support](src/main/java/com/api/support) | Product endpoints, models, factories and steps |
 | [UI support](src/main/java/com/ui/support) | Product pages, workflows, evidence and assertions |
 | [Main resources](src/main/resources/tests) | Product JSON data and schema fixtures |
-| [Annotated tests](../docs/Module_Test_Ownership.md#responsibilities) | Existing application and cross-provider checks |
-| [Selections](src/test/resources/suites) | Local product/integration, browser parity and UI subset |
+| [Annotated tests](../docs/Module_Test_Ownership.md#responsibilities) | Existing application checks |
+| [Selections](src/test/resources/suites) | Product components, browser selectors and UI subset |
 
 Helpers are packaged from main; annotated TestNG classes execute from test.
 Core/API are compile dependencies. Browser/reporting adapters, Mockito and the
@@ -84,11 +84,11 @@ The packages describe application responsibility, not the module's build phase.
 | com.ui.support | Product pages, actions, evidence and validation | None |
 | com.ui.tests | Shared application-test support | Existing UI journeys |
 | com.ui.tests.component | None | Product component checks with local inputs |
-| com.ui.tests.integration | None | Retained cross-provider and installed-registry checks |
 
-The registry integration requires both ServiceLoader providers even though it
-imports Core interfaces. Core's neutral registry checks use local provider
-fixtures instead. Keep that runtime dependency visible when assigning owners.
+The [application-subject rule](../docs/Module_Test_Ownership.md#application-test-subjects)
+rejects tests that use only framework types.
+[Invoice selectors](src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java)
+use product pages and stay here, with both providers on the classpath.
 
 ## Execution
 
@@ -103,8 +103,8 @@ mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framew
 
 </details>
 
-The default selects three product component classes and three provider integration
-classes. The browser selection retains the locator/network parity class.
+The default selects three product component classes. The browser selection
+retains the two existing invoice-selector checks.
 Library-local checks run in their upstream owner modules, not through this suite.
 
 Application journeys remain explicit class selections. They need configured

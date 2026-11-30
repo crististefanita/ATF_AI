@@ -15,7 +15,7 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | [atf-selenium](atf-selenium/README.md) | Selenium implementation of the UI contract |
 | [atf-reporting](atf-reporting/README.md) | TestNG reporting adapters and aggregate publication |
 | [atf-governance](atf-governance/README.md) | Source, dependency and documentation rules with independent contracts |
-| [atf-tests](atf-tests/README.md) | Application support and checks; cross-provider integration |
+| [atf-tests](atf-tests/README.md) | Application helpers, product components and existing journeys |
 
 <a id="technology-stack"></a>
 <details>

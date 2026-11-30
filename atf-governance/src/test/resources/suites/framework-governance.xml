@@ -15,6 +15,9 @@
             <class name="com.atf.governance.JavaSourceScannerTest"/>
             <class name="com.atf.governance.ui.UiCoreConfigOverrideDisciplineTest"/>
             <class name="com.atf.governance.ui.UiEngineBoundaryContractTest"/>
+            <class name="com.atf.governance.ui.UiEngineAdapterActionContractTest"/>
+            <class name="com.atf.governance.ui.UiEngineCapabilityContractTest"/>
+            <class name="com.atf.governance.ui.UiEngineRegistryContractTest"/>
         </classes>
     </test>
 </suite>

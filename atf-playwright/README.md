@@ -154,22 +154,20 @@ From an isolated reactor copy:
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
-mvn -B -ntp -pl atf-tests -am "-Dtest=SeleniumPlaywrightLocatorParityContractTest,UiEngineScreenshotSmokeTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-mvn -B -ntp -pl atf-tests -am -Pbrowser test
+mvn -B -ntp -pl atf-playwright -am "-Dtest=PlaywrightBrowserContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
-The first command runs native provider/Core checks without starting a browser.
-
-- The second selects existing local locator, real network-response and screenshot regressions.
-- Their fixtures exercise **both Playwright and Selenium**; setting `ui.engine=playwright` does not turn those parity selections into a single-engine run.
-- The final command selects the maintained browser suite.
-- Follow [browser preparation](../docs/Testing.md#browser-preparation-and-checks) first.
+The default selection verifies the provider without starting a browser.
+The owned browser class retains existing locator and real-response checks for
+Playwright. The peer adapter has its own class and selection. Follow
+[browser preparation](../docs/Testing.md#browser-preparation-and-checks).
+Screenshot and publication checks remain owned by Reporting.
 
 | Behavior | Existing executable source |
 |---|---|
-| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Locators, observed local request/response and negative response matching | [Locator/network parity contracts](src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
 | Browser screenshots and configured window behavior | [Screenshot smoke contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
 | Screenshot/report attachment lifecycle | [Final screenshot contracts](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 

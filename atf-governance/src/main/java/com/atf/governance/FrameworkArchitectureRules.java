@@ -43,8 +43,8 @@ final class FrameworkArchitectureRules {
     static final Map<String, List<String>> OWNED_SUITES = Map.of(
             "atf-core", List.of("framework-local.xml"),
             "atf-api", List.of("framework-local.xml", "framework-api.xml"),
-            "atf-playwright", List.of("framework-local.xml"),
-            "atf-selenium", List.of("framework-local.xml"),
+            "atf-playwright", List.of("framework-local.xml", "framework-browser.xml"),
+            "atf-selenium", List.of("framework-local.xml", "framework-browser.xml"),
             "atf-reporting", List.of("framework-local.xml", "framework-browser.xml", "framework-reporting.xml", "framework-aggregate.xml"),
             "atf-governance", List.of("framework-governance.xml"),
             "atf-tests", List.of("framework-local.xml", "framework-browser.xml", "framework-ui.xml"));
@@ -328,6 +328,10 @@ final class FrameworkArchitectureRules {
         for (String module : graph.keySet()) detectCycle(module, graph, new LinkedHashSet<>(), violations);
         Map<String, Source> sources = inventory(root, violations);
         for (Source source : sources.values()) validateSource(root, source, sources, violations);
+        violations.addAll(validateApplicationTestSubjects(root, sources));
+        Path actionContract = root.resolve("atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java");
+        if (Files.isRegularFile(actionContract)) for (String finding : JavaTypeReferences.actionLifecycleProblems(Files.readString(actionContract)))
+            violations.add(GovernanceFiles.relative(root, actionContract) + ": " + finding);
         validateServices(root, sources, violations);
         return violations.stream().distinct().collect(Collectors.toList());
     }
@@ -578,6 +582,36 @@ final class FrameworkArchitectureRules {
 
     private static boolean inPackage(String namespace, String family) {
         return namespace.equals(family) || namespace.startsWith(family + '.');
+    }
+
+    /** A product-owned type is necessary evidence of application intent, not proof of assertion meaning. */
+    private static List<String> validateApplicationTestSubjects(Path root, Map<String, Source> sources) throws Exception {
+        List<String> findings = new ArrayList<>();
+        List<Map.Entry<String, Source>> subjects = sources.entrySet().stream()
+                .filter(entry -> entry.getValue().module.equals("atf-tests")).collect(Collectors.toList());
+        for (Path file : GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java")) {
+            String raw = Files.readString(file);
+            if (!ownsTestAnnotation(raw)) continue;
+            String code = JavaSourceScanner.codeOnly(raw);
+            Matcher namespace = PACKAGE.matcher(code);
+            if (!namespace.find()) continue;
+            String ownPackage = namespace.group(1).replaceAll("\\s", "");
+            String body = IMPORT.matcher(code).replaceAll("");
+            Set<String> usedTypes = JavaTypeReferences.simpleTypes(body);
+            boolean applicationSubject = false;
+            for (Map.Entry<String, Source> subject : subjects) {
+                String qualified = subject.getKey(), simple = qualified.substring(qualified.lastIndexOf('.') + 1);
+                boolean imported = Pattern.compile("\\bimport\\s+" + Pattern.quote(qualified) + "\\s*;").matcher(code).find()
+                        || Pattern.compile("\\bimport\\s+" + Pattern.quote(subject.getValue().namespace) + "\\.\\*\\s*;").matcher(code).find();
+                boolean resolvedSimple = usedTypes.contains(simple) && !hasDifferentExplicitImport(code, simple, qualified)
+                        && (ownPackage.equals(subject.getValue().namespace) || imported);
+                boolean qualifiedUse = Pattern.compile("(?<![\\w$.])" + Pattern.quote(qualified) + "(?![\\w$])").matcher(body).find();
+                if (resolvedSimple || qualifiedUse) { applicationSubject = true; break; }
+            }
+            if (!applicationSubject) findings.add(GovernanceFiles.relative(root, file)
+                    + ": APPLICATION-TEST-SUBJECT no used application-owned main type; move framework-only contracts to Core, their adapter or governance");
+        }
+        return findings;
     }
 
     private static boolean ownsTestAnnotation(String source) {

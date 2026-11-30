@@ -173,3 +173,8 @@ on existing Core regressions. [Testing](../docs/Testing.md) owns complete local,
 reporting acceptance.
 
 Core contracts and shared fixtures belong to its test tree. The tests classifier is shared only in test scope; [test ownership](../docs/Module_Test_Ownership.md) explains selections and artifact boundaries.
+
+The [action contract](src/test/java/com/ui/contract/UiEngineActionContractTest.java)
+uses invocation-owned fixtures and [separate assertions](src/test/java/com/ui/contract/support/UiActionAuditAssertions.java).
+[Shared browser fixtures](src/test/java/com/ui/contract/support/UiProviderBrowserContractSupport.java)
+remain neutral and appear only in the tests classifier; adapters execute their own checks.

@@ -170,16 +170,15 @@ $env:SE_SKIP_DRIVER_IN_PATH = 'true'
 $env:SE_SKIP_BROWSER_IN_PATH = 'true'
 $env:SE_AVOID_STATS = 'true'
 Remove-Item Env:SE_OFFLINE -ErrorAction SilentlyContinue
-mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-tests -am "-Datf.selenium.cache.root=$fallbackCache" "-Dtest=SeleniumPlaywrightLocatorParityContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-selenium -am "-Datf.selenium.cache.root=$fallbackCache" "-Dtest=SeleniumBrowserContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
-That existing parity class runs both adapters; ui.engine does not reduce its data
-providers to one engine. With downloads permitted, the invocation warms the real
-Manager route and executes local locator/network contracts. Retain the actual
-browser, driver, selected binary and typed CDP evidence. It does not establish
-an application journey or replace the complete browser selection.
+The selected class executes only Selenium. Run PlaywrightBrowserContractTest
+separately in atf-playwright; product selectors belong to InvoiceSelectorContractTest
+in atf-tests. Retain the actual browser, driver, selected binary and CDP evidence.
+These local components do not certify product journeys.
 
 ### Complete browser selection
 
@@ -199,7 +198,9 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 SE_OFFLINE controls Selenium Manager network access; Maven's `-o` controls Maven
 artifact resolution. Enable them only after the required assets are cached.
 The browser profile selects the existing [reporting browser suite](../atf-reporting/src/test/resources/suites/framework-browser.xml)
-and [provider parity suite](../atf-tests/src/test/resources/suites/framework-browser.xml).
+and [Selenium suite](../atf-selenium/src/test/resources/suites/framework-browser.xml),
+[Playwright suite](../atf-playwright/src/test/resources/suites/framework-browser.xml) and
+[application selector suite](../atf-tests/src/test/resources/suites/framework-browser.xml).
 Other owners retain their local selections in the reactor run.
 The suite uses local pages to cover engine parity, screenshots, window/zoom
 behavior and reporting interactions.

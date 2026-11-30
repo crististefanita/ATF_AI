@@ -7,14 +7,14 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No accepted TODO remains. Verified criteria, corrections and original evidence stay with their review owners.
+M-009 tracks test ownership and invocation-owned context.
 
 Verified reviews: [orientation and technologies](Documentation_And_Translation_Review.md#d-044); [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-009 | Application subjects and owned contracts | Core / adapters / governance | 88 | 80 | IN PROGRESS | [Criteria](Module_Architecture.md#m-009) |
 
 
 The register is reserved for framework governance, stability and documentation.

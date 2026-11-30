@@ -51,7 +51,7 @@ belongs to atf-reporting.
 
 [Registry checks](../../../../../test/java/com/ui/engine/UiEngineRegistryTest.java),
 [boundary checks](../../../../../../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java)
-and [browser parity](../../../../../../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
+and [browser parity](../../../../../../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java)
 protect composition and behavior. Run the focused checks and complete browser
 acceptance appropriate to the change, following
 [Testing](../../../../../../../docs/Testing.md).

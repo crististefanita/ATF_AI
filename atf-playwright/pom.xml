@@ -46,4 +46,7 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile><id>browser</id><properties><atf.playwright.suite>src/test/resources/suites/framework-browser.xml</atf.playwright.suite></properties></profile>
+  </profiles>
 </project>

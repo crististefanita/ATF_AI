@@ -6,9 +6,6 @@
             <class name="com.ui.tests.component.InvoiceEvidenceContractTest"/>
             <class name="com.ui.tests.component.RegistrationSubmissionContractTest"/>
             <class name="com.ui.tests.component.RegistrationValidationContractTest"/>
-            <class name="com.ui.tests.integration.UiEngineActionParityContractTest"/>
-            <class name="com.ui.tests.integration.UiEngineCapabilityContractTest"/>
-            <class name="com.ui.tests.integration.UiEngineRegistryContractTest"/>
         </classes>
     </test>
 </suite>

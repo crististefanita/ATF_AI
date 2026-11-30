@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="atf-selenium browser" verbose="1" parallel="none">
+    <test name="atf-selenium browser">
+        <classes>
+            <class name="com.ui.engine.selenium.SeleniumBrowserContractTest"/>
+        </classes>
+    </test>
+</suite>

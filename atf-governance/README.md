@@ -58,7 +58,7 @@ inspection does not establish remote application behavior.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 585 existing methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 591 existing methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation
@@ -127,3 +127,7 @@ an owner. Existing results are never overwritten. Historical captures remain
 bound to their revisions, with the [policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>
+
+Installed-adapter comparisons and registry discovery are verified here.
+Neutral actions belong to Core and real-browser contracts to each adapter;
+see [test owners](../docs/Module_Test_Ownership.md).

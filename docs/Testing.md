@@ -39,7 +39,8 @@ flowchart LR
 
 The [API subset](../atf-api/src/test/resources/suites/framework-api.xml) owns
 local API selection. Provider-native checks observe resource rollback;
-[locator/network parity](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
+[Selenium browser contracts](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) and
+[Playwright browser contracts](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java)
 observes actual page state and a local server's request/response through both adapters.
 These are distinct proof levels, even when they protect the same abstraction.
 
@@ -77,13 +78,13 @@ flowchart LR
 
 The default reactor runs each library's owned local suite, the independent
 [governance suite](../atf-governance/src/test/resources/suites/framework-governance.xml)
-and the [application/integration local suite](../atf-tests/src/test/resources/suites/framework-local.xml).
+and the [application local suite](../atf-tests/src/test/resources/suites/framework-local.xml).
 Default class ownership is explicit; dependency test classes are not selected implicitly.
 
 - API owns request budgets, call ordering, lifecycle and original failure propagation.
 - Core owns shared configuration, common UI delegation and neutral support contracts.
 - Reporting owns backend integration, emitted evidence and component presentation.
-- Application components and cross-provider contracts retain their own subjects.
+- Application components, Core action checks and governance comparisons have distinct subjects.
 
 Keep fixture outcomes separate from deployment acceptance. Observe independent
 state or failure identity, retain negative controls and verify the actual repair.
@@ -91,7 +92,7 @@ state or failure identity, retain negative controls and verify the actual repair
 See [module test ownership](Module_Test_Ownership.md) for source and test-JAR boundaries.
 
 The [method inventory policy](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-pins all 585 existing methods and 113 executable class owners. Inventory checks
+pins all 591 existing methods and 117 executable class owners. Inventory checks
 do not establish execution. Use the [local baseline recipe](Testing_Commands.md#local-baseline).
 
 ## Selective checks
@@ -101,7 +102,7 @@ do not establish execution. Use the [local baseline recipe](Testing_Commands.md#
 | API | [API suite](../atf-api/src/test/resources/suites/framework-api.xml) | Are setup, readiness, budgets and failures preserved locally? |
 | Core | [Core local suite](../atf-core/src/test/resources/suites/framework-local.xml) | Do common options, actions and lifecycle retain their contracts? |
 | Reporting | [Reporting suite](../atf-reporting/src/test/resources/suites/framework-reporting.xml) | Do adapters preserve outcomes and evidence structure? |
-| Product/integration | [Application local suite](../atf-tests/src/test/resources/suites/framework-local.xml) | Do product components and deliberate provider composition retain their own oracles? |
+| Product | [Application local suite](../atf-tests/src/test/resources/suites/framework-local.xml) | Do product components retain their own application oracles? |
 
 A class filter can explicitly allow upstream modules with no match to continue.
 Inspect the requested identities and native outcomes; compilation or an empty
@@ -205,3 +206,5 @@ Keep each run separate. The [output cookbook](Testing_Commands.md#output-and-evi
 owns default paths; the [artifact contract](../artifacts/README.md#verification)
 owns publication and consistency checks. Atlas retrieval helps review source
 claims; retrieval or a successful consistency check supplies no fresh test execution.
+
+Fixture, layering and validation conventions are maintained in the [test design guide](Test_Design_Best_Practices.md).

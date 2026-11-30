@@ -482,7 +482,7 @@ Libraries keep verification and private fixtures in src/test/java. atf-tests
 packages product helpers from main; governance packages reusable rules from main.
 
 Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. Inventories protect 585 existing methods and 113 class owners
+reviewed owner. Inventories protect 591 existing methods and 117 class owners
 across all modules. Deliberate moves require review of source, suite, inventory
 and digest together; relocation does not retire proof.
 
@@ -609,3 +609,10 @@ the verification-packages anchor immediately before a default-closed disclosure.
 Preserve its owner route and private-fixture boundary. Verification decisions
 and the application API/UI package map remain visible; disclosure does not hide
 prerequisites needed to choose a selection.
+
+Requirement TEST-DESIGN-001: tests describe input, action and verdict. Fixtures
+own invocation resources; validations own the oracle. The action contract uses
+BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
+Governance rejects AfterTest for this role and duplicated cleanup in this
+contract body. Use the [test design guide](../Test_Design_Best_Practices.md) and
+[application-subject rule](../Module_Test_Ownership.md#application-test-subjects).

@@ -22,6 +22,8 @@
             <class name="com.reporting.attachment.FinalStateAttachmentRegistryTest"/>
             <class name="com.reporting.step.StepLoggerContractTest"/>
             <class name="com.ui.engine.window.UIWindowSizeResolverContractTest"/>
+            <class name="com.ui.contract.UiEngineActionContractTest"/>
+            <class name="com.ui.contract.support.UiActionAuditFixtureTest"/>
         </classes>
     </test>
 </suite>
