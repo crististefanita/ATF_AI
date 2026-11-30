@@ -111,10 +111,17 @@ state the real owner and keep focused results separate from full qualification.
 
 ## Browser preparation and checks
 
-The [browser suite](../atf-tests/src/test/resources/suites/framework-browser.xml)
-uses local pages for locator/network parity, screenshots, windows and reporting.
-Its parity data providers exercise Playwright and Selenium; `ui.engine` does
-not reduce that class to one provider.
+Browser checks use local pages and run from their owning modules:
+
+| Subject | Selection |
+|---|---|
+| Selenium locators and responses | [Selenium suite](../atf-selenium/src/test/resources/suites/framework-browser.xml) |
+| Playwright locators and responses | [Playwright suite](../atf-playwright/src/test/resources/suites/framework-browser.xml) |
+| Product-page selectors | [Application suite](../atf-tests/src/test/resources/suites/framework-browser.xml) |
+| Screenshots, windows and report integration | [Reporting suite](../atf-reporting/src/test/resources/suites/framework-browser.xml) |
+
+Provider data runs only in its adapter. Product selectors exercise both adapters;
+the application suite retains those two existing checks.
 
 ### Playwright runtime
 

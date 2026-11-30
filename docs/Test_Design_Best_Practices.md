@@ -12,11 +12,11 @@ observed result. Use only the layers the subject needs.
 
 ```mermaid
 flowchart LR
-    Fixture["Isolated context"] --> Test["Test intent"]
+    Fixture["Context"] --> Test["Test"]
     Test --> Flow["Action or flow"]
-    Flow --> State["Observed state"]
+    Flow --> State["Observation"]
     State --> Validate["Validation"]
-    Validate --> Verdict["Verdict and evidence"]
+    Validate --> Verdict["Evidence"]
 ```
 
 <details>
@@ -37,7 +37,7 @@ verdict and limits rather than replacing the oracle.
 | Test | Intent, data and visible oracle | [Action contract](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
 | Fixture / data | Context, collaborators and release | [Audit fixture](../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
 | Service / actions | Application operations | [Registration service](../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
-| Flow / support | Compose steps that belong together | [Registration support](../atf-tests/src/main/java/com/ui/tests/RegistrationTestSupport.java) |
+| Flow / component | Compose steps that belong together | [Profile flow](../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
 | Page | Localize and describe interactions | [Account page](../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
 | Validation | Expected/observed and useful diagnostics | [Audit assertions](../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
 
@@ -69,6 +69,8 @@ public void releaseActionContext() {
 ```
 
 The fixture closes idempotently and attempts every owned cleanup operation.
+Its first action saves the invocation logger after listener setup.
+
 The synthetic-rejection case is acknowledged after validation and before the
 listener verdict; the hook remains the fallback for intermediate failures. A
 real assertion failure remains a native failure. Never empty the oracle to pass.

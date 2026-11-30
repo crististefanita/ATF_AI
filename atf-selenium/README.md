@@ -159,9 +159,11 @@ mvn -B -ntp -pl atf-selenium -am "-Dtest=SeleniumBrowserContractTest" "-Dsurefir
 </details>
 
 The default selection verifies the provider without starting a browser.
+
 The owned browser class retains existing locator and real-response checks for
 Selenium. The peer adapter has its own class and selection. Follow
 [browser preparation](../docs/Testing.md#browser-preparation-and-checks).
+
 Screenshot and publication checks remain owned by Reporting.
 
 | Behavior | Existing executable source |

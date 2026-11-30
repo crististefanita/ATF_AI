@@ -194,7 +194,7 @@ the target Markdown host.
 <a id="t-004"></a>
 ## T-004: Bound browser fixture lifetime separately from network matching
 
-- Owner: the two existing network methods in SeleniumPlaywrightLocatorParityContractTest.
+- Owner at the captured checkpoint: the two network methods in SeleniumPlaywrightLocatorParityContractTest. Current owners are [Selenium](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) and [Playwright](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java); [M-009](Module_Architecture.md#m-009) retains their mapping.
 - Reproducer: modules-f008-browser-final.log records one timeout among 108
   browser-suite cases, with all 12 native checks passing. The invocation took
   37.17 seconds and was interrupted inside DriverService.stop/ExternalProcess.waitFor

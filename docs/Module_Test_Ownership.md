@@ -3,8 +3,8 @@
 ## Responsibilities
 
 Each library verifies its own contracts. The application module keeps product
-helpers, existing journeys and the few checks that intentionally compose providers.
-Governance inspects the complete reactor rather than owning runtime components.
+helpers, existing journeys and checks of product-page selectors. Governance owns
+installed-provider comparisons and complete-reactor inspection.
 
 The application module uses only com.api and com.ui package families under com,
 in both main and test. Its [package map](../atf-tests/README.md#package-map)
@@ -77,8 +77,8 @@ of those dependency classes in another module.
 ## Selection and reporting
 
 Each module declares an explicit default suite and its own suite property.
-API and reporting subsets live with their owner; browser selections remain in
-reporting, each provider and product selector selections. The root default build runs
+API and reporting subsets live with their owner. Browser selections belong to
+each adapter, reporting and product-selector checks. The root default build runs
 the owned local selections once and retains separate per-module results.
 
 The aggregate profile now belongs to reporting. Its Extent reader covers the

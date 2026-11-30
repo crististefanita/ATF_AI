@@ -58,12 +58,12 @@ root across modules; sharing a package prefix does not permit a reverse dependen
 | [atf-selenium](../atf-selenium/README.md) | com.ui.engine.selenium | Selenium UiEngineProvider |
 | [atf-reporting](../atf-reporting/README.md) | Extent adapters, lifecycle and aggregate writers | ReportingBackend and ReportLogger operations |
 | [atf-governance](../atf-governance/README.md) | Main: rules and helpers; test: annotated governance checks | Source/documentation findings and repair hints |
-| [atf-tests](../atf-tests/README.md) | Main: framework/product helpers; test: annotated checks | Existing components and explicit application journeys |
+| [atf-tests](../atf-tests/README.md) | Main: product helpers; test: application checks | Existing components and explicit application journeys |
 
 Seven Maven modules separate shared Core contracts, REST execution, browser adapters, reporting, governance and existing checks. Runtime libraries depend on Core. Verification helpers are compiled from main; TestNG classes execute from test. The [documentation-only Atlas](../atf-atlas/README.md) is a review/ownership
 map outside the Maven reactor; it supplies no Java runtime or provider.
 
-Product pages, services, factories, steps and business validations belong to atf-tests/src/main/java; their data and schemas belong to src/main/resources. Each library owns its component tests and private fixtures in src/test/java. The application module retains application tests and explicit provider integration. Generic UIActions and WaitUtils belong to Core; concrete browser SDK classes stay inside their adapter. A consumer selects its runtime libraries rather than consuming application support as a framework API.
+Product pages, services, factories, steps and business validations belong to atf-tests/src/main/java; their data and schemas belong to src/main/resources. Each library owns its component tests and private fixtures in src/test/java. The application module retains application tests and product-selector checks; library contracts remain with their owners. Generic UIActions and WaitUtils belong to Core; concrete browser SDK classes stay inside their adapter. A consumer selects its runtime libraries rather than consuming application support as a framework API.
 
 <a id="configuration"></a>
 ## 2) Centralized configuration
@@ -671,7 +671,7 @@ matrix evidence. Local fixtures do not establish public application acceptance.
 
 Required maintained artifacts include the parent/module POMs, module READMEs,
 Core framework.properties, owned library sources, test resources/suites and
-the paired architecture guide. Runtime JARs contain their owned classes and service descriptors, without private verification fixtures. The Core tests classifier supports module verification. atf-tests packages application helpers and executes retained application/provider integration checks. Current consumption replaces the historical monolithic
+the paired architecture guide. Runtime JARs contain their owned classes and service descriptors, without private verification fixtures. The Core tests classifier supports module verification. atf-tests packages product helpers and executes retained application and product-selector checks. Current consumption replaces the historical monolithic
 coordinate as described in [consumer migration](../README.md#consumer-migration).
 
 <details>

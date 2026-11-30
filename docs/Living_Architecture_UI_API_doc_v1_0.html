@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="atf-source" content="Living_Architecture_UI_API_doc_v1_0.md">
-<meta name="atf-source-sha256" content="a5bfda203e0bce904d02fb9a78528c798f56ea787e6f3dbfb67d47626c044d32">
+<meta name="atf-source-sha256" content="650ad4eea350ddd1d430b49ec40aeec1d2540c122d8ee3ab797954adc573ab8d">
 <title>Living Architecture (UI + API)</title>
 <style>
   :root {
@@ -242,10 +242,10 @@ details pre {
 <tr><td><a href="../atf-selenium/README.md">atf-selenium</a></td><td>com.ui.engine.selenium</td><td>Selenium UiEngineProvider</td></tr>
 <tr><td><a href="../atf-reporting/README.md">atf-reporting</a></td><td>Extent adapters, lifecycle and aggregate writers</td><td>ReportingBackend and ReportLogger operations</td></tr>
 <tr><td><a href="../atf-governance/README.md">atf-governance</a></td><td>Main: rules and helpers; test: annotated governance checks</td><td>Source/documentation findings and repair hints</td></tr>
-<tr><td><a href="../atf-tests/README.md">atf-tests</a></td><td>Main: framework/product helpers; test: annotated checks</td><td>Existing components and explicit application journeys</td></tr>
+<tr><td><a href="../atf-tests/README.md">atf-tests</a></td><td>Main: product helpers; test: application checks</td><td>Existing components and explicit application journeys</td></tr>
 </tbody></table></div>
 <p>Seven Maven modules separate shared Core contracts, REST execution, browser adapters, reporting, governance and existing checks. Runtime libraries depend on Core. Verification helpers are compiled from main; TestNG classes execute from test. The <a href="../atf-atlas/README.md">documentation-only Atlas</a> is a review/ownership map outside the Maven reactor; it supplies no Java runtime or provider.</p>
-<p>Product pages, services, factories, steps and business validations belong to atf-tests/src/main/java; their data and schemas belong to src/main/resources. Each library owns its component tests and private fixtures in src/test/java. The application module retains application tests and explicit provider integration. Generic UIActions and WaitUtils belong to Core; concrete browser SDK classes stay inside their adapter. A consumer selects its runtime libraries rather than consuming application support as a framework API.</p>
+<p>Product pages, services, factories, steps and business validations belong to atf-tests/src/main/java; their data and schemas belong to src/main/resources. Each library owns its component tests and private fixtures in src/test/java. The application module retains application tests and product-selector checks; library contracts remain with their owners. Generic UIActions and WaitUtils belong to Core; concrete browser SDK classes stay inside their adapter. A consumer selects its runtime libraries rather than consuming application support as a framework API.</p>
 </details>
 <details class="chapter" open><summary><h2 id="configuration">2) Centralized configuration</h2></summary>
 <h3 id="configuration-precedence">Loading and precedence</h3>
@@ -507,7 +507,7 @@ DELETE /public/v2/users/{id}  -&gt; deletion contract</code></pre>
 <p>Use the maintained local, browser and aggregate selections described in Testing. Scope results separately: native contracts, local fixtures, real-browser fixtures and controlled application journeys answer different questions. The current maintenance scope keeps the existing E2E inventory and improves framework stability, documentation and governance. The <a href="feedback/README.md">feedback register</a> owns scope decisions and browser/CDP matrix evidence. Local fixtures do not establish public application acceptance.</p>
 </details>
 <details class="chapter"><summary><h2 id="delivery">7) Delivery artifacts and execution</h2></summary>
-<p>Required maintained artifacts include the parent/module POMs, module READMEs, Core framework.properties, owned library sources, test resources/suites and the paired architecture guide. Runtime JARs contain their owned classes and service descriptors, without private verification fixtures. The Core tests classifier supports module verification. atf-tests packages application helpers and executes retained application/provider integration checks. Current consumption replaces the historical monolithic coordinate as described in <a href="../README.md#consumer-migration">consumer migration</a>.</p>
+<p>Required maintained artifacts include the parent/module POMs, module READMEs, Core framework.properties, owned library sources, test resources/suites and the paired architecture guide. Runtime JARs contain their owned classes and service descriptors, without private verification fixtures. The Core tests classifier supports module verification. atf-tests packages product helpers and executes retained application and product-selector checks. Current consumption replaces the historical monolithic coordinate as described in <a href="../README.md#consumer-migration">consumer migration</a>.</p>
 <details>
 <summary>Run 7) Delivery artifacts and execution commands</summary>
 <pre><code class="language-powershell">mvn -B -ntp verify
