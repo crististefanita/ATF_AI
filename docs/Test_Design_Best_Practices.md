@@ -69,6 +69,8 @@ public void releaseActionContext() {
 
 Fixture-ul se închide idempotent și încearcă toate operațiile proprii de cleanup.
 Prima acțiune salvează loggerul invocării după inițializarea listener-ului.
+Limita validării restituie recorderul înaintea observațiilor publicate de listener,
+inclusiv când o aserțiune eșuează; eșecul original este păstrat.
 
 Cazul de respingere sintetică este confirmat după validare, înaintea verdictului
 listener-ului; hook-ul rămâne protecția pentru eșecuri intermediare. Un eșec real
@@ -89,7 +91,7 @@ Corpul existent pentru auditul intrărilor exprimă pregătirea, acțiunea și v
 UiActionInputCase input = new UiActionInputCase(caseId, selector, description, valueKind, sensitive, autoWait);
 fixture.givenInput(input.autoWait, null);
 fixture.type(input.selector, input.description, input.value);
-UiActionAuditAssertions.acceptedInput(fixture, input);
+fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
 ```
 
 - Compară valori, ordine, număr de evenimente și identitatea cauzei inițiale.

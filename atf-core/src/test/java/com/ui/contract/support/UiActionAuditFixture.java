@@ -54,6 +54,15 @@ public final class UiActionAuditFixture implements AutoCloseable {
         StepLogger.withConsoleMuted(() -> UIActions.type(selector, description, value));
     }
 
+    /** Return the recording delegate before result listeners run, even when validation fails. */
+    public void validate(Runnable assertions) {
+        try {
+            assertions.run();
+        } finally {
+            StepLogger.setDelegate(previousLogger);
+        }
+    }
+
     public List<String> events() { return List.copyOf(events); }
     public String typedValue() { return typedValue.get(); }
     public UIEngine engine() { return engine; }

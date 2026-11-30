@@ -107,7 +107,7 @@ public class UiEngineActionContractTest {
         UiActionInputCase input = new UiActionInputCase(caseId, selector, description, valueKind, sensitive, autoWait);
         fixture.givenInput(input.autoWait, null);
         fixture.type(input.selector, input.description, input.value);
-        UiActionAuditAssertions.acceptedInput(fixture, input);
+        fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
     }
 
     @Test
@@ -117,7 +117,7 @@ public class UiEngineActionContractTest {
             fixture.givenInput(autoWait, failure);
             AssertionError observed = Assert.expectThrows(AssertionError.class,
                     () -> fixture.type("#password", "Password", "audit-failure-sentinel"));
-            UiActionAuditAssertions.rejectedInput(fixture, observed, failure);
+            fixture.validate(() -> UiActionAuditAssertions.rejectedInput(fixture, observed, failure));
         }
         fixture.finishExpectedRejection();
     }
