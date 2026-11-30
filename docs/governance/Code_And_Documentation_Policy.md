@@ -518,7 +518,7 @@ Bibliotecile păstrează verificările și fixture-urile private în src/test/ja
 atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
 
 Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
-revizuit. Inventarele protejează 591 de metode existente și 117 proprietari de
+revizuit. Inventarele protejează 596 de metode existente și 118 proprietari de
 clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
 inventarului și digestului; o mutare nu retrage dovada.
 
@@ -657,3 +657,9 @@ acțiunilor folosește BeforeMethod și AfterMethod(alwaysRun=true), cu închide
 reală. Guvernanța respinge AfterTest în acest rol și cleanup duplicat în corpul
 acestui contract. Folosește [ghidul de proiectare](../Test_Design_Best_Practices.md)
 și [regula subiectului aplicației](../Module_Test_Ownership.md#application-test-subjects).
+
+
+<a id="application-validation"></a>
+## Validarea aplicației
+
+Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.

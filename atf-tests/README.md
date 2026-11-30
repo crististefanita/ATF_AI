@@ -92,6 +92,27 @@ respinge testele care folosesc numai tipuri ale framework-ului.
 [Selectorii facturilor](src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java)
 folosesc paginile produsului și rămân aici, cu ambii furnizori pe classpath.
 
+
+<a id="validation-boundaries"></a>
+## Limitele validării
+
+```mermaid
+flowchart LR
+    Test["Intenția testului"] --> Act["Acțiuni / serviciu"]
+    Act --> Observe["Observație"]
+    Observe --> Validate["Validare"]
+    Validate -. punct de integrare .-> Report["Adaptor raportare"]
+```
+
+<details>
+<summary>Legendă: responsabilitate și integrarea raportării</summary>
+
+Săgețile continue arată scenariul și oracolul. Linia punctată este limita unui adaptor ulterior; nu se introduce backend sau magistrală de evenimente. Main conține helperele validării produsului; test conține cazurile adnotate și dublurile private ale motorului.
+
+</details>
+
+Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsului și contractelor. ValidationAudit înregistrează dovada subiectului și restituie reporterul invocării. Vezi [ghidul proiectării testelor](../docs/Test_Design_Best_Practices.md#application-validation-layer) pentru proprietari și ciclul de viață.
+
 <a id="execution"></a>
 ## Execuție
 
@@ -106,7 +127,7 @@ mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framew
 
 </details>
 
-Selecția implicită conține trei clase pentru componentele produsului. Selecția
+Selecția implicită conține patru clase pentru componentele produsului. Selecția
 browser păstrează cele două verificări existente ale selectorilor facturilor.
 Verificările bibliotecilor rulează în modulele lor din amonte.
 

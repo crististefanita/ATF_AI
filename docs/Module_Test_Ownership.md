@@ -144,7 +144,7 @@ Referința este un criteriu structural necesar; revizuiește și sensul aserțiu
 Metodele API lifecycle folosesc GoRest și tipurile produsului; rămân în atf-tests.
 Cele 11 invocări browser existente sunt repartizate 5 Selenium, 4 Playwright și
 2 pentru selectorii produsului. Două metode parametrizate au acum intrări proprii
-în fiecare adaptor; nu sunt scenarii noi. Inventarul are 591 de metode și 117
+în fiecare adaptor; nu sunt scenarii noi. Inventarul are 596 de metode și 118
 proprietari, inclusiv două teste noi de guvernanță și două de viață a fixture-ului.
 
 <a id="java-package-migration"></a>
@@ -198,3 +198,5 @@ Aceeași versiune Maven nu dovedește singură conținut local identic.
 Reconstruiește părintele, Core și API dintr-un singur checkpoint validat;
 compară conținutul rezolvat de consumator cu pachetele acceptate. Împachetarea
 cu skipTests pregătește producătorul, fără să reprezinte altă execuție de teste.
+
+Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](Test_Design_Best_Practices.md#application-validation-layer).

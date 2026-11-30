@@ -351,6 +351,10 @@ final class GovernanceFiles {
                 "An annotated application test uses only framework types and has no resolved application-owned subject.",
                 "Move neutral behavior to Core, one-provider browser contracts to that adapter and installed-provider/source comparisons to governance. Keep real product models, pages, services and their tests in atf-tests. Unused imports, examples or a renamed package do not establish ownership; do not add a dummy product reference to silence the guard. Review the actual assertions, update owned suites and preserve the invocation mapping before rechecking the repaired case.",
                 "docs/Module_Test_Ownership.md#application-test-subjects", architecture);
+        help(result, "APPLICATION-VALIDATION-LAYER",
+                "An application test mixes scenario orchestration with low-level acceptance assertions.",
+                "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
+                "docs/Test_Design_Best_Practices.md#application-validation-layer", architecture);
         help(result, "TESTS-NAMESPACE",
                 "The application module has a third package family or contains a misplaced framework check.",
                 "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",

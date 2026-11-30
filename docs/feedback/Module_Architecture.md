@@ -413,3 +413,21 @@ care nu a executat teste și două expirări Playwright sub încărcare. Reluare
 pregătită de 11 cazuri trece fără modificarea bugetelor sau oracolelor. Aceasta
 califică selecția proprie; stabilitatea pornirii inițiale rămâne o limită declarată,
 notată 88/100. Nu se pretinde acceptanță publică a produsului, emulator sau generare Atlas.
+
+<a id="m-010"></a>
+<a id="m-010-explicit-application-validation-boundaries"></a>
+## M-010: limite explicite pentru validarea aplicației
+
+Stare: IN PROGRESS. Responsabil: validarea aplicației, dovezile contractelor și guvernanța.
+Prioritate 88 (impact 90 / expunere 90 / urgență 80).
+Calitate inițială 81 (corectitudine 88 / verificare 86 / claritate 66).
+
+Contractele înregistrării amestecau pregătirea, observațiile, aserțiunile și starea recorderului. Cazurile API includeau direct oracole HTTP/schemă/identitate. Păstrează condițiile și metodele existente, mutând oracolele reutilizabile în helperele main; scenariile UI rămân neschimbate, fără E2E noi sau emulatoare.
+
+- Păstrează cele 18 metode locale și ambele cazuri existente de selectori.
+- Verifică local contraexemple de identitate, HTTP, conținut și schemă, fără cereri GoRest.
+- Restituie delegații temporari înaintea narațiunii rezultatului; păstrează identitatea eșecului și observațiile imuabile.
+- Respinge aserțiunile directe prin indicii clare, controale negative reale și exemple reparate.
+- Revizuiește documentele EN/RO, inventarele, pachetele și rezultatele native înaintea sincronizării.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/validation-layer-20261130`.

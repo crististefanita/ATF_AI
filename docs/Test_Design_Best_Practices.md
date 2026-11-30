@@ -122,3 +122,49 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest" 
 
 Ghidul calibrează sursele oficiale pe codul proiectului, fără a introduce
 scenarii E2E, emulatoare sau convenții universale pentru toate formele de test.
+
+<a id="application-validation-layer"></a>
+## Stratul de validare al aplicației
+
+Cerința TEST-DESIGN-002: clasele de test descriu intrări, acțiuni și validări
+denumite. Aserțiunile TestNG, predicatele HTTP și schemele aparțin helperelor
+de validare ale aplicației din main. Păstrează condițiile originale, identitatea
+eșecului și contraexemplele când extragi aceste verificări.
+
+| Responsabilitate | Proprietar menținut |
+|---|---|
+| Acceptanța produsului API | [UserValidation](../atf-tests/src/main/java/com/api/support/validation/UserValidation.java) |
+| Oracolele auditului înregistrării | [RegistrationContractValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
+| Datele trimise și invariantele copiilor | [RegistrationSubmissionValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
+| Dovezile facturilor și selectorii exacți | [Dovezi](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectori](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
+| Auditul temporar al subiectului | [ValidationAudit](../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
+
+Validatorul produsului este subiectul unui contract de componentă. Validatorul
+contractului verifică independent observații, limitele polling-ului, identitatea
+cauzei și verdictele înregistrate. Dublurile motorului rămân private clasei de
+test executabile; helperele reutilizabile de validare stau în main, fără importuri
+din clasificatorul Core tests sau dependențe Mockito.
+
+De exemplu, contractul înregistrării furnizează operația și observația:
+
+```java
+audit.verify(() -> {
+    validation.assertPasswordErrorContains("longer than 6");
+    verify.passwordMessage(audit, engine);
+});
+```
+
+ValidationAudit capturează loggerul invocării după inițializarea listener-ului.
+Limita verify execută oracolele reale și restituie raportarea înaintea listener-elor
+de rezultat, inclusiv la eșecul aserțiunii; AfterMethod rămâne protecția finală.
+Listele de evenimente, detalii și eșecuri sunt copii imuabile, potrivite unui adaptor ulterior.
+
+Metodele denumite oferă punctul de integrare cu raportarea. Un adaptor poate decora
+aceste intrări sau consuma observațiile; validările nu importă Extent, nu construiesc
+HTML și nu pornesc fluxuri ale aplicației. Verificările existente ale răspunsurilor
+API continuă prin ResponseValidator și fațada sa actuală de raportare.
+
+Guvernanța respinge dependențele directe de aserțiuni în clasele atf-tests adnotate,
+inclusiv importurile statice; comentariile și exemplele nu sunt verificări executabile.
+Indiciul trimite aici și cere repararea contraexemplului. Separarea structurală nu
+dovedește oracolul: verificările locale trebuie să respingă dovezile greșite.

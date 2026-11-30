@@ -1,15 +1,16 @@
 package com.api.tests;
 
+import com.api.support.validation.UserValidation;
+
 import com.api.BaseTestAPI;
 import com.api.support.model.UserResponse;
 import com.api.support.steps.UsersSteps;
-import com.api.validation.SchemaValidator;
 import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class PositiveUserTests extends BaseTestAPI {
+    private final UserValidation validation = new UserValidation();
     private UsersSteps users;
 
     @BeforeMethod(alwaysRun = true)
@@ -21,22 +22,22 @@ public class PositiveUserTests extends BaseTestAPI {
             groups = {"api", "api.users", "api.flow"})
     public void create_user_success() {
         Response resp = users.createValidUserResponse();
-        SchemaValidator.validate(resp, "tests/schemas/user.json");
+        validation.createdUserSchema(resp);
 
         UserResponse created = resp.as(UserResponse.class);
-        Assert.assertNotNull(created.id);
+        validation.assignedIdentity(created);
     }
 
     @Test(description = "Create user, wait until available, then delete",
             groups = {"api", "api.users", "api.flow"})
     public void create_wait_and_delete_user() {
         UserResponse created = users.createValidUser();
-        Assert.assertNotNull(created.id);
+        validation.assignedIdentity(created);
 
         Response getResp = users.waitUntilAvailable(created.id);
-        Assert.assertEquals(getResp.getStatusCode(), 200);
+        validation.status(getResp, 200);
 
         Response deleteResp = users.deleteUser(created.id);
-        Assert.assertEquals(deleteResp.getStatusCode(), 204);
+        validation.status(deleteResp, 204);
     }
 }

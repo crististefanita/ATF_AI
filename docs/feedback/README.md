@@ -9,7 +9,7 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri acceptate. Criteriile verificate și dovezile originale rămân la responsabilii reviziilor.
+M-010 urmărește straturile de validare și limitele raportării.
 
 Ultima închidere: [contracte cu proprietari clari și fixture-uri lizibile](Module_Architecture.md#m-009).
 
@@ -18,7 +18,7 @@ Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_R
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-010 | Straturile validării aplicației | Aplicație / guvernanță | 88 | 81 | IN PROGRESS | [Criterii](Module_Architecture.md#m-010) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

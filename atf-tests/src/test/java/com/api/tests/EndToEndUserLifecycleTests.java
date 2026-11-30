@@ -1,5 +1,7 @@
 package com.api.tests;
 
+import com.api.support.validation.UserValidation;
+
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
 import com.api.BaseTestAPI;
@@ -7,7 +9,6 @@ import com.api.support.factory.UserFactory;
 import com.api.support.model.UserRequest;
 import com.api.support.model.UserResponse;
 import com.api.support.steps.UsersSteps;
-import com.api.validation.ResponseValidator;
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.failure.AtfExpectedFailure;
 import com.support.contract.failure.AtfExpectedFailureContractRef;
@@ -15,7 +16,6 @@ import com.support.contract.ids.AtfContractSteps;
 import com.reporting.listener.TestListener;
 import com.reporting.StepLogger;
 import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -25,6 +25,7 @@ import org.testng.annotations.Test;
 @AtfContractRef(AtfContractNarrativeIds.Contract.END_TO_END_USER_LIFECYCLE_TESTS_CLASS)
 @Listeners(TestListener.class)
 public class EndToEndUserLifecycleTests extends BaseTestAPI {
+    private final UserValidation validation = new UserValidation();
 
     private UsersSteps users;
     private Integer createdUserId;
@@ -59,20 +60,20 @@ public class EndToEndUserLifecycleTests extends BaseTestAPI {
         StepLogger.pass("API lifecycle path declared");
 
         UserResponse created = users.createValidUser();
-        Assert.assertTrue(created.id > 0);
+        validation.positiveIdentity(created);
         createdUserId = created.id;
 
         Response getResp = users.getUser(createdUserId);
-        ResponseValidator.statusIs(getResp, 200);
+        validation.status(getResp, 200);
 
         UserRequest patch = UserFactory.fromResponse(created);
         patch.status = "inactive";
 
         Response patchResp = users.patchUser(createdUserId, patch);
-        ResponseValidator.statusIs(patchResp, 200);
+        validation.status(patchResp, 200);
 
         Response delResp = users.deleteUser(createdUserId);
-        ResponseValidator.statusIs(delResp, 204);
+        validation.status(delResp, 204);
         createdUserId = null;
 
         Response getAfterDel = users.getUser(created.id);
@@ -80,11 +81,11 @@ public class EndToEndUserLifecycleTests extends BaseTestAPI {
         AssertionError expectedFailure = AtfExpectedFailure.expect(
                 "Deleted resource must not validate as active/readable",
                 AssertionError.class,
-                () -> ResponseValidator.statusIs(getAfterDel, 200),
+                () -> validation.status(getAfterDel, 200),
                 "Unexpected HTTP status"
         );
 
-        ResponseValidator.statusIs(getAfterDel, 404);
+        validation.status(getAfterDel, 404);
 
         AtfContractSteps.observed("created.user.id=" + created.id
                 + " | patch.status=200"

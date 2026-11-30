@@ -1,5 +1,6 @@
 package com.api.tests.lifecycle;
 
+
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
@@ -9,7 +10,6 @@ import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.config.ConfigManager;
 import com.reporting.listener.TestListener;
 import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Listeners;
@@ -37,7 +37,7 @@ public class BeforeTest_TestOne_AfterTest extends ApiLifecycleContractSupport {
     @AtfContractRef(AtfContractNarrativeIds.Contract.BEFORE_TEST_TEST_ONE_AFTER_TEST_DELETE_USER)
     public void delete_user() {
         Response getResp = users.waitUntilAvailable(created.id);
-        Assert.assertEquals(getResp.getStatusCode(), 200);
+        validation.status(getResp, 200);
         observedLifecycle(
                 "BeforeTest.create -> Test.wait -> AfterMethod.delete",
                 created.id,
@@ -62,7 +62,7 @@ public class BeforeTest_TestOne_AfterTest extends ApiLifecycleContractSupport {
 
     private void deleteCreatedUser() {
         Response deleteResp = users.deleteUser(created.id);
-        Assert.assertEquals(deleteResp.getStatusCode(), 204);
+        validation.status(deleteResp, 204);
         created = null;
     }
 }
