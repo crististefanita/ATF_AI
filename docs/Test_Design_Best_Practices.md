@@ -97,6 +97,7 @@ fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
 
 - Compare values, ordering, event counts and the identity of the original cause.
 - A negative case passes when the correct rejection is observed; an arbitrary exception is insufficient.
+- Report narratives describe the executed subject. Neutral action checks use delegation metadata; product selectors do not inherit adapter-reflection claims.
 - Preserve null, empty, sensitive and ordinary inputs; data does not replace assertions.
 - Move resource mechanics into fixtures. Use try-with-resources or try/finally there when lexical lifetime requires it.
 - A style rule does not forbid dedicated tests of cleanup behavior.

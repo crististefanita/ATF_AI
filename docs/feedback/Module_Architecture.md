@@ -344,7 +344,7 @@ usable caches are retained deliberately; age alone does not make them disposable
 <a id="m-009"></a>
 ## M-009: application subjects and owned framework contracts
 
-Status: IN PROGRESS.
+Status: VERIFIED.
 Owner: Core, adapters, governance and testing documentation.
 Priority 88 (impact 90 / exposure 90 / urgency 80).
 Baseline quality 80 (correctness 88 / verification 84 / clarity 66).
@@ -366,3 +366,31 @@ remains FAIL; the prepared-runtime rerun has separate evidence.
 No E2E is added, no emulator is used and no Atlas is regenerated.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/test-ownership-20261130`.
+
+Delivered quality 96 (correctness 96 / verification 96 / clarity 97).
+The complete qualified reactors pass 763 cases per edition. The final action
+fixture selection passes 30 per edition; its actual optional Extent replay also
+passes 30, with 28 expected/observed/verdict narratives and all 26 input rows.
+Native relocation proof matches the original 45 method/data invocations and
+retains the 11 browser cases as 5 Selenium, 4 Playwright and 2 product selectors.
+
+The fixture returns temporary report bindings before listener narration and
+retains the original validation failure. Invocation cleanup remains hook-owned.
+Semantic HTML inspection exposed inherited adapter-reflection labels; neutral
+actions now use the existing delegation narrative and product selectors retain
+their own steps. Final source guards and a fresh semantic replay are required
+before synchronized publication; their native receipts bind the published source.
+
+All 459 runtime class files remain identical to the baseline. The eight retained
+JARs exclude 230 private verification class files from production; shared fixtures
+remain in the Core tests classifier. Inventories contain 591 methods and 117
+owners: two provider entry-point splits and four new framework checks, with no
+new application journey. The 57 document pairs and 28 module/4 guide views retain
+project-relative links, collapsed commands, horizontal maps and adjacent legends.
+
+Original failures remain original: one baseline cold-start timeout, a missing
+Reporter import, four governance failures per edition, an unquoted shell property
+that executed zero tests and two owned Playwright timing failures under load.
+The prepared 11-case rerun passes without changing budgets or oracles. This
+qualifies the owned selection; cold-start reliability remains a disclosed limit,
+rated 88/100. No public product acceptance, emulator or Atlas generation is claimed.

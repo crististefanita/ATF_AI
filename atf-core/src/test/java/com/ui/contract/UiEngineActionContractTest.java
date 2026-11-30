@@ -22,8 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@AtfContractSuiteRef(AtfContractNarrativeIds.Suite.UI_ENGINE_ACTION_PARITY)
-@AtfContractRef(AtfContractNarrativeIds.Contract.UI_ENGINE_ACTION_PARITY_CLASS)
+@AtfContractSuiteRef(AtfContractNarrativeIds.Suite.UI_ENGINE_DELEGATION)
+@AtfContractRef(AtfContractNarrativeIds.Contract.UI_ENGINE_DELEGATION_ACTIONS)
 @Listeners(TestListener.class)
 public class UiEngineActionContractTest {
     private UiActionAuditFixture fixture;
