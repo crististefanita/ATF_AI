@@ -92,7 +92,7 @@ state or failure identity, retain negative controls and verify the actual repair
 See [module test ownership](Module_Test_Ownership.md) for source and test-JAR boundaries.
 
 The [method inventory policy](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-pins all 591 existing methods and 117 executable class owners. Inventory checks
+pins all 596 existing methods and 118 executable class owners. Inventory checks
 do not establish execution. Use the [local baseline recipe](Testing_Commands.md#local-baseline).
 
 ## Selective checks

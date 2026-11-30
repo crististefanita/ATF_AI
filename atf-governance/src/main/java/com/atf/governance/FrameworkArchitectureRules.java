@@ -329,6 +329,7 @@ final class FrameworkArchitectureRules {
         Map<String, Source> sources = inventory(root, violations);
         for (Source source : sources.values()) validateSource(root, source, sources, violations);
         violations.addAll(validateApplicationTestSubjects(root, sources));
+        violations.addAll(validateApplicationValidationLayers(root));
         Path actionContract = root.resolve("atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java");
         if (Files.isRegularFile(actionContract)) for (String finding : JavaTypeReferences.actionLifecycleProblems(Files.readString(actionContract)))
             violations.add(GovernanceFiles.relative(root, actionContract) + ": " + finding);
@@ -619,6 +620,22 @@ final class FrameworkArchitectureRules {
         return Pattern.compile("@org\\.testng\\.annotations\\.Test\\b").matcher(code).find()
                 || Pattern.compile("import\\s+org\\.testng\\.annotations\\.(?:Test|\\*)\\s*;").matcher(code).find()
                 && Pattern.compile("@Test\\b").matcher(code).find();
+    }
+
+    /** Scenarios call named product validations; low-level oracles remain in their owned helpers. */
+    static List<String> validateApplicationValidationLayers(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Pattern assertionImport = Pattern.compile("\\bimport\\s+(?:static\\s+)?(?:org\\.testng\\.Assert|com\\.api\\.validation\\.(?:ResponseValidator|SchemaValidator))(?:[.;])");
+        Pattern directOracle = Pattern.compile("\\b(?:Assert\\s*\\.\\s*(?:assert\\w*|expectThrows|fail)|(?:ResponseValidator|SchemaValidator)\\s*\\.)");
+        for (Path file : GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java")) {
+            String raw = Files.readString(file);
+            if (!ownsTestAnnotation(raw)) continue;
+            String code = JavaSourceScanner.codeOnly(raw);
+            if (assertionImport.matcher(code).find() || directOracle.matcher(code).find()) {
+                findings.add(GovernanceFiles.relative(root, file) + ": APPLICATION-VALIDATION-LAYER low-level assertion dependency in an application scenario; delegate the same oracle to an owned validation helper");
+            }
+        }
+        return findings;
     }
 
     private static void validateSource(Path root, Source source, Map<String, Source> sources, List<String> violations) {

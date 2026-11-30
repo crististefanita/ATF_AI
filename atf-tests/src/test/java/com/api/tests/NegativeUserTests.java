@@ -1,11 +1,12 @@
 package com.api.tests;
 
+import com.api.support.validation.UserValidation;
+
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
 import com.api.BaseTestAPI;
 import com.api.support.steps.UsersSteps;
 import com.api.utils.JsonUtils;
-import com.api.validation.ResponseValidator;
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.failure.AtfExpectedFailure;
 import com.support.contract.failure.AtfExpectedFailureContractRef;
@@ -21,6 +22,7 @@ import org.testng.annotations.Test;
 @AtfContractRef(AtfContractNarrativeIds.Contract.NEGATIVE_USER_TESTS_CLASS)
 @Listeners(TestListener.class)
 public class NegativeUserTests extends BaseTestAPI {
+    private final UserValidation validation = new UserValidation();
 
     private UsersSteps users;
     private Integer createdUserId;
@@ -55,8 +57,8 @@ public class NegativeUserTests extends BaseTestAPI {
 
         Response resp = users.createUserWithInvalidEmail(invalidEmail);
 
-        ResponseValidator.statusIs(resp, 422);
-        ResponseValidator.bodyContains(resp, "email");
+        validation.status(resp, 422);
+        validation.bodyContains(resp, "email");
         AtfContractSteps.observed("invalid.email.fixture=NegativeUserTests_invalid_email.json"
                 + " | response.status=422"
                 + " | body.contains=email");
@@ -107,7 +109,7 @@ public class NegativeUserTests extends BaseTestAPI {
 
         Response resp = users.createUserWithoutAuth();
 
-        ResponseValidator.statusIs(resp, 401);
+        validation.status(resp, 401);
         AtfContractSteps.observed("create.without.auth.status=401");
         AtfContractSteps.verdict(
                 "Live API auth rejection is auditable as a green negative contract.",
@@ -127,7 +129,7 @@ public class NegativeUserTests extends BaseTestAPI {
 
         Response resp = users.deleteUserNonExisting(999999999);
 
-        ResponseValidator.statusIs(resp, 404);
+        validation.status(resp, 404);
         AtfContractSteps.observed("delete.non.existing.id=999999999 | response.status=404");
         AtfContractSteps.verdict(
                 "Live API not-found behavior is explicit and reportable.",

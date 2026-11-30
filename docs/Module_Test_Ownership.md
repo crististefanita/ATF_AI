@@ -139,8 +139,8 @@ necessary evidence; review the actual assertion meaning as well.
 API lifecycle methods use GoRest and product types, so they stay in atf-tests.
 The 11 existing browser invocations split into 5 Selenium, 4 Playwright and
 2 product-selector checks. Two parameterized methods now have entry points in
-each adapter; these are not new scenarios. The inventory has 591 methods and
-117 owners, including two new governance and two fixture-lifetime checks.
+each adapter; these are not new scenarios. The inventory has 596 methods and
+118 owners, including two new governance and two fixture-lifetime checks.
 
 ## Java package migration
 
@@ -191,3 +191,5 @@ A matching Maven version alone does not prove identical local package bytes.
 Rebuild the parent, Core and API from one qualified checkpoint; compare the
 consumer's resolved payload with those accepted packages. Packaging with
 skipTests is producer preparation, not another test execution.
+
+The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](Test_Design_Best_Practices.md#application-validation-layer).

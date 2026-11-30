@@ -3,6 +3,7 @@
 <suite name="atf-tests local" verbose="1" parallel="none">
     <test name="atf-tests local">
         <classes>
+            <class name="com.api.tests.component.UserValidationContractTest"/>
             <class name="com.ui.tests.component.InvoiceEvidenceContractTest"/>
             <class name="com.ui.tests.component.RegistrationSubmissionContractTest"/>
             <class name="com.ui.tests.component.RegistrationValidationContractTest"/>

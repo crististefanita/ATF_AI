@@ -123,3 +123,49 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest" 
 
 This guide calibrates official guidance against project code, without introducing
 E2E journeys, emulators or universal rules for every kind of test.
+
+<a id="application-validation-layer"></a>
+## Application validation layer
+
+Requirement TEST-DESIGN-002: application test classes describe inputs, actions
+and named validations. Low-level TestNG assertions, HTTP predicates and schemas
+belong to the application's validation helpers in main. Keep their original
+conditions, failure identity and negative examples when extracting them.
+
+| Responsibility | Maintained owner |
+|---|---|
+| API product acceptance | [UserValidation](../atf-tests/src/main/java/com/api/support/validation/UserValidation.java) |
+| Registration audit oracles | [RegistrationContractValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
+| Submission data and copy invariants | [RegistrationSubmissionValidation](../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
+| Invoice evidence and exact selectors | [Evidence](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectors](../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
+| Temporary subject audit | [ValidationAudit](../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
+
+The product validator is the subject of a component contract. Its contract
+validator independently checks observations, polling bounds, cause identity and
+recorded verdicts. Nested engine doubles remain private to their executable
+test class; reusable product validation helpers stay in main, without Core test
+classifier imports or Mockito dependencies.
+
+For example, the registration contract supplies the operation and observation:
+
+```java
+audit.verify(() -> {
+    validation.assertPasswordErrorContains("longer than 6");
+    verify.passwordMessage(audit, engine);
+});
+```
+
+ValidationAudit captures the invocation logger after listener setup. Its verify
+boundary runs the real oracles and restores reporting before result listeners,
+including assertion failure; AfterMethod remains the fallback. Returned event,
+detail and failure lists are immutable copies, suitable for a later adapter.
+
+Named validation methods provide the reporting seam. An adapter can decorate
+those entry points or consume recorded observations; validations do not import
+Extent, construct HTML or start application flows. Existing API response checks
+continue through ResponseValidator and its current reporting facade.
+
+Governance rejects direct assertion dependencies in annotated atf-tests classes,
+including static imports; comments and examples are not executable checks.
+Its hint points here and requires a repaired counterexample. Structural separation
+does not prove an oracle: local component checks must reject wrong evidence.

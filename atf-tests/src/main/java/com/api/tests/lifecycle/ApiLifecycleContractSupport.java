@@ -1,10 +1,12 @@
 package com.api.tests.lifecycle;
 
 import com.api.BaseTestAPI;
+import com.api.support.validation.UserValidation;
 import com.support.contract.ids.AtfContractSteps;
 import io.restassured.response.Response;
 
 abstract class ApiLifecycleContractSupport extends BaseTestAPI {
+    protected final UserValidation validation = new UserValidation();
 
     protected final void observedLifecycle(String hookPath, Integer userId, Response... responses) {
         StringBuilder details = new StringBuilder("hook.path=").append(hookPath)

@@ -7,7 +7,7 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No accepted TODO remains. Verified criteria and original evidence stay with their review owners.
+M-010 tracks application validation layers and reporting boundaries.
 
 Latest closure: [owned contracts and readable invocation fixtures](Module_Architecture.md#m-009).
 
@@ -16,7 +16,7 @@ Verified reviews: [orientation and technologies](Documentation_And_Translation_R
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-010 | Application validation layers | Application / governance | 88 | 81 | IN PROGRESS | [Criteria](Module_Architecture.md#m-010) |
 
 
 The register is reserved for framework governance, stability and documentation.

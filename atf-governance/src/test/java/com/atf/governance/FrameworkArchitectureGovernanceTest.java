@@ -708,6 +708,27 @@ public class FrameworkArchitectureGovernanceTest {
     }
 
     @Test
+    public void applicationScenariosDelegateOraclesAndKeepLiteralExamplesOutsideTheRule() throws Exception {
+        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
+            String path = "atf-tests/src/test/java/com/ui/tests/ScenarioTest.java";
+            String repaired = "package com.ui.tests; class ScenarioTest { @org.testng.annotations.Test void check(){ validation.accepts(observed); } }";
+            for (String oracle : List.of("org.testng.Assert.assertTrue(observed);", "Assert.expectThrows(Error.class, action);",
+                    "ResponseValidator.statusIs(response, 200);", "SchemaValidator.validate(response, schema);")) {
+                fixture.write(path, repaired.replace("validation.accepts(observed);", oracle));
+                List<String> failures = FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root);
+                assertFinding(failures, "APPLICATION-VALIDATION-LAYER");
+                Assert.assertTrue(GovernanceFiles.problems(failures).contains("do not replace assertions with an empty wrapper"));
+                fixture.write(path, repaired);
+                assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
+            }
+            fixture.write(path, "package com.ui.tests; import static org.testng.Assert.assertEquals; class ScenarioTest { @org.testng.annotations.Test void check(){ assertEquals(1,1); } }");
+            assertFinding(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root), "APPLICATION-VALIDATION-LAYER");
+            fixture.write(path, repaired.replace("validation.accepts(observed);", "String sample = \"Assert.assertTrue(true)\"; /* ResponseValidator.statusIs(x,200); */ validation.accepts(observed);"));
+            assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
+        }
+    }
+
+    @Test
     public void providersAreDiscoverableWithoutStartingBrowsers() throws Exception {
         Assert.assertEquals(providers(FrameworkArchitectureRules.UI_SPI), Set.of(
                 "com.ui.engine.playwright.PlaywrightProvider",

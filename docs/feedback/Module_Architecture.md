@@ -394,3 +394,20 @@ that executed zero tests and two owned Playwright timing failures under load.
 The prepared 11-case rerun passes without changing budgets or oracles. This
 qualifies the owned selection; cold-start reliability remains a disclosed limit,
 rated 88/100. No public product acceptance, emulator or Atlas generation is claimed.
+
+<a id="m-010"></a>
+## M-010: explicit application validation boundaries
+
+Status: IN PROGRESS. Owner: application validation, contract evidence and governance.
+Priority 88 (impact 90 / exposure 90 / urgency 80).
+Baseline quality 81 (correctness 88 / verification 86 / clarity 66).
+
+Registration contract cases mixed setup, observations, assertion mechanics and recording state. API cases also embedded HTTP/schema/identity oracles. Preserve every existing condition and method while moving reusable oracles to application main helpers; keep UI journeys unchanged and do not add E2E or emulators.
+
+- Retain the original 18 local component methods and both existing selector cases.
+- Check identity, HTTP, payload and schema counterexamples locally, with no GoRest request.
+- Return temporary audit delegates before result narration; preserve failure identity and immutable recorded observations.
+- Reject raw assertions in scenario classes with owned repair guidance, real negative controls and repaired examples.
+- Review EN/RO documentation, source inventories, packaging and actual native outcomes before synchronization.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/validation-layer-20261130`.

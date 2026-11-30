@@ -58,7 +58,7 @@ inspection does not establish remote application behavior.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 591 existing methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 596 existing methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation

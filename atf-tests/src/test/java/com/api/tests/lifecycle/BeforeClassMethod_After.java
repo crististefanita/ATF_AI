@@ -1,5 +1,6 @@
 package com.api.tests.lifecycle;
 
+
 import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
@@ -7,10 +8,8 @@ import com.api.support.factory.UserFactory;
 import com.api.support.model.UserRequest;
 import com.api.support.model.UserResponse;
 import com.api.support.steps.UsersSteps;
-import com.api.validation.ResponseValidator;
 import com.reporting.listener.TestListener;
 import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -39,7 +38,7 @@ public class BeforeClassMethod_After extends ApiLifecycleContractSupport {
     public void beforeTestSetup() {
         users = new UsersSteps();
         created = users.createValidUser();
-        Assert.assertTrue(created.id > 0);
+        validation.positiveIdentity(created);
         createdUserId = created.id;
     }
 
@@ -47,12 +46,12 @@ public class BeforeClassMethod_After extends ApiLifecycleContractSupport {
     public void beforeMethodSetup() {
         if (createdUserId == null) {
             created = users.createValidUser();
-            Assert.assertTrue(created.id > 0);
+            validation.positiveIdentity(created);
             createdUserId = created.id;
         }
 
         Response getResp = users.waitUntilAvailable(createdUserId);
-        Assert.assertEquals(getResp.getStatusCode(), 200);
+        validation.status(getResp, 200);
     }
 
     @Test(description = "Update User",
@@ -63,7 +62,7 @@ public class BeforeClassMethod_After extends ApiLifecycleContractSupport {
         patch.status = "inactive";
 
         Response patchResp = users.patchUser(createdUserId, patch);
-        ResponseValidator.statusIs(patchResp, 200);
+        validation.status(patchResp, 200);
         observedLifecycle(
                 "BeforeTest.create -> BeforeMethod.wait -> Test.patch -> AfterMethod.delete",
                 createdUserId,
@@ -74,11 +73,11 @@ public class BeforeClassMethod_After extends ApiLifecycleContractSupport {
     @AfterMethod(alwaysRun = true)
     public void deleteUser_after() {
         Response delResp = users.deleteUser(createdUserId);
-        ResponseValidator.statusIs(delResp, 204);
+        validation.status(delResp, 204);
         createdUserId = null;
 
         Response getAfterDel = users.getUser(created.id);
-        ResponseValidator.statusIs(getAfterDel, 404);
+        validation.status(getAfterDel, 404);
     }
 
     @AfterClass(alwaysRun = true)

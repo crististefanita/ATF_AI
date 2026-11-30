@@ -28,10 +28,10 @@ import java.util.stream.Collectors;
 /** Pins executable TestNG method identities independently of the selected class list. */
 final class TestMethodInventoryRules {
     static final String INVENTORY = "atf-governance/src/test/resources/governance/test-method-inventory.txt";
-    private static final String INVENTORY_SHA256 = "dae329bdbff1bcef3e80cf3df608f65c276db088b5bd43d0c3d85f3b170f651d";
+    private static final String INVENTORY_SHA256 = "5648a39aacd1c99d22e2b55acad54e439d0b0c38703ae9d4a1cb8f7959f2c7c8";
 
     static final String OWNER_INVENTORY = "atf-governance/src/test/resources/governance/test-class-owners.txt";
-    private static final String OWNER_SHA256 = "10731122f2e1e3fb1d242a0b4c11400bab091ea4633cce116e3b9e5a178b24a0";
+    private static final String OWNER_SHA256 = "fd5b1e30fd6e0ebdbe60efca2a0bc509ec1990193fd9238fac9ddfbebf569ac0";
 
     private TestMethodInventoryRules() { }
 

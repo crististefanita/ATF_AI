@@ -8,7 +8,7 @@ import com.ui.engine.UIEngine;
 import com.ui.engine.UIEngineFactory;
 import com.ui.support.pages.AccountPage;
 import com.ui.support.pages.AdminOrderPage;
-import org.testng.Assert;
+import com.ui.support.validation.contract.InvoiceSelectorValidation;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
@@ -17,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 
 @Listeners(TestListener.class)
 public class InvoiceSelectorContractTest {
+    private final InvoiceSelectorValidation verify = new InvoiceSelectorValidation();
     private AtfRuntimeConfigSandbox config;
 
     @AfterMethod(alwaysRun = true)
@@ -51,12 +52,12 @@ public class InvoiceSelectorContractTest {
         try {
             engine.open("data:text/html;charset=utf-8,"
                     + URLEncoder.encode(html, StandardCharsets.UTF_8).replace("+", "%20"));
-            Assert.assertTrue(engine.getText(AccountPage.invoiceRow("INV-42")).contains("Correct product"));
-            Assert.assertFalse(engine.getText(AccountPage.invoiceRow("INV-42")).contains("Wrong product"));
+            verify.correctProduct(engine.getText(AccountPage.invoiceRow("INV-42")));
+            verify.noAdjacentProduct(engine.getText(AccountPage.invoiceRow("INV-42")));
             engine.click(AccountPage.invoiceDetailsLink("INV-42"));
-            Assert.assertEquals(engine.getText("#result"), "details 42");
+            verify.detailsOpened(engine.getText("#result"));
             engine.click(AdminOrderPage.editLink("INV-42"));
-            Assert.assertEquals(engine.getText("#result"), "edit 42");
+            verify.editOpened(engine.getText("#result"));
         } finally {
             engine.quit();
         }

@@ -482,7 +482,7 @@ Libraries keep verification and private fixtures in src/test/java. atf-tests
 packages product helpers from main; governance packages reusable rules from main.
 
 Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. Inventories protect 591 existing methods and 117 class owners
+reviewed owner. Inventories protect 596 existing methods and 118 class owners
 across all modules. Deliberate moves require review of source, suite, inventory
 and digest together; relocation does not retire proof.
 
@@ -616,3 +616,9 @@ BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
 Governance rejects AfterTest for this role and duplicated cleanup in this
 contract body. Use the [test design guide](../Test_Design_Best_Practices.md) and
 [application-subject rule](../Module_Test_Ownership.md#application-test-subjects).
+
+
+<a id="application-validation"></a>
+## Application validation
+
+Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.

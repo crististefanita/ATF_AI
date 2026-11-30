@@ -90,6 +90,27 @@ rejects tests that use only framework types.
 [Invoice selectors](src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java)
 use product pages and stay here, with both providers on the classpath.
 
+
+<a id="validation-boundaries"></a>
+## Validation boundaries
+
+```mermaid
+flowchart LR
+    Test["Test intent"] --> Act["Action / service"]
+    Act --> Observe["Observation"]
+    Observe --> Validate["Validation"]
+    Validate -. integration seam .-> Report["Reporting adapter"]
+```
+
+<details>
+<summary>Legend: responsibility and reporting seam</summary>
+
+Solid arrows show the scenario and its oracle. The dotted edge is the boundary for a later reporting adapter; no new backend or event bus is introduced. Main contains product validation helpers; test contains annotated cases and private engine doubles.
+
+</details>
+
+API cases call UserValidation; UI cases use product and contract validators. ValidationAudit records subject evidence and restores the invocation reporter. See the [test design guide](../docs/Test_Design_Best_Practices.md#application-validation-layer) for the exact owners and lifecycle.
+
 ## Execution
 
 <details>
@@ -103,7 +124,7 @@ mvn -B -ntp -pl atf-tests -am "-Datf.test.suite=src/test/resources/suites/framew
 
 </details>
 
-The default selects three product component classes. The browser selection
+The default selects four product component classes. The browser selection
 retains the two existing invoice-selector checks.
 Library-local checks run in their upstream owner modules, not through this suite.
 

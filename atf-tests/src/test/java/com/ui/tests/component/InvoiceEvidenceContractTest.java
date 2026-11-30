@@ -9,12 +9,13 @@ import com.ui.support.model.AccountInvoiceDetailsContext;
 import com.ui.support.model.AdminOrderStatusContext;
 import com.ui.support.pages.AccountPage;
 import com.ui.support.validation.AdminOrderStatusValidation;
-import org.testng.Assert;
+import com.ui.support.validation.contract.InvoiceContractValidation;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class InvoiceEvidenceContractTest {
+    private final InvoiceContractValidation verify = new InvoiceContractValidation();
     private String previousTimeout;
     private final InvoiceEngine engine = new InvoiceEngine();
 
@@ -39,8 +40,7 @@ public class InvoiceEvidenceContractTest {
     public void listEvidenceComesFromObservedInvoiceRow() {
         engine.rowText = "INV-123  Pliers  19.95  COMPLETED";
         String observed = new AccountInvoiceActions().openInvoiceListAndReadRow("INV-123");
-        Assert.assertEquals(observed, engine.rowText);
-        Assert.assertTrue(engine.url.endsWith(AccountPage.INVOICES_PATH));
+        verify.listObservation(observed, engine.rowText, engine.url);
     }
 
     @Test
@@ -48,50 +48,42 @@ public class InvoiceEvidenceContractTest {
         engine.rowText = "";
         AccountInvoiceContext invoice = new AccountInvoiceContext(
                 null, "Pliers", "19.95", "Cash on Delivery", "INV-123", "known-id");
-        AssertionError failure = Assert.expectThrows(AssertionError.class,
+        AssertionError failure = verify.rejection(
                 () -> new AccountInvoiceActions().openInvoiceDetails(invoice));
-        Assert.assertEquals(failure.getMessage(), "Expected customer invoice list to contain INV-123.",
-                "Repair hint: preserve missing-row evidence; a configuration/navigation error is a different failure.");
-        Assert.assertFalse(engine.url.contains("known-id"),
-                "Details navigation must not bypass the missing customer invoice row.");
+        verify.missingRow(failure);
+        verify.noDetailsBypass(engine.url);
     }
 
     @Test
     public void unrelatedInvoiceDoesNotSatisfyCustomerListEvidence() {
         engine.rowText = "INV-999  Pliers  19.95  COMPLETED";
-        AssertionError failure = Assert.expectThrows(AssertionError.class,
+        AssertionError failure = verify.rejection(
                 () -> new AccountInvoiceActions().openInvoiceListAndReadRow("INV-123"));
-        Assert.assertEquals(failure.getMessage(), "Expected customer invoice list to contain INV-123.",
-                "Repair hint: reject the observed unrelated row, not an earlier configuration/navigation error.");
+        verify.missingRow(failure);
     }
 
     @Test
     public void invoiceNumberPrefixCannotProveAnotherInvoiceExists() {
         engine.rowText = "INV-1234  Pliers  19.95  COMPLETED";
-        AssertionError failure = Assert.expectThrows(AssertionError.class,
+        AssertionError failure = verify.rejection(
                 () -> new AccountInvoiceActions().openInvoiceListAndReadRow("INV-123"));
-        Assert.assertEquals(failure.getMessage(), "Expected customer invoice list to contain INV-123.",
-                "Repair hint: retain the exact invoice boundary; another failure cannot prove prefix rejection.");
+        verify.missingRow(failure);
     }
 
     @Test
     public void persistedStatusMustMatchSelectedValueAfterReopen() {
         AdminOrderStatusContext context = statusContext("NEW", "INV-123 COMPLETED");
-        AssertionError failure = Assert.expectThrows(AssertionError.class,
+        AssertionError failure = verify.rejection(
                 () -> new AdminOrderStatusValidation().assertAdminStatusTransitionIsSaved(context));
-        Assert.assertTrue(failure.getMessage().startsWith(
-                        "Expected the selected status to persist after reopening the order."),
-                "Repair hint: an unrelated failure cannot prove rejection of the stale reopened status");
+        verify.staleStatus(failure);
     }
 
     @Test
     public void statusOnUnrelatedOrderCannotProveTransition() {
         AdminOrderStatusContext context = statusContext("COMPLETED", "INV-999 COMPLETED");
-        AssertionError failure = Assert.expectThrows(AssertionError.class,
+        AssertionError failure = verify.rejection(
                 () -> new AdminOrderStatusValidation().assertAdminStatusTransitionIsSaved(context));
-        Assert.assertTrue(failure.getMessage().startsWith(
-                        "Expected the matching admin order row to contain the updated status."),
-                "Repair hint: the selected value must pass before the unrelated invoice row is rejected");
+        verify.unrelatedOrder(failure);
     }
 
     @Test
