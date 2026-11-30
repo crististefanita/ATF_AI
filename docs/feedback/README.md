@@ -9,14 +9,16 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-M-009 urmărește proprietarii testelor și contextul per invocare.
+Nu mai există TODO-uri acceptate. Criteriile verificate și dovezile originale rămân la responsabilii reviziilor.
+
+Ultima închidere: [contracte cu proprietari clari și fixture-uri lizibile](Module_Architecture.md#m-009).
 
 Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_Review.md#d-044); [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| M-009 | Subiecte ale aplicației și contracte cu proprietari clari | Core / adaptoare / guvernanță | 88 | 80 | IN PROGRESS | [Criterii](Module_Architecture.md#m-009) |
+<!-- feedback:empty -->
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

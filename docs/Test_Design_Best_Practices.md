@@ -96,6 +96,7 @@ fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
 
 - Compară valori, ordine, număr de evenimente și identitatea cauzei inițiale.
 - Un caz negativ trece când respingerea corectă este observată; orice excepție nu este suficientă.
+- Narațiunile raportului descriu subiectul executat. Verificările neutre folosesc metadatele delegării; selectorii produsului nu moștenesc afirmații despre reflecția adaptoarelor.
 - Păstrează cazurile null, goale, sensibile și nesensibile; datele nu înlocuiesc aserțiunile.
 - Mută mecanica de resurse în fixture-uri. Folosește try-with-resources sau try/finally acolo când durata lexicală o cere.
 - O regulă de stil nu interzice testele dedicate comportamentului cleanup-ului.

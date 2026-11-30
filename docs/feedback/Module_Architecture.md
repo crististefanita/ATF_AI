@@ -361,7 +361,7 @@ utilizabile sunt păstrate intenționat; vechimea nu le face automat dispensabil
 <a id="m-009-application-subjects-and-owned-framework-contracts"></a>
 ## M-009: subiecte ale aplicației și contracte de framework cu proprietari clari
 
-Stare: IN PROGRESS.
+Stare: VERIFIED.
 Responsabil: Core, adaptoare, guvernanță și documentația testării.
 Prioritate 88 (impact 90 / expunere 90 / urgență 80).
 Calitate inițială 80 (corectitudine 88 / verificare 84 / claritate 66).
@@ -383,3 +383,33 @@ original rămâne FAIL; rerularea cu runtime pregătit are evidență separată.
 Nu se adaugă E2E, nu se folosesc emulatoare și nu se regenerează Atlas.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/test-ownership-20261130`.
+
+Calitate livrată 96 (corectitudine 96 / verificare 96 / claritate 97).
+Reactoarele complete calificate trec câte 763 de cazuri pe ediție. Selecția finală
+a fixture-ului acțiunilor trece câte 30; reluarea cu backend-ul Extent real trece
+tot 30, cu 28 de narațiuni așteptat/observat/verdict și toate cele 26 de intrări.
+Dovada relocării native păstrează cele 45 de invocări metodă/date originale și
+cele 11 cazuri browser: 5 Selenium, 4 Playwright și 2 selectori ai produsului.
+
+Fixture-ul restituie legăturile temporare de raport înaintea narațiunii listener-ului
+și păstrează eșecul original al validării. Cleanup-ul invocării aparține hook-ului.
+Revizia semantică HTML a găsit etichete moștenite despre reflecția adaptoarelor;
+acțiunile neutre folosesc acum narațiunea existentă a delegării, iar selectorii
+produsului păstrează pașii proprii. Verificările sursei finale și o nouă reluare
+semantică sunt obligatorii înaintea publicării sincronizate; dovezile native
+asociază aceste verificări cu sursa publicată.
+
+Toate cele 459 de clase runtime rămân identice cu baza. Cele opt JAR-uri păstrate
+exclud 230 de clase private de verificare din producție; fixture-urile partajate
+rămân în clasificatorul tests din Core. Inventarele au 591 de metode și 117
+proprietari: două puncte de intrare separate pe furnizor și patru verificări noi
+ale framework-ului, fără scenariu nou al aplicației. Cele 57 de perechi documentare
+și 28 de vederi ale modulelor/4 ale ghidului păstrează căi relative, comenzi pliate,
+hărți orizontale și legende alăturate.
+
+Eșecurile originale rămân originale: o expirare la pornirea inițială, importul
+Reporter omis, patru eșecuri de guvernanță pe ediție, o proprietate shell neîncadrată
+care nu a executat teste și două expirări Playwright sub încărcare. Reluarea
+pregătită de 11 cazuri trece fără modificarea bugetelor sau oracolelor. Aceasta
+califică selecția proprie; stabilitatea pornirii inițiale rămâne o limită declarată,
+notată 88/100. Nu se pretinde acceptanță publică a produsului, emulator sau generare Atlas.

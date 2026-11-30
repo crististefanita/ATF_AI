@@ -1,9 +1,6 @@
 package com.ui.tests.component;
 
 import com.reporting.listener.TestListener;
-import com.support.contract.AtfContractRef;
-import com.support.contract.AtfContractSuiteRef;
-import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.config.UiEngineType;
 import com.support.config.UiRuntimeOptions;
@@ -18,8 +15,6 @@ import org.testng.annotations.Test;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-@AtfContractSuiteRef(AtfContractNarrativeIds.Suite.UI_ENGINE_ACTION_PARITY)
-@AtfContractRef(AtfContractNarrativeIds.Contract.UI_ENGINE_ACTION_PARITY_CLASS)
 @Listeners(TestListener.class)
 public class InvoiceSelectorContractTest {
     private AtfRuntimeConfigSandbox config;
