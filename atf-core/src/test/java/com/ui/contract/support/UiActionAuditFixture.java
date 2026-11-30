@@ -86,7 +86,7 @@ public final class UiActionAuditFixture implements AutoCloseable {
             try { release.run(); }
             catch (RuntimeException | Error failure) {
                 if (first == null) first = failure;
-                else first.addSuppressed(failure);
+                else if (first != failure) first.addSuppressed(failure);
             }
         }
         if (first instanceof Error) throw (Error) first;
