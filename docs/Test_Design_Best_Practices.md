@@ -70,6 +70,8 @@ public void releaseActionContext() {
 
 The fixture closes idempotently and attempts every owned cleanup operation.
 Its first action saves the invocation logger after listener setup.
+The validation boundary returns the recorder before listeners publish their
+observations, including when an assertion fails; the original failure is retained.
 
 The synthetic-rejection case is acknowledged after validation and before the
 listener verdict; the hook remains the fallback for intermediate failures. A
@@ -90,7 +92,7 @@ The existing input-audit body states preparation, action and validation:
 UiActionInputCase input = new UiActionInputCase(caseId, selector, description, valueKind, sensitive, autoWait);
 fixture.givenInput(input.autoWait, null);
 fixture.type(input.selector, input.description, input.value);
-UiActionAuditAssertions.acceptedInput(fixture, input);
+fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
 ```
 
 - Compare values, ordering, event counts and the identity of the original cause.

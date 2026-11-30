@@ -38,16 +38,20 @@ public class UiActionAuditFixtureTest {
         fixture.givenInput(false, new IllegalStateException("Expected audit fixture failure"));
         Assert.expectThrows(AssertionError.class, () -> fixture.type("#password", "Password", "sentinel"));
         Assert.assertTrue(StepLogger.testHasFailed());
-        fixture.close();
-        Assert.assertFalse(StepLogger.testHasFailed(), "The next invocation must not inherit an action failure");
-        fixture.close();
-        Assert.assertFalse(StepLogger.testHasFailed());
+        AssertionError original = new AssertionError("Expected validation failure");
+        AssertionError observed = Assert.expectThrows(AssertionError.class,
+                () -> fixture.validate(() -> { throw original; }));
+        Assert.assertSame(observed, original, "Returning the recorder must retain the original oracle failure");
         StepLogger.withConsoleMuted(() -> {
             StepLogger.startStep("Restored invocation logger");
             StepLogger.pass("Restored");
         });
         verify(invocationLogger).startStep("Restored invocation logger");
         verify(invocationLogger).pass("Restored");
+        fixture.close();
+        Assert.assertFalse(StepLogger.testHasFailed(), "The next invocation must not inherit an action failure");
+        fixture.close();
+        Assert.assertFalse(StepLogger.testHasFailed());
     }
 
     @Test
