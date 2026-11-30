@@ -103,7 +103,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 - Responsabil:
   [regresiile de execuție API](../../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java),
   [regresiile sesiunilor de raportare](../../atf-reporting/src/test/java/com/reporting/contract/regression/ReportingManagerSessionContractTest.java)
-  și [fixture-ul de paritate între motoare](../../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
+  și [fixture-ul de paritate între motoare](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java)
   existente.
 - Observație originală: verificările politicii/parserului de reîncercare nu executau ApiRequestExecutor în sine.
   Nu era înregistrată nicio acceptanță reală a răspunsurilor de rețea în browser; verificările de capabilitate, delegare

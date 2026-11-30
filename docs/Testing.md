@@ -42,7 +42,8 @@ flowchart LR
 
 [Subsetul API](../atf-api/src/test/resources/suites/framework-api.xml) deține
 selecția API locală. Testele native ale furnizorilor observă eliberarea resurselor
-la eșec; [paritatea locatorilor/rețelei](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java)
+la eșec; [contractele browser Selenium](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) și
+[contractele browser Playwright](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java)
 observă starea reală a paginii și cererea/răspunsul unui server local prin ambele adaptoare.
 Acestea sunt niveluri distincte de dovadă, chiar când protejează aceeași abstracție.
 
@@ -88,7 +89,7 @@ Proprietatea claselor implicite este explicită; clasele de test dependente nu s
 - API deține bugetele cererilor, ordinea apelurilor, ciclul de viață și propagarea eșecului original.
 - Core deține configurarea comună, delegarea UI și contractele neutre de suport.
 - Reporting deține integrarea backend-ului, dovezile emise și prezentarea componentelor.
-- Componentele aplicației și contractele între furnizori își păstrează subiectele proprii.
+- Componentele aplicației, acțiunile Core și comparațiile de guvernanță au subiecte distincte.
 
 Separă rezultatele fixture-urilor de acceptanța unui mediu. Observă stare
 independentă sau identitatea eșecului, păstrează controalele negative și verifică
@@ -97,7 +98,7 @@ repararea reală.
 [Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
 
 [Politica inventarului](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-fixează toate cele 585 de metode existente și 113 proprietari ai claselor executabile.
+fixează toate cele 591 de metode existente și 117 proprietari ai claselor executabile.
 Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_Commands.md#local-baseline).
 
 <a id="selective-checks"></a>
@@ -108,7 +109,7 @@ Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_C
 | API | [Suită API](../atf-api/src/test/resources/suites/framework-api.xml) | Se păstrează local inițializarea, pregătirea, bugetele și eșecurile? |
 | Core | [Suită locală Core](../atf-core/src/test/resources/suites/framework-local.xml) | Își păstrează contractele opțiunile, acțiunile și ciclul de viață comun? |
 | Reporting | [Suită reporting](../atf-reporting/src/test/resources/suites/framework-reporting.xml) | Păstrează adaptoarele rezultatele și structura dovezilor? |
-| Produs/integrare | [Suită locală a aplicației](../atf-tests/src/test/resources/suites/framework-local.xml) | Își păstrează oracolele componentele produsului și compunerea intenționată a furnizorilor? |
+| Product | [Suită locală a aplicației](../atf-tests/src/test/resources/suites/framework-local.xml) | Își păstrează componentele produsului oracolele aplicației? |
 
 Un filtru de clase poate permite explicit continuarea modulelor din amonte fără
 potrivire. Inspectează identitățile cerute și rezultatele native; compilarea sau
@@ -224,3 +225,5 @@ Păstrați separat fiecare execuție. [Ghidul ieșirilor](Testing_Commands.md#ou
 deține căile implicite; [contractul artefactelor](../artifacts/README.md#verification)
 deține publicarea și verificările de consistență. Regăsirea Atlas ajută revizia
 afirmațiilor despre sursă; regăsirea ori consistența reușită nu reprezintă o nouă execuție a testelor.
+
+Convențiile de structură, fixture-uri și validări apar în [ghidul de proiectare a testelor](Test_Design_Best_Practices.md).

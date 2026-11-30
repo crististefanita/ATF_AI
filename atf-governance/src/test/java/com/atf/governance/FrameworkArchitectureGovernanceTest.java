@@ -662,6 +662,52 @@ public class FrameworkArchitectureGovernanceTest {
     }
 
     @Test
+    public void applicationTestsRequireUsedProductSubjectsRatherThanFrameworkOnlyOrMarkerImports() throws Exception {
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            fixture.write("atf-tests/src/main/java/com/ui/support/model/Invoice.java",
+                    "package com.ui.support.model; public class Invoice {}\n");
+            String path = "atf-tests/src/test/java/com/ui/tests/component/SubjectTest.java";
+            for (String body : List.of(
+                    "com.ui.engine.UIEngine engine;",
+                    "String text = \"com.ui.support.model.Invoice\"; // new Invoice();\n",
+                    "int Invoice = 1; org.testng.Assert.assertEquals(Invoice, 1);")) {
+                fixture.write(path, "package com.ui.tests.component; import com.ui.support.model.Invoice; "
+                        + "public class SubjectTest { @org.testng.annotations.Test public void check() { " + body + " } }\n");
+                List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
+                assertFinding(findings, "APPLICATION-TEST-SUBJECT");
+                String report = GovernanceFiles.problems(findings);
+                Assert.assertTrue(report.contains("Owner: docs/Module_Test_Ownership.md#application-test-subjects"));
+                Assert.assertTrue(report.contains("do not add a dummy product reference"));
+                fixture.write(path, "package com.ui.tests.component; import com.ui.support.model.Invoice; "
+                        + "public class SubjectTest { @org.testng.annotations.Test public void check() { new Invoice(); } }\n");
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
+            fixture.write(path, "package com.ui.tests.component; public class SubjectTest { "
+                    + "@org.testng.annotations.Test public void check() { new com.ui.support.model.Invoice(); } }\n");
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+        }
+    }
+
+    @Test
+    public void actionContractLifecycleRejectsMissingCleanupAndInlineFinally() {
+        String valid = "class ActionContract { "
+                + "@org.testng.annotations.BeforeMethod(alwaysRun=true) void setup(){ fixture = new Object(); } "
+                + "@org.testng.annotations.AfterMethod(alwaysRun=true) void release(){ fixture.close(); } "
+                + "@org.testng.annotations.Test void check(){ act(); validate(); } }";
+        Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(valid).isEmpty());
+        for (String broken : List.of(valid.replace("AfterMethod", "AfterTest"),
+                valid.replace("alwaysRun=true", "alwaysRun=false"),
+                valid.replace("fixture.close();", "// fixture.close();\n"))) {
+            Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(broken).stream()
+                    .anyMatch(finding -> finding.startsWith("TEST-INVOCATION-CLEANUP")));
+            Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(valid).isEmpty());
+        }
+        Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(
+                valid.replace("act(); validate();", "try { act(); } finally { fixture.close(); } validate();")).stream()
+                .anyMatch(finding -> finding.startsWith("TEST-LIFECYCLE-READABILITY")));
+    }
+
+    @Test
     public void providersAreDiscoverableWithoutStartingBrowsers() throws Exception {
         Assert.assertEquals(providers(FrameworkArchitectureRules.UI_SPI), Set.of(
                 "com.ui.engine.playwright.PlaywrightProvider",

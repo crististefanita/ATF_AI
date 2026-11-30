@@ -178,7 +178,7 @@ $env:SE_SKIP_DRIVER_IN_PATH = 'true'
 $env:SE_SKIP_BROWSER_IN_PATH = 'true'
 $env:SE_AVOID_STATS = 'true'
 Remove-Item Env:SE_OFFLINE -ErrorAction SilentlyContinue
-mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-tests -am "-Datf.selenium.cache.root=$fallbackCache" "-Dtest=SeleniumPlaywrightLocatorParityContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-selenium -am "-Datf.selenium.cache.root=$fallbackCache" "-Dtest=SeleniumBrowserContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
@@ -208,7 +208,9 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 SE_OFFLINE controlează accesul la rețea al Selenium Manager; `-o` Maven controlează
 rezolvarea artefactelor Maven. Activează-le numai după punerea în cache a resurselor
 necesare. Profilul browser selectează [suita browser reporting](../atf-reporting/src/test/resources/suites/framework-browser.xml)
-și [suita de paritate între furnizori](../atf-tests/src/test/resources/suites/framework-browser.xml).
+și [suita Selenium](../atf-selenium/src/test/resources/suites/framework-browser.xml),
+[suita Playwright](../atf-playwright/src/test/resources/suites/framework-browser.xml) și
+[suita selectorilor aplicației](../atf-tests/src/test/resources/suites/framework-browser.xml).
 Ceilalți proprietari păstrează selecțiile locale în reactor. Suita folosește pagini locale pentru paritatea motoarelor, capturi,
 comportamentul ferestrei/zoomului și interacțiunile raportării.
 

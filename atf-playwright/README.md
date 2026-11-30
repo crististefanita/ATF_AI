@@ -159,22 +159,20 @@ Dintr-o copie izolată a reactorului:
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
-mvn -B -ntp -pl atf-tests -am "-Dtest=SeleniumPlaywrightLocatorParityContractTest,UiEngineScreenshotSmokeTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-mvn -B -ntp -pl atf-tests -am -Pbrowser test
+mvn -B -ntp -pl atf-playwright -am "-Dtest=PlaywrightBrowserContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
-Prima comandă rulează verificările native ale furnizorului și Core fără a porni browserul.
-
-- A doua selectează regresiile existente pentru locatori locali, răspunsuri reale de rețea și capturi.
-- Fixture-urile verifică **atât Playwright, cât și Selenium**; setarea `ui.engine=playwright` nu transformă selecțiile de paritate într-o rulare cu un singur motor.
-- Ultima comandă selectează suita menținută de browser.
-- Urmează mai întâi [pregătirea browserelor](../docs/Testing.md#browser-preparation-and-checks).
+Selecția implicită verifică furnizorul fără pornirea browser-ului.
+Clasa browser proprie păstrează verificările existente de locatori și răspunsuri
+reale pentru Playwright. Celălalt adaptor are clasa și selecția sa.
+Urmează [pregătirea browser-ului](../docs/Testing.md#browser-preparation-and-checks).
+Verificările de capturi și publicare rămân la Reporting.
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
-| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Locatori, cerere/răspuns local observat și potrivirea negativă a răspunsurilor | [Contracte de paritate pentru locatori și rețea](src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
 | Capturi de browser și comportamentul ferestrei configurate | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
 | Ciclul capturilor și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 

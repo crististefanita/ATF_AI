@@ -180,3 +180,8 @@ Core existente. [Testare](../docs/Testing.md) descrie verificările complete loc
 de browser și de raportare.
 
 Testele și fixture-urile comune aparțin rădăcinii test a Core. Clasificatorul tests este partajat numai în scop test; [responsabilitatea testelor](../docs/Module_Test_Ownership.md) explică selecțiile și limitele artefactelor.
+
+[Contractul acțiunilor](src/test/java/com/ui/contract/UiEngineActionContractTest.java)
+folosește fixture-uri pe invocare și [validări separate](src/test/java/com/ui/contract/support/UiActionAuditAssertions.java).
+[Fixture-urile browser partajate](src/test/java/com/ui/contract/support/UiProviderBrowserContractSupport.java)
+sunt neutre și apar numai în clasificatorul tests; adaptoarele își execută verificările proprii.

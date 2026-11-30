@@ -2,6 +2,7 @@ package com.atf.governance;
 
 import com.sun.source.tree.AnnotationTree;
 import com.sun.source.tree.AnnotatedTypeTree;
+import com.sun.source.tree.AssignmentTree;
 import com.sun.source.tree.BlockTree;
 import com.sun.source.tree.CatchTree;
 import com.sun.source.tree.ClassTree;
@@ -57,6 +58,53 @@ class JavaTypeReferences extends TreePathScanner<Void, Void> {
         JavaTypeReferences references = new JavaTypeReferences();
         for (CompilationUnitTree unit : parse(source)) references.scan(unit, null);
         return references.names;
+    }
+
+    /** Scoped action-contract style: real per-invocation release, with resource mechanics outside test bodies. */
+    static List<String> actionLifecycleProblems(String source) {
+        List<String> problems = new ArrayList<>();
+        boolean before = false, after = false;
+        for (CompilationUnitTree unit : parse(source)) for (Tree declaration : unit.getTypeDecls()) {
+            if (!(declaration instanceof ClassTree)) continue;
+            for (Tree member : ((ClassTree) declaration).getMembers()) {
+                if (!(member instanceof MethodTree)) continue;
+                MethodTree method = (MethodTree) member;
+                if (alwaysRun(method, "BeforeMethod")) before = true;
+                if (alwaysRun(method, "AfterMethod")) {
+                    boolean[] releases = {false};
+                    new TreeScanner<Void, Void>() {
+                        @Override public Void visitMethodInvocation(MethodInvocationTree call, Void unused) {
+                            if (call.getMethodSelect() instanceof MemberSelectTree
+                                    && ((MemberSelectTree) call.getMethodSelect()).getIdentifier().contentEquals("close")) releases[0] = true;
+                            return super.visitMethodInvocation(call, unused);
+                        }
+                    }.scan(method.getBody(), null);
+                    after |= releases[0];
+                }
+                boolean test = method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
+                        annotation.getAnnotationType().toString().equals("Test")
+                                || annotation.getAnnotationType().toString().equals("org.testng.annotations.Test"));
+                if (test) new TreeScanner<Void, Void>() {
+                    @Override public Void visitTry(TryTree block, Void unused) {
+                        if (block.getFinallyBlock() != null) problems.add("TEST-LIFECYCLE-READABILITY "
+                                + method.getName() + " duplicates fixture cleanup inside the test body");
+                        return super.visitTry(block, unused);
+                    }
+                }.scan(method.getBody(), null);
+            }
+        }
+        if (!before || !after) problems.add("TEST-INVOCATION-CLEANUP require alwaysRun BeforeMethod and an AfterMethod that actually closes its fixture");
+        return problems;
+    }
+
+    private static boolean alwaysRun(MethodTree method, String name) {
+        return method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
+                (annotation.getAnnotationType().toString().equals(name)
+                        || annotation.getAnnotationType().toString().equals("org.testng.annotations." + name))
+                && annotation.getArguments().stream().anyMatch(argument -> argument instanceof AssignmentTree
+                        && ((AssignmentTree) argument).getVariable().toString().equals("alwaysRun")
+                        && unwrap(((AssignmentTree) argument).getExpression()) instanceof LiteralTree
+                        && Boolean.TRUE.equals(((LiteralTree) unwrap(((AssignmentTree) argument).getExpression())).getValue())));
     }
 
     /** Recognized JDK execution shapes; this is structural inspection, not control-flow proof. */

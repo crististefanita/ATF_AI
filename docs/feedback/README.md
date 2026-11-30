@@ -16,7 +16,7 @@ Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_R
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-009 | Subiecte ale aplicației și contracte cu proprietari clari | Core / adaptoare / guvernanță | 88 | 80 | IN PROGRESS | [Criterii](Module_Architecture.md#m-009) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

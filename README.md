@@ -16,7 +16,7 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | [atf-selenium](atf-selenium/README.md) | Implementarea contractului UI prin Selenium |
 | [atf-reporting](atf-reporting/README.md) | Adaptoare de raportare TestNG și publicare agregată |
 | [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente |
-| [atf-tests](atf-tests/README.md) | Suport și verificări ale aplicației; integrare între furnizori |
+| [atf-tests](atf-tests/README.md) | Helpere, componente ale produsului și scenarii existente |
 
 <a id="technology-stack"></a>
 <details>

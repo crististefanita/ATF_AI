@@ -5,14 +5,13 @@
 ## Responsabilități
 
 Fiecare bibliotecă își verifică propriile contracte. Modulul aplicației păstrează
-helperele produsului, scenariile existente și verificările care compun intenționat
-furnizori. Guvernanța inspectează întregul reactor, fără a deține componente runtime.
+helperele produsului, componentele și scenariile existente. Guvernanța deține
+inspecția reactorului și comparațiile dintre adaptoarele instalate.
 
-Modulul aplicației folosește numai familiile com.api și com.ui sub com, atât în
-main, cât și în test. [Harta pachetelor](../atf-tests/README.md#package-map)
-distinge verificările produsului, scenariile live existente și integrarea între
-furnizori. Verificările furnizorilor instalați păstrează ambele adaptoare chiar
-când importă doar interfețe Core; inspectează ServiceLoader înainte să le muți proprietarul.
+Modulul aplicației folosește numai familiile com.api și com.ui în main și test.
+[Harta pachetelor](../atf-tests/README.md#package-map) separă suportul produsului
+de verificările lui. Suitele native încarcă numai adaptorul propriu; registrul
+complet și comparațiile dintre furnizori sunt verificate în guvernanță.
 
 | Proprietar | Verificări și helpere existente |
 |---|---|
@@ -22,12 +21,12 @@ când importă doar interfețe Core; inspectează ServiceLoader înainte să le 
 | atf-selenium | Contractele native ale furnizorului Selenium și ale motorului intern |
 | atf-reporting | Componente de raportare, fixture-uri de eșec, randare în browser și helpere de agregare |
 | atf-governance | Arhitectură, documentație, disciplina surselor și controale negative |
-| atf-tests | Helpere API/UI ale produsului, teste existente ale aplicației și integrare între furnizori |
+| atf-tests | Helpere API/UI ale produsului, teste existente ale aplicației și verificări ale selectorilor produsului |
 
 ```mermaid
 flowchart LR
     Libraries["Contractele bibliotecilor"] --> Owned["Suite deținute de module"]
-    Application["Aplicație și integrare între furnizori"] --> Product["Selecții atf-tests"]
+    Application["Aplicație și verificări ale selectorilor produsului"] --> Product["Selecții atf-tests"]
     Governance["Guvernanța reactorului"] --> Sources["Toate sursele și documentele"]
 ```
 
@@ -125,6 +124,29 @@ namespace-urile istorice. Metadatele sintetice au identitate sursă explicită;
 nicio înregistrare nativă capturată nu este redenumită. Verificările sursei rezolvă
 clase exacte, fără ghicirea proprietarului dintr-un prefix vechi.
 
+<a id="application-test-subjects"></a>
+## Subiectele testelor aplicației
+
+Cerința TEST-OWNER-001: atf-tests deține comportamente ale produsului. Testele
+adnotate folosesc un tip main al aplicației: model, pagină, serviciu sau suport.
+Guvernanța respinge contracte numai de framework, chiar după redenumire; importurile
+nefolosite, comentariile și șirurile demonstrative nu dovedesc subiectul.
+Referința este un criteriu structural necesar; revizuiește și sensul aserțiunilor.
+
+| Subiect | Proprietar | Verificare existentă |
+|---|---|---|
+| Acțiuni și audit neutru | Core | [Acțiuni](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Locatori și răspunsuri Selenium | Selenium | [Browser](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
+| Locatori și răspunsuri Playwright | Playwright | [Browser](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
+| Compatibilitate și descoperire | Guvernanță | [Registru](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
+| Selectori ai paginilor produsului | atf-tests | [Facturi](../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
+
+Metodele API lifecycle folosesc GoRest și tipurile produsului; rămân în atf-tests.
+Cele 11 invocări browser existente sunt repartizate 5 Selenium, 4 Playwright și
+2 pentru selectorii produsului. Două metode parametrizate au acum intrări proprii
+în fiecare adaptor; nu sunt scenarii noi. Inventarul are 591 de metode și 117
+proprietari, inclusiv două teste noi de guvernanță și două de viață a fixture-ului.
+
 <a id="java-package-migration"></a>
 ## Migrarea pachetelor Java
 
@@ -146,7 +168,7 @@ Coordonatele Maven rămân com.ai:artifact:1.0.0, iar cheile de configurare îș
 păstrează contractele. Construiește și instalează Core/API din același checkpoint
 validat când actualizezi depozitul local al unui consumator extern.
 
-Inventarul revizuit fixează acum 585 de metode existente: toate cele 561 de
+Checkpoint-ul anterior al pachetelor fixa 585 de metode existente: toate cele 561 de
 metode fixate anterior, cu numele migrate, plus 24 de metode native existente.
 Este extinderea inventarului, fără funcționalități suplimentare de test sau execuție E2E.
 

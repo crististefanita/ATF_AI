@@ -355,3 +355,31 @@ de stocare păstrate. Verificările finale leagă sursele EN/RO/live curate, sig
 anterioare, ambele ramuri sincronizate și cele 25 de fișiere live publicate păstrate.
 main_mcp și referința HTML/CSS rămân disponibile. Dovezile istorice și cache-urile
 utilizabile sunt păstrate intenționat; vechimea nu le face automat dispensabile.
+
+
+<a id="m-009"></a>
+<a id="m-009-application-subjects-and-owned-framework-contracts"></a>
+## M-009: subiecte ale aplicației și contracte de framework cu proprietari clari
+
+Stare: IN PROGRESS.
+Responsabil: Core, adaptoare, guvernanță și documentația testării.
+Prioritate 88 (impact 90 / expunere 90 / urgență 80).
+Calitate inițială 80 (corectitudine 88 / verificare 84 / claritate 66).
+
+Patru clase din atf-tests protejau contracte de framework. Clasa de locatori
+amesteca două adaptoare și pagini ale produsului. Contractul acțiunilor repeta
+try/finally pentru context, acțiune și validare în aceeași metodă.
+
+- Mută contractele neutre în Core și pe cele native în adaptorul propriu.
+- Păstrează comparațiile dintre furnizori în guvernanță și selectorii produsului în atf-tests.
+- Păstrează cele 11 invocări browser și toate oracolele existente; actualizează inventarele și suitele împreună.
+- Folosește context per invocare, validări separate și AfterMethod(alwaysRun=true); nu slăbi așteptările sau limitele.
+- Respinge contracte fără subiect al aplicației și cleanup absent sau duplicat; oferă indicii de reparare.
+- Păstrează documentația și diagramele EN/RO, împachetarea helperelor și publicarea sincronizată.
+
+Prima selecție de bază execută 45 de cazuri; un startup Playwright la rece
+depășește limita existentă de 60 de secunde înaintea observației. Rezultatul
+original rămâne FAIL; rerularea cu runtime pregătit are evidență separată.
+Nu se adaugă E2E, nu se folosesc emulatoare și nu se regenerează Atlas.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/test-ownership-20261130`.

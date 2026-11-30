@@ -343,6 +343,14 @@ final class GovernanceFiles {
                 "An existing executable test moved away from its reviewed module or its owner declaration is missing or changed.",
                 "Inspect the exact class and intended library/application boundary. Restore its reviewed owner and suite, or review the deliberate move and owner inventory/digest together; never repin to hide a missing test.",
                 "docs/Module_Test_Ownership.md#responsibilities", architecture);
+        help(result, "TEST-INVOCATION-CLEANUP TEST-LIFECYCLE-READABILITY",
+                "The scoped action contract loses per-invocation fixture release or repeats cleanup inside its test bodies.",
+                "Own the audit fixture with BeforeMethod and AfterMethod(alwaysRun=true), and keep a real close call in teardown. AfterTest runs at the XML test scope and does not replace invocation cleanup. Keep test bodies focused on input, action and validation; resource mechanics and necessary try/finally remain in owned fixture helpers. Recheck the negative and repaired source plus actual fixture failure/idempotence cases.",
+                "docs/Test_Design_Best_Practices.md#invocation-lifecycle", architecture);
+        help(result, "APPLICATION-TEST-SUBJECT",
+                "An annotated application test uses only framework types and has no resolved application-owned subject.",
+                "Move neutral behavior to Core, one-provider browser contracts to that adapter and installed-provider/source comparisons to governance. Keep real product models, pages, services and their tests in atf-tests. Unused imports, examples or a renamed package do not establish ownership; do not add a dummy product reference to silence the guard. Review the actual assertions, update owned suites and preserve the invocation mapping before rechecking the repaired case.",
+                "docs/Module_Test_Ownership.md#application-test-subjects", architecture);
         help(result, "TESTS-NAMESPACE",
                 "The application module has a third package family or contains a misplaced framework check.",
                 "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",

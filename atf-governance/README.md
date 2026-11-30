@@ -59,7 +59,7 @@ reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 585 de metode existente din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 591 de metode existente din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
@@ -131,3 +131,7 @@ de reparare și responsabilul. Rezultatele existente nu sunt suprascrise.
 Capturile istorice rămân legate de reviziile lor, cu [limitele politicii](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>
+
+Comparațiile structurale dintre adaptoarele instalate și descoperirea registrului
+sunt verificate aici. Acțiunile neutre aparțin Core, iar browser-ul real fiecărui
+adaptor; vezi [proprietarii testelor](../docs/Module_Test_Ownership.md).

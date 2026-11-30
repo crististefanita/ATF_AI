@@ -518,7 +518,7 @@ Bibliotecile păstrează verificările și fixture-urile private în src/test/ja
 atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
 
 Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
-revizuit. Inventarele protejează 585 de metode existente și 113 proprietari de
+revizuit. Inventarele protejează 591 de metode existente și 117 proprietari de
 clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
 inventarului și digestului; o mutare nu retrage dovada.
 
@@ -650,3 +650,10 @@ păstrează ancora verification-packages imediat înaintea detaliilor colapsate
 implicit. Nu elimina responsabilul sau limita fixture-urilor private. Deciziile
 de verificare și harta API/UI a aplicației rămân vizibile; colapsarea nu ascunde
 premise necesare pentru alegerea unei selecții.
+
+Cerința TEST-DESIGN-001: testele descriu intrarea, acțiunea și verdictul.
+Fixture-urile dețin resursele pe invocare; validările dețin oracolul. Contractul
+acțiunilor folosește BeforeMethod și AfterMethod(alwaysRun=true), cu închidere
+reală. Guvernanța respinge AfterTest în acest rol și cleanup duplicat în corpul
+acestui contract. Folosește [ghidul de proiectare](../Test_Design_Best_Practices.md)
+și [regula subiectului aplicației](../Module_Test_Ownership.md#application-test-subjects).

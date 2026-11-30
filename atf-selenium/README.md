@@ -142,7 +142,7 @@ folosește și închide același driver deținut. Compatibilitatea browser/drive
 <details>
 <summary>Pachete de verificare și fixture-uri private</summary>
 
-Contractele furnizorului, observațiilor, rețelei și motorului intern folosesc com.ui.engine.selenium și subpachetele sale. Rămân teste private; paritatea între furnizori stă în integrarea aplicației.
+Contractele furnizorului, observațiilor, rețelei și motorului intern folosesc com.ui.engine.selenium și subpachetele sale. Rămân teste private; comparațiile între furnizori aparțin guvernanței.
 
 Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
@@ -158,23 +158,20 @@ Dintr-o copie izolată a reactorului:
 
 ```powershell
 mvn -B -ntp -pl atf-selenium -am test
-mvn -B -ntp -pl atf-tests -am "-Dtest=SeleniumPlaywrightLocatorParityContractTest,UiEngineScreenshotSmokeTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-mvn -B -ntp -pl atf-tests -am -Pbrowser test
+mvn -B -ntp -pl atf-selenium -am "-Dtest=SeleniumBrowserContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 </details>
 
-Prima comandă rulează verificările native ale furnizorului și Core fără a porni Chrome.
-
-- A doua selectează regresiile existente pentru locatori locali, răspunsuri reale de rețea și capturi.
-- Fixture-urile selectate verifică **atât Selenium, cât și Playwright**; `ui.engine=selenium` nu limitează aceste cazuri parametrizate de paritate la un singur motor.
-- Ultima comandă selectează suita menținută de browser.
-- Urmează [pregătirea browserelor](../docs/Testing.md#browser-preparation-and-checks).
-- [Contractele interne](src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) și [paritatea locatorilor](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) protejează rezolvarea driverului și comportamentul comun.
+Selecția implicită verifică furnizorul fără pornirea browser-ului.
+Clasa browser proprie păstrează verificările existente de locatori și răspunsuri
+reale pentru Selenium. Celălalt adaptor are clasa și selecția sa.
+Urmează [pregătirea browser-ului](../docs/Testing.md#browser-preparation-and-checks).
+Verificările de capturi și publicare rămân la Reporting.
 
 | Comportament | Sursă executabilă existentă |
 |---|---|
-| Locatori, metodă/stare/corp din răspunsul local real și nepotriviri cu așteptare limitată | [Contracte de paritate pentru locatori și rețea](../atf-tests/src/test/java/com/ui/tests/integration/SeleniumPlaywrightLocatorParityContractTest.java) |
+| Locatori, metodă/stare/corp din răspunsul local real și nepotriviri cu așteptare limitată | [Contracte de paritate pentru locatori și rețea](src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
 | Capturi de browser și setări ale ferestrei | [Contracte de verificare rapidă a capturilor](../atf-reporting/src/test/java/com/reporting/contract/screenshot/UiEngineScreenshotSmokeTest.java) |
 | Ciclul capturii finale și al atașamentelor din rapoarte | [Contractele capturii finale](../atf-reporting/src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) |
 
