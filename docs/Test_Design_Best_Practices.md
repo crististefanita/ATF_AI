@@ -12,11 +12,11 @@ explică rezultatul observat. Folosește numai straturile necesare subiectului.
 
 ```mermaid
 flowchart LR
-    Fixture["Context izolat"] --> Test["Intenția testului"]
+    Fixture["Context"] --> Test["Test"]
     Test --> Flow["Acțiuni sau flux"]
-    Flow --> State["Stare observată"]
+    Flow --> State["Observație"]
     State --> Validate["Validare"]
-    Validate --> Verdict["Verdict și dovadă"]
+    Validate --> Verdict["Dovadă"]
 ```
 
 <details>
@@ -36,7 +36,7 @@ așteptat independent. Raportarea păstrează verdictul și limitele, fără a �
 | Test | Scop, date și oracol vizibil | [Contractul acțiunilor](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
 | Fixture / date | Context, colaboratori și eliberare | [Fixture de audit](../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
 | Serviciu / acțiuni | Operații ale aplicației | [Serviciu de înregistrare](../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
-| Flux / suport | Compune pași care au sens împreună | [Suport de înregistrare](../atf-tests/src/main/java/com/ui/tests/RegistrationTestSupport.java) |
+| Flux / componentă | Compune pași care au sens împreună | [Fluxul profilului](../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
 | Pagină | Localizează și descrie interacțiuni | [Pagina contului](../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
 | Validare | Așteptat/observat și diagnostic util | [Validări ale auditului](../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
 
@@ -68,6 +68,8 @@ public void releaseActionContext() {
 ```
 
 Fixture-ul se închide idempotent și încearcă toate operațiile proprii de cleanup.
+Prima acțiune salvează loggerul invocării după inițializarea listener-ului.
+
 Cazul de respingere sintetică este confirmat după validare, înaintea verdictului
 listener-ului; hook-ul rămâne protecția pentru eșecuri intermediare. Un eșec real
 al aserțiunii rămâne eșec nativ. Nu goli oracolul ca să obții un rezultat verde.

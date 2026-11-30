@@ -62,12 +62,12 @@ rădăcina `com.ai` între module; un prefix comun nu permite o dependență inv
 | [atf-selenium](../atf-selenium/README.md) | com.ui.engine.selenium | UiEngineProvider Selenium |
 | [atf-reporting](../atf-reporting/README.md) | Adaptoare Extent, ciclu de viață și generatoare agregate | ReportingBackend și operații ReportLogger |
 | [atf-governance](../atf-governance/README.md) | Main: reguli și helpere; test: verificări de guvernanță adnotate | Constatări despre surse/documentație și indicii de reparare |
-| [atf-tests](../atf-tests/README.md) | Main: helpere de framework/produs; test: verificări adnotate | Componente existente și scenarii explicite de aplicație |
+| [atf-tests](../atf-tests/README.md) | Main: helpere ale produsului; test: verificări ale aplicației | Componente existente și scenarii explicite de aplicație |
 
 Șapte module Maven separă contractele comune Core, execuția REST, adaptoarele de browser, raportarea, guvernanța și verificările existente. Bibliotecile de execuție depind de Core. Helperele de verificare se compilează din main; clasele TestNG sunt executate din test. [Atlasul exclusiv documentar](../atf-atlas/README.md) este o
 hartă de revizuire/responsabilități în afara reactorului Maven; nu oferă execuție Java sau furnizori.
 
-Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Fiecare bibliotecă deține testele sale de componentă și fixture-urile private în src/test/java. Modulul aplicației păstrează testele aplicației și integrarea explicită între furnizori. UIActions și WaitUtils generice aparțin Core; clasele SDK concrete ale browserelor rămân în adaptorul lor. Consumatorul selectează bibliotecile runtime, fără a consuma suportul aplicației ca API de framework.
+Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Fiecare bibliotecă deține testele sale de componentă și fixture-urile private în src/test/java. Modulul aplicației păstrează testele aplicației și verificările selectorilor produsului; contractele bibliotecilor rămân la proprietari. UIActions și WaitUtils generice aparțin Core; clasele SDK concrete ale browserelor rămân în adaptorul lor. Consumatorul selectează bibliotecile runtime, fără a consuma suportul aplicației ca API de framework.
 
 <a id="configuration"></a>
 <a id="2-centralized-configuration"></a>
@@ -709,7 +709,7 @@ dovezile matricei browser/CDP. Fixture-urile locale nu stabilesc acceptanța apl
 
 Artefactele menținute obligatorii includ POM-urile părinte/module, README-urile
 modulelor, framework.properties Core, sursele bibliotecilor, resursele/suitele de
-test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii și descriptorii serviciilor, fără fixture-uri private de verificare. Clasificatorul tests din Core sprijină verificarea modulelor. atf-tests împachetează helperele aplicației și execută verificările păstrate ale aplicației/integrării furnizorilor. Consumul curent înlocuiește coordonata monolitică
+test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii și descriptorii serviciilor, fără fixture-uri private de verificare. Clasificatorul tests din Core sprijină verificarea modulelor. atf-tests împachetează helperele produsului și execută verificările păstrate ale aplicației și selectorilor produsului. Consumul curent înlocuiește coordonata monolitică
 istorică descrisă în [migrarea consumatorului](../README.md#consumer-migration).
 
 <details>

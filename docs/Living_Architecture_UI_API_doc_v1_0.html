@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="atf-source" content="Living_Architecture_UI_API_doc_v1_0.md">
-<meta name="atf-source-sha256" content="626b12dda53f9320af6718ccca2fd6087cf165566250e75bd7abea8f3a549cc8">
+<meta name="atf-source-sha256" content="8723a976fd9b2161e7bdc3b188ea08a4a31506a9f9522c0b7a5f26ac2a00b2e6">
 <title>Arhitectură vie (UI + API)</title>
 <style>
   :root {
@@ -242,10 +242,10 @@ details pre {
 <tr><td><a href="../atf-selenium/README.md">atf-selenium</a></td><td>com.ui.engine.selenium</td><td>UiEngineProvider Selenium</td></tr>
 <tr><td><a href="../atf-reporting/README.md">atf-reporting</a></td><td>Adaptoare Extent, ciclu de viață și generatoare agregate</td><td>ReportingBackend și operații ReportLogger</td></tr>
 <tr><td><a href="../atf-governance/README.md">atf-governance</a></td><td>Main: reguli și helpere; test: verificări de guvernanță adnotate</td><td>Constatări despre surse/documentație și indicii de reparare</td></tr>
-<tr><td><a href="../atf-tests/README.md">atf-tests</a></td><td>Main: helpere de framework/produs; test: verificări adnotate</td><td>Componente existente și scenarii explicite de aplicație</td></tr>
+<tr><td><a href="../atf-tests/README.md">atf-tests</a></td><td>Main: helpere ale produsului; test: verificări ale aplicației</td><td>Componente existente și scenarii explicite de aplicație</td></tr>
 </tbody></table></div>
 <p>Șapte module Maven separă contractele comune Core, execuția REST, adaptoarele de browser, raportarea, guvernanța și verificările existente. Bibliotecile de execuție depind de Core. Helperele de verificare se compilează din main; clasele TestNG sunt executate din test. <a href="../atf-atlas/README.md">Atlasul exclusiv documentar</a> este o hartă de revizuire/responsabilități în afara reactorului Maven; nu oferă execuție Java sau furnizori.</p>
-<p>Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Fiecare bibliotecă deține testele sale de componentă și fixture-urile private în src/test/java. Modulul aplicației păstrează testele aplicației și integrarea explicită între furnizori. UIActions și WaitUtils generice aparțin Core; clasele SDK concrete ale browserelor rămân în adaptorul lor. Consumatorul selectează bibliotecile runtime, fără a consuma suportul aplicației ca API de framework.</p>
+<p>Paginile, serviciile, fabricile, pașii și validările de produs aparțin atf-tests/src/main/java; datele și schemele aparțin src/main/resources. Fiecare bibliotecă deține testele sale de componentă și fixture-urile private în src/test/java. Modulul aplicației păstrează testele aplicației și verificările selectorilor produsului; contractele bibliotecilor rămân la proprietari. UIActions și WaitUtils generice aparțin Core; clasele SDK concrete ale browserelor rămân în adaptorul lor. Consumatorul selectează bibliotecile runtime, fără a consuma suportul aplicației ca API de framework.</p>
 </details>
 <details class="chapter" open><summary><h2 id="configuration">2) Configurație centralizată</h2></summary><a id="2-centralized-configuration"></a>
 <a id="loading-and-precedence"></a><h3 id="configuration-precedence">Încărcare și precedență</h3>
@@ -507,7 +507,7 @@ DELETE /public/v2/users/{id}  -&gt; deletion contract</code></pre>
 <p>Folosește selecțiile menținute locale, de browser și agregate descrise în Testare. Delimitează separat rezultatele: contractele native, fixture-urile locale, fixture-urile în browsere reale și scenariile controlate de aplicație răspund unor întrebări diferite. Domeniul curent al mentenanței păstrează inventarul E2E existent și îmbunătățește stabilitatea framework-ului, documentația și guvernanța. <a href="feedback/README.md">Registrul de feedback</a> gestionează deciziile de domeniu și dovezile matricei browser/CDP. Fixture-urile locale nu stabilesc acceptanța aplicației publice.</p>
 </details>
 <details class="chapter"><summary><h2 id="delivery">7) Artefacte de livrare și execuție</h2></summary><a id="7-delivery-artifacts-and-execution"></a>
-<p>Artefactele menținute obligatorii includ POM-urile părinte/module, README-urile modulelor, framework.properties Core, sursele bibliotecilor, resursele/suitele de test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii și descriptorii serviciilor, fără fixture-uri private de verificare. Clasificatorul tests din Core sprijină verificarea modulelor. atf-tests împachetează helperele aplicației și execută verificările păstrate ale aplicației/integrării furnizorilor. Consumul curent înlocuiește coordonata monolitică istorică descrisă în <a href="../README.md#consumer-migration">migrarea consumatorului</a>.</p>
+<p>Artefactele menținute obligatorii includ POM-urile părinte/module, README-urile modulelor, framework.properties Core, sursele bibliotecilor, resursele/suitele de test și perechea ghidului arhitecturii. JAR-urile de execuție conțin clasele proprii și descriptorii serviciilor, fără fixture-uri private de verificare. Clasificatorul tests din Core sprijină verificarea modulelor. atf-tests împachetează helperele produsului și execută verificările păstrate ale aplicației și selectorilor produsului. Consumul curent înlocuiește coordonata monolitică istorică descrisă în <a href="../README.md#consumer-migration">migrarea consumatorului</a>.</p>
 <details>
 <summary>Rulează comenzile pentru 7) Artefacte de livrare și execuție</summary>
 <pre><code class="language-powershell">mvn -B -ntp verify

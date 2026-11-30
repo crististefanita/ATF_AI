@@ -12,6 +12,7 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 | Ce este ATF și de ce bibliotecă am nevoie? | [Prezentarea principală](../README.md) |
 | Cine gestionează un API, furnizor sau o limită de dependență? | [Arhitectură](Architecture.md) |
 | Unde găsesc rețete executabile fără să ascundă strategia? | [Ghidul comenzilor pliate](Testing_Commands.md) |
+| Cum fac fixture-urile, acțiunile și validările testele ușor de citit? | [Proiectarea testelor](Test_Design_Best_Practices.md) |
 | Ce verificări existente demonstrează comportamentul modificat? | [Testare](Testing.md) și [harta de acoperire Atlas](../atf-atlas/Coverage_Map.md) |
 | Unde trebuie să stea modificările, copiile de validare, cache-urile și dovezile? | [Dezvoltare](Development.md) |
 | Cum se revizuiesc codul, testele, README-urile și diagramele? | [Politicile de guvernanță](governance/README.md) |
@@ -30,7 +31,7 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 | Implementarea Selenium | [atf-selenium](../atf-selenium/README.md) |
 | Raportare Extent și ciclu de viață | [atf-reporting](../atf-reporting/README.md) |
 | Guvernanța codului și documentației | [atf-governance](../atf-governance/README.md) |
-| Helpere de framework/produs și verificări adnotate | [atf-tests](../atf-tests/README.md) |
+| Helpere ale produsului și verificări ale aplicației | [atf-tests](../atf-tests/README.md) |
 
 Documentele responsabililor descriu contractele curente. Înregistrările de feedback păstrează
 puncte de control ale sursei, comenzi și dovezi externe; rezultatele istorice își păstrează

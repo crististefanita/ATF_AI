@@ -82,7 +82,7 @@ atât clasele de test Core, cât și fixture-uri; suitele explicite ale propriet
 
 Fiecare modul declară o suită implicită explicită și propria proprietate pentru
 selectarea suitei. Subseturile API și reporting stau la proprietar; selecțiile
-browser rămân în reporting și modulul integrării aplicației. Construirea implicită
+browser aparțin adaptoarelor, raportării și verificărilor selectorilor produsului. Construirea implicită
 din rădăcină rulează o singură dată selecțiile locale și păstrează rezultate pe module.
 
 Profilul aggregate aparține acum modulului reporting. Raportul său Extent acoperă

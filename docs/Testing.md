@@ -119,10 +119,17 @@ declară proprietarul real și separă rezultatele focalizate de validarea compl
 <a id="browser-preparation-and-checks"></a>
 ## Pregătirea browserelor și verificări
 
-[Suita browser](../atf-tests/src/test/resources/suites/framework-browser.xml)
-folosește pagini locale pentru paritatea locatorilor/rețelei, capturi, ferestre și
-raportare. Furnizorii săi de date de paritate verifică Playwright și Selenium;
-`ui.engine` nu reduce acea clasă la un singur furnizor.
+Verificările browser folosesc pagini locale și rulează din modulele responsabile:
+
+| Subiect | Selecție |
+|---|---|
+| Locatori și răspunsuri Selenium | [Suita Selenium](../atf-selenium/src/test/resources/suites/framework-browser.xml) |
+| Locatori și răspunsuri Playwright | [Suita Playwright](../atf-playwright/src/test/resources/suites/framework-browser.xml) |
+| Selectori ai paginilor produsului | [Suita aplicației](../atf-tests/src/test/resources/suites/framework-browser.xml) |
+| Capturi, ferestre și integrarea raportării | [Suita reporting](../atf-reporting/src/test/resources/suites/framework-browser.xml) |
+
+Datele fiecărui furnizor rulează numai în adaptorul său. Selectorii produsului
+verifică ambele adaptoare; suita aplicației păstrează acele două verificări existente.
 
 <a id="playwright-runtime"></a>
 ### Mediul Playwright

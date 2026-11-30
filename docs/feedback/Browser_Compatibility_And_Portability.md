@@ -201,7 +201,7 @@ revizia în rendererul Markdown țintă.
 <a id="t-004-bound-browser-fixture-lifetime-separately-from-network-matching"></a>
 ## T-004: Delimitarea duratei de viață a fixture-ului de browser separat de potrivirea rețelei
 
-- Responsabil: cele două metode de rețea existente în SeleniumPlaywrightLocatorParityContractTest.
+- Responsabil la reperul capturat: cele două metode de rețea din SeleniumPlaywrightLocatorParityContractTest. Proprietarii actuali sunt [Selenium](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) și [Playwright](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java); [M-009](Module_Architecture.md#m-009) păstrează corespondența.
 - Reproducere: modules-f008-browser-final.log înregistrează o expirare între cele 108
   cazuri ale suitei de browser, cu toate cele 12 verificări native trecute. Invocarea a durat
   37.17 secunde și a fost întreruptă în DriverService.stop/ExternalProcess.waitFor

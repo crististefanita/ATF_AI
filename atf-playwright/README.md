@@ -165,9 +165,11 @@ mvn -B -ntp -pl atf-playwright -am "-Dtest=PlaywrightBrowserContractTest" "-Dsur
 </details>
 
 Selecția implicită verifică furnizorul fără pornirea browser-ului.
+
 Clasa browser proprie păstrează verificările existente de locatori și răspunsuri
 reale pentru Playwright. Celălalt adaptor are clasa și selecția sa.
 Urmează [pregătirea browser-ului](../docs/Testing.md#browser-preparation-and-checks).
+
 Verificările de capturi și publicare rămân la Reporting.
 
 | Comportament | Sursă executabilă existentă |

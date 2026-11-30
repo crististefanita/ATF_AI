@@ -183,11 +183,10 @@ mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-selenium -am "-Datf.seleniu
 
 </details>
 
-Clasa existentă de paritate rulează ambele adaptoare; ui.engine nu restrânge
-furnizorii săi de date la un singur motor. Cu descărcări permise, invocarea pregătește
-calea reală Manager și execută contractele locale de locatori/rețea. Păstrează
-dovezile reale de browser, driver, binar selectat și CDP tipizat. Nu stabilește un
-scenariu de aplicație și nu înlocuiește selecția completă de browser.
+Clasa selectată execută numai Selenium. Rulează separat PlaywrightBrowserContractTest
+în atf-playwright; selectorii produsului apar în InvoiceSelectorContractTest, în
+atf-tests. Păstrează browser-ul, driverul, binarul selectat și CDP-ul reale.
+Aceste componente locale nu certifică scenarii de produs.
 
 <a id="complete-browser-selection"></a>
 ### Selecția completă de browser

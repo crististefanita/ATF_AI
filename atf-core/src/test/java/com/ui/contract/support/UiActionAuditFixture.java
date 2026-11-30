@@ -20,7 +20,7 @@ import static org.mockito.Mockito.when;
 
 /** Owns audit bindings for one test invocation; assertions remain in the validation helper. */
 public final class UiActionAuditFixture implements AutoCloseable {
-    private final ReportLogger previousLogger = ReportingManager.tryGetLogger();
+    private ReportLogger previousLogger;
     private final List<String> events = new ArrayList<>();
     private final AtomicReference<String> typedValue = new AtomicReference<>();
     private UIEngine engine;
@@ -29,6 +29,7 @@ public final class UiActionAuditFixture implements AutoCloseable {
 
     public void givenInput(boolean autoWait, RuntimeException failure) {
         if (closed) throw new IllegalStateException("An audit fixture cannot be reused after close");
+        if (!bound) previousLogger = ReportingManager.tryGetLogger();
         bound = true;
         UiEngineThreadLocalTestSupport.setEngineForCurrentThread(null);
         UiInteractionTracker.clear();
