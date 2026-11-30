@@ -20,19 +20,23 @@ public class UserValidationContractTest {
     @AfterMethod(alwaysRun = true)
     public void releaseExpectedFailures() { StepLogger.clear(); }
 
-    @Test public void assignedAndPositiveIdentitiesKeepTheirDifferentBoundaries() {
+    @Test
+    public void assignedAndPositiveIdentitiesKeepTheirDifferentBoundaries() {
         UserResponse assigned = new UserResponse(); assigned.id = 7;
         UserResponse absent = new UserResponse();
         UserResponse zero = new UserResponse(); zero.id = 0;
         verify.identityBoundaries(validation, assigned, absent, zero);
     }
-    @Test public void statusValidationRejectsTheWrongExpectedStatus() {
+    @Test
+    public void statusValidationRejectsTheWrongExpectedStatus() {
         verify.statusBoundaries(validation, response(200, "{}"));
     }
-    @Test public void bodyValidationRejectsUnrelatedEvidence() {
+    @Test
+    public void bodyValidationRejectsUnrelatedEvidence() {
         verify.bodyBoundaries(validation, response(422, JsonUtils.toJson(List.of(Map.of("field", "email")))));
     }
-    @Test public void schemaValidationRejectsAnIncompleteUser() {
+    @Test
+    public void schemaValidationRejectsAnIncompleteUser() {
         Response valid = response(201, JsonUtils.toJson(Map.of("id", 7, "name", "Test User", "email", "test@example.com", "gender", "male", "status", "active")));
         verify.schemaBoundaries(validation, valid, response(201, JsonUtils.toJson(Map.of("id", 7))));
     }

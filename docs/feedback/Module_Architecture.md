@@ -418,16 +418,46 @@ notată 88/100. Nu se pretinde acceptanță publică a produsului, emulator sau 
 <a id="m-010-explicit-application-validation-boundaries"></a>
 ## M-010: limite explicite pentru validarea aplicației
 
-Stare: IN PROGRESS. Responsabil: validarea aplicației, dovezile contractelor și guvernanța.
+Stare: VERIFIED. Responsabil: validarea aplicației, dovezile contractelor și guvernanța.
 Prioritate 88 (impact 90 / expunere 90 / urgență 80).
 Calitate inițială 81 (corectitudine 88 / verificare 86 / claritate 66).
 
 Contractele înregistrării amestecau pregătirea, observațiile, aserțiunile și starea recorderului. Cazurile API includeau direct oracole HTTP/schemă/identitate. Păstrează condițiile și metodele existente, mutând oracolele reutilizabile în helperele main; scenariile UI rămân neschimbate, fără E2E noi sau emulatoare.
 
-- Păstrează cele 18 metode locale și ambele cazuri existente de selectori.
+- Păstrează cele 18 invocări locale și ambele cazuri existente de selectori.
 - Verifică local contraexemple de identitate, HTTP, conținut și schemă, fără cereri GoRest.
 - Restituie delegații temporari înaintea narațiunii rezultatului; păstrează identitatea eșecului și observațiile imuabile.
 - Respinge aserțiunile directe prin indicii clare, controale negative reale și exemple reparate.
 - Revizuiește documentele EN/RO, inventarele, pachetele și rezultatele native înaintea sincronizării.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/validation-layer-20261130`.
+
+Calitate livrată 96 (corectitudine 96 / verificare 95 / claritate 96).
+Ambele reactoare complete trec 768 de cazuri fără eșecuri, erori sau omiteri.
+Cele 22 de invocări ale componentelor aplicației păstrează cele 18 inițiale și
+adaugă patru contraexemple API în memorie. Ambii selectori browser existenți trec.
+Trec și cele 34 de contracte ale framework-ului API; scenariile publice cu scrieri
+API sunt compilate, fără a fi executate în această calificare.
+
+Opt helpere reutilizabile de validare sunt împachetate în main al aplicației.
+Dublurile private ale motorului rămân cu testele adnotate; 230 de clase private
+de verificare rămân în afara JAR-urilor de producție. Toate cele 416 clase din
+cele cinci biblioteci de execuție corespund bazei. Inventarele păstrează toate
+cele 591 de metode inițiale și declară acum 596 de metode și 118 clase executabile.
+
+Raportul Extent real corespunde tuturor celor 22 de rezultate ale componentelor.
+Cele opt contracte ale înregistrării păstrează narațiunea așteptat/observat/verdict
+după restituirea auditului temporar. Metodele numite de validare și observațiile
+imuabile sunt puncte de integrare; schimbarea nu include un adaptor nou de raportare.
+
+Cele 57 de documente pereche și 28 de vederi ale modulelor/4 ale ghidului păstrează
+legături relative, diagrame orizontale, legende alăturate și comenzi colapsate.
+Guvernanța respinge dependențele directe și statice de aserțiuni, verifică exemple
+reparate și separă exemplele literale de codul executabil. Verificările finale
+ale ambelor ediții sunt reluate după consemnarea închiderii.
+
+Refuzurile originale rămân păstrate: primele două reactoare resping pachetul de
+validare API al produsului cu aspect generic. Acesta trece sub domeniul user,
+fără slăbirea regulii pachetelor. O proprietate Maven neîncadrată în ghilimele
+execută zero teste de selectori; invocarea corectată are propria dovadă cu două
+cazuri trecute. Nu se adaugă E2E, nu se folosește emulator și nu se generează Atlas.
