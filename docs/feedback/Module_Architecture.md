@@ -506,6 +506,12 @@ preserving every rule and repair hint.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triage and frozen sources).
 
+### Focused maintenance acceptance
+
+- Keep the extraction in M-012 incremental: technology ownership, readability and edition parity need separate evaluators, unchanged diagnostics and the same invalid/repaired controls. Preserve the existing public facade.
+- Review package cohesion separately from file length, including API client/validation and governance test helpers. Prefer semantic owners; any eight-type convention needs an explicit scope, reviewed exceptions and growth/substitution probes rather than mechanical moves.
+- Move completed review narratives to durable owner guides or Git history after checking references and retention rules. Close the feedback-hygiene boundary when the active register and owner pages retain actionable gaps instead of repeated delivered scores and execution journals.
+
 <a id="m-013"></a>
 ## M-013: maintained audit execution and native evidence contracts
 
