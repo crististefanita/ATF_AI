@@ -527,3 +527,23 @@ corespunzătoare, păstrând toate regulile și mesajele de remediere.
 - Verifică noua structură prin același profil; numărul brut PMD nu este criteriu de acceptare.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triaj și surse fixate).
+
+<a id="m-013"></a>
+<a id="m-013-maintained-audit-execution-and-native-evidence-contracts"></a>
+## M-013: execuție menținută a auditului și contracte pentru dovezile native
+
+Stare: IN PROGRESS. Responsabil: auditul calității și guvernanță.
+Prioritate 87 (impact 88 / expunere 86 / urgență 85).
+Calitate inițială 82 (corectitudine 90 / verificare 80 / claritate 74).
+
+Prima comparație a instrumentelor este reproductibilă prin scripturi locale de
+revizuire. Mută cerințele stabile de execuție și dovezi în modulul de guvernanță.
+Păstrează detectorii generici în instrumente și promovează doar invariante ATF justificate.
+
+- Rulează producători nativi secvențial, pe sursă fixată, cu indicii de remediere.
+- Respinge XML vechi, scop nativ greșit, erori de procesare, teste sărite și schimbări.
+- Verifică executabilul real, sursa și identitățile instrumentelor rezolvate.
+- Păstrează eșecurile originale și separă fixture-urile de rulările reale ale instrumentelor.
+- Revizuiește EN/RO, reia testele native relevante și sincronizează main/main_RO.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/quality-audit-process-20261201`.

@@ -19,6 +19,7 @@ Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_R
 |---|---|---|---:|---:|---|---|
 
 | M-012 | Responsabilități în guvernanța documentației | Guvernanță documentație | 68 | 82 | TODO | [Criterii](Module_Architecture.md#m-012) |
+| M-013 | Execuție menținută și contracte de dovezi | Audit calitate / guvernanță | 87 | 82 | IN PROGRESS | [Criterii](Module_Architecture.md#m-013) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

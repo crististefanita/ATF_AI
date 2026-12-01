@@ -98,7 +98,7 @@ repararea reală.
 [Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
 
 [Politica inventarului](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-fixează toate cele 600 de metode existente și 120 proprietari ai claselor executabile.
+fixează toate cele 617 de metode existente și 121 proprietari ai claselor executabile.
 Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_Commands.md#local-baseline).
 
 <a id="selective-checks"></a>

@@ -53,6 +53,15 @@ reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 </details>
 
 
+<a id="auditable-quality-maintenance"></a>
+## Mentenanță auditabilă a calității
+
+[Punctul de intrare QualityAudit](src/main/java/com/atf/governance/QualityAudit.java),
+bazat pe JDK, coordonează guvernanța nativă și analizoarele dintr-o copie fixată.
+Păstrează rapoartele originale, respinge intrările incomplete și verifică scopul main/test.
+[Ghidul auditului](../docs/Static_Analysis.md#maintained-audit-command) deține comenzile
+colapsate, stările, limitele blocării și structura dovezilor.
+
 <a id="ownership"></a>
 ## Responsabilități
 
@@ -60,7 +69,7 @@ reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 600 de metode menținute din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 617 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și

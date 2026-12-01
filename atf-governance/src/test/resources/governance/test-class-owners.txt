@@ -34,6 +34,7 @@ atf-governance|com.atf.governance.FeedbackGovernanceTest
 atf-governance|com.atf.governance.FrameworkArchitectureGovernanceTest
 atf-governance|com.atf.governance.JavaSourceScannerTest
 atf-governance|com.atf.governance.LivingPrinciplesGovernanceTest
+atf-governance|com.atf.governance.QualityAuditGovernanceTest
 atf-governance|com.atf.governance.StaticAnalysisGovernanceTest
 atf-governance|com.atf.governance.ui.UiCoreConfigOverrideDisciplineTest
 atf-governance|com.atf.governance.ui.UiEngineAdapterActionContractTest

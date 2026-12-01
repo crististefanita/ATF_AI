@@ -144,7 +144,7 @@ Referința este un criteriu structural necesar; revizuiește și sensul aserțiu
 Metodele API lifecycle folosesc GoRest și tipurile produsului; rămân în atf-tests.
 Cele 11 invocări browser existente sunt repartizate 5 Selenium, 4 Playwright și
 2 pentru selectorii produsului. Două metode parametrizate au acum intrări proprii
-în fiecare adaptor; nu sunt scenarii noi. Inventarul are 600 de metode și 120
+în fiecare adaptor; nu sunt scenarii noi. Inventarul are 617 de metode și 121
 proprietari, inclusiv două teste noi de guvernanță și două de viață a fixture-ului.
 
 <a id="java-package-migration"></a>

@@ -67,6 +67,8 @@ dețin acest comportament. Căile relative sunt rezolvate de procesul producăto
 <a id="how-to-read-the-evidence"></a>
 ## Cum se citesc dovezile
 
+Comanda menținută QualityAudit păstrează și source.json, run.json, toolchain.json și rapoartele originale pe fază; COMPLETE permite observații consultative și nu înseamnă zero avertismente.
+
 Rapoartele despre calitatea statică a codului păstrează observațiile analizoarelor
 și deciziile revizuite. Identitățile sursei/configurației și diagnosticele de
 procesare urmează [ghidul analizei statice](../../docs/Static_Analysis.md);

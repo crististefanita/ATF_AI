@@ -93,6 +93,83 @@ Păstrează dovezile selectate în arhiva externă a reviziei, conform
 [ghidului rapoartelor](../artifacts/reports/README.md). Rezultatele generate ale
 modulelor stau în target. Configurația portabilă folosește locații relative la proiect.
 
+<a id="maintained-audit-command"></a>
+## Comanda menținută pentru audit
+
+Folosește [punctul de intrare QualityAudit](../atf-governance/src/main/java/com/atf/governance/QualityAudit.java),
+bazat pe JDK, dintr-o copie izolată și curată. Comanda rulează metodele fixate de
+guvernanță, apoi SpotBugs, PMD/CPD și Checkstyle, secvențial. Verify păstrează suita
+de guvernanță; selectarea profilului quality-audit singur nu execută analizoarele.
+
+| Responsabilitate | Proprietar menținut | Decizie |
+|---|---|---|
+| Tipare generale de cod | Configurațiile analizoarelor | Folosește regula instrumentului |
+| Defect confirmat | Contractul existent al componentei | Repară și păstrează un oracol independent |
+| Cerință specifică ATF | Guvernanță cu intrări invalide/reparate | Protejează invarianta stabilă |
+| Lucrare acceptată | Feedback cu responsabil | Închide pe baza dovezilor observate |
+
+Comanda fixează sursele urmărite și verifică identitatea Git și hash-urile după
+fiecare producător. Păstrează XML-ul nativ anterior în preexisting înaintea
+producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică și
+identitatea claselor de pornire față de compilarea copiei după fiecare fază.
+
+| Rezultat nativ | Starea auditului | Ieșire |
+|---|---|---:|
+| Producători compleți și teste selectate trecute; pot rămâne observații | COMPLETE | 0 |
+| Eșec real sau test selectat sărit | GOVERNANCE_FAILED | 1 |
+| Raport absent/invalid, eroare de procesare, sursă sau executabil schimbat | INCOMPLETE | 2 |
+
+Înregistrările RUNNING descriu lucru neîncheiat și nu califică execuția.
+Inventarele Checkstyle și CPD trebuie să corespundă surselor fixate main/test;
+SpotBugs trebuie să includă ambele ieșiri compilate. PMD nu enumeră fișierele fără
+constatări; scopul său se bazează pe configurația validată și producătorul încheiat.
+
+<details>
+<summary>Compilează și rulează auditul menținut</summary>
+
+Cerințe: mediul JDK/Maven menținut, Git și MAVEN_HOME sau opțiunea explicită
+--maven-home. Alege un director nou de dovezi în afara copiei surselor.
+Opțiunea --maven-repo selectează un cache extern comun; implicit se folosește
+depozitul local din directorul utilizatorului. Argumentele Maven arbitrare sunt respinse.
+
+```powershell
+mvn -B -ntp "-DskipTests" -pl atf-governance -am package
+java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
+```
+
+Rulează compilarea inițială și comanda din aceeași copie fixată. Fiecare producător
+are o limită de timp. Blocarea pe copie serializează auditurile cooperante;
+comenzile Maven obișnuite trebuie rulate separat sau în altă copie.
+Comanda nu creează automat o copie ASCII după eșecul unei lansări Unicode.
+
+</details>
+
+<details>
+<summary>Structura și interpretarea dovezilor</summary>
+
+```text
+quality-audit-001/
+  source.json             # Commit, hashes and source scope
+  source/                 # Exact tracked input bytes
+  run.json                # Phase statuses and native observations
+  toolchain.json          # Resolved analyzer/plugin JAR hashes
+  governance/native/      # Original selected Surefire XML
+  spotbugs/native/        # Original per-module XML
+  pmd/native/             # Original PMD and CPD XML
+  checkstyle/native/      # Original per-module XML
+  <phase>/maven.log       # Actual Maven/JDK and producer output
+  <phase>/invocation.json # Arguments and bootstrap identity
+  <phase>/readers/        # Available original Maven HTML/assets
+  <phase>/preexisting/    # Earlier outputs; never current proof
+```
+
+Arhiva de surse și rapoartele native copiate păstrează octeții originali.
+Observațiile statice rămân separate de cazurile executate. Hash-urile acoperă
+artefactele analizor/plugin revizuite, fără toate dependențele tranzitive. HTML-ul
+nativ păstrează stilul propriu, separat de rapoartele Extent ale testelor.
+
+</details>
+
 <a id="run-analysis"></a>
 <details>
 <summary>Rulează separat instrumentele din rădăcina reactorului izolat</summary>

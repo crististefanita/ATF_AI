@@ -22,7 +22,12 @@ public class StaticAnalysisGovernanceTest {
                     original.replace("<includeTests>true</includeTests>", "<includeTests>false</includeTests>"),
                     original.replace("<version>4.10.5.0</version>", "<version>LATEST</version>"),
                     original.replace("<effort>Max</effort>", "<effort>Max</effort><excludeFilterFile>everything.xml</excludeFilterFile>"),
-                    original.replace("<skipPmdError>false</skipPmdError>", "<skipPmdError>true</skipPmdError>"))) {
+                    original.replace("<skipPmdError>false</skipPmdError>", "<skipPmdError>true</skipPmdError>"),
+                    original.replace("<version>14.5.0</version>", "<version>LATEST</version>"),
+                    original.replace("<groupId>com.github.spotbugs</groupId>", "<groupId>unexpected.owner</groupId>"),
+                    original.replace("<effort>Max</effort>", "<effort>Max</effort><onlyAnalyze>one.Type</onlyAnalyze>"),
+                    original.replace("<skipEmptyReport>false</skipEmptyReport>", "<skipEmptyReport>true</skipEmptyReport>"),
+                    original.replace("${maven.multiModuleProjectDirectory}/config/quality/pmd.xml", "another-ruleset.xml"))) {
                 fixture.write("pom.xml", broken);
                 java.util.List<String> findings = StaticAnalysisRules.validate(fixture.root);
                 Assert.assertFalse(findings.isEmpty());
