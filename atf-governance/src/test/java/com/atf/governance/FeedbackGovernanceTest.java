@@ -27,6 +27,35 @@ import static com.atf.governance.DocumentationGovernanceFixtures.hash;
  */
 public class FeedbackGovernanceTest {
     @Test
+    public void activeFeedbackRejectsCompletedNarrativesAndAcceptsAnActionableRepair() throws Exception {
+        try (GovernanceFiles.Fixture fixture = documentation()) {
+            String path = "docs/feedback/README.md";
+            String original = Files.readString(fixture.root.resolve(path));
+            for (String narrative : List.of("Latest closure: delivered review and scores.", "Verified reviews: completed work.",
+                    "Ultima închidere: revizie încheiată.", "Calitate livrată: evaluare încheiată.")) {
+                fixture.write(path, original.replace("## Active TODOs", "## Active TODOs\n\n" + narrative));
+                List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
+                assertFinding(failures, "DOC-FEEDBACK-HYGIENE");
+                Assert.assertTrue(GovernanceFiles.problems(failures).contains("Repair hint:"));
+            }
+            fixture.write(path, original);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        }
+    }
+
+    @Test
+    public void moduleFeedbackPromotesStableRulesAndPreservesCompatibilityRoutes() throws Exception {
+        try (GovernanceFiles.Fixture fixture = documentation()) {
+            String path = "docs/feedback/Module_Architecture.md";
+            fixture.write(path, "# Module feedback\n\n<a id=\"m-012\"></a>\n## Completed review\n\nStatus: VERIFIED. Owner: documentation governance.\n");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-HYGIENE");
+            fixture.write(path, "# Module feedback\n\n<a id=\"m-012\"></a>\n## Retained owner\n\n[Stable policy](../governance/Code_And_Documentation_Policy.md) owns the contract.\n");
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            Assert.assertTrue(MarkdownDocumentationRules.anchors(Files.readAllLines(fixture.root.resolve(path))).contains("m-012"));
+        }
+    }
+
+    @Test
     public void feedbackRequiresUniqueIdsActionableOwnersAndHonestClosureStates() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "docs/feedback/README.md", "\n| G-001 | Contract improved | TODO |\n");

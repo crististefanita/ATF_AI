@@ -27,13 +27,13 @@ import javax.swing.text.html.parser.ParserDelegator;
 
 /** Narrow, executable documentation contracts, without J0 workspace or style catalogs. */
 final class MarkdownDocumentationRules {
-    private static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
-    private static final Pattern LINK = Pattern.compile("\\[[^]\\r\\n]+]\\((<[^>]+>|(?:[^()\\r\\n]|\\([^()\\r\\n]*\\))+)\\)");
-    private static final Pattern REFERENCE_DEFINITION = Pattern.compile("^ {0,3}\\[([^]\\r\\n]+)]:\\s*(?:<([^>]+)>|(\\S+))(?:\\s+.*)?$");
+    static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
+    static final Pattern LINK = Pattern.compile("\\[[^]\\r\\n]+]\\((<[^>]+>|(?:[^()\\r\\n]|\\([^()\\r\\n]*\\))+)\\)");
+    static final Pattern REFERENCE_DEFINITION = Pattern.compile("^ {0,3}\\[([^]\\r\\n]+)]:\\s*(?:<([^>]+)>|(\\S+))(?:\\s+.*)?$");
     private static final Pattern REFERENCE = Pattern.compile("!?\\[([^]\\r\\n]+)](?:\\[([^]\\r\\n]*)])?");
-    private static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
+    static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
     private static final Pattern EDITORIAL_ARTIFACT = Pattern.compile("@@CODE_\\d+@@|ZXQ\\d+ZQ|\\u2581");
-    private static final Pattern TABLE_NUMBER = Pattern.compile("(?<![\\p{L}\\p{N}_])\\d+(?:[.,/-]\\d+)*(?:%)?");
+    static final Pattern TABLE_NUMBER = Pattern.compile("(?<![\\p{L}\\p{N}_])\\d+(?:[.,/-]\\d+)*(?:%)?");
     private static final Pattern EXPLICIT_ANCHOR = Pattern.compile("<(?:a|h[1-6])\\b[^>]*(?:id|name)=[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE);
     // A deterministic guard for known Romanian remnants, not a general language detector.
     private static final Pattern ROMANIAN_PROSE = Pattern.compile(
@@ -48,10 +48,10 @@ final class MarkdownDocumentationRules {
     private static final Pattern DIAGRAM_TYPE = Pattern.compile(
             "^(?:flowchart\\b|graph\\b|sequenceDiagram\\b|classDiagram\\b|stateDiagram(?:-v2)?\\b|"
                     + "erDiagram\\b|gantt\\b|journey\\b|mindmap\\b|timeline\\b|quadrantChart\\b|pie\\b).*");
-    private static final String LIVING = "docs/Living_Architecture_UI_API_doc_v1_0";
+    static final String LIVING = "docs/Living_Architecture_UI_API_doc_v1_0";
     private static final List<String> EXAMPLE_READMES = List.of("atf-playwright/README.md", "atf-selenium/README.md");
     private static final Pattern FEEDBACK_ID = Pattern.compile("[A-Z]+-\\d{3}");
-    private static final String EDITION = "docs/governance/readme-edition.properties";
+    static final String EDITION = "docs/governance/readme-edition.properties";
     private static final List<String> ARTIFACT_GUIDES = List.of(
             "artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md");
 
@@ -168,7 +168,7 @@ final class MarkdownDocumentationRules {
         return violations;
     }
 
-    private static List<String> visibleRootReadme(Path root, Path file, List<String> findings) throws Exception {
+    static List<String> visibleRootReadme(Path root, Path file, List<String> findings) throws Exception {
         return withoutFences(List.of(maskRootComments(Files.readString(file)).split("\\R", -1)),
                 root, file, findings, new HashSet<>());
     }
@@ -220,264 +220,11 @@ final class MarkdownDocumentationRules {
     }
 
     static List<String> validateTechnologyStack(Path root) throws Exception {
-        List<String> findings = new ArrayList<>();
-        Path file = root.resolve("README.md");
-        if (!Files.isRegularFile(file)) return List.of("README.md:1 DOC-TECHNOLOGY-STACK missing root guide");
-        List<String> lines = visibleRootReadme(root, file, findings);
-        List<Integer> anchors = new ArrayList<>();
-        for (int index = 0; index < lines.size(); index++) {
-            if (lines.get(index).strip().equals("<a id=\"technology-stack\"></a>")) anchors.add(index);
-        }
-        if (anchors.size() != 1) {
-            findings.add("README.md:1 DOC-TECHNOLOGY-STACK retain exactly one real technology-stack disclosure");
-            return findings;
-        }
-        int anchor = anchors.get(0), opening = anchor + 1;
-        while (opening < lines.size() && lines.get(opening).isBlank()) opening++;
-        int closing = opening + 1;
-        while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
-        String location = "README.md:" + (anchor + 1) + " DOC-TECHNOLOGY-STACK ";
-        RootOverview overview = rootOverview(lines);
-        boolean romanian = readmeEdition(root, findings).equals("ro");
-        List<String> sections = lines.subList(0, anchor).stream().map(String::strip)
-                .filter(line -> line.startsWith("## ")).collect(Collectors.toList());
-        boolean inOrientation = sections.equals(List.of(romanian ? "## Pe scurt" : "## At a glance"));
-        int enclosingDisclosures = 0;
-        for (String line : lines.subList(0, anchor)) {
-            Matcher tags = Pattern.compile("</?details\\b[^>]*>", Pattern.CASE_INSENSITIVE).matcher(line);
-            while (tags.find()) enclosingDisclosures += tags.group().startsWith("</") ? -1 : 1;
-        }
-        if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>")
-                || closing >= lines.size() || !inOrientation || enclosingDisclosures != 0
-                || !overview.orientation || !overview.moduleMap || !overview.technologySection
-                || lines.subList(opening, Math.min(closing, lines.size())).stream().anyMatch(line -> line.strip().startsWith("## "))) {
-            findings.add(location + "place the closed technology disclosure inside the first orientation section");
-            return findings;
-        }
-        String summary = romanian ? "<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>"
-                : "<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>";
-        if (!lines.subList(opening + 1, closing).stream().filter(line -> !line.isBlank()).findFirst().orElse("").strip().equals(summary)
-                || lines.subList(opening + 1, closing).stream().filter(line -> line.contains("<summary")).count() != 1)
-            findings.add(location + "use one bold localized summary naming runtime, reporting and verification");
-        String[][] technologies = {
-                {"Java + Maven", "pom.xml", "", ""},
-                {"TestNG", "atf-core/README.md", "", ""},
-                {"REST Assured", "atf-api/README.md", "", ""},
-                {"Playwright", "atf-playwright/README.md", "", ""},
-                {"Selenium WebDriver", "atf-selenium/README.md", "", ""},
-                {"ExtentReports", "atf-reporting/README.md", "", "optional"},
-                {"Mockito", "docs/Module_Test_Ownership.md", "", "test"},
-                {"ArchUnit", "atf-governance/README.md", "", "test"},
-                {"SpotBugs + PMD/CPD + Checkstyle", "docs/Static_Analysis.md", "", "discovery"},
-                {"Gson", "atf-api/README.md", "atf-selenium/README.md", ""},
-                {"SnakeYAML Engine", "atf-core/src/main/java/com/support/README.md", "", ""},
-                {"Lombok", "pom.xml", "", "provided"},
-                {"SLF4J", "atf-core/README.md", "", ""},
-                {"Markdown + Mermaid", "docs/README.md", "", ""},
-                {"Node.js", "atf-governance/tools/readme-rendering.mjs", "tools/verify-atlas.mjs", "maintenance"}
-        };
-        java.util.Map<String, List<String>> rows = new java.util.LinkedHashMap<>();
-        int headers = 0;
-        for (int index = opening + 1; index < closing; index++) {
-            String line = lines.get(index);
-            if (line.strip().startsWith("<details")) findings.add(location + "keep the technology disclosure unnested");
-            if (!isTableRow(line) || isTableSeparator(line)) continue;
-            List<String> cells = tableCells(line).stream().map(String::strip).collect(Collectors.toList());
-            if (cells.size() != 3 || cells.stream().anyMatch(String::isBlank)) {
-                findings.add("README.md:" + (index + 1) + " DOC-TECHNOLOGY-STACK use three nonempty technology, role and owner/scope cells");
-                continue;
-            }
-            if (Set.of("Technology", "Tehnologie").contains(cells.get(0))) {
-                headers++;
-                if (index + 1 >= closing || !isTableSeparator(lines.get(index + 1))
-                        || tableCells(lines.get(index + 1)).size() != 3)
-                    findings.add(location + "retain the three-column Markdown table separator");
-                continue;
-            }
-            if (rows.putIfAbsent(cells.get(0), cells) != null) findings.add(location + "duplicate technology " + cells.get(0));
-        }
-        if (headers != 1) findings.add(location + "retain one three-column technology table header");
-        Set<String> expected = Arrays.stream(technologies).map(row -> row[0]).collect(Collectors.toSet());
-        for (String name : rows.keySet()) if (!expected.contains(name)) findings.add(location + "review unowned technology " + name);
-        for (String[] technology : technologies) {
-            List<String> row = rows.get(technology[0]);
-            if (row == null) { findings.add(location + "missing technology " + technology[0]); continue; }
-            if (!row.get(2).contains("](" + technology[1] + ")")
-                    || !technology[2].isEmpty() && !row.get(2).contains("](" + technology[2] + ")"))
-                findings.add(location + technology[0] + " needs its actual owner route " + technology[1]);
-            if (technology[3].equals("optional")) {
-                if (!row.get(2).matches(".* · (?:optional|opțional)")) findings.add(location + "ExtentReports must retain its optional backend scope");
-            } else if (technology[3].equals("maintenance")) {
-                if (!row.get(2).matches(".* · (?:maintenance|mentenanță)"))
-                    findings.add(location + "Node.js must retain its standalone maintenance scope");
-            } else if (technology[3].equals("discovery")) {
-                if (!row.get(2).matches(".* · (?:build|compilare)"))
-                    findings.add(location + "static analysis must retain its explicit build-tool discovery scope");
-            } else if (!technology[3].isEmpty() && !row.get(2).endsWith('`' + technology[3] + '`')) {
-                findings.add(location + technology[0] + " must retain scope " + technology[3]);
-            }
-        }
-        String[][] declarations = {
-                {"atf-core", "org.testng", "testng", "compile"},
-                {"atf-api", "io.rest-assured", "rest-assured", "compile"},
-                {"atf-api", "io.rest-assured", "json-schema-validator", "compile"},
-                {"atf-playwright", "com.microsoft.playwright", "playwright", "compile"},
-                {"atf-selenium", "org.seleniumhq.selenium", "selenium-java", "compile"},
-                {"atf-reporting", "com.aventstack", "extentreports", "compile"},
-                {"atf-api", "com.google.code.gson", "gson", "compile"},
-                {"atf-selenium", "com.google.code.gson", "gson", "compile"},
-                {"atf-core", "org.snakeyaml", "snakeyaml-engine", "compile"},
-                {"atf-core", "org.slf4j", "slf4j-api", "compile"},
-                {"atf-core", "org.slf4j", "slf4j-simple", "runtime"},
-                {"atf-core", "org.mockito", "mockito-core", "test"},
-                {"atf-governance", "com.tngtech.archunit", "archunit", "test"},
-                {"atf-core", "org.projectlombok", "lombok", "provided"}
-        };
-        java.util.Map<String, String> active = new java.util.LinkedHashMap<>();
-        for (String module : GovernanceFiles.MODULES) {
-            Path pom = root.resolve(module + "/pom.xml");
-            if (!Files.isRegularFile(pom)) { findings.add(location + "missing declaration owner " + module + "/pom.xml"); continue; }
-            for (org.w3c.dom.Element dependency : GovernanceFiles.children(
-                    GovernanceFiles.child(GovernanceFiles.pom(pom), "dependencies"), "dependency")) {
-                String group = GovernanceFiles.text(dependency, "groupId", "");
-                String artifact = GovernanceFiles.text(dependency, "artifactId", "");
-                String scope = GovernanceFiles.text(dependency, "scope", "compile");
-                active.put(module + ':' + group + ':' + artifact, scope);
-                if ((group.equals("org.mockito") && artifact.equals("mockito-core") && !scope.equals("test"))
-                        || (group.equals("org.projectlombok") && artifact.equals("lombok") && !scope.equals("provided")))
-                    findings.add(location + module + "/pom.xml contradicts the documented " + artifact + " scope: " + scope);
-            }
-        }
-        for (String[] declaration : declarations) {
-            String key = declaration[0] + ':' + declaration[1] + ':' + declaration[2];
-            if (!declaration[3].equals(active.get(key))) findings.add(location + "expected active " + key + " with scope " + declaration[3]
-                    + "; observed " + active.getOrDefault(key, "absent; managed or inactive declarations do not qualify"));
-        }
-        org.w3c.dom.Element qualityProfile = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.pom(root.resolve("pom.xml")), "profiles"), "profile")
-                .stream().filter(profile -> "quality-audit".equals(GovernanceFiles.text(profile, "id", ""))).findFirst().orElse(null);
-        List<String> toolFindings = new ArrayList<>();
-        StaticAnalysisRules.validatePlugins(qualityProfile, toolFindings);
-        for (String finding : toolFindings) findings.add(location + "optional analyzer declaration: " + finding);
-        return findings;
+        return DocumentationTechnologyRules.validateTechnologyStack(root);
     }
 
     static List<String> validateModuleTechnologies(Path root) throws Exception {
-        List<String> findings = new ArrayList<>();
-        Map<String, String> labels = Map.ofEntries(
-                Map.entry("com.ai:atf-core", "Core"), Map.entry("com.ai:atf-api", "API"),
-                Map.entry("com.ai:atf-playwright", "Playwright adapter"),
-                Map.entry("com.ai:atf-selenium", "Selenium adapter"),
-                Map.entry("com.ai:atf-reporting", "Reporting backend"),
-                Map.entry("org.testng:testng", "TestNG"), Map.entry("org.snakeyaml:snakeyaml-engine", "SnakeYAML Engine"),
-                Map.entry("org.projectlombok:lombok", "Lombok"), Map.entry("org.slf4j:slf4j-api", "SLF4J API"),
-                Map.entry("org.slf4j:slf4j-simple", "SLF4J Simple"),
-                Map.entry("org.apache.commons:commons-lang3", "Apache Commons Lang"),
-                Map.entry("org.mockito:mockito-core", "Mockito"), Map.entry("io.rest-assured:rest-assured", "REST Assured"),
-                Map.entry("com.tngtech.archunit:archunit", "ArchUnit"),
-                Map.entry("io.rest-assured:json-schema-validator", "JSON Schema validator"),
-                Map.entry("com.google.code.gson:gson", "Gson"), Map.entry("com.microsoft.playwright:playwright", "Playwright"),
-                Map.entry("org.seleniumhq.selenium:selenium-java", "Selenium Java"),
-                Map.entry("com.aventstack:extentreports", "ExtentReports"));
-        for (String module : GovernanceFiles.MODULES) {
-            Path file = root.resolve(module + "/README.md"), pom = root.resolve(module + "/pom.xml");
-            String location = module + "/README.md:1 DOC-MODULE-TECHNOLOGY ";
-            if (!Files.isRegularFile(file) || !Files.isRegularFile(pom)) {
-                findings.add(location + "retain the module guide and its direct declaration owner");
-                continue;
-            }
-            Map<String, String> expected = new LinkedHashMap<>();
-            for (org.w3c.dom.Element dependency : GovernanceFiles.children(
-                    GovernanceFiles.child(GovernanceFiles.pom(pom), "dependencies"), "dependency")) {
-                String key = GovernanceFiles.text(dependency, "groupId", "") + ':'
-                        + GovernanceFiles.text(dependency, "artifactId", "");
-                String classifier = GovernanceFiles.text(dependency, "classifier", "");
-                String type = GovernanceFiles.text(dependency, "type", "jar");
-                String label = labels.get(key);
-                if (key.equals("com.ai:atf-core") && classifier.equals("tests") && type.equals("test-jar")) {
-                    label = "Core fixtures";
-                } else if (!classifier.isEmpty() || !type.equals("jar")) {
-                    label = null;
-                }
-                if (label == null) {
-                    findings.add(location + "review the technology catalogue for active declaration " + key
-                            + " classifier=" + classifier + " type=" + type);
-                } else if (expected.putIfAbsent(label, GovernanceFiles.text(dependency, "scope", "compile")) != null) {
-                    findings.add(location + "duplicate active declaration for " + label);
-                }
-            }
-            String raw = Files.readString(file);
-            Matcher comments = Pattern.compile("(?s)<!--.*?(?:-->|\\z)").matcher(raw);
-            StringBuffer masked = new StringBuffer();
-            while (comments.find()) comments.appendReplacement(masked,
-                    Matcher.quoteReplacement(comments.group().replaceAll("[^\\r\\n]", " ")));
-            comments.appendTail(masked);
-            List<String> lines = withoutFences(List.of(masked.toString().split("\\R", -1)), root, file,
-                    new ArrayList<>(), new HashSet<>());
-            List<Integer> anchors = new ArrayList<>();
-            for (int index = 0; index < lines.size(); index++) {
-                if (lines.get(index).strip().equals("<a id=\"module-technologies\"></a>")) anchors.add(index);
-            }
-            if (anchors.size() != 1) {
-                findings.add(location + "retain exactly one real module-technologies disclosure");
-                continue;
-            }
-            int anchor = anchors.get(0), opening = anchor + 1, closing = opening + 1;
-            while (opening < lines.size() && lines.get(opening).isBlank()) opening++;
-            closing = opening + 1;
-            while (closing < lines.size() && !lines.get(closing).strip().equals("</details>")) closing++;
-            long headings = lines.subList(0, anchor).stream().filter(line -> line.startsWith("## ")).count();
-            if (opening >= lines.size() || !lines.get(opening).strip().equals("<details>") || closing >= lines.size()
-                    || headings != 1 || !lines.subList(0, anchor).stream()
-                    .anyMatch(line -> !line.isBlank() && !line.startsWith("#") && !line.startsWith("<"))) {
-                findings.add(location + "place one closed technology disclosure after the module overview and before detailed sections");
-                continue;
-            }
-            Map<String, String> observed = new LinkedHashMap<>();
-            int headers = 0;
-            boolean owner = false;
-            for (int index = opening + 1; index < closing; index++) {
-                String line = lines.get(index).strip();
-                owner |= line.contains("](pom.xml)");
-                if (line.startsWith("<details")) findings.add(location + "keep the technology disclosure unnested");
-                if (!isTableRow(line) || isTableSeparator(line)) continue;
-                List<String> cells = tableCells(line).stream().map(String::strip).collect(Collectors.toList());
-                if (cells.size() != 3 || cells.stream().anyMatch(String::isBlank)) {
-                    findings.add(location + "use three nonempty technology, role and Maven scope cells");
-                    continue;
-                }
-                String label = cells.get(0).replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1");
-                if (Set.of("Technology", "Tehnologie").contains(label)) {
-                    headers++;
-                    if (index + 1 >= closing || !isTableSeparator(lines.get(index + 1))
-                            || tableCells(lines.get(index + 1)).size() != 3)
-                        findings.add(location + "retain the three-column Markdown table separator");
-                    continue;
-                }
-                if (!cells.get(2).matches("`(?:compile|runtime|provided|test)`"))
-                    findings.add(location + label + " needs one explicit Maven scope");
-                if (observed.putIfAbsent(label, cells.get(2).replace("`", "")) != null)
-                    findings.add(location + "duplicate technology " + label);
-                if (Set.of("Core", "API", "Playwright adapter", "Selenium adapter", "Reporting backend").contains(label)) {
-                    String artifact = labels.entrySet().stream().filter(entry -> entry.getValue().equals(label))
-                            .map(Map.Entry::getKey).findFirst().orElseThrow().substring("com.ai:".length());
-                    if (!cells.get(0).contains("](../" + artifact + "/README.md)"))
-                        findings.add(location + label + " needs its actual module owner route");
-                } else if (label.equals("Core fixtures")
-                        && !cells.get(0).contains("](../docs/Module_Test_Ownership.md)")) {
-                    findings.add(location + "Core fixtures need the private verification owner route");
-                }
-            }
-            if (headers != 1 || !owner) findings.add(location + "retain one table header and the owning pom.xml route");
-            for (Map.Entry<String, String> dependency : expected.entrySet()) {
-                if (!dependency.getValue().equals(observed.get(dependency.getKey())))
-                    findings.add(location + dependency.getKey() + " expects active direct scope " + dependency.getValue()
-                            + "; observed " + observed.getOrDefault(dependency.getKey(), "absent"));
-            }
-            for (String technology : observed.keySet()) {
-                if (!expected.containsKey(technology)) findings.add(location + "unowned or transitive-only technology " + technology);
-            }
-        }
-        return findings;
+        return DocumentationTechnologyRules.validateModuleTechnologies(root);
     }
 
     static List<String> validateApiSettings(Path root, List<String> lines) throws Exception {
@@ -557,7 +304,7 @@ final class MarkdownDocumentationRules {
     }
 
     /** Projects visible orientation once for the root-map and technology guards. */
-    private static RootOverview rootOverview(List<String> lines) {
+    static RootOverview rootOverview(List<String> lines) {
         List<String> expected = GovernanceFiles.MODULES.stream()
                 .map(module -> "[" + module + "](" + module + "/README.md)").collect(Collectors.toList());
         int technology = lines.size();
@@ -594,10 +341,10 @@ final class MarkdownDocumentationRules {
         return new RootOverview(firstSection.equals("## At a glance"), moduleMap && maps == 1, technologySection);
     }
 
-    private static final class RootOverview {
-        private final boolean orientation;
-        private final boolean moduleMap;
-        private final boolean technologySection;
+    static final class RootOverview {
+        final boolean orientation;
+        final boolean moduleMap;
+        final boolean technologySection;
         private RootOverview(boolean orientation, boolean moduleMap, boolean technologySection) {
             this.orientation = orientation;
             this.moduleMap = moduleMap;
@@ -705,7 +452,7 @@ final class MarkdownDocumentationRules {
                 .strip().replace(' ', '-');
     }
 
-    private static String canonicalModuleHeader(String value) {
+    static String canonicalModuleHeader(String value) {
         String header = value.strip();
         if (header.equalsIgnoreCase("Modul")) return "Module";
         if (header.equalsIgnoreCase("Responsabilitate")) return "Responsibility";
@@ -740,17 +487,17 @@ final class MarkdownDocumentationRules {
         }
     }
 
-    private static boolean isTableRow(String line) {
+    static boolean isTableRow(String line) {
         return line.strip().startsWith("|") && tableCells(line).size() >= 2;
     }
 
-    private static boolean isTableSeparator(String line) {
+    static boolean isTableSeparator(String line) {
         if (!line.strip().startsWith("|")) return false;
         List<String> cells = tableCells(line);
         return cells.size() >= 2 && cells.stream().allMatch(cell -> cell.strip().matches(":?-{3,}:?"));
     }
 
-    private static List<String> tableCells(String line) {
+    static List<String> tableCells(String line) {
         List<String> cells = new ArrayList<>();
         StringBuilder cell = new StringBuilder();
         int codeDelimiter = 0;
@@ -829,141 +576,9 @@ final class MarkdownDocumentationRules {
         if (titles != 1) violations.add(GovernanceFiles.relative(root, file) + ":1 DOC-TITLE expected one H1, found " + titles);
     }
 
-    /** Compare materialized editions without Git, browser execution or runtime changes. */
+    /** Compare materialized editions through the owning structural evaluator. */
     static List<String> validateReadmeParity(Path englishRoot, Path romanianRoot) throws Exception {
-        List<String> violations = new ArrayList<>();
-        if (!readmeEdition(englishRoot, violations).equals("en") || !readmeEdition(romanianRoot, violations).equals("ro")) {
-            violations.add("DOC-EDITION-PAIR expected English source and Romanian destination");
-        }
-        Map<String, Path> english = new java.util.TreeMap<>();
-        Map<String, Path> romanian = new java.util.TreeMap<>();
-        for (Path file : GovernanceFiles.files(englishRoot, "")) english.put(GovernanceFiles.relative(englishRoot, file), file);
-        for (Path file : GovernanceFiles.files(romanianRoot, "")) romanian.put(GovernanceFiles.relative(romanianRoot, file), file);
-        Set<String> inventory = new java.util.TreeSet<>(english.keySet());
-        inventory.addAll(romanian.keySet());
-        for (String relative : inventory) {
-            if (!english.containsKey(relative) || !romanian.containsKey(relative)) {
-                violations.add(relative + ": DOC-EDITION-INVENTORY both editions need the same project paths");
-                continue;
-            }
-            if (relative.equals(EDITION)) continue;
-            Path en = english.get(relative), ro = romanian.get(relative);
-            if (relative.endsWith(".md")) {
-                List<String> enLines = Files.readAllLines(en), roLines = Files.readAllLines(ro);
-                List<String> enContract = readmeContract(enLines), roContract = readmeContract(roLines);
-                if (!enContract.equals(roContract)) {
-                    int mismatch = 0;
-                    while (mismatch < Math.min(enContract.size(), roContract.size())
-                            && enContract.get(mismatch).equals(roContract.get(mismatch))) mismatch++;
-                    violations.add(relative + ": DOC-EDITION-PARITY preserve structure, commands, links and diagram topology; contract item="
-                            + (mismatch + 1) + "; EN=" + contractItem(enContract, mismatch) + "; RO=" + contractItem(roContract, mismatch));
-                }
-                List<String> enFacts = readmeProtectedFacts(enLines), roFacts = readmeProtectedFacts(roLines);
-                if (!enFacts.equals(roFacts)) {
-                    int mismatch = 0;
-                    while (mismatch < Math.min(enFacts.size(), roFacts.size())
-                            && enFacts.get(mismatch).equals(roFacts.get(mismatch))) mismatch++;
-                    violations.add(relative + ": DOC-EDITION-FACTS preserve inline code and numeric table facts; first differing protected item="
-                            + (mismatch + 1) + "; English items=" + enFacts.size() + "; Romanian items=" + roFacts.size());
-                }
-                Set<String> missingAnchors = new java.util.TreeSet<>(anchors(enLines));
-                missingAnchors.removeAll(anchors(roLines));
-                if (!missingAnchors.isEmpty()) {
-                    violations.add(relative + ": DOC-EDITION-ANCHOR retain English heading anchors as compatibility aliases; missing=" + missingAnchors);
-                }
-            } else if (relative.equals(LIVING + ".html")) {
-                violations.addAll(DocumentationTranslationRules.validateHtmlParity(en, ro));
-            } else {
-                byte[] enBytes = Files.readAllBytes(en), roBytes = Files.readAllBytes(ro);
-                if (!java.util.Arrays.equals(enBytes, roBytes)) {
-                    boolean text = relative.matches(".*\\.(?:java|xml|properties|md|html|json|ya?ml|txt|css|js|mjs|cjs|svg)$")
-                            || Set.of(".gitignore", ".gitattributes").contains(relative)
-                            || relative.contains("/META-INF/services/");
-                    if (!text || !Files.readString(en).replace("\r\n", "\n")
-                            .equals(Files.readString(ro).replace("\r\n", "\n"))) {
-                        violations.add(relative + ": DOC-EDITION-CONTENT only maintained documentation translations and the edition setting may differ");
-                    }
-                }
-            }
-        }
-        return violations;
-    }
-
-    private static String contractItem(List<String> contract, int index) {
-        if (index >= contract.size()) return "<end>";
-        String item = contract.get(index);
-        return '"' + item.substring(0, Math.min(item.length(), 160)) + '"';
-    }
-
-    private static List<String> readmeContract(List<String> lines) {
-        List<String> result = new ArrayList<>();
-        String fence = null, language = "";
-        boolean paragraph = false;
-        for (String line : lines) {
-            Matcher candidate = FENCE.matcher(line);
-            if (candidate.matches() && (fence == null || (candidate.group(1).charAt(0) == fence.charAt(0)
-                    && candidate.group(1).length() >= fence.length() && candidate.group(2).isBlank()))) {
-                if (fence == null) { fence = candidate.group(1); language = candidate.group(2).strip(); result.add("fence:" + language); }
-                else { fence = null; result.add("end-fence"); }
-                paragraph = false;
-            } else if (fence != null) {
-                String content = line;
-                if (language.equals("mermaid") && !line.strip().startsWith("%%")) {
-                    content = content.replaceAll("(\\w+)\\[(?:\"(?:\\\\.|[^\"\\\\])*\"|[^\\[\\](){}/\\\\\"]+)]", "$1[label]")
-                            .replaceAll("(\\w+)\\{[^{}\\r\\n]*}", "$1{label}").replaceAll("\\|[^|]+\\|", "|label|")
-                            .replaceAll("-\\. [^.]+ \\.->", "-. label .->")
-                            .replaceAll("(participant \\w+ as ).+", "$1label").replaceAll("(->>|-->>)(\\w+):.*", "$1$2:label");
-                }
-                result.add("code:" + content);
-            } else if (line.strip().matches("<a\\s+(?:id|name)=.*</a>")) {
-                // Compatibility aliases preserve incoming links without adding another prose section.
-            } else {
-                Matcher heading = HEADING.matcher(line);
-                String shape = heading.matches() ? "heading:" + line.strip().indexOf(' ')
-                        : line.strip().startsWith("|") ? "table:" + line.chars().filter(value -> value == '|').count()
-                        : line.strip().matches("(?:[-+*]|\\d+[.)])\\s+.*") ? "list:" + line.replaceAll("\\S.*", "")
-                                + line.strip().split("\\s+", 2)[0].replaceAll("\\d+", "n")
-                        : line.strip().matches("(?i)</?(?:details|summary)\\b.*") ? line.replaceAll(">.*<", "><")
-                        : line.isBlank() ? "" : "paragraph";
-                if (!shape.equals("paragraph") || !paragraph) result.add(shape);
-                paragraph = shape.equals("paragraph");
-                Matcher link = LINK.matcher(line);
-                while (link.find()) result.add("link:" + link.group(1));
-                Matcher reference = REFERENCE_DEFINITION.matcher(line);
-                if (reference.matches()) result.add("reference:" + (reference.group(2) == null ? reference.group(3) : reference.group(2)));
-            }
-        }
-        return result;
-    }
-
-    /** Translation changes prose, not technical code spans or quantities in corresponding table rows. */
-    private static List<String> readmeProtectedFacts(List<String> lines) {
-        List<String> visible = new ArrayList<>();
-        String fence = null;
-        for (String line : lines) {
-            Matcher marker = FENCE.matcher(line);
-            if (fence == null && marker.matches()) { fence = marker.group(1); visible.add(""); }
-            else if (fence != null && marker.matches() && marker.group(1).charAt(0) == fence.charAt(0)
-                    && marker.group(1).length() >= fence.length() && marker.group(2).isBlank()) { fence = null; visible.add(""); }
-            else visible.add(fence == null ? line : "");
-        }
-        String source = String.join("\n", visible);
-        List<String> facts = new ArrayList<>();
-        for (int[] span : inlineCodeRanges(source)) {
-            String payload = source.substring(span[1], span[2]).replace('\n', ' ');
-            if (payload.startsWith(" ") && payload.endsWith(" ") && !payload.isBlank()) {
-                payload = payload.substring(1, payload.length() - 1);
-            }
-            facts.add("inline:" + payload);
-        }
-        int row = 0;
-        for (String line : withoutInlineCode(visible)) {
-            if (!line.stripLeading().startsWith("|")) continue;
-            row++;
-            Matcher number = TABLE_NUMBER.matcher(line);
-            while (number.find()) facts.add("table-row:" + row + ":number:" + number.group());
-        }
-        return facts;
+        return DocumentationEditionRules.validateReadmeParity(englishRoot, romanianRoot);
     }
 
     /** Compile declared consumer examples once, separately from ordinary link/factual fixtures. */
@@ -1394,6 +1009,8 @@ final class MarkdownDocumentationRules {
                 hasVerified |= verified;
             }
             if (active && line.equals("<!-- feedback:empty -->")) emptyDeclarations++;
+            if (active && line.matches("(?iu)^(?:latest closure|verified reviews|delivered quality|executed cases|source commit|ultima închidere|revizii verificate|calitate livrată|cazuri executate|commit sursă)\\s*:.*"))
+                violations.add(location(root, register, index) + "DOC-FEEDBACK-HYGIENE move completed review narratives to their durable owner or Git history; keep only actionable gaps in the active section");
             if (!line.startsWith("|") || (!active && !verified)) continue;
             String[] cells = line.split("\\|", -1);
             if (cells.length < 3) continue;
@@ -1447,6 +1064,13 @@ final class MarkdownDocumentationRules {
         }
         if (!hasActive || !hasVerified) violations.add("docs/feedback/README.md:1 DOC-FEEDBACK retain active and verified lifecycle sections");
         if (hasActive && !hasActiveHeader) violations.add("docs/feedback/README.md:1 DOC-FEEDBACK-SCHEMA retain the active register header with separate Priority and Quality columns");
+        Path moduleFeedback = root.resolve("docs/feedback/Module_Architecture.md");
+        if (Files.isRegularFile(moduleFeedback)) {
+            List<String> moduleLines = Files.readAllLines(moduleFeedback);
+            for (int index = 0; index < moduleLines.size(); index++)
+                if (moduleLines.get(index).matches("(?iu)^(?:Status:\\s*VERIFIED|Stare:\\s*VERIFICAT).*"))
+                    violations.add(location(root, moduleFeedback, index) + "DOC-FEEDBACK-HYGIENE retire the completed module review narrative after checking retained links; keep stable responsibilities in owner guides and original proof in Git or the evidence dossier");
+        }
     }
 
     private static void validateAtlasBoundary(Path root, List<String> violations) throws Exception {
@@ -1738,13 +1362,13 @@ final class MarkdownDocumentationRules {
     }
 
     /** Keeps line numbers stable; executable Mermaid labels remain visible for language checks. */
-    private static List<String> withoutFences(List<String> lines, Path root, Path file, List<String> violations,
+    static List<String> withoutFences(List<String> lines, Path root, Path file, List<String> violations,
                                                Set<Path> diagramDocuments) {
         boolean english = !readmeEdition(root, new ArrayList<>()).equals("ro");
         return withoutFences(lines, root, file, violations, diagramDocuments, english);
     }
 
-    private static List<String> withoutFences(List<String> lines, Path root, Path file, List<String> violations,
+    static List<String> withoutFences(List<String> lines, Path root, Path file, List<String> violations,
                                                Set<Path> diagramDocuments, boolean english) {
         List<String> visible = new ArrayList<>();
         String fence = null;
@@ -1880,7 +1504,7 @@ final class MarkdownDocumentationRules {
         return List.of(visible.toString().split("\n", -1));
     }
 
-    private static List<int[]> inlineCodeRanges(String source) {
+    static List<int[]> inlineCodeRanges(String source) {
         List<int[]> spans = new ArrayList<>();
         for (int cursor = 0; cursor < source.length();) {
             if (source.charAt(cursor) != '`' || escaped(source, cursor)) { cursor++; continue; }

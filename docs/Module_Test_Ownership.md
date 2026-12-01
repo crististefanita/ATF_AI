@@ -139,8 +139,8 @@ necessary evidence; review the actual assertion meaning as well.
 API lifecycle methods use GoRest and product types, so they stay in atf-tests.
 The 11 existing browser invocations split into 5 Selenium, 4 Playwright and
 2 product-selector checks. Two parameterized methods now have entry points in
-each adapter; these are not new scenarios. The inventory has 617 methods and
-121 owners, including two new governance and two fixture-lifetime checks.
+each adapter; these are not new scenarios. The inventory has 629 methods and
+122 owners, including two new governance and two fixture-lifetime checks.
 
 ## Java package migration
 

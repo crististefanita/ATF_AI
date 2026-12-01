@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /** Checks visible guide prose and command disclosure; historical issue prose retains its evidence form. */
-final class DocumentationReadabilityRules {
+public final class DocumentationReadabilityRules {
     private static final int MAX_ORIENTATION_SENTENCES = 3;
     private static final int MAX_PARAGRAPH_WORDS = 100;
     private static final int MAX_SENTENCE_WORDS = 45;
@@ -116,7 +116,7 @@ final class DocumentationReadabilityRules {
     }
 
     /** Prose covers maintained operational guides except historical issue records; command checks cover both. */
-    static List<String> validate(Path root, Path file, List<String> originalLines) {
+    public static List<String> validate(Path root, Path file, List<String> originalLines) {
         List<String> findings = new ArrayList<>();
         String relative = root.relativize(file).toString().replace('\\', '/');
         boolean inspectProse = !relative.startsWith("docs/feedback/") || relative.equals("docs/feedback/README.md");

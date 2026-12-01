@@ -62,13 +62,27 @@ It preserves original reports, rejects incomplete inputs and checks main/test sc
 The [audit guide](../docs/Static_Analysis.md#maintained-audit-command) owns collapsed
 commands, outcome meanings, locking limits and the evidence layout.
 
+## Reusable project review
+
+[ProjectGovernance](src/main/java/com/atf/governance/review/ProjectGovernance.java)
+inspects an explicit Maven project's sources through AST and shared Markdown rules.
+It retains exact inputs and candidates with hints without executing target code.
+The [portable contract](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
+owns collapsed commands, scope, exits and proof limits.
+
+| Owner | Contract |
+|---|---|
+| ProjectReviewInputs | Source admission, snapshot, hashes and evidence |
+| ProjectJavaRules | Syntax, comments and cohesion candidates |
+| ProjectDocumentationRules | Shared readability without the local schema |
+
 ## Ownership
 
 | Source root | Responsibility |
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 617 maintained methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 629 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation

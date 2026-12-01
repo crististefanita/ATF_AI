@@ -622,3 +622,105 @@ contract body. Use the [test design guide](../Test_Design_Best_Practices.md) and
 ## Application validation
 
 Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
+
+<a id="documentation-rule-owners"></a>
+## Documentation rule owners
+
+Requirement DOC-OWNERS-001: technology catalogs, readability and edition parity
+have separate evaluators. Keep the existing Markdown facade and its diagnostics;
+move an invariant with its negative and repaired controls, not by file length.
+
+| Evaluator | Owns | Evidence |
+|---|---|---|
+| DocumentationTechnologyRules | Active POM declarations, scopes and owner routes | Root and module catalog controls |
+| DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
+| DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
+| DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
+
+Shared Markdown parsing remains in the facade during this incremental extraction.
+Package cohesion is reviewed independently of file length. In particular, keep
+API client and validation contracts separate; test helpers stay with their proof
+owner. A package-size trigger is advisory until its scope, exact exceptions and
+growth/substitution controls justify a local gate.
+
+<a id="portable-project-review"></a>
+## Portable project review
+
+Requirement GOV-PORTABLE-001: apply shared source rules to an explicitly selected
+Maven project without importing this framework's module layout or executing the
+other project's code. This review complements the owned gate and native tools.
+
+```mermaid
+flowchart LR
+    Input["Declared project"] --> Snapshot["Frozen source"]
+    Snapshot --> Rules["Shared rules"]
+    Rules --> Review["Candidates and hints"]
+```
+
+<details>
+<summary>Legend: source review boundary</summary>
+
+Arrows show source capture and inspection. The snapshot retains original UTF-8
+bytes. A candidate asks for review against the project's approved baseline; it
+does not establish a defect, application acceptance or observed rendering.
+
+</details>
+
+| Entry point | Scope | Outcome |
+|---|---|---|
+| ProjectGovernance | Java AST, comment signals and shared Markdown presentation | Source review candidates |
+| Owned Maven gate | Local architecture, catalogs, editions and component contracts | Native test verdicts |
+| QualityAudit | Frozen local checkout and selected native analyzers | Original producer evidence |
+
+The portable CLI needs a complete JDK and only the governance JAR. It captures
+Markdown, Java below a src segment and the root POM, including authored untracked
+files. Generated target/node_modules trees and root lib/release/artifacts are
+excluded explicitly in source.json. It rejects missing roots, empty Java scope,
+malformed syntax, linked inputs, output reuse and observed source drift.
+
+<details>
+<summary>Build and invoke portable source review</summary>
+
+```powershell
+mvn -B -ntp -pl atf-governance -am package -DskipTests
+java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+```
+
+Use a new external output with an existing parent. Paths are caller-supplied;
+the project need not live in this workspace. The ordinary gate remains required
+for publishing this module; skipTests above only prepares the optional reader.
+
+| Exit | Meaning | Next decision |
+|---|---|---|
+| 0 | No candidates in the declared rules | Review scope and remaining proof limits |
+| 1 | Inspection completed with candidates | Triage source, baseline and owner |
+| 2 | Inspection incomplete or inputs rejected | Preserve the refusal and repair inputs |
+
+Retain source.json, review.json, captured source, producer JAR hash and executing
+JDK identity. The report's owner route refers to this producer contract, not an
+invented document inside the inspected project.
+
+</details>
+
+The eight-type directory/source-set threshold is a review
+trigger, not a defect count or automatic quality score. Type identities expose
+growth and substitution; a numeric limit cannot prove semantic cohesion.
+Language markers are bounded. Syntax parsing uses the executing JDK without
+symbol resolution or annotation processing. Native analyzers, link truth,
+technology selection, translated meaning and rendered geometry need their own
+qualified checks. Do not copy a foreign project's exact conventions blindly.
+
+<a id="feedback-assessment"></a>
+## Feedback lifecycle and assessment
+
+Requirement DOC-FEEDBACK-HYGIENE-001: active feedback contains pending gaps,
+owners, priority, quality and observable closure criteria. Promote stable rules
+to their owner before retiring completed narratives; preserve incoming links
+and original proof in Git or the external dossier. Do not repeat scores or
+execution journals in the active section or the module feedback owner page.
+
+Priority and quality use separate integer scales from 1 to 100. Priority is
+round(0.50 × impact + 0.30 × exposure/risk + 0.20 × urgency). Quality is
+round(0.40 × correctness + 0.30 × verification + 0.30 × clarity), with halves
+rounded upward. These are scoped review judgments, not coverage percentages.
+Record the inputs and observations with the evidence; do not rescore old history.

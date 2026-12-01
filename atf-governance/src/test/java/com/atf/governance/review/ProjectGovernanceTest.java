@@ -1,0 +1,195 @@
+package com.atf.governance.review;
+
+import com.atf.governance.DocumentationPresentationRules;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+/** Proves source admission, shared-rule calibration and honest native outcomes without an application or browser. */
+public class ProjectGovernanceTest {
+    private Path allocation;
+    private Path root;
+    private final java.util.List<Process> children = new java.util.ArrayList<>();
+
+    @BeforeMethod(alwaysRun = true)
+    public void allocateSourceAndEvidenceBoundary() throws Exception {
+        allocation = Files.createTempDirectory("atf-project-review Ω ");
+        root = Files.createDirectory(allocation.resolve("project"));
+        write("pom.xml", "<project><modelVersion>4.0.0</modelVersion></project>");
+        write("README.md", "# Example\n\nA small project owns a clear contract.\n");
+        write("module/src/main/java/example/Owner.java", "package example; public class Owner {}\n");
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void releaseOnlyTheAllocatedFixture() throws Exception {
+        for (Process child : children) if (child.isAlive()) {
+            child.descendants().forEach(ProcessHandle::destroyForcibly);
+            child.destroyForcibly();
+            child.waitFor(10, TimeUnit.SECONDS);
+        }
+        children.clear();
+        Path owned = allocation;
+        allocation = null;
+        root = null;
+        if (owned != null) try (var files = Files.walk(owned)) {
+            for (Path file : files.sorted(Comparator.reverseOrder()).collect(java.util.stream.Collectors.toList())) Files.delete(file);
+        }
+    }
+
+    @Test
+    public void admissionRejectsMissingEmptyAndForeignRootsUntilTheirRealRepair() throws Exception {
+        Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root.resolve("missing")));
+        write("pom.xml", "<foreign/>");
+        Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root));
+        write("pom.xml", "<!DOCTYPE project [<!ENTITY x SYSTEM 'file:///unavailable'>]><project>&x;</project>");
+        Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root));
+        write("pom.xml", "<project/>");
+        Files.delete(root.resolve("module/src/main/java/example/Owner.java"));
+        Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.capture(root));
+        write("module/src/main/java/example/Owner.java", "package example; class Owner {}\n");
+        Assert.assertEquals(ProjectReviewInputs.capture(root).size(), 3);
+    }
+
+    @Test
+    public void outputCannotOverwriteEvidenceOrWriteInsideTheReviewedProject() throws Exception {
+        Path prior = Files.createDirectory(allocation.resolve("prior"));
+        Files.writeString(prior.resolve("keep.txt"), "original");
+        for (Path invalid : List.of(prior, root.resolve("evidence"), allocation.resolve("absent/output")))
+            Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.output(root, invalid));
+        Assert.assertEquals(Files.readString(prior.resolve("keep.txt")), "original");
+        Assert.assertTrue(Files.isDirectory(ProjectReviewInputs.output(root, allocation.resolve("new evidence Ω"))));
+    }
+
+    @Test
+    public void discoveryIncludesAuthoredNonstandardSourcesAndPrunesGeneratedBoundaries() throws Exception {
+        write("consumer/src/atf/custom/Local.java", "package atf.custom; class Local {}\n");
+        for (String prefix : List.of("module/target", "node_modules", "release", "lib", "artifacts"))
+            write(prefix + "/src/Bad.java", "not Java");
+        Map<String, String> captured = ProjectReviewInputs.capture(root);
+        Assert.assertTrue(captured.containsKey("consumer/src/atf/custom/Local.java"));
+        Assert.assertEquals(captured.keySet().stream().filter(name -> name.endsWith(".java")).count(), 2L);
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("review")), 0);
+    }
+
+    @Test
+    public void malformedJavaIsIncompleteAndCannotBecomeAnEmptySuccessfulReview() throws Exception {
+        write("module/src/main/java/example/Owner.java", "package example; class Owner { void broken( }\n");
+        Path out = allocation.resolve("bad");
+        Assert.assertEquals(ProjectGovernance.run(root, out), 2);
+        Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("PORT-SYNTAX"));
+        Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("INCOMPLETE"));
+        write("module/src/main/java/example/Owner.java", "package example; class Owner {}\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("repaired")), 0);
+    }
+
+    @Test
+    public void commentsAreReviewedWhileLocalizedStringsRemainTestData() throws Exception {
+        write("module/src/main/java/example/Owner.java", "package example; class Owner {\n// pentru configurare\nString label = \"pentru configurare\";\n}\n");
+        Path out = allocation.resolve("comment");
+        Assert.assertEquals(ProjectGovernance.run(root, out), 1);
+        String report = Files.readString(out.resolve("review.json"));
+        Assert.assertTrue(report.contains("PORT-JAVA-LANGUAGE"));
+        Assert.assertTrue(report.contains("repairHint"));
+        Assert.assertTrue(report.contains("meaning"));
+        Assert.assertTrue(report.contains("recheck"));
+        write("module/src/main/java/example/Owner.java", "package example; class Owner {\n// Select configuration.\nString label = \"pentru configurare\";\n}\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("english")), 0);
+    }
+
+    @Test
+    public void sharedDiagramControlsRemainActiveWithoutImposingLocalModuleSchemas() throws Exception {
+        String diagram = "# Example\n\n```mermaid\nflowchart TB\nA[Intent] --> B[Evidence]\n```\n";
+        write("README.md", diagram);
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("vertical")), 1);
+        String report = Files.readString(allocation.resolve("vertical/review.json"));
+        Assert.assertTrue(report.contains("DOC-DIAGRAM-ORIENTATION"));
+        Assert.assertTrue(report.contains("DOC-DIAGRAM-DISCLOSURE"));
+        String repair = diagram.replace("flowchart TB", "flowchart LR")
+                + "\n<details>\n<summary>Legend: evidence direction</summary>\n\nArrows connect intent to observed evidence.\n</details>\n";
+        write("README.md", repair);
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("horizontal")), 0);
+        Assert.assertTrue(DocumentationPresentationRules.validatePortable("atf-core/README.md", List.of(repair.split("\\R", -1))).isEmpty(),
+                "A foreign module name cannot import ATF_AI's overview or technology schema.");
+    }
+
+    @Test
+    public void denseProseAndUncollapsedCommandsHaveIndependentRealRepairs() throws Exception {
+        write("README.md", "# Example\n\nChoose a contract. Inspect its owner. Retain the result. Explain its limits.\n\n```powershell\nmvn test\n```\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("dense")), 1);
+        String report = Files.readString(allocation.resolve("dense/review.json"));
+        Assert.assertTrue(report.contains("DOC-PROSE-DENSE"));
+        Assert.assertTrue(report.contains("DOC-COMMAND-DISCLOSURE"));
+        write("README.md", "# Example\n\n- Choose a contract.\n- Inspect its owner.\n- Retain the result.\n- Explain its limits.\n\n<details>\n<summary>Run local checks</summary>\n\n```powershell\nmvn test\n```\n\n</details>\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("concise")), 0);
+    }
+
+    @Test
+    public void cohesionCandidatesRetainIdentitiesAndCannotHideGrowthOrSubstitution() throws Exception {
+        for (int index = 1; index <= 8; index++) write("module/src/main/java/example/Type" + index + ".java", "package example; class Type" + index + " {}\n");
+        Path first = allocation.resolve("nine");
+        Assert.assertEquals(ProjectGovernance.run(root, first), 1);
+        String nine = Files.readString(first.resolve("review.json"));
+        Assert.assertTrue(nine.contains("9 top-level declarations"));
+        Assert.assertTrue(nine.contains("Owner.java#Owner"));
+        write("module/src/main/java/example/NewType.java", "package example; class NewType {}\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("ten")), 1);
+        Assert.assertTrue(Files.readString(allocation.resolve("ten/review.json")).contains("10 top-level declarations"));
+        Files.delete(root.resolve("module/src/main/java/example/Owner.java"));
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("substitution")), 1);
+        String substituted = Files.readString(allocation.resolve("substitution/review.json"));
+        Assert.assertTrue(substituted.contains("NewType.java#NewType"));
+        Assert.assertFalse(substituted.contains("Owner.java#Owner"));
+        Files.delete(root.resolve("module/src/main/java/example/NewType.java"));
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("eight")), 0);
+    }
+
+    @Test
+    public void sourceEvidenceRetainsExactUtf8BytesAndJsonEscapes() throws Exception {
+        String text = "# Example\n\nA clear contract uses \"quoted\" text and Ω.\n";
+        write("README.md", text);
+        Path out = allocation.resolve("bytes Ω");
+        Assert.assertEquals(ProjectGovernance.run(root, out), 0);
+        Assert.assertEquals(Files.readAllBytes(out.resolve("source/README.md")), Files.readAllBytes(root.resolve("README.md")));
+        Assert.assertTrue(Files.readString(out.resolve("source.json")).contains(ProjectReviewInputs.sha(text)));
+        Assert.assertEquals(ProjectReviewInputs.json("\"\\\n\tΩ"), "\"\\\"\\\\\\u000a\\u0009Ω\"");
+        Map<String, String> before = ProjectReviewInputs.capture(root);
+        write("README.md", text + "\nA changed input requires fresh evidence.\n");
+        Assert.assertNotEquals(ProjectReviewInputs.capture(root), before);
+    }
+
+    @Test
+    public void nativeEntryUsesOnlyTheRuleClassesAndDistinguishesAdmissionFromReview() throws Exception {
+        Path classes = Path.of(ProjectGovernance.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
+        Path java = Path.of(System.getProperty("java.home"), "bin", executable);
+        Path log = allocation.resolve("native.txt");
+        Path out = allocation.resolve("native evidence Ω");
+        Process child = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
+                "--root", root.toString(), "--out", out.toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+        children.add(child);
+        Assert.assertTrue(child.waitFor(45, TimeUnit.SECONDS), "The owned source-review child must finish within 45 seconds.");
+        Assert.assertEquals(child.exitValue(), 0, Files.readString(log));
+        Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("NO_CANDIDATES"));
+        Process invalid = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
+                "--root", root.resolve("missing").toString(), "--out", allocation.resolve("missing-out").toString())
+                .redirectErrorStream(true).redirectOutput(allocation.resolve("invalid.txt").toFile()).start();
+        children.add(invalid);
+        Assert.assertTrue(invalid.waitFor(45, TimeUnit.SECONDS));
+        Assert.assertEquals(invalid.exitValue(), 2);
+        Assert.assertFalse(Files.exists(allocation.resolve("missing-out")));
+    }
+
+    private void write(String relative, String content) throws Exception {
+        Path target = root.resolve(relative);
+        Files.createDirectories(target.getParent());
+        Files.writeString(target, content);
+    }
+}

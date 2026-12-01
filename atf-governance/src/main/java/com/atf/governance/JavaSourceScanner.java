@@ -25,12 +25,12 @@ public final class JavaSourceScanner {
     }
 
     /** Java translates Unicode escapes before identifying comments and literals. */
-    static String codeOnly(String source) {
+    public static String codeOnly(String source) {
         String translated = translateUnicodeEscapes(Objects.requireNonNull(source, "source"));
         return maskNonCode(translated);
     }
 
-    static String commentsOnly(String source) {
+    public static String commentsOnly(String source) {
         return selectRegions(translateUnicodeEscapes(Objects.requireNonNull(source, "source")), false, true, false);
     }
 
