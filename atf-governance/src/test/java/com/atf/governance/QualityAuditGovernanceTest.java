@@ -158,12 +158,20 @@ public class QualityAuditGovernanceTest {
         reject("QUALITY-ARGUMENT", () -> QualityAudit.options(new String[]{"--output", "one", "--output", "two"}));
         reject("QUALITY-ARGUMENT", () -> QualityAudit.options(new String[]{"--extra", "-Dskip"}));
         Assert.assertEquals(QualityAudit.options(new String[]{"--output", "one"}).get("--output"), "one");
+        Path file = fixture.base.resolve("maven.properties");
+        String path = fixture.base.resolve("Unicode " + (char) 0x03a9).toString();
+        java.util.Properties values = new java.util.Properties();
+        values.setProperty("path", path);
+        try (java.io.Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            values.store(writer, "Component UTF-8 input");
+        }
+        Assert.assertEquals(QualityAuditMaven.read(file).getProperty("path"), path);
     }
 
     @Test
     public void bootstrapIdentityBelongsToTheBuiltCheckout() throws Exception {
         Map<String, String> actual = QualityAudit.runnerClasses(GovernanceFiles.root());
-        Assert.assertEquals(actual.size(), 5);
+        Assert.assertEquals(actual.size(), 6);
         Assert.assertTrue(actual.values().stream().allMatch(hash -> hash.matches("[a-f0-9]{64}")));
         Files.createDirectories(fixture.project.resolve("atf-governance/target/classes"));
         reject("QUALITY-RUNNER", () -> QualityAudit.runnerClasses(fixture.project));

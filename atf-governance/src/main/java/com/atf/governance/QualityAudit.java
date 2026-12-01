@@ -229,7 +229,7 @@ public final class QualityAudit {
         Path loaded = Path.of(QualityAudit.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
         QualityAuditInputs.require(classes.equals(loaded), "QUALITY-RUNNER", "Launch the runner from this checkout's freshly built atf-governance/target/classes.");
         Map<String, String> result = new LinkedHashMap<>();
-        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAuditInputs", "QualityAuditReports", "StaticAnalysisRules")) {
+        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAuditInputs", "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules")) {
             String relative = "com/atf/governance/" + name + ".class";
             result.put(relative, QualityAuditInputs.sha(Files.readAllBytes(classes.resolve(relative))));
         }
@@ -244,13 +244,31 @@ public final class QualityAudit {
         }
         QualityAuditInputs.require(boot.size() == 1, "QUALITY-MAVEN", "Use one complete Maven installation with its Classworlds boot JAR.");
         Files.createDirectories(root.resolve("target/quality-audit-temp"));
-        List<String> arguments = new ArrayList<>(List.of("-Xmx512m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8",
-                "-Djava.io.tmpdir=" + root.resolve("target/quality-audit-temp"), "-Dmaven.multiModuleProjectDirectory=" + root,
-                "-Dmaven.home=" + home, "-Dclassworlds.conf=" + home.resolve("bin/m2.conf"), "-cp", boot.get(0).toString(),
-                "org.codehaus.plexus.classworlds.launcher.Launcher", "-B", "-ntp", "--show-version", "-f", root.resolve("pom.xml").toString(), "-Dmaven.repo.local=" + repository));
+        List<String> arguments = new ArrayList<>(List.of("-B", "-ntp", "--show-version", "-f", root.resolve("pom.xml").toString(), "-Dmaven.repo.local=" + repository));
         arguments.addAll(goals);
+        java.util.Properties values = new java.util.Properties();
+        values.setProperty("maven.home", home.toString());
+        values.setProperty("classworlds.conf", home.resolve("bin/m2.conf").toString());
+        values.setProperty("maven.multiModuleProjectDirectory", root.toString());
+        values.setProperty("java.io.tmpdir", root.resolve("target/quality-audit-temp").toString());
+        values.setProperty("boot.jar", boot.get(0).toString());
+        values.setProperty("argument.count", Integer.toString(arguments.size()));
+        for (int index = 0; index < arguments.size(); index++) {
+            values.setProperty("argument." + index, arguments.get(index));
+        }
+        Path properties = phase.resolve("maven.properties");
+        try (java.io.Writer writer = Files.newBufferedWriter(properties, StandardCharsets.UTF_8)) {
+            values.store(writer, "Owned Maven inputs; read explicitly as UTF-8");
+        }
+        Path bootstrapClass = phase.resolve("bootstrap/com/atf/governance/QualityAuditMaven.class");
+        Files.createDirectories(bootstrapClass.getParent());
+        try (java.io.InputStream bytes = QualityAuditMaven.class.getResourceAsStream("QualityAuditMaven.class")) {
+            QualityAuditInputs.require(bytes != null, "QUALITY-RUNNER", "Build the owned Maven bootstrap class before execution.");
+            Files.copy(bytes, bootstrapClass);
+        }
+        List<String> vmArguments = List.of("-Xmx512m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", "bootstrap", "com.atf.governance.QualityAuditMaven", "maven.properties");
         List<String> encoded = new ArrayList<>();
-        for (String item : arguments) {
+        for (String item : vmArguments) {
             encoded.add(argument(item));
         }
         Path file = phase.resolve("arguments.txt");
@@ -258,7 +276,8 @@ public final class QualityAudit {
         Path java = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java");
         QualityAuditInputs.write(phase.resolve("invocation.json"), QualityAuditInputs.row("java", java.toString(), "arguments", arguments,
                 "argumentFileSha256", QualityAuditInputs.sha(Files.readAllBytes(file)), "mavenBootJarSha256", QualityAuditInputs.sha(Files.readAllBytes(boot.get(0))),
-                "bootstrapClasses", bootstrap, "workingDirectory", phase.toString(), "timeoutSeconds", 900));
+                "bootstrapClasses", bootstrap, "propertiesSha256", QualityAuditInputs.sha(Files.readAllBytes(properties)), "vmArguments", vmArguments,
+                "workingDirectory", phase.toString(), "timeoutSeconds", 900));
         ProcessBuilder builder = new ProcessBuilder(java.toString(), "@arguments.txt").directory(phase.toFile()).redirectErrorStream(true).redirectOutput(phase.resolve("maven.log").toFile());
         for (String name : List.of("JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "MAVEN_OPTS")) {
             builder.environment().remove(name);
