@@ -46,7 +46,7 @@ final class StaticAnalysisRules {
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
                 "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true", "htmlOutput", "true", "sarifOutput", "true", "skipEmptyReport", "false"),
-                "maven-pmd-plugin", Map.of("includeTests", "true", "skip", "false", "skipPmdError", "false", "minimumTokens", "100", "ignoreIdentifiers", "false", "ignoreLiterals", "false", "skipEmptyReport", "false"),
+                "maven-pmd-plugin", Map.of("includeTests", "true", "skip", "false", "skipPmdError", "false", "minimumTokens", "100", "ignoreIdentifiers", "false", "ignoreLiterals", "false", "skipEmptyReport", "false", "renderSuppressedViolations", "true"),
                 "maven-checkstyle-plugin", Map.of("includeTestSourceDirectory", "true", "skip", "false", "failsOnError", "false"));
         for (Map.Entry<String, Map<String, String>> tool : expected.entrySet()) {
             List<Element> selected = plugins.stream().filter(item -> tool.getKey().equals(GovernanceFiles.text(item, "artifactId", ""))).collect(java.util.stream.Collectors.toList());
