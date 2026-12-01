@@ -509,7 +509,7 @@ Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triage and frozen
 <a id="m-013"></a>
 ## M-013: maintained audit execution and native evidence contracts
 
-Status: IN PROGRESS. Owner: quality audit and governance.
+Status: VERIFIED. Owner: quality audit and governance.
 Priority 87 (impact 88 / exposure 86 / urgency 85).
 Baseline quality 82 (correctness 90 / verification 80 / clarity 74).
 
@@ -524,3 +524,38 @@ Keep generic detectors in their tools and promote only justified ATF invariants.
 - Review EN/RO, rerun relevant native tests and synchronize main/main_RO.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/quality-audit-process-20261201`.
+
+Delivered quality 96 (correctness 97 / verification 97 / clarity 95), for maintained
+audit execution. The real command completes four phases, verifies 21 pinned
+methods and preserves 28 native analyzer reports. Observations are SpotBugs
+372, PMD 3673, Checkstyle 858 and CPD 3 groups; they remain
+advisory review candidates, not confirmed defect totals.
+
+The complete RO reactor passes 789 cases at the repaired checkpoint. Current
+governance passes 149, including 17 new audit component methods. The five runtime
+libraries and application scenarios retain their existing sources; no E2E,
+emulator or Atlas is added. Documentary closure receives separate paired guards.
+All 58 document pairs retain current review hashes.
+
+The real probe preserves the output directory's Omega character. UTF-8 inputs,
+compiled bootstrap, source and eight resolved analyzer/plugin artifacts have
+bound identities. Instructions, outcome meanings and limits use collapsed
+examples; four desktop guide views are checked. Native findings remain separate
+from TestNG results and Extent reports.
+
+Original refusals remain: Windows read-only Git objects caused TestNG cleanup
+configuration failures and skipped checks. The fixture returns ownership and
+clears the attribute only inside its allocated temporary directory. A JVM
+argument-file probe corrupted a Unicode name; data now travels through UTF-8
+Properties and ASCII native arguments. The stopped probe remains unfinished,
+without promotion to success. Downstream tool limits for some Unicode paths
+remain explicit; there is no automatic conversion to an ASCII checkout.
+
+M-012 remains accepted for focused documentation responsibilities. Generic
+detectors stay in their tools; justified ATF invariants receive negative and
+repaired controls without recreating equivalent detectors.
+
+Final location calibration prefers a direct SpotBugs source line and labels a
+class/member fallback explicitly. The original producers retain their captured
+commit; the final parser is checked against unchanged real XML and native
+component cases, with separate normalizer provenance.

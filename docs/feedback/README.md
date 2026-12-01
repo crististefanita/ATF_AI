@@ -7,9 +7,9 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-M-013 tracks maintained audit execution; M-012 tracks focused documentation governance responsibilities.
+M-012 tracks focused documentation governance responsibilities.
 
-Latest closure: [static analysis and source-grounded triage](Module_Architecture.md#m-011).
+Latest closure: [maintained execution and native evidence](Module_Architecture.md#m-013).
 
 Verified reviews: [orientation and technologies](Documentation_And_Translation_Review.md#d-044); [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
@@ -17,7 +17,6 @@ Verified reviews: [orientation and technologies](Documentation_And_Translation_R
 |---|---|---|---:|---:|---|---|
 
 | M-012 | Focused documentation governance responsibilities | Documentation governance | 68 | 82 | TODO | [Criteria](Module_Architecture.md#m-012) |
-| M-013 | Maintained audit execution and evidence contracts | Quality audit / governance | 87 | 82 | IN PROGRESS | [Criteria](Module_Architecture.md#m-013) |
 
 
 The register is reserved for framework governance, stability and documentation.
