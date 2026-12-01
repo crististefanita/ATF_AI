@@ -21,8 +21,27 @@ final class StaticAnalysisRules {
             findings.add(problem("QUALITY-PROFILE", "restore the explicit quality-audit profile"));
             return findings;
         }
-        if (GovernanceFiles.child(profile, "activation") != null)
+        if (GovernanceFiles.child(profile, "activation") != null) {
             findings.add(problem("QUALITY-ACTIVATION", "keep discovery explicitly selected"));
+        }
+        validatePlugins(profile, findings);
+        for (String file : List.of("config/quality/pmd.xml", "config/quality/checkstyle.xml")) {
+            if (!Files.isRegularFile(root.resolve(file))) {
+                findings.add(problem("QUALITY-RULESET", "restore " + file));
+            }
+        }
+        Path pmd = root.resolve("config/quality/pmd.xml");
+        if (Files.isRegularFile(pmd)) {
+            validatePmd(pmd, findings);
+        }
+        Path checkstyle = root.resolve("config/quality/checkstyle.xml");
+        if (Files.isRegularFile(checkstyle)) {
+            validateCheckstyle(checkstyle, findings);
+        }
+        return findings;
+    }
+
+    private static void validatePlugins(Element profile, List<String> findings) {
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
                 "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true"),
@@ -35,21 +54,26 @@ final class StaticAnalysisRules {
                 continue;
             }
             Element plugin = selected.get(0), config = GovernanceFiles.child(plugin, "configuration");
-            if (!GovernanceFiles.text(plugin, "version", "").matches("[0-9]+(?:\\.[0-9]+)+"))
+            if (!GovernanceFiles.text(plugin, "version", "").matches("[0-9]+(?:\\.[0-9]+)+")) {
                 findings.add(problem("QUALITY-VERSION", "pin a released numeric version for " + tool.getKey()));
-            if (GovernanceFiles.child(plugin, "executions") != null)
+            }
+            if (GovernanceFiles.child(plugin, "executions") != null) {
                 findings.add(problem("QUALITY-MODE", "keep report generation explicit until validated findings have reviewed gates"));
-            for (Map.Entry<String, String> option : tool.getValue().entrySet())
-                if (!option.getValue().equals(GovernanceFiles.text(config, option.getKey(), "")))
+            }
+            for (Map.Entry<String, String> option : tool.getValue().entrySet()) {
+                if (!option.getValue().equals(GovernanceFiles.text(config, option.getKey(), ""))) {
                     findings.add(problem("QUALITY-SCOPE", tool.getKey() + " requires " + option.getKey() + '=' + option.getValue()));
-            for (String bypass : Set.of("excludes", "excludeRoots", "excludeFilterFile", "excludeBugsFile", "excludeFromFailureFile", "suppressionsLocation"))
-                if (GovernanceFiles.child(config, bypass) != null)
+                }
+            }
+            for (String bypass : Set.of("excludes", "excludeRoots", "excludeFilterFile", "excludeBugsFile", "excludeFromFailureFile", "suppressionsLocation")) {
+                if (GovernanceFiles.child(config, bypass) != null) {
                     findings.add(problem("QUALITY-EXCLUSION", "review each exclusion explicitly; remove blanket " + bypass));
+                }
+            }
         }
-        for (String file : List.of("config/quality/pmd.xml", "config/quality/checkstyle.xml"))
-            if (!Files.isRegularFile(root.resolve(file))) findings.add(problem("QUALITY-RULESET", "restore " + file));
-        Path pmd = root.resolve("config/quality/pmd.xml");
-        if (Files.isRegularFile(pmd)) {
+    }
+
+    private static void validatePmd(Path pmd, List<String> findings) throws Exception {
             Set<String> reviewed = Set.of("category/java/bestpractices.xml", "category/java/design.xml", "category/java/design.xml/LoosePackageCoupling",
                     "category/java/errorprone.xml", "category/java/multithreading.xml", "category/java/performance.xml");
             List<Element> rules = GovernanceFiles.children(GovernanceFiles.pom(pmd), "rule");
@@ -64,12 +88,9 @@ final class StaticAnalysisRules {
             List<Element> properties = GovernanceFiles.children(GovernanceFiles.child(coupling, "properties"), "property");
             boolean configured = properties.size() == 1 && "packages".equals(properties.get(0).getAttribute("name"))
                     && "com.atf.governance".equals(properties.get(0).getAttribute("value"));
-            if (rules.size() != reviewed.size() || !actual.equals(reviewed) || invalidExclusion || !configured)
+            if (rules.size() != reviewed.size() || !actual.equals(reviewed) || invalidExclusion || !configured) {
                 findings.add(problem("QUALITY-RULESET", "restore five PMD categories and the explicitly configured LoosePackageCoupling replacement; do not remove its effective check"));
-        }
-        Path checkstyle = root.resolve("config/quality/checkstyle.xml");
-        if (Files.isRegularFile(checkstyle)) validateCheckstyle(checkstyle, findings);
-        return findings;
+            }
     }
 
     private static void validateCheckstyle(Path file, List<String> findings) throws Exception {
@@ -87,8 +108,9 @@ final class StaticAnalysisRules {
                 "NeedBraces", "EmptyStatement", "FallThrough", "EqualsHashCode");
         Set<String> actual = checks.stream().map(check -> check.getAttribute("name")).collect(java.util.stream.Collectors.toSet());
         if (!"Checker".equals(checker.getAttribute("name")) || walkers.size() != 1
-                || !"TreeWalker".equals(walkers.get(0).getAttribute("name")) || checks.size() != reviewed.size() || !actual.equals(reviewed))
+                || !"TreeWalker".equals(walkers.get(0).getAttribute("name")) || checks.size() != reviewed.size() || !actual.equals(reviewed)) {
             findings.add(problem("QUALITY-RULESET", "restore the eight reviewed Checkstyle checks without filters"));
+        }
     }
 
     private static String problem(String code, String repair) {

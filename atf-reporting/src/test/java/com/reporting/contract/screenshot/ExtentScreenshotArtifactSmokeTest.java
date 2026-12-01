@@ -58,11 +58,10 @@ public class ExtentScreenshotArtifactSmokeTest {
     @Test
     public void extent_screenshot_policy_matrix_does_not_publish_fake_screenshots() {
         String text = "Știință";
-        for (UIEngine fixture : List.of(new FakeUiEngine(text), new ScreenshotPayloadUiEngine(text))) {
-            String decoded = new String(Base64.getDecoder().decode(fixture.captureScreenshotAsBase64()),
-                    java.nio.charset.StandardCharsets.UTF_8);
-            Assert.assertEquals(decoded, text, "Fixture payloads must retain Unicode independently of the platform default charset");
-        }
+        UIEngine fixture = new ScreenshotPayloadUiEngine(text);
+        String decoded = new String(Base64.getDecoder().decode(fixture.captureScreenshotAsBase64()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        Assert.assertEquals(decoded, text, "Fixture payloads must retain Unicode independently of the platform default charset");
         config = AtfRuntimeConfigSandbox.open()
                 .setConfig(ReportingConfigKeys.REPORTING_ENGINE, ReportingConfigKeys.ENGINE_EXTENT)
                 .setSystemProperty(ReportingConfigKeys.EXTENT_MIRROR_ENABLED, Boolean.FALSE.toString())
@@ -93,7 +92,7 @@ public class ExtentScreenshotArtifactSmokeTest {
     }
 
     private void runSuccessfulUiFlow(String uiEngine, ScreenshotObserver observer) {
-        setEngineForCurrentThread(new FakeUiEngine("extent-success-" + uiEngine));
+        setEngineForCurrentThread(new ScreenshotPayloadUiEngine("extent-success-" + uiEngine));
         UiInteractionTracker.reset();
         ScreenshotManager.resetForTest();
         UiInteractionTracker.markUiInteraction();
@@ -105,7 +104,7 @@ public class ExtentScreenshotArtifactSmokeTest {
     }
 
     private void runFailingUiFlow(String uiEngine, ScreenshotObserver observer) {
-        setEngineForCurrentThread(new FakeUiEngine("extent-failure-" + uiEngine));
+        setEngineForCurrentThread(new ScreenshotPayloadUiEngine("extent-failure-" + uiEngine));
         UiInteractionTracker.reset();
         ScreenshotManager.resetForTest();
         UiInteractionTracker.markUiInteraction();
@@ -166,31 +165,6 @@ public class ExtentScreenshotArtifactSmokeTest {
         } catch (java.io.IOException e) {
             throw new IllegalStateException("Unable to inspect Extent report for screenshot matrix noise: " + report, e);
         }
-    }
-
-    private static final class FakeUiEngine implements UIEngine {
-
-        private final String payload;
-
-        private FakeUiEngine(String payload) {
-            this.payload = Base64.getEncoder().encodeToString(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        }
-
-        @Override public boolean supportsAutoWait() { return true; }
-        @Override public void open(String url) {}
-        @Override public void click(String cssSelector) {}
-        @Override public void type(String cssSelector, String text) {}
-        @Override public void select(String cssSelector, String valueOrText) {}
-        @Override public String getText(String cssSelector) { return ""; }
-        @Override public String getValue(String cssSelector) { return ""; }
-        @Override public boolean isVisible(String cssSelector) { return true; }
-        @Override public void waitForVisible(String cssSelector, int seconds) {}
-        @Override public void waitForUrlContains(String fragment, int seconds) {}
-        @Override public String getCurrentUrl() { return "about:blank"; }
-        @Override public void clearSession() {}
-        @Override public String captureScreenshotAsBase64() { return payload; }
-        @Override public void quit() {}
-        @Override public void setWindowSize(int width, int height) {}
     }
 
     private static final class ScreenshotObserver implements ReportLogger {
