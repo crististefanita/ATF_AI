@@ -25,7 +25,7 @@ final class StaticAnalysisRules {
             findings.add(problem("QUALITY-ACTIVATION", "keep discovery explicitly selected"));
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
-                "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "xmlOutput", "true"),
+                "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true"),
                 "maven-pmd-plugin", Map.of("includeTests", "true", "skip", "false", "skipPmdError", "false", "minimumTokens", "100", "ignoreIdentifiers", "false", "ignoreLiterals", "false"),
                 "maven-checkstyle-plugin", Map.of("includeTestSourceDirectory", "true", "skip", "false", "failsOnError", "false"));
         for (Map.Entry<String, Map<String, String>> tool : expected.entrySet()) {
@@ -50,15 +50,45 @@ final class StaticAnalysisRules {
             if (!Files.isRegularFile(root.resolve(file))) findings.add(problem("QUALITY-RULESET", "restore " + file));
         Path pmd = root.resolve("config/quality/pmd.xml");
         if (Files.isRegularFile(pmd)) {
-            Set<String> reviewed = Set.of("category/java/bestpractices.xml", "category/java/design.xml",
+            Set<String> reviewed = Set.of("category/java/bestpractices.xml", "category/java/design.xml", "category/java/design.xml/LoosePackageCoupling",
                     "category/java/errorprone.xml", "category/java/multithreading.xml", "category/java/performance.xml");
             List<Element> rules = GovernanceFiles.children(GovernanceFiles.pom(pmd), "rule");
             Set<String> actual = rules.stream().map(rule -> rule.getAttribute("ref")).collect(java.util.stream.Collectors.toSet());
-            if (rules.size() != reviewed.size() || !actual.equals(reviewed)
-                    || rules.stream().anyMatch(rule -> rule.getElementsByTagName("exclude").getLength() > 0))
-                findings.add(problem("QUALITY-RULESET", "restore the five reviewed PMD discovery categories without hidden exclusions"));
+            boolean invalidExclusion = rules.stream().anyMatch(rule -> {
+                List<Element> exclusions = GovernanceFiles.children(rule, "exclude");
+                return "category/java/design.xml".equals(rule.getAttribute("ref"))
+                        ? exclusions.size() != 1 || !"LoosePackageCoupling".equals(exclusions.get(0).getAttribute("name"))
+                        : !exclusions.isEmpty();
+            });
+            Element coupling = rules.stream().filter(rule -> rule.getAttribute("ref").endsWith("/LoosePackageCoupling")).findFirst().orElse(null);
+            List<Element> properties = GovernanceFiles.children(GovernanceFiles.child(coupling, "properties"), "property");
+            boolean configured = properties.size() == 1 && "packages".equals(properties.get(0).getAttribute("name"))
+                    && "com.atf.governance".equals(properties.get(0).getAttribute("value"));
+            if (rules.size() != reviewed.size() || !actual.equals(reviewed) || invalidExclusion || !configured)
+                findings.add(problem("QUALITY-RULESET", "restore five PMD categories and the explicitly configured LoosePackageCoupling replacement; do not remove its effective check"));
         }
+        Path checkstyle = root.resolve("config/quality/checkstyle.xml");
+        if (Files.isRegularFile(checkstyle)) validateCheckstyle(checkstyle, findings);
         return findings;
+    }
+
+    private static void validateCheckstyle(Path file, List<String> findings) throws Exception {
+        javax.xml.parsers.DocumentBuilderFactory parser = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+        parser.setFeature(javax.xml.XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        parser.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        parser.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        parser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+        parser.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        parser.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+        Element checker = parser.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
+        List<Element> walkers = GovernanceFiles.children(checker, "module");
+        List<Element> checks = walkers.size() == 1 ? GovernanceFiles.children(walkers.get(0), "module") : List.of();
+        Set<String> reviewed = Set.of("AvoidStarImport", "RedundantImport", "UnusedImports", "OneStatementPerLine",
+                "NeedBraces", "EmptyStatement", "FallThrough", "EqualsHashCode");
+        Set<String> actual = checks.stream().map(check -> check.getAttribute("name")).collect(java.util.stream.Collectors.toSet());
+        if (!"Checker".equals(checker.getAttribute("name")) || walkers.size() != 1
+                || !"TreeWalker".equals(walkers.get(0).getAttribute("name")) || checks.size() != reviewed.size() || !actual.equals(reviewed))
+            findings.add(problem("QUALITY-RULESET", "restore the eight reviewed Checkstyle checks without filters"));
     }
 
     private static String problem(String code, String repair) {

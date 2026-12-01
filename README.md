@@ -30,6 +30,8 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | Selenium WebDriver | Alternative browser implementation of the UI contract | [atf-selenium](atf-selenium/README.md) |
 | ExtentReports | HTML reports and execution evidence | [atf-reporting](atf-reporting/README.md) · optional |
 | Mockito | Mocks for isolated component checks | [Module checks](docs/Module_Test_Ownership.md) · `test` |
+| ArchUnit | Compiled dependency boundaries | [Governance](atf-governance/README.md) · `test` |
+| SpotBugs + PMD/CPD + Checkstyle | Optional local code-quality discovery | [Static analysis](docs/Static_Analysis.md) · build |
 | Gson | API JSON payloads and Selenium log parsing | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
 | SnakeYAML Engine | Framework YAML contract metadata | [Core support](atf-core/src/main/java/com/support/README.md) |
 | Lombok | Compile-time code generation | [Compiler configuration](pom.xml) · `provided` |

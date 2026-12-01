@@ -441,3 +441,22 @@ product API validation package. It moves under the user domain without weakening
 the package guard. An unquoted Maven property executes zero selector tests; the
 corrected invocation has its own passing two-case receipt. No E2E is added, no
 emulator is used and no Atlas is generated.
+
+<a id="m-011"></a>
+## M-011: free static analysis and source-grounded triage
+
+Status: IN PROGRESS. Owner: code quality, governance and report evidence.
+Priority 88 (impact 90 / exposure 80 / urgency 95).
+Baseline quality 67 (correctness 85 / verification 50 / clarity 60), measuring the audit process rather than product behavior.
+
+Apply SpotBugs, PMD/CPD, ArchUnit and Checkstyle to a frozen source checkpoint. Keep native diagnostics and code-area scores distinct from tool usefulness; preserve initial refusals and review candidate findings against real contracts.
+
+- Pin tool/config identities, include main and tests, and preserve original XML/HTML/SARIF.
+- Treat missing input, missing reports and processing errors as incomplete analysis.
+- Exercise SDK leakage and actual repair, plus version/scope/exclusion counterexamples with hints.
+- Triage useful candidates into owned feedback; do not suppress a warning just to raise a score.
+- Preserve EN/RO structure, relevant native tests and synchronized main/main_RO.
+
+The initial SpotBugs invocation fails in a Unicode path before analysis. An independent Java process-launch probe confirms Omega becomes a question mark in the child argument on this Windows/JDK setup. An ASCII staging rerun is a separate qualification; it does not certify Unicode portability.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201`.

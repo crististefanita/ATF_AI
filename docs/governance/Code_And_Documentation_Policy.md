@@ -482,7 +482,7 @@ Libraries keep verification and private fixtures in src/test/java. atf-tests
 packages product helpers from main; governance packages reusable rules from main.
 
 Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. Inventories protect 596 existing methods and 118 class owners
+reviewed owner. Inventories protect 600 existing methods and 120 class owners
 across all modules. Deliberate moves require review of source, suite, inventory
 and digest together; relocation does not retire proof.
 

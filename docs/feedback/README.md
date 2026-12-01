@@ -7,7 +7,7 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-No accepted TODO remains. Verified criteria and original evidence stay with their review owners.
+M-011 tracks auditable static analysis and source-grounded recommendations.
 
 Latest closure: [application validation layers and reporting boundaries](Module_Architecture.md#m-010).
 
@@ -16,7 +16,7 @@ Verified reviews: [orientation and technologies](Documentation_And_Translation_R
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-011 | Free static analysis and owned triage | Code quality / governance | 88 | 67 | IN PROGRESS | [Criteria](Module_Architecture.md#m-011) |
 
 
 The register is reserved for framework governance, stability and documentation.

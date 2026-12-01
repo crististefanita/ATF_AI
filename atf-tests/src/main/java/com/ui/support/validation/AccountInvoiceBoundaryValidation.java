@@ -6,7 +6,6 @@ import com.ui.support.model.CustomerData;
 import com.ui.support.pages.AccountPage;
 import com.ui.support.pages.CheckoutPage;
 import com.ui.support.actions.UIActions;
-import com.ui.support.wait.WaitUtils;
 import org.testng.Assert;
 
 public final class AccountInvoiceBoundaryValidation {

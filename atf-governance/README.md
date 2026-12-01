@@ -19,6 +19,7 @@ Governance protects module boundaries, source discipline, test selection and doc
 | Technology | Role in this module | Maven scope |
 |---|---|---|
 | TestNG | Lifecycle hooks and test contracts | `compile` |
+| ArchUnit | Compiled runtime dependency boundaries | `test` |
 | [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `test` |
 | [API](../atf-api/README.md) | Reusable HTTP execution and response assertions | `test` |
 | [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
@@ -58,7 +59,7 @@ inspection does not establish remote application behavior.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 596 existing methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 600 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation

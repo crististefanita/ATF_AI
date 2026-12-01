@@ -4,7 +4,6 @@ import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
 import com.reporting.listener.TestListener;
-import com.reporting.StepLogger;
 import com.ui.contract.support.StubUiEngine;
 import com.ui.contract.support.UiEngineThreadLocalTestSupport;
 import com.ui.support.pages.LoginPage;
