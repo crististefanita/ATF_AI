@@ -3,6 +3,8 @@
 <suite name="atf-governance governance" verbose="1" parallel="none">
     <test name="atf-governance governance">
         <classes>
+            <class name="com.atf.governance.ArchitectureBytecodeGovernanceTest"/>
+            <class name="com.atf.governance.StaticAnalysisGovernanceTest"/>
             <class name="com.atf.governance.FrameworkArchitectureGovernanceTest"/>
             <class name="com.atf.governance.DocumentationGovernanceTest"/>
             <class name="com.atf.governance.DocumentationRootGovernanceTest"/>

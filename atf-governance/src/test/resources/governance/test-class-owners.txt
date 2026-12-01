@@ -117,3 +117,5 @@ atf-tests|com.ui.tests.component.RegistrationSubmissionContractTest
 atf-tests|com.ui.tests.component.RegistrationValidationContractTest
 atf-tests|com.ui.tests.ProfileContactAddressMemoryTests
 atf-tests|com.ui.tests.RegistrationTests
+atf-governance|com.atf.governance.ArchitectureBytecodeGovernanceTest
+atf-governance|com.atf.governance.StaticAnalysisGovernanceTest
