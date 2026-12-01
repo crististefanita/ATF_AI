@@ -102,9 +102,13 @@ final class QualityAuditReports {
             QualityAuditInputs.require(errors.size() == 1 && integer(errors.get(0), "errors") == 0
                     && integer(errors.get(0), "missingClasses") == 0, "QUALITY-PROCESSING", "Require complete SpotBugs class resolution and zero processing errors.");
             for (Element bug : nodes(root, "BugInstance")) {
-                Element type = first(bug, "Class"), line = first(bug, "SourceLine");
+                List<Element> direct = children(bug, "SourceLine");
+                Element type = first(bug, "Class");
+                Element line = direct.stream().filter(item -> "true".equals(item.getAttribute("primary"))).findFirst()
+                        .orElse(direct.isEmpty() ? first(bug, "SourceLine") : direct.get(0));
                 add(findings, source, module, bug.getAttribute("type"), line.getAttribute("sourcepath"), type.getAttribute("classname"),
                         line.getAttribute("start"), first(bug, "LongMessage").getTextContent());
+                findings.get(findings.size() - 1).put("locationKind", direct.isEmpty() ? "CLASS_OR_MEMBER_CONTEXT" : "DIRECT_SOURCE_LINE");
             }
             QualityAuditInputs.require(summaries.size() == 1 && integer(summaries.get(0), "total_bugs") == findings.size(),
                     "QUALITY-XML", "Reconcile SpotBugs summary and individual observations.");

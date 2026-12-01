@@ -48,6 +48,15 @@ public class QualityAuditGovernanceTest {
                 + fixture.main() + "\"><m:violation rule=\"Example\" beginline=\"1\">Review the contract</m:violation></m:file></m:pmd>");
         Assert.assertEquals(QualityAuditReports.analyzer("pmd", "atf-core", prefixed, fixture.source).get("observations"), 1);
         reject("QUALITY-XML", () -> fixture.report("pmd", "<file name=\"" + fixture.main() + "\"><violation xmlns=\"urn:other\" rule=\"Example\">Must be rejected</violation></file>"));
+        String context = "<BugInstance type=\"EXAMPLE\"><LongMessage>Review the source</LongMessage><Class classname=\"com.Example\"><SourceLine sourcepath=\"com/Example.java\" start=\"1\"/></Class>";
+        String direct = "<SourceLine sourcepath=\"com/Example.java\" start=\"7\" primary=\"true\"/>";
+        String end = "</BugInstance><Errors errors=\"0\" missingClasses=\"0\"/><FindBugsSummary total_bugs=\"1\"/>";
+        Map<?, ?> precise = (Map<?, ?>) ((List<?>) fixture.report("spotbugs", context + direct + end).get("findings")).get(0);
+        Assert.assertEquals(precise.get("line"), "7");
+        Assert.assertEquals(precise.get("locationKind"), "DIRECT_SOURCE_LINE");
+        Map<?, ?> fallback = (Map<?, ?>) ((List<?>) fixture.report("spotbugs", context + end).get("findings")).get(0);
+        Assert.assertEquals(fallback.get("line"), "1");
+        Assert.assertEquals(fallback.get("locationKind"), "CLASS_OR_MEMBER_CONTEXT");
         Assert.assertEquals(fixture.report("pmd", "").get("observations"), 0);
     }
 
