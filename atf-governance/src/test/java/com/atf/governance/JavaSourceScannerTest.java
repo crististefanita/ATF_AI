@@ -17,8 +17,15 @@ public class JavaSourceScannerTest {
     // One known-marker vocabulary keeps source and documentation-code checks aligned.
     private static final Pattern NON_ENGLISH_MARKERS = MarkdownDocumentationRules.languageMarkers();
     private static final String GOVERNANCE_PATH = "atf-governance/src/test/java/com/atf/governance/";
+    private static final Set<String> POLICY_LITERAL_FILES = Set.of(
+            "atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java",
+            "atf-governance/src/main/java/com/atf/governance/DocumentationTechnologyRules.java",
+            "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java");
     private static final Map<String, String> LANGUAGE_DATA_OWNERS = Map.of(
             "atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java", "Known language-policy vocabulary",
+            "atf-governance/src/main/java/com/atf/governance/DocumentationTechnologyRules.java", "Localized catalog labels and scope vocabulary moved with their owner",
+            "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java", "Bounded comment-language vocabulary, not authored diagnostics",
+            GOVERNANCE_PATH + "review/ProjectGovernanceTest.java", "Deliberate localized comment and string inputs for negative and repaired controls",
             GOVERNANCE_PATH + "DocumentationEditionGovernanceTest.java", "Deliberate Romanian translation examples and localized-data fixtures",
             GOVERNANCE_PATH + "DocumentationStructureGovernanceTest.java", "Deliberate Romanian translation and literal-data fixtures",
             GOVERNANCE_PATH + "FeedbackGovernanceTest.java", "Deliberate Romanian feedback-schema labels",
@@ -72,18 +79,21 @@ public class JavaSourceScannerTest {
     @Test
     public void languageDataExceptionsAreExactAndCannotHideCommentsOrIdentifiers() throws Exception {
         try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
-            String data = "atf-tests/src/test/java/LanguageFixture.java";
-            fixture.write(data, "class LanguageFixture { String city = \"Timișoara\"; }\n");
-            Map<String, String> owners = Map.of(data, "Explicit localized input fixture");
-            Assert.assertTrue(languageViolations(fixture.root, Map.of(data, " ")).stream()
-                    .anyMatch(value -> value.contains("ENG-DIAGNOSTIC")), "Blank ownership cannot waive a diagnostic marker.");
-            Assert.assertTrue(languageViolations(fixture.root, owners).isEmpty());
-            fixture.write(data, "// Pentru rulare\nclass LanguageFixture { int numarUtilizatori; String city = \"Timișoara\"; }");
-            List<String> failures = languageViolations(fixture.root, owners);
-            Assert.assertTrue(failures.stream().anyMatch(value -> value.contains("ENG-COMMENT")));
-            Assert.assertTrue(failures.stream().anyMatch(value -> value.contains("ENG-IDENTIFIER")));
-            fixture.write(data, "class LanguageFixture { String city = \"Local input\"; }");
-            Assert.assertTrue(languageViolations(fixture.root, owners).stream().anyMatch(value -> value.contains("ENG-STALE-EXCEPTION")));
+            for (String data : java.util.stream.Stream.concat(java.util.stream.Stream.of("atf-tests/src/test/java/LanguageFixture.java"),
+                    POLICY_LITERAL_FILES.stream()).collect(java.util.stream.Collectors.toList())) {
+                fixture.write(data, "class LanguageFixture { String city = \"Timișoara\"; }\n");
+                Map<String, String> owners = Map.of(data, "Explicit localized input fixture");
+                Assert.assertTrue(languageViolations(fixture.root, Map.of(data, " ")).stream()
+                        .anyMatch(value -> value.contains("ENG-DIAGNOSTIC")), "Blank ownership cannot waive a diagnostic marker.");
+                Assert.assertTrue(languageViolations(fixture.root, owners).isEmpty());
+                fixture.write(data, "// Pentru rulare\nclass LanguageFixture { int numarUtilizatori; String city = \"Timișoara\"; }");
+                List<String> failures = languageViolations(fixture.root, owners);
+                Assert.assertTrue(failures.stream().anyMatch(value -> value.contains("ENG-COMMENT")));
+                Assert.assertTrue(failures.stream().anyMatch(value -> value.contains("ENG-IDENTIFIER")));
+                fixture.write(data, "class LanguageFixture { String city = \"Local input\"; }");
+                Assert.assertTrue(languageViolations(fixture.root, owners).stream().anyMatch(value -> value.contains("ENG-STALE-EXCEPTION")));
+                Files.delete(fixture.root.resolve(data));
+            }
         }
     }
 
@@ -118,7 +128,7 @@ public class JavaSourceScannerTest {
         }
         for (String owner : literalOwners.keySet()) {
             if (GovernanceFiles.MODULES.stream().noneMatch(module -> owner.startsWith(module + "/src/test/java/"))
-                    && !owner.equals("atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java")) {
+                    && !POLICY_LITERAL_FILES.contains(owner)) {
                 failures.add(owner + ": ENG-EXCEPTION-SCOPE language-data owners belong to exact test/policy fixtures");
             }
             if (!used.contains(owner)) failures.add(owner + ": ENG-STALE-EXCEPTION remove unused language-data exceptions");
