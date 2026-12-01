@@ -662,6 +662,24 @@ public class FrameworkArchitectureGovernanceTest {
     }
 
     @Test
+    public void portableReviewHasAnExactSemanticOwnerFamilyAndRejectsGrowthOrSubstitution() throws Exception {
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            String directory = "atf-governance/src/main/java/com/atf/governance/review/";
+            String original = directory + "ProjectGovernance.java";
+            fixture.write(original, "package com.atf.governance.review; public class ProjectGovernance {}\n");
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            String extra = directory + "Unreviewed.java";
+            fixture.write(extra, "package com.atf.governance.review; public class Unreviewed {}\n");
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+            Files.delete(fixture.root.resolve(original));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+            Files.delete(fixture.root.resolve(extra));
+            fixture.write(original, "package com.atf.governance.review; public class ProjectGovernance {}\n");
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+        }
+    }
+
+    @Test
     public void applicationTestsRequireUsedProductSubjectsRatherThanFrameworkOnlyOrMarkerImports() throws Exception {
         try (GovernanceFiles.Fixture fixture = reactor()) {
             fixture.write("atf-tests/src/main/java/com/ui/support/model/Invoice.java",

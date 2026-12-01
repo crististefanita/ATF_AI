@@ -82,7 +82,7 @@ owns collapsed commands, scope, exits and proof limits.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 629 maintained methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 631 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation
@@ -93,6 +93,8 @@ of consumers of this rule JAR.
 <a id="verification-packages"></a>
 <details>
 <summary>Verification packages and private fixtures</summary>
+
+The four portable source-review owners form the explicitly registered com.atf.governance.review family. Its growth/substitution control rejects unreviewed helper files.
 
 Rules and private controls use com.atf.governance. UI source-boundary checks live in its ui subgroup: they inspect architecture rather than own browser behavior. The same rule family governs every module test namespace.
 

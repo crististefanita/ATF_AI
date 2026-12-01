@@ -686,6 +686,18 @@ mvn -B -ntp -pl atf-governance -am package -DskipTests
 java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
 ```
 
+For Unicode paths on Windows, keep the native argument ASCII and read path data
+from UTF-8 Properties. Declare exactly root and out, without duplicate keys.
+
+```properties
+root=../other-project
+out=../project-review-002
+```
+
+```powershell
+java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+```
+
 Use a new external output with an existing parent. Paths are caller-supplied;
 the project need not live in this workspace. The ordinary gate remains required
 for publishing this module; skipTests above only prepares the optional reader.

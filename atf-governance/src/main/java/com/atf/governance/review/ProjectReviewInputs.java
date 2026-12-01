@@ -23,6 +23,22 @@ final class ProjectReviewInputs {
 
     private ProjectReviewInputs() { }
 
+    static Map<String, String> options(Path file) throws IOException {
+        java.util.Properties values = new UniqueProperties();
+        try (var reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) { values.load(reader); }
+        if (!values.stringPropertyNames().equals(Set.of("root", "out"))
+                || values.getProperty("root").isBlank() || values.getProperty("out").isBlank())
+            throw new IOException("PORT-OPTIONS: declare exactly nonblank root and out in UTF-8 Properties.");
+        return Map.of("root", values.getProperty("root"), "out", values.getProperty("out"));
+    }
+
+    private static final class UniqueProperties extends java.util.Properties {
+        @Override public synchronized Object put(Object key, Object value) {
+            if (containsKey(key)) throw new IllegalArgumentException("PORT-OPTIONS: duplicate option " + key);
+            return super.put(key, value);
+        }
+    }
+
     static Path root(Path candidate) throws IOException {
         if (!Files.isDirectory(candidate, LinkOption.NOFOLLOW_LINKS) || Files.isSymbolicLink(candidate))
             throw new IOException("PORT-ROOT: select an existing ordinary project directory; ancestor discovery is not used.");
