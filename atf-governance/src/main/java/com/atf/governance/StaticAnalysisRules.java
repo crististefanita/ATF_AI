@@ -41,7 +41,7 @@ final class StaticAnalysisRules {
         return findings;
     }
 
-    private static void validatePlugins(Element profile, List<String> findings) {
+    static void validatePlugins(Element profile, List<String> findings) {
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
                 "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true"),

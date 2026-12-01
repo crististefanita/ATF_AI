@@ -57,7 +57,7 @@ public class ExtentScreenshotArtifactSmokeTest {
 
     @Test
     public void extent_screenshot_policy_matrix_does_not_publish_fake_screenshots() {
-        String text = "Știință";
+        String text = "Unicode-" + (char) 0x03a9 + '-' + (char) 0x4e2d;
         UIEngine fixture = new ScreenshotPayloadUiEngine(text);
         String decoded = new String(Base64.getDecoder().decode(fixture.captureScreenshotAsBase64()),
                 java.nio.charset.StandardCharsets.UTF_8);
