@@ -663,3 +663,105 @@ acestui contract. Folosește [ghidul de proiectare](../Test_Design_Best_Practice
 ## Validarea aplicației
 
 Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
+
+<a id="documentation-rule-owners"></a>
+## Responsabilitățile regulilor de documentație
+
+Cerința DOC-OWNERS-001: cataloagele tehnologiilor, lizibilitatea și paritatea
+edițiilor au evaluatori separați. Păstrați fațada Markdown și diagnosticele;
+mutați invariantul cu aceleași controale negative și reparate, nu după lungime.
+
+| Evaluator | Responsabilitate | Dovezi |
+|---|---|---|
+| DocumentationTechnologyRules | Declarații POM active, domenii și legături către responsabili | Controalele cataloagelor rădăcină și de modul |
+| DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
+| DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
+| DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
+
+Parsarea Markdown comună rămâne în fațadă în această extragere incrementală.
+Coeziunea pachetelor se revizuiește separat de lungimea fișierelor. Păstrați
+contractele clientului API separate de validare; helperii de teste rămân lângă
+responsabilul dovezii. Pragul de dimensiune este consultativ până când perimetrul,
+excepțiile exacte și controalele de creștere/substituție justifică o regulă locală.
+
+<a id="portable-project-review"></a>
+## Revizia portabilă a proiectului
+
+Cerința GOV-PORTABLE-001: aplicați regulile comune pe un proiect Maven selectat
+explicit, fără a importa structura modulelor acestui framework și fără a executa
+codul proiectului inspectat. Revizia completează poarta locală și uneltele native.
+
+```mermaid
+flowchart LR
+    Input["Proiect declarat"] --> Snapshot["Sursă înghețată"]
+    Snapshot --> Rules["Reguli comune"]
+    Rules --> Review["Candidați și indicii"]
+```
+
+<details>
+<summary>Legendă: limita reviziei surselor</summary>
+
+Săgețile arată capturarea și inspecția surselor. Copia păstrează octeții UTF-8
+originali. Un candidat cere revizie față de baseline-ul aprobat al proiectului;
+nu dovedește un defect, acceptanța aplicației sau randarea observată.
+
+</details>
+
+| Punct de intrare | Perimetru | Rezultat |
+|---|---|---|
+| ProjectGovernance | AST Java, indicii în comentarii și prezentare Markdown comună | Candidați pentru revizia sursei |
+| Poarta Maven locală | Arhitectură locală, cataloage, ediții și contracte de componentă | Verdicte native de test |
+| QualityAudit | Checkout local înghețat și analizatoare native selectate | Dovezi originale ale producătorilor |
+
+CLI-ul portabil cere un JDK complet și doar JAR-ul de guvernanță. Capturează
+Markdown, Java sub un segment src și POM-ul rădăcină, inclusiv fișierele create
+încă neurmărite de Git. Arborii generați target/node_modules și lib/release/artifacts
+din rădăcină sunt excluși explicit în source.json. Respinge rădăcini lipsă, surse
+Java absente, sintaxă invalidă, intrări legate, ieșiri refolosite și derivă observată.
+
+<details>
+<summary>Construiește și apelează revizia portabilă</summary>
+
+```powershell
+mvn -B -ntp -pl atf-governance -am package -DskipTests
+java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+```
+
+Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de
+apelant; proiectul poate fi oriunde. Poarta obișnuită rămâne obligatorie pentru
+publicarea modulului; skipTests de mai sus pregătește doar cititorul opțional.
+
+| Ieșire | Semnificație | Decizia următoare |
+|---|---|---|
+| 0 | Niciun candidat în regulile declarate | Revizuiți perimetrul și limitele dovezii |
+| 1 | Inspecție completă cu candidați | Triați sursa, baseline-ul și responsabilul |
+| 2 | Inspecție incompletă sau intrări respinse | Păstrați refuzul și reparați intrările |
+
+Păstrați source.json, review.json, sursa capturată, hashul JAR-ului producător și
+identitatea JDK-ului executat. Legătura responsabilului din raport se referă la
+contractul acestui producător, nu la un document inventat în proiectul inspectat.
+
+</details>
+
+Pragul de opt tipuri pe director/set de surse cere
+revizie, nu numără defecte și nu dă automat note. Identitățile tipurilor arată
+creșterea și substituția; limita numerică nu dovedește coeziunea semantică.
+Indiciile de limbă sunt limitate. Parsarea folosește JDK-ul executat fără
+rezoluția simbolurilor sau procesoare de adnotări. Analizatoarele native, legăturile,
+tehnologiile, sensul traducerii și geometria randată cer verificări proprii
+calificate. Nu copiați mecanic convențiile exacte ale altui proiect.
+
+<a id="feedback-assessment"></a>
+## Ciclul feedback-ului și evaluarea
+
+Cerința DOC-FEEDBACK-HYGIENE-001: feedback-ul activ conține lacune deschise,
+responsabili, prioritate, calitate și criterii observabile de închidere. Promovați
+regulile stabile la responsabil înainte de retragerea narațiunilor încheiate;
+păstrați legăturile și dovezile originale în Git sau dosarul extern. Nu repetați
+note și jurnale de execuție în secțiunea activă sau pagina de feedback a modulelor.
+
+Prioritatea și calitatea au scări întregi distincte de la 1 la 100. Prioritatea
+este round(0.50 × impact + 0.30 × expunere/risc + 0.20 × urgență). Calitatea este
+round(0.40 × corectitudine + 0.30 × verificare + 0.30 × claritate), cu jumătățile
+rotunjite în sus. Sunt judecăți de revizie delimitate, nu procente de acoperire.
+Păstrați intrările și observațiile cu dovezile; nu renotați istoricul vechi.

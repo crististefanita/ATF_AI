@@ -8,7 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Checks diagram presentation in maintained Markdown; semantic truth and rendered geometry require review. */
-final class DocumentationPresentationRules {
+public final class DocumentationPresentationRules {
     private static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
     private static final Pattern FLOW = Pattern.compile("^(?:flowchart|graph)\\s+(LR|RL|TB|TD|BT)\\b");
     private static final Pattern NESTED_DIRECTION = Pattern.compile("^direction\\s+(LR|RL|TB|TD|BT)\\b");
@@ -19,6 +19,15 @@ final class DocumentationPresentationRules {
     private DocumentationPresentationRules() { }
 
     static List<String> validate(String relative, List<String> lines) {
+        return validate(relative, lines, true);
+    }
+
+    /** Shared presentation checks without ATF_AI's module names or overview schema. */
+    public static List<String> validatePortable(String relative, List<String> lines) {
+        return validate(relative, lines, false);
+    }
+
+    private static List<String> validate(String relative, List<String> lines, boolean localModuleContracts) {
         List<String> findings = new ArrayList<>();
         String fence = null;
         boolean mermaid = false;
@@ -27,7 +36,7 @@ final class DocumentationPresentationRules {
         int headings = 0;
         int detailsDepth = 0;
         int diagramCount = 0;
-        boolean module = GovernanceFiles.MODULES.stream().anyMatch(owner -> relative.equals(owner + "/README.md"));
+        boolean module = localModuleContracts && GovernanceFiles.MODULES.stream().anyMatch(owner -> relative.equals(owner + "/README.md"));
         boolean packageNotes = module && !relative.equals("atf-tests/README.md");
         int packageAnchors = 0;
         boolean awaitingPackageDisclosure = false;

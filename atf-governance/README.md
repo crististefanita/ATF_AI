@@ -63,13 +63,27 @@ Păstrează rapoartele originale, respinge intrările incomplete și verifică s
 colapsate, stările, limitele blocării și structura dovezilor.
 
 <a id="ownership"></a>
+## Revizia reutilizabilă a proiectelor
+
+[ProjectGovernance](src/main/java/com/atf/governance/review/ProjectGovernance.java)
+inspectează sursele unui proiect Maven explicit prin AST și reguli Markdown comune.
+Păstrează intrările exacte și recomandări cu indicii, fără a executa codul țintei.
+[Contractul portabil](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
+deține comenzile colapsate, perimetrul, ieșirile și limitele dovezii.
+
+| Responsabil | Contract |
+|---|---|
+| ProjectReviewInputs | Admiterea surselor, copie, hashuri și dovezi |
+| ProjectJavaRules | Sintaxă, comentarii și candidați de coeziune |
+| ProjectDocumentationRules | Lizibilitate comună fără schema locală |
+
 ## Responsabilități
 
 | Rădăcină de surse | Responsabilitate |
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 617 de metode menținute din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 629 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
