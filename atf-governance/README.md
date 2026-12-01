@@ -37,10 +37,11 @@ Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) sets the Ja
 ### Module boundary
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Owned source trees"] --> Rules["Rules and boundaries"]
-    Rules --> Finding["Finding + repair hint"]
-    Cases["Negative controls"] --> Rules
+    Source["Owned source trees"] -->|inspects| Rules["Rules and boundaries"]
+    Rules -->|explains| Finding["Finding + repair hint"]
+    Cases["Negative controls"] -->|challenges| Rules
 ```
 
 <details>
@@ -59,7 +60,7 @@ inspection does not establish remote application behavior.
 The JDK-only [QualityAudit entry point](src/main/java/com/atf/governance/QualityAudit.java)
 coordinates native governance and static analyzers from a frozen checkout.
 It preserves original reports, rejects incomplete inputs and checks main/test scope.
-The [audit guide](../docs/Static_Analysis.md#maintained-audit-command) owns collapsed
+The [audit guide](../docs/quality/Static_Analysis.md#maintained-audit-command) owns collapsed
 commands, outcome meanings, locking limits and the evidence layout.
 
 ## Reusable project review
@@ -82,7 +83,7 @@ owns collapsed commands, scope, exits and proof limits.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 631 maintained methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 637 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation

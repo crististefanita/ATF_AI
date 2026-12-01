@@ -39,10 +39,11 @@ Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11
 ### Module boundary
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Local["Application components"] --> Product["Product helpers"]
-    Journeys["Existing journeys"] --> Product
-    Selectors["Invoice selectors"] --> Pages["Product pages"]
+    Local["Application components"] -->|verifies| Product["Product helpers"]
+    Journeys["Existing journeys"] -->|exercises| Product
+    Selectors["Invoice selectors"] -->|locates| Pages["Product pages"]
 ```
 
 <details>
@@ -96,21 +97,23 @@ use product pages and stay here, with both providers on the classpath.
 ## Validation boundaries
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Test intent"] --> Act["Action / service"]
-    Act --> Observe["Observation"]
-    Observe --> Validate["Validation"]
-    Validate -. integration seam .-> Report["Reporting adapter"]
+    Test["Test intent"] -->|invokes| Act["Action / service"]
+    Act -->|observes| Observe["Observation"]
+    Observe -->|checks| Validate["Validation"]
 ```
 
 <details>
-<summary>Legend: responsibility and reporting seam</summary>
+<summary>Legend: scenario and validation ownership</summary>
 
-Solid arrows show the scenario and its oracle. The dotted edge is the boundary for a later reporting adapter; no new backend or event bus is introduced. Main contains product validation helpers; test contains annotated cases and private engine doubles.
+Arrows show scenario intent, execution, observed state and owned validation.
+Product validation helpers stay in main; annotated cases and private engine
+doubles stay in test.
 
 </details>
 
-API cases call UserValidation; UI cases use product and contract validators. ValidationAudit records subject evidence and restores the invocation reporter. See the [test design guide](../docs/Test_Design_Best_Practices.md#application-validation-layer) for the exact owners and lifecycle.
+API cases call UserValidation; UI cases use product and contract validators. ValidationAudit records subject evidence and restores the invocation reporter. See the [test design guide](../docs/testing/Test_Design_Best_Practices.md#application-validation-layer) for the exact owners and lifecycle.
 
 ## Execution
 

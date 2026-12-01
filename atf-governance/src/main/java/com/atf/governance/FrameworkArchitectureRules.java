@@ -34,13 +34,13 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /** Structural guards complement native and browser behavior tests. */
-final class FrameworkArchitectureRules {
-    static final String UI_SPI = "com.ui.engine.UiEngineProvider";
-    static final String REPORTING_SPI = "com.reporting.spi.ReportingBackend";
-    static final List<String> MAINTAINED_SUITES = List.of(
+public final class FrameworkArchitectureRules {
+    public static final String UI_SPI = "com.ui.engine.UiEngineProvider";
+    public static final String REPORTING_SPI = "com.reporting.spi.ReportingBackend";
+    public static final List<String> MAINTAINED_SUITES = List.of(
             "framework-local.xml", "framework-aggregate.xml", "framework-browser.xml",
             "framework-api.xml", "framework-ui.xml", "framework-reporting.xml", "framework-governance.xml");
-    static final Map<String, List<String>> OWNED_SUITES = Map.of(
+    public static final Map<String, List<String>> OWNED_SUITES = Map.of(
             "atf-core", List.of("framework-local.xml"),
             "atf-api", List.of("framework-local.xml", "framework-api.xml"),
             "atf-playwright", List.of("framework-local.xml", "framework-browser.xml"),
@@ -49,7 +49,7 @@ final class FrameworkArchitectureRules {
             "atf-governance", List.of("framework-governance.xml"),
             "atf-tests", List.of("framework-local.xml", "framework-browser.xml", "framework-ui.xml"));
     // Exact manual-only exclusions: additions and removals require an explicit policy review.
-    static final Map<String, String> SUITE_EXEMPTIONS = Map.ofEntries(
+    public static final Map<String, String> SUITE_EXEMPTIONS = Map.ofEntries(
             Map.entry("com.api.tests.PositiveUserTests", "manual live API writes"),
             Map.entry("com.api.tests.EndToEndUserLifecycleTests", "manual live API lifecycle"),
             Map.entry("com.api.tests.NegativeUserTests", "manual live API writes"),
@@ -78,16 +78,16 @@ final class FrameworkArchitectureRules {
             "com.ui.support.actions.UiActionWait", "com.ui.support.actions.UiInteractionActions",
             "com.ui.support.actions.UiNavigationActions", "com.ui.support.actions.UiReadActions",
             "com.ui.support.actions.UiNetworkActions", "com.ui.support.wait.WaitUtils");
-    static final Set<String> PAUSE_OWNERS = Set.of(
+    public static final Set<String> PAUSE_OWNERS = Set.of(
             "atf-api/src/main/java/com/api/utils/ApiSleeper.java",
             "atf-core/src/main/java/com/ui/wait/UiSleeper.java",
             "atf-core/src/main/java/com/support/contract/wait/AtfTestWaiter.java");
-    static final String CONSOLE_OWNER = "atf-core/src/main/java/com/reporting/utils/ConsoleLogger.java";
+    public static final String CONSOLE_OWNER = "atf-core/src/main/java/com/reporting/utils/ConsoleLogger.java";
 
     private FrameworkArchitectureRules() { }
 
     /** Structural JDK-call ownership and catch policy; behavioral wait tests provide independent evidence. */
-    static List<String> validateExecution(Path root) throws Exception {
+    public static List<String> validateExecution(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
         Set<String> observedPauses = new HashSet<>();
         Set<String> observedConsoles = new HashSet<>();
@@ -116,7 +116,7 @@ final class FrameworkArchitectureRules {
     }
 
     /** Explicit TestNG gates must not silently omit regressions or start live application writes. */
-    static List<String> validateSuites(Path root) throws Exception {
+    public static List<String> validateSuites(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
         Set<String> executable = executableTests(root, violations);
         Map<String, Set<String>> selections = new LinkedHashMap<>();
@@ -196,7 +196,7 @@ final class FrameworkArchitectureRules {
         return factory.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
     }
 
-    static Set<String> executableTests(Path root, List<String> violations) throws Exception {
+    public static Set<String> executableTests(Path root, List<String> violations) throws Exception {
         List<Path> sources = new ArrayList<>();
         for (String module : GovernanceFiles.MODULES)
             sources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java"));
@@ -284,7 +284,7 @@ final class FrameworkArchitectureRules {
         }
     }
 
-    static List<String> validate(Path root) throws Exception {
+    public static List<String> validate(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
         validatePackages(root, violations);
         Element parent = GovernanceFiles.pom(root.resolve("pom.xml"));
@@ -623,7 +623,7 @@ final class FrameworkArchitectureRules {
     }
 
     /** Scenarios call named product validations; low-level oracles remain in their owned helpers. */
-    static List<String> validateApplicationValidationLayers(Path root) throws Exception {
+    public static List<String> validateApplicationValidationLayers(Path root) throws Exception {
         List<String> findings = new ArrayList<>();
         Pattern assertionImport = Pattern.compile("\\bimport\\s+(?:static\\s+)?(?:org\\.testng\\.Assert|com\\.api\\.validation\\.(?:ResponseValidator|SchemaValidator))(?:[.;])");
         Pattern directOracle = Pattern.compile("\\b(?:Assert\\s*\\.\\s*(?:assert\\w*|expectThrows|fail)|(?:ResponseValidator|SchemaValidator)\\s*\\.)");
@@ -648,7 +648,13 @@ final class FrameworkArchitectureRules {
         boolean portableReview = source.namespace.equals("com.atf.governance.review")
                 && Set.of("ProjectGovernance.java", "ProjectReviewInputs.java", "ProjectJavaRules.java", "ProjectDocumentationRules.java")
                 .contains(source.file.getFileName().toString());
-        if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance") && !portableReview)
+        boolean documentationOwner = source.namespace.equals("com.atf.governance.documentation")
+                && Set.of("DocumentationEditionRules.java", "DocumentationGovernanceFixtures.java", "DocumentationPresentationRules.java",
+                "DocumentationReadabilityRules.java", "DocumentationTechnologyRules.java", "DocumentationTranslationRules.java",
+                "MarkdownDocumentationRules.java", "DiagramStyleRules.java").contains(source.file.getFileName().toString());
+        boolean layoutOwner = source.namespace.equals("com.atf.governance.layout")
+                && source.file.getFileName().toString().equals("DirectoryLayoutRules.java");
+        if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance") && !portableReview && !documentationOwner && !layoutOwner)
             violations.add(location + "PACKAGE-OWNER source governance helpers belong under com.atf.governance");
         for (String engine : List.of("playwright", "selenium")) {
             String implementation = "com.ui.engine." + engine;

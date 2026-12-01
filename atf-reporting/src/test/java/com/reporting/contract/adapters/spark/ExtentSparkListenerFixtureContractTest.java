@@ -9,7 +9,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.reporting.TestStatus;
 import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.contract.ids.AtfTestGroups;
-import com.reporting.contract.adapters.support.ApiReportSubject;
+import com.reporting.contract.adapters.support.subjects.ApiReportSubject;
 import com.reporting.contract.adapters.audit.ExtentRuntimeOverviewTables;
 import com.reporting.contract.adapters.support.ExtentAdapterContractSupport;
 import com.ui.tests.reporting.UiReportSubject;

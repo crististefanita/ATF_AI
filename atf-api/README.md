@@ -36,10 +36,11 @@ Coordinates: `com.ai:atf-api:1.0.0`. The [parent](../pom.xml) sets the Java 11 t
 ### Module boundary
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Consumer["Consumer API checks"] --> API["atf-api"]
-    API --> HTTP["REST Assured"]
-    API --> Core["Core contracts"]
+    Consumer["Consumer API checks"] -->|invokes| API["atf-api"]
+    API -->|executes| HTTP["REST Assured"]
+    API -->|uses| Core["Core contracts"]
 ```
 
 <details>
@@ -121,11 +122,12 @@ nonpositive intervals and null callbacks fail before observations. Sleep uses
 the remaining monotonic budget; it cannot extend a wait by the full poll interval.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Admit["Validate inputs"] --> Observe["Observe response"]
-    Observe --> Match{"Match?"}
-    Match -->|yes| Result["Return observation"]
-    Match -->|no| Budget{"Budget remains?"}
+    Admit["Inputs"] -->|calls| Observe["Response"]
+    Observe -->|compares| Match{"Match?"}
+    Match -->|yes| Result["Observation"]
+    Match -->|no| Budget{"Time left?"}
     Budget -->|no| Result
     Budget -->|capped sleep| Observe
 ```

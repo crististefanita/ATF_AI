@@ -2,7 +2,7 @@
 
 This guide explains which existing checks answer a change, what they observe,
 and how their results support a claim. Start with the design boundaries below;
-use the [command cookbook](Testing_Commands.md) for setup and execution recipes.
+use the [command cookbook](testing/Testing_Commands.md) for setup and execution recipes.
 
 <a id="test-design-contracts"></a>
 ## Three lanes, explicit proof
@@ -12,6 +12,7 @@ executor; UI uses the same engine contract through two independent providers.
 A test must observe the result at the boundary it claims to protect.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["API check"] -->|executes| Request["Request executor"]
     UI["UI check"] -->|delegates| Port["UIEngine"]
@@ -56,6 +57,7 @@ These are distinct proof levels, even when they protect the same abstraction.
 | Existing application behavior | Explicit concrete class | Target deployment, identities and persisted state |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Boundary["Choose boundary"] -->|select| Check["Existing checks"]
     Check -->|observe| Result["Native outcome"]
@@ -92,8 +94,8 @@ state or failure identity, retain negative controls and verify the actual repair
 See [module test ownership](Module_Test_Ownership.md) for source and test-JAR boundaries.
 
 The [method inventory policy](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-pins all 631 existing methods and 122 executable class owners. Inventory checks
-do not establish execution. Use the [local baseline recipe](Testing_Commands.md#local-baseline).
+pins all 637 existing methods and 124 executable class owners. Inventory checks
+do not establish execution. Use the [local baseline recipe](testing/Testing_Commands.md#local-baseline).
 
 ## Selective checks
 
@@ -106,7 +108,7 @@ do not establish execution. Use the [local baseline recipe](Testing_Commands.md#
 
 A class filter can explicitly allow upstream modules with no match to continue.
 Inspect the requested identities and native outcomes; compilation or an empty
-selection is insufficient proof. [Selective recipes](Testing_Commands.md#selective-checks)
+selection is insufficient proof. [Selective recipes](testing/Testing_Commands.md#selective-checks)
 state the real owner and keep focused results separate from full qualification.
 
 ## Browser preparation and checks
@@ -127,17 +129,17 @@ the application suite retains those two existing checks.
 
 Prepare the Chromium revision selected by the pinned Java SDK, then verify actual
 page/response behavior. Browser acquisition alone is not execution evidence.
-See the [Playwright preparation](Testing_Commands.md#playwright-runtime).
+See the [Playwright preparation](testing/Testing_Commands.md#playwright-runtime).
 
 ### Selenium pinned Manager route
 
 Align the browser, driver and typed CDP with the POM-owned matrix; retain their
 actual identities with the result. Cache overrides and Manager preparation belong
-to the [Selenium recipe](Testing_Commands.md#selenium-pinned-manager-route).
+to the [Selenium recipe](testing/Testing_Commands.md#selenium-pinned-manager-route).
 
 ### Complete browser selection
 
-Run the [complete browser selection](Testing_Commands.md#complete-browser-selection)
+Run the [complete browser selection](testing/Testing_Commands.md#complete-browser-selection)
 after preparing both runtimes. Local-page success does not establish public
 application acceptance. Preserve complete screenshots and original failures.
 
@@ -152,7 +154,7 @@ Reconcile statuses, counts, timing and attachments with the original native
 results. Other modules retain their own Surefire reports. Metadata-only report
 subjects supply controlled presentation inputs and do not represent an application execution.
 
-Use the [reporting recipes](Testing_Commands.md#reporting-acceptance).
+Use the [reporting recipes](testing/Testing_Commands.md#reporting-acceptance).
 
 ## Application journeys
 
@@ -163,7 +165,7 @@ uses fixtures/doubles and makes no GoRest request.
 [PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 contains two existing GoRest writes. Missing credentials can produce setup SKIP;
 that is not application acceptance. Use the
-[application prerequisites](Testing_Commands.md#application-journeys).
+[application prerequisites](testing/Testing_Commands.md#application-journeys).
 
 <a id="existing-product-e2e-audit"></a>
 ## Retained product UI audit
@@ -185,7 +187,7 @@ separate from framework-ui and framework-browser.
 
 The [living principles](Living_Architecture_UI_API_doc_v1_0.md#retained-principles),
 [per-engine publication contract](../artifacts/reports/README.md#retained-ui-report-publication)
-and [retained UI recipes](Testing_Commands.md#retained-product-ui-audit) own the details.
+and [retained UI recipes](testing/Testing_Commands.md#retained-product-ui-audit) own the details.
 
 ## Run location and scope
 
@@ -197,7 +199,7 @@ inventory and desktop-browser scope; do not add journeys or use emulators.
 ## Explicit configuration
 
 Resolve an existing consumer file once at the reactor root before Maven enters
-modules. The [configuration recipe](Testing_Commands.md#explicit-configuration)
+modules. The [configuration recipe](testing/Testing_Commands.md#explicit-configuration)
 explains resource replacement, JVM precedence and portable resolution.
 
 ## Output and evidence
@@ -209,9 +211,9 @@ explains resource replacement, JVM precedence and portable resolution.
 | Retained UI reader | One audited reader per engine | Same subjects/statuses in native XML and report |
 | Atlas understanding | One HTML per project in artifacts/atlas/current | Captured source/evidence and explicit unknowns |
 
-Keep each run separate. The [output cookbook](Testing_Commands.md#output-and-evidence)
+Keep each run separate. The [output cookbook](testing/Testing_Commands.md#output-and-evidence)
 owns default paths; the [artifact contract](../artifacts/README.md#verification)
 owns publication and consistency checks. Atlas retrieval helps review source
 claims; retrieval or a successful consistency check supplies no fresh test execution.
 
-Fixture, layering and validation conventions are maintained in the [test design guide](Test_Design_Best_Practices.md).
+Fixture, layering and validation conventions are maintained in the [test design guide](testing/Test_Design_Best_Practices.md).

@@ -249,12 +249,12 @@ public final class ExtentSparkReportFixtures {
                         "runtime_single_class_passed_two",
                         List.of(
                                 SyntheticRuntimeInvocation.passed(
-                                        "com.reporting.contract.adapters.support.ApiReportSubject",
+                                        "com.reporting.contract.adapters.support.subjects.ApiReportSubject",
                                         "runtime_single_class_passed_one",
                                         start
                                 ),
                                 SyntheticRuntimeInvocation.passed(
-                                        "com.reporting.contract.adapters.support.ApiReportSubject",
+                                        "com.reporting.contract.adapters.support.subjects.ApiReportSubject",
                                         "runtime_single_class_passed_two",
                                         start + 1
                                 )
@@ -295,12 +295,12 @@ public final class ExtentSparkReportFixtures {
                         "runtime_audit_failed_one",
                         List.of(
                                 SyntheticRuntimeInvocation.passed(
-                                        "com.reporting.contract.adapters.support.ApiReportSubject",
+                                        "com.reporting.contract.adapters.support.subjects.ApiReportSubject",
                                         "runtime_audit_passed_one",
                                         start
                                 ),
                                 SyntheticRuntimeInvocation.passed(
-                                        "com.reporting.contract.adapters.support.ApiReportSubject",
+                                        "com.reporting.contract.adapters.support.subjects.ApiReportSubject",
                                         "runtime_audit_passed_two",
                                         start + 1
                                 ),

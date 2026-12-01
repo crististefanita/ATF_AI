@@ -23,11 +23,12 @@ The seven-module reactor gives [API](../../atf-api/README.md) and [governance](.
 | How are generated reports separated from maintained sources? | [Artifacts](../../artifacts/README.md) and [report archive](../../artifacts/reports/README.md) |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Source, POM and tests"] --> Owner["Owning contract"]
-    Owner --> Check["Check or review"]
-    Check --> Evidence["Observed evidence"]
-    Evidence --> Update["Owner guide and feedback"]
+    Source["Source, POM and tests"] -->|identifies| Owner["Owning contract"]
+    Owner -->|selects| Check["Check or review"]
+    Check -->|produces| Evidence["Observed evidence"]
+    Evidence -->|updates| Update["Owner guide and feedback"]
     Check -. reproducible gap .-> Source
 ```
 
@@ -46,10 +47,10 @@ and scoped closure evidence.
 | Owner | Current guard surface | What its result establishes |
 |---|---|---|
 | Architecture | [Architecture rules](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) and [existing fixtures](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) | Module/provider boundaries, source visibility and supported execution-ownership rules |
-| Documentation | [Markdown rules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java) and [root tests](../../atf-governance/src/test/java/com/atf/governance/DocumentationRootGovernanceTest.java) | README, editions, Living, structure, feedback and publication have separate owners; both suites register each |
-| Readability | [Reader-oriented rules and component cases](../../atf-governance/src/test/java/com/atf/governance/DocumentationReadabilityRulesTest.java) | Strategy paragraph decisions, bounded reference prose and closed Maven recipes |
-| Presentation | [Diagram rules](../../atf-governance/src/main/java/com/atf/governance/DocumentationPresentationRules.java) | Horizontal flows, adjacent closed legends and desktop geometry review |
-| Edition review | [Translation controls](../../atf-governance/src/main/java/com/atf/governance/DocumentationTranslationRules.java) | Supported Romanian signals, unchanged English blocks and complete review-digest freshness |
+| Documentation | [Markdown rules](../../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java) and [root tests](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java) | README, editions, Living, structure, feedback and publication have separate owners; both suites register each |
+| Readability | [Reader-oriented rules and component cases](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java) | Strategy paragraph decisions, bounded reference prose and closed Maven recipes |
+| Presentation | [Diagram rules](../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) | Horizontal flows, adjacent closed legends and desktop geometry review |
+| Edition review | [Translation controls](../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTranslationRules.java) | Supported Romanian signals, unchanged English blocks and complete review-digest freshness |
 | Source inspection | [Java scanner fixtures](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java) | Supported lexical regions, English known-marker policy and exact data exceptions |
 | Behavior | Tests linked by the [coverage map](../../atf-atlas/Coverage_Map.md) | Their explicit observed outcomes and fixture scope |
 
@@ -68,13 +69,14 @@ that a green suite proves the whole policy.
 | Closure | Which exact observation changed, and what still remains unknown? | Source commits, actual selected results and scoped feedback |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Claim["Documented claim"] --> Guard["Source guard"]
-    Claim --> Review["Meaning review"]
-    Review --> Render["Desktop review"]
-    Guard --> Evidence["Scoped proof"]
-    Render --> Evidence
-    Evidence --> Closure["Guide and feedback"]
+    Claim["Documented claim"] -->|checks| Guard["Source guard"]
+    Claim -->|reviews| Review["Meaning review"]
+    Review -->|inspects| Render["Desktop review"]
+    Guard -->|supports| Evidence["Scoped proof"]
+    Render -->|supports| Evidence
+    Evidence -->|updates| Closure["Guide and feedback"]
 ```
 
 <details>
@@ -96,3 +98,5 @@ The supported style checks apply to all maintained Markdown.
 - The [failure guide](Failure_Diagnostics.md) explains the emitted location, rule, repair hint, owner and recheck command.
 
 See [test ownership and package migration](../Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
+
+The [documentation standard](Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.

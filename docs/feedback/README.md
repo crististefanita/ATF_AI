@@ -18,7 +18,7 @@ scope keeps the existing E2E inventory and excludes emulators and new Atlas work
 ## Verified corrections
 
 Completed work is retired from the active table. The [rule-owner policy](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-and [audit guide](../Static_Analysis.md) own current behavior; Git preserves the
+and [audit guide](../quality/Static_Analysis.md) own current behavior; Git preserves the
 original source, failed observations and completed M-012/M-013 review narratives.
 
 <a id="recording-and-closing-feedback"></a>

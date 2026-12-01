@@ -3,10 +3,10 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {atlasFailure,parseAtlasJson,requireAtlas} from './atlas-diagnostics.mjs';
-import {validateFlowExecutionBindings} from './atlas-execution.mjs';
-import {validateAtlasBehavior} from './atlas-behavior.mjs';
-import {validateSemanticBaseline,validateSemanticFacets} from './atlas-semantics.mjs';
+import {atlasFailure,parseAtlasJson,requireAtlas} from './atlas/publication/atlas-diagnostics.mjs';
+import {validateFlowExecutionBindings} from './atlas/publication/atlas-execution.mjs';
+import {validateAtlasBehavior} from './atlas/analysis/atlas-behavior.mjs';
+import {validateSemanticBaseline,validateSemanticFacets} from './atlas/analysis/atlas-semantics.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const fail = message => {throw atlasFailure(message);};

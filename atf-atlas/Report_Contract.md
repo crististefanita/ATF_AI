@@ -243,11 +243,12 @@ adapted without restoring old runtime services or generating new product tests.
 `ATLAS-READER-003: Retrieve mandatory audience and numbering policy, author the project-specific projection from actual source, preserve negative controls and repairs, verify the adjacent audit, and inspect native rendering before selecting the final reader.`
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Policy["Retrieved policy"] --> Review["Source and audience review"]
-    Review --> Controls["Component and audit checks"]
-    Controls --> Render["Native visual review"]
-    Render --> Reader["One business reader"]
+    Policy["Retrieved policy"] -->|guides| Review["Source and audience review"]
+    Review -->|checks| Controls["Component and audit checks"]
+    Controls -->|qualifies| Render["Native visual review"]
+    Render -->|publishes| Reader["One business reader"]
 ```
 
 <details>
@@ -268,7 +269,7 @@ source-only observations never become executed through presentation.
 <details>
 <summary>Technical authoring fields and audit layout</summary>
 
-The executable schema is in the [reader validator](../tools/atlas-reader.mjs); the [component fixture](../tools/atlas-reader.test.mjs) shows a generic project. Keep technical fields in the analysis, not in reader prose.
+The executable schema is in the [reader validator](../tools/atlas/reader/atlas-reader.mjs); the [component fixture](../tools/atlas/reader/atlas-reader.test.mjs) shows a generic project. Keep technical fields in the analysis, not in reader prose.
 
 | Field | Responsibility |
 |---|---|
@@ -305,11 +306,11 @@ positive, negative, partial and unknown boundaries.
 | Can the reader reach the explanation? | Click each local link from a closed section in native Chromium | Target the content inside its disclosure |
 | Do diagrams help understanding? | Inspect actual architecture, behavior, labels and legends | Keep source relationships; contain wide graphs without shrinking text |
 
-The [calibration component](../tools/atlas-calibration.mjs) binds observations to
+The [calibration component](../tools/atlas/calibration/atlas-calibration.mjs) binds observations to
 the actual HTML, source revision and source-index identity. It requires both
 1440 and 900 CSS px, native keyboard/navigation observations and reasoned
-comparisons for all six reader sections. Its [controls](../tools/atlas-calibration.test.mjs)
-retain specific failures and actual repairs; the [graph controls](../tools/atlas-reader-graphs.test.mjs)
+comparisons for all six reader sections. Its [controls](../tools/atlas/calibration/atlas-calibration.test.mjs)
+retain specific failures and actual repairs; the [graph controls](../tools/atlas/reader/atlas-reader-graphs.test.mjs)
 protect finite horizontal layout, cycles and original relationships.
 
 <details>
@@ -368,9 +369,9 @@ rendering verifies these bounds at 1440 and 900 CSS px.
 <details>
 <summary>Semantic qualification owners and verification</summary>
 
-- The [semantic component](../tools/atlas-semantics.mjs) and [controls](../tools/atlas-semantics.test.mjs) check promotions and actual repairs.
-- [Execution binding](../tools/atlas-execution.mjs) preserves original testcase identities for facet oracles too.
-- [Native calibration](../tools/atlas-calibration.mjs) compares the actual projection and identity geometry.
+- The [semantic component](../tools/atlas/analysis/atlas-semantics.mjs) and [controls](../tools/atlas/analysis/atlas-semantics.test.mjs) check promotions and actual repairs.
+- [Execution binding](../tools/atlas/publication/atlas-execution.mjs) preserves original testcase identities for facet oracles too.
+- [Native calibration](../tools/atlas/calibration/atlas-calibration.mjs) compares the actual projection and identity geometry.
 - Review data relationships, initialization, side effects, caching and failure routes; do not broaden a narrow oracle into a general guarantee.
 - A historical profile without a semantic dossier remains semantically unqualified even if its HTML envelope is valid.
 
@@ -474,9 +475,9 @@ The reading model remains distinct from architecture and branched behavior.
 <details>
 <summary>Component and rendered verification</summary>
 
-- The [graph component](../tools/atlas-reader-graphs.mjs) retains identities, direction and labels, including cycles.
-- [Controls](../tools/atlas-reader-graphs.test.mjs) refuse template-only nodes and generic relationships; long text is preserved or explicitly refused.
-- [Native calibration](../tools/atlas-calibration.mjs) compares actual text and endpoints, arrowheads, visible outlines and overlaps.
+- The [graph component](../tools/atlas/reader/atlas-reader-graphs.mjs) retains identities, direction and labels, including cycles.
+- [Controls](../tools/atlas/reader/atlas-reader-graphs.test.mjs) refuse template-only nodes and generic relationships; long text is preserved or explicitly refused.
+- [Native calibration](../tools/atlas/calibration/atlas-calibration.mjs) compares actual text and endpoints, arrowheads, visible outlines and overlaps.
 - Captures at 1440 and 900 px bind the HTML, audit and source identities. A stale screenshot or passing metadata cannot qualify current appearance.
 - Historical language badges, internal technical strips and interactive commands do not override the current reader requirements.
 
@@ -505,11 +506,12 @@ before detail; use lists for parallel observations, tables for comparisons and
 diagrams for supported relationships. Do not add decorative diagrams or quotas.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Source and evidence"] --> Structure["Reader sections"]
-    Structure --> Layout["Tables and legends"]
-    Layout --> Measure["Desktop review"]
-    Measure --> Reader["One offline HTML"]
+    Source["Source and evidence"] -->|grounds| Structure["Reader sections"]
+    Structure -->|arranges| Layout["Tables and legends"]
+    Layout -->|measures| Measure["Desktop review"]
+    Measure -->|qualifies| Reader["One offline HTML"]
 ```
 
 <details>
@@ -529,7 +531,7 @@ and execution identities remain unchanged by a presentation refresh.
 | Diagram | Adjacent legend for boxes, arrows, evidence scope and omissions | Dependency arrows and behavior transitions retain different meanings |
 | Dense table | Current V3: wrapped columns or case records; historical readers retain their captured policy | No horizontal scrolling, clipping, ellipsis or reduced type to force a fit |
 
-The [presentation controls](../tools/atlas-presentation.test.mjs) exercise
+The [presentation controls](../tools/atlas/reader/atlas-presentation.test.mjs) exercise
 negative, repaired and valid cases. Column allocation gives prose at least 300
 CSS px before proportional expansion; metrics and identifiers have bounded
 influence. A long identifier cannot consume the explanation column. These
@@ -678,7 +680,7 @@ delivery contract. The old language default becomes canonical English.
 
 ## Verification and constructive failure
 
-The optional [publisher](../tools/atlas-report.mjs) uses Node built-ins. It verifies
+The optional [publisher](../tools/atlas/publication/atlas-report.mjs) uses Node built-ins. It verifies
 source evidence before rendering, escapes authored content and embeds the full
 machine bundle. A deterministic re-render detects changed output, missing
 sections, external resources and CSS drift. The delivery guard rejects an extra
@@ -688,7 +690,7 @@ tests or a language model. The dedicated tests include deliberately corrupted
 source, evidence, knowledge, graph and presentation cases.
 
 ```powershell
-node --test tools/verify-atlas.test.mjs tools/atlas-report.test.mjs tools/atlas-presentation.test.mjs tools/atlas-knowledge.test.mjs tools/atlas-bundle.test.mjs tools/atlas-execution.test.mjs tools/atlas-understanding.test.mjs tools/atlas-behavior.test.mjs
+node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.test.mjs tools/atlas/reader/atlas-presentation.test.mjs tools/atlas/analysis/atlas-knowledge.test.mjs tools/atlas/publication/atlas-bundle.test.mjs tools/atlas/publication/atlas-execution.test.mjs tools/atlas/analysis/atlas-understanding.test.mjs tools/atlas/analysis/atlas-behavior.test.mjs
 ```
 
 After the reviewer prepares a source-bound analysis, publish from the reactor
@@ -698,7 +700,7 @@ root using the selected source, analysis and artifact roots:
 $targetRoot = (Resolve-Path -LiteralPath $env:ATLAS_SOURCE_ROOT -ErrorAction Stop).Path
 $analysisRoot = (Resolve-Path -LiteralPath $env:ATLAS_ANALYSIS_ROOT -ErrorAction Stop).Path
 $artifactRoot = (Resolve-Path -LiteralPath $env:ATF_ARTIFACT_ROOT -ErrorAction Stop).Path
-node tools/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
+node tools/atlas/publication/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
 ```
 
 Use a new run directory for a new capture. Publishing is write-once; repairing

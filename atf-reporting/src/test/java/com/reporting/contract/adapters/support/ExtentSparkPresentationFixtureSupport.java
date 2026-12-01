@@ -1,5 +1,7 @@
 package com.reporting.contract.adapters.support;
 
+import com.reporting.contract.adapters.support.lifecycle.ExtentSparkTestNgResults;
+
 import org.testng.ITestNGMethod;
 import org.testng.ITestResult;
 

@@ -1,0 +1,401 @@
+package com.atf.governance.documentation;
+
+import com.atf.governance.GovernanceFiles;
+
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Component checks of guide readability; no browser or application journey is selected. */
+public class DocumentationReadabilityRulesTest {
+    private static final Path SAMPLE_ROOT = Path.of("readability-example").toAbsolutePath();
+
+    @Test
+    public void maintainedGuidesKeepOrientationReadableAndMavenCommandsCollapsed() throws Exception {
+        Path root = GovernanceFiles.root();
+        List<String> findings = new ArrayList<>();
+        for (Path file : GovernanceFiles.files(root, ".md")) {
+            findings.addAll(DocumentationReadabilityRules.validate(root, file, Files.readAllLines(file)));
+            findings.addAll(DocumentationPresentationRules.validate(GovernanceFiles.relative(root, file), Files.readAllLines(file)));
+        }
+        findings.addAll(DocumentationReadabilityRules.validateTestingStrategy(Files.readAllLines(root.resolve("docs/Testing.md"))));
+        Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
+        assertModuleDiagramControls();
+    }
+
+    private static void assertModuleDiagramControls() {
+        String diagram = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA[\"Consumer\"] -->|uses| B[\"Provider\"]\n"
+                + "B -->|uses| C[\"Engine\"]\nC -->|uses| D[\"Session\"]\n```\n";
+        String legend = "\n<details>\n<summary>Legend: resource ownership</summary>\n\n"
+                + "Arrows show creation and calls; the engine closes its owned session.\n</details>\n";
+        String prefix = "# Module\n\nThe module supplies one reusable adapter.\n\n"
+                + "<a id=\"overview\"></a>\n<a id=\"at-a-glance\"></a>\n## At a glance\n\n"
+                + "| Decision | Contract |\n|---|---|\n| Result | Neutral browser execution. |\n"
+                + "| Consumer boundary | The consumer owns business assertions. |\n"
+                + "| Verify | [Local suite](src/test/resources/suites/framework-local.xml) with local fixtures. |\n\n"
+                + "<a id=\"module-technologies\"></a>\n<details>\n<summary>Technologies</summary>\n\nPrivate declarations.\n</details>\n\n";
+        String notes = "\n<a id=\"verification-packages\"></a>\n<details>\n<summary>Verification packages and private fixtures</summary>\n\nOwned test packages.\n</details>\n";
+        String original = prefix + diagram + legend + notes;
+        String location = "atf-playwright/README.md";
+        assertModuleOrientationControls(location, original);
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
+        List<String> sparse = List.of("A[\"Consumer\"]", "A[\"Consumer\"] -->|uses| B[\"Provider\"]",
+                "A[\"Consumer\"] -->|uses| B[\"Provider\"]\nB -->|uses| C[\"Engine\"]");
+        for (String body : sparse) {
+            String broken = prefix + "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\n" + body + "\n```\n" + legend;
+            assertFinding(DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1))),
+                    "DOC-MODULE-DIAGRAM", "explicitly labelled nodes");
+        }
+        for (String broken : List.of(original.replace("Engine", "An excessively long implementation label"),
+                original.replace("Engine", "First<br/>Second<br/>Third"),
+                original.replace("Engine", "First<br/><br/>Second"),
+                original.replace("B -->|uses| C", "A[\"Different meaning\"]\nB -->|uses| C"),
+                original.replace("C -->|uses| D", "E[\"One\"] -->|uses| F[\"Two\"]\nF -->|uses| G[\"Three\"]\nG -->|uses| H[\"Four\"]\nH -->|uses| I[\"Five\"]\nC -->|uses| D"))) {
+            Assert.assertNotEquals(broken, original, "The diagram control must change a real source fact.");
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-MODULE-DIAGRAM", "DOC-MODULE-DIAGRAM");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint: Show the first map openly"));
+            Assert.assertTrue(report.contains("DocumentationReadabilityRulesTest"));
+            Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering"));
+        }
+        for (String broken : List.of(prefix + "<details>\n<summary>Hidden map</summary>\n\n" + diagram + legend + "\n</details>\n",
+                prefix + "## Detailed implementation\n\n" + diagram + legend,
+                prefix + "```text\n" + diagram + "\n```\n",
+                prefix + "<!--\n" + diagram + legend + "\n-->\n")) {
+            assertFinding(DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1))),
+                    "DOC-MODULE-OVERVIEW", "DOC-MODULE-OVERVIEW");
+        }
+        String wrapped = original.replace("Engine", "Neutral<br/>engine");
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(wrapped.split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate(location,
+                List.of((original + "\n<!--\n" + diagram + "\n-->\n").split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty(),
+                "A real source repair must clear the module findings.");
+        for (String broken : List.of(original.replace(notes, ""), original + notes,
+                original.replace(notes, notes.replace("<details>", "<details open>")),
+                original.replace(notes, "<!--\n" + notes + "\n-->|uses|"),
+                original.replace(notes, "```text\n" + notes + "\n```\n"),
+                original.replace(notes, notes.replace("<details>", "An unrelated paragraph.\n\n<details>")))) {
+            Assert.assertNotEquals(broken, original);
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-PACKAGE-DISCLOSURE", "DOC-PACKAGE-DISCLOSURE");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("#verification-package-disclosures"));
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("DocumentationReadabilityRulesTest"));
+        }
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty());
+    }
+
+    private static void assertModuleOrientationControls(String location, String original) {
+        String result = "| Result | Neutral browser execution. |";
+        for (String broken : List.of(original.replace("## At a glance", "## Overview"),
+                original.replace("## At a glance", MarkdownDocumentationRules.moduleOrientationLabels(true).heading),
+                original.replace("## At a glance", "## Details\n\n## At a glance"),
+                original.replace("<a id=\"at-a-glance\"></a>", ""),
+                original.replace("<a id=\"overview\"></a>", ""),
+                original.replace("The module supplies one reusable adapter.", ""),
+                original.replace("The module supplies one reusable adapter.", "<!-- The module supplies one reusable adapter. -->|uses|"),
+                original.replace("The module supplies one reusable adapter.", "```text\nThe module supplies one reusable adapter.\n```"),
+                original.replace(result, ""), original.replace(result, result + '\n' + result),
+                original.replace(result, result + "\n\n"),
+                original.replace(result, "| Decision | Contract |\n|---|---|\n" + result),
+                original.replace(result, "| Result | |"),
+                original.replace(result, "<details>\n<summary>Result</summary>\n" + result + "\n</details>"),
+                original.replace(result, "<!--\n" + result + "\n-->|uses|"),
+                original.replace(result, "```text\n" + result + "\n```"),
+                original.replace("framework-local.xml", "framework-browser.xml"),
+                original.replace("| Consumer boundary |", "| Detail |"),
+                original.replace("## At a glance", "<details>\n<summary>Hidden</summary>\n\n## At a glance") + "\n</details>\n")) {
+            Assert.assertNotEquals(broken, original, "The orientation control must mutate real input.");
+            List<String> findings = DocumentationPresentationRules.validate(location, List.of(broken.split("\\n", -1)));
+            assertFinding(findings, "DOC-MODULE-ORIENTATION", "DOC-MODULE-ORIENTATION");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Restore the concise introduction"));
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("DocumentationReadabilityRulesTest"));
+            Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(original.split("\\n", -1))).isEmpty(),
+                    "Restoring real source must clear the finding.");
+        }
+        MarkdownDocumentationRules.ModuleOrientationLabels labels = MarkdownDocumentationRules.moduleOrientationLabels(true);
+        String romanian = original.replace("## At a glance", labels.heading)
+                .replace("| Decision | Contract |", labels.header).replace("| Result |", "| " + labels.keys.get(0) + " |")
+                .replace("| Consumer boundary |", "| " + labels.keys.get(1) + " |")
+                .replace("| Verify |", "| " + labels.keys.get(2) + " |");
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of(romanian.split("\\n", -1))).isEmpty());
+        String decoys = "<!--\n## Details\n-->\n\n```text\n## Details\n```\n\n";
+        Assert.assertTrue(DocumentationPresentationRules.validate(location, List.of((decoys + original).split("\\n", -1))).isEmpty());
+    }
+
+    @Test
+    public void diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints() {
+        String graph = "# Guide\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA -->|uses| B\n```\n\n";
+        String legend = "<details>\n<summary>Legend: ownership</summary>\n\nArrows show delegation; vendor details stay with the provider.\n\n</details>\n";
+        for (String broken : List.of("", "Unrelated text.\n\n" + legend,
+                legend.replace("<details>", "<details open>"), legend.replace("Legend: ownership", "More"),
+                legend.replace("Arrows show delegation; vendor details stay with the provider.", ""),
+                legend.replace("</details>", ""))) {
+            List<String> findings = DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + broken).split("\\n", -1)));
+            assertFinding(findings, "DOC-DIAGRAM-DISCLOSURE", "next block");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint:"));
+            Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#reader-orientation-and-diagrams"));
+        }
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + legend).split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md",
+                List.of((graph + legend.replace("<details>", "<details data-note=\"the word open is data\">")).split("\\n", -1))).isEmpty());
+    }
+
+    @Test
+    public void normativeTablesUseTheSameConciseProseBoundaryAsReadmes() throws Exception {
+        try (GovernanceFiles.Fixture fixture = DocumentationGovernanceFixtures.documentation()) {
+            String dense = "explanatory detail ".repeat(12).strip();
+            String original = "# Owner contract\n\n| Boundary | Meaning |\n|---|---|\n| ownership | " + dense + " |\n";
+            fixture.write("docs/Owner_Contract.md", original);
+            List<String> findings = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(findings, "DOC-TABLE-LONG-CELL", "column 2");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint:"));
+            fixture.write("docs/Owner_Contract.md", original.replace(dense, "The caller owns the resource."));
+            DocumentationGovernanceFixtures.assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        }
+    }
+
+    @Test
+    public void sharedPresentationRulesPreserveLiteralExamplesCommentsAndSequenceMeaning() {
+        String legend = "\n<details>\n<summary>Legend: call sequence</summary>\n\nArrows show calls.\n</details>\n";
+        for (String direction : List.of("TB", "TD", "BT", "RL")) {
+            String invalid = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart " + direction + "\nA -->|uses| B\n```\n" + legend;
+            List<String> findings = DocumentationPresentationRules.validate("README.md", List.of(invalid.split("\\n", -1)));
+            assertFinding(findings, "DOC-DIAGRAM-ORIENTATION", "observed " + direction);
+            String nested = invalid.replace("flowchart " + direction,
+                    "flowchart LR\nsubgraph Group\ndirection " + direction + "\nend");
+            assertFinding(DocumentationPresentationRules.validate("README.md", List.of(nested.split("\\n", -1))),
+                    "DOC-DIAGRAM-ORIENTATION", "nested direction");
+            Assert.assertTrue(DocumentationPresentationRules.validate("README.md",
+                    List.of(nested.replace("direction " + direction, "direction LR").split("\\n", -1))).isEmpty());
+            Assert.assertTrue(DocumentationPresentationRules.validate("README.md", List.of(invalid.replace("flowchart " + direction, "flowchart LR").split("\\n", -1))).isEmpty());
+        }
+        String example = "````text\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart TB\nA -->|uses| B\n```\n````\n<!--\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart TB\nA -->|uses| B\n```\n-->\n";
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of(example.split("\\n", -1))).isEmpty());
+        String commented = "\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\n%% direction TB is documentation\nA -->|uses| B\n```\n" + legend;
+        Assert.assertTrue(DocumentationPresentationRules.validate("README.md", List.of(commented.split("\\n", -1))).isEmpty());
+        String sequence = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nsequenceDiagram\nA->>B: Invoke\n```\n" + legend;
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of(sequence.split("\\n", -1))).isEmpty());
+    }
+
+    @Test
+    public void strategyFlowRejectsVerticalDirectionsAndLiteralDecoysWithActionableRepairs() {
+        String valid = strategy();
+        Assert.assertTrue(strategyFindings(valid).isEmpty());
+        for (String direction : List.of("TB", "TD", "BT", "RL")) {
+            String invalid = valid.replace("flowchart LR", "flowchart " + direction);
+            List<String> findings = strategyFindings(invalid);
+            assertFinding(findings, "DOC-STRATEGY-FLOW", "observed " + direction);
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint:"));
+            Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#reader-oriented-guides"));
+            Assert.assertTrue(strategyFindings(invalid.replace("flowchart " + direction, "flowchart LR")).isEmpty());
+        }
+        assertFinding(strategyFindings(valid.replace("flowchart LR", "graph TB")), "DOC-STRATEGY-FLOW", "observed TB");
+        assertFinding(strategyFindings(valid.replace("flowchart LR", "flowchart LR\nsubgraph Group\ndirection TB\nend")),
+                "DOC-STRATEGY-FLOW", "nested direction");
+        String literal = valid.replace("```mermaid", "````text\n```mermaid").replace("```\n\nArrows", "```\n````\n\nArrows");
+        assertFinding(strategyFindings(literal), "DOC-STRATEGY-FLOW", "include a horizontal");
+        String commented = valid.replace("```mermaid", "<!--\n```mermaid").replace("```\n\nArrows", "```\n-->\n\nArrows");
+        assertFinding(strategyFindings(commented), "DOC-STRATEGY-FLOW", "include a horizontal");
+        Assert.assertTrue(strategyFindings(valid.replace("flowchart LR", "%% initialization and direction TB are comments\nflowchart LR")).isEmpty());
+        Assert.assertTrue(strategyFindings("```text\n<!-- literal data\n```\n\n" + valid).isEmpty(),
+                "Comment-like payload inside a literal fence cannot hide the real following strategy.");
+    }
+
+    @Test
+    public void strategyComparesEachTransportOwnerOracleAndLimitInsteadOfCountingNames() {
+        String valid = strategy();
+        String row = "| Playwright | [Provider](provider.java) | Observe page response | Local page only |\n";
+        String absent = valid.replace(row, "") + "\nPlaywright is mentioned in unrelated prose.\n";
+        assertFinding(strategyFindings(absent), "DOC-STRATEGY-LANES", "0 rows for Playwright");
+        assertFinding(strategyFindings(valid.replace(row, row + row)), "DOC-STRATEGY-LANES", "2 rows for Playwright");
+        for (String invalid : List.of(valid.replace("[Provider](provider.java)", "Provider"),
+                valid.replace("Observe page response", ""), valid.replace("Local page only", ""),
+                valid.replace("Observe page response |", "Observe page response | Extra |"))) {
+            assertFinding(strategyFindings(invalid), "DOC-STRATEGY-LANES", "four columns");
+        }
+        String wrongSection = valid.replace("<a id=\"test-design-contracts\"></a>", "")
+                + "\n<a id=\"test-design-contracts\"></a>\n## Design\n";
+        assertFinding(strategyFindings(wrongSection), "DOC-STRATEGY-LANES", "0 rows for API");
+        String hidden = valid.replace("<a id=\"test-design-contracts\"></a>",
+                "<details><summary>Secondary reference</summary>\n<a id=\"test-design-contracts\"></a>") + "\n</details>";
+        assertFinding(strategyFindings(hidden), "DOC-STRATEGY-LANES", "0 rows for API");
+        Assert.assertTrue(strategyFindings(valid).isEmpty(), "Restoring the complete comparison clears the findings.");
+    }
+
+    private static List<String> strategyFindings(String document) {
+        return DocumentationReadabilityRules.validateTestingStrategy(List.of(document.split("\\n", -1)));
+    }
+
+    private static String strategy() {
+        return "# Testing\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA[Contract] -->|uses| B[Oracle]\n```\n\nArrows show the review sequence.\n\n"
+                + "<a id=\"test-design-contracts\"></a>\n## Design contracts\n\n"
+                + "| Lane | Design owner | Observable oracle | Proof limit |\n|---|---|---|---|\n"
+                + "| API | [Executor](executor.java) | Observe request ordering | Local fixture only |\n"
+                + "| Playwright | [Provider](provider.java) | Observe page response | Local page only |\n"
+                + "| Selenium | [Driver](driver.java) | Observe driver response | Selected driver only |\n";
+    }
+
+    @Test
+    public void denseDecisionProseFailsAcrossWrapsAndARealListRepairClearsIt() {
+        String prose = "Select local checks. Inspect the outcomes. Preserve the evidence. Explain the limits.";
+        List<String> flat = validate("docs/Testing.md", "# Testing\n\n" + prose);
+        List<String> wrapped = validate("docs/Testing.md", "# Testing\n\n" + prose.replace(". ", ".\n"));
+        assertFinding(flat, "DOC-PROSE-DENSE", ":3 ");
+        Assert.assertEquals(wrapped, flat, "Physical wrapping must not change the visible paragraph finding.");
+        Assert.assertTrue(validate("docs/Testing.md", "# Testing\n\n- Select local checks.\n- Inspect the outcomes.\n- Preserve the evidence.\n- Explain the limits.").isEmpty());
+    }
+
+    @Test
+    public void aRunOnSentenceCannotEvadeTheBoundByDroppingPunctuationOrAddingWraps() {
+        String runOn = "word ".repeat(46).strip();
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n" + runOn), "DOC-PROSE-SENTENCE", "46 visible words");
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n" + runOn.replace(" ", "\n")), "DOC-PROSE-SENTENCE", ":3 ");
+        Assert.assertTrue(validate("docs/Testing.md", "# Testing\n\n" + "word ".repeat(45).strip()).isEmpty());
+    }
+
+    @Test
+    public void theParagraphWordBoundAndItsExactBoundaryAreIndependentOfSentenceCount() {
+        String boundary = sentence(33) + " " + sentence(33) + " " + sentence(34);
+        Assert.assertTrue(validate("docs/testing/Testing_Commands.md", "# Commands\n\n" + boundary).isEmpty());
+        assertFinding(validate("docs/testing/Testing_Commands.md", "# Commands\n\n" + boundary + " extra"), "DOC-PROSE-DENSE", "101 visible words");
+        Assert.assertTrue(validate("docs/Testing.md", "# Testing\n\n- " + sentence(33) + "\n- " + sentence(33) + "\n- " + sentence(35)).isEmpty());
+    }
+
+    @Test
+    public void theStrategyAndDetailedReferencesHaveDifferentReaderTasksButBothKeepWordBounds() {
+        String conciseContract = "Select local checks. Inspect the outcomes. Preserve the evidence. Explain the limits.";
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n" + conciseContract), "DOC-PROSE-DENSE", "testing strategy");
+        assertFinding(validate("atf-core/README.md", "# Reference\n\n" + conciseContract), "DOC-PROSE-DENSE", "README orientation");
+        for (String reference : List.of("docs/testing/Testing_Commands.md", "docs/Architecture.md")) {
+            Assert.assertTrue(validate(reference, "# Reference\n\n" + conciseContract).isEmpty());
+            assertFinding(validate(reference, "# Reference\n\n" + sentence(34) + " " + sentence(34) + " " + sentence(33)), "DOC-PROSE-DENSE", "101 visible words");
+        }
+    }
+
+    @Test
+    public void abbreviationsVersionsLinksAndArbitraryCodeDelimitersRemainTechnicalData() {
+        String prose = "Use local fixtures, e.g. the API double, with SDK 1.2.3. "
+                + "Dr. Smith compares the U.S. reference, i.e. [the owner](https://example.test/a.b?q=1.2). "
+                + "Inspect ``a ` literal " + "word ".repeat(65) + "`` and https://example.test/guide.v1.";
+        Assert.assertTrue(validate("docs/Testing.md", "# Testing\n\n" + prose).isEmpty());
+        Assert.assertTrue(validate("docs/Testing.md", "# Testing\n\n" + prose.replace("API double", "API\ndouble")).isEmpty());
+    }
+
+    @Test
+    public void historicalIssueProseIsPreservedWhileItsRunnableCommandStillNeedsDisclosure() {
+        String prose = "Observed one result. Investigated another result. Preserved the original evidence. Explained the pending scope.";
+        Assert.assertTrue(validate("docs/feedback/Specific_Review.md", "# Review\n\n" + prose).isEmpty());
+        String denseEvidence = sentence(34) + " " + sentence(34) + " " + sentence(33);
+        Assert.assertTrue(validate("docs/feedback/Specific_Review.md", "# Review\n\n" + denseEvidence).isEmpty());
+        assertFinding(validate("docs/feedback/README.md", "# Feedback\n\n" + denseEvidence), "DOC-PROSE-DENSE", ":3 ");
+        assertFinding(validate("docs/feedback/Specific_Review.md", "# Review\n\n```powershell\nmvn test\n```"), "DOC-COMMAND-DISCLOSURE", ":4 ");
+    }
+
+    @DataProvider(name = "invalidCommandDisclosures")
+    public Object[][] invalidCommandDisclosures() {
+        return new Object[][] {
+                {"", ""},
+                {"<details open><summary>Run local checks</summary>\n", "\n</details>"},
+                {"<details OPEN='false'><summary>Run local checks</summary>\n", "\n</details>"},
+                {"<details open=\"\"><summary>Run local checks</summary>\n", "\n</details>"},
+                {"<details open=true><summary>Run local checks</summary>\n", "\n</details>"},
+                {"<details>\n", "\n</details>"},
+                {"<details><summary></summary>\n", "\n</details>"},
+                {"<details><summary>More details</summary>\n", "\n</details>"},
+                {"<details>\n", "\n<summary>Run local checks</summary></details>"}
+        };
+    }
+
+    @Test(dataProvider = "invalidCommandDisclosures")
+    public void runnableMavenCommandsRejectOpenOrUnnamedDisclosureAndAcceptTheRealRepair(String before, String after) {
+        String command = "```powershell\nmvn -B -ntp test\n```";
+        List<String> findings = validate("docs/Testing.md", "# Testing\n\n" + before + command + after);
+        assertFinding(findings, "DOC-COMMAND-DISCLOSURE", "descriptive summary");
+        String repaired = "# Testing\n\nSelect the proof boundary first.\n\n<details>\n<summary>Run local checks</summary>\n\n" + command + "\n\n</details>";
+        Assert.assertTrue(validate("docs/Testing.md", repaired).isEmpty());
+    }
+
+    @DataProvider(name = "shellCommandForms")
+    public Object[][] shellCommandForms() {
+        return new Object[][] {
+                {"powershell", "mvn test"}, {"pwsh", "& .\\mvnw.cmd test"},
+                {"bash", "./mvnw test"}, {"console", "$ mvn -B test"},
+                {"cmd", "mvn.cmd test"}, {"shell", "mvnw test"}
+        };
+    }
+
+    @Test(dataProvider = "shellCommandForms")
+    public void disclosureChecksTheActualRunnableShellCommand(String language, String command) {
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n```" + language + "\n" + command + "\n```"), "DOC-COMMAND-DISCLOSURE", ":4 ");
+    }
+
+    @Test
+    public void fencedOrCommentedFakeTagsCannotHideTheActualCommand() {
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n```powershell\n<details><summary>Run local checks</summary>\nmvn test\n</details>\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n<!-- <details><summary>Run local checks</summary> -->|uses|\n```powershell\nmvn test\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
+    }
+
+    @Test
+    public void literalExamplesInlineRechecksAndNonMavenShellCommandsStayVisible() {
+        String document = "# Testing\n\nRecheck with `mvn -B -ntp test`; `<!--` is a literal marker.\n\n"
+                + "````text\n```powershell\nmvn test\n```\n<details open>\n````\n\n"
+                + "~~~java\nString command = \"mvn test\";\n~~~\n\n"
+                + "```powershell\nWrite-Output 'mvn test'\nnode --test tools/example.test.mjs\n```";
+        Assert.assertTrue(validate("docs/Testing.md", document).isEmpty());
+    }
+
+    @Test
+    public void urlAndQuotationPunctuationStillSeparateVisibleDecisions() {
+        String prose = "Inspect https://example.test/one. Compare https://example.test/two. "
+                + "Record \"the observed result.\" Preserve https://example.test/three.";
+        assertFinding(validate("docs/Testing.md", "# Testing\n\n" + prose), "DOC-PROSE-DENSE", "4 sentences");
+    }
+
+    @Test
+    public void openDetailsCannotHideVisibleDenseProseFromTheGuideGuard() {
+        String paragraph = sentence(34) + " " + sentence(34) + " " + sentence(33);
+        String document = "# Guide\n\n<details open><summary>Visible review context</summary>\n\n" + paragraph + "\n\n</details>";
+        assertFinding(validate("docs/Architecture.md", document), "DOC-PROSE-DENSE", "101 visible words");
+        Assert.assertTrue(validate("docs/Architecture.md", document.replace("<details open>", "<details>")).isEmpty());
+    }
+
+    @Test
+    public void closedDisclosuresAllowMultilineSummariesAndUnrelatedAttributeValues() {
+        String document = "# Testing\n\n<details data-note=\"the word open is data\">\n<summary>\nRun native API checks\n</summary>\n\n"
+                + "```powershell\nmvn -B -ntp test\n```\n\n"
+                + "This rationale has several independent sentences. It preserves diagnostic context. "
+                + "Its details explain an exception. It remains secondary to the visible proof boundary.\n\n</details>";
+        Assert.assertTrue(validate("docs/Testing.md", document).isEmpty());
+    }
+
+    @Test
+    public void aNestedCommandUsesItsOwnDisclosureBoundary() {
+        String command = "```powershell\nmvn test\n```";
+        String document = "# Testing\n\n<details open><summary>Broader review context</summary>\n"
+                + "<details><summary>Run local checks</summary>\n" + command + "\n</details>\n</details>";
+        Assert.assertTrue(validate("docs/Testing.md", document).isEmpty());
+        String unlabelledInner = document.replace("<details><summary>Run local checks</summary>", "<details>");
+        assertFinding(validate("docs/Testing.md", unlabelledInner), "DOC-COMMAND-DISCLOSURE", "descriptive summary");
+    }
+
+    private static String sentence(int words) { return "word ".repeat(words).strip() + "."; }
+
+    private static List<String> validate(String relative, String document) {
+        return DocumentationReadabilityRules.validate(SAMPLE_ROOT, SAMPLE_ROOT.resolve(relative), List.of(document.split("\\n", -1)));
+    }
+
+    private static void assertFinding(List<String> findings, String code, String detail) {
+        Assert.assertTrue(findings.stream().anyMatch(finding -> GovernanceFiles.matchesFinding(finding, code)
+                && finding.contains(detail)), "Expected " + code + " with " + detail + "; observed " + findings);
+    }
+}

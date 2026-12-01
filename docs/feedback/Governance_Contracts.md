@@ -71,7 +71,7 @@ They are separate QA executions, not additional reactor cases.
 ## G-003: Executable documentation facts and lifecycle
 
 - Owner: existing
-  [documentation rules](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java)
+  [documentation rules](../../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java)
   and [focused documentation-test owners](../governance/README.md),
   stable guides and the canonical Living Architecture Markdown/HTML pair.
 - Original observation: fenced Maven commands were not tied to real profile/module/suite/test

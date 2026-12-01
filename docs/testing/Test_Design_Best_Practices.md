@@ -1,0 +1,172 @@
+<a id="readable-test-design"></a>
+# Readable test design
+
+A test explains its input, action and acceptance criterion. The fixture owns
+context; services and flows express product operations; validations explain the
+observed result. Use only the layers the subject needs.
+[Testing strategy](../Testing.md) selects the proof boundary;
+[module ownership](../Module_Test_Ownership.md) selects its owner.
+
+<a id="purpose-before-mechanics"></a>
+## Purpose before mechanics
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Fixture["Context"] -->|prepares| Test["Test"]
+    Test -->|invokes| Flow["Action or flow"]
+    Flow -->|observes| State["Observation"]
+    State -->|supplies| Validate["Validation"]
+    Validate -->|records| Verdict["Evidence"]
+```
+
+<details>
+<summary>Legend: responsibility and evidence</summary>
+
+Arrows show verification order. The fixture precedes the action and releases
+context when the invocation ends. The flow supplies observations; validation
+compares them with an independent expected result. Reporting preserves the
+verdict and limits rather than replacing the oracle.
+
+</details>
+
+<a id="layers-with-a-reason"></a>
+## Layers with a reason
+
+| Layer | Responsibility | Project example |
+|---|---|---|
+| Test | Intent, data and visible oracle | [Action contract](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Fixture / data | Context, collaborators and release | [Audit fixture](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
+| Service / actions | Application operations | [Registration service](../../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
+| Flow / component | Compose steps that belong together | [Profile flow](../../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
+| Page | Localize and describe interactions | [Account page](../../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
+| Validation | Expected/observed and useful diagnostics | [Audit assertions](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
+
+Pages retain locators and operations; tests or validations own the business
+verdict. This separation follows [Selenium page-object guidance](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
+A small library contract can use fixture and assertions directly; an additional
+flow class helps when it expresses real composition.
+
+<a id="invocation-lifecycle"></a>
+## Invocation lifecycle
+
+Use `@BeforeMethod` for each invocation context and
+`@AfterMethod(alwaysRun = true)` for release, including after failure or skip.
+`@AfterTest` covers the XML `<test>` block rather than one invocation. See
+[TestNG annotation semantics](https://testng.org/annotations.html).
+
+This excerpt comes from the [executable contract](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java):
+
+```java
+@BeforeMethod(alwaysRun = true)
+public void prepareActionContext() { fixture = new UiActionAuditFixture(); }
+
+@AfterMethod(alwaysRun = true)
+public void releaseActionContext() {
+    UiActionAuditFixture owned = fixture;
+    fixture = null;
+    if (owned != null) owned.close();
+}
+```
+
+The fixture closes idempotently and attempts every owned cleanup operation.
+Its first action saves the invocation logger after listener setup.
+The validation boundary returns the recorder before listeners publish their
+observations, including when an assertion fails; the original failure is retained.
+
+The synthetic-rejection case is acknowledged after validation and before the
+listener verdict; the hook remains the fallback for intermediate failures. A
+real assertion failure remains a native failure. Never empty the oracle to pass.
+
+Current selections are sequential. A fixture field does not certify parallel
+execution. Playwright Java recommends isolated browser contexts and clear thread
+ownership; see [Java runner integration](https://playwright.dev/java/docs/test-runners).
+Selenium recommends [isolated state and owned drivers](https://www.selenium.dev/documentation/test_practices/encouraged/avoid_sharing_state/).
+The adapters retain their current session policy.
+
+<a id="small-tests-explicit-oracles"></a>
+## Small tests, explicit oracles
+
+The existing input-audit body states preparation, action and validation:
+
+```java
+UiActionInputCase input = new UiActionInputCase(caseId, selector, description, valueKind, sensitive, autoWait);
+fixture.givenInput(input.autoWait, null);
+fixture.type(input.selector, input.description, input.value);
+fixture.validate(() -> UiActionAuditAssertions.acceptedInput(fixture, input));
+```
+
+- Compare values, ordering, event counts and the identity of the original cause.
+- A negative case passes when the correct rejection is observed; an arbitrary exception is insufficient.
+- Report narratives describe the executed subject. Neutral action checks use delegation metadata; product selectors do not inherit adapter-reflection claims.
+- Preserve null, empty, sensitive and ordinary inputs; data does not replace assertions.
+- Move resource mechanics into fixtures. Use try-with-resources or try/finally there when lexical lifetime requires it.
+- A style rule does not forbid dedicated tests of cleanup behavior.
+
+<a id="verification-and-hints"></a>
+## Verification and hints
+
+Governance checks the application subject and scoped action-contract lifecycle.
+It rejects marker imports, absent cleanup, AfterTest used as invocation release
+and duplicated finally blocks in the owned contract body. Negative controls are
+repaired and checked again. These structural rules complement assertion review
+and native outcomes; they do not independently certify test meaning.
+
+<details>
+<summary>Run the relevant existing checks</summary>
+
+```powershell
+mvn -B -ntp -pl atf-core -am "-Dtest=UiEngineActionContractTest,UiActionAuditFixtureTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+</details>
+
+This guide calibrates official guidance against project code, without introducing
+E2E journeys, emulators or universal rules for every kind of test.
+
+<a id="application-validation-layer"></a>
+## Application validation layer
+
+Requirement TEST-DESIGN-002: application test classes describe inputs, actions
+and named validations. Low-level TestNG assertions, HTTP predicates and schemas
+belong to the application's validation helpers in main. Keep their original
+conditions, failure identity and negative examples when extracting them.
+
+| Responsibility | Maintained owner |
+|---|---|
+| API product acceptance | [UserValidation](../../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
+| Registration audit oracles | [RegistrationContractValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
+| Submission data and copy invariants | [RegistrationSubmissionValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
+| Invoice evidence and exact selectors | [Evidence](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectors](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
+| Temporary subject audit | [ValidationAudit](../../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
+
+The product validator is the subject of a component contract. Its contract
+validator independently checks observations, polling bounds, cause identity and
+recorded verdicts. Nested engine doubles remain private to their executable
+test class; reusable product validation helpers stay in main, without Core test
+classifier imports or Mockito dependencies.
+
+For example, the registration contract supplies the operation and observation:
+
+```java
+audit.verify(() -> {
+    validation.assertPasswordErrorContains("longer than 6");
+    verify.passwordMessage(audit, engine);
+});
+```
+
+ValidationAudit captures the invocation logger after listener setup. Its verify
+boundary runs the real oracles and restores reporting before result listeners,
+including assertion failure; AfterMethod remains the fallback. Returned event,
+detail and failure lists are immutable copies, suitable for a later adapter.
+
+Named validation methods provide the reporting seam. An adapter can decorate
+those entry points or consume recorded observations; validations do not import
+Extent, construct HTML or start application flows. Existing API response checks
+continue through ResponseValidator and its current reporting facade.
+
+Governance rejects direct assertion dependencies in annotated atf-tests classes,
+including static imports; comments and examples are not executable checks.
+Its hint points here and requires a repaired counterexample. Structural separation
+does not prove an oracle: local component checks must reject wrong evidence.

@@ -36,10 +36,11 @@ Coordinates: `com.ai:atf-reporting:1.0.0`. The [parent](../pom.xml) sets the Jav
 ### Module boundary
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Events["TestNG events"] --> Backend["Reporting backend"]
-    Steps["Core steps"] --> Backend
-    Backend --> Extent["Extent HTML"]
+    Events["TestNG events"] -->|records| Backend["Reporting backend"]
+    Steps["Core steps"] -->|records| Backend
+    Backend -->|publishes| Extent["Extent HTML"]
 ```
 
 <details>
@@ -84,7 +85,7 @@ They do not establish arbitrary scheduling, real browser pixels or safe sharing.
 Failure attachment hooks diagnose their errors and continue dispatching to the
 healthy handlers in the selected fixture. Success-state hooks dispatch directly;
 the healthy-handler tests do not establish recovery from every hook or logger
-failure. See the [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment/)
+failure. See the [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment)
 and [existing screenshot contracts](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java).
 
 <a id="verification-packages"></a>

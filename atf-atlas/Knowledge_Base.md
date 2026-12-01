@@ -18,12 +18,13 @@ retrieval has no promised cross-language or semantic recall; use the mandatory
 contract and inspect missed topics explicitly.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Knowledge["Cited policy"] --> Retrieval["Local retrieval"]
-    Query["Reader question"] --> Retrieval
-    Retrieval --> Author["Source review"]
-    Source["Actual code and oracles"] --> Author
-    Author --> Report["Governed HTML"]
+    Knowledge["Cited policy"] -->|indexes| Retrieval["Local retrieval"]
+    Query["Reader question"] -->|queries| Retrieval
+    Retrieval -->|guides| Author["Source review"]
+    Source["Actual code and oracles"] -->|grounds| Author
+    Author -->|publishes| Report["Governed HTML"]
 ```
 
 <details>
@@ -76,7 +77,7 @@ is a provenance failure, not a silent claim that the citation was verified.
 ## Invocation and maintenance
 
 ```powershell
-node tools/atlas-report.mjs retrieve --query "complete HTML behavior evidence stylesheet"
+node tools/atlas/publication/atlas-report.mjs retrieve --query "complete HTML behavior evidence stylesheet"
 ```
 
 Review the returned IDs, requirements, excerpts and mandatory records. Inspect the
@@ -96,11 +97,12 @@ projects remain valid with a disclosed gap. Optional KB-ASSESSMENT describes
 scoped human review axes; absence of an assessment remains NOT_ASSESSED.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Scope["Target and receipt"] --> Units["Units and facets"]
-    Units --> Trace["Behavior and oracle"]
-    Trace --> Review["Meaning and evidence"]
-    Review --> Deliver["One offline HTML"]
+    Scope["Target and receipt"] -->|scopes| Units["Units and facets"]
+    Units -->|grounds| Trace["Behavior and oracle"]
+    Trace -->|reviews| Review["Meaning and evidence"]
+    Review -->|publishes| Deliver["One offline HTML"]
 ```
 
 <details>
@@ -206,7 +208,7 @@ The reader explains business purpose, project architecture and behavior. Archite
 - Keep the observed verdict separate from the expected scenario outcome and expose partial review depth.
 - Exercise navigation from closed sections, native screenshots, readability and the identity of selected bytes.
 
-The [contract](Report_Contract.md) defines the schema and limits; the [calibration component](../tools/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
+The [contract](Report_Contract.md) defines the schema and limits; the [calibration component](../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
 
 Semantic qualification uses distinct facet observations, owned source and independent oracles, with visible remaining limits. Atlas identity stays compact; review date belongs with confidence. See the [semantic contract](Report_Contract.md#semantic-review-and-compact-identity).
 

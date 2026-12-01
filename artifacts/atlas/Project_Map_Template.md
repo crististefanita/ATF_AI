@@ -312,7 +312,7 @@ The reader explains business purpose, project architecture and behavior. Archite
 - Keep the observed verdict separate from the expected scenario outcome and expose partial review depth.
 - Exercise navigation from closed sections, native screenshots, readability and the identity of selected bytes.
 
-The [contract](../../atf-atlas/Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
+The [contract](../../atf-atlas/Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
 
 Semantic qualification uses distinct facet observations, owned source and independent oracles, with visible remaining limits. Atlas identity stays compact; review date belongs with confidence. See the [semantic contract](../../atf-atlas/Report_Contract.md#semantic-review-and-compact-identity).
 

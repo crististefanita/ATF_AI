@@ -109,4 +109,4 @@ external review dossier, not an evergreen coverage claim.
 
 ## Reference presentation governance
 
-[Presentation components](../tools/atlas-reference.test.mjs) protect actual object facets and oracles, maturity boundaries and explained scores. [Native calibration](../tools/atlas-calibration.mjs) checks the initial state before interactions and compares the map, local proof and rationale with the original analysis. These controls introduce no product behavior or E2E tests.
+[Presentation components](../tools/atlas/calibration/atlas-reference.test.mjs) protect actual object facets and oracles, maturity boundaries and explained scores. [Native calibration](../tools/atlas/calibration/atlas-calibration.mjs) checks the initial state before interactions and compares the map, local proof and rationale with the original analysis. These controls introduce no product behavior or E2E tests.

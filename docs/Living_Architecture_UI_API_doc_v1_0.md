@@ -11,7 +11,7 @@ sections with collapsible panels and static diagrams. This Markdown document
 owns the content; the HTML metadata records its source filename and normalized
 SHA-256. Update both together. [Architecture](Architecture.md) owns the concise
 module map, [Testing](Testing.md) owns strategy, the
-[command cookbook](Testing_Commands.md) owns execution recipes, and
+[command cookbook](testing/Testing_Commands.md) owns execution recipes, and
 [feedback](feedback/README.md) owns unresolved criteria. This guide records no fresh application acceptance.
 
 Wide HTML diagrams retain their native label size. Scroll inside the figure
@@ -156,13 +156,14 @@ Core can execute without a reporting backend. Installing atf-reporting supplies 
 ### Maven dependency direction
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["atf-api"] --> Core["atf-core"]
-    PW["atf-playwright"] --> Core
-    SE["atf-selenium"] --> Core
-    Reporting["atf-reporting"] --> Core
-    Tests["atf-tests"] --> Core
-    Tests --> API
+    API["atf-api"] -->|uses| Core["atf-core"]
+    PW["atf-playwright"] -->|implements| Core
+    SE["atf-selenium"] -->|implements| Core
+    Reporting["atf-reporting"] -->|uses| Core
+    Tests["atf-tests"] -->|uses| Core
+    Tests -->|uses| API
     Tests -. test .-> PW
     Tests -. test .-> SE
     Tests -. test .-> Reporting
@@ -225,7 +226,7 @@ can pass its test only when that expected rejection is independently observed.
 An unexpected browser, action, assertion or configuration failure retains its
 actual failed or skipped result; recording contract metadata cannot certify it.
 
-The [living-principles governance owner](../atf-governance/src/test/java/com/atf/governance/LivingPrinciplesGovernanceTest.java)
+The [living-principles governance owner](../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java)
 checks the twelve IDs, real source/check routes and bounded states. Missing or
 duplicate principles and promotion of the declared cleanup gap are diagnostic
 failures. These structural guards do not establish semantic completeness or
@@ -373,13 +374,14 @@ prove a valid dependency direction.
 ### UI actions to semantic reporting
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["UI scenario"] --> Workflow["Product workflow"]
-    Workflow --> Actions["UIActions"]
-    Actions --> Step["StepLogger"]
-    Step --> Facade["ReportingManager"]
-    Facade --> Logger["ReportLogger"]
-    Logger --> Backend["Extent"]
+    Test["UI scenario"] -->|invokes| Workflow["Product workflow"]
+    Workflow -->|delegates| Actions["UIActions"]
+    Actions -->|records| Step["StepLogger"]
+    Step -->|delegates| Facade["ReportingManager"]
+    Facade -->|routes| Logger["ReportLogger"]
+    Logger -->|publishes| Backend["Extent"]
 ```
 
 <details>
@@ -396,14 +398,15 @@ and reporting SDKs; technical adapter tests verify the lower-level boundary.
 ### API calls and validations to semantic reporting
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["API scenario"] --> Steps["API steps"]
-    Steps --> Service["Service and ApiActions"]
-    Steps --> Validation["Response validators"]
-    Service --> Step["StepLogger"]
-    Validation --> Step
-    Step --> Facade["ReportingManager"]
-    Facade --> Backend["ReportLogger and backend"]
+    Test["API scenario"] -->|invokes| Steps["API steps"]
+    Steps -->|executes| Service["Service and ApiActions"]
+    Steps -->|checks| Validation["Response validators"]
+    Service -->|records| Step["StepLogger"]
+    Validation -->|records| Step
+    Step -->|delegates| Facade["ReportingManager"]
+    Facade -->|routes| Backend["ReportLogger and backend"]
 ```
 
 <details>
@@ -489,7 +492,7 @@ not manufacture evidence.
 The final diagram arrow attempts shutdown; the note identifies independent
 cleanup in finally. DriverManager removes its engine reference and BaseTestUI
 clears interaction state even when quit throws. The existing
-[F-011 component oracle](feedback/Behavior_And_Negative_Cases.md#f-011)
+[F-011 component oracle](feedback/atlas/Behavior_And_Negative_Cases.md#f-011)
 checks success, RuntimeException and Error, exact cause identity and repeated
 teardown. Always-run scheduling alone does not establish these guarantees. This
 framework-state contract is separate from LD-11's application-data cleanup
@@ -535,12 +538,13 @@ anonymous/invalid-auth paths remain explicit negative fixtures.
 ### Test and step node evidence model
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Test identity and actual outcome"] --> Step["Semantic step"]
-    Test --> Screenshot["Eligible test screenshot"]
-    Step --> Detail["Locator or HTTP details"]
-    Step --> Payload["Structured payload evidence"]
-    Step --> Verdict["Step verdict and failure context"]
+    Test["Test identity and actual outcome"] -->|owns| Step["Semantic step"]
+    Test -->|captures| Screenshot["Eligible test screenshot"]
+    Step -->|records| Detail["Locator or HTTP details"]
+    Step -->|attaches| Payload["Structured payload evidence"]
+    Step -->|records| Verdict["Step verdict and failure context"]
 ```
 
 <details>

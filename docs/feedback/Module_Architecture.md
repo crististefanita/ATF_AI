@@ -2,7 +2,7 @@
 
 Only pending module work belongs here. Stable responsibilities live in
 [module ownership](../Module_Test_Ownership.md), [documentation rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-and the [audit guide](../Static_Analysis.md). Original completed reviews remain in Git.
+and the [audit guide](../quality/Static_Analysis.md). Original completed reviews remain in Git.
 
 <a id="m-014"></a>
 ## M-014: calibrated portable review adoption
@@ -81,10 +81,14 @@ Evidence: `${ATF_WORK_ROOT}/reviews/maintenance-portable-governance-20261201`.
 | Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |
 | Documentation evaluator extraction | [Rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
-| Native audit execution | [Audit guide](../Static_Analysis.md) |
+| Native audit execution | [Audit guide](../quality/Static_Analysis.md) |
 | Feedback retention | [Lifecycle policy](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 These compatibility targets preserve incoming links. They route to maintained
 contracts; they do not relabel a historical execution as current acceptance.
+
+<a id="m-015"></a>
+<a id="m-015-governed-story-directories-and-diagrams"></a>
+<a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
 
 </details>

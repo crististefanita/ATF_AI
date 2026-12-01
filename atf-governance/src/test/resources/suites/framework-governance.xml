@@ -3,19 +3,21 @@
 <suite name="atf-governance governance" verbose="1" parallel="none">
     <test name="atf-governance governance">
         <classes>
+            <class name="com.atf.governance.layout.DirectoryLayoutGovernanceTest"/>
+            <class name="com.atf.governance.documentation.diagrams.DiagramStyleRulesTest"/>
             <class name="com.atf.governance.review.ProjectGovernanceTest"/>
             <class name="com.atf.governance.QualityAuditGovernanceTest"/>
             <class name="com.atf.governance.ArchitectureBytecodeGovernanceTest"/>
             <class name="com.atf.governance.StaticAnalysisGovernanceTest"/>
             <class name="com.atf.governance.FrameworkArchitectureGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationRootGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationEditionGovernanceTest"/>
-            <class name="com.atf.governance.LivingPrinciplesGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationStructureGovernanceTest"/>
-            <class name="com.atf.governance.FeedbackGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationPublicationGovernanceTest"/>
-            <class name="com.atf.governance.DocumentationReadabilityRulesTest"/>
+            <class name="com.atf.governance.documentation.DocumentationGovernanceTest"/>
+            <class name="com.atf.governance.documentation.DocumentationRootGovernanceTest"/>
+            <class name="com.atf.governance.documentation.DocumentationEditionGovernanceTest"/>
+            <class name="com.atf.governance.documentation.LivingPrinciplesGovernanceTest"/>
+            <class name="com.atf.governance.documentation.DocumentationStructureGovernanceTest"/>
+            <class name="com.atf.governance.documentation.FeedbackGovernanceTest"/>
+            <class name="com.atf.governance.documentation.DocumentationPublicationGovernanceTest"/>
+            <class name="com.atf.governance.documentation.DocumentationReadabilityRulesTest"/>
             <class name="com.atf.governance.JavaSourceScannerTest"/>
             <class name="com.atf.governance.ui.UiCoreConfigOverrideDisciplineTest"/>
             <class name="com.atf.governance.ui.UiEngineBoundaryContractTest"/>

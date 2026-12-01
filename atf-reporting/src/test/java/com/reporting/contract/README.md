@@ -11,8 +11,8 @@ and aggregate publication.
 
 | Area | Example |
 |---|---|
-| Suite/session isolation | [ReportingManagerSessionContractTest](../../reporting/contract/regression/ReportingManagerSessionContractTest.java) |
-| Lifecycle failure preservation | [TestListenerFailureContractTest](../../reporting/contract/lifecycle/TestListenerFailureContractTest.java) |
+| Suite/session isolation | [ReportingManagerSessionContractTest](regression/ReportingManagerSessionContractTest.java) |
+| Lifecycle failure preservation | [TestListenerFailureContractTest](lifecycle/TestListenerFailureContractTest.java) |
 | Vendor publication | [adapters](adapters) |
 | Aggregate counts, timing and publication | [aggregate](aggregate) |
 | Real-browser attachments | [screenshot](screenshot) |

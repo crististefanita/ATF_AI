@@ -411,7 +411,7 @@ not ATF_AI contracts.
 
 Requirement DOC-READ-001: keep the reader's decision visible before implementation
 or execution detail. Testing.md owns strategy and evidence; the linked
-[command cookbook](../Testing_Commands.md) owns reproducible recipes.
+[command cookbook](../testing/Testing_Commands.md) owns reproducible recipes.
 
 Requirement DOC-STRATEGY-001: Testing.md uses compact `flowchart LR` diagrams
 for its execution paths and review sequence. Keep one question per diagram and
@@ -471,7 +471,7 @@ Source inventories prune excluded generated directories before inspecting descen
 
 The current Atlas reader follows the [audience boundary](../../atf-atlas/Report_Contract.md#reader-and-audit-responsibilities):
 numbered business explanations, cases and limits in HTML; technical construction
-inputs in the adjacent audit. [Reader controls](../../tools/atlas-reader.test.mjs)
+inputs in the adjacent audit. [Reader controls](../../tools/atlas/reader/atlas-reader.test.mjs)
 complement source verification without automatically certifying prose meaning.
 
 ## Verification source ownership
@@ -614,14 +614,14 @@ Requirement TEST-DESIGN-001: tests describe input, action and verdict. Fixtures
 own invocation resources; validations own the oracle. The action contract uses
 BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
 Governance rejects AfterTest for this role and duplicated cleanup in this
-contract body. Use the [test design guide](../Test_Design_Best_Practices.md) and
+contract body. Use the [test design guide](../testing/Test_Design_Best_Practices.md) and
 [application-subject rule](../Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
 ## Application validation
 
-Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
+Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../testing/Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
 
 <a id="documentation-rule-owners"></a>
 ## Documentation rule owners
@@ -651,10 +651,11 @@ Maven project without importing this framework's module layout or executing the
 other project's code. This review complements the owned gate and native tools.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Input["Declared project"] --> Snapshot["Frozen source"]
-    Snapshot --> Rules["Shared rules"]
-    Rules --> Review["Candidates and hints"]
+    Input["Declared project"] -->|freezes| Snapshot["Frozen source"]
+    Snapshot -->|inspects| Rules["Shared rules"]
+    Rules -->|explains| Review["Candidates and hints"]
 ```
 
 <details>
@@ -736,3 +737,23 @@ round(0.50 × impact + 0.30 × exposure/risk + 0.20 × urgency). Quality is
 round(0.40 × correctness + 0.30 × verification + 0.30 × clarity), with halves
 rounded upward. These are scoped review judgments, not coverage percentages.
 Record the inputs and observations with the evidence; do not rescore old history.
+
+<a id="root-project-story"></a>
+## Root project story
+
+Requirement DOC-ROOT-001: the root README MUST connect purpose, module roles,
+execution, configuration, verification and evidence, with a visible direct
+[feedback route](../feedback/README.md). Detailed commands remain collapsed;
+the [documentation standard](Documentation_Best_Practices.md) owns presentation.
+
+<a id="directory-file-budget"></a>
+## Directory file budget
+
+GOV-DIR-001 applies an eight-file direct budget to maintained Markdown folders,
+module test trees and script-test directories. Helpers, resources and README
+files count. Preserve existing source-inventory exclusions for generated output.
+Split by ownership and qualify packages, suites, links and EN/RO together.
+
+DOC-GRAPH-001 additionally requires a semantic label on every flowchart edge
+and the documented compact baseline. Adapt J0's principle, retain independent
+negative and repaired controls, then inspect the actual rendering and live owner.

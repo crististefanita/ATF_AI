@@ -27,6 +27,7 @@ and test owner remains responsible for its contract and acceptance. The
 their focused test owners and explains their suite registration.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Atlas["Atlas"] -. traces .-> Tests["Framework tests"]
     Tests -. verifies .-> Runtime["Four libraries"]
@@ -88,11 +89,12 @@ New captures declare PROJECT or SELECTED review scope, actual owner units and se
 - The declared architecture, unit owners and existing behavior flows cross-reference each other.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Inventory["Source and scope"] --> Facets["Seven facets"]
-    Facets --> Behavior["Behavior and oracle"]
-    Behavior --> Cases["Retained test subjects"]
-    Cases --> Reader["One complete HTML"]
+    Inventory["Source and scope"] -->|scopes| Facets["Seven facets"]
+    Facets -->|explains| Behavior["Behavior and oracle"]
+    Behavior -->|links| Cases["Retained test subjects"]
+    Cases -->|publishes| Reader["One complete HTML"]
 ```
 
 <details>
@@ -108,7 +110,7 @@ requires its exact retained testcase identity, quoted source owner and outcome.
 Optional 1–100 assessments declare the reviewer, scope, rationale, limitations, source claims and retained evidence.
 
 - Project quality and Atlas quality have separate groups and weighted axes.
-- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../docs/feedback/Atlas_Depth_And_Assessment.md).
+- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../docs/feedback/atlas/Atlas_Depth_And_Assessment.md).
 - Neither an automated gate nor a source inventory establishes full semantic understanding or an automatic quality score.
 
 ## Behavior cases and negative scope
@@ -121,12 +123,13 @@ New renderVersion 5 captures explain existing positive and negative cases with p
 - Missing or unreviewed negative behavior stays explicit, without inventing a test or guessing semantics from a case name.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Entry["Entry and trigger"] --> Positive["Positive observation"]
-    Entry --> Negative["Rejection or gap"]
-    Positive --> Oracle["Existing oracle"]
-    Negative --> Oracle
-    Oracle --> Case["Case and path witness"]
+    Entry["Entry and trigger"] -->|observes| Positive["Positive observation"]
+    Entry -->|rejects| Negative["Rejection or gap"]
+    Positive -->|verifies| Oracle["Existing oracle"]
+    Negative -->|verifies| Oracle
+    Oracle -->|identifies| Case["Case and path witness"]
 ```
 
 <details>
@@ -136,7 +139,7 @@ Arrows show authoring evidence questions, not invented runtime branches.
 The [case contract](Report_Contract.md#behavior-cases-and-negative-observations)
 owns the fields. Focused graph invariants, metamorphic mutations and publisher
 component fixtures improve declared coherence. Human review still checks source
-meaning. Findings belong to [behavior feedback](../docs/feedback/Behavior_And_Negative_Cases.md).
+meaning. Findings belong to [behavior feedback](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
 
 </details>
 
@@ -156,7 +159,7 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,D
 Run the optional Atlas maintenance checks from the reactor root:
 
 ```powershell
-node --test tools/verify-atlas.test.mjs tools/atlas-report.test.mjs tools/atlas-presentation.test.mjs tools/atlas-knowledge.test.mjs tools/atlas-bundle.test.mjs tools/atlas-execution.test.mjs tools/atlas-understanding.test.mjs tools/atlas-behavior.test.mjs
+node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.test.mjs tools/atlas/reader/atlas-presentation.test.mjs tools/atlas/analysis/atlas-knowledge.test.mjs tools/atlas/publication/atlas-bundle.test.mjs tools/atlas/publication/atlas-execution.test.mjs tools/atlas/analysis/atlas-understanding.test.mjs tools/atlas/analysis/atlas-behavior.test.mjs
 ```
 
 This selection checks the documentation and declared architecture; it does not
@@ -202,7 +205,7 @@ The reader explains business purpose, project architecture and behavior. Archite
 - Keep the observed verdict separate from the expected scenario outcome and expose partial review depth.
 - Exercise navigation from closed sections, native screenshots, readability and the identity of selected bytes.
 
-The [contract](Report_Contract.md) defines the schema and limits; the [calibration component](../tools/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
+The [contract](Report_Contract.md) defines the schema and limits; the [calibration component](../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
 
 The [diagram governance module](governance/README.md) adapts pinned archive
 rules into current components. Current diagrams and tables fit without horizontal

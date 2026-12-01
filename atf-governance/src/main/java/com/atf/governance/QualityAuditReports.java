@@ -36,7 +36,7 @@ final class QualityAuditReports {
             builder.setErrorHandler(new org.xml.sax.helpers.DefaultHandler());
             root = builder.parse(file.toFile()).getDocumentElement();
         } catch (Exception malformed) {
-            throw new java.io.IOException("QUALITY-XML: Repair hint: Restore complete, well-formed native XML without external entities. Owner: docs/Static_Analysis.md. Preserve the original report and producer log.", malformed);
+            throw new java.io.IOException("QUALITY-XML: Repair hint: Restore complete, well-formed native XML without external entities. Owner: docs/quality/Static_Analysis.md. Preserve the original report and producer log.", malformed);
         }
         QualityAuditInputs.require(rootName.equals(root.getLocalName()), "QUALITY-XML", "Restore the expected native " + rootName + " report: " + file.getFileName());
         return root;
@@ -74,7 +74,7 @@ final class QualityAuditReports {
         try {
             return Integer.parseInt(text);
         } catch (NumberFormatException overflow) {
-            throw new java.io.IOException("QUALITY-XML: Repair hint: Restore native totals within the supported integer range. Owner: docs/Static_Analysis.md.", overflow);
+            throw new java.io.IOException("QUALITY-XML: Repair hint: Restore native totals within the supported integer range. Owner: docs/quality/Static_Analysis.md.", overflow);
         }
     }
 

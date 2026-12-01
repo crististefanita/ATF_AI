@@ -8,12 +8,13 @@ Extent presents outcomes, steps and attachments from runs that use the
 execution result; the source manifest identifies the code that ran.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Run["Reporting-enabled run"] --> Extent["Extent HTML"]
-    Run --> Native["Native XML"]
-    Extent --> History["External history"]
-    Native --> History
-    History --> Current["Current selection"]
+    Run["Reporting-enabled run"] -->|publishes| Extent["Extent HTML"]
+    Run -->|records| Native["Native XML"]
+    Extent -->|preserves| History["External history"]
+    Native -->|preserves| History
+    History -->|selects| Current["Current selection"]
 ```
 
 <details>
@@ -67,7 +68,7 @@ The maintained QualityAudit command also retains source.json, run.json, toolchai
 
 Static code-quality reports preserve analyzer observations and reviewed decisions.
 Their source/configuration identities and processing diagnostics follow the
-[static analysis guide](../../docs/Static_Analysis.md); test execution outcomes
+[static analysis guide](../../docs/quality/Static_Analysis.md); test execution outcomes
 remain bound to their original native XML.
 
 | Question | Read | Boundary |

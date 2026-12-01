@@ -36,7 +36,7 @@ scope. Current execution commands belong to [Testing](../Testing.md).
   atf-tests and 12 native library checks. The native exact-provider check and
   browser assertions verify the selected matrix through the existing Manager
   route. Source, environment, exact commands and failed historical runs are in
-  [F-008 and its shared ledger](Browser_Compatibility_And_Portability.md#f-008).
+  [F-008 and its shared ledger](ui/Browser_Compatibility_And_Portability.md#f-008).
 
 | Closure probe | Required observation | Current evidence |
 |---|---|---|

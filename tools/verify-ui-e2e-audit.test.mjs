@@ -288,16 +288,16 @@ test('CLI reads space-containing input paths without changing the original evide
   const value=fixture(),inputs={source:value.sourceManifestText,xml:value.surefireXml,html:value.extentHtml,capture:JSON.stringify(value.capture)};
   const args=[],before={};
   for(const [kind,text]of Object.entries(inputs)){const file=path.join(directory,kind+' native.txt');fs.writeFileSync(file,text);args.push('--'+kind,file);before[file]={sha:sha(fs.readFileSync(file)),mtime:fs.statSync(file).mtimeMs};}
-  const result=spawnSync(process.execPath,[fileURLToPath(new URL('./verify-ui-e2e-audit.mjs',import.meta.url)),...args],{encoding:'utf8',windowsHide:true,timeout:30000});
+  const result=spawnSync(process.execPath,[fileURLToPath(new URL('./verify-ui-e2e-audit.mjs', import.meta.url)),...args],{encoding:'utf8',windowsHide:true,timeout:30000});
   assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).productTotals.total,16);
   for(const [file,expected]of Object.entries(before)){assert.equal(sha(fs.readFileSync(file)),expected.sha);assert.equal(fs.statSync(file).mtimeMs,expected.mtime);}
-  const invalid=spawnSync(process.execPath,[fileURLToPath(new URL('./verify-ui-e2e-audit.mjs',import.meta.url)),'--output',path.join(directory,'not-created.json')],{encoding:'utf8',windowsHide:true,timeout:30000});
+  const invalid=spawnSync(process.execPath,[fileURLToPath(new URL('./verify-ui-e2e-audit.mjs', import.meta.url)),'--output',path.join(directory,'not-created.json')],{encoding:'utf8',windowsHide:true,timeout:30000});
   assert.equal(invalid.status,1);assert.match(invalid.stderr,/Repair hint:/);assert.equal(fs.existsSync(path.join(directory,'not-created.json')),false);
 });
 
 test('actual audit failures resolve to a live owner and a runnable four-input recheck',t=>{
-  const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
-  const script=fileURLToPath(new URL('./verify-ui-e2e-audit.mjs',import.meta.url));
+  const root=path.resolve(fileURLToPath(new URL('../', import.meta.url)));
+  const script=fileURLToPath(new URL('./verify-ui-e2e-audit.mjs', import.meta.url));
   const failed=spawnSync(process.execPath,[script],{encoding:'utf8',windowsHide:true,timeout:30000});
   assert.equal(failed.status,1,failed.stderr);assert.match(failed.stderr,/^UI-E2E-AUDIT E2E-SOURCE\r?\n/);
   const owners=[...failed.stderr.matchAll(/^Owner: (.+)$/gm)],rechecks=[...failed.stderr.matchAll(/^Recheck: (.+)$/gm)];

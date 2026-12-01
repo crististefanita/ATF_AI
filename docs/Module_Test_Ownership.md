@@ -23,10 +23,11 @@ imports reference only Core interfaces. Provider-native suites load one adapter.
 | atf-tests | Product API/UI helpers, retained application tests and product selector checks |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Libraries["Library contracts"] --> Owned["Owned test suites"]
-    Application["Application and product selector checks"] --> Product["atf-tests selections"]
-    Governance["Reactor governance"] --> Sources["All source and documents"]
+    Libraries["Library contracts"] -->|verifies| Owned["Owned test suites"]
+    Application["Application and product selector checks"] -->|verifies| Product["atf-tests selections"]
+    Governance["Reactor governance"] -->|inspects| Sources["All source and documents"]
 ```
 
 <details>
@@ -58,10 +59,11 @@ This shares source-path and observation helpers without a dependency back to
 governance or an application module.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Core["Core production JAR"] --> Consumer["Runtime consumer"]
+    Core["Core production JAR"] -->|supplies| Consumer["Runtime consumer"]
     Fixtures["Core tests classifier"] -. test scope .-> Checks["Owned module checks"]
-    Checks --> Results["Original native results"]
+    Checks -->|records| Results["Original native results"]
 ```
 
 <details>
@@ -84,7 +86,7 @@ the owned local selections once and retains separate per-module results.
 The aggregate profile now belongs to reporting. Its Extent reader covers the
 reporting module's local selection. It does not represent the complete reactor;
 the reactor's original Surefire reports remain the evidence for other owners.
-See the [command cookbook](Testing_Commands.md) for exact selections.
+See the [command cookbook](testing/Testing_Commands.md) for exact selections.
 
 ## Verification package map
 
@@ -192,4 +194,4 @@ Rebuild the parent, Core and API from one qualified checkpoint; compare the
 consumer's resolved payload with those accepted packages. Packaging with
 skipTests is producer preparation, not another test execution.
 
-The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](Test_Design_Best_Practices.md#application-validation-layer).
+The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](testing/Test_Design_Best_Practices.md#application-validation-layer).

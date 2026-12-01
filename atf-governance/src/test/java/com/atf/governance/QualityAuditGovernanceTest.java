@@ -250,7 +250,7 @@ public class QualityAuditGovernanceTest {
         Exception failure = Assert.expectThrows(Exception.class, action);
         Assert.assertTrue(failure.getMessage().contains(code), failure.toString());
         Assert.assertTrue(failure.getMessage().contains("Repair hint:"), failure.toString());
-        Assert.assertTrue(failure.getMessage().contains("docs/Static_Analysis.md"), failure.toString());
+        Assert.assertTrue(failure.getMessage().contains("docs/quality/Static_Analysis.md"), failure.toString());
     }
 
     private static final class Fixture implements AutoCloseable {

@@ -31,11 +31,12 @@ permit Romanian Java messages, code comments or executable examples.
 ## Synchronization and review
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Freeze["English checkpoint"] --> Translate["Translate complete pairs"]
-    Translate --> Review["Meaning and rendering"]
-    Review --> Check["Paired checks"]
-    Check --> Publish["Synchronize branches"]
+    Freeze["English checkpoint"] -->|translates| Translate["Translate complete pairs"]
+    Translate -->|reviews| Review["Meaning and rendering"]
+    Review -->|verifies| Check["Paired checks"]
+    Check -->|publishes| Publish["Synchronize branches"]
     Check -. drift .-> Translate
 ```
 
@@ -140,7 +141,7 @@ it supplies no translation service or semantic language guarantee.
 <summary>Retrieve policy context for a bilingual documentation review</summary>
 
 ```powershell
-node tools/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"
+node tools/atlas/publication/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"
 ```
 
 </details>

@@ -1,6 +1,7 @@
 package com.atf.governance.review;
 
-import com.atf.governance.DocumentationPresentationRules;
+import com.atf.governance.documentation.DocumentationPresentationRules;
+import com.atf.governance.documentation.DiagramStyleRules;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -112,7 +113,8 @@ public class ProjectGovernanceTest {
         String report = Files.readString(allocation.resolve("vertical/review.json"));
         Assert.assertTrue(report.contains("DOC-DIAGRAM-ORIENTATION"));
         Assert.assertTrue(report.contains("DOC-DIAGRAM-DISCLOSURE"));
-        String repair = diagram.replace("flowchart TB", "flowchart LR")
+        String repair = diagram.replace("flowchart TB", DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR")
+                .replace("A[Intent] --> B[Evidence]", "A[Intent] -->|guides| B[Evidence]")
                 + "\n<details>\n<summary>Legend: evidence direction</summary>\n\nArrows connect intent to observed evidence.\n</details>\n";
         write("README.md", repair);
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("horizontal")), 0);

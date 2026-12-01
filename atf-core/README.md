@@ -36,12 +36,13 @@ Coordinates: `com.ai:atf-core:1.0.0`. The [parent](../pom.xml) sets the Java 11 
 ### Module boundary
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Adapter["Browser adapter"] -. implements .-> UI
-    Consumer["Consumer tests"] --> Config["Configuration"]
-    Consumer --> Lifecycle["UI lifecycle"]
-    Lifecycle --> UI["Neutral UI engine"]
-    Lifecycle --> Reports["Reporting contracts"]
+    Consumer["Consumer tests"] -->|configures| Config["Configuration"]
+    Consumer -->|extends| Lifecycle["UI lifecycle"]
+    Lifecycle -->|delegates| UI["Neutral UI engine"]
+    Lifecycle -->|records| Reports["Reporting contracts"]
     Backend["Optional backend"] -. implements .-> Reports
 ```
 
@@ -109,12 +110,13 @@ The boolean boundary covers headless, console details, runtime metadata and the 
 - Supported zoom normalization remains unchanged.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Config["Validate options"] --> Acquire["Acquire session"]
-    Acquire --> Ready["Use session"]
+    Config["Validate options"] -->|acquires| Acquire["Acquire session"]
+    Acquire -->|admits| Ready["Use session"]
     Acquire -->|failure| Rollback["Release acquired parts"]
-    Ready --> Close["Close + clear state"]
-    Rollback --> Cause["Original cause"]
+    Ready -->|releases| Close["Close + clear state"]
+    Rollback -->|preserves| Cause["Original cause"]
 ```
 
 <details>

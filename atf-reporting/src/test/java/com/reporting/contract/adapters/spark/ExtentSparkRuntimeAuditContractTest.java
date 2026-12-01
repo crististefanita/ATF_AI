@@ -8,7 +8,7 @@ import com.support.contract.AtfContractRef;
 import com.reporting.TestStatus;
 import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.contract.ids.AtfTestGroups;
-import com.reporting.contract.adapters.support.ApiReportSubject;
+import com.reporting.contract.adapters.support.subjects.ApiReportSubject;
 import com.reporting.contract.adapters.audit.ExtentRuntimeAuditDashboardAssertions;
 import com.reporting.contract.adapters.audit.ExtentRuntimeAuditLayoutAssertions;
 import com.reporting.contract.adapters.audit.ExtentRuntimeOverviewTables;

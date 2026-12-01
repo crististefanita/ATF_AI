@@ -14,10 +14,11 @@ validators and finding codes. Messages and comments remain English in both
 editions. This is existing test support, with no runtime service or rule module.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Finding["Finding and owner"] --> Cause["Reproduce and inspect"]
-    Cause --> Repair["Repair and recheck"]
-    Repair --> Feedback["Scoped feedback"]
+    Finding["Finding and owner"] -->|reproduces| Cause["Reproduce and inspect"]
+    Cause -->|repairs| Repair["Repair and recheck"]
+    Repair -->|records| Feedback["Scoped feedback"]
     Repair -. still fails .-> Cause
 ```
 

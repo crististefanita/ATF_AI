@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** Protects the reviewed discovery scope; native reports establish actual execution. */
-final class StaticAnalysisRules {
+public final class StaticAnalysisRules {
     private StaticAnalysisRules() { }
 
     static List<String> validate(Path root) throws Exception {
@@ -42,7 +42,7 @@ final class StaticAnalysisRules {
         return findings;
     }
 
-    static void validatePlugins(Element profile, List<String> findings) {
+    public static void validatePlugins(Element profile, List<String> findings) {
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
                 "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true", "htmlOutput", "true", "sarifOutput", "true", "skipEmptyReport", "false"),
@@ -134,6 +134,6 @@ final class StaticAnalysisRules {
     }
 
     private static String problem(String code, String repair) {
-        return "pom.xml: " + code + ": Repair hint: " + repair + "; see docs/Static_Analysis.md. Preserve original reports, source identity and main/test scope before rechecking.";
+        return "pom.xml: " + code + ": Repair hint: " + repair + "; see docs/quality/Static_Analysis.md. Preserve original reports, source identity and main/test scope before rechecking.";
     }
 }

@@ -8,12 +8,13 @@ the [report contract](../Report_Contract.md) owns the complete reader. It adds n
 Maven module or Java runtime feature.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Actual source"] --> Meaning["Owned meaning"]
-    Archive["Pinned reference rules"] --> Rules["Current component gates"]
-    Meaning --> Rules
-    Rules --> Render["Native rendered review"]
-    Render --> Feedback["Observed repair and evidence"]
+    Source["Actual source"] -->|grounds| Meaning["Owned meaning"]
+    Archive["Pinned reference rules"] -->|calibrates| Rules["Current component gates"]
+    Meaning -->|guides| Rules
+    Rules -->|qualifies| Render["Native rendered review"]
+    Render -->|informs| Feedback["Observed repair and evidence"]
 ```
 
 <details>
@@ -29,7 +30,7 @@ of the generated document. A failed observation stays visible during repair.
 <summary>References and review scope</summary>
 
 The [knowledge records](../knowledge/atlas-contracts.json) preserve pinned Git
-digests and excerpts. The [component cases](diagram-layout.test.mjs)
+digests and excerpts. The [component cases](diagrams/diagram-layout.test.mjs)
 exercise layout, semantic references, source boundaries and measured refusals.
 The external native review supplies actual screenshots and transformed pixels.
 
@@ -39,15 +40,15 @@ The external native review supplies actual screenshots and transformed pixels.
 
 | Historical rule | Current responsibility |
 |---|---|
-| Visual scale and rich-map bands | [Bounded layout and measured rules](diagram-layout.mjs); canonical [CSS](../assets/atlas.css) |
-| Useful bulleted legend | [Source-specific projection](../../tools/atlas-reader-graphs.mjs): purpose, contribution to the main map and limit |
-| Local node proof and maturity | [Reference contract](../../tools/atlas-reference.mjs): actual facets, independent checks and least-established maturity |
-| Collapsed supporting subgraphs | [Reader](../../tools/atlas-reader.mjs): primary open, support closed, two closed disclosures below each graph |
-| Negative candidate fixtures | [Component tests](diagram-layout.test.mjs) and [native calibration](../../tools/atlas-calibration.mjs) |
-| Concise source orientation | [Reading component](reading.mjs) and [independent cases](reading.test.mjs): short answers, exact shared boundaries and measured width/disclosure |
-| Repeated narrative and early review detail | [Reading component](reading.mjs): exact sentence checks, one closed review group and distinct failure-scope labels |
-| Diagram breathing room | [Native rectangle review](diagram-layout.mjs): complete source identities and at least six CSS pixels between distinct boxes and labels |
-| Independent main-map band and quiet surface | [Reading component](reading.mjs): actual full-width panel/canvas geometry, brief above, no generic footer or unowned narrative |
+| Visual scale and rich-map bands | [Bounded layout and measured rules](diagrams/diagram-layout.mjs); canonical [CSS](../assets/atlas.css) |
+| Useful bulleted legend | [Source-specific projection](../../tools/atlas/reader/atlas-reader-graphs.mjs): purpose, contribution to the main map and limit |
+| Local node proof and maturity | [Reference contract](../../tools/atlas/calibration/atlas-reference.mjs): actual facets, independent checks and least-established maturity |
+| Collapsed supporting subgraphs | [Reader](../../tools/atlas/reader/atlas-reader.mjs): primary open, support closed, two closed disclosures below each graph |
+| Negative candidate fixtures | [Component tests](diagrams/diagram-layout.test.mjs) and [native calibration](../../tools/atlas/calibration/atlas-calibration.mjs) |
+| Concise source orientation | [Reading component](evidence/reading.mjs) and [independent cases](evidence/reading.test.mjs): short answers, exact shared boundaries and measured width/disclosure |
+| Repeated narrative and early review detail | [Reading component](evidence/reading.mjs): exact sentence checks, one closed review group and distinct failure-scope labels |
+| Diagram breathing room | [Native rectangle review](diagrams/diagram-layout.mjs): complete source identities and at least six CSS pixels between distinct boxes and labels |
+| Independent main-map band and quiet surface | [Reading component](evidence/reading.mjs): actual full-width panel/canvas geometry, brief above, no generic footer or unowned narrative |
 
 The source anchor is `main_mcp` revision
 `70a7279c2a9560d39e6bd2554cd2f96a88626692`. The archived visual-scale,
@@ -91,7 +92,7 @@ width; stretching the surrounding page does not repair a capped diagram.
 <summary>Focused component command</summary>
 
 ```powershell
-node --test tools/atlas-reading.test.mjs tools/atlas-fit.test.mjs tools/atlas-reader-graphs.test.mjs tools/atlas-calibration.test.mjs tools/atlas-trace.test.mjs
+node --test tools/atlas/reader/atlas-reading.test.mjs tools/atlas/calibration/atlas-fit.test.mjs tools/atlas/reader/atlas-reader-graphs.test.mjs tools/atlas/calibration/atlas-calibration.test.mjs tools/atlas/calibration/atlas-trace.test.mjs
 ```
 
 </details>
@@ -101,8 +102,8 @@ node --test tools/atlas-reading.test.mjs tools/atlas-fit.test.mjs tools/atlas-re
 closed review-basis disclosure. Inspect all six sections and every diagram separately.
 
 `BUSINESS_SOURCE_TRACE` compares the decision, concrete declarations, case kinds,
-original verdict and remaining limit with source. The [trace component](trace.mjs)
-and [independent cases](trace.test.mjs) refuse invented methods, comment/string
+original verdict and remaining limit with source. The [trace component](evidence/trace.mjs)
+and [independent cases](evidence/trace.test.mjs) refuse invented methods, comment/string
 lookalikes and evidence borrowed from unrelated flows.
 
 `DIAGRAM_LABEL_SURFACE` requires native measurements of the opaque label halo;
@@ -114,20 +115,20 @@ Branches use separate ports; a readable halo alone does not establish label
 ownership. Preserve all original endpoints and text.
 
 `DIAGRAM_STYLE` inspects each actual shape, neutral fill, line center and painted
-arrowhead. [Native style checks](diagram-style.mjs) adapt archived principles to
+arrowhead. [Native style checks](diagrams/diagram-style.mjs) adapt archived principles to
 current primitives; a wrapper class is not a visual observation.
 
-[Source-question checks](questions.mjs) retain every open question and its
+[Source-question checks](evidence/questions.mjs) retain every open question and its
 original evidence requirement. A bounded source answer must cite the same
 facet's implementation and independent oracle; it cannot promote acceptance.
 
-[Construction rendering checks](extent.mjs) inspect the derived Extent reader,
+[Construction rendering checks](evidence/extent.mjs) inspect the derived Extent reader,
 complete refusal details and visible original source/reader attribution.
-[Component counterexamples](../../tools/atlas-question-style.test.mjs) exercise
+[Component counterexamples](../../tools/atlas/calibration/atlas-question-style.test.mjs) exercise
 missing proof, hidden arrows, displaced labels and clipped hints independently.
 
 Question detail headings are derived from actual dispositions. Native facet comparison includes the heading as well as every original question and answer; changing a source limit into an acceptance claim fails the existing scope guards.
 
-[Connector routing](diagram-routing.mjs) rounds actual orthogonal vertices with bounded corners. [Independent cases](diagram-routing.test.mjs) cover short and reversed routes, repeated vertices, translation, preserved ports and invalid coordinates. Native spacing and arrow checks remain necessary.
+[Connector routing](diagrams/diagram-routing.mjs) rounds actual orthogonal vertices with bounded corners. [Independent cases](diagrams/diagram-routing.test.mjs) cover short and reversed routes, repeated vertices, translation, preserved ports and invalid coordinates. Native spacing and arrow checks remain necessary.
 
-[Compactness checks](diagram-density.mjs) inspect actual native canvas/content height, visible node geometry, type and strokes. [Independent components](diagram-density.test.mjs) reject blank vertical space, inflated nodes, thick connectors, missing measurements and tiny type. DIAGRAM_DENSITY names the graph and a bounded repair; existing source and clearance guards remain active.
+[Compactness checks](diagrams/diagram-density.mjs) inspect actual native canvas/content height, visible node geometry, type and strokes. [Independent components](diagrams/diagram-density.test.mjs) reject blank vertical space, inflated nodes, thick connectors, missing measurements and tiny type. DIAGRAM_DENSITY names the graph and a bounded repair; existing source and clearance guards remain active.

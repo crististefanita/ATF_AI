@@ -1,0 +1,82 @@
+# Documentation best practices
+
+## The root tells the project story
+
+Explain the purpose, consumer boundary, module roles and execution path before
+implementation detail. Keep the technology catalog collapsed. Make verification,
+configuration, evidence and the [feedback register](../feedback/README.md) easy to find.
+
+| Reader question | Preferred form |
+|---|---|
+| What does this deliver, and who owns it? | Short purpose and responsibility table |
+| How do responsibilities interact? | One compact diagram and immediate closed legend |
+| How is the claim verified? | Test selection, observable result and proof limit |
+| What changes next? | Visible feedback route and observable closure criteria |
+
+## Diagrams describe real relationships
+
+Requirement DOC-GRAPH-001: every flowchart relationship MUST have a meaningful
+label. Use a short verb or relation; explain actors, arrow meaning and omitted
+detail in the immediately adjacent closed legend. Node position alone is not a contract.
+
+- Start with one question. Keep node names short; move class inventories to an owner table.
+- Use the compact baseline below consistently. Preserve sequence and state semantics.
+- Check the actual owner, POM or call path before describing a relationship.
+- Inspect the rendered diagram at the declared desktop widths. Source syntax cannot prove readability or business truth.
+
+<details>
+<summary>Compact Mermaid baseline and a complete example</summary>
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Intent["Test intent"] -->|selects| Owner["Owned boundary"]
+    Owner -->|produces| Proof["Observed evidence"]
+```
+
+<details>
+<summary>Legend: intent, ownership and evidence</summary>
+
+The arrows select a bounded responsibility and retain its observed result.
+This is a maintenance model; actual application behavior needs its selected tests.
+
+</details>
+
+The directive uses 15px node text, 14px edge text, linear routes and 24px node
+spacing. Density, label fit and contrast still require a real rendering review.
+
+</details>
+
+## Eight direct files per documentation or test directory
+
+Requirement GOV-DIR-001: every maintained Markdown directory and every test
+directory MUST contain at most eight direct authored files. Count README files,
+helpers, fixtures, resources and script tests together. Child directories have
+their own budget; descendants are not added to the parent count.
+
+| Boundary | Qualification |
+|---|---|
+| All directories containing maintained Markdown | Includes root/module/package READMEs and feedback |
+| Every module's src/test tree | Includes Java packages, helpers, suites and resources |
+| Directories containing Node component tests | Includes structurally relocated Atlas tools |
+| Generated output and retained current reports | Excluded by the existing authored-source inventory |
+
+Group by an actual responsibility. Update packages, imports, suites, links and
+the reviewed method inventory together; retain all existing test methods. Do not
+bundle unrelated classes into one file to disguise a cohesion problem. The
+portable Java type-count review remains a separate advisory analysis.
+
+## Enforcement and review
+
+| Contract | Executable control | Still reviewed by a person |
+|---|---|---|
+| Visible feedback entry | DocumentationRootGovernanceTest | Complete, concise project story |
+| File budget | DirectoryLayoutGovernanceTest | Responsibility of each group |
+| Edge labels and compact baseline | DiagramStyleRulesTest | Truth, geometry and visual balance |
+| Legends, prose, tables and commands | DocumentationReadabilityRulesTest | Information value and translation meaning |
+
+The controls retain negative inputs and real repairs. Failure hints name the
+owner and recheck. The adopted principles come from J0's documentation standard
+and diagram/cohesion tests; this framework keeps its own TestNG and module contracts.
+
+Edge text stays above the existing 13px measured floor. The 18px upward offset follows the J0 reference and clears the arrow; rendering still verifies fit and clipping.
