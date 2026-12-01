@@ -675,8 +675,10 @@ does not establish a defect, application acceptance or observed rendering.
 
 The portable CLI needs a complete JDK and only the governance JAR. It captures
 Markdown, Java below a src segment and the root POM, including authored untracked
-files. Generated target/node_modules trees and root lib/release/artifacts are
-excluded explicitly in source.json. It rejects missing roots, empty Java scope,
+files. Generated names are pruned before src; output-named packages and
+Markdown resources below src remain visible. Git metadata and root
+lib/release/artifacts remain excluded, with the selection policy in source.json.
+It rejects missing roots, empty Java scope,
 malformed syntax, linked inputs, output reuse and observed source drift.
 
 <details>
@@ -722,6 +724,9 @@ Language markers are bounded. Syntax parsing uses the executing JDK without
 symbol resolution or annotation processing. Native analyzers, link truth,
 technology selection, translated meaning and rendered geometry need their own
 qualified checks. Do not copy a foreign project's exact conventions blindly.
+
+The [adoption contract](Portable_Review_Adoption.md) separates invariants,
+editorial preferences and owner decisions bound to exact source.
 
 <a id="feedback-assessment"></a>
 ## Feedback lifecycle and assessment

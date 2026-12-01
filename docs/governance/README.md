@@ -25,11 +25,10 @@ The seven-module reactor gives [API](../../atf-api/README.md) and [governance](.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Source, POM and tests"] -->|identifies| Owner["Owning contract"]
-    Owner -->|selects| Check["Check or review"]
-    Check -->|produces| Evidence["Observed evidence"]
-    Evidence -->|updates| Update["Owner guide and feedback"]
-    Check -. reproducible gap .-> Source
+    Source["Source"] -->|identifies| Owner["Owner"]
+    Owner -->|selects| Check["Check"]
+    Check -->|produces| Evidence["Evidence"]
+    Check -. repair .-> Source
 ```
 
 <details>
@@ -71,12 +70,10 @@ that a green suite proves the whole policy.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Claim["Documented claim"] -->|checks| Guard["Source guard"]
-    Claim -->|reviews| Review["Meaning review"]
-    Review -->|inspects| Render["Desktop review"]
-    Guard -->|supports| Evidence["Scoped proof"]
-    Render -->|supports| Evidence
-    Evidence -->|updates| Closure["Guide and feedback"]
+    Claim["Claim"] -->|checks| Guard["Source check"]
+    Claim -->|reviews| Review["Meaning + layout"]
+    Guard -->|supports| Evidence["Evidence"]
+    Review -->|supports| Evidence
 ```
 
 <details>
@@ -100,3 +97,6 @@ The supported style checks apply to all maintained Markdown.
 See [test ownership and package migration](../Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
 
 The [documentation standard](Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.
+
+[Portable review adoption](Portable_Review_Adoption.md) owns candidate triage
+and the evidence required before reusing a rule in another project.

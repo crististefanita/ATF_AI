@@ -11,18 +11,21 @@ Status: TODO. Owner: governance and documentation.
 Priority 64 (impact 70 / exposure 60 / urgency 55).
 Baseline quality 86 (correctness 90 / verification 85 / clarity 82).
 
-The shared source review now has an executable boundary. Its advisory size,
-cohesion and presentation candidates still need owner triage against each
-project's accepted baseline before promotion into a foreign project's gate.
+Source admission has controls for output-named packages and resources,
+malformed syntax, relocation and retained evidence. Syntax parsers isolate caller
+search paths. The [adoption contract](../governance/Portable_Review_Adoption.md)
+separates invariants from preferences; J0/J1/J4 source reviews remain advisory.
 
-- Separate reusable invariants from project-specific schemas and style choices.
-- Review candidate precision with exact source identities and explicit exceptions.
-- Qualify another JDK/OS before broad portability claims; do not infer rendering
-  or dependency correctness from source-only results.
-- Close this item when the reviewed adoption contract and an independent
-  consumer qualify those boundaries without weakening existing controls.
+- Target owners must accept or reject individual candidates against their
+  approved rules; external review does not automatically promote a gate.
+- Qualify another OS and Java language level before broad portability claims.
+  Two JDK distributions in the same family do not establish those boundaries.
+- Maven roots outside src and rendering need separate qualification; syntax
+  inspection does not establish dependencies or application behavior.
+- Close this item after those boundaries and target-owner adoption qualify
+  without weakening existing controls.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/maintenance-portable-governance-20261201`.
+Evidence: `${ATF_WORK_ROOT}/reviews/portable-adoption-m014-20261201`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

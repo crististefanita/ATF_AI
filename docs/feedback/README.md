@@ -9,7 +9,7 @@ evidence. The [report guide](../../artifacts/reports/README.md) owns report rete
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
-| M-014 | Calibrate portable review adoption | Governance | 64 | 86 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
+| M-014 | Qualify remaining portable adoption boundaries | Governance | 64 | 93 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 
 The register covers framework governance, stability and documentation. Current
 scope keeps the existing E2E inventory and excludes emulators and new Atlas work.

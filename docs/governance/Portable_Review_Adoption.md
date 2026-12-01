@@ -1,0 +1,99 @@
+# Adopting portable governance
+
+Portable review helps an owner decide which source rules fit a project. It
+retains candidates and repair hints; the target's maintained tests still own
+acceptance. [Invocation and exits](Code_And_Documentation_Policy.md#portable-project-review)
+define the executable boundary.
+
+## From observation to an owned rule
+
+Requirement GOV-PORTABLE-002: qualify source scope and triage actual candidates
+before adopting a shared rule as a target project's gate. Keep the original
+report, exact source identities and the reason for each decision.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Source["Captured source"] -->|produces| Review["Review candidates"]
+    Review -->|informs| Decision["Owner triage"]
+    Decision -->|qualifies| Gate["Local gate"]
+```
+
+<details>
+<summary>Legend: adoption decisions</summary>
+
+Arrows describe the review process. The owner classifies candidates and proves
+the proposed local rule with positive, negative and repaired cases. The CLI
+does not make adoption decisions or modify a consumer project.
+
+</details>
+
+| Boundary | Adoption decision | Required proof |
+|---|---|---|
+| Source admission | Inspect authored inputs without hiding legal package names | Inventory and generated/source-name controls |
+| Java syntax | Use a compatible compiler without running target code | Valid, malformed and repaired source |
+| Package size | Review responsibilities and exact type identities | Growth, substitution and stale-exception controls |
+| Documentation style | Compare with the target's approved reader contract | Source triage and separate visual review |
+| Application behavior | Retain the target's native acceptance owner | Existing application results, outside source review |
+
+## Triage against the captured project
+
+Classify each candidate as a proposed fix, accepted design, detector limitation
+or deferred owner review. A source location alone cannot establish a defect;
+inspect the statement or declaration that produced the finding.
+
+<details>
+<summary>Record an auditable decision</summary>
+
+| Evidence | Record |
+|---|---|
+| Producer | JAR digest, executing JDK and operating system |
+| Observation | Report digest, rule, path, line and observed value |
+| Source | Captured file digest; package candidates also retain all type identities |
+| Decision | Classification, rationale, responsible owner and recheck |
+
+Keep accepted-design decisions separate from detector defects. Changed source,
+rule implementation or producer invalidates the earlier decision's applicability;
+inspect a fresh report rather than suppressing candidates with a larger cap.
+This is an owner review contract, not an automatic waiver engine.
+
+</details>
+
+J0 supplies exact exception and substitution controls; J1 demonstrates explicit
+source ownership and output-named package controls. J4 supplies a reusable
+documentation CLI with structured diagnostics. The historical main_mcp review
+loop supplies reproducible signals and rechecks, without importing its runtime.
+
+## Source and portability limits
+
+Java is selected below a literal src path segment, including nonstandard layouts
+within that boundary. Generated-name directories are pruned before src;
+output-named packages and Markdown resources below src remain visible. Git
+metadata is always excluded, and root lib/release/artifacts remain outside scope.
+
+The CLI captures the root POM but does not calculate Maven's effective model or
+resolve arbitrary source roots outside src. Check the target build before
+adoption; such roots need an explicit scope decision and their own verification.
+Unresolved dependencies are permitted during syntax-only parsing.
+
+<details>
+<summary>Syntax parser isolation</summary>
+
+Both [type inspection](../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java)
+and [portable Java review](../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
+clear caller class, source and annotation-processor search paths. They parse
+explicit inputs without inheriting the caller's dependency search.
+
+The [JDK file-manager contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/tools/StandardJavaFileManager.html#setLocationFromPaths(javax.tools.JavaFileManager.Location,java.util.Collection))
+defines these locations. Exact syntax outputs and owned negative controls
+qualify a change; elapsed time is an observation, never a flaky test threshold.
+
+</details>
+
+The emitted statuses distinguish completed review from incomplete inspection.
+A candidate count is neither a defect count nor a project ranking. Another
+JDK distribution on the same OS narrows one risk; another OS and a different
+Java language level need independent qualification.
+
+Use the [feedback owner](../feedback/Module_Architecture.md#m-014) for remaining
+adoption work and the [module guide](../../atf-governance/README.md) for rule ownership.

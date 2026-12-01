@@ -69,6 +69,7 @@ public final class ProjectGovernance {
         for (var finding : findings) counts.merge((String) finding.get("rule"), 1, (a, b) -> (Integer) a + (Integer) b);
         ProjectReviewInputs.write(output.resolve("source.json"), row("schema", 1, "root", root.toString(), "files", inventory,
                 "generatedDirectoryNames", ProjectReviewInputs.GENERATED.stream().sorted().collect(java.util.stream.Collectors.toList()),
+                "generatedDirectoryPolicy", "Prune generated names before an authored src boundary; keep output-named packages and resources below src. Git metadata is always excluded.",
                 "excludedRootDirectories", ProjectReviewInputs.EXTERNAL.stream().sorted().collect(java.util.stream.Collectors.toList()),
                 "scope", "UTF-8 Markdown and Java under a src segment, plus root pom.xml. Includes authored untracked files. No Git revision, dependency resolution, rendering, application or native-analyzer acceptance is inferred."));
         ProjectReviewInputs.write(output.resolve("review.json"), row("schema", 1, "status", exit == 2 ? "INCOMPLETE" : exit == 1 ? "REVIEW_REQUIRED" : "NO_CANDIDATES",

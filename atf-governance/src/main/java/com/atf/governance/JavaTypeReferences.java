@@ -35,6 +35,7 @@ import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
 import javax.tools.SimpleJavaFileObject;
 import javax.tools.StandardJavaFileManager;
+import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 import java.net.URI;
 import java.util.ArrayDeque;
@@ -135,6 +136,9 @@ public class JavaTypeReferences extends TreePathScanner<Void, Void> {
         };
         DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
         try (StandardJavaFileManager files = compiler.getStandardFileManager(diagnostics, null, null)) {
+            files.setLocationFromPaths(StandardLocation.CLASS_PATH, List.of());
+            files.setLocationFromPaths(StandardLocation.SOURCE_PATH, List.of());
+            files.setLocationFromPaths(StandardLocation.ANNOTATION_PROCESSOR_PATH, List.of());
             JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
                     List.of("-proc:none", "--release", "11"), null, List.of(input));
             List<CompilationUnitTree> units = new ArrayList<>();

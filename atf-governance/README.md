@@ -71,6 +71,9 @@ It retains exact inputs and candidates with hints without executing target code.
 The [portable contract](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
 owns collapsed commands, scope, exits and proof limits.
 
+[Adoption](../docs/governance/Portable_Review_Adoption.md) owns triage against
+the target's accepted rules before promotion into a local gate.
+
 | Owner | Contract |
 |---|---|
 | ProjectReviewInputs | Source admission, snapshot, hashes and evidence |
