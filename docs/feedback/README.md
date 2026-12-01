@@ -9,7 +9,7 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-M-012 urmărește separarea responsabilităților în guvernanța documentației.
+M-013 urmărește execuția menținută a auditului; M-012 urmărește separarea responsabilităților în guvernanța documentației.
 
 Ultima închidere: [analiză statică și triere pe codul real](Module_Architecture.md#m-011).
 

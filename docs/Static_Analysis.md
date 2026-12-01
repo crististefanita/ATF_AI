@@ -137,6 +137,22 @@ mvn -B -ntp "-DskipTests" -pl atf-governance -am package
 java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
 ```
 
+Pentru valori Unicode pe Windows, folosește un fișier de configurare cu nume
+ASCII și conținut UTF-8. Folosește slash-uri în căi sau escaparea Properties.
+Sunt acceptate doar root, output, maven-home și maven-repo; cheile duplicate eșuează.
+
+```properties
+output=../quality-audit-001
+```
+
+```powershell
+java -cp atf-governance/target/classes com.atf.governance.QualityAudit --config ../quality-audit.properties
+```
+
+Bootstrap-ul Maven citește explicit căile ca UTF-8. Argumentele native ale JVM-ului
+folosesc nume relative ASCII; invocation.json leagă hash-urile configurației și claselor.
+Transportul este îmbunătățit fără certificarea tuturor instrumentelor pentru căi Unicode.
+
 Rulează compilarea inițială și comanda din aceeași copie fixată. Fiecare producător
 are o limită de timp. Blocarea pe copie serializează auditurile cooperante;
 comenzile Maven obișnuite trebuie rulate separat sau în altă copie.
