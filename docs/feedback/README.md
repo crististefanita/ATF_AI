@@ -9,7 +9,7 @@ reviziile încheiate și intrările evaluării rămân în Git și dovezi extern
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
-| M-014 | Calibrează adoptarea reviziei portabile | Guvernanță | 64 | 86 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
+| M-014 | Califică limitele rămase ale adoptării portabile | Guvernanță | 64 | 93 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 
 Registrul acoperă guvernanța, stabilitatea și documentația framework-ului.
 Perimetrul păstrează testele E2E existente și exclude emulatoare și Atlas nou.

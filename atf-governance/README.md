@@ -73,6 +73,9 @@ Păstrează intrările exacte și recomandări cu indicii, fără a executa codu
 [Contractul portabil](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
 deține comenzile colapsate, perimetrul, ieșirile și limitele dovezii.
 
+[Adoptarea](../docs/governance/Portable_Review_Adoption.md) deține trierea
+față de regulile acceptate ale țintei, înainte de adoptarea ca poartă locală.
+
 | Responsabil | Contract |
 |---|---|
 | ProjectReviewInputs | Admiterea surselor, copie, hashuri și dovezi |

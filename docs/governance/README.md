@@ -28,11 +28,10 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Surse, POM și teste"] -->|identifică| Owner["Contract responsabil"]
-    Owner -->|selectează| Check["Verificare sau revizuire"]
-    Check -->|produce| Evidence["Dovezi observate"]
-    Evidence -->|actualizează| Update["Ghid și feedback"]
-    Check -. lacună reproductibilă .-> Source
+    Source["Sursă"] -->|identifică| Owner["Responsabil"]
+    Owner -->|selectează| Check["Verificare"]
+    Check -->|produce| Evidence["Dovadă"]
+    Check -. reparare .-> Source
 ```
 
 <details>
@@ -76,12 +75,10 @@ că o suită verde demonstrează întreaga politică.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Claim["Afirmație documentată"] -->|verifică| Guard["Controlul sursei"]
-    Claim -->|revizuiește| Review["Revizia sensului"]
-    Review -->|inspectează| Render["Revizie desktop"]
-    Guard -->|susține| Evidence["Dovadă delimitată"]
-    Render -->|susține| Evidence
-    Evidence -->|actualizează| Closure["Ghid și feedback"]
+    Claim["Afirmație"] -->|verifică| Guard["Control sursă"]
+    Claim -->|revizuiește| Review["Sens și redare"]
+    Guard -->|susține| Evidence["Dovadă"]
+    Review -->|susține| Evidence
 ```
 
 <details>
@@ -105,3 +102,6 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 Vezi [responsabilitatea testelor și migrarea pachetelor](../Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
 
 [Standardul documentației](Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
+
+[Adoptarea reviziei portabile](Portable_Review_Adoption.md) deține trierea
+candidaților și dovezile necesare unei reguli reutilizate în alt proiect.

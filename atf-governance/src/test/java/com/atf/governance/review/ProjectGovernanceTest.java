@@ -78,6 +78,26 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(captured.containsKey("consumer/src/atf/custom/Local.java"));
         Assert.assertEquals(captured.keySet().stream().filter(name -> name.endsWith(".java")).count(), 2L);
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("review")), 0);
+        String nested = "module/src/main/java/example/target/Nested.java";
+        write(nested, "package example.target; class Nested {\n// pentru configurare\n}\n");
+        write("module/src/test/resources/target/README.md", "# Resource contract\n\nChoose a contract. Inspect its owner. Retain the result. Explain its limits.\n");
+        write("module/src/test/resources/.git/README.md", "# Excluded metadata\n");
+        captured = ProjectReviewInputs.capture(root);
+        Assert.assertTrue(captured.containsKey(nested), "A legal package name must not hide authored Java.");
+        Assert.assertTrue(captured.containsKey("module/src/test/resources/target/README.md"));
+        Assert.assertFalse(captured.containsKey("module/src/test/resources/.git/README.md"));
+        Path namedSource = allocation.resolve("named-source");
+        Assert.assertEquals(ProjectGovernance.run(root, namedSource), 1);
+        String report = Files.readString(namedSource.resolve("review.json"));
+        Assert.assertTrue(report.contains("PORT-JAVA-LANGUAGE"));
+        Assert.assertTrue(report.contains("DOC-PROSE-DENSE"));
+        write(nested, "package example.target; class Nested { void broken( }\n");
+        Path malformed = allocation.resolve("named-syntax");
+        Assert.assertEquals(ProjectGovernance.run(root, malformed), 2);
+        Assert.assertTrue(Files.readString(malformed.resolve("review.json")).contains("PORT-SYNTAX"));
+        write(nested, "package example.target; class Nested {}\n");
+        write("module/src/test/resources/target/README.md", "# Resource contract\n\nAn authored resource retains its owner.\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("named-repaired")), 0);
     }
 
     @Test
@@ -89,6 +109,9 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("INCOMPLETE"));
         write("module/src/main/java/example/Owner.java", "package example; class Owner {}\n");
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("repaired")), 0);
+        write("module/src/main/java/example/Owner.java", "package example; import absent.library.Subject; class Owner { Subject value; }\n");
+        Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("unresolved")), 0,
+                "Syntax review must not execute foreign plugins, processors or resolve project dependencies.");
     }
 
     @Test
@@ -141,6 +164,15 @@ public class ProjectGovernanceTest {
         String nine = Files.readString(first.resolve("review.json"));
         Assert.assertTrue(nine.contains("9 top-level declarations"));
         Assert.assertTrue(nine.contains("Owner.java#Owner"));
+        Map<String, String> captured = ProjectReviewInputs.capture(root);
+        Path relocated = Files.createDirectory(allocation.resolve("relocated project Ω"));
+        for (var entry : captured.entrySet()) {
+            Path file = relocated.resolve(entry.getKey());
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, entry.getValue());
+        }
+        Assert.assertEquals(ProjectJavaRules.inspect(relocated, captured), ProjectJavaRules.inspect(root, captured),
+                "The same source identities must produce the same candidates at a different checkout path.");
         write("module/src/main/java/example/NewType.java", "package example; class NewType {}\n");
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("ten")), 1);
         Assert.assertTrue(Files.readString(allocation.resolve("ten/review.json")).contains("10 top-level declarations"));
@@ -165,6 +197,13 @@ public class ProjectGovernanceTest {
         Map<String, String> before = ProjectReviewInputs.capture(root);
         write("README.md", text + "\nA changed input requires fresh evidence.\n");
         Assert.assertNotEquals(ProjectReviewInputs.capture(root), before);
+        Path refreshed = allocation.resolve("fresh bytes Ω");
+        Assert.assertEquals(ProjectGovernance.run(root, refreshed), 0);
+        String changedHash = ProjectReviewInputs.sha(Files.readString(root.resolve("README.md")));
+        Assert.assertNotEquals(changedHash, ProjectReviewInputs.sha(text));
+        Assert.assertTrue(Files.readString(refreshed.resolve("source.json")).contains(changedHash));
+        Assert.assertEquals(Files.readString(out.resolve("source/README.md")), text,
+                "A fresh review cannot rewrite the source supporting an earlier triage decision.");
     }
 
     @Test

@@ -716,8 +716,10 @@ nu dovedește un defect, acceptanța aplicației sau randarea observată.
 
 CLI-ul portabil cere un JDK complet și doar JAR-ul de guvernanță. Capturează
 Markdown, Java sub un segment src și POM-ul rădăcină, inclusiv fișierele create
-încă neurmărite de Git. Arborii generați target/node_modules și lib/release/artifacts
-din rădăcină sunt excluși explicit în source.json. Respinge rădăcini lipsă, surse
+încă neurmărite de Git. Numele generate sunt excluse înainte de src; pachetele
+cu nume de ieșiri și resursele Markdown de sub src rămân vizibile. Metadatele Git
+și lib/release/artifacts din rădăcină rămân excluse, cu politica de selecție în
+source.json. Respinge rădăcini lipsă, surse
 Java absente, sintaxă invalidă, intrări legate, ieșiri refolosite și derivă observată.
 
 <details>
@@ -763,6 +765,9 @@ Indiciile de limbă sunt limitate. Parsarea folosește JDK-ul executat fără
 rezoluția simbolurilor sau procesoare de adnotări. Analizatoarele native, legăturile,
 tehnologiile, sensul traducerii și geometria randată cer verificări proprii
 calificate. Nu copiați mecanic convențiile exacte ale altui proiect.
+
+[Contractul de adoptare](Portable_Review_Adoption.md) separă invarianții,
+preferințele editoriale și deciziile responsabilului, legate de surse exacte.
 
 <a id="feedback-assessment"></a>
 <a id="feedback-lifecycle-and-assessment"></a>

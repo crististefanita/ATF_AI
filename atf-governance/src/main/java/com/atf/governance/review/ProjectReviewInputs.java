@@ -81,7 +81,9 @@ final class ProjectReviewInputs {
         Files.walkFileTree(root, new SimpleFileVisitor<Path>() {
             @Override
             public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes) {
-                if (!directory.equals(root) && (GENERATED.contains(directory.getFileName().toString())
+                boolean authoredSource = List.of(relative(root, directory).split("/")).contains("src");
+                if (!directory.equals(root) && (directory.getFileName().toString().equals(".git")
+                        || (!authoredSource && GENERATED.contains(directory.getFileName().toString()))
                         || directory.getParent().equals(root) && EXTERNAL.contains(directory.getFileName().toString())))
                     return FileVisitResult.SKIP_SUBTREE;
                 return FileVisitResult.CONTINUE;
