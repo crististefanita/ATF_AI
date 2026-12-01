@@ -532,7 +532,7 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triaj și surse fix
 <a id="m-013-maintained-audit-execution-and-native-evidence-contracts"></a>
 ## M-013: execuție menținută a auditului și contracte pentru dovezile native
 
-Stare: IN PROGRESS. Responsabil: auditul calității și guvernanță.
+Stare: VERIFIED. Responsabil: auditul calității și guvernanță.
 Prioritate 87 (impact 88 / expunere 86 / urgență 85).
 Calitate inițială 82 (corectitudine 90 / verificare 80 / claritate 74).
 
@@ -547,3 +547,38 @@ Păstrează detectorii generici în instrumente și promovează doar invariante 
 - Revizuiește EN/RO, reia testele native relevante și sincronizează main/main_RO.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/quality-audit-process-20261201`.
+
+Calitate livrată 96 (corectitudine 97 / verificare 97 / claritate 95), pentru
+execuția menținută a auditului. Comanda reală încheie patru faze, verifică cele
+21 de metode fixate și păstrează 28 de rapoarte native ale analizoarelor.
+Observațiile sunt SpotBugs 372, PMD 3673, Checkstyle 858 și CPD
+3 grupuri; sunt recomandări consultative, fără echivalare cu defecte.
+
+Reactorul complet RO trece 789 de cazuri la reperul reparat. Selecția curentă
+de guvernanță trece 149, inclusiv 17 metode noi pentru componentele auditului.
+Cele cinci biblioteci runtime și scenariile aplicației păstrează sursele existente;
+nu se adaugă E2E, emulator sau Atlas. Închiderea documentară are reverificare
+separată în ambele ediții. Cele 58 de perechi au revizuirea actualizată.
+
+Proba reală păstrează corect numele directorului cu Omega. Configurația UTF-8,
+bootstrap-ul compilat, sursele și cele opt artefacte analizor/plugin au identități
+legate de dovezi. Instrucțiunile, stările și limitele au exemple colapsate;
+patru vederi desktop ale ghidului sunt verificate. Rapoartele native rămân
+separate de rezultatele TestNG și de rapoartele Extent.
+
+Refuzurile originale sunt păstrate: curățarea obiectelor Git read-only pe
+Windows provoca erori de configurare TestNG și verificări sărite. Fixture-ul
+eliberează responsabilitatea și elimină atributul numai în directorul temporar
+alocat. O probă de argumente JVM producea un nume Unicode corupt; datele trec
+acum prin Properties UTF-8 și argumente native ASCII. Proba oprită rămâne
+neîncheiată, fără promovare la succes. Limita instrumentelor din aval pentru
+unele căi Unicode rămâne explicită; nu există conversie automată în ASCII.
+
+M-012 rămâne acceptat pentru separarea responsabilităților documentației.
+Detectorii generici rămân în instrumente; invariantele ATF primesc controale
+negative și exemple reparate justificate, fără multiplicarea regulilor identice.
+
+Calibrarea finală preferă linia directă SpotBugs și etichetează explicit contextul
+clasei/metodei. Producătorii originali păstrează commit-ul capturat; parserul final
+este verificat pe XML real nemodificat și cazuri native de componentă, cu
+proveniență separată a normalizării.

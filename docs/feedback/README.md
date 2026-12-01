@@ -9,9 +9,9 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-M-013 urmărește execuția menținută a auditului; M-012 urmărește separarea responsabilităților în guvernanța documentației.
+M-012 urmărește separarea responsabilităților în guvernanța documentației.
 
-Ultima închidere: [analiză statică și triere pe codul real](Module_Architecture.md#m-011).
+Ultima închidere: [execuție menținută și dovezi native](Module_Architecture.md#m-013).
 
 Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_Review.md#d-044); [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 
@@ -19,7 +19,6 @@ Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_R
 |---|---|---|---:|---:|---|---|
 
 | M-012 | Responsabilități în guvernanța documentației | Guvernanță documentație | 68 | 82 | TODO | [Criterii](Module_Architecture.md#m-012) |
-| M-013 | Execuție menținută și contracte de dovezi | Audit calitate / guvernanță | 87 | 82 | IN PROGRESS | [Criterii](Module_Architecture.md#m-013) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.
