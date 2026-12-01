@@ -16,7 +16,8 @@ public class StaticAnalysisGovernanceTest {
             String original = Files.readString(GovernanceFiles.root().resolve("pom.xml"));
             String pmd = Files.readString(GovernanceFiles.root().resolve("config/quality/pmd.xml"));
             fixture.write("config/quality/pmd.xml", pmd);
-            fixture.write("config/quality/checkstyle.xml", Files.readString(GovernanceFiles.root().resolve("config/quality/checkstyle.xml")));
+            String checkstyle = Files.readString(GovernanceFiles.root().resolve("config/quality/checkstyle.xml"));
+            fixture.write("config/quality/checkstyle.xml", checkstyle);
             for (String broken : java.util.List.of(
                     original.replace("<includeTests>true</includeTests>", "<includeTests>false</includeTests>"),
                     original.replace("<version>4.10.5.0</version>", "<version>LATEST</version>"),
@@ -32,6 +33,10 @@ public class StaticAnalysisGovernanceTest {
             fixture.write("config/quality/pmd.xml", "<ruleset/>");
             Assert.assertTrue(StaticAnalysisRules.validate(fixture.root).stream().anyMatch(finding -> finding.contains("QUALITY-RULESET")));
             fixture.write("config/quality/pmd.xml", pmd);
+            Assert.assertEquals(StaticAnalysisRules.validate(fixture.root), java.util.List.of());
+            fixture.write("config/quality/checkstyle.xml", "<module name=\"Checker\"/>");
+            Assert.assertTrue(StaticAnalysisRules.validate(fixture.root).stream().anyMatch(finding -> finding.contains("QUALITY-RULESET")));
+            fixture.write("config/quality/checkstyle.xml", checkstyle);
             Assert.assertEquals(StaticAnalysisRules.validate(fixture.root), java.util.List.of());
         }
     }

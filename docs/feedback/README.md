@@ -9,7 +9,7 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-Nu mai există TODO-uri acceptate. Criteriile verificate și dovezile originale rămân la responsabilii revizuirilor.
+M-011 urmărește analiza statică auditabilă și recomandările verificate pe codul real.
 
 Ultima închidere: [straturile validării aplicației și limitele raportării](Module_Architecture.md#m-010).
 
@@ -18,7 +18,7 @@ Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_R
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-<!-- feedback:empty -->
+| M-011 | Analiză statică gratuită și triere | Calitate cod / guvernanță | 88 | 67 | IN PROGRESS | [Criterii](Module_Architecture.md#m-011) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

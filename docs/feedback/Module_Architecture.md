@@ -461,3 +461,23 @@ validare API al produsului cu aspect generic. Acesta trece sub domeniul user,
 fără slăbirea regulii pachetelor. O proprietate Maven neîncadrată în ghilimele
 execută zero teste de selectori; invocarea corectată are propria dovadă cu două
 cazuri trecute. Nu se adaugă E2E, nu se folosește emulator și nu se generează Atlas.
+
+<a id="m-011"></a>
+<a id="m-011-free-static-analysis-and-source-grounded-triage"></a>
+## M-011: analiză statică gratuită și triere pe codul real
+
+Stare: IN PROGRESS. Responsabil: calitatea codului, guvernanță și dovezile rapoartelor.
+Prioritate 88 (impact 90 / expunere 80 / urgență 95).
+Calitate inițială 67 (corectitudine 85 / verificare 50 / claritate 60), pentru procesul auditului, fără evaluarea comportamentului produsului.
+
+Aplică SpotBugs, PMD/CPD, ArchUnit și Checkstyle unui reper fixat de sursă. Separă diagnosticele native și notele zonelor de cod de utilitatea instrumentului; păstrează refuzurile inițiale și verifică recomandările în raport cu contractele reale.
+
+- Fixează identitățile instrumentelor/configurației, include main și teste, păstrând XML/HTML/SARIF original.
+- Tratează intrările și rapoartele absente, precum și erorile de procesare, ca analiză incompletă.
+- Verifică dependența SDK și remedierea reală, plus contraexemple despre versiuni/scop/excluderi, cu indicii.
+- Mută recomandările utile în feedback cu responsabil; nu suprima avertismentul pentru creșterea notei.
+- Păstrează structura EN/RO, testele native relevante și sincronizarea main/main_RO.
+
+Invocarea inițială SpotBugs eșuează într-o cale Unicode înaintea analizei. O probă independentă a lansării Java confirmă transformarea lui Omega în semnul întrebării în argumentul procesului copil pe această combinație Windows/JDK. Rularea din staging ASCII este o calificare separată; ea nu certifică portabilitatea Unicode.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201`.

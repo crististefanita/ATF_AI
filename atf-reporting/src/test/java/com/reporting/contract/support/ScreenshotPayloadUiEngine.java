@@ -9,7 +9,7 @@ public final class ScreenshotPayloadUiEngine implements UIEngine {
     private final String payload;
 
     public ScreenshotPayloadUiEngine(String payload) {
-        this.payload = Base64.getEncoder().encodeToString(payload.getBytes());
+        this.payload = Base64.getEncoder().encodeToString(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     @Override public boolean supportsAutoWait() { return true; }

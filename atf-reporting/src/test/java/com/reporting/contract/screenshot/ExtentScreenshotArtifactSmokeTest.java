@@ -16,6 +16,7 @@ import com.reporting.StepLogger;
 import com.reporting.TestStatus;
 import com.reporting.adapters.ExtentAdapter;
 import com.reporting.attachment.FailureAttachmentRegistry;
+import com.reporting.contract.support.ScreenshotPayloadUiEngine;
 import com.ui.runtime.DriverManager;
 import com.ui.runtime.UiInteractionTracker;
 import com.ui.engine.UIEngine;
@@ -40,7 +41,7 @@ public class ExtentScreenshotArtifactSmokeTest {
 
     private AtfRuntimeConfigSandbox config;
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown() {
         if (config != null) {
             config.close();
@@ -56,6 +57,12 @@ public class ExtentScreenshotArtifactSmokeTest {
 
     @Test
     public void extent_screenshot_policy_matrix_does_not_publish_fake_screenshots() {
+        String text = "Știință";
+        for (UIEngine fixture : List.of(new FakeUiEngine(text), new ScreenshotPayloadUiEngine(text))) {
+            String decoded = new String(Base64.getDecoder().decode(fixture.captureScreenshotAsBase64()),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            Assert.assertEquals(decoded, text, "Fixture payloads must retain Unicode independently of the platform default charset");
+        }
         config = AtfRuntimeConfigSandbox.open()
                 .setConfig(ReportingConfigKeys.REPORTING_ENGINE, ReportingConfigKeys.ENGINE_EXTENT)
                 .setSystemProperty(ReportingConfigKeys.EXTENT_MIRROR_ENABLED, Boolean.FALSE.toString())
@@ -166,7 +173,7 @@ public class ExtentScreenshotArtifactSmokeTest {
         private final String payload;
 
         private FakeUiEngine(String payload) {
-            this.payload = Base64.getEncoder().encodeToString(payload.getBytes());
+            this.payload = Base64.getEncoder().encodeToString(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         }
 
         @Override public boolean supportsAutoWait() { return true; }

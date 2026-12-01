@@ -31,6 +31,8 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | Selenium WebDriver | Implementare alternativă a contractului UI în browser | [atf-selenium](atf-selenium/README.md) |
 | ExtentReports | Rapoarte HTML și dovezi ale execuției | [atf-reporting](atf-reporting/README.md) · opțional |
 | Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/Module_Test_Ownership.md) · `test` |
+| ArchUnit | Limitele dependențelor compilate | [Guvernanță](atf-governance/README.md) · `test` |
+| SpotBugs + PMD/CPD + Checkstyle | Descoperire locală opțională pentru calitatea codului | [Analiză statică](docs/Static_Analysis.md) · compilare |
 | Gson | Date JSON pentru API și parsarea logurilor Selenium | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
 | SnakeYAML Engine | Metadatele contractelor YAML ale framework-ului | [Suport Core](atf-core/src/main/java/com/support/README.md) |
 | Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |

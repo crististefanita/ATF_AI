@@ -518,7 +518,7 @@ Bibliotecile păstrează verificările și fixture-urile private în src/test/ja
 atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
 
 Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
-revizuit. Inventarele protejează 596 de metode existente și 118 proprietari de
+revizuit. Inventarele protejează 600 de metode existente și 120 proprietari de
 clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
 inventarului și digestului; o mutare nu retrage dovada.
 

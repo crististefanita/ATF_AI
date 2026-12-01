@@ -19,6 +19,7 @@ Guvernanța protejează granițele modulelor, disciplina surselor, selecția tes
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|
 | TestNG | Hook-uri de ciclu de viață și contracte de test | `compile` |
+| ArchUnit | Limitele dependențelor compilate de execuție | `test` |
 | [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `test` |
 | [API](../atf-api/README.md) | Execuție HTTP reutilizabilă și aserțiuni asupra răspunsului | `test` |
 | [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
@@ -59,7 +60,7 @@ reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 596 de metode existente din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 600 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
