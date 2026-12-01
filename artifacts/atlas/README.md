@@ -33,10 +33,11 @@ Produce intrările complete și capturile imuabile în afara copiei live.
 - Directorul curent nu conține JSON de analiză suplimentar, fișiere auxiliare sau capturi istorice în directorul cititorului unui proiect.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Intake["Țintă și scop"] --> Inspect["Inspectați responsabilii"]
-    Inspect --> Trace["Comportament și dovezi"]
-    Trace --> Report["Un atlas.html"]
+    Intake["Țintă și scop"] -->|delimitează| Inspect["Inspectați responsabilii"]
+    Inspect -->|fundamentează| Trace["Comportament și dovezi"]
+    Trace -->|publică| Report["Un atlas.html"]
 ```
 
 <details>
@@ -196,8 +197,8 @@ $targetRoot = (Resolve-Path -LiteralPath $env:ATLAS_SOURCE_ROOT -ErrorAction Sto
 $analysisRoot = (Resolve-Path -LiteralPath $env:ATLAS_ANALYSIS_ROOT -ErrorAction Stop).Path
 $artifactRoot = (Resolve-Path -LiteralPath $env:ATF_ARTIFACT_ROOT -ErrorAction Stop).Path
 node tools/verify-atlas.mjs --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
-node tools/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
-node --test tools/verify-atlas.test.mjs tools/atlas-report.test.mjs tools/atlas-presentation.test.mjs tools/atlas-knowledge.test.mjs tools/atlas-bundle.test.mjs tools/atlas-execution.test.mjs tools/atlas-understanding.test.mjs tools/atlas-behavior.test.mjs
+node tools/atlas/publication/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
+node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.test.mjs tools/atlas/reader/atlas-presentation.test.mjs tools/atlas/analysis/atlas-knowledge.test.mjs tools/atlas/publication/atlas-bundle.test.mjs tools/atlas/publication/atlas-execution.test.mjs tools/atlas/analysis/atlas-understanding.test.mjs tools/atlas/analysis/atlas-behavior.test.mjs
 ```
 
 [Verificatorul](../../tools/verify-atlas.mjs) respinge deriva surselor/documentelor
@@ -250,4 +251,4 @@ Cititorul explică scopul business, arhitectura și comportamentele proiectului.
 - Păstrează verdictul observat separat de rezultatul așteptat al scenariului și afișează revizia parțială.
 - Verifică navigarea din secțiuni închise, capturile native, lizibilitatea și identitatea octeților selectați.
 
-[Contractul](../../atf-atlas/Report_Contract.md) definește schema și limitele; [componenta de calibrare](../../tools/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
+[Contractul](../../atf-atlas/Report_Contract.md) definește schema și limitele; [componenta de calibrare](../../tools/atlas/calibration/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.

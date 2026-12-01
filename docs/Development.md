@@ -43,10 +43,11 @@ este o notație portabilă de proveniență, nu o cale PowerShell literală.
 ## Fluxul punctelor de control
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Edit["Inspectați și editați"] --> Stage["Fixați sursa"]
-    Stage --> Verify["Verificări și revizie"]
-    Verify --> Sync["Commit și sincronizare"]
+    Edit["Inspectați și editați"] -->|fixează| Stage["Fixați sursa"]
+    Stage -->|validează| Verify["Verificări și revizie"]
+    Verify -->|publică| Sync["Commit și sincronizare"]
     Verify -. eșec .-> Edit
     Sync -. divergență .-> Stage
 ```

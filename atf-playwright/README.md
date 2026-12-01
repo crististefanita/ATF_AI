@@ -33,11 +33,12 @@ Coordonate: `com.ai:atf-playwright:1.0.0`. [Părintele](../pom.xml) stabilește 
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor Playwright"]
-    Provider --> Engine["Motor Playwright"]
-    Actions["UIActions neutre"] --> Engine
-    Engine --> Session["Sesiune de browser"]
+    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor"]
+    Provider -->|furnizează| Engine["Motor"]
+    Actions["UIActions neutre"] -->|deleagă| Engine
+    Engine -->|deține| Session["Sesiune de browser"]
 ```
 
 <details>

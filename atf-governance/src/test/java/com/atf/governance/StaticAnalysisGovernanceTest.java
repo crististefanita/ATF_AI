@@ -34,7 +34,7 @@ public class StaticAnalysisGovernanceTest {
                 fixture.write("pom.xml", broken);
                 java.util.List<String> findings = StaticAnalysisRules.validate(fixture.root);
                 Assert.assertFalse(findings.isEmpty());
-                Assert.assertTrue(findings.stream().allMatch(finding -> finding.contains("Repair hint:") && finding.contains("docs/Static_Analysis.md")));
+                Assert.assertTrue(findings.stream().allMatch(finding -> finding.contains("Repair hint:") && finding.contains("docs/quality/Static_Analysis.md")));
                 fixture.write("pom.xml", original);
                 Assert.assertEquals(StaticAnalysisRules.validate(fixture.root), java.util.List.of());
             }

@@ -12,7 +12,7 @@ secțiuni în panouri pliabile și diagrame statice. Acest document Markdown de�
 conținutul; metadatele HTML consemnează numele fișierului sursă și SHA-256 normalizat.
 Actualizează-le împreună. [Arhitectura](Architecture.md) definește harta concisă a
 modulelor, [Testare](Testing.md) definește strategia,
-[colecția de comenzi](Testing_Commands.md) definește rețetele de execuție, iar
+[colecția de comenzi](testing/Testing_Commands.md) definește rețetele de execuție, iar
 [feedback-ul](feedback/README.md) gestionează criteriile nerezolvate. Ghidul nu consemnează acceptanță nouă a aplicației.
 
 Diagramele HTML late păstrează dimensiunea nativă a etichetelor. Derulează în
@@ -168,13 +168,14 @@ Core poate executa fără o implementare a raportării. Instalarea atf-reporting
 ### Direcția dependențelor Maven
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["atf-api"] --> Core["atf-core"]
-    PW["atf-playwright"] --> Core
-    SE["atf-selenium"] --> Core
-    Reporting["atf-reporting"] --> Core
-    Tests["atf-tests"] --> Core
-    Tests --> API
+    API["atf-api"] -->|folosește| Core["atf-core"]
+    PW["atf-playwright"] -->|implementează| Core
+    SE["atf-selenium"] -->|implementează| Core
+    Reporting["atf-reporting"] -->|folosește| Core
+    Tests["atf-tests"] -->|folosește| Core
+    Tests -->|folosește| API
     Tests -. test .-> PW
     Tests -. test .-> SE
     Tests -. test .-> Reporting
@@ -241,7 +242,7 @@ neașteptat de browser, acțiune, aserțiune sau configurație își păstrează
 real eșuat sau omis; consemnarea metadatelor contractului nu îl poate certifica.
 
 Responsabilul guvernanței principiilor living
-[LivingPrinciplesGovernanceTest](../atf-governance/src/test/java/com/atf/governance/LivingPrinciplesGovernanceTest.java)
+[LivingPrinciplesGovernanceTest](../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java)
 verifică cele douăsprezece ID-uri, căile reale către surse/verificări și stările
 delimitate. Principiile absente sau duplicate și promovarea lacunei declarate de
 curățare sunt eșecuri de diagnostic. Aceste controale structurale nu stabilesc
@@ -399,13 +400,14 @@ nume de fișier potrivit nu demonstrează o direcție validă a dependenței.
 ### De la acțiuni UI la raportare semantică
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Scenariu UI"] --> Workflow["Flux de produs"]
-    Workflow --> Actions["UIActions"]
-    Actions --> Step["StepLogger"]
-    Step --> Facade["ReportingManager"]
-    Facade --> Logger["ReportLogger"]
-    Logger --> Backend["Extent"]
+    Test["Scenariu UI"] -->|apelează| Workflow["Flux de produs"]
+    Workflow -->|deleagă| Actions["UIActions"]
+    Actions -->|înregistrează| Step["StepLogger"]
+    Step -->|deleagă| Facade["ReportingManager"]
+    Facade -->|direcționează| Logger["ReportLogger"]
+    Logger -->|publică| Backend["Extent"]
 ```
 
 <details>
@@ -423,14 +425,15 @@ browserelor și raportării; testele tehnice ale adaptoarelor verifică limita i
 ### De la apeluri și validări API la raportare semantică
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Scenariu API"] --> Steps["Pași API"]
-    Steps --> Service["Serviciu și ApiActions"]
-    Steps --> Validation["Validatorii răspunsului"]
-    Service --> Step["StepLogger"]
-    Validation --> Step
-    Step --> Facade["ReportingManager"]
-    Facade --> Backend["ReportLogger și implementare"]
+    Test["Scenariu API"] -->|apelează| Steps["Pași API"]
+    Steps -->|execută| Service["Serviciu și ApiActions"]
+    Steps -->|verifică| Validation["Validatorii răspunsului"]
+    Service -->|înregistrează| Step["StepLogger"]
+    Validation -->|înregistrează| Step
+    Step -->|deleagă| Facade["ReportingManager"]
+    Facade -->|direcționează| Backend["ReportLogger și implementare"]
 ```
 
 <details>
@@ -516,7 +519,7 @@ invocare după o captură/atașare reușită; fără motor/logger active nu fabr
 
 Ultima săgeată încearcă închiderea; nota indică acea curățare independentă din
 finally. DriverManager elimină referința motorului, iar BaseTestUI curăță starea
-interacțiunilor chiar dacă quit aruncă o excepție. [Criteriul de componentă F-011](feedback/Behavior_And_Negative_Cases.md#f-011)
+interacțiunilor chiar dacă quit aruncă o excepție. [Criteriul de componentă F-011](feedback/atlas/Behavior_And_Negative_Cases.md#f-011)
 verifică succesul, RuntimeException și Error, identitatea exactă a cauzei și
 repetarea închiderii. Programarea întotdeauna, singură, nu stabilește aceste
 garanții. Contractul stării framework-ului este separat de obligația LD-11 privind
@@ -565,12 +568,13 @@ fixture-uri negative explicite.
 ### Modelul dovezilor pentru nodurile de test și pas
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Identitatea testului și rezultatul real"] --> Step["Pas semantic"]
-    Test --> Screenshot["Captură eligibilă a testului"]
-    Step --> Detail["Detalii de locator sau HTTP"]
-    Step --> Payload["Dovezi structurate ale corpului"]
-    Step --> Verdict["Verdictul pasului și contextul eșecului"]
+    Test["Identitatea testului și rezultatul real"] -->|deține| Step["Pas semantic"]
+    Test -->|capturează| Screenshot["Captură eligibilă a testului"]
+    Step -->|înregistrează| Detail["Detalii de locator sau HTTP"]
+    Step -->|atașează| Payload["Dovezi structurate ale corpului"]
+    Step -->|înregistrează| Verdict["Verdictul pasului și contextul eșecului"]
 ```
 
 <details>

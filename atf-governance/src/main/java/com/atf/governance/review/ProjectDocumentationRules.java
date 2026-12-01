@@ -1,7 +1,7 @@
 package com.atf.governance.review;
 
-import com.atf.governance.DocumentationPresentationRules;
-import com.atf.governance.DocumentationReadabilityRules;
+import com.atf.governance.documentation.DocumentationPresentationRules;
+import com.atf.governance.documentation.DocumentationReadabilityRules;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;

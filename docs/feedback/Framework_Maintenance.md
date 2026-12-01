@@ -39,7 +39,7 @@ domeniul lor original. Comenzile curente aparțin [Testării](../Testing.md).
   Verificarea nativă a furnizorului exact și aserțiunile de browser verifică
   matricea selectată prin ruta Manager existentă. Sursa, mediul, comenzile exacte
   și rulările istorice eșuate sunt în
-  [F-008 și registrul său comun](Browser_Compatibility_And_Portability.md#f-008).
+  [F-008 și registrul său comun](ui/Browser_Compatibility_And_Portability.md#f-008).
 
 | Probă de închidere | Observație necesară | Dovezi curente |
 |---|---|---|

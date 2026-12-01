@@ -119,4 +119,4 @@ completă eșuată. Comparația datată și rezultatele originale aparțin feedb
 <a id="reference-presentation-governance"></a>
 ## Guvernanța prezentării de referință
 
-[Componentele prezentării](../tools/atlas-reference.test.mjs) protejează fațetele și oracolele reale ale fiecărui obiect, limitele de maturitate și notele explicate. [Calibrarea nativă](../tools/atlas-calibration.mjs) verifică starea inițială înainte de interacțiuni și compară harta, dovezile și justificările cu analiza originală. Aceste controale nu introduc comportamente de produs sau teste E2E.
+[Componentele prezentării](../tools/atlas/calibration/atlas-reference.test.mjs) protejează fațetele și oracolele reale ale fiecărui obiect, limitele de maturitate și notele explicate. [Calibrarea nativă](../tools/atlas/calibration/atlas-calibration.mjs) verifică starea inițială înainte de interacțiuni și compară harta, dovezile și justificările cu analiza originală. Aceste controale nu introduc comportamente de produs sau teste E2E.

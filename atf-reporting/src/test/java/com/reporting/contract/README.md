@@ -14,8 +14,8 @@ ciclu de viață, pași, redare Extent, atașamente, audit de execuție
 
 | Zonă | Exemplu |
 |---|---|
-| Izolarea suitei și a sesiunii | [ReportingManagerSessionContractTest](../../reporting/contract/regression/ReportingManagerSessionContractTest.java) |
-| Păstrarea eșecului din ciclul de viață | [TestListenerFailureContractTest](../../reporting/contract/lifecycle/TestListenerFailureContractTest.java) |
+| Izolarea suitei și a sesiunii | [ReportingManagerSessionContractTest](regression/ReportingManagerSessionContractTest.java) |
+| Păstrarea eșecului din ciclul de viață | [TestListenerFailureContractTest](lifecycle/TestListenerFailureContractTest.java) |
 | Publicarea prin furnizori | [adaptoare](adapters) |
 | Numărători, temporizare și publicare agregată | [agregare](aggregate) |
 | Atașamente din browsere reale | [capturi](screenshot) |

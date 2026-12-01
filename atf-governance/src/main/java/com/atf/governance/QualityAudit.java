@@ -34,7 +34,7 @@ public final class QualityAudit {
             exit = run(options(args), QualityAudit::maven);
         } catch (Exception failure) {
             System.err.println("QUALITY-INCOMPLETE: " + failure.getMessage()
-                    + " Repair hint: Inspect the preserved phase log and run.json; correct the source, installation or native output, then use a new evidence directory. Owner: docs/Static_Analysis.md.");
+                    + " Repair hint: Inspect the preserved phase log and run.json; correct the source, installation or native output, then use a new evidence directory. Owner: docs/quality/Static_Analysis.md.");
         }
         System.exit(exit);
     }
@@ -70,7 +70,7 @@ public final class QualityAudit {
         @Override
         public synchronized Object put(Object key, Object value) {
             if (containsKey(key)) {
-                throw new IllegalArgumentException("QUALITY-ARGUMENT: Repair hint: Keep each UTF-8 configuration key unique. Owner: docs/Static_Analysis.md.");
+                throw new IllegalArgumentException("QUALITY-ARGUMENT: Repair hint: Keep each UTF-8 configuration key unique. Owner: docs/quality/Static_Analysis.md.");
             }
             return super.put(key, value);
         }

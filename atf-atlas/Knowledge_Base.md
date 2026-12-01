@@ -21,12 +21,13 @@ Regăsirea lexicală nu promite recuperare semantică sau între limbi; foloseș
 contractul obligatoriu și inspectează explicit subiectele omise.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Knowledge["Politici citate"] --> Retrieval["Regăsire locală"]
-    Query["Întrebarea cititorului"] --> Retrieval
-    Retrieval --> Author["Revizie de sursă"]
-    Source["Cod și oracole reale"] --> Author
-    Author --> Report["HTML guvernat"]
+    Knowledge["Politici citate"] -->|indexează| Retrieval["Regăsire locală"]
+    Query["Întrebarea cititorului"] -->|interoghează| Retrieval
+    Retrieval -->|ghidează| Author["Revizie de sursă"]
+    Source["Cod și oracole reale"] -->|fundamentează| Author
+    Author -->|publică| Report["HTML guvernat"]
 ```
 
 <details>
@@ -82,7 +83,7 @@ este un eșec de proveniență, nu o afirmație tacită că citarea a fost verif
 ## Invocare și mentenanță
 
 ```powershell
-node tools/atlas-report.mjs retrieve --query "complete HTML behavior evidence stylesheet"
+node tools/atlas/publication/atlas-report.mjs retrieve --query "complete HTML behavior evidence stylesheet"
 ```
 
 Revizuiește ID-urile, cerințele, extrasele și înregistrările obligatorii întoarse.
@@ -103,11 +104,12 @@ numai cu sursă/fără teste rămân valide cu lacuna declarată. KB-ASSESSMENT 
 descrie axe de revizuire umană cu domeniu explicit; absența evaluării rămâne NOT_ASSESSED.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Scope["Țintă și regăsire"] --> Units["Unități și fațete"]
-    Units --> Trace["Comportament și oracol"]
-    Trace --> Review["Sens și dovezi"]
-    Review --> Deliver["Un HTML offline"]
+    Scope["Țintă și regăsire"] -->|delimitează| Units["Unități și fațete"]
+    Units -->|fundamentează| Trace["Comportament și oracol"]
+    Trace -->|revizuiește| Review["Sens și dovezi"]
+    Review -->|publică| Deliver["Un HTML offline"]
 ```
 
 <details>
@@ -218,7 +220,7 @@ Cititorul explică scopul business, arhitectura și comportamentele proiectului.
 - Păstrează verdictul observat separat de rezultatul așteptat al scenariului și afișează revizia parțială.
 - Verifică navigarea din secțiuni închise, capturile native, lizibilitatea și identitatea octeților selectați.
 
-[Contractul](Report_Contract.md) definește schema și limitele; [componenta de calibrare](../tools/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
+[Contractul](Report_Contract.md) definește schema și limitele; [componenta de calibrare](../tools/atlas/calibration/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
 
 Revizia semantică folosește observații distincte, surse responsabile și criterii independente pentru fiecare fațetă, cu limite vizibile. Identitatea Atlasului rămâne compactă; data aparține încrederii. Vezi [contractul semantic](Report_Contract.md#semantic-review-and-compact-identity).
 

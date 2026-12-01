@@ -254,11 +254,12 @@ adaptate fără servicii runtime istorice sau generarea unor teste noi de produs
 `ATLAS-READER-003: Retrieve mandatory audience and numbering policy, author the project-specific projection from actual source, preserve negative controls and repairs, verify the adjacent audit, and inspect native rendering before selecting the final reader.`
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Policy["Politici regăsite"] --> Review["Revizie de sursă și public"]
-    Review --> Controls["Controale componente și audit"]
-    Controls --> Render["Revizie vizuală nativă"]
-    Render --> Reader["Un cititor business"]
+    Policy["Politici regăsite"] -->|ghidează| Review["Revizie de sursă și public"]
+    Review -->|verifică| Controls["Controale componente și audit"]
+    Controls -->|validează| Render["Revizie vizuală nativă"]
+    Render -->|publică| Reader["Un cititor business"]
 ```
 
 <details>
@@ -279,7 +280,7 @@ observațiile din sursă nu devin executate prin prezentare.
 <details>
 <summary>Câmpuri tehnice pentru redactare și organizarea auditului</summary>
 
-Schema executabilă este în [validatorul cititorului](../tools/atlas-reader.mjs), iar [fixture-ul component](../tools/atlas-reader.test.mjs) arată un proiect generic. Păstrează câmpurile tehnice în analiză, nu în textul cititorului.
+Schema executabilă este în [validatorul cititorului](../tools/atlas/reader/atlas-reader.mjs), iar [fixture-ul component](../tools/atlas/reader/atlas-reader.test.mjs) arată un proiect generic. Păstrează câmpurile tehnice în analiză, nu în textul cititorului.
 
 | Câmp | Responsabilitate |
 |---|---|
@@ -317,11 +318,11 @@ deconectați. Hărțile comportamentale rămân colapsate în traseele lor; cazu
 | Cititorul poate ajunge la explicație? | Apasă fiecare legătură locală dintr-o secțiune închisă în Chromium nativ | Țintește conținutul din interiorul secțiunii colapsabile |
 | Diagramele ajută înțelegerea? | Inspectează arhitectura, comportamentele, etichetele și legendele efective | Păstrează relațiile sursă; limitează local diagramele late fără micșorarea textului |
 
-[Componenta de calibrare](../tools/atlas-calibration.mjs) leagă observațiile de
+[Componenta de calibrare](../tools/atlas/calibration/atlas-calibration.mjs) leagă observațiile de
 HTML-ul efectiv, revizia sursei și identitatea indexului. Cere ambele lățimi,
 1440 și 900 CSS px, observații native de tastatură/navigare și comparații motivate
-pentru toate cele șase secțiuni. [Controalele sale](../tools/atlas-calibration.test.mjs)
-păstrează eșecurile specifice și reparațiile reale; [controalele diagramelor](../tools/atlas-reader-graphs.test.mjs)
+pentru toate cele șase secțiuni. [Controalele sale](../tools/atlas/calibration/atlas-calibration.test.mjs)
+păstrează eșecurile specifice și reparațiile reale; [controalele diagramelor](../tools/atlas/reader/atlas-reader-graphs.test.mjs)
 protejează așezarea orizontală finită, ciclurile și relațiile originale.
 
 <details>
@@ -382,9 +383,9 @@ apare la încredere. Limitele sunt verificate în randare la 1440 și 900 CSS px
 <details>
 <summary>Responsabili și verificări ale calificării semantice</summary>
 
-- [Componenta semantică](../tools/atlas-semantics.mjs) și [controalele sale](../tools/atlas-semantics.test.mjs) verifică promovările și reparațiile.
-- [Legarea execuției](../tools/atlas-execution.mjs) păstrează testele originale inclusiv pentru criteriile fațetelor.
-- [Calibrarea nativă](../tools/atlas-calibration.mjs) compară proiecția efectivă și geometria identității.
+- [Componenta semantică](../tools/atlas/analysis/atlas-semantics.mjs) și [controalele sale](../tools/atlas/analysis/atlas-semantics.test.mjs) verifică promovările și reparațiile.
+- [Legarea execuției](../tools/atlas/publication/atlas-execution.mjs) păstrează testele originale inclusiv pentru criteriile fațetelor.
+- [Calibrarea nativă](../tools/atlas/calibration/atlas-calibration.mjs) compară proiecția efectivă și geometria identității.
 - Revizuiește relațiile dintre date, inițializarea, efectele secundare, cache-ul și căile de eșec; nu extinde un criteriu îngust într-o garanție generală.
 - Un profil istoric fără dosar semantic rămâne necalificat semantic, chiar dacă structura sa HTML este validă.
 
@@ -494,9 +495,9 @@ de lectură rămâne distinctă de arhitectură și de comportamentele cu ramuri
 <details>
 <summary>Verificări de componentă și randare</summary>
 
-- [Componenta grafică](../tools/atlas-reader-graphs.mjs) păstrează identitățile, sensul și etichetele, inclusiv ciclurile.
-- [Controalele](../tools/atlas-reader-graphs.test.mjs) refuză nodurile șablon și etichetele generice; textul lung este păstrat sau refuzat explicit.
-- [Calibrarea nativă](../tools/atlas-calibration.mjs) compară textul efectiv și capetele relațiilor, verifică săgețile, contururile și suprapunerile.
+- [Componenta grafică](../tools/atlas/reader/atlas-reader-graphs.mjs) păstrează identitățile, sensul și etichetele, inclusiv ciclurile.
+- [Controalele](../tools/atlas/reader/atlas-reader-graphs.test.mjs) refuză nodurile șablon și etichetele generice; textul lung este păstrat sau refuzat explicit.
+- [Calibrarea nativă](../tools/atlas/calibration/atlas-calibration.mjs) compară textul efectiv și capetele relațiilor, verifică săgețile, contururile și suprapunerile.
 - Capturile la 1440 și 900 px păstrează semnătura HTML-ului, a auditului și a sursei. O captură veche sau metadate verzi nu certifică aspectul curent.
 - Cerințele istorice pentru eticheta de limbă, detalii tehnice interne și comenzi interactive nu înlocuiesc cerințele curente ale cititorului.
 
@@ -527,11 +528,12 @@ aceleași principii de lectură ca documentația menținută. Explică scopul ș
 comparații și diagrame pentru relații susținute. Nu adăuga diagrame decorative sau cote.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Sursă și dovezi"] --> Structure["Secțiuni de lectură"]
-    Structure --> Layout["Tabele și legende"]
-    Layout --> Measure["Revizie desktop"]
-    Measure --> Reader["Un HTML offline"]
+    Source["Sursă și dovezi"] -->|fundamentează| Structure["Secțiuni de lectură"]
+    Structure -->|aranjează| Layout["Tabele și legende"]
+    Layout -->|măsoară| Measure["Revizie desktop"]
+    Measure -->|validează| Reader["Un HTML offline"]
 ```
 
 <details>
@@ -551,7 +553,7 @@ surselor și execuțiilor originale rămân neschimbate de o actualizare a preze
 | Diagramă | Legendă alăturată pentru casete, săgeți, domeniul dovezii și omisiuni | Săgețile de dependență și tranzițiile comportamentale păstrează sensuri distincte |
 | Tabel dens | V3 curent: coloane cu text încadrat sau fișe de caz; cititorii istorici păstrează politica lor | Fără scroll orizontal, decupare, puncte de suspensie sau micșorarea forțată a textului |
 
-[Controalele de prezentare](../tools/atlas-presentation.test.mjs) verifică situații
+[Controalele de prezentare](../tools/atlas/reader/atlas-presentation.test.mjs) verifică situații
 negative, remediate și valide. Alocarea coloanelor rezervă prozei cel puțin 300
 CSS px înaintea extinderii proporționale; metricile și identificatorii au influență
 limitată. Un identificator lung nu poate ocupa spațiul coloanei explicative. Aceste
@@ -713,7 +715,7 @@ Legătura CSS externă veche devine CSS inline canonic pentru a respecta livrare
 <a id="verification-and-constructive-failure"></a>
 ## Verificare și eșec constructiv
 
-[Publicatorul](../tools/atlas-report.mjs) opțional folosește modulele Node incluse.
+[Publicatorul](../tools/atlas/publication/atlas-report.mjs) opțional folosește modulele Node incluse.
 Verifică dovezile sursei înainte de randare, escapează conținutul redactat și
 încorporează pachetul mașină complet. Randarea deterministă repetată detectează
 rezultate schimbate, secțiuni absente, resurse externe și divergență CSS. Controlul
@@ -723,7 +725,7 @@ teste de produs sau un model de limbaj. Testele dedicate includ coruperi intenț
 ale sursei, dovezilor, cunoștințelor, grafului și prezentării.
 
 ```powershell
-node --test tools/verify-atlas.test.mjs tools/atlas-report.test.mjs tools/atlas-presentation.test.mjs tools/atlas-knowledge.test.mjs tools/atlas-bundle.test.mjs tools/atlas-execution.test.mjs tools/atlas-understanding.test.mjs tools/atlas-behavior.test.mjs
+node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.test.mjs tools/atlas/reader/atlas-presentation.test.mjs tools/atlas/analysis/atlas-knowledge.test.mjs tools/atlas/publication/atlas-bundle.test.mjs tools/atlas/publication/atlas-execution.test.mjs tools/atlas/analysis/atlas-understanding.test.mjs tools/atlas/analysis/atlas-behavior.test.mjs
 ```
 
 După pregătirea unei analize legate de sursă de către revizor, publică din rădăcina
@@ -733,7 +735,7 @@ reactorului folosind rădăcinile selectate ale sursei, analizei și artefactelo
 $targetRoot = (Resolve-Path -LiteralPath $env:ATLAS_SOURCE_ROOT -ErrorAction Stop).Path
 $analysisRoot = (Resolve-Path -LiteralPath $env:ATLAS_ANALYSIS_ROOT -ErrorAction Stop).Path
 $artifactRoot = (Resolve-Path -LiteralPath $env:ATF_ARTIFACT_ROOT -ErrorAction Stop).Path
-node tools/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
+node tools/atlas/publication/atlas-report.mjs publish --source "$targetRoot" --analysis "$analysisRoot" --artifacts "$artifactRoot"
 ```
 
 Folosește un director nou de rulare pentru o captură nouă. Publicarea scrie o singură

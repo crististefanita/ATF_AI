@@ -34,11 +34,12 @@ Coordonate: `com.ai:atf-selenium:1.0.0`. [Părintele](../pom.xml) stabilește ț
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor Selenium"]
-    Provider --> Engine["Motor Selenium"]
-    Actions["UIActions neutre"] --> Engine
-    Engine --> Session["Sesiune Chrome"]
+    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor"]
+    Provider -->|furnizează| Engine["Motor"]
+    Actions["UIActions neutre"] -->|deleagă| Engine
+    Engine -->|deține| Session["Sesiune Chrome"]
 ```
 
 <details>
@@ -187,4 +188,4 @@ definește versiunile exacte și pregătirea portabilă. Folosește ruta Manager
 cu un browser selectat explicit și un cache ATF de rezervă, separat și gol;
 un driver explicit sau din cache poate ocoli altfel selecția browserului făcută de Manager.
 Criteriile curente de acceptanță și de schimbare a versiunii sunt păstrate în
-[feedback-ul de compatibilitate a browserelor](../docs/feedback/Browser_Compatibility_And_Portability.md#f-008).
+[feedback-ul de compatibilitate a browserelor](../docs/feedback/ui/Browser_Compatibility_And_Portability.md#f-008).

@@ -24,8 +24,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** Filesystem and secure POM primitives shared by the governance validators. */
-final class GovernanceFiles {
-    static final List<String> MODULES = List.of(
+public final class GovernanceFiles {
+    public static final List<String> MODULES = List.of(
             "atf-core", "atf-api", "atf-playwright", "atf-selenium", "atf-reporting", "atf-governance", "atf-tests");
     private static final Set<String> EXCLUDED = Set.of(
             ".git", ".idea", ".tmp", "target", "allure-results", ".codex-artifacts");
@@ -44,7 +44,7 @@ final class GovernanceFiles {
 
     private GovernanceFiles() { }
 
-    static Path root() {
+    public static Path root() {
         Path current = Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
         while (current != null) {
             if (Files.isRegularFile(current.resolve("pom.xml"))
@@ -55,12 +55,12 @@ final class GovernanceFiles {
         throw new IllegalStateException("Cannot locate the seven-module ATF reactor from user.dir");
     }
 
-    static List<Path> files(Path root, String suffix) throws IOException {
+    public static List<Path> files(Path root, String suffix) throws IOException {
         return files(root, suffix, directory -> { });
     }
 
     /** The observer exposes visited directory boundaries for deterministic traversal controls. */
-    static List<Path> files(Path root, String suffix, Consumer<Path> directoryObserver) throws IOException {
+    public static List<Path> files(Path root, String suffix, Consumer<Path> directoryObserver) throws IOException {
         if (!Files.exists(root)) return List.of();
         Path canonicalRoot = root.toRealPath();
         List<Path> selected = new ArrayList<>();
@@ -94,7 +94,7 @@ final class GovernanceFiles {
     }
 
     /** Project text remains relocatable, including code fences and historical feedback receipts. */
-    static List<String> validatePortablePaths(Path root) throws IOException {
+    public static List<String> validatePortablePaths(Path root) throws IOException {
         List<String> violations = new ArrayList<>();
         for (Path file : files(root, "")) {
             String relative = relative(root, file);
@@ -154,7 +154,7 @@ final class GovernanceFiles {
         return false;
     }
 
-    static Element pom(Path path) throws Exception {
+    public static Element pom(Path path) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
@@ -163,7 +163,7 @@ final class GovernanceFiles {
         return factory.newDocumentBuilder().parse(path.toFile()).getDocumentElement();
     }
 
-    static List<Element> children(Element parent, String name) {
+    public static List<Element> children(Element parent, String name) {
         List<Element> result = new ArrayList<>();
         if (parent == null) return result;
         for (org.w3c.dom.Node node = parent.getFirstChild(); node != null; node = node.getNextSibling()) {
@@ -172,21 +172,21 @@ final class GovernanceFiles {
         return result;
     }
 
-    static Element child(Element parent, String name) {
+    public static Element child(Element parent, String name) {
         List<Element> values = children(parent, name);
         return values.isEmpty() ? null : values.get(0);
     }
 
-    static String text(Element parent, String name, String fallback) {
+    public static String text(Element parent, String name, String fallback) {
         Element value = child(parent, name);
         return value == null ? fallback : value.getTextContent().strip();
     }
 
-    static String relative(Path root, Path file) {
+    public static String relative(Path root, Path file) {
         return root.relativize(file).toString().replace('\\', '/');
     }
 
-    static String problems(List<String> violations) {
+    public static String problems(List<String> violations) {
         if (violations.isEmpty()) return "No governance findings supplied.";
         StringBuilder message = new StringBuilder("Governance failed with ")
                 .append(violations.size()).append(" finding(s).\n");
@@ -220,24 +220,24 @@ final class GovernanceFiles {
     private static final Pattern LOCATED_FINDING_CODE = Pattern.compile("^.+?:(?:\\d+:?)?\\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)(?=\\s|$)");
     private static final Map<String, DiagnosticHelp> DIAGNOSTIC_HELP = diagnosticHelp();
 
-    static String findingCode(String finding) {
+    public static String findingCode(String finding) {
         Matcher leading = LEADING_FINDING_CODE.matcher(finding);
         if (leading.find()) return leading.group(1);
         Matcher located = LOCATED_FINDING_CODE.matcher(finding);
         return located.find() ? located.group(1) : "";
     }
 
-    static boolean matchesFinding(String finding, String expected) {
+    public static boolean matchesFinding(String finding, String expected) {
         String code = findingCode(expected);
         if (code.isEmpty()) throw new IllegalArgumentException("A finding expectation must name an emitted rule code");
         return code.equals(findingCode(finding)) && finding.contains(expected);
     }
 
-    static boolean hasDiagnosticHelp(String finding) {
+    public static boolean hasDiagnosticHelp(String finding) {
         return DIAGNOSTIC_HELP.containsKey(findingCode(finding));
     }
 
-    static Set<String> diagnosticCodes() {
+    public static Set<String> diagnosticCodes() {
         return DIAGNOSTIC_HELP.keySet();
     }
 
@@ -251,6 +251,14 @@ final class GovernanceFiles {
         String modulePresentation = documentation + ",DocumentationReadabilityRulesTest";
         String policy = "docs/governance/Code_And_Documentation_Policy.md";
         String structure = "docs/Architecture.md";
+        help(result, "DIRECTORY-FILE-LIMIT",
+                "An authored documentation or verification directory exceeds eight direct files, including helpers and READMEs.",
+                "Group by an actual responsibility, update imports, suites and relative links, and preserve the executable inventory. Count files, not nested types or descendant directories; generated output is outside the source inventory.",
+                policy + "#directory-file-budget", "DirectoryLayoutGovernanceTest");
+        help(result, "DOC-README-FEEDBACK",
+                "The root project story has no visible direct feedback route.",
+                "Link the maintained feedback index in the visible maintenance section. Keep its change-to-evidence loop and route details to their current owners.",
+                policy + "#root-project-story", "DocumentationRootGovernanceTest");
         help(result, "SUITE-DISABLED",
                 "A maintained TestNG source annotation can suppress an existing regression.",
                 "Remove enabled indirection or disabling from the reported maintained annotation; omit enabled or use literal true. Preserve reviewed manual fixtures and run the selected owner.",
@@ -271,7 +279,7 @@ final class GovernanceFiles {
                 "The testing strategy loses horizontal flow or a comparable API, Playwright or Selenium proof boundary.",
                 "Use compact flowchart LR maps with an adjacent legend. Under test-design-contracts restore one four-column row per lane: linked design owner, observable oracle and proof limit. Move setup details to Testing_Commands.md; inspect the actual suite and assertion before writing the claim.",
                 policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
-        help(result, "DOC-DIAGRAM-ORIENTATION DOC-DIAGRAM-DISCLOSURE",
+        help(result, "DOC-DIAGRAM-ORIENTATION DOC-DIAGRAM-DISCLOSURE DOC-DIAGRAM-EDGE DOC-DIAGRAM-STYLE",
                 "A maintained diagram loses the agreed horizontal reading or its immediately adjacent explained legend.",
                 "Reduce the diagram to one question and use a compact LR flow. Put one balanced details block immediately after the fence, without open, with a descriptive Legend summary and the arrow meaning, actors and omitted detail. Keep sequence/state/class semantics and verify rendered geometry; a short source label is not visual proof.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
@@ -346,7 +354,7 @@ final class GovernanceFiles {
         help(result, "TEST-INVOCATION-CLEANUP TEST-LIFECYCLE-READABILITY",
                 "The scoped action contract loses per-invocation fixture release or repeats cleanup inside its test bodies.",
                 "Own the audit fixture with BeforeMethod and AfterMethod(alwaysRun=true), and keep a real close call in teardown. AfterTest runs at the XML test scope and does not replace invocation cleanup. Keep test bodies focused on input, action and validation; resource mechanics and necessary try/finally remain in owned fixture helpers. Recheck the negative and repaired source plus actual fixture failure/idempotence cases.",
-                "docs/Test_Design_Best_Practices.md#invocation-lifecycle", architecture);
+                "docs/testing/Test_Design_Best_Practices.md#invocation-lifecycle", architecture);
         help(result, "APPLICATION-TEST-SUBJECT",
                 "An annotated application test uses only framework types and has no resolved application-owned subject.",
                 "Move neutral behavior to Core, one-provider browser contracts to that adapter and installed-provider/source comparisons to governance. Keep real product models, pages, services and their tests in atf-tests. Unused imports, examples or a renamed package do not establish ownership; do not add a dummy product reference to silence the guard. Review the actual assertions, update owned suites and preserve the invocation mapping before rechecking the repaired case.",
@@ -354,7 +362,7 @@ final class GovernanceFiles {
         help(result, "APPLICATION-VALIDATION-LAYER",
                 "An application test mixes scenario orchestration with low-level acceptance assertions.",
                 "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.user.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
-                "docs/Test_Design_Best_Practices.md#application-validation-layer", architecture);
+                "docs/testing/Test_Design_Best_Practices.md#application-validation-layer", architecture);
         help(result, "TESTS-NAMESPACE",
                 "The application module has a third package family or contains a misplaced framework check.",
                 "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",
@@ -500,18 +508,18 @@ final class GovernanceFiles {
         }
     }
 
-    static final class Fixture implements AutoCloseable {
-        final Path root;
+    public static final class Fixture implements AutoCloseable {
+        public final Path root;
 
-        Fixture() throws IOException {
+        public Fixture() throws IOException {
             root = Files.createTempDirectory("atf-governance-").toAbsolutePath().normalize();
         }
 
-        Fixture(Path parent) throws IOException {
+        public Fixture(Path parent) throws IOException {
             root = Files.createTempDirectory(parent, "atf-governance-").toAbsolutePath().normalize();
         }
 
-        void write(String path, String source) throws IOException {
+        public void write(String path, String source) throws IOException {
             Path target = root.resolve(path).normalize();
             if (!target.startsWith(root)) throw new IllegalArgumentException("Fixture path escapes root");
             Files.createDirectories(target.getParent());

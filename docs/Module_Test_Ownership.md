@@ -24,10 +24,11 @@ complet și comparațiile dintre furnizori sunt verificate în guvernanță.
 | atf-tests | Helpere API/UI ale produsului, teste existente ale aplicației și verificări ale selectorilor produsului |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Libraries["Contractele bibliotecilor"] --> Owned["Suite deținute de module"]
-    Application["Aplicație și verificări ale selectorilor produsului"] --> Product["Selecții atf-tests"]
-    Governance["Guvernanța reactorului"] --> Sources["Toate sursele și documentele"]
+    Libraries["Contractele bibliotecilor"] -->|verifică| Owned["Suite deținute de module"]
+    Application["Aplicație și verificări ale selectorilor produsului"] -->|verifică| Product["Selecții atf-tests"]
+    Governance["Guvernanța reactorului"] -->|inspectează| Sources["Toate sursele și documentele"]
 ```
 
 <details>
@@ -61,10 +62,11 @@ scopul test. Astfel partajăm helperele pentru surse și observații fără o
 dependență înapoi spre guvernanță sau modulul aplicației.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Core["JAR-ul de producție Core"] --> Consumer["Consumator runtime"]
+    Core["JAR-ul de producție Core"] -->|furnizează| Consumer["Consumator runtime"]
     Fixtures["Clasificatorul tests din Core"] -. scop test .-> Checks["Verificări deținute de module"]
-    Checks --> Results["Rezultate native originale"]
+    Checks -->|înregistrează| Results["Rezultate native originale"]
 ```
 
 <details>
@@ -88,7 +90,7 @@ din rădăcină rulează o singură dată selecțiile locale și păstrează rez
 Profilul aggregate aparține acum modulului reporting. Raportul său Extent acoperă
 selecția locală a modulului reporting. Nu reprezintă întregul reactor; rapoartele
 Surefire originale rămân dovada celorlalți proprietari. Vezi
-[rețetele de execuție](Testing_Commands.md) pentru selecțiile exacte.
+[rețetele de execuție](testing/Testing_Commands.md) pentru selecțiile exacte.
 
 <a id="verification-package-map"></a>
 ## Harta pachetelor de verificare
@@ -199,4 +201,4 @@ Reconstruiește părintele, Core și API dintr-un singur checkpoint validat;
 compară conținutul rezolvat de consumator cu pachetele acceptate. Împachetarea
 cu skipTests pregătește producătorul, fără să reprezinte altă execuție de teste.
 
-Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](Test_Design_Best_Practices.md#application-validation-layer).
+Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](testing/Test_Design_Best_Practices.md#application-validation-layer).

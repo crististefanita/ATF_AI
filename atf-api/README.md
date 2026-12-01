@@ -36,10 +36,11 @@ Coordonate: `com.ai:atf-api:1.0.0`. [Părintele](../pom.xml) stabilește ținta 
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Consumer["Verificări API"] --> API["atf-api"]
-    API --> HTTP["REST Assured"]
-    API --> Core["Contracte Core"]
+    Consumer["Verificări API"] -->|apelează| API["atf-api"]
+    API -->|execută| HTTP["REST Assured"]
+    API -->|folosește| Core["Contracte Core"]
 ```
 
 <details>
@@ -125,11 +126,12 @@ intervalele nepozitive și callback-urile nule sunt respinse înaintea observaț
 Somnul folosește bugetul monoton rămas; nu prelungește așteptarea cu intervalul complet.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Admit["Validează intrările"] --> Observe["Observă răspunsul"]
-    Observe --> Match{"Potrivire?"}
-    Match -->|da| Result["Întoarce observația"]
-    Match -->|nu| Budget{"Buget rămas?"}
+    Admit["Intrări"] -->|apelează| Observe["Răspuns"]
+    Observe -->|compară| Match{"Potrivire?"}
+    Match -->|da| Result["Observație"]
+    Match -->|nu| Budget{"Timp rămas?"}
     Budget -->|nu| Result
     Budget -->|pauză limitată| Observe
 ```

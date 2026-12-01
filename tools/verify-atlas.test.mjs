@@ -132,7 +132,7 @@ test('normalized paths and real roots prevent source and artifact escape', t => 
   f.index.files[0].path='contract.txt';f.save();assert.throws(()=>verifyAtlas({...f,artifactRoot:f.sourceRoot}),/selected artifact root/);
 });
 test('the CLI supports space-containing paths without shell expansion', t => {
-  const f=fixture(t), cli=fileURLToPath(new URL('./verify-atlas.mjs',import.meta.url));
+  const f=fixture(t), cli=fileURLToPath(new URL('./verify-atlas.mjs', import.meta.url));
   const result=spawnSync(process.execPath,[cli,'--source',f.sourceRoot,'--analysis',f.analysisRoot,'--artifacts',f.artifactRoot],{encoding:'utf8',windowsHide:true});
   assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).projectId,'sample');
   assert.throws(()=>surefireSummary('<testsuite tests="0" failures="1" errors="0" skipped="0"/>'),/Contradictory/);

@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {parseAtlasJson} from './atlas-diagnostics.mjs';
-import {inspectBusinessReaderHtml} from './atlas-reader.mjs';
+import {parseAtlasJson} from './atlas/publication/atlas-diagnostics.mjs';
+import {inspectBusinessReaderHtml} from './atlas/reader/atlas-reader.mjs';
 
 export const artifactKinds = Object.freeze(['test-results', 'extent', 'allure', 'aggregate', 'browser', 'build', 'execution', 'unclassified']);
 const compiledDirectories = new Set(['classes', 'test-classes', 'generated-sources', 'generated-test-sources', 'surefire', 'dependency', '.tmp']);

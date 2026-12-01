@@ -48,20 +48,20 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /** Parses type positions without resolving dependencies or generating compiler output. */
-class JavaTypeReferences extends TreePathScanner<Void, Void> {
+public class JavaTypeReferences extends TreePathScanner<Void, Void> {
     private final Set<String> names = new HashSet<>();
     private final Deque<Scope> scopes = new ArrayDeque<>();
 
     private JavaTypeReferences() { scopes.push(new Scope()); }
 
-    static Set<String> simpleTypes(String source) {
+    public static Set<String> simpleTypes(String source) {
         JavaTypeReferences references = new JavaTypeReferences();
         for (CompilationUnitTree unit : parse(source)) references.scan(unit, null);
         return references.names;
     }
 
     /** Scoped action-contract style: real per-invocation release, with resource mechanics outside test bodies. */
-    static List<String> actionLifecycleProblems(String source) {
+    public static List<String> actionLifecycleProblems(String source) {
         List<String> problems = new ArrayList<>();
         boolean before = false, after = false;
         for (CompilationUnitTree unit : parse(source)) for (Tree declaration : unit.getTypeDecls()) {
@@ -108,14 +108,14 @@ class JavaTypeReferences extends TreePathScanner<Void, Void> {
     }
 
     /** Recognized JDK execution shapes; this is structural inspection, not control-flow proof. */
-    static List<String> executionPolicyEvents(String source) {
+    public static List<String> executionPolicyEvents(String source) {
         List<String> events = new ArrayList<>();
         for (CompilationUnitTree unit : parse(source)) inspectExecution(unit, events);
         return events;
     }
 
     /** Decode Java escapes before distinguishing local paths from regular-expression syntax. */
-    static List<String> stringLiterals(String source) {
+    public static List<String> stringLiterals(String source) {
         List<String> values = new ArrayList<>();
         TreeScanner<Void, Void> scanner = new TreeScanner<>() {
             @Override public Void visitLiteral(LiteralTree node, Void unused) {

@@ -443,7 +443,7 @@ lucru, regulile consumatorilor și aliasurile lingvistice J0 nu sunt contracte A
 
 Cerința DOC-READ-001: păstrează vizibilă decizia cititorului înaintea detaliilor
 de implementare sau execuție. Testing.md deține strategia și dovezile;
-[ghidul de comenzi](../Testing_Commands.md) legat deține rețetele reproductibile.
+[ghidul de comenzi](../testing/Testing_Commands.md) legat deține rețetele reproductibile.
 
 Cerința DOC-STRATEGY-001: Testing.md folosește diagrame compacte `flowchart LR`
 pentru căile de execuție și secvența reviziei. Păstrează o întrebare per diagramă
@@ -506,7 +506,7 @@ Inventarele sursei exclud directoarele generate înaintea inspectării descenden
 
 Cititorul Atlas actual respectă [limita publicului](../../atf-atlas/Report_Contract.md#reader-and-audit-responsibilities):
 explicații business numerotate, cazuri și limite în HTML; datele tehnice de construire
-în auditul adiacent. Controalele [cititorului](../../tools/atlas-reader.test.mjs)
+în auditul adiacent. Controalele [cititorului](../../tools/atlas/reader/atlas-reader.test.mjs)
 completează verificările de sursă, fără a certifica automat sensul propozițiilor.
 
 <a id="verification-source-ownership"></a>
@@ -655,14 +655,14 @@ Cerința TEST-DESIGN-001: testele descriu intrarea, acțiunea și verdictul.
 Fixture-urile dețin resursele pe invocare; validările dețin oracolul. Contractul
 acțiunilor folosește BeforeMethod și AfterMethod(alwaysRun=true), cu închidere
 reală. Guvernanța respinge AfterTest în acest rol și cleanup duplicat în corpul
-acestui contract. Folosește [ghidul de proiectare](../Test_Design_Best_Practices.md)
+acestui contract. Folosește [ghidul de proiectare](../testing/Test_Design_Best_Practices.md)
 și [regula subiectului aplicației](../Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
 ## Validarea aplicației
 
-Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
+Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../testing/Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
 
 <a id="documentation-rule-owners"></a>
 ## Responsabilitățile regulilor de documentație
@@ -692,10 +692,11 @@ explicit, fără a importa structura modulelor acestui framework și fără a ex
 codul proiectului inspectat. Revizia completează poarta locală și uneltele native.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Input["Proiect declarat"] --> Snapshot["Sursă înghețată"]
-    Snapshot --> Rules["Reguli comune"]
-    Rules --> Review["Candidați și indicii"]
+    Input["Proiect declarat"] -->|fixează| Snapshot["Sursă înghețată"]
+    Snapshot -->|inspectează| Rules["Reguli comune"]
+    Rules -->|explică| Review["Candidați și indicii"]
 ```
 
 <details>
@@ -778,3 +779,24 @@ este round(0.50 × impact + 0.30 × expunere/risc + 0.20 × urgență). Calitate
 round(0.40 × corectitudine + 0.30 × verificare + 0.30 × claritate), cu jumătățile
 rotunjite în sus. Sunt judecăți de revizie delimitate, nu procente de acoperire.
 Păstrați intrările și observațiile cu dovezile; nu renotați istoricul vechi.
+
+<a id="root-project-story"></a>
+## Povestea proiectului în README-ul principal
+
+Cerința DOC-ROOT-001: README-ul principal trebuie să lege scopul, rolurile modulelor,
+execuția, configurația, verificarea și dovezile, cu acces direct și vizibil la
+[feedback](../feedback/README.md). Comenzile detaliate rămân colapsate;
+[standardul documentației](Documentation_Best_Practices.md) deține prezentarea.
+
+<a id="directory-file-budget"></a>
+## Bugetul fișierelor pe director
+
+GOV-DIR-001 aplică limita de opt fișiere directe directoarelor cu Markdown
+menținut, arborilor de teste ai modulelor și directoarelor cu teste de script.
+Helperele, resursele și README-urile se numără. Păstrați excluderile inventarului
+existent pentru rezultatele generate. Separați după responsabilitate și validați
+împreună pachetele, suitele, legăturile și edițiile EN/RO.
+
+DOC-GRAPH-001 cere și o etichetă semantică pe fiecare săgeată de flux și stilul
+compact documentat. Adaptați principiul J0, păstrați controale negative și
+reparate independente, apoi inspectați randarea efectivă și responsabilul real.

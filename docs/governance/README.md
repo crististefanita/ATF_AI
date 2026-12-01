@@ -26,11 +26,12 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Cum sunt separate rapoartele generate de sursele menținute? | [Artefacte](../../artifacts/README.md) și [arhiva rapoartelor](../../artifacts/reports/README.md) |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Surse, POM și teste"] --> Owner["Contract responsabil"]
-    Owner --> Check["Verificare sau revizuire"]
-    Check --> Evidence["Dovezi observate"]
-    Evidence --> Update["Ghid și feedback"]
+    Source["Surse, POM și teste"] -->|identifică| Owner["Contract responsabil"]
+    Owner -->|selectează| Check["Verificare sau revizuire"]
+    Check -->|produce| Evidence["Dovezi observate"]
+    Evidence -->|actualizează| Update["Ghid și feedback"]
     Check -. lacună reproductibilă .-> Source
 ```
 
@@ -50,10 +51,10 @@ rămase și dovezile de închidere la limitele declarate.
 | Responsabil | Suprafața verificată în prezent | Ce demonstrează rezultatul |
 |---|---|---|
 | Arhitectură | [Regulile de arhitectură](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) și [fixture-urile existente](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) | Limitele modulelor și furnizorilor, vizibilitatea surselor și regulile susținute de responsabilitate a execuției |
-| Documentație | [Regulile Markdown](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java) și [testele README](../../atf-governance/src/test/java/com/atf/governance/DocumentationRootGovernanceTest.java) | README, ediții, Living, structură, feedback și publicare au responsabili separați; ambele suite îi înscriu |
-| Lizibilitate | [Reguli pentru cititor și cazuri de componentă](../../atf-governance/src/test/java/com/atf/governance/DocumentationReadabilityRulesTest.java) | Decizii în paragrafele strategiei, proză de referință limitată și rețete Maven pliate |
-| Prezentare | [Regulile diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationPresentationRules.java) | Fluxuri orizontale, legende adiacente pliate și revizie desktop a geometriei |
-| Revizia edițiilor | [Controale de traducere](../../atf-governance/src/main/java/com/atf/governance/DocumentationTranslationRules.java) | Semnale românești acceptate, blocuri englezești neschimbate și actualitatea amprentelor reviziei complete |
+| Documentație | [Regulile Markdown](../../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java) și [testele README](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java) | README, ediții, Living, structură, feedback și publicare au responsabili separați; ambele suite îi înscriu |
+| Lizibilitate | [Reguli pentru cititor și cazuri de componentă](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java) | Decizii în paragrafele strategiei, proză de referință limitată și rețete Maven pliate |
+| Prezentare | [Regulile diagramelor](../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) | Fluxuri orizontale, legende adiacente pliate și revizie desktop a geometriei |
+| Revizia edițiilor | [Controale de traducere](../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTranslationRules.java) | Semnale românești acceptate, blocuri englezești neschimbate și actualitatea amprentelor reviziei complete |
 | Inspecția surselor | [Fixture-urile scanerului Java](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java) | Regiuni lexicale susținute, politica markerilor cunoscuți pentru engleză și excepțiile exacte pentru date |
 | Comportament | Testele indicate de [harta de acoperire](../../atf-atlas/Coverage_Map.md) | Rezultatele observate explicite și limitele fixture-urilor |
 
@@ -73,13 +74,14 @@ că o suită verde demonstrează întreaga politică.
 | Închiderea | Ce observație exactă s-a schimbat și ce rămâne necunoscut? | Commit-urile surselor, rezultatele selecțiilor efectiv executate și feedback cu limite explicite |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Claim["Afirmație documentată"] --> Guard["Controlul sursei"]
-    Claim --> Review["Revizia sensului"]
-    Review --> Render["Revizie desktop"]
-    Guard --> Evidence["Dovadă delimitată"]
-    Render --> Evidence
-    Evidence --> Closure["Ghid și feedback"]
+    Claim["Afirmație documentată"] -->|verifică| Guard["Controlul sursei"]
+    Claim -->|revizuiește| Review["Revizia sensului"]
+    Review -->|inspectează| Render["Revizie desktop"]
+    Guard -->|susține| Evidence["Dovadă delimitată"]
+    Render -->|susține| Evidence
+    Evidence -->|actualizează| Closure["Ghid și feedback"]
 ```
 
 <details>
@@ -101,3 +103,5 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 - [Ghidul eșecurilor](Failure_Diagnostics.md) explică locația emisă, regula, indicația de remediere, responsabilul și comanda de reverificare.
 
 Vezi [responsabilitatea testelor și migrarea pachetelor](../Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
+
+[Standardul documentației](Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.

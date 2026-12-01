@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import com.atf.governance.documentation.MarkdownDocumentationRules;
+
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -18,17 +20,17 @@ public class JavaSourceScannerTest {
     private static final Pattern NON_ENGLISH_MARKERS = MarkdownDocumentationRules.languageMarkers();
     private static final String GOVERNANCE_PATH = "atf-governance/src/test/java/com/atf/governance/";
     private static final Set<String> POLICY_LITERAL_FILES = Set.of(
-            "atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java",
-            "atf-governance/src/main/java/com/atf/governance/DocumentationTechnologyRules.java",
+            "atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java",
+            "atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTechnologyRules.java",
             "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java");
     private static final Map<String, String> LANGUAGE_DATA_OWNERS = Map.of(
-            "atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java", "Known language-policy vocabulary",
-            "atf-governance/src/main/java/com/atf/governance/DocumentationTechnologyRules.java", "Localized catalog labels and scope vocabulary moved with their owner",
+            "atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java", "Known language-policy vocabulary",
+            "atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTechnologyRules.java", "Localized catalog labels and scope vocabulary moved with their owner",
             "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java", "Bounded comment-language vocabulary, not authored diagnostics",
             GOVERNANCE_PATH + "review/ProjectGovernanceTest.java", "Deliberate localized comment and string inputs for negative and repaired controls",
-            GOVERNANCE_PATH + "DocumentationEditionGovernanceTest.java", "Deliberate Romanian translation examples and localized-data fixtures",
-            GOVERNANCE_PATH + "DocumentationStructureGovernanceTest.java", "Deliberate Romanian translation and literal-data fixtures",
-            GOVERNANCE_PATH + "FeedbackGovernanceTest.java", "Deliberate Romanian feedback-schema labels",
+            GOVERNANCE_PATH + "documentation/DocumentationEditionGovernanceTest.java", "Deliberate Romanian translation examples and localized-data fixtures",
+            GOVERNANCE_PATH + "documentation/DocumentationStructureGovernanceTest.java", "Deliberate Romanian translation and literal-data fixtures",
+            GOVERNANCE_PATH + "documentation/FeedbackGovernanceTest.java", "Deliberate Romanian feedback-schema labels",
             GOVERNANCE_PATH + "JavaSourceScannerTest.java", "Code-language vocabulary and deliberate failing fixtures");
 
     @Test

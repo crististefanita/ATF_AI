@@ -39,10 +39,11 @@ Coordonate: `com.ai:atf-tests:1.0.0`. [Părintele](../pom.xml) stabilește țint
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Local["Componente aplicație"] --> Product["Helpere de produs"]
-    Journeys["Scenarii existente"] --> Product
-    Selectors["Selectori facturi"] --> Pages["Pagini produs"]
+    Local["Componente aplicație"] -->|verifică| Product["Helpere de produs"]
+    Journeys["Scenarii existente"] -->|exersează| Product
+    Selectors["Selectori facturi"] -->|localizează| Pages["Pagini produs"]
 ```
 
 <details>
@@ -98,21 +99,23 @@ folosesc paginile produsului și rămân aici, cu ambii furnizori pe classpath.
 ## Limitele validării
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Intenția testului"] --> Act["Acțiuni / serviciu"]
-    Act --> Observe["Observație"]
-    Observe --> Validate["Validare"]
-    Validate -. punct de integrare .-> Report["Adaptor raportare"]
+    Test["Intenția testului"] -->|apelează| Act["Acțiuni / serviciu"]
+    Act -->|observă| Observe["Observație"]
+    Observe -->|verifică| Validate["Validare"]
 ```
 
 <details>
-<summary>Legendă: responsabilitate și integrarea raportării</summary>
+<summary>Legendă: scenariu și responsabilitatea validării</summary>
 
-Săgețile continue arată scenariul și oracolul. Linia punctată este limita unui adaptor ulterior; nu se introduce backend sau magistrală de evenimente. Main conține helperele validării produsului; test conține cazurile adnotate și dublurile private ale motorului.
+Săgețile arată intenția scenariului, execuția, starea observată și validarea
+deținută. Helperele validării produsului rămân în main; cazurile adnotate și
+dublurile private ale motorului rămân în test.
 
 </details>
 
-Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsului și contractelor. ValidationAudit înregistrează dovada subiectului și restituie reporterul invocării. Vezi [ghidul proiectării testelor](../docs/Test_Design_Best_Practices.md#application-validation-layer) pentru proprietari și ciclul de viață.
+Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsului și contractelor. ValidationAudit înregistrează dovada subiectului și restituie reporterul invocării. Vezi [ghidul proiectării testelor](../docs/testing/Test_Design_Best_Practices.md#application-validation-layer) pentru proprietari și ciclul de viață.
 
 <a id="execution"></a>
 ## Execuție

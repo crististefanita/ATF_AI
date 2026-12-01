@@ -3,7 +3,7 @@
 
 Acest ghid explică ce verificări existente răspund unei schimbări, ce observă și
 cum susțin rezultatele o afirmație. Începeți cu limitele de proiectare de mai jos;
-folosiți [ghidul comenzilor](Testing_Commands.md) pentru pregătire și execuție.
+folosiți [ghidul comenzilor](testing/Testing_Commands.md) pentru pregătire și execuție.
 
 <a id="test-design-contracts"></a>
 <a id="three-lanes-explicit-proof"></a>
@@ -15,6 +15,7 @@ furnizori independenți. Un test trebuie să observe rezultatul la limita pe car
 afirmă că o protejează.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["Verificare API"] -->|execută| Request["Executor cereri"]
     UI["Verificare UI"] -->|deleagă| Port["UIEngine"]
@@ -60,6 +61,7 @@ Acestea sunt niveluri distincte de dovadă, chiar când protejează aceeași abs
 | Comportament existent al aplicației | Clasă concretă explicită | Mediul țintă, identități și stare persistentă |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Boundary["Alegeți limita"] -->|selectați| Check["Verificări existente"]
     Check -->|observați| Result["Rezultat nativ"]
@@ -98,8 +100,8 @@ repararea reală.
 [Responsabilitatea testelor](Module_Test_Ownership.md) explică limitele surselor și JAR-urilor de test.
 
 [Politica inventarului](governance/Code_And_Documentation_Policy.md#existing-test-quality)
-fixează toate cele 631 de metode existente și 122 proprietari ai claselor executabile.
-Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_Commands.md#local-baseline).
+fixează toate cele 637 de metode existente și 124 proprietari ai claselor executabile.
+Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](testing/Testing_Commands.md#local-baseline).
 
 <a id="selective-checks"></a>
 ## Verificări selective
@@ -113,7 +115,7 @@ Inventarul nu stabilește execuția. Folosește [rețeta bazei locale](Testing_C
 
 Un filtru de clase poate permite explicit continuarea modulelor din amonte fără
 potrivire. Inspectează identitățile cerute și rezultatele native; compilarea sau
-o selecție goală nu reprezintă dovadă suficientă. [Rețetele selective](Testing_Commands.md#selective-checks)
+o selecție goală nu reprezintă dovadă suficientă. [Rețetele selective](testing/Testing_Commands.md#selective-checks)
 declară proprietarul real și separă rezultatele focalizate de validarea completă.
 
 <a id="browser-preparation-and-checks"></a>
@@ -136,19 +138,19 @@ verifică ambele adaptoare; suita aplicației păstrează acele două verificăr
 
 Pregătiți revizia Chromium selectată de SDK-ul Java fixat, apoi verificați
 comportamentul real al paginii/răspunsului. Simpla achiziție a browserului nu
-este dovadă de execuție. Consultați [pregătirea Playwright](Testing_Commands.md#playwright-runtime).
+este dovadă de execuție. Consultați [pregătirea Playwright](testing/Testing_Commands.md#playwright-runtime).
 
 <a id="selenium-pinned-manager-route"></a>
 ### Ruta Selenium Manager fixată
 
 Aliniați browserul, driverul și CDP-ul tipizat cu matricea deținută de POM;
 păstrați identitățile reale lângă rezultat. Suprascrierile cache-ului și pregătirea
-Manager aparțin [rețetei Selenium](Testing_Commands.md#selenium-pinned-manager-route).
+Manager aparțin [rețetei Selenium](testing/Testing_Commands.md#selenium-pinned-manager-route).
 
 <a id="complete-browser-selection"></a>
 ### Selecția browser completă
 
-Rulați [selecția browser completă](Testing_Commands.md#complete-browser-selection)
+Rulați [selecția browser completă](testing/Testing_Commands.md#complete-browser-selection)
 după pregătirea ambelor medii. Succesul pe pagini locale nu dovedește acceptanța
 aplicației publice. Păstrați capturile complete și eșecurile originale.
 
@@ -165,7 +167,7 @@ native originale. Celelalte module păstrează rapoartele lor Surefire. Subiecte
 de raport limitate la metadate furnizează intrări controlate pentru prezentare,
 fără a reprezenta o execuție a aplicației.
 
-Folosește [rețetele reporting](Testing_Commands.md#reporting-acceptance).
+Folosește [rețetele reporting](testing/Testing_Commands.md#reporting-acceptance).
 
 <a id="application-journeys"></a>
 ## Scenariile aplicației
@@ -178,7 +180,7 @@ trimite cereri GoRest.
 [PositiveUserTests](../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 conține două scrieri GoRest existente. Lipsa accesului poate produce SKIP la
 inițializare; acesta nu reprezintă acceptanța aplicației. Folosiți
-[condițiile aplicației](Testing_Commands.md#application-journeys).
+[condițiile aplicației](testing/Testing_Commands.md#application-journeys).
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -201,7 +203,7 @@ separate de framework-ui și framework-browser.
 
 [Principiile living](Living_Architecture_UI_API_doc_v1_0.md#retained-principles),
 [contractul publicării per motor](../artifacts/reports/README.md#retained-ui-report-publication)
-și [rețetele UI păstrate](Testing_Commands.md#retained-product-ui-audit) dețin detaliile.
+și [rețetele UI păstrate](testing/Testing_Commands.md#retained-product-ui-audit) dețin detaliile.
 
 <a id="run-location-and-scope"></a>
 ## Locul și scopul execuției
@@ -215,7 +217,7 @@ E2E existent și browserele desktop; nu adăugați scenarii și nu folosiți emu
 ## Configurație explicită
 
 Rezolvați o singură dată un fișier existent al consumatorului la rădăcina
-reactorului, înainte de intrarea Maven în module. [Rețeta configurației](Testing_Commands.md#explicit-configuration)
+reactorului, înainte de intrarea Maven în module. [Rețeta configurației](testing/Testing_Commands.md#explicit-configuration)
 explică înlocuirea resursei, precedența JVM și rezolvarea portabilă.
 
 <a id="output-and-evidence"></a>
@@ -228,9 +230,9 @@ explică înlocuirea resursei, precedența JVM și rezolvarea portabilă.
 | Cititor UI păstrat | Un cititor auditat per motor | Aceleași subiecte/stări în XML-ul nativ și raport |
 | Înțelegerea Atlas | Un HTML per proiect în artifacts/atlas/current | Sursă/dovezi capturate și necunoscute explicite |
 
-Păstrați separat fiecare execuție. [Ghidul ieșirilor](Testing_Commands.md#output-and-evidence)
+Păstrați separat fiecare execuție. [Ghidul ieșirilor](testing/Testing_Commands.md#output-and-evidence)
 deține căile implicite; [contractul artefactelor](../artifacts/README.md#verification)
 deține publicarea și verificările de consistență. Regăsirea Atlas ajută revizia
 afirmațiilor despre sursă; regăsirea ori consistența reușită nu reprezintă o nouă execuție a testelor.
 
-Convențiile de structură, fixture-uri și validări apar în [ghidul de proiectare a testelor](Test_Design_Best_Practices.md).
+Convențiile de structură, fixture-uri și validări apar în [ghidul de proiectare a testelor](testing/Test_Design_Best_Practices.md).

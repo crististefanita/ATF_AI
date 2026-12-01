@@ -6,7 +6,7 @@ import com.support.contract.AtfContractRef;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.contract.ids.AtfTestGroups;
-import com.reporting.contract.adapters.support.ApiReportSubject;
+import com.reporting.contract.adapters.support.subjects.ApiReportSubject;
 import com.reporting.contract.failurefixtures.AfterMethodFailureFixture;
 import com.reporting.contract.failurefixtures.BeforeMethodFailureFixture;
 import com.reporting.contract.failurefixtures.LongReferenceFailureSignatureFixture;

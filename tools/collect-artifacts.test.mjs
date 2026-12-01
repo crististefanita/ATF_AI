@@ -26,7 +26,7 @@ function fixture(t) {
 test('native collation cannot change ordinal evidence ordering or preserved bytes',t=>{
   const f=fixture(t),names=['A','Å','ä','z','😀'];f.write('pom.xml','<project/>');
   for(const name of names)f.write('target/reports/'+name+' report.html','<p>'+name+'</p>');
-  const moduleUrl=new URL('./collect-artifacts.mjs',import.meta.url).href;
+  const moduleUrl=new URL('./collect-artifacts.mjs', import.meta.url).href;
   const worker=`import {collectArtifacts} from ${JSON.stringify(moduleUrl)};
     const [source,output,locale]=process.argv.slice(1),original=String.prototype.localeCompare;
     String.prototype.localeCompare=function(other){return original.call(this,other,locale);};
@@ -137,7 +137,7 @@ test('an empty producer remains NOT_FOUND and has no inferred execution result',
 
 test('the CLI handles space-containing paths without a shell and rejects unknown options', t => {
   const f=fixture(t); f.write('target/reports/index.html','report');
-  const script=fileURLToPath(new URL('./collect-artifacts.mjs',import.meta.url));
+  const script=fileURLToPath(new URL('./collect-artifacts.mjs', import.meta.url));
   const args=[script,'--source',f.source,'--output',f.output,'--run-id','cli'];
   const bad=spawnSync(process.execPath,[...args,'--unknown','value'],{encoding:'utf8',windowsHide:true,timeout:10000});
   assert.notEqual(bad.status,0); assert.match(bad.stderr,/Unknown or repeated option/);

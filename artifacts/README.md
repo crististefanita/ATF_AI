@@ -17,11 +17,12 @@ Această zonă prezintă rapoartele curente selectate și artefactele de înțel
 | Înțelegerea comportamentului ATF existent și a limitelor dovezilor | [Atlasul framework-ului](../atf-atlas/README.md) | Trasabilitate între surse, teste și contracte |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Ieșiri validate"] --> Collect["Istorie externă"]
-    Collect --> Catalog["Selecție curentă"]
-    Catalog --> Review["Dovadă nativă"]
-    Catalog --> Atlas["Un HTML per proiect"]
+    Source["Ieșiri validate"] -->|păstrează| Collect["Istorie externă"]
+    Collect -->|selectează| Catalog["Selecție curentă"]
+    Catalog -->|păstrează| Review["Dovadă nativă"]
+    Catalog -->|expune| Atlas["Un HTML per proiect"]
 ```
 
 <details>

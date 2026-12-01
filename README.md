@@ -1,7 +1,9 @@
 <a id="atf--ui-and-api-test-automation"></a>
 # ATF — automatizarea testelor UI și API
 
-ATF este un framework Java modular pentru automatizarea testelor API REST și UI în browser. REST Assured susține verificările API, iar Playwright sau Selenium furnizează motorul de browser. Ciclul de viață TestNG, rapoartele HTML Extent opționale și guvernanța executabilă mențin coerente dovezile execuției, codul și documentația.
+ATF este un framework Java modular pentru automatizarea testelor REST API și de browser. Consumatorul deține intenția testului, datele aplicației și rezultatul așteptat; bibliotecile furnizează execuția reutilizabilă, ciclul de viață și raportarea Extent opțională.
+
+Playwright și Selenium implementează același contract UI. REST Assured are o cale API independentă de browser. Testele modulelor și guvernanța executabilă protejează aceste granițe și coerența documentației.
 
 <a id="at-a-glance"></a>
 ## Pe scurt
@@ -32,7 +34,7 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | ExtentReports | Rapoarte HTML și dovezi ale execuției | [atf-reporting](atf-reporting/README.md) · opțional |
 | Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/Module_Test_Ownership.md) · `test` |
 | ArchUnit | Limitele dependențelor compilate | [Guvernanță](atf-governance/README.md) · `test` |
-| SpotBugs + PMD/CPD + Checkstyle | Descoperire locală opțională și auditabilă a calității codului | [Analiză statică](docs/Static_Analysis.md) · compilare |
+| SpotBugs + PMD/CPD + Checkstyle | Descoperire locală opțională și auditabilă a calității codului | [Analiză statică](docs/quality/Static_Analysis.md) · compilare |
 | Gson | Date JSON pentru API și parsarea logurilor Selenium | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
 | SnakeYAML Engine | Metadatele contractelor YAML ale framework-ului | [Suport Core](atf-core/src/main/java/com/support/README.md) |
 | Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |
@@ -51,13 +53,14 @@ aparțin [părintelui](pom.xml) și POM-urilor modulelor. Node.js rulează utili
 Core oferă configurarea, contractele UI și interfețele neutre de raportare. Execuția API, implementările de browser și publicarea HTML au responsabili separați; verificările de guvernanță protejează aceste limite.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["atf-api"] --> Core["atf-core"]
-    PW["atf-playwright"] --> Core
-    SE["atf-selenium"] --> Core
-    Reporting["atf-reporting"] --> Core
-    Tests["atf-tests"] --> API
-    Tests --> Core
+    API["atf-api"] -->|folosește| Core["atf-core"]
+    PW["atf-playwright"] -->|implementează| Core
+    SE["atf-selenium"] -->|implementează| Core
+    Reporting["atf-reporting"] -->|folosește| Core
+    Tests["atf-tests"] -->|folosește| API
+    Tests -->|folosește| Core
     Tests -. test .-> PW
     Tests -. test .-> SE
     Tests -. test .-> Reporting
@@ -79,11 +82,12 @@ Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Exten
 Un test furnizează date de intrare și un rezultat așteptat. Clientul API sau furnizorul de browser ales înregistrează observația; validatorii decid acceptanța. Un backend opțional de raportare păstrează dovezile ciclului de viață și diagnosticarea.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Runner["TestNG"] --> Test["Test consumator"]
-    Test --> Route["API sau UI"]
-    Route --> Api["Execuție API"]
-    Route --> Ui["Furnizor UI"]
+    Runner["TestNG"] -->|selectează| Test["Test consumator"]
+    Test -->|alege| Route["API sau UI"]
+    Route -->|execută| Api["Execuție API"]
+    Route -->|deleagă| Ui["Furnizor UI"]
     Runner -. ciclu de viață .-> Reporting["Backend raportare"]
 ```
 
@@ -136,6 +140,42 @@ Selecția implicită rulează verificări native ale modulelor și regresiile ex
 
 Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com.atf. Vezi [migrarea și responsabilitatea testelor](docs/Module_Test_Ownership.md) pentru importuri, proprietari și limitele JAR-urilor.
 
+<a id="maintenance-and-feedback"></a>
+## Mentenanță și feedback
+
+Începeți o schimbare în [registrul de feedback](docs/feedback/README.md): notați
+lipsa observată, contractul așteptat și responsabilul. Inspectați codul actual
+înainte de a alege corecția minimă suficientă. Închideți elementul după păstrarea
+observației eșuate, a rezultatului corectat și a limitelor rămase.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Feedback["Lipsă observată"] -->|inspectează| Source["Responsabil actual"]
+    Source -->|corectează| Change["Schimbare delimitată"]
+    Change -->|verifică| Evidence["Dovezi native"]
+    Evidence -->|actualizează| Feedback
+```
+
+<details>
+<summary>Legendă: ciclul de mentenanță</summary>
+
+- Elementul de feedback descrie o lipsă concretă; implementarea și POM-urile stabilesc responsabilitatea.
+- Cea mai mică verificare relevantă de componentă sau guvernanță validează corecția.
+- Rezultatele native și inspectarea rapoartelor generate susțin afirmații distincte; o verificare de sursă nu certifică comportamentul browserului.
+- Deciziile stabile trec în ghidul responsabil; elementele încheiate ies din tabelul ToDo activ.
+
+</details>
+
+| Întrebare de revizie | Ghid responsabil |
+|---|---|
+| Ce este în așteptare și cum se închide? | [Feedback și criterii observabile](docs/feedback/README.md) |
+| Cărui modul îi aparține un test? | [Responsabilitatea testelor](docs/Module_Test_Ownership.md) · [Proiectarea testelor](docs/testing/Test_Design_Best_Practices.md) |
+| Ce protejează codul și documentația? | [Politica de guvernanță](docs/governance/Code_And_Documentation_Policy.md) · [Indicații pentru eșecuri](docs/governance/Failure_Diagnostics.md) |
+| Cum se revizuiesc observațiile analizoarelor? | [Analiză statică auditabilă](docs/quality/Static_Analysis.md) |
+
+
+
 <a id="read-by-task"></a>
 ## Citește în funcție de sarcină
 
@@ -147,4 +187,5 @@ Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com
 | Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/Failure_Diagnostics.md) |
 | Înțelegerea contractelor detaliate de ciclu de viață UI/API | Arhitectura vie în [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |
 | Trasarea capabilităților sau păstrarea rapoartelor | [Harta de acoperire Atlas](atf-atlas/Coverage_Map.md) · [Artefacte](artifacts/README.md) |
+| Scrie un README sau o diagramă | [Bune practici pentru documentație](docs/governance/Documentation_Best_Practices.md) |
 | Consultarea hărții complete a documentației | [Indexul documentației](docs/README.md) |

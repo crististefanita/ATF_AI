@@ -1,0 +1,90 @@
+<a id="documentation-best-practices"></a>
+# Bune practici pentru documentație
+
+<a id="the-root-tells-the-project-story"></a>
+## README-ul principal prezintă povestea proiectului
+
+Explicați scopul, limita consumatorului, rolurile modulelor și calea de execuție
+înaintea detaliilor de implementare. Păstrați catalogul tehnologiilor colapsat.
+Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de feedback](../feedback/README.md).
+
+| Întrebarea cititorului | Formă preferată |
+|---|---|
+| Ce livrează și cine răspunde? | Scop concis și tabel de responsabilități |
+| Cum interacționează responsabilitățile? | O diagramă compactă și legenda imediată, închisă |
+| Cum se verifică afirmația? | Selecția testelor, rezultat observabil și limită a dovezii |
+| Ce urmează să se schimbe? | Legătură vizibilă spre feedback și criterii observabile de închidere |
+
+<a id="diagrams-describe-real-relationships"></a>
+## Diagramele descriu relații reale
+
+Cerința DOC-GRAPH-001: fiecare relație dintr-un flux trebuie să aibă o etichetă cu sens.
+Folosiți un verb sau o relație scurtă; explicați actorii, sensul săgeților și
+detaliile omise în legenda închisă imediat următoare. Poziția nodului nu constituie un contract.
+
+- Porniți de la o singură întrebare. Scurtați numele nodurilor; mutați inventarele claselor într-un tabel de responsabilități.
+- Folosiți consecvent stilul compact de mai jos. Păstrați semantica diagramelor de secvență și stare.
+- Inspectați responsabilul real, POM-ul sau calea apelurilor înainte de a descrie o relație.
+- Inspectați randarea la lățimile desktop declarate. Sintaxa sursei nu demonstrează lizibilitatea sau adevărul de business.
+
+<details>
+<summary>Stil Mermaid compact și exemplu complet</summary>
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Intent["Intenția testului"] -->|selectează| Owner["Limită deținută"]
+    Owner -->|produce| Proof["Dovadă observată"]
+```
+
+<details>
+<summary>Legendă: intenție, responsabilitate și dovadă</summary>
+
+Săgețile selectează o responsabilitate delimitată și păstrează rezultatul observat.
+Acesta este un model de mentenanță; comportamentul aplicației cere testele selectate.
+
+</details>
+
+Directiva folosește text de 15px în noduri, 14px pe săgeți, trasee liniare și
+spațiere între noduri de 24px. Densitatea, încadrarea etichetelor și contrastul
+necesită în continuare o revizie reală a randării.
+
+</details>
+
+<a id="eight-direct-files-per-documentation-or-test-directory"></a>
+## Opt fișiere directe pe director de documentație sau teste
+
+Cerința GOV-DIR-001: fiecare director cu Markdown menținut și fiecare director
+de teste trebuie să conțină cel mult opt fișiere directe de sursă. Numărați împreună
+README-urile, helper-ele, fixture-urile, resursele și testele scripturilor.
+Subdirectoarele au buget propriu; descendenții nu se adună la numărul părintelui.
+
+| Limită | Calificare |
+|---|---|
+| Toate directoarele cu Markdown menținut | Include README-uri de proiect/modul/pachet și feedback |
+| Întregul arbore src/test al fiecărui modul | Include pachete Java, helpere, suite și resurse |
+| Directoarele cu teste de componentă Node | Include uneltele Atlas relocate structural |
+| Rezultate generate și rapoarte curente păstrate | Excluse prin inventarul existent al surselor menținute |
+
+Grupați după o responsabilitate reală. Actualizați împreună pachetele,
+importurile, suitele, legăturile și inventarul revizuit al metodelor; păstrați
+toate metodele de test existente. Nu reuniți clase fără legătură într-un fișier
+pentru a ascunde o problemă de coeziune. Revizia portabilă a numărului de tipuri
+Java rămâne o analiză consultativă distinctă.
+
+<a id="enforcement-and-review"></a>
+## Verificare automată și revizie
+
+| Contract | Control executabil | Rămâne în revizia umană |
+|---|---|---|
+| Acces vizibil la feedback | DocumentationRootGovernanceTest | Poveste completă și concisă a proiectului |
+| Buget de fișiere | DirectoryLayoutGovernanceTest | Responsabilitatea fiecărui grup |
+| Etichete pe săgeți și stil compact | DiagramStyleRulesTest | Adevăr, geometrie și echilibru vizual |
+| Legende, proză, tabele și comenzi | DocumentationReadabilityRulesTest | Valoarea informației și sensul traducerii |
+
+Controalele păstrează intrări negative și reparări reale. Indicațiile de eșec
+numesc responsabilul și reverificarea. Principiile adoptate provin din standardul
+de documentație J0 și testele sale pentru diagrame/coeziune; acest framework
+își păstrează contractele proprii TestNG și de module.
+
+Textul săgeților rămâne peste pragul măsurat existent de 13px. Deplasarea în sus cu 18px urmează referința J0 și separă textul de săgeată; randarea verifică în continuare încadrarea și decuparea.

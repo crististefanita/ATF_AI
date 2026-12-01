@@ -34,11 +34,12 @@ nu permite mesaje Java, comentarii de cod sau exemple executabile în română.
 ## Sincronizare și revizuire
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Freeze["Reper englez"] --> Translate["Traduceți perechile complete"]
-    Translate --> Review["Sens și randare"]
-    Review --> Check["Verificări pereche"]
-    Check --> Publish["Sincronizați ramurile"]
+    Freeze["Reper englez"] -->|traduce| Translate["Traduceți perechile complete"]
+    Translate -->|revizuiește| Review["Sens și randare"]
+    Review -->|verifică| Check["Verificări pereche"]
+    Check -->|publică| Publish["Sincronizați ramurile"]
     Check -. divergență .-> Translate
 ```
 
@@ -148,7 +149,7 @@ deterministă; nu oferă un serviciu de traducere sau garanție lingvistică sem
 <summary>Recuperează contextul politicii pentru revizuirea bilingvă a documentației</summary>
 
 ```powershell
-node tools/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"
+node tools/atlas/publication/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"
 ```
 
 </details>

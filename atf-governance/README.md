@@ -37,10 +37,11 @@ Coordonate: `com.ai:atf-governance:1.0.0`. [Părintele](../pom.xml) stabilește 
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Surse proprii"] --> Rules["Reguli și granițe"]
-    Rules --> Finding["Constatare + indiciu"]
-    Cases["Controale negative"] --> Rules
+    Source["Surse proprii"] -->|inspectează| Rules["Reguli și granițe"]
+    Rules -->|explică| Finding["Constatare + indiciu"]
+    Cases["Controale negative"] -->|probează| Rules
 ```
 
 <details>
@@ -59,7 +60,7 @@ reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 [Punctul de intrare QualityAudit](src/main/java/com/atf/governance/QualityAudit.java),
 bazat pe JDK, coordonează guvernanța nativă și analizoarele dintr-o copie fixată.
 Păstrează rapoartele originale, respinge intrările incomplete și verifică scopul main/test.
-[Ghidul auditului](../docs/Static_Analysis.md#maintained-audit-command) deține comenzile
+[Ghidul auditului](../docs/quality/Static_Analysis.md#maintained-audit-command) deține comenzile
 colapsate, stările, limitele blocării și structura dovezilor.
 
 <a id="ownership"></a>
@@ -84,7 +85,7 @@ deține comenzile colapsate, perimetrul, ieșirile și limitele dovezii.
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 631 de metode menținute din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 637 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și

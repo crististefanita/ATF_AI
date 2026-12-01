@@ -36,12 +36,13 @@ Coordonate: `com.ai:atf-core:1.0.0`. [Părintele](../pom.xml) stabilește ținta
 ### Granița modulului
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Adapter["Adaptor de browser"] -. implementează .-> UI
-    Consumer["Teste consumatoare"] --> Config["Configurare"]
-    Consumer --> Lifecycle["Ciclu de viață UI"]
-    Lifecycle --> UI["Motor UI neutru"]
-    Lifecycle --> Reports["Contracte de raportare"]
+    Consumer["Teste consumatoare"] -->|configurează| Config["Configurare"]
+    Consumer -->|extinde| Lifecycle["Ciclu de viață UI"]
+    Lifecycle -->|deleagă| UI["Motor UI neutru"]
+    Lifecycle -->|înregistrează| Reports["Contracte de raportare"]
     Backend["Implementare opțională"] -. implementează .-> Reports
 ```
 
@@ -113,12 +114,13 @@ Limita pentru booleeni acoperă headless, detaliile consolei, metadatele runtime
 - Normalizarea acceptată a zoom-ului rămâne neschimbată.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Config["Validează opțiunile"] --> Acquire["Deschide sesiunea"]
-    Acquire --> Ready["Folosește sesiunea"]
+    Config["Validează opțiunile"] -->|obține| Acquire["Deschide sesiunea"]
+    Acquire -->|acceptă| Ready["Folosește sesiunea"]
     Acquire -->|eșec| Rollback["Eliberează resursele"]
-    Ready --> Close["Închide și curăță"]
-    Rollback --> Cause["Cauza inițială"]
+    Ready -->|eliberează| Close["Închide și curăță"]
+    Rollback -->|păstrează| Cause["Cauza inițială"]
 ```
 
 <details>

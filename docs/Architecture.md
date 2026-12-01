@@ -7,13 +7,14 @@
 [POM-ul părinte](../pom.xml) coordonează șapte module cu aceeași versiune. Core deține configurarea comună, contractele UI și raportarea neutră. Bibliotecile API, browser și raportare depind de Core. Modulele de verificare separă helperele reutilizabile de clasele TestNG adnotate.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["atf-api"] --> Core["atf-core"]
-    PW["atf-playwright"] --> Core
-    SE["atf-selenium"] --> Core
-    Reporting["atf-reporting"] --> Core
-    Tests["atf-tests"] --> API
-    Tests --> Core
+    API["atf-api"] -->|folosește| Core["atf-core"]
+    PW["atf-playwright"] -->|implementează| Core
+    SE["atf-selenium"] -->|implementează| Core
+    Reporting["atf-reporting"] -->|folosește| Core
+    Tests["atf-tests"] -->|folosește| API
+    Tests -->|folosește| Core
     Tests -. test .-> PW
     Tests -. test .-> SE
     Tests -. test .-> Reporting

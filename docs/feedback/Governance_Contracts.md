@@ -74,7 +74,7 @@ Sunt execuții QA separate, nu cazuri suplimentare ale reactorului.
 ## G-003: Fapte executabile din documentație și ciclu de viață
 
 - Responsabil:
-  [regulile de documentație](../../atf-governance/src/main/java/com/atf/governance/MarkdownDocumentationRules.java)
+  [regulile de documentație](../../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java)
   și [responsabilii tematici ai testelor de documentație](../governance/README.md)
   existente, ghidurile stabile și perechea canonică Living Architecture Markdown/HTML.
 - Observație originală: comenzile Maven din blocuri nu erau legate de selecții reale de profiluri/module/suite/teste,

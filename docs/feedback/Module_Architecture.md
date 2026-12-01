@@ -2,7 +2,7 @@
 
 Aici rămâne doar lucrul deschis pentru module. Responsabilitățile stabile sunt în
 [harta modulelor](../Module_Test_Ownership.md), [responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-și [ghidul auditului](../Static_Analysis.md). Reviziile originale încheiate rămân în Git.
+și [ghidul auditului](../quality/Static_Analysis.md). Reviziile originale încheiate rămân în Git.
 
 <a id="m-014"></a>
 <a id="m-014-calibrated-portable-review-adoption"></a>
@@ -82,10 +82,14 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/maintenance-portable-governance-20261201`.
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
 | Extragerea evaluatorilor documentației | [Responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
-| Execuția auditului nativ | [Ghidul auditului](../Static_Analysis.md) |
+| Execuția auditului nativ | [Ghidul auditului](../quality/Static_Analysis.md) |
 | Retenția feedback-ului | [Politica ciclului](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 Țintele de compatibilitate păstrează legăturile existente. Trimit la contractele
 întreținute; nu prezintă o execuție istorică drept acceptanță curentă.
+
+<a id="m-015"></a>
+<a id="m-015-governed-story-directories-and-diagrams"></a>
+<a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
 
 </details>

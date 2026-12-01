@@ -46,7 +46,7 @@ public class ArchitectureBytecodeGovernanceTest {
 
     private static ArchRule boundary(String module, String[] forbidden) {
         return noClasses().should().dependOnClassesThat().resideInAnyPackage(forbidden)
-                .because("BYTECODE-BOUNDARY " + module + ": Repair hint: keep concrete SDKs and cross-module dependencies in their maintained owners; see docs/Static_Analysis.md");
+                .because("BYTECODE-BOUNDARY " + module + ": Repair hint: keep concrete SDKs and cross-module dependencies in their maintained owners; see docs/quality/Static_Analysis.md");
     }
 
     private interface SdkLeak {

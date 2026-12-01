@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import com.atf.governance.documentation.MarkdownDocumentationRules;
+
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;

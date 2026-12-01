@@ -159,7 +159,7 @@ final class QualityAuditInputs {
 
     static void require(boolean valid, String code, String repair) throws IOException {
         if (!valid) {
-            throw new IOException(code + ": Repair hint: " + repair + " Owner: docs/Static_Analysis.md. Preserve earlier evidence; recheck with QualityAudit in a clean isolated checkout.");
+            throw new IOException(code + ": Repair hint: " + repair + " Owner: docs/quality/Static_Analysis.md. Preserve earlier evidence; recheck with QualityAudit in a clean isolated checkout.");
         }
     }
 

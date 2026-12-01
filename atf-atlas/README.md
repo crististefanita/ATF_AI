@@ -30,6 +30,7 @@ testelor fiecărei capabilități răspund în continuare pentru contract și ac
 menținute la responsabilii lor dedicați și explică înregistrarea în suite.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Atlas["Atlas"] -. urmărește .-> Tests["Teste framework"]
     Tests -. verifică .-> Runtime["Patru biblioteci"]
@@ -95,11 +96,12 @@ Capturile noi declară aria revizuirii PROJECT sau SELECTED, unitățile reale d
 - Arhitectura declarată, componentele responsabile ale unităților și fluxurile existente se referă reciproc.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Inventory["Sursă și scop"] --> Facets["Șapte fațete"]
-    Facets --> Behavior["Comportament și oracol"]
-    Behavior --> Cases["Subiecte de test păstrate"]
-    Cases --> Reader["Un HTML complet"]
+    Inventory["Sursă și scop"] -->|delimitează| Facets["Șapte fațete"]
+    Facets -->|explică| Behavior["Comportament și oracol"]
+    Behavior -->|leagă| Cases["Subiecte de test păstrate"]
+    Cases -->|publică| Reader["Un HTML complet"]
 ```
 
 <details>
@@ -116,7 +118,7 @@ sursa responsabilă citată și rezultatul său.
 Evaluările opționale 1–100 declară responsabilul revizuirii, aria, justificarea, limitele, afirmațiile sursă și dovezile păstrate.
 
 - Calitatea proiectului și calitatea Atlas au grupuri și axe ponderate separate.
-- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../docs/feedback/Atlas_Depth_And_Assessment.md).
+- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../docs/feedback/atlas/Atlas_Depth_And_Assessment.md).
 - Nicio verificare automată și niciun inventar al surselor nu stabilesc înțelegerea semantică completă sau o notă automată de calitate.
 
 <a id="behavior-cases-and-negative-scope"></a>
@@ -130,12 +132,13 @@ Capturile noi renderVersion 5 explică situațiile pozitive și negative existen
 - Comportamentul negativ lipsă sau nerevizuit rămâne explicit, fără teste inventate sau sens dedus din numele cazului.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Entry["Intrare și declanșator"] --> Positive["Observație pozitivă"]
-    Entry --> Negative["Respingere sau lipsă"]
-    Positive --> Oracle["Oracol existent"]
-    Negative --> Oracle
-    Oracle --> Case["Caz și traseu demonstrat"]
+    Entry["Intrare și declanșator"] -->|observă| Positive["Observație pozitivă"]
+    Entry -->|respinge| Negative["Respingere sau lipsă"]
+    Positive -->|verifică| Oracle["Oracol existent"]
+    Negative -->|verifică| Oracle
+    Oracle -->|identifică| Case["Caz și traseu demonstrat"]
 ```
 
 <details>
@@ -146,7 +149,7 @@ inventate. [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative
 deține câmpurile. Invariantele grafului, mutațiile metamorfice și verificările de
 componentă ale publicării îmbunătățesc coerența declarată. Revizuirea umană
 verifică în continuare sensul sursei. Constatările aparțin
-[feedback-ului despre comportament](../docs/feedback/Behavior_And_Negative_Cases.md).
+[feedback-ului despre comportament](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
 
 </details>
 
@@ -167,7 +170,7 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,D
 Rulează verificările opționale de mentenanță Atlas din rădăcina reactorului:
 
 ```powershell
-node --test tools/verify-atlas.test.mjs tools/atlas-report.test.mjs tools/atlas-presentation.test.mjs tools/atlas-knowledge.test.mjs tools/atlas-bundle.test.mjs tools/atlas-execution.test.mjs tools/atlas-understanding.test.mjs tools/atlas-behavior.test.mjs
+node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.test.mjs tools/atlas/reader/atlas-presentation.test.mjs tools/atlas/analysis/atlas-knowledge.test.mjs tools/atlas/publication/atlas-bundle.test.mjs tools/atlas/publication/atlas-execution.test.mjs tools/atlas/analysis/atlas-understanding.test.mjs tools/atlas/analysis/atlas-behavior.test.mjs
 ```
 
 Această selecție verifică documentația și arhitectura declarată; nu execută
@@ -215,7 +218,7 @@ Cititorul explică scopul business, arhitectura și comportamentele proiectului.
 - Păstrează verdictul observat separat de rezultatul așteptat al scenariului și afișează revizia parțială.
 - Verifică navigarea din secțiuni închise, capturile native, lizibilitatea și identitatea octeților selectați.
 
-[Contractul](Report_Contract.md) definește schema și limitele; [componenta de calibrare](../tools/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
+[Contractul](Report_Contract.md) definește schema și limitele; [componenta de calibrare](../tools/atlas/calibration/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
 
 [Modulul de guvernanță a diagramelor](governance/README.md) adaptează regulile
 istorice fixate în componente curente. Diagramele și tabelele curente încap fără

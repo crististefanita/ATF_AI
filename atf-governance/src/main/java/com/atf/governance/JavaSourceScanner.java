@@ -34,12 +34,12 @@ public final class JavaSourceScanner {
         return selectRegions(translateUnicodeEscapes(Objects.requireNonNull(source, "source")), false, true, false);
     }
 
-    static String literalsOnly(String source) {
+    public static String literalsOnly(String source) {
         return selectRegions(translateUnicodeEscapes(Objects.requireNonNull(source, "source")), false, false, true);
     }
 
     /** Literal static String values whose declaration prefix is executable code. */
-    static java.util.List<String> declaredStringValues(String source) {
+    public static java.util.List<String> declaredStringValues(String source) {
         String translated = translateUnicodeEscapes(Objects.requireNonNull(source, "source"));
         String executable = maskNonCode(translated);
         var declaration = Pattern.compile("static\\s+final\\s+String\\s+\\w+\\s*=\\s*\"([^\"]+)\"");

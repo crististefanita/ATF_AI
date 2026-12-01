@@ -18,7 +18,7 @@ Perimetrul păstrează testele E2E existente și exclude emulatoare și Atlas no
 ## Corecții verificate
 
 Lucrul încheiat se retrage din tabelul activ. [Politica responsabilităților](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-și [ghidul auditului](../Static_Analysis.md) dețin comportamentul actual; Git păstrează
+și [ghidul auditului](../quality/Static_Analysis.md) dețin comportamentul actual; Git păstrează
 sursele originale, observațiile eșuate și narațiunile încheiate M-012/M-013.
 
 <a id="recording-and-closing-feedback"></a>
