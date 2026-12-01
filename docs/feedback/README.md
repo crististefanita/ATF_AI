@@ -7,16 +7,16 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-M-011 tracks auditable static analysis and source-grounded recommendations.
+M-012 tracks focused documentation governance responsibilities.
 
-Latest closure: [application validation layers and reporting boundaries](Module_Architecture.md#m-010).
+Latest closure: [static analysis and source-grounded triage](Module_Architecture.md#m-011).
 
 Verified reviews: [orientation and technologies](Documentation_And_Translation_Review.md#d-044); [edition parity and repair criteria](Documentation_Edition_Parity.md).
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 
-| M-011 | Free static analysis and owned triage | Code quality / governance | 88 | 67 | IN PROGRESS | [Criteria](Module_Architecture.md#m-011) |
+| M-012 | Focused documentation governance responsibilities | Documentation governance | 68 | 82 | TODO | [Criteria](Module_Architecture.md#m-012) |
 
 
 The register is reserved for framework governance, stability and documentation.

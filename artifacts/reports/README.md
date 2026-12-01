@@ -63,6 +63,11 @@ own this behavior. Relative paths resolve in the producing process.
 <a id="reading-evidence"></a>
 ## How to read the evidence
 
+Static code-quality reports preserve analyzer observations and reviewed decisions.
+Their source/configuration identities and processing diagnostics follow the
+[static analysis guide](../../docs/Static_Analysis.md); test execution outcomes
+remain bound to their original native XML.
+
 | Question | Read | Boundary |
 |---|---|---|
 | What happened? | The Extent case, steps and attachments | An action step PASS does not replace business validation |

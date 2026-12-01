@@ -445,7 +445,7 @@ emulator is used and no Atlas is generated.
 <a id="m-011"></a>
 ## M-011: free static analysis and source-grounded triage
 
-Status: IN PROGRESS. Owner: code quality, governance and report evidence.
+Status: VERIFIED. Owner: code quality, governance and report evidence.
 Priority 88 (impact 90 / exposure 80 / urgency 95).
 Baseline quality 67 (correctness 85 / verification 50 / clarity 60), measuring the audit process rather than product behavior.
 
@@ -460,3 +460,48 @@ Apply SpotBugs, PMD/CPD, ArchUnit and Checkstyle to a frozen source checkpoint. 
 The initial SpotBugs invocation fails in a Unicode path before analysis. An independent Java process-launch probe confirms Omega becomes a question mark in the child argument on this Windows/JDK setup. An ASCII staging rerun is a separate qualification; it does not certify Unicode portability.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201`.
+
+Delivered quality 95 (correctness 94 / verification 96 / clarity 94), for the
+analysis process. The complete EN reactor passes 772 cases; the RO selection
+passes 387. The existing screenshot case passes separately with windows-1252.
+Four new methods verify bytecode boundaries and audit configuration; no E2E,
+emulator or runtime feature is added.
+
+All seven module reports per analyzer are complete: SpotBugs 338, PMD
+3437, Checkstyle 857 observations and CPD 3 groups. These counts
+are review candidates, not defect totals or quality grades. Reviewed usefulness:
+ArchUnit 96, SpotBugs 90, PMD 88, CPD 87, Checkstyle 86.
+
+The existing fixture uses explicit UTF-8 and is reused by the screenshot case,
+with an independent decoding oracle. Three unused imports are removed. Useful
+assertions and deliberate null counterexamples remain intact. The first PMD
+configuration retains its seven processing errors; the same LoosePackageCoupling
+rule then receives an explicit scope, without a blanket suppression.
+
+Two operator-aborted invocations are retained after detecting two Maven writers
+in one snapshot, before tests. Replacement runs use isolated writers. The first
+complete reactors reject unsorted inventories, technology ownership, a missing
+RO alias and fixture data outside the language policy. Repairs preserve all
+guards and counterexamples. The Unicode launch limitation remains explicit.
+The new guide has four checked EN/RO desktop views; final paired guards follow
+this documentary closure. Reports, sources and triage remain in the evidence
+dossier; the analysis is not an automatic zero-warning gate.
+
+<a id="m-012"></a>
+## M-012: focused documentation governance responsibilities
+
+Status: TODO. Owner: documentation governance.
+Priority 68 (impact 70 / exposure 70 / urgency 60).
+Baseline quality 82 (correctness 92 / verification 90 / clarity 60).
+
+PMD identifies complexity in MarkdownDocumentationRules. Source review confirms
+that technology ownership, readability and edition parity share one large helper.
+Extract responsibilities gradually into their owning governance helpers while
+preserving every rule and repair hint.
+
+- Start with technology catalog validation; preserve the existing public API.
+- Retain every negative control and repaired example, without reducing assertions.
+- Compare native cases, active rules and EN/RO before and after extraction.
+- Recheck with the same profile; the raw PMD count is not an acceptance criterion.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triage and frozen sources).
