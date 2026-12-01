@@ -528,6 +528,13 @@ corespunzătoare, păstrând toate regulile și mesajele de remediere.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triaj și surse fixate).
 
+<a id="focused-maintenance-acceptance"></a>
+### Criterii pentru mentenanță focalizată
+
+- Păstrează extragerea din M-012 incrementală: responsabilitatea tehnologiilor, lizibilitatea și paritatea edițiilor au nevoie de evaluatori separați, diagnostice neschimbate și aceleași controale invalide/reparate. Păstrează fațada publică existentă.
+- Revizuiește coeziunea pachetelor separat de lungimea fișierelor, inclusiv clientul/validarea API și helperele testelor de guvernanță. Preferă responsabilități semantice; orice convenție de opt tipuri are nevoie de scop explicit, excepții revizuite și probe de creștere/substituție, fără mutări mecanice.
+- Mută narațiunile revizuirilor încheiate în ghidurile responsabile sau istoricul Git după verificarea referințelor și a regulilor de păstrare. Închide criteriul igienei feedback-ului când registrul activ și paginile responsabile păstrează lacune acționabile, fără note livrate și jurnale de execuție repetate.
+
 <a id="m-013"></a>
 <a id="m-013-maintained-audit-execution-and-native-evidence-contracts"></a>
 ## M-013: execuție menținută a auditului și contracte pentru dovezile native
