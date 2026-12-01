@@ -49,7 +49,7 @@ public class ProjectGovernanceTest {
         Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root.resolve("missing")));
         write("pom.xml", "<foreign/>");
         Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root));
-        write("pom.xml", "<!DOCTYPE project [<!ENTITY x SYSTEM 'file:///unavailable'>]><project>&x;</project>");
+        write("pom.xml", "<!DOCTYPE project [<!ENTITY x SYSTEM '" + root.resolve("external.xml").toUri() + "'>]><project>&x;</project>");
         Assert.expectThrows(IOException.class, () -> ProjectReviewInputs.root(root));
         write("pom.xml", "<project/>");
         Files.delete(root.resolve("module/src/main/java/example/Owner.java"));
@@ -172,19 +172,38 @@ public class ProjectGovernanceTest {
         Path java = Path.of(System.getProperty("java.home"), "bin", executable);
         Path log = allocation.resolve("native.txt");
         Path out = allocation.resolve("native evidence Ω");
+        Files.writeString(allocation.resolve("portable.properties"), "root=" + root.toString().replace('\\', '/')
+                + "\nout=" + out.toString().replace('\\', '/') + "\n");
         Process child = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
-                "--root", root.toString(), "--out", out.toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                "--config", "portable.properties").directory(allocation.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         children.add(child);
         Assert.assertTrue(child.waitFor(45, TimeUnit.SECONDS), "The owned source-review child must finish within 45 seconds.");
         Assert.assertEquals(child.exitValue(), 0, Files.readString(log));
         Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("NO_CANDIDATES"));
+        Files.writeString(allocation.resolve("invalid.properties"), "root=" + root.resolve("missing").toString().replace('\\', '/')
+                + "\nout=" + allocation.resolve("missing-out").toString().replace('\\', '/') + "\n");
         Process invalid = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
-                "--root", root.resolve("missing").toString(), "--out", allocation.resolve("missing-out").toString())
+                "--config", "invalid.properties").directory(allocation.toFile())
                 .redirectErrorStream(true).redirectOutput(allocation.resolve("invalid.txt").toFile()).start();
         children.add(invalid);
         Assert.assertTrue(invalid.waitFor(45, TimeUnit.SECONDS));
         Assert.assertEquals(invalid.exitValue(), 2);
         Assert.assertFalse(Files.exists(allocation.resolve("missing-out")));
+    }
+
+    @Test
+    public void utf8OptionsRetainFullPathsAndRejectAmbiguousKeys() throws Exception {
+        Path config = allocation.resolve("options.properties");
+        String valid = "root=" + root.toString().replace('\\', '/') + "\nout=" + allocation.resolve("evidence Ω").toString().replace('\\', '/') + "\n";
+        Files.writeString(config, valid);
+        Assert.assertEquals(Path.of(ProjectReviewInputs.options(config).get("root")), root);
+        Assert.assertTrue(ProjectReviewInputs.options(config).get("out").contains("Ω"));
+        for (String invalid : List.of(valid + "out=duplicate\n", valid + "skip=true\n", "root=\nout=sample\n", "root=sample\n")) {
+            Files.writeString(config, invalid);
+            Assert.expectThrows(Exception.class, () -> ProjectReviewInputs.options(config));
+        }
+        Files.writeString(config, valid);
+        Assert.assertEquals(ProjectReviewInputs.options(config).size(), 2);
     }
 
     private void write(String relative, String content) throws Exception {

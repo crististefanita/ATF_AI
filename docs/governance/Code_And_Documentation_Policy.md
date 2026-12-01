@@ -727,6 +727,18 @@ mvn -B -ntp -pl atf-governance -am package -DskipTests
 java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
 ```
 
+Pentru căi Unicode pe Windows, păstrați argumentul nativ ASCII și citiți căile
+din Properties UTF-8. Declarați exact root și out, fără chei duplicate.
+
+```properties
+root=../other-project
+out=../project-review-002
+```
+
+```powershell
+java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+```
+
 Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de
 apelant; proiectul poate fi oriunde. Poarta obișnuită rămâne obligatorie pentru
 publicarea modulului; skipTests de mai sus pregătește doar cititorul opțional.
@@ -752,6 +764,7 @@ tehnologiile, sensul traducerii și geometria randată cer verificări proprii
 calificate. Nu copiați mecanic convențiile exacte ale altui proiect.
 
 <a id="feedback-assessment"></a>
+<a id="feedback-lifecycle-and-assessment"></a>
 ## Ciclul feedback-ului și evaluarea
 
 Cerința DOC-FEEDBACK-HYGIENE-001: feedback-ul activ conține lacune deschise,

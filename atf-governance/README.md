@@ -63,6 +63,7 @@ Păstrează rapoartele originale, respinge intrările incomplete și verifică s
 colapsate, stările, limitele blocării și structura dovezilor.
 
 <a id="ownership"></a>
+<a id="reusable-project-review"></a>
 ## Revizia reutilizabilă a proiectelor
 
 [ProjectGovernance](src/main/java/com/atf/governance/review/ProjectGovernance.java)
@@ -83,7 +84,7 @@ deține comenzile colapsate, perimetrul, ieșirile și limitele dovezii.
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 629 de metode menținute din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 631 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
@@ -94,6 +95,8 @@ runtime pentru consumatorii JAR-ului cu reguli.
 <a id="verification-packages"></a>
 <details>
 <summary>Pachete de verificare și fixture-uri private</summary>
+
+Cei patru responsabili ai reviziei portabile formează familia înregistrată explicit com.atf.governance.review. Controlul de creștere/substituție respinge helperii nerevizuiți.
 
 Regulile și controalele private folosesc com.atf.governance. Verificările limitelor sursei UI stau în subgrupul ui: inspectează arhitectura, fără a deține comportamentul browser-ului. Aceeași familie de reguli guvernează namespace-urile de test ale tuturor modulelor.
 

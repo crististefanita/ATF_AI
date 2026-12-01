@@ -5,6 +5,7 @@ Aici rămâne doar lucrul deschis pentru module. Responsabilitățile stabile su
 și [ghidul auditului](../Static_Analysis.md). Reviziile originale încheiate rămân în Git.
 
 <a id="m-014"></a>
+<a id="m-014-calibrated-portable-review-adoption"></a>
 ## M-014: adoptarea calibrată a reviziei portabile
 
 Status: TODO. Responsabil: guvernanță și documentație.

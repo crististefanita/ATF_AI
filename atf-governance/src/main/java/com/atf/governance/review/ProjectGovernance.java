@@ -18,8 +18,13 @@ public final class ProjectGovernance {
 
     public static void main(String[] args) {
         try {
+            if (args.length == 2 && args[0].equals("--config")) {
+                Map<String, String> options = ProjectReviewInputs.options(Path.of(args[1]));
+                System.exit(run(Path.of(options.get("root")), Path.of(options.get("out"))));
+                return;
+            }
             if (args.length != 4 || !args[0].equals("--root") || !args[2].equals("--out"))
-                throw new IllegalArgumentException("Use ProjectGovernance --root <project> --out <new-external-directory>; preserve earlier evidence.");
+                throw new IllegalArgumentException("Use ProjectGovernance --root <project> --out <new-external-directory>, or --config <UTF-8-properties>; preserve earlier evidence.");
             System.exit(run(Path.of(args[1]), Path.of(args[3])));
         } catch (Exception invalid) {
             System.err.println("INCOMPLETE: " + invalid.getMessage() + " Repair hint: restore admitted inputs and select a fresh external output.");

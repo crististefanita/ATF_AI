@@ -645,7 +645,10 @@ final class FrameworkArchitectureRules {
         boolean apiNamespace = (source.namespace.equals("com.api") || source.namespace.startsWith("com.api.")) && !productApi;
         if (apiNamespace != source.module.equals("atf-api"))
             violations.add(location + "PACKAGE-OWNER reusable API source belongs to atf-api under com.api");
-        if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance"))
+        boolean portableReview = source.namespace.equals("com.atf.governance.review")
+                && Set.of("ProjectGovernance.java", "ProjectReviewInputs.java", "ProjectJavaRules.java", "ProjectDocumentationRules.java")
+                .contains(source.file.getFileName().toString());
+        if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance") && !portableReview)
             violations.add(location + "PACKAGE-OWNER source governance helpers belong under com.atf.governance");
         for (String engine : List.of("playwright", "selenium")) {
             String implementation = "com.ui.engine." + engine;
