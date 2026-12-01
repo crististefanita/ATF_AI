@@ -484,7 +484,7 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201`.
 
 Calitate livrată 95 (corectitudine 94 / verificare 96 / claritate 94), pentru
 procesul de analiză. Reactorul complet EN trece 772 de cazuri; selecția RO trece
-387. Cazul existent pentru capturi trece separat cu codificarea windows-1252.
+387 de cazuri. Cazul existent pentru capturi trece separat cu codificarea windows-1252.
 Cele patru metode noi verifică granițele bytecode și configurația auditului;
 nu se adaugă E2E, emulator sau funcționalitate runtime.
 
