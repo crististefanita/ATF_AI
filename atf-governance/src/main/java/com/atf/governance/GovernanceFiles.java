@@ -421,7 +421,7 @@ final class GovernanceFiles {
                 policy + "#portable-paths-and-executable-facts", documentation);
         help(result, "DOC-TECHNOLOGY-STACK",
                 "The root technology overview is missing, too exposed or inconsistent with its active Maven owner and scope.",
-                "Keep one closed three-column technology disclosure after the open module map inside At a glance / Pe scurt. Use the bold localized runtime, reporting and verification summary. Restore the named technology and owner route; compare active module dependencies and scopes rather than dependencyManagement or inactive profiles. Preserve optional Extent reporting, test-only Mockito and provided Lombok. Identify Node.js as standalone maintenance at its script owners. Keep precise versions in their POM owners and verify the repaired case in both editions.",
+                "Keep one closed three-column technology disclosure after the open module map inside At a glance / Pe scurt. Use the bold localized runtime, reporting and verification summary. Restore named technologies and owner routes. Compare library rows with active dependencies; bind optional analyzers to the reviewed quality-audit profile. Preserve optional Extent reporting, test-only Mockito and ArchUnit, and provided Lombok. Identify Node.js as standalone maintenance at its script owners. Keep precise versions in their POM owners and verify the repaired case in both editions.",
                 "README.md#technology-stack", documentation);
         help(result, "DOC-README-AT-A-GLANCE",
                 "The root README hides, duplicates or misplaces its local orientation, or no longer maps the real module owners.",
