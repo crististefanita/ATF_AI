@@ -9,16 +9,16 @@ jurnale și rapoarte în zona externă; copiile selectate și verificate pot fi 
 <a id="active-todos"></a>
 ## TODO-uri active
 
-M-011 urmărește analiza statică auditabilă și recomandările verificate pe codul real.
+M-012 urmărește separarea responsabilităților în guvernanța documentației.
 
-Ultima închidere: [straturile validării aplicației și limitele raportării](Module_Architecture.md#m-010).
+Ultima închidere: [analiză statică și triere pe codul real](Module_Architecture.md#m-011).
 
 Revizuiri verificate: [orientare și tehnologii](Documentation_And_Translation_Review.md#d-044); [paritatea edițiilor și criterii de remediere](Documentation_Edition_Parity.md).
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 
-| M-011 | Analiză statică gratuită și triere | Calitate cod / guvernanță | 88 | 67 | IN PROGRESS | [Criterii](Module_Architecture.md#m-011) |
+| M-012 | Responsabilități în guvernanța documentației | Guvernanță documentație | 68 | 82 | TODO | [Criterii](Module_Architecture.md#m-012) |
 
 
 Registrul este rezervat guvernanței, stabilității și documentației framework-ului.

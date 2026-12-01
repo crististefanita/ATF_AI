@@ -67,6 +67,11 @@ dețin acest comportament. Căile relative sunt rezolvate de procesul producăto
 <a id="how-to-read-the-evidence"></a>
 ## Cum se citesc dovezile
 
+Rapoartele despre calitatea statică a codului păstrează observațiile analizoarelor
+și deciziile revizuite. Identitățile sursei/configurației și diagnosticele de
+procesare urmează [ghidul analizei statice](../../docs/Static_Analysis.md);
+rezultatele execuțiilor de teste rămân legate de XML-ul nativ original.
+
 | Întrebare | Citește | Limită |
 |---|---|---|
 | Ce s-a întâmplat? | Cazul, pașii și atașamentele Extent | Un pas de acțiune PASS nu substituie validarea business |

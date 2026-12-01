@@ -466,7 +466,7 @@ cazuri trecute. Nu se adaugă E2E, nu se folosește emulator și nu se genereaz�
 <a id="m-011-free-static-analysis-and-source-grounded-triage"></a>
 ## M-011: analiză statică gratuită și triere pe codul real
 
-Stare: IN PROGRESS. Responsabil: calitatea codului, guvernanță și dovezile rapoartelor.
+Stare: VERIFIED. Responsabil: calitatea codului, guvernanță și dovezile rapoartelor.
 Prioritate 88 (impact 90 / expunere 80 / urgență 95).
 Calitate inițială 67 (corectitudine 85 / verificare 50 / claritate 60), pentru procesul auditului, fără evaluarea comportamentului produsului.
 
@@ -481,3 +481,49 @@ Aplică SpotBugs, PMD/CPD, ArchUnit și Checkstyle unui reper fixat de sursă. S
 Invocarea inițială SpotBugs eșuează într-o cale Unicode înaintea analizei. O probă independentă a lansării Java confirmă transformarea lui Omega în semnul întrebării în argumentul procesului copil pe această combinație Windows/JDK. Rularea din staging ASCII este o calificare separată; ea nu certifică portabilitatea Unicode.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201`.
+
+Calitate livrată 95 (corectitudine 94 / verificare 96 / claritate 94), pentru
+procesul de analiză. Reactorul complet EN trece 772 de cazuri; selecția RO trece
+387. Cazul existent pentru capturi trece separat cu codificarea windows-1252.
+Cele patru metode noi verifică granițele bytecode și configurația auditului;
+nu se adaugă E2E, emulator sau funcționalitate runtime.
+
+Cele șapte rapoarte per instrument sunt complete: SpotBugs 338, PMD
+3437, Checkstyle 857 observații și CPD 3 grupuri. Aceste valori
+sunt recomandări de analizat, fără echivalare cu defecte sau note de calitate.
+Utilitatea evaluată: ArchUnit 96, SpotBugs 90, PMD 88, CPD 87, Checkstyle 86.
+
+Fixture-ul existent folosește explicit UTF-8 și este reutilizat de testul pentru
+capturi, cu un oracol independent al decodificării. Trei importuri neutilizate
+sunt eliminate. Contractele negative cu null și aserțiunile utile rămân intacte.
+Prima configurație PMD păstrează cele șapte erori de procesare; aceeași regulă
+LoosePackageCoupling primește apoi un domeniu explicit, fără suprimare globală.
+
+Sunt păstrate cele două invocări oprite de operator înaintea testelor, după
+detectarea a doi scriitori Maven în același snapshot. Rulările de înlocuire sunt
+izolate. Primele reactoare complete refuză inventarul nesortat, catalogul tehnic,
+aliasul RO și datele de probă neconforme politicii de limbă; repararea păstrează
+toate verificările și contraexemplele. Limitarea lansării Unicode rămâne explicită.
+Ghidul nou are patru vederi desktop EN/RO verificate; închiderea documentară este
+urmată de verificări finale în ambele ediții. Rapoartele, sursele și triajul rămân
+în dosarul de dovezi; analiza nu este un prag automat de zero avertismente.
+
+<a id="m-012"></a>
+<a id="m-012-focused-documentation-governance-responsibilities"></a>
+## M-012: responsabilități clare în guvernanța documentației
+
+Stare: TODO. Responsabil: guvernanța documentației.
+Prioritate 68 (impact 70 / expunere 70 / urgență 60).
+Calitate inițială 82 (corectitudine 92 / verificare 90 / claritate 60).
+
+PMD semnalează complexitate în MarkdownDocumentationRules. Revizuirea codului
+confirmă amestecul dintre catalogul tehnologiilor, lizibilitate și paritatea
+documentelor. Separă gradual responsabilitățile în helper-ele de guvernanță
+corespunzătoare, păstrând toate regulile și mesajele de remediere.
+
+- Începe cu validarea catalogului tehnic; păstrează API-ul public existent.
+- Păstrează fiecare control negativ și exemplu reparat, fără reducerea aserțiunilor.
+- Compară cazurile native, regulile active și EN/RO înainte/după extragere.
+- Verifică noua structură prin același profil; numărul brut PMD nu este criteriu de acceptare.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triaj și surse fixate).
