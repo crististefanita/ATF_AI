@@ -4,7 +4,6 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
@@ -24,15 +23,17 @@ import java.util.stream.Stream;
 public class QualityAuditGovernanceTest {
     private Fixture fixture;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void prepareOwnedInputs() throws Exception {
         fixture = new Fixture();
     }
 
     @AfterMethod(alwaysRun = true)
     public void removeOwnedInputs() throws Exception {
-        if (fixture != null) {
-            fixture.close();
+        Fixture owned = fixture;
+        fixture = null;
+        if (owned != null) {
+            owned.close();
         }
     }
 
@@ -43,13 +44,18 @@ public class QualityAuditGovernanceTest {
         Map<?, ?> finding = (Map<?, ?>) ((List<?>) result.get("findings")).get(0);
         Assert.assertEquals(finding.get("sourceSet"), "main");
         Assert.assertEquals(finding.get("sourceSha256"), fixture.source.files.get("atf-core/src/main/java/com/Example.java"));
+        Path prefixed = fixture.write("native.xml", "<m:pmd xmlns:m=\"http://pmd.sourceforge.net/report/2.0.0\" version=\"7.17.0\" timestamp=\"2026-01-01\"><m:file name=\""
+                + fixture.main() + "\"><m:violation rule=\"Example\" beginline=\"1\">Review the contract</m:violation></m:file></m:pmd>");
+        Assert.assertEquals(QualityAuditReports.analyzer("pmd", "atf-core", prefixed, fixture.source).get("observations"), 1);
+        reject("QUALITY-XML", () -> fixture.report("pmd", "<file name=\"" + fixture.main() + "\"><violation xmlns=\"urn:other\" rule=\"Example\">Must be rejected</violation></file>"));
         Assert.assertEquals(fixture.report("pmd", "").get("observations"), 0);
     }
 
     @Test
     public void emptyWrongOrMalformedNativeReportsHaveOwnedHints() throws Exception {
+        String external = fixture.write("external.txt", "PRIVATE COMPONENT INPUT").toUri().toString();
         for (String invalid : List.of("", "<pmd/>", "<other version=\"7.17.0\"/>", "<pmd>",
-                "<!DOCTYPE pmd [<!ENTITY x SYSTEM 'file:///unreadable'>]><pmd>&x;</pmd>")) {
+                "<!DOCTYPE pmd [<!ENTITY x SYSTEM '" + external + "'>]><pmd>&x;</pmd>")) {
             fixture.write("native.xml", invalid);
             reject("QUALITY", () -> QualityAuditReports.analyzer("pmd", "atf-core", fixture.base.resolve("native.xml"), fixture.source));
         }
@@ -71,6 +77,7 @@ public class QualityAuditGovernanceTest {
         reject("QUALITY-COVERAGE", () -> fixture.report("checkstyle", "<file name=\"" + fixture.main() + "\"/>"));
         reject("QUALITY-COVERAGE", () -> fixture.report("cpd", ""));
         Assert.assertEquals(fixture.report("checkstyle", fixture.files("name")).get("observations"), 0);
+        reject("QUALITY-COVERAGE", () -> fixture.report("checkstyle", fixture.files("name") + fixture.files("name")));
         Assert.assertEquals(fixture.report("cpd", fixture.files("path")).get("observations"), 0);
         reject("QUALITY-SOURCE-LOCATION", () -> fixture.source.source("atf-core", "../outside.java", ""));
     }
@@ -146,7 +153,7 @@ public class QualityAuditGovernanceTest {
     public void commandContractKeepsSelectionAndUtf8ArgumentsExplicit() throws Exception {
         Assert.assertEquals(QualityAudit.goals("governance").get(0), "-Dtest=" + String.join(",", QualityAuditReports.GOVERNANCE_CLASSES));
         Assert.assertTrue(QualityAudit.goals("pmd").containsAll(List.of("pmd:pmd", "pmd:cpd", "-DskipTests")));
-        Assert.assertTrue(QualityAudit.argument("C:/path with spaces/" + (char) 0x03a9).endsWith((char) 0x03a9 + "\""));
+        Assert.assertTrue(QualityAudit.argument(fixture.base.resolve("path with spaces " + (char) 0x03a9).toString()).endsWith((char) 0x03a9 + "\""));
         reject("QUALITY-ARGUMENT", () -> QualityAudit.argument("line\nbreak"));
         reject("QUALITY-ARGUMENT", () -> QualityAudit.options(new String[]{"--output", "one", "--output", "two"}));
         reject("QUALITY-ARGUMENT", () -> QualityAudit.options(new String[]{"--extra", "-Dskip"}));
@@ -357,6 +364,9 @@ public class QualityAuditGovernanceTest {
                     && base.getFileName().toString().startsWith("quality-audit-component-"), "QUALITY-CLEANUP", "Remove only the allocated component fixture.");
             try (Stream<Path> files = Files.walk(base)) {
                 for (Path file : files.sorted(Comparator.reverseOrder()).collect(Collectors.toList())) {
+                    if (System.getProperty("os.name").startsWith("Windows") && Files.isRegularFile(file)) {
+                        Files.setAttribute(file, "dos:readonly", false, java.nio.file.LinkOption.NOFOLLOW_LINKS);
+                    }
                     Files.delete(file);
                 }
             }

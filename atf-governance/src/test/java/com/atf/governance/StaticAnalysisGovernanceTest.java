@@ -27,6 +27,9 @@ public class StaticAnalysisGovernanceTest {
                     original.replace("<groupId>com.github.spotbugs</groupId>", "<groupId>unexpected.owner</groupId>"),
                     original.replace("<effort>Max</effort>", "<effort>Max</effort><onlyAnalyze>one.Type</onlyAnalyze>"),
                     original.replace("<skipEmptyReport>false</skipEmptyReport>", "<skipEmptyReport>true</skipEmptyReport>"),
+                    original.replace("<renderSuppressedViolations>true</renderSuppressedViolations>", "<renderSuppressedViolations>false</renderSuppressedViolations>"),
+                    original.replace("<id>quality-audit</id>", "<id>quality-audit</id><activation><activeByDefault>true</activeByDefault></activation>"),
+                    original.replace("</profiles>", "<profile><id>quality-audit</id></profile></profiles>"),
                     original.replace("${maven.multiModuleProjectDirectory}/config/quality/pmd.xml", "another-ruleset.xml"))) {
                 fixture.write("pom.xml", broken);
                 java.util.List<String> findings = StaticAnalysisRules.validate(fixture.root);

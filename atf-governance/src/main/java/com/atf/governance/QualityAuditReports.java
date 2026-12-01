@@ -42,11 +42,28 @@ final class QualityAuditReports {
         return root;
     }
 
-    static List<Element> nodes(Element root, String name) {
+    static List<Element> nodes(Element root, String name) throws Exception {
         NodeList nodes = root.getElementsByTagNameNS("*", name);
         List<Element> result = new ArrayList<>();
         for (int index = 0; index < nodes.getLength(); index++) {
-            result.add((Element) nodes.item(index));
+            Element child = (Element) nodes.item(index);
+            QualityAuditInputs.require(java.util.Objects.equals(root.getNamespaceURI(), child.getNamespaceURI()),
+                    "QUALITY-XML", "Keep native observation elements in their report namespace.");
+            result.add(child);
+        }
+        return result;
+    }
+
+    private static List<Element> children(Element root, String name) throws Exception {
+        List<Element> result = new ArrayList<>();
+        NodeList nodes = root.getChildNodes();
+        for (int index = 0; index < nodes.getLength(); index++) {
+            if (nodes.item(index) instanceof Element && name.equals(nodes.item(index).getLocalName())) {
+                Element child = (Element) nodes.item(index);
+                QualityAuditInputs.require(java.util.Objects.equals(root.getNamespaceURI(), child.getNamespaceURI()),
+                        "QUALITY-XML", "Keep native observation elements in their report namespace.");
+                result.add(child);
+            }
         }
         return result;
     }
@@ -93,13 +110,14 @@ final class QualityAuditReports {
                     "QUALITY-XML", "Reconcile SpotBugs summary and individual observations.");
         } else if ("cpd".equals(tool)) {
             Set<String> scanned = new LinkedHashSet<>();
-            for (Element file : GovernanceFiles.children(root, "file")) {
-                scanned.add(source.source(module, file.getAttribute("path"), ""));
+            for (Element file : children(root, "file")) {
+                QualityAuditInputs.require(scanned.add(source.source(module, file.getAttribute("path"), "")),
+                        "QUALITY-COVERAGE", "Preserve one native inventory entry per input file.");
             }
             QualityAuditInputs.require(scanned.equals(javaSources(source, module)), "QUALITY-COVERAGE", "Reconcile CPD's input-file inventory with frozen main/test Java inputs.");
             for (Element duplicate : nodes(root, "duplication")) {
                 List<Map<String, Object>> occurrences = new ArrayList<>();
-                for (Element file : GovernanceFiles.children(duplicate, "file")) {
+                for (Element file : children(duplicate, "file")) {
                     String relative = source.source(module, file.getAttribute("path"), "");
                     occurrences.add(QualityAuditInputs.row("path", relative, "line", integer(file, "line"), "sourceSha256", source.files.get(relative)));
                 }
@@ -111,8 +129,8 @@ final class QualityAuditReports {
             Set<String> scanned = new LinkedHashSet<>();
             for (Element file : nodes(root, "file")) {
                 String relative = source.source(module, file.getAttribute("name"), "");
-                scanned.add(relative);
-                for (Element finding : GovernanceFiles.children(file, "checkstyle".equals(tool) ? "error" : "violation")) {
+                QualityAuditInputs.require(scanned.add(relative), "QUALITY-COVERAGE", "Preserve one native inventory entry per input file.");
+                for (Element finding : children(file, "checkstyle".equals(tool) ? "error" : "violation")) {
                     add(findings, source, module, finding.getAttribute("checkstyle".equals(tool) ? "source" : "rule"),
                             file.getAttribute("name"), "", finding.getAttribute("checkstyle".equals(tool) ? "line" : "beginline"),
                             "checkstyle".equals(tool) ? finding.getAttribute("message") : finding.getTextContent().strip());
@@ -124,7 +142,8 @@ final class QualityAuditReports {
                 QualityAuditInputs.require(!root.getAttribute("timestamp").isBlank(), "QUALITY-XML", "Retain the PMD native execution timestamp; an empty root alone cannot qualify a producer.");
             }
         }
-        return QualityAuditInputs.row("tool", tool, "module", module, "engineVersion", version, "observations", findings.size(), "findings", findings);
+        return QualityAuditInputs.row("tool", tool, "module", module, "engineVersion", version, "observations", findings.size(), "findings", findings,
+                "suppressedObservations", "pmd".equals(tool) ? nodes(root, "suppressedviolation").size() : 0);
     }
 
     private static Set<String> javaSources(QualityAuditInputs source, String module) {
