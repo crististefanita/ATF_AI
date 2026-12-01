@@ -505,3 +505,22 @@ preserving every rule and repair hint.
 - Recheck with the same profile; the raw PMD count is not an acceptance criterion.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/static-analysis-20261201` (triage and frozen sources).
+
+<a id="m-013"></a>
+## M-013: maintained audit execution and native evidence contracts
+
+Status: IN PROGRESS. Owner: quality audit and governance.
+Priority 87 (impact 88 / exposure 86 / urgency 85).
+Baseline quality 82 (correctness 90 / verification 80 / clarity 74).
+
+The first tool comparison is reproducible through review-local scripts. Move the
+stable execution and evidence requirements into the owning governance module.
+Keep generic detectors in their tools and promote only justified ATF invariants.
+
+- Run sequential native producers from frozen source with owned repair hints.
+- Reject stale XML, wrong native scope, processing errors, skipped tests and drift.
+- Check the actual runner classes, source and resolved tool identities.
+- Preserve original failures and distinguish component fixtures from real tool runs.
+- Review EN/RO, rerun relevant native tests and synchronize main/main_RO.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/quality-audit-process-20261201`.

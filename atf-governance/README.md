@@ -53,13 +53,22 @@ inspection does not establish remote application behavior.
 </details>
 
 
+<a id="auditable-quality-maintenance"></a>
+## Auditable quality maintenance
+
+The JDK-only [QualityAudit entry point](src/main/java/com/atf/governance/QualityAudit.java)
+coordinates native governance and static analyzers from a frozen checkout.
+It preserves original reports, rejects incomplete inputs and checks main/test scope.
+The [audit guide](../docs/Static_Analysis.md#maintained-audit-command) owns collapsed
+commands, outcome meanings, locking limits and the evidence layout.
+
 ## Ownership
 
 | Source root | Responsibility |
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 600 maintained methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 617 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation

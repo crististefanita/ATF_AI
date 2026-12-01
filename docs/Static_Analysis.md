@@ -86,6 +86,83 @@ Store selected evidence in the caller's external review archive, following the
 [report guide](../artifacts/reports/README.md). Generated module output stays in
 target. The portable configuration uses project-relative locations.
 
+<a id="maintained-audit-command"></a>
+## Maintained audit command
+
+Use the JDK-only [QualityAudit entry point](../atf-governance/src/main/java/com/atf/governance/QualityAudit.java)
+from a clean isolated checkout. The command runs pinned governance methods,
+then SpotBugs, PMD/CPD and Checkstyle sequentially. Ordinary verify retains the
+governance suite; selecting quality-audit alone does not execute the analyzers.
+
+| Responsibility | Maintained owner | Decision |
+|---|---|---|
+| Generic code patterns | Analyzer configurations | Use the existing tool rule |
+| Confirmed defect | Existing component contract | Repair and retain an independent oracle |
+| ATF-specific requirement | Governance with invalid/repaired inputs | Protect the stable invariant |
+| Accepted work | Feedback item with an owner | Close against observed evidence |
+
+The runner freezes tracked source and checks Git identity and file hashes after
+each producer. It preserves earlier native XML under preexisting before starting
+that producer; a successful process cannot reuse an old report. It also checks
+that the bootstrap classes still match the compiled checkout after each phase.
+
+| Native outcome | Audit status | Exit |
+|---|---|---:|
+| Complete producers and passing selected tests; findings may remain | COMPLETE | 0 |
+| Actual selected test failure or skip | GOVERNANCE_FAILED | 1 |
+| Missing/malformed report, processing error, source or runner drift | INCOMPLETE | 2 |
+
+RUNNING records describe unfinished work and provide no completed qualification.
+Checkstyle and CPD input-file inventories must match frozen main/test sources;
+SpotBugs must include both compiled outputs. PMD does not enumerate clean files,
+so its scope relies on the validated configuration and completed producer.
+
+<details>
+<summary>Build and run the maintained audit</summary>
+
+Requirements: the maintained JDK/Maven environment, Git and MAVEN_HOME, or the
+explicit --maven-home option. Choose a new output directory outside the checkout.
+The optional --maven-repo selects a shared external cache; otherwise the runner
+uses the local repository under the user's home. Arbitrary Maven flags are rejected.
+
+```powershell
+mvn -B -ntp "-DskipTests" -pl atf-governance -am package
+java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
+```
+
+Run the bootstrap and entry point from the same frozen checkout. Each producer
+has a bounded timeout. A per-checkout file lock serializes cooperating audit
+runners; ordinary Maven commands must also run separately or in another checkout.
+The runner does not create an ASCII fallback after a Unicode launch failure.
+
+</details>
+
+<details>
+<summary>Evidence layout and interpretation</summary>
+
+```text
+quality-audit-001/
+  source.json             # Commit, hashes and source scope
+  source/                 # Exact tracked input bytes
+  run.json                # Phase statuses and native observations
+  toolchain.json          # Resolved analyzer/plugin JAR hashes
+  governance/native/      # Original selected Surefire XML
+  spotbugs/native/        # Original per-module XML
+  pmd/native/             # Original PMD and CPD XML
+  checkstyle/native/      # Original per-module XML
+  <phase>/maven.log       # Actual Maven/JDK and producer output
+  <phase>/invocation.json # Arguments and bootstrap identity
+  <phase>/readers/        # Available original Maven HTML/assets
+  <phase>/preexisting/    # Earlier outputs; never current proof
+```
+
+The source archive and copied native reports preserve their exact bytes. Static
+observations remain distinct from executed testcases. Toolchain hashes cover
+reviewed analyzer/plugin artifacts, not every transitive dependency. Native HTML
+readers retain their own styling; they are separate from Extent test reports.
+
+</details>
+
 <a id="run-analysis"></a>
 <details>
 <summary>Run each tool from an isolated reactor root</summary>

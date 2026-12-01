@@ -17,6 +17,7 @@ Verified reviews: [orientation and technologies](Documentation_And_Translation_R
 |---|---|---|---:|---:|---|---|
 
 | M-012 | Focused documentation governance responsibilities | Documentation governance | 68 | 82 | TODO | [Criteria](Module_Architecture.md#m-012) |
+| M-013 | Maintained audit execution and evidence contracts | Quality audit / governance | 87 | 82 | IN PROGRESS | [Criteria](Module_Architecture.md#m-013) |
 
 
 The register is reserved for framework governance, stability and documentation.

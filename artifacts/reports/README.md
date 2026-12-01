@@ -63,6 +63,8 @@ own this behavior. Relative paths resolve in the producing process.
 <a id="reading-evidence"></a>
 ## How to read the evidence
 
+The maintained QualityAudit command also retains source.json, run.json, toolchain.json and per-phase original reports; COMPLETE permits advisory findings and does not mean zero warnings.
+
 Static code-quality reports preserve analyzer observations and reviewed decisions.
 Their source/configuration identities and processing diagnostics follow the
 [static analysis guide](../../docs/Static_Analysis.md); test execution outcomes

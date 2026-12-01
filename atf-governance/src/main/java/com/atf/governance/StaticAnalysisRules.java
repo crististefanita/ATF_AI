@@ -15,12 +15,13 @@ final class StaticAnalysisRules {
     static List<String> validate(Path root) throws Exception {
         List<String> findings = new ArrayList<>();
         Element pom = GovernanceFiles.pom(root.resolve("pom.xml"));
-        Element profile = GovernanceFiles.children(GovernanceFiles.child(pom, "profiles"), "profile").stream()
-                .filter(item -> "quality-audit".equals(GovernanceFiles.text(item, "id", ""))).findFirst().orElse(null);
-        if (profile == null) {
-            findings.add(problem("QUALITY-PROFILE", "restore the explicit quality-audit profile"));
+        List<Element> profiles = GovernanceFiles.children(GovernanceFiles.child(pom, "profiles"), "profile").stream()
+                .filter(item -> "quality-audit".equals(GovernanceFiles.text(item, "id", ""))).collect(java.util.stream.Collectors.toList());
+        if (profiles.size() != 1) {
+            findings.add(problem("QUALITY-PROFILE", "restore exactly one explicit quality-audit profile"));
             return findings;
         }
+        Element profile = profiles.get(0);
         if (GovernanceFiles.child(profile, "activation") != null) {
             findings.add(problem("QUALITY-ACTIVATION", "keep discovery explicitly selected"));
         }
@@ -44,8 +45,8 @@ final class StaticAnalysisRules {
     static void validatePlugins(Element profile, List<String> findings) {
         List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
         Map<String, Map<String, String>> expected = Map.of(
-                "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true"),
-                "maven-pmd-plugin", Map.of("includeTests", "true", "skip", "false", "skipPmdError", "false", "minimumTokens", "100", "ignoreIdentifiers", "false", "ignoreLiterals", "false"),
+                "spotbugs-maven-plugin", Map.of("includeTests", "true", "failOnError", "true", "skip", "false", "threshold", "Low", "effort", "Max", "xmlOutput", "true", "htmlOutput", "true", "sarifOutput", "true", "skipEmptyReport", "false"),
+                "maven-pmd-plugin", Map.of("includeTests", "true", "skip", "false", "skipPmdError", "false", "minimumTokens", "100", "ignoreIdentifiers", "false", "ignoreLiterals", "false", "skipEmptyReport", "false"),
                 "maven-checkstyle-plugin", Map.of("includeTestSourceDirectory", "true", "skip", "false", "failsOnError", "false"));
         for (Map.Entry<String, Map<String, String>> tool : expected.entrySet()) {
             List<Element> selected = plugins.stream().filter(item -> tool.getKey().equals(GovernanceFiles.text(item, "artifactId", ""))).collect(java.util.stream.Collectors.toList());
@@ -54,6 +55,10 @@ final class StaticAnalysisRules {
                 continue;
             }
             Element plugin = selected.get(0), config = GovernanceFiles.child(plugin, "configuration");
+            String group = "spotbugs-maven-plugin".equals(tool.getKey()) ? "com.github.spotbugs" : "org.apache.maven.plugins";
+            if (!group.equals(GovernanceFiles.text(plugin, "groupId", ""))) {
+                findings.add(problem("QUALITY-TOOL", "restore the reviewed Maven plugin owner for " + tool.getKey()));
+            }
             if (!GovernanceFiles.text(plugin, "version", "").matches("[0-9]+(?:\\.[0-9]+)+")) {
                 findings.add(problem("QUALITY-VERSION", "pin a released numeric version for " + tool.getKey()));
             }
@@ -65,9 +70,24 @@ final class StaticAnalysisRules {
                     findings.add(problem("QUALITY-SCOPE", tool.getKey() + " requires " + option.getKey() + '=' + option.getValue()));
                 }
             }
-            for (String bypass : Set.of("excludes", "excludeRoots", "excludeFilterFile", "excludeBugsFile", "excludeFromFailureFile", "suppressionsLocation")) {
+            for (String bypass : Set.of("excludes", "excludeRoots", "excludeFilterFile", "excludeBugsFile", "excludeFromFailureFile", "suppressionsLocation", "onlyAnalyze", "visitors", "omitVisitors", "includes")) {
                 if (GovernanceFiles.child(config, bypass) != null) {
                     findings.add(problem("QUALITY-EXCLUSION", "review each exclusion explicitly; remove blanket " + bypass));
+                }
+            }
+            if ("maven-pmd-plugin".equals(tool.getKey())) {
+                List<Element> locations = GovernanceFiles.children(GovernanceFiles.child(config, "rulesets"), "ruleset");
+                if (locations.size() != 1 || !"${maven.multiModuleProjectDirectory}/config/quality/pmd.xml".equals(locations.get(0).getTextContent().strip())) {
+                    findings.add(problem("QUALITY-RULESET", "use the maintained project-relative PMD ruleset"));
+                }
+            }
+            if ("maven-checkstyle-plugin".equals(tool.getKey())) {
+                List<Element> engines = GovernanceFiles.children(GovernanceFiles.child(plugin, "dependencies"), "dependency");
+                if (engines.size() != 1 || !"com.puppycrawl.tools".equals(GovernanceFiles.text(engines.get(0), "groupId", ""))
+                        || !"checkstyle".equals(GovernanceFiles.text(engines.get(0), "artifactId", ""))
+                        || !GovernanceFiles.text(engines.get(0), "version", "").matches("[0-9]+(?:\\.[0-9]+)+")
+                        || !"${maven.multiModuleProjectDirectory}/config/quality/checkstyle.xml".equals(GovernanceFiles.text(config, "configLocation", ""))) {
+                    findings.add(problem("QUALITY-ENGINE", "pin the Checkstyle engine and its project-relative configuration"));
                 }
             }
         }
