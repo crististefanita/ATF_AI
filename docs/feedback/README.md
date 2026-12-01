@@ -7,7 +7,7 @@ the caller-selected local archive following the [report guide](../../artifacts/r
 
 ## Active TODOs
 
-M-012 tracks focused documentation governance responsibilities.
+M-013 tracks maintained audit execution; M-012 tracks focused documentation governance responsibilities.
 
 Latest closure: [static analysis and source-grounded triage](Module_Architecture.md#m-011).
 

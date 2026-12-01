@@ -28,7 +28,7 @@ public final class QualityAudit {
         int exit = 2;
         try {
             if (args.length == 1 && "--help".equals(args[0])) {
-                System.out.println("QualityAudit --output <new-external-directory> [--root <reactor>] [--maven-home <installation>] [--maven-repo <cache>]");
+                System.out.println("QualityAudit --output <new-external-directory> [--root <reactor>] [--maven-home <installation>] [--maven-repo <cache>], or --config <UTF-8-properties-file>");
                 return;
             }
             exit = run(options(args), QualityAudit::maven);
@@ -40,6 +40,18 @@ public final class QualityAudit {
     }
 
     static Map<String, String> options(String[] args) throws Exception {
+        if (args.length == 2 && "--config".equals(args[0])) {
+            java.util.Properties values = new UniqueProperties();
+            try (java.io.Reader reader = Files.newBufferedReader(Path.of(args[1]), StandardCharsets.UTF_8)) {
+                values.load(reader);
+            }
+            List<String> expanded = new ArrayList<>();
+            for (String key : values.stringPropertyNames().stream().sorted().collect(Collectors.toList())) {
+                expanded.add("--" + key);
+                expanded.add(values.getProperty(key));
+            }
+            args = expanded.toArray(new String[0]);
+        }
         Map<String, String> options = new LinkedHashMap<>();
         Set<String> allowed = Set.of("--root", "--output", "--maven-home", "--maven-repo");
         QualityAuditInputs.require(args.length % 2 == 0, "QUALITY-ARGUMENT", "Use named option/value pairs; see --help.");
@@ -50,6 +62,18 @@ public final class QualityAudit {
         }
         QualityAuditInputs.require(options.containsKey("--output"), "QUALITY-OUTPUT", "Supply a unique external --output directory.");
         return options;
+    }
+
+    private static final class UniqueProperties extends java.util.Properties {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public synchronized Object put(Object key, Object value) {
+            if (containsKey(key)) {
+                throw new IllegalArgumentException("QUALITY-ARGUMENT: Repair hint: Keep each UTF-8 configuration key unique. Owner: docs/Static_Analysis.md.");
+            }
+            return super.put(key, value);
+        }
     }
 
     @FunctionalInterface
@@ -229,7 +253,7 @@ public final class QualityAudit {
         Path loaded = Path.of(QualityAudit.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
         QualityAuditInputs.require(classes.equals(loaded), "QUALITY-RUNNER", "Launch the runner from this checkout's freshly built atf-governance/target/classes.");
         Map<String, String> result = new LinkedHashMap<>();
-        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAuditInputs", "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules")) {
+        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs", "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules")) {
             String relative = "com/atf/governance/" + name + ".class";
             result.put(relative, QualityAuditInputs.sha(Files.readAllBytes(classes.resolve(relative))));
         }

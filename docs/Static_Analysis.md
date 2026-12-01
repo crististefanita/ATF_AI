@@ -130,6 +130,22 @@ mvn -B -ntp "-DskipTests" -pl atf-governance -am package
 java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
 ```
 
+For Unicode option values on Windows, use an ASCII-named configuration file
+with UTF-8 contents. Use forward slashes in paths or Properties escaping.
+Only root, output, maven-home and maven-repo are accepted; duplicate keys fail.
+
+```properties
+output=../quality-audit-001
+```
+
+```powershell
+java -cp atf-governance/target/classes com.atf.governance.QualityAudit --config ../quality-audit.properties
+```
+
+The Maven bootstrap reads path data explicitly as UTF-8. Its native JVM arguments
+use ASCII relative names; invocation.json binds the properties and class hashes.
+This improves transport without certifying every downstream tool's Unicode paths.
+
 Run the bootstrap and entry point from the same frozen checkout. Each producer
 has a bounded timeout. A per-checkout file lock serializes cooperating audit
 runners; ordinary Maven commands must also run separately or in another checkout.
