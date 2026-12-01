@@ -267,6 +267,8 @@ final class MarkdownDocumentationRules {
                 {"Selenium WebDriver", "atf-selenium/README.md", "", ""},
                 {"ExtentReports", "atf-reporting/README.md", "", "optional"},
                 {"Mockito", "docs/Module_Test_Ownership.md", "", "test"},
+                {"ArchUnit", "atf-governance/README.md", "", "test"},
+                {"SpotBugs + PMD/CPD + Checkstyle", "docs/Static_Analysis.md", "", "discovery"},
                 {"Gson", "atf-api/README.md", "atf-selenium/README.md", ""},
                 {"SnakeYAML Engine", "atf-core/src/main/java/com/support/README.md", "", ""},
                 {"Lombok", "pom.xml", "", "provided"},
@@ -308,6 +310,9 @@ final class MarkdownDocumentationRules {
             } else if (technology[3].equals("maintenance")) {
                 if (!row.get(2).matches(".* · (?:maintenance|mentenanță)"))
                     findings.add(location + "Node.js must retain its standalone maintenance scope");
+            } else if (technology[3].equals("discovery")) {
+                if (!row.get(2).matches(".* · (?:build|compilare)"))
+                    findings.add(location + "static analysis must retain its explicit build-tool discovery scope");
             } else if (!technology[3].isEmpty() && !row.get(2).endsWith('`' + technology[3] + '`')) {
                 findings.add(location + technology[0] + " must retain scope " + technology[3]);
             }
@@ -325,6 +330,7 @@ final class MarkdownDocumentationRules {
                 {"atf-core", "org.slf4j", "slf4j-api", "compile"},
                 {"atf-core", "org.slf4j", "slf4j-simple", "runtime"},
                 {"atf-core", "org.mockito", "mockito-core", "test"},
+                {"atf-governance", "com.tngtech.archunit", "archunit", "test"},
                 {"atf-core", "org.projectlombok", "lombok", "provided"}
         };
         java.util.Map<String, String> active = new java.util.LinkedHashMap<>();
@@ -347,6 +353,11 @@ final class MarkdownDocumentationRules {
             if (!declaration[3].equals(active.get(key))) findings.add(location + "expected active " + key + " with scope " + declaration[3]
                     + "; observed " + active.getOrDefault(key, "absent; managed or inactive declarations do not qualify"));
         }
+        org.w3c.dom.Element qualityProfile = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.pom(root.resolve("pom.xml")), "profiles"), "profile")
+                .stream().filter(profile -> "quality-audit".equals(GovernanceFiles.text(profile, "id", ""))).findFirst().orElse(null);
+        List<String> toolFindings = new ArrayList<>();
+        StaticAnalysisRules.validatePlugins(qualityProfile, toolFindings);
+        for (String finding : toolFindings) findings.add(location + "optional analyzer declaration: " + finding);
         return findings;
     }
 
@@ -362,6 +373,7 @@ final class MarkdownDocumentationRules {
                 Map.entry("org.slf4j:slf4j-simple", "SLF4J Simple"),
                 Map.entry("org.apache.commons:commons-lang3", "Apache Commons Lang"),
                 Map.entry("org.mockito:mockito-core", "Mockito"), Map.entry("io.rest-assured:rest-assured", "REST Assured"),
+                Map.entry("com.tngtech.archunit:archunit", "ArchUnit"),
                 Map.entry("io.rest-assured:json-schema-validator", "JSON Schema validator"),
                 Map.entry("com.google.code.gson:gson", "Gson"), Map.entry("com.microsoft.playwright:playwright", "Playwright"),
                 Map.entry("org.seleniumhq.selenium:selenium-java", "Selenium Java"),

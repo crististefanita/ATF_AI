@@ -6,6 +6,7 @@ Analiza statică oferă constatări candidate pentru corectitudine, mentenabilit
 original. Verifică efectiv codul înainte de acceptarea recomandării.
 
 <a id="audit-process"></a>
+<a id="from-observation-to-a-decision"></a>
 ## De la observație la decizie
 
 ```mermaid

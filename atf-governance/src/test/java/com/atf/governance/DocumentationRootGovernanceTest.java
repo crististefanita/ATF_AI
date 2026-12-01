@@ -211,6 +211,8 @@ public class DocumentationRootGovernanceTest {
             String block = original.substring(begin, end);
             String api = technologyRow(original, "REST Assured");
             String mocks = technologyRow(original, "Mockito");
+            String bytecode = technologyRow(original, "ArchUnit");
+            String analyzers = technologyRow(original, "SpotBugs + PMD/CPD + Checkstyle");
             String extent = technologyRow(original, "ExtentReports");
             String extentScope = extent.substring(extent.lastIndexOf(" · ") + " · ".length(), extent.lastIndexOf('|')).strip();
             Assert.assertFalse(extentScope.isBlank(), "The real optional scope must be selected before mutation.");
@@ -236,6 +238,9 @@ public class DocumentationRootGovernanceTest {
                     original.replace(block, block.replace("<details>", "<details open>")),
                     original.replace(block, block.replace("|---|---|---|", "")),
                     original.replace(api, ""), original.replace(maintenance, ""),
+                    original.replace(bytecode, ""), original.replace(analyzers, ""),
+                    original.replace(bytecode, bytecode.replace("`test`", "`compile`")),
+                    original.replace(analyzers, analyzers.replace(" · build", " · runtime").replace(" · compilare", " · runtime")),
                     original.replace(maintenance, maintenance.replace(" · " + maintenanceScope + " |", " · runtime |")),
                     original.replace(maintenance, maintenance.replace("atf-governance/tools/readme-rendering.mjs", "pom.xml")),
                     original.replace(block, "") + "\n" + block,
