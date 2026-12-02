@@ -4,25 +4,25 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Acest director separă dovezile rulărilor independente de rapoartele Extent selectate.
-Lansatorul menținut scrie fiecare execuție în `runs/<unique-id>/`, ignorat de Git, iar
-reports/current păstrează publicarea anterioară pentru citire. Reviziile istorice
-EN/RO și Atlasurile își păstrează responsabilitatea externă sub ATF_EVIDENCE_ROOT.
+Fiecare execuție independentă scrie dovezile în `runs/<unique-id>/`. Git urmărește
+raportul Extent local selectat în `reports/local/`. Directorul `reports/current/`
+păstrează rapoartele anterioare. Reviziile istorice EN/RO și Atlasurile rămân
+sub `ATF_EVIDENCE_ROOT`.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-Source["Sursă + profil"] -->|înregistrează| Archive["Pachetul rulării"]
-Archive -->|rezumă| Extent["README-ul rulării"]
-Extent -->|trimite la| Reader["Dovezi native"]
+Source["Sursă + profil"] -->|înregistrează| Bundle["Pachetul rulării"]
+Bundle -->|păstrează| Evidence["Dovezi native"]
+Bundle -->|publică raportul Extent selectat| Reader["Indexul raportului local"]
 ```
 
 <details>
 <summary>Legendă: păstrare și selecție</summary>
 
-- Săgețile arată înregistrarea execuției legate de sursă și punctul său de citire.
-- Fiecare rulare păstrează selecția, rezultatele independente ale controalelor și dovezile native originale.
-- Rapoartele selectate în reports/current își păstrează identitățile și verdictele anterioare.
+- Pachetul rulării leagă selecția aprobată și rezultatele native de revizia sursei.
+- Indexul local trimite la raportul Extent selectat și la înregistrarea publicării.
+- Rapoartele din `reports/current/` își păstrează identitățile și verdictele anterioare.
 
 </details>
 
@@ -32,6 +32,11 @@ Extent -->|trimite la| Reader["Dovezi native"]
 Stările rulării sunt RUNNING, apoi COMPLETE sau INCOMPLETE. Stările pașilor sunt
 PASSED, ANALYZED, PREPARED, FAILED, INCOMPLETE sau BLOCKED. Citește scopul lor:
 pregătirea nu execută teste, iar analiza terminată cere revizuirea constatărilor.
+
+Planul `all` include acoperirea, controalele Node, pregătirea și analiza calității,
+precum și Extent. Rezultatele native ale pasului de acoperire numără fiecare caz o
+singură dată. Controlul compară clasele raportate cu inventarele unitare și de
+componentă ale modulelor și înregistrează separat guvernanța Java.
 
 Directoarele dovezilor folosesc tipul pasului, cu un identificator când acel tip
 are mai mulți pași. Dovezile Maven păstrează `native/<module>/TEST-*.xml`, iar acoperirea
@@ -50,7 +55,8 @@ le păstrează identitățile și hash-urile. --plan afișează JSON doar la ie�
 |---|---|
 | Înregistrarea rulării, loguri/XML originale și rezultate măsurate | `runs/<unique-id>/` |
 | HTML Extent nativ din acea rulare | `runs/<unique-id>/extent/` |
-| Rapoarte Extent și resurse necesare | [Rapoarte](reports/README.md) și reports/current |
+| Raport Extent local urmărit, înregistrare și resurse necesare | [Ghidul publicării](reports/README.md#publish-local-extent) · `reports/local/` |
+| Rapoarte Extent anterioare și resurse necesare | [Ghidul rapoartelor](reports/README.md#current-selection-and-history) · `reports/current/` |
 | Revizii și audituri istorice EN/RO | Istoric extern, sub identitatea rulării originale |
 | Înțelegerea proiectelor | [Modulul Atlas](../atf-atlas/README.md), cu rezultate externe |
 | Contextul reviziilor finalizate | [Dovezi de revizie](../docs/quality/Review_Evidence.md) |
@@ -66,6 +72,10 @@ artifacts/
       extent/
   reports/
     README.md
+    local/
+      index.html
+      receipt.json
+      report/ATFCoreAggregateExtentReport.html
     current/
       index.html
       e2e/playwright/ExtentReport.html
@@ -73,10 +83,9 @@ artifacts/
       governance/atlas-construction/ExtentReport.html
 ```
 
-Ghidurile menținute sunt urmărite de Git, iar rulările și cititoarele selectate
-sunt rezultate locale ignorate. Fiecare rulare are README.md și run.json în
-rădăcină. Directoarele pașilor păstrează tipul, starea, logurile originale și
-XML-ul nativ.
+Git urmărește ghidurile și publicarea locală. Pachetele rulărilor și selecția
+anterioară sunt rezultate ignorate. Fiecare rulare are `README.md` și `run.json`
+în rădăcină. Directoarele pașilor păstrează tipul, starea, logurile originale și XML-ul nativ.
 
 HTML-ul Extent nativ aparține directorului extent/. Rezultatele acoperirii și
 analizoarelor își păstrează tipul și sensul. Înregistrarea reține artefactele
@@ -103,9 +112,8 @@ node --test tools/publication/extent-publication.test.mjs
 
 </details>
 
-Controlul structurii verifică separarea directoarelor și HTML-ul Extent,
-indexul și resursele locale ale cititoarelor selectate. Respinge fișierele străine,
-legăturile simbolice și datele native amestecate în cititoarele selectate.
+Controlul structurii verifică înregistrarea publicării, HTML-ul Extent, legăturile
+din index și resursele locale necesare. Datele native rămân în pachetul rulării.
 
 <details>
 <summary>Verifică identificatorii de fișier și hash-urile înregistrate ale unei rulări</summary>

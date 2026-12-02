@@ -85,10 +85,10 @@ profilul de comenzi fixe și ancore de sursă cu hash. Regăsirea planului afiș
 selecția, iar execuția gestionează izolarea și produce un pachet ignorat, identificat
 unic, cu README.md și run.json în rădăcină.
 
-- Profilurile unit și component selectează contracte focalizate existente, iar local și governance păstrează selecțiile Java și Node menținute.
-- Coverage înregistrează contoarele execuției, quality păstrează observațiile analizoarelor, iar extent reține acceptanța nativă a raportării.
+- Profilurile `unit` și `component` rulează clasele încadrate la nivelul respectiv în [clasificarea testelor locale](#local-test-classification).
+- Profilul `all` rulează testele Java implicite cu JaCoCo într-o singură execuție a reactorului. Aceeași rulare înregistrează apoi verificările Node, auditul de calitate și agregatul Extent nativ.
 - Execuția în browser este o selecție explicită pe fixture-uri locale controlate, cu browsere reale pregătite.
-- Profilul all acoperă axele locale menținute. Suitele externe/live și implementarea în mediu folosesc fluxurile explicite proprii.
+- Verificările aplicației externe și ale implementării în mediu folosesc fluxuri explicite proprii.
 - Citește starea și dovezile native ale fiecărui control. Un control eșuat, incomplet, blocat sau omis nu oferă dovadă de reușită.
 
 [Contractul artefactelor](../../artifacts/README.md#governed-test-runs) deține
@@ -107,6 +107,29 @@ independentă și [suita locală a aplicației](../../atf-tests/src/test/resourc
 - Guvernanța verifică regulile susținute pentru surse și documentație, inclusiv intrări negative și reparări reale.
 - Selecțiile dependente de browser și de aplicația reală rămân explicite; clasele de test din dependențe nu sunt selectate implicit.
 
+<a id="local-test-classification"></a>
+<a id="class-ownership-and-proof-levels"></a>
+### Responsabilitatea claselor și nivelul dovezii
+
+[Inventarul din repo](../../tools/testing/local-test-classification.json) acoperă
+toate cele 71 de clase selectate de cele șase suite implicite `framework-local.xml`.
+Inventarul consemnează modulul responsabil, numele complet al clasei și motivul
+încadrării. Generarea planului se oprește dacă inventarul diferă de suitele implicite.
+
+| Axă | Selecție revizuită | Ce urmărim |
+|---|---|---|
+| Unitară | 13 clase | Valori directe și respingeri intenționate |
+| Componentă | 58 de clase | Colaborare controlată sau un contract structural |
+| Guvernanță | Suită proprie în `atf-governance` | Reguli de arhitectură, sursă și documentație |
+
+- Revizuiește oracolul și colaboratorii pentru a stabili nivelul. Încadrează la componentă clasele care acoperă ambele niveluri.
+- Contractele structurale verifică proprietăți ale sursei sau configurației. Comportamentul aplicației cere observații proprii.
+- `coverage/cohorts.json` alocă fiecare invocare de test din Surefire unei singure axe, după modulul responsabil și clasă.
+- `FailureAttachmentRegistryTest` are în responsabilitate două fixture-uri TestNG
+  imbricate, înregistrate explicit. Evidența cohortelor păstrează numele claselor
+  native și atribuie ambele invocări clasei responsabile din axa de componentă.
+  Fiecare fixture imbricat trebuie înregistrat explicit în inventar.
+
 Începeți cu verificările responsabilului schimbat, apoi rulați selecția completă
 relevantă. Separați rezultatele focalizate de calificarea completă;
 [rețetele](Testing_Commands.md#selective-checks) și [politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc limitele operaționale.
@@ -114,10 +137,10 @@ relevantă. Separați rezultatele focalizate de calificarea completă;
 <a id="coverage-supports-review"></a>
 ## Acoperirea susține revizia
 
-[Acoperirea Java](../quality/Test_Coverage.md) arată ce linii și ramuri au fost
-executate de o cohortă explicită. Nu stabilește calitatea aserțiunilor sau nivelul
-testului. Verificați contractul, oracolul independent și colaboratorii înainte de
-a transforma un contor într-un ToDo; păstrați separat dovada fiecărei selecții.
+[Acoperirea Java](../quality/Test_Coverage.md) arată ce linii și ramuri a executat
+selecția Java. Evidența cohortelor numără invocările reale după nivelul dovezii.
+Verifică contractul, oracolul independent și colaboratorii înainte de a transforma
+un contor într-un ToDo.
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -147,6 +170,10 @@ independentă așteptat/observat; un caz negativ trece când respingerea intenț
 - Păstrați erorile originale și identitățile surselor; compilarea, o selecție goală sau SKIP nu dovedesc execuția.
 - Agregatul raportării acoperă selecția proprie de componente; celelalte module își păstrează rezultatele Surefire.
 - Raportul descrie domeniul executat; intrările controlate pentru prezentare nu dovedesc comportamentul aplicației.
+
+[Rețeta de publicare locală](Testing_Commands.md#publish-the-local-extent-reader)
+publică agregatul raportării dintr-o singură rulare `all` cu starea `COMPLETE`.
+Raportul versionat se află în `artifacts/reports/local/`.
 
 [Contractul rapoartelor](../../artifacts/reports/README.md#retained-ui-report-publication)
 deține publicarea și păstrarea. Folosiți [rețetele raportării](Testing_Commands.md#reporting-acceptance)

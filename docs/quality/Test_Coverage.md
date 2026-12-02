@@ -1,7 +1,7 @@
 <a id="java-test-coverage"></a>
 # Acoperirea codului Java prin teste
 
-Acoperirea arată ce cod compilat a executat o cohortă selectată de teste.
+Acoperirea arată ce cod compilat a executat o rulare de teste selectată.
 Folosiți-o pentru a identifica subiecți de revizie, apoi inspectați oracolul
 independent al testului și contractul sursei înainte de a accepta o lacună.
 
@@ -20,9 +20,9 @@ flowchart LR
 <details>
 <summary>Legendă: execuție măsurată și sens revizuit</summary>
 
-- Săgețile descriu un singur reper de sursă și o cohortă explicită.
-- JaCoCo înregistrează execuția; revizia aserțiunilor stabilește ce protejează efectiv testul.
-- Cohortele unitare, de componentă și mixte cer selecții revizuite pe sursă; instrumentul nu deduce aceste categorii.
+- Săgețile descriu un singur reper de sursă și o selecție Java.
+- JaCoCo înregistrează execuția. Revizuiește aserțiunile pentru a stabili ce protejează testul.
+- Inventarul revizuit și rezultatele Surefire stabilesc axele de dovadă și numărul invocărilor.
 - Feedback-ul păstrează sursa, contorul, responsabilul și dovada cerută înaintea acceptării unei lacune.
 
 </details>
@@ -50,13 +50,14 @@ Păstrați aserțiunile pentru excepții și cauza originală chiar dacă toate 
 <a id="cohorts-before-percentages"></a>
 ## Cohorte înaintea procentelor
 
-[Strategia de testare](../testing/Testing.md) alege limita comportamentului.
-XML-ul TestNG selectează metodele existente; selecția revizuită poate conține
-politici verificate unitar, colaborări de componentă sau ambele.
+[Clasificarea testelor locale](../testing/Testing.md#local-test-classification)
+stabilește modulul responsabil și nivelul dovezii pentru fiecare clasă din suitele
+locale implicite. Suita `atf-governance` are propria axă. O clasă care combină
+verificări unitare și de componentă este încadrată la componentă.
 
-- Înregistrați clasele și metodele selectate, parametrii, identitățile surselor și numărul nativ real al testelor.
-- Comparați același numitor al claselor principale și același bytecode înainte de interpretarea diferențelor între cohorte.
-- Păstrați separat datele de execuție și rapoartele native ale fiecărei cohorte înaintea înlocuirii lor prin altă rulare.
+- `coverage/cohorts.json` reconciliază invocările Surefire originale după clasa responsabilă și le împarte între `unit`, `component` și `governance`. Fiecare invocare aparține unei singure axe.
+- Diferențele dintre suite și inventar opresc generarea planului. Dovezile native lipsă sau necorelate fac rularea incompletă.
+- Procentele JaCoCo descriu selecția Java combinată. Pentru a compara acoperirea între selecții, păstrează separat fișierele native și folosește aceleași clase principale și același bytecode.
 - Raportul unui modul include clasele principale ale acelui modul; execuția între module cere date reunite din același reper.
 - Procesele JVM copil rămân implicit în afara agentului Surefire; testele lor trecute pot lăsa lacune în acoperirea părintelui.
 
@@ -67,9 +68,9 @@ O compilare reușită nu demonstrează singură că măsurarea este completă.
 <a id="reproducible-use"></a>
 ## Utilizare reproductibilă
 
-Profilul independent coverage măsoară selecția Java locală implicită completă
-prin producătorul coverage-audit existent. Invocă-l din rădăcina unui checkout
-cu sursa comisă, iar lansatorul gestionează compilarea izolată.
+Profilul independent `coverage` și etapa `coverage` din `all` folosesc același
+profil Maven. Fiecare rulează o singură dată cu JaCoCo selecția Java implicită
+completă. Invocă lansatorul dintr-un checkout cu sursa comisă pentru a compila izolat.
 
 <details>
 <summary>Planifică și rulează selecția menținută de acoperire</summary>
@@ -81,9 +82,10 @@ node tools/testing/run.mjs coverage
 
 </details>
 
-README.md și run.json ale rulării înregistrează verdictele native originale,
-intrările și hash-urile artefactelor. Rapoartele măsurărilor JaCoCo rămân sub
-`coverage/<module>/report/index.html` în `artifacts/runs/<unique-id>/`.
+Fișierele `README.md` și `run.json` ale rulării înregistrează verdictele native,
+intrările și hash-urile artefactelor. În `artifacts/runs/<unique-id>/`, găsești
+evidența cohortelor la `coverage/cohorts.json` și raportul JaCoCo la
+`coverage/<module>/report/index.html`.
 
 HTML-ul Extent nativ își păstrează tipul extent/. Validează cohorta, numitorul și
 completitudinea măsurării din controlul cu scop propriu și rezultatele native.
@@ -112,7 +114,7 @@ respinge activarea implicită, versiunile flotante, acumularea datelor vechi,
 argumentele lipsă ale agentului, formatele lipsă și filtrarea generală. Controalele
 invalide sunt reparate și reverificate; rulările native califică separat instrumentarea efectivă.
 
-Acoperirea rulează separat de comanda QualityAudit pentru analiză statică.
+Profilul `all` păstrează etapele și dovezile JaCoCo și QualityAudit separate.
 Păstrați HTML, XML/CSV și exec în pachetul înregistrat al rulării sau arhiva externă
 originală, conform [contractului artefactelor](../../artifacts/README.md#governed-test-runs).
 

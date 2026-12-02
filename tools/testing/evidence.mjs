@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
-import {copyFile, lstat, mkdir, readFile, readdir, stat} from 'node:fs/promises';
+import {copyFile, lstat, mkdir, readFile, readdir, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {summarizeCohorts} from './cohorts.mjs';
 
 const slash = value => value.split(path.sep).join('/');
 
@@ -49,20 +50,27 @@ async function nativeResults(modules, workspace, target, step) {
     const reports = (await exists(from)) ? (await readdir(from)).filter(name => /^TEST-.+\.xml$/.test(name)).sort() : [];
     if (!reports.length) continue;
     const counts = {tests: 0, failures: 0, errors: 0, skipped: 0};
-    const classes = new Set();
+    const invocations = new Map();
     for (const name of reports) {
       await mirror(path.join(from, name), path.join(to, name));
       const xml = await readFile(path.join(to, name), 'utf8');
       const suite = surefireCounts(xml);
       for (const key of Object.keys(counts)) counts[key] += suite[key];
-      for (const match of xml.matchAll(/<testcase\b[^>]*\bclassname="([^"]+)"/g)) classes.add(match[1]);
+      const cases = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, '');
+      for (const [, name] of cases.matchAll(/<testcase\b[^>]*\sclassname="([^"]+)"/g)) {
+        invocations.set(name, (invocations.get(name) ?? 0) + 1);
+      }
     }
-    results.push({module, ...counts, reportCount: reports.length, classes: [...classes].sort()});
+    const classes = [...invocations.keys()].sort();
+    const invocationsByClass = Object.fromEntries(classes.map(name => [name, invocations.get(name)]));
+    results.push({module, ...counts, reportCount: reports.length, classes, invocationsByClass});
   }
   const missing = (step.modules ?? []).filter(module => !results.some(result => result.module === module && result.tests > 0));
   const classMismatches = Object.entries(step.expectedClasses ?? {}).filter(([module, expected]) => {
     const actual = results.find(result => result.module === module)?.classes ?? [];
-    return actual.length !== expected.length || expected.some(name => !actual.includes(name));
+    const fixtures = Object.entries(step.fixtureOwners?.[module] ?? {}).filter(([, owner]) => expected.includes(owner));
+    const planned = [...expected, ...fixtures.map(([name]) => name)];
+    return actual.length !== planned.length || planned.some(name => !actual.includes(name));
   }).map(([module]) => module);
   return {results, missing, classMismatches};
 }
@@ -152,7 +160,15 @@ async function collectCoverage(modules, workspace, target) {
 
 export async function collectEvidence({step, workspace, target, qualitySource, moduleNames}) {
   const supported = step.command === 'mvn' && step.kind !== 'quality';
-  const native = supported ? await nativeResults(step.modules ?? moduleNames, workspace, target, step) : {results: [], missing: [], classMismatches: []};
+  const reportModules = step.classification ? [...new Set([...step.modules, ...Object.keys(step.classification)])] : (step.modules ?? moduleNames);
+  const native = supported ? await nativeResults(reportModules, workspace, target, step) : {results: [], missing: [], classMismatches: []};
+  if (step.classification) {
+    const cohorts = summarizeCohorts(native.results, step.classification, step.fixtureOwners);
+    native.cohorts = cohorts.totals;
+    native.cohortMismatches = cohorts.mismatches;
+    native.cohortReceipt = 'cohorts.json';
+    await writeFile(path.join(target, native.cohortReceipt), JSON.stringify(cohorts, null, 2) + '\n');
+  }
   if (step.kind === 'extent') return {...native, ...await collectExtent(workspace, target)};
   let readers = [];
   if (step.kind === 'coverage') readers = await collectCoverage(step.modules ?? moduleNames, workspace, target);
@@ -214,6 +230,7 @@ export async function verifyRunBundle(root) {
     }
     const links = [...(step.log ? [step.log] : []), ...(step.native?.readers ?? []).map(reader => directory + '/' + reader)];
     if (step.native?.extentSummary?.manifest) links.push(directory + '/' + step.native.extentSummary.manifest);
+    if (step.native?.cohortReceipt) links.push(directory + '/' + step.native.cohortReceipt);
     for (const target of links) {
       if (!expected.has(target) || !index.includes('](' + target + ')')) fail('Missing evidence link ' + target);
     }

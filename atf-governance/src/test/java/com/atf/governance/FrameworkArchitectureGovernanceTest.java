@@ -138,6 +138,7 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write("artifacts/reports/runs/run/index.html", machinePath);
             fixture.write("artifacts/atlas/runs/project/run/map.md", machinePath);
             fixture.write("artifacts/reports/current/native.xml", machinePath);
+            fixture.write("artifacts/reports/local/report/ATFCoreAggregateExtentReport.html", machinePath);
             fixture.write("artifacts/atlas/current/project/atlas.html", machinePath);
             fixture.write("artifacts/publication.json", machinePath);
             String owned = "atf-core/src/main/resources/artifacts/reports/runs/contract.json";
@@ -154,6 +155,10 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write(nestedRunGuide, "# Maintained run guidance\n");
             String ownedRunResource = "atf-core/src/main/resources/artifacts/runs/contract.json";
             fixture.write(ownedRunResource, "{}");
+            String localOwned = "atf-core/src/main/resources/artifacts/reports/local/contract.json";
+            fixture.write(localOwned, "{}");
+            String nestedLocal = "docs/artifacts/reports/local/contract.md";
+            fixture.write(nestedLocal, "# Maintained local contract\n");
             fixture.write("artifacts/reports/current/e2e/deep/report.json", "{}");
             fixture.write("target/ignored/deep/Generated.java", "class Generated {}\n");
             fixture.write(".git/ignored/deep/Generated.java", "class Generated {}\n");
@@ -161,7 +166,7 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write("atf-core/src/main/resources/target/owned/contract.json", "{}");
             List<Path> visited = new java.util.ArrayList<>();
             List<java.nio.file.Path> files = GovernanceFiles.files(fixture.root, "", visited::add);
-            for (String excluded : List.of("target/ignored", ".git/ignored", ".tmp/ignored", "artifacts/reports/current/e2e", runBundle)) {
+            for (String excluded : List.of("target/ignored", ".git/ignored", ".tmp/ignored", "artifacts/reports/current/e2e", "artifacts/reports/local/report", runBundle)) {
                 Assert.assertFalse(visited.stream().anyMatch(path -> path.startsWith(fixture.root.resolve(excluded))),
                         "Excluded generated descendants must not be traversed: " + excluded);
             }
@@ -177,11 +182,14 @@ public class FrameworkArchitectureGovernanceTest {
             Assert.assertTrue(files.contains(fixture.root.resolve(nestedRunsOwned)), "Nested maintained run documents remain governed.");
             Assert.assertTrue(files.contains(fixture.root.resolve(nestedRunGuide)), "A maintained guide outside reactor-root run evidence remains governed.");
             Assert.assertTrue(files.contains(fixture.root.resolve(ownedRunResource)), "Owned run resources remain governed.");
+            Assert.assertTrue(files.contains(fixture.root.resolve(localOwned)), "Owned local resources remain governed.");
+            Assert.assertTrue(files.contains(fixture.root.resolve(nestedLocal)), "Nested local documentation remains governed.");
             Assert.assertFalse(files.stream().anyMatch(path -> path.startsWith(fixture.root.resolve(runBundle))),
                     "Generated run guides and evidence are outside the maintained inventory.");
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/reports/runs/run/index.html")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/atlas/runs/project/run/map.md")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/reports/current/native.xml")));
+            Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/reports/local/report/ATFCoreAggregateExtentReport.html")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/atlas/current/project/atlas.html")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/publication.json")));
             List<String> documentation = MarkdownDocumentationRules.validate(fixture.root);

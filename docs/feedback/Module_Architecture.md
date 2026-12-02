@@ -53,26 +53,11 @@ dimensiunea fișierului nu justifică mutarea complexității netestate.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-018"></a>
-<a id="m-018-classify-the-remaining-local-test-inventory"></a>
-## M-018: clasificarea inventarului local de teste rămas
-
-Status: TODO. Responsabili: proprietarii testelor și guvernanța.
-Prioritate 65 (impact 70 / expunere 65 / urgență 55).
-Calitate inițială 85 (corectitudine 95 / verificare 80 / claritate 80).
-
-Suitele Maven implicite includ mai multe limite de dovadă. Profilurile
-focalizate unitar și de componentă clasifică anumite contracte existente.
-Profilul local complet își păstrează domeniul mixt.
-
-- Revizuiește activitatea celorlalți [responsabili](../Module_Test_Ownership.md) pe baza datelor de test, a colaboratorilor și a verificărilor independente.
-- Reconciliază fiecare clasificare aprobată cu inventarul claselor și metodelor executate. Păstrează cazurile parametrizate și aserțiunile negative.
-- Închide când acoperirea și numărul testelor se pot compara pe același lot revizuit, cu numărare unică și responsabil pentru fiecare clasificare.
-
-Sursa dovezilor: [rulările guvernate](../testing/Testing.md#governed-test-runs).
-
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
+
+<a id="m-018"></a>
+<a id="m-018-classify-the-remaining-local-test-inventory"></a>
 <a id="m-017"></a>
 <a id="m-017-local-api-collection-validation-oracles"></a>
 
@@ -128,6 +113,7 @@ Sursa dovezilor: [rulările guvernate](../testing/Testing.md#governed-test-runs)
 
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
+| Nivelurile și numărarea testelor locale | [Responsabilii testelor](../Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
 | Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |

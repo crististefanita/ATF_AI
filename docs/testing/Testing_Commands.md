@@ -29,15 +29,15 @@ execuției. Planul și manifestul consemnează limita fiecărei etape.
 
 | Profil | Selecție menținută | Limita dovezii |
 |---|---|---|
-| unit | Clase Core existente, pur locale | Contractele unitare selectate |
-| component | Contracte API/Core existente, cu mediu controlat | Colaborarea componentelor selectate |
+| unit | Toate clasele încadrate ca teste unitare | Valori locale și respingeri intenționate |
+| component | Toate clasele încadrate ca teste de componentă | Colaborare controlată și contracte structurale |
 | local | Suitele Java implicite ale reactorului și verificările Node menținute | Baza locală menținută completă |
 | governance | Selecția Java de guvernanță, cu dependențe și verificări Node | Contractele susținute de sursă, structură și instrumente |
-| coverage | Selecția Java locală implicită completă, cu coverage-audit | Contoarele execuției selectate și verdictele native |
+| coverage | Suitele Java implicite cu JaCoCo | Contoarele execuției, verdicte native și axe de dovadă |
 | quality | Compilarea inițială și producătorii QualityAudit existenți | Observațiile analizoarelor și completitudinea auditului în scopul lor |
 | extent | Agregarea existentă a raportării | Publicarea Extent nativă și testele sale proprii |
 | browser | Fixture-uri locale menținute pentru browser, selectate explicit | Browsere reale pregătite, pe pagini locale controlate |
-| all | Axele unit, component, Java local, Node, coverage, quality și Extent | Axele locale menținute complete. Browser și suitele externe/live cer selecție explicită |
+| all | Suitele Java implicite cu JaCoCo, Node, calitate și Extent | Dovezile locale menținute într-un singur pachet |
 
 <details>
 <summary>Inspectează un plan de încredere și execută un profil menținut</summary>
@@ -45,6 +45,8 @@ execuției. Planul și manifestul consemnează limita fiecărei etape.
 ```powershell
 node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
+node tools/testing/run.mjs unit
+node tools/testing/run.mjs component
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
@@ -52,9 +54,18 @@ node tools/testing/run.mjs browser
 
 </details>
 
+Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
+la nivelul respectiv din [inventarul revizuit](Testing.md#local-test-classification).
+Testele pe pagini locale în browser și scenariile aplicației au puncte de intrare separate.
+
+Planul `all` rulează `coverage`, `node`, `quality-bootstrap`, `quality` și
+`extent`, în această ordine. Etapa `coverage` execută o singură dată reactorul
+Java implicit cu JaCoCo și înregistrează `coverage/cohorts.json`. Etapa `extent`
+execută agregatul raportării în domeniul propriu.
+
 Planul afișează JSON doar la ieșirea standard. Fiecare execuție creează `artifacts/runs/<unique-id>/`, ignorat de Git,
-cu README.md și run.json în rădăcină. Rezumatul trimite la dovezile pașilor după
-tip și stare, logurile/XML native originale și hash-urile artefactelor înregistrate.
+cu un singur index `README.md` și cu `run.json` în rădăcină. Indexul trimite la
+rezultatele fiecărei etape, logurile și XML-ul nativ original și hash-urile artefactelor înregistrate.
 
 Doar extent/ conține HTML Extent nativ. Rapoartele native de acoperire și analiză
 își păstrează tipurile proprii, iar reports/current păstrează cititoarele selectate anterior.
@@ -73,7 +84,8 @@ rezultatele fiecărui furnizor.
 Rulează fiecare comandă Maven manuală de mai jos din rădăcina reactorului unei copii
 temporare de validare, conform [Dezvoltare](../Development.md). Nu compila în
 checkout-ul de dezvoltare sau live. Păstrează cache-urile Maven/browser și dovezile
-fiecărei rulări în afara acestor checkout-uri sursă.
+comenzilor manuale în afara acestor checkout-uri sursă. Lansatorul independent
+înregistrează propriul pachet indexat în artifacts/runs.
 
 <a id="local-baseline"></a>
 ## Baza locală
@@ -304,6 +316,24 @@ colectează cazuri executate și publică dovezi Extent. Inspectează
 artefactele generate împreună cu rezultatul TestNG: verifică numărătorile, stările,
 temporizarea, atașamentele și căile declarate ale rezultatelor.
 
+<a id="publish-the-local-extent-reader"></a>
+### Publică raportul Extent local
+
+Folosește ID-ul unei singure rulări `all` cu starea `COMPLETE`, de la revizia
+curentă. Comanda verifică dovezile Extent înregistrate și scrie sub
+`artifacts/reports/local/` raportul, indexul și manifestul versionate. Rapoartele
+păstrate în `artifacts/reports/current/` au propriul flux de publicare.
+
+<details>
+<summary>Publică raportul validat dintr-o singură rulare locală completă</summary>
+
+```powershell
+$runId = 'replace-with-complete-all-run-id'
+node tools/publication/local-extent.mjs $runId
+```
+
+</details>
+
 <a id="application-journeys"></a>
 ## Scenarii de aplicație
 
@@ -471,6 +501,8 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 | Rapoarte Extent | atf-tests/target/reports |
 | Publicare Extent agregată | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
 | Rezumatul și înregistrarea rulării independente | `artifacts/runs/<unique-id>/README.md` și run.json |
+| Invocări Java reconciliate | `artifacts/runs/<unique-id>/coverage/cohorts.json` |
+| Raport Extent local selectat | `artifacts/reports/local/index.html` |
 
 Raportul agregat păstrează calea nativă a producătorului. Proprietățile de execuție
 pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate

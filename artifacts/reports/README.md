@@ -10,28 +10,28 @@ auditurile rămân împreună în pachetul înregistrat al rulării sau arhiva s
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-Source["Rulare originală"] -->|păstrează| Archive["Dovezi externe"]
-Archive -->|selectează| Extent["Raport Extent"]
-Extent -->|afișează| Reader["Index în proiect"]
+Source["Rulare all completă"] -->|păstrează| Evidence["Rezultate native"]
+Source -->|publică| Extent["Raport Extent selectat"]
+Extent -->|apare în| Reader["Index local"]
 ```
 
 <details>
 <summary>Legendă: raportul și dovezile originale</summary>
 
-- Săgețile arată păstrarea dovezilor înaintea selecției raportului.
-- Raportul Extent face rezultatul lizibil; XML-ul nativ păstrează verdictul execuției.
-- Un raport copiat sau o verificare de structură nu demonstrează o execuție nouă.
+- Rularea păstrează rezultatele native pentru fiecare control executat.
+- Indexul local trimite la raportul Extent al selecției dedicate de raportare.
+- Înregistrarea publicării păstrează revizia sursei și identitatea rulării originale.
 
 </details>
 
 <a id="standalone-reporting-receipt"></a>
 ## Înregistrarea independentă a raportării
 
-Profilul extent menținut execută agregarea existentă a raportării într-o copie
+Profilul `extent` execută agregarea existentă a raportării într-o copie
 izolată, fiind invocat din rădăcina unui checkout cu sursa comisă. Scrie raportul
 nativ la `artifacts/runs/<unique-id>/extent/report/ATFCoreAggregateExtentReport.html`.
-Deschide mai întâi README.md al rulării: trimite la run.json, rezultatele
-controalelor independente, XML/loguri originale și hash-urile artefactelor înregistrate.
+Profilul `all` include aceeași selecție. Deschide `README.md` al rulării pentru
+`run.json`, rezultatele controalelor, XML-ul și logurile originale și hash-urile artefactelor.
 
 <details>
 <summary>Planifică și execută selecția Extent existentă de raportare</summary>
@@ -47,20 +47,45 @@ Planul afișează doar JSON. Raportarea acoperă selecția proprie, iar acceptan
 externă/live folosește fluxul configurat explicit. Un rezultat nativ eșuat sau incomplet își
 păstrează starea.
 
-[Contractul rulării](../README.md#governed-test-runs) separă
-aceste dovezi de publicarea anterioară reports/current.
+[Contractul rulării](../README.md#governed-test-runs) definește pachetul complet de dovezi.
+
+<a id="publish-local-extent"></a>
+<a id="publish-the-local-extent-reader"></a>
+## Publicarea raportului Extent local
+
+Folosește o rulare verificată cu starea `COMPLETE` din profilul `all`, executată
+pentru revizia exactă a sursei comise. Publicatorul verifică înregistrarea rulării și copiază raportul
+Extent original și resursele necesare în `local/report/`. Git urmărește publicarea locală.
+
+<details>
+<summary>Verifică rularea și publică selecția de raportare</summary>
+
+Înlocuiește `recorded-run-id` cu numele directorului rulării din `artifacts/runs/`.
+
+```powershell
+node tools/testing/run.mjs --verify 'recorded-run-id'
+node tools/publication/local-extent.mjs 'recorded-run-id'
+node tools/collect-artifacts.mjs --check-layout artifacts
+```
+
+</details>
+
+- Deschide `local/index.html` pentru raport și `local/receipt.json` pentru proveniența lui.
+- HTML-ul Extent acoperă selecția dedicată de raportare executată în pasul Extent.
+- Pachetul complet păstrează dovezile native unitare, de componentă, de guvernanță, de acoperire și de calitate.
 
 <a id="where-to-read-extent-reports"></a>
 ## Unde citim rapoartele Extent
 
-| Selecție | Cititor relativ la acest ghid | Domeniu |
+| Selecție | Cale relativă la acest ghid | Domeniu |
 |---|---|---|
+| Raportare locală | `local/index.html` | Selecția dedicată de raportare Extent dintr-o rulare `all` verificată |
 | UI Playwright | current/e2e/playwright/ExtentReport.html | Scenariile existente executate prin Playwright |
 | UI Selenium | current/e2e/selenium/ExtentReport.html | Selecția executată prin Selenium |
 | Guvernanță păstrată | current/governance/atlas-construction/ExtentReport.html | Dovezi istorice de construcție și componentă |
 
-Deschideți current/index.html doar într-o publicare populată. Indexul descrie
-selecția și limitele originale; un raport istoric nu devine dovadă pentru HEAD-ul curent.
+Indexul `current/index.html` descrie revizia sursei, selecția și limitele dovezii
+pentru rapoartele anterioare păstrate în acea locație.
 
 <a id="how-to-read-the-evidence"></a>
 ## Cum citim dovezile
@@ -106,6 +131,8 @@ node tools/collect-artifacts.mjs --source "$sourceRoot" --output "$evidenceRoot"
 <a id="current-selection-and-history"></a>
 ## Selecție curentă și istoric
 
+Această procedură se aplică rapoartelor anterioare din `current/` și dovezilor lor externe originale.
+
 1. Verificați rezultatele native și arhivați rularea completă, inclusiv erorile.
 2. Selectați doar HTML-urile Extent originale și resursele locale necesare.
 3. Grupați cititoarele după domeniu și furnizor, cu o legătură pentru fiecare în index.
@@ -132,13 +159,15 @@ auditul JSON în structura lor originală; copierea în proiect păstrează octe
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
 node --test tools/collect-artifacts.test.mjs tools/publication/extent-publication.test.mjs tools/verify-ui-e2e-audit.test.mjs tools/publication/linguist-governance.test.mjs
+node --test tools/publication/local-extent.test.mjs
 ```
 
 </details>
 
-Controlul structurii verifică separarea directoarelor și cititoarele Extent
-selectate cu resurse valide. Subarborele cititoarelor selectate respinge
-XML/JSON/TAP, Atlasuri, arhive, fișiere străine, legături simbolice și cititoare lipsă.
+Controlul structurii verifică separarea directoarelor, înregistrarea locală și
+rapoartele Extent cu resursele lor valide. Pachetul rulării sau arhiva originală
+păstrează XML, JSON, TAP și celelalte dovezi native. Rapoartele din `current/`
+își păstrează domeniul anterior.
 
 <details>
 <summary>Verifică fișierele indexate ale unei rulări independente capturate</summary>
@@ -172,7 +201,7 @@ Fiecare cititor deține propriile resurse locale: o imagine sau un script din
 folderul altui cititor nu poate atesta această execuție. Verificarea urmărește și
 resursele script/style, fără a interpreta textul literal din corpul scriptului.
 Rapoartele [JaCoCo](../../docs/quality/Test_Coverage.md), datele exec și sursele
-măsurării rămân în istoricul extern, alături de rezultatele native.
+măsurării rămân alături de rezultatele native, în pachetul rulării sau arhiva originală.
 
 Statisticile de limbaj GitHub exclud arborele release și HTML-ul generat în
 directoarele Extent de publicare, execuție și agregare. Codul și HTML-ul scris

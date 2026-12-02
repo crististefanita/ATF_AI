@@ -100,7 +100,8 @@ export function classifyStep(step, result, native, quality, log) {
       && /^# cancelled 0$/m.test(log) && /^# todo 0$/m.test(log) ? 'PASSED' : 'INCOMPLETE';
   }
   if (native.results.some(row => row.errors + row.failures > 0)) return 'FAILED';
-  if (result.exitCode !== 0 || native.missing.length || native.classMismatches.length || !native.results.some(row => row.tests > 0)
+  if (result.exitCode !== 0 || native.missing.length || native.classMismatches.length || native.cohortMismatches?.length
+    || !native.results.some(row => row.tests > 0)
     || native.results.some(row => row.skipped > 0)) return 'INCOMPLETE';
   if (step.kind === 'extent' && native.readers.length !== 1) return 'INCOMPLETE';
   if (step.kind === 'coverage' && (native.readers.length === 0 || (step.modules && native.readers.length !== step.modules.length))) return 'INCOMPLETE';
@@ -115,10 +116,14 @@ async function ordinaryDirectory(directory) {
 const localized = {
   en: {heading: 'Test run', profile: 'Profile', revision: 'Revision', status: 'Status', axis: 'Axis', selection: 'Selection',
     observation: 'Observations', evidence: 'Evidence', log: 'Tool log', manifest: 'Run manifest', tests: 'tests',
-    failed: 'failed or errored', skipped: 'skipped', follow: 'Reader', extent: 'Extent manifest', awaiting: 'No native test counts'},
+    failed: 'failed or errored', skipped: 'skipped', follow: 'Reader', extent: 'Extent manifest', awaiting: 'No native test counts',
+    cohorts: 'Local Java proof by class owner', cohortReceipt: 'Class and invocation inventory', classes: 'Classes',
+    level: {unit: 'Unit', component: 'Component', governance: 'Governance'}},
   ro: {heading: 'Rulare de teste', profile: 'Profil', revision: 'Revizie', status: 'Stare', axis: 'Axă', selection: 'Selecție',
     observation: 'Observații', evidence: 'Dovezi', log: 'Jurnalul uneltei', manifest: 'Manifestul rulării', tests: 'teste',
-    failed: 'eșuate sau cu erori', skipped: 'omise', follow: 'Raport', extent: 'Manifest Extent', awaiting: 'Fără număr de teste din sursa nativă'},
+    failed: 'eșuate sau cu erori', skipped: 'omise', follow: 'Raport', extent: 'Manifest Extent', awaiting: 'Fără număr de teste din sursa nativă',
+    cohorts: 'Dovezile Java locale după clasele responsabile', cohortReceipt: 'Inventarul claselor și invocărilor', classes: 'Clase',
+    level: {unit: 'Unitar', component: 'Componentă', governance: 'Guvernanță'}},
 };
 
 function runReadme(run) {
@@ -129,15 +134,24 @@ function runReadme(run) {
     const observed = records.length ? sum('tests') + ' ' + t.tests + ', ' + (sum('failures') + sum('errors')) + ' ' + t.failed
       + ', ' + sum('skipped') + ' ' + t.skipped : (step.tap ?? t.awaiting);
     const links = step.log ? ['[' + t.log + '](' + step.log + ')'] : [];
-    for (const reader of step.native?.readers ?? []) links.push('[' + t.follow + '](' + step.directory + '/' + reader + ')');
+    for (const reader of step.native?.readers ?? []) {
+      const label = step.kind === 'coverage' ? reader.split('/')[0] : t.follow;
+      links.push('[' + label + '](' + step.directory + '/' + reader + ')');
+    }
     const aggregate = step.native?.extentSummary;
     if (aggregate) links.push('[' + t.extent + '](' + step.directory + '/' + aggregate.manifest + ')');
     return '| ' + step.kind + ' | ' + step.id + ' | ' + step.status + ' | ' + observed + ' | ' + links.join(' · ') + ' |';
   });
+  const classified = run.steps.find(step => step.native?.cohortReceipt);
+  const cohortSection = classified ? ['## ' + t.cohorts, '',
+    '[' + t.cohortReceipt + '](' + classified.directory + '/' + classified.native.cohortReceipt + ')', '',
+    '| ' + [t.axis, t.classes, t.tests].join(' | ') + ' |', '|---|---:|---:|',
+    ...Object.entries(classified.native.cohorts).filter(([, counts]) => counts.classes > 0)
+      .map(([level, counts]) => '| ' + [t.level[level], counts.classes, counts.tests].join(' | ') + ' |'), ''] : [];
   return ['# ' + t.heading + ' ' + run.id, '', '- ' + t.profile + ' · ' + run.profile, '- ' + t.revision + ' · ' + run.revision,
     '- ' + t.status + ' · ' + run.status, '', '[' + t.manifest + '](run.json)', '',
     '| ' + [t.axis, t.selection, t.status, t.observation, t.evidence].join(' | ') + ' |',
-    '|---|---|---|---|---|', ...rows, ''].join('\n');
+    '|---|---|---|---|---|', ...rows, '', ...cohortSection].join('\n');
 }
 
 async function writeReceipt(output, run) {
@@ -234,8 +248,8 @@ async function execute(root, plan) {
   const temporary = await mkdtemp(path.join(scratch, 'atf-test-'));
   const run = {schemaVersion: 1, id: path.basename(output), profile: plan.profile, edition, revision,
     started: new Date().toISOString(), status: 'RUNNING', node: process.version, git: git(root, '--version'),
-    steps: plan.steps.map(({id, kind, command, args, sources, modules, expectedClasses, requiresStep, timeoutMinutes}) => ({
-      id, kind, command, requestedArgs: args, sources, modules, expectedClasses, requiresStep, timeoutMinutes,
+    steps: plan.steps.map(({id, kind, command, args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes}) => ({
+      id, kind, command, requestedArgs: args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes,
       directory: kinds.filter(axis => axis === kind).length === 1 ? kind : kind + '/' + id, status: 'PENDING'}))};
   console.log('Run evidence: ' + output);
   try {

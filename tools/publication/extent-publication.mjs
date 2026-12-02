@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {validateLocalExtent} from './local-extent.mjs';
 
 /** Checks selected Extent readers. The test runner owns evidence under runs. */
 export function validateExtentPublication({artifactRoot}) {
@@ -27,9 +28,13 @@ export function validateExtentPublication({artifactRoot}) {
   owner('', ['README.md', 'reports', 'runs']); regular('README.md');
   const runs = path.join(root, 'runs');
   if (fs.existsSync(runs) && !fs.lstatSync(runs).isDirectory()) fail('runs', 'Use an ordinary directory for generated run evidence.');
-  owner('reports', ['README.md', 'current']); regular('reports/README.md');
+  owner('reports', ['README.md', 'current', 'local']); regular('reports/README.md');
+  const local = path.join(root, 'reports/local');
+  const selectedLocal = fs.existsSync(local) ? validateLocalExtent({publicationRoot:local}) : null;
   const current = path.join(root, 'reports/current');
-  if (!fs.existsSync(current)) return {status:'SOURCE_ONLY', reports:0, assets:0};
+  if (!fs.existsSync(current)) return selectedLocal
+    ? {status:'LOCAL_EXTENT', reports:1, assets:selectedLocal.assets}
+    : {status:'SOURCE_ONLY', reports:0, assets:0};
   regular('reports/current/index.html');
   const walk = relative => {
     for (const entry of entries(relative)) {
@@ -75,5 +80,5 @@ export function validateExtentPublication({artifactRoot}) {
     const href = path.relative(current, path.join(root, reader)).split(path.sep).map(encodeURIComponent).join('/');
     if (!links.has(href)) fail(reader, 'The current index must visibly link every selected reader.');
   }
-  return {status:'EXTENT_ONLY', reports:readers.length, assets:assets.length};
+  return {status:'EXTENT_ONLY', reports:readers.length + (selectedLocal ? 1 : 0), assets:assets.length + (selectedLocal?.assets ?? 0)};
 }

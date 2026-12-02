@@ -6,6 +6,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { resolvePlan, sourceDigest, testingProfiles } from './catalog.mjs';
+import { declaredLocalClasses, validateClassification } from './cohorts.mjs';
+import { collectEvidence } from './evidence.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const plans = new Map();
@@ -45,12 +47,14 @@ test('checkout line endings do not change citation identities', () => {
 test('all runs the existing safe checks and isolates the advisory tools and Extent', async () => {
   const { steps } = await planAtRoot('all');
   assert.deepEqual(steps.map(step => step.id), [
-    'unit', 'component', 'local', 'node', 'coverage', 'quality-bootstrap', 'quality', 'extent',
+    'coverage', 'node', 'quality-bootstrap', 'quality', 'extent',
   ]);
   const selected = id => steps.find(step => step.id === id);
   assert.equal(selected('quality').requiresStep, 'quality-bootstrap');
   assert.equal(selected('quality').outputArgument, '--output');
   assert.ok(selected('coverage').args.includes('-Pcoverage-audit'));
+  assert.equal(Object.values(selected('coverage').expectedClasses).flat().length, 71);
+  assert.ok(selected('coverage').sources.some(source => source.path.endsWith('/local-test-classification.json')));
   assert.ok(selected('extent').args.includes('-Paggregate'));
   assert.ok(selected('extent').sources.some(source => source.path.endsWith('/framework-aggregate.xml')));
   assert.ok(steps.every(step => !step.args.includes('-Pbrowser')));
@@ -60,10 +64,12 @@ test('all runs the existing safe checks and isolates the advisory tools and Exte
 });
 
 test('focused profiles identify the expected classes and Node uses explicit test paths', async () => {
-  for (const profile of ['unit', 'component']) {
+  for (const [profile, count] of [['unit', 13], ['component', 58]]) {
     const { steps: [step] } = await planAtRoot(profile);
-    for (const name of Object.values(step.expectedClasses).flat()) {
-      assert.ok(step.args.find(arg => arg.startsWith('-Dtest=')).includes(name.split('.').at(-1)));
+    const names = Object.values(step.expectedClasses).flat();
+    assert.equal(names.length, count);
+    assert.deepEqual(step.args.find(arg => arg.startsWith('-Dtest=')).slice(7).split(','), names);
+    for (const name of names) {
       assert.ok(step.sources.some(source => source.path.endsWith(`${name.replaceAll('.', '/')}.java`)));
     }
   }
@@ -91,4 +97,56 @@ test('invalid selectors and unresolved or live suite sources stop planning', asy
     await writeFile(target, contents);
   }));
   await assert.rejects(resolvePlan(copy, 'extent'), /Unreviewed selection in .*framework-aggregate\.xml/);
+});
+
+test('local classification rejects selection drift, duplicate owners and missing rationale', () => {
+  const name = 'com.example.ValueContractTest';
+  const module = 'atf-core';
+  const row = {className: name, level: 'unit', rationale: 'Observes the returned value of a pure operation.'};
+  const declared = declaredLocalClasses('<suite><test><classes><class name="' + name + '"/></classes></test></suite>', 'local.xml');
+  assert.deepEqual(validateClassification({[module]: [row]}, {[module]: declared}), {
+    levelsByModule: {[module]: {[name]: 'unit'}}, fixtureOwners: {[module]: {}},
+  });
+  assert.throws(() => validateClassification({[module]: [{...row, nativeFixtures: ['Nested', 'Nested']}]},
+    {[module]: declared}), /Invalid nested fixtures/);
+  assert.throws(() => validateClassification({[module]: []}, {[module]: declared}), /missing .*ValueContractTest.*Owner/);
+  assert.throws(() => validateClassification({[module]: [row, row]}, {[module]: declared}), /Duplicate class ownership/);
+  assert.throws(() => validateClassification({[module]: [{...row, rationale: ''}]}, {[module]: declared}), /missing rationale/);
+  assert.throws(() => validateClassification({[module]: [{...row, level: 'browser'}]}, {[module]: declared}), /Invalid proof level/);
+  assert.throws(() => validateClassification({[module]: [{...row, className: 'com.example.RemovedContractTest'}]}, {[module]: declared}), /extra .*RemovedContractTest/);
+  assert.throws(() => declaredLocalClasses('<suite><classes><class name="' + name + '"><methods/></class></classes></suite>', 'local.xml'), /direct class selection changed/);
+});
+
+test('native case reconciliation partitions invocations without counting logged testcase markup', async t => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'atf-cohorts-proof-'));
+  t.after(() => rm(temporary, {recursive: true, force: true}));
+  const workspace = path.join(temporary, 'workspace');
+  const target = path.join(temporary, 'evidence');
+  const module = 'atf-core';
+  const native = path.join(workspace, module, 'target/surefire-reports');
+  await mkdir(native, {recursive: true});
+  const first = 'com.example.ValueContractTest', second = 'com.example.ModuleContractTest';
+  const nested = second + '$ExpectedFailure';
+  const writeOriginal = extra => writeFile(path.join(native, 'TEST-TestSuite.xml'),
+    '<testsuite tests="4" failures="0" errors="0" skipped="0">'
+    + '<testcase name="first(1)" classname="' + first + '"/>'
+    + '<testcase name="first(2)" classname="' + first + '"/>'
+    + '<testcase name="expected fixture" classname="' + nested + '"/>'
+    + '<testcase name="second" classname="' + second + '"><system-out><![CDATA['
+    + '<testcase classname="com.example.LoggedOnly"/>]]></system-out></testcase>'
+    + extra + '</testsuite>');
+  await writeOriginal('');
+  const step = {kind: 'local', command: 'mvn', modules: [module], expectedClasses: {[module]: [first, second]},
+    classification: {[module]: {[first]: 'unit', [second]: 'component'}}, fixtureOwners: {[module]: {[nested]: second}}};
+  const report = await collectEvidence({step, workspace, target, moduleNames: []});
+  assert.deepEqual(report.cohorts, {unit: {classes: 1, tests: 2}, component: {classes: 1, tests: 2}, governance: {classes: 0, tests: 0}});
+  assert.deepEqual(report.cohortMismatches, []);
+  const receipt = JSON.parse(await readFile(path.join(target, 'cohorts.json'), 'utf8'));
+  assert.deepEqual(receipt.totals, report.cohorts);
+  assert.deepEqual(receipt.classes.find(row => row.className === nested),
+    {module, className: nested, ownerClass: second, level: 'component', tests: 1});
+  await writeOriginal('<testcase name="unexpected" classname="com.example.UnregisteredContractTest"/>');
+  const changed = await collectEvidence({step, workspace, target, moduleNames: []});
+  assert.ok(changed.cohortMismatches.includes('atf-core/com.example.UnregisteredContractTest'));
+  assert.deepEqual(changed.classMismatches, [module]);
 });

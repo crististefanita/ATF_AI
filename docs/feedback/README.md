@@ -11,7 +11,6 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 |---|---|---|---:|---:|---|---|
 | M-014 | Califică adoptarea J1 și limitele rămase de portabilitate | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 | M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
-| M-018 | Reconciliază inventarul local rămas după limita dovezii | Responsabilii testelor | 65 | 85 | TODO | [Criterii de clasificare](Module_Architecture.md#m-018) |
 
 Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
 Fiecare element deschis are un responsabil și criterii observabile de închidere.
@@ -26,6 +25,9 @@ Respingerea răspunsurilor și clasificarea rapoartelor sunt verificate în ghid
 [Validarea API](../../atf-api/README.md#collection-validation) · [Raportarea Extent](../../artifacts/reports/README.md)
 
 [Strategia de testare](../testing/Testing.md#governed-test-runs) definește execuția guvernată și păstrarea rulărilor.
+
+Responsabilitatea claselor și reconcilierea cu numărul de teste din rezultatele
+native urmează [decizia M-018](Module_Architecture.md#m-018).
 
 <a id="recording-and-closing-feedback"></a>
 ## Înregistrarea și închiderea feedback-ului

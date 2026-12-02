@@ -1,6 +1,9 @@
 # Keep release bundles and generated Extent HTML out of GitHub language statistics.
 release/** -linguist-detectable
 artifacts/reports/current/**/*.html -linguist-detectable
+artifacts/reports/local/**/*.html -linguist-detectable
+# Preserve original native publication bytes, including text assets, on Windows.
+artifacts/reports/local/** -text
 artifacts/runs/*/extent/**/*.html -linguist-detectable
 target/reports/**/*.html -linguist-detectable
 atf-*/target/reports/**/*.html -linguist-detectable
