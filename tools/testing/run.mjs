@@ -9,7 +9,8 @@ import {collectEvidence, evidenceFiles, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
 const qualityConfig = 'atf-governance/target/atf-test-quality.properties';
-const maxStepMs = 30 * 60 * 1000;
+const minuteMs = 60_000;
+const maxTimerMs = 2_147_483_647;
 const windows = process.platform === 'win32';
 const safeId = /^[a-z][a-z0-9-]+$/;
 const successful = new Set(['PASSED', 'ANALYZED', 'PREPARED']);
@@ -35,7 +36,7 @@ function executable(name, environment) {
   throw new Error('Unsupported tool in the approved catalog: ' + name);
 }
 
-function spawnTool(command, args, cwd, environment, logfile) {
+function spawnTool(command, args, cwd, environment, logfile, timeoutMinutes) {
   const tool = executable(command, environment);
   let launch = tool;
   let launchArgs = args;
@@ -66,7 +67,7 @@ function spawnTool(command, args, cwd, environment, logfile) {
           if (error.code !== 'ESRCH') child.kill('SIGKILL');
         }
       }
-    }, maxStepMs);
+    }, timeoutMinutes * minuteMs);
     child.once('error', error => {
       clearTimeout(timeout);
       reject(error);
@@ -178,7 +179,7 @@ async function runStep({root, temporary, revision, output, step, record, environ
     }
     record.args = argsFor(step, environment);
     record.executable = executable(step.command, environment);
-    record.result = await spawnTool(step.command, record.args, workspace, environment, logfile);
+    record.result = await spawnTool(step.command, record.args, workspace, environment, logfile, step.timeoutMinutes);
     record.native = await collectEvidence({step, workspace, target, qualitySource, moduleNames});
     const quality = qualitySource && record.native.readers.length ? JSON.parse(await readFile(path.join(qualitySource, 'run.json'), 'utf8')) : null;
     const log = step.command === 'node' ? await readFile(logfile, 'utf8') : '';
@@ -217,6 +218,8 @@ async function execute(root, plan) {
   const kinds = plan.steps.map(step => step.kind);
   if (!modules.length || plan.steps.some(step => !safeId.test(step.id) || !safeId.test(step.kind))
     || new Set(plan.steps.map(step => step.id)).size !== plan.steps.length) throw new Error('Invalid approved execution plan');
+  if (plan.steps.some(({timeoutMinutes}) => !Number.isSafeInteger(timeoutMinutes)
+    || timeoutMinutes < 1 || timeoutMinutes * minuteMs > maxTimerMs)) throw new Error('Invalid approved execution timeout');
 
   const artifacts = path.join(root, 'artifacts');
   const runs = path.join(artifacts, 'runs');
@@ -231,8 +234,8 @@ async function execute(root, plan) {
   const temporary = await mkdtemp(path.join(scratch, 'atf-test-'));
   const run = {schemaVersion: 1, id: path.basename(output), profile: plan.profile, edition, revision,
     started: new Date().toISOString(), status: 'RUNNING', node: process.version, git: git(root, '--version'),
-    steps: plan.steps.map(({id, kind, command, args, sources, modules, expectedClasses, requiresStep}) => ({
-      id, kind, command, requestedArgs: args, sources, modules, expectedClasses, requiresStep,
+    steps: plan.steps.map(({id, kind, command, args, sources, modules, expectedClasses, requiresStep, timeoutMinutes}) => ({
+      id, kind, command, requestedArgs: args, sources, modules, expectedClasses, requiresStep, timeoutMinutes,
       directory: kinds.filter(axis => axis === kind).length === 1 ? kind : kind + '/' + id, status: 'PENDING'}))};
   console.log('Run evidence: ' + output);
   try {

@@ -20,6 +20,7 @@ import java.util.stream.Stream;
 
 /** Explicit maintenance entry point; no application runtime dependency or E2E selection. */
 public final class QualityAudit {
+    private static final long PHASE_TIMEOUT_SECONDS = TimeUnit.MINUTES.toSeconds(30);
     private static final Map<String, String> REPORTS = Map.of("spotbugs", "spotbugsXml.xml", "pmd", "pmd.xml",
             "cpd", "cpd.xml", "checkstyle", "checkstyle-result.xml");
     private QualityAudit() { }
@@ -301,7 +302,7 @@ public final class QualityAudit {
         QualityAuditInputs.write(phase.resolve("invocation.json"), QualityAuditInputs.row("java", java.toString(), "arguments", arguments,
                 "argumentFileSha256", QualityAuditInputs.sha(Files.readAllBytes(file)), "mavenBootJarSha256", QualityAuditInputs.sha(Files.readAllBytes(boot.get(0))),
                 "bootstrapClasses", bootstrap, "propertiesSha256", QualityAuditInputs.sha(Files.readAllBytes(properties)), "vmArguments", vmArguments,
-                "workingDirectory", phase.toString(), "timeoutSeconds", 900));
+                "workingDirectory", phase.toString(), "timeoutSeconds", PHASE_TIMEOUT_SECONDS));
         ProcessBuilder builder = new ProcessBuilder(java.toString(), "@arguments.txt").directory(phase.toFile()).redirectErrorStream(true).redirectOutput(phase.resolve("maven.log").toFile());
         for (String name : List.of("JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "MAVEN_OPTS")) {
             builder.environment().remove(name);
@@ -310,7 +311,7 @@ public final class QualityAudit {
         builder.environment().put("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1");
         Process process = builder.start();
         try {
-            QualityAuditInputs.require(process.waitFor(900, TimeUnit.SECONDS), "QUALITY-TIMEOUT", "Inspect the bounded producer log and use a new evidence directory after resolving the stalled phase.");
+            QualityAuditInputs.require(process.waitFor(PHASE_TIMEOUT_SECONDS, TimeUnit.SECONDS), "QUALITY-TIMEOUT", "Inspect the bounded producer log and use a new evidence directory after resolving the stalled phase.");
             QualityAuditInputs.require(bootstrap.equals(runnerClasses(root)), "QUALITY-RUNNER-DRIFT", "Rebuild the runner from the frozen source, then restart into a new evidence directory.");
             return process.exitValue();
         } finally {

@@ -16,6 +16,8 @@ const governanceModule = 'atf-governance';
 const qualityClass = 'com.atf.governance.QualityAudit';
 const qualitySource = `${governanceModule}/src/main/java/${qualityClass.replaceAll('.', '/')}.java`;
 const catalogSource = 'tools/testing/catalog.mjs';
+const standardTimeoutMinutes = 60;
+const qualityTimeoutMinutes = 130;
 const suite = (module, selection) => `${module}/src/test/resources/suites/framework-${selection}.xml`;
 const localSuite = module => suite(module, module === governanceModule ? 'governance' : 'local');
 
@@ -55,7 +57,7 @@ const pom = module => `${module}/pom.xml`;
 const commonEvidence = stepModules => [catalogSource, 'pom.xml', testingStrategy, commandCookbook, ...stepModules.map(pom)];
 const maven = (id, kind, args, stepModules, evidence, extra = {}) => ({
   id, kind, command: 'mvn', args: ['-B', '-ntp', ...args], modules: stepModules,
-  evidence: [...commonEvidence(stepModules), ...evidence], ...extra,
+  timeoutMinutes: standardTimeoutMinutes, evidence: [...commonEvidence(stepModules), ...evidence], ...extra,
 });
 
 function focusedStep(id) {
@@ -83,7 +85,7 @@ const steps = {
   quality: {
     id: 'quality', kind: 'quality', command: 'java',
     args: ['-cp', `${governanceModule}/target/classes`, qualityClass], modules: [],
-    outputArgument: '--output', requiresStep: 'quality-bootstrap',
+    outputArgument: '--output', requiresStep: 'quality-bootstrap', timeoutMinutes: qualityTimeoutMinutes,
     evidence: [...commonEvidence([governanceModule]), qualitySource, localSuite(governanceModule),
       'docs/quality/Static_Analysis.md', 'config/quality/pmd.xml', 'config/quality/checkstyle.xml'],
   },
@@ -119,7 +121,7 @@ async function resolveNodeStep(root) {
   if (tests.length === 0) throw new Error('Node selection is empty. Restore test files under the maintained tool roots.');
   return {
     id: 'node', kind: 'governance', command: 'node', args: ['--test', '--test-reporter=tap', ...tests], modules: [],
-    evidence: [catalogSource, testingStrategy, ...tests],
+    timeoutMinutes: standardTimeoutMinutes, evidence: [catalogSource, testingStrategy, ...tests],
   };
 }
 

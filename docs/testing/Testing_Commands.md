@@ -23,6 +23,10 @@ ATF_WORK_ROOT alege un director existent pentru clonele temporare, în afara
 checkout-ului (altfel se folosește directorul temporar al sistemului de operare).
 ATF_MAVEN_REPO selectează un cache Maven furnizat de apelant.
 
+Fiecare etapă obișnuită are o limită de 60 de minute. Auditul de calitate are
+130 de minute pentru cei patru producători cu limite proprii și pregătirea
+execuției. Planul și manifestul consemnează limita fiecărei etape.
+
 | Profil | Selecție menținută | Limita dovezii |
 |---|---|---|
 | unit | Clase Core existente, pur locale | Contractele unitare selectate |

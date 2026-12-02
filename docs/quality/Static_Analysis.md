@@ -181,7 +181,7 @@ folosesc nume relative ASCII; invocation.json leagă hash-urile configurației �
 Transportul este îmbunătățit fără certificarea tuturor instrumentelor pentru căi Unicode.
 
 Rulează compilarea inițială și comanda din aceeași copie fixată. Fiecare producător
-are o limită de timp. Blocarea pe copie serializează auditurile cooperante;
+are o limită de 30 de minute, consemnată în invocare. Blocarea pe copie serializează auditurile cooperante;
 comenzile Maven obișnuite trebuie rulate separat sau în altă copie.
 Comanda nu creează automat o copie ASCII după eșecul unei lansări Unicode.
 
