@@ -67,7 +67,7 @@ Dovada originală este independentă de aceste câmpuri explicative.
 | Așteptări, consolă, întrerupere și căi | [Execuție și căi](Code_And_Documentation_Policy.md#visibility-and-execution) | Folosește responsabilii stabiliți și rădăcini furnizate de apelant |
 | Legarea suitelor și inventarul | [Calitatea testelor existente](Code_And_Documentation_Policy.md#existing-test-quality) | Restaurează regresia existentă afectată și selecția suportată |
 | Structură Markdown, rută sau diagramă | [Documentație și randare](#documentation-and-rendering) | Repară ținta reală, sintaxa sau legenda explicativă |
-| Exemple, comenzi și valori implicite | [Testare](../Testing.md) | Aliniază exemplele la API-urile publice și declarațiile reale |
+| Exemple, comenzi și valori implicite | [Testare](../testing/Testing.md) | Aliniază exemplele la API-urile publice și declarațiile reale |
 | Edițiile documentației | [Contractul edițiilor](Readme_Editions.md) | Păstrează codul, legăturile, ancorele, comenzile, topologia și identitatea sursei din afara documentației |
 | Cod inline sau date numerice traduse | [Datele protejate ale documentației](Readme_Editions.md#existing-executable-checks) | Compară codul sau rândul numeric raportat cu sursa canonică; păstrează revizia semantică |
 | Perechea arhitecturii vii | [Sursa esențială](../Living_Architecture_UI_API_doc_v1_0.md) | Sincronizează HTML/Markdown, digestul sursei și navigarea |

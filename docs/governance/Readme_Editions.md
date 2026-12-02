@@ -4,7 +4,7 @@
 <a id="ownership-and-scope"></a>
 Contractul următor este destinat mentenanților edițiilor. Cititorii proiectului
 pot începe cu [prezentarea ATF_AI](../../README.md); reviziile și dovezile
-aparțin [artefactelor](../../artifacts/reviews/README.md).
+aparțin [artefactelor](../quality/Review_Evidence.md).
 
 <details>
 <summary>Contract tehnic pentru întreținerea edițiilor</summary>

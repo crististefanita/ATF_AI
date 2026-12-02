@@ -34,7 +34,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Verifică dacă rădăcina de lucru rezolvată este în afara ambelor checkout-uri de surse
 înainte de a crea directoare. Alege un subdirector unic al validation pentru fiecare
-instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](Testing.md).
+instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](testing/Testing.md).
 Aceste variabile pregătesc shell-ul, fără să configureze framework-ul. În feedback,
 `${ATF_WORK_ROOT}/...` desemnează o cale sub această rădăcină externă rezolvată;
 este o notație portabilă de proveniență, nu o cale PowerShell literală.
@@ -69,7 +69,7 @@ flowchart LR
    proveniența, inclusiv commit-ul de bază și orice diferență neînregistrată folosită
    pentru validare.
 4. Rulează verificările native afectate, suita locală/de guvernanță și acceptanța
-   de browser/raportare potrivită. [Testare](Testing.md) definește comenzile.
+   de browser/raportare potrivită. [Ghidul comenzilor](testing/Testing_Commands.md) deține rețetele de execuție.
 5. Păstrează observațiile eșuate și inspectează artefactele. Revizuiește diferențele
    de sursă și documentație, apoi înregistrează punctul de control verificat pe main.
 6. Reconciliază și validează ediția română a documentației față de punctul main ales,
@@ -90,7 +90,7 @@ Păstrează separat rolurile rezultatelor:
 - La selecția explicită a responsabilului, publică un set minim de dovezi selectate,
   un cititor Extent auditat al UI-ului păstrat pentru fiecare motor și un HTML Atlas
   pentru fiecare proiect în arborii ignorați artifacts/reports/current și
-  artifacts/atlas/current din live. Respectă [contractul publicării artefactelor](../artifacts/README.md);
+  ${ATF_EVIDENCE_ROOT}/atlas/current din live. Respectă [contractul publicării artefactelor](../artifacts/README.md);
   aceste copii rămân date locale, separate de sincronizarea Git și execuția compilării.
 - Rulările complete, încercările eșuate, controalele temporare de randare și capturile
   Atlas anterioare rămân împreună în istoricul extern imuabil.

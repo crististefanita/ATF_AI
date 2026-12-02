@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {parseAtlasJson} from './atlas/publication/atlas-diagnostics.mjs';
 import {inspectBusinessReaderHtml} from './atlas/reader/atlas-reader.mjs';
+import {validateExtentPublication} from './publication/extent-publication.mjs';
 
 export const artifactKinds = Object.freeze(['test-results', 'extent', 'allure', 'aggregate', 'browser', 'build', 'execution', 'unclassified']);
 const compiledDirectories = new Set(['classes', 'test-classes', 'generated-sources', 'generated-test-sources', 'surefire', 'dependency', '.tmp']);
@@ -17,7 +18,7 @@ const externalOnlyDirectories = new Set(['runs', 'history', 'archive', 'target',
 const portableId = value => typeof value === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,98}[A-Za-z0-9_-])?$/.test(value)
   && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value);
 
-/** Validate the selected live publication without collecting, rewriting or deleting evidence. */
+/** Validate a captured legacy publication; project output is checked by validateExtentPublication. */
 export function validateArtifactPublication({artifactRoot}) {
   const fail = (observed, meaning) => {
     throw new Error('ARTIFACT-PUBLICATION\nObserved: ' + observed + '\nFailure meaning: ' + meaning
@@ -314,7 +315,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     if (process.argv[2] === '--check-layout') {
       if (process.argv.length !== 4) throw new Error('Use --check-layout <artifact-root> without collection options');
-      process.stdout.write(JSON.stringify(validateArtifactPublication({artifactRoot:process.argv[3]})) + '\n');
+      process.stdout.write(JSON.stringify(validateExtentPublication({artifactRoot:process.argv[3]})) + '\n');
     } else {
     const options = {evidence:[], includes:[]}, names = {'--source':'sourceRoot','--output':'outputRoot','--run-id':'runId','--revision':'revision'};
     for (let i=2;i<process.argv.length;i+=2) {

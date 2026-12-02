@@ -43,6 +43,6 @@ mvn -B -ntp -Paggregate test
 </details>
 
 Verificările redării în browser și ale capturilor folosesc profilul browser explicit,
-după pregătire. [Testare](../../../../../../../docs/Testing.md) definește pregătirea și
+după pregătire. [Testare](../../../../../../../docs/testing/Testing.md) definește pregătirea și
 acceptanța artefactelor. Inspectează rapoartele generate împreună cu rezultatele TestNG
 și păstrează fiecare rulare separat.

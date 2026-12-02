@@ -163,7 +163,7 @@ test('business audience, adjacent audit and numbering remain mandatory for every
 
 // Active authoring guides must not reintroduce the retired reader audience contract.
 test('active Atlas guides agree with the retrieved business reader generation',()=>{
-  for(const relative of ['atf-atlas/README.md','artifacts/atlas/README.md','artifacts/atlas/Project_Map_Template.md']){
+  for(const relative of ['atf-atlas/README.md','atf-atlas/intake/README.md','atf-atlas/intake/Project_Map_Template.md']){
     const text=fs.readFileSync(path.join(root,relative),'utf8');
     assert.match(text,/renderVersion 5/,'Repair '+relative+' to explain the current business reader and adjacent audit.');
     assert.doesNotMatch(text,/renderVersion [1-4]\b/,'Move old publication instructions to explicitly scoped historical contract material: '+relative);

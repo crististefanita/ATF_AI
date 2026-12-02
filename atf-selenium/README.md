@@ -170,7 +170,7 @@ Selecția implicită verifică furnizorul fără pornirea browser-ului.
 
 Clasa browser proprie păstrează verificările existente de locatori și răspunsuri
 reale pentru Selenium. Celălalt adaptor are clasa și selecția sa.
-Urmează [pregătirea browser-ului](../docs/Testing.md#browser-preparation-and-checks).
+Urmează [pregătirea browser-ului](../docs/testing/Testing_Commands.md#browser-preparation-and-checks).
 
 Verificările de capturi și publicare rămân la Reporting.
 
@@ -185,9 +185,9 @@ Documentația canonică este în engleză; traducerile README în română urmea
 [contractul edițiilor](../docs/governance/Readme_Editions.md). Urmează [politica pentru cod și documentație](../docs/governance/Code_And_Documentation_Policy.md)
 și [cazurile de regresie ale scanerului de surse](../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java).
 
-[Matricea menținută browser/driver/CDP](../docs/Testing.md#selenium-pinned-manager-route)
+[Matricea menținută browser/driver/CDP](../docs/testing/Testing_Commands.md#selenium-pinned-manager-route)
 definește versiunile exacte și pregătirea portabilă. Folosește ruta Manager existentă,
 cu un browser selectat explicit și un cache ATF de rezervă, separat și gol;
 un driver explicit sau din cache poate ocoli altfel selecția browserului făcută de Manager.
-Calificarea istorică rămâne în [artefactele de revizie](../artifacts/reviews/README.md#retained-snapshots);
+Calificarea istorică rămâne în [artefactele de revizie](../docs/quality/Review_Evidence.md#retained-snapshots);
 pregătirea și alegerea versiunilor aparțin matricei de mai sus.

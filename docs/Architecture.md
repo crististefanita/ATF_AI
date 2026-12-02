@@ -143,7 +143,7 @@ finale de testul corect. Generatoarele agregate păstrează rezultatele executat
 numărătorile, temporizarea și dovezile de execuție cu un descriptor gestionat de apelant.
 
 Execuția obișnuită nu necesită rapoarte istorice sau fișiere de calibrare.
-[Testare](Testing.md) distinge rezultatele native, acceptanța aplicației și inspecția
+[Testare](testing/Testing.md) distinge rezultatele native, acceptanța aplicației și inspecția
 artefactelor. [Feedback-ul](feedback/README.md) consemnează verificările incomplete
 și corecțiile susținute de dovezi.
 

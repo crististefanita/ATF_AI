@@ -19,7 +19,7 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Cum înțeleg un eșec și verific remedierea lui? | [Diagnosticarea eșecurilor și controale negative exacte](Failure_Diagnostics.md) |
 | Cum se păstrează echivalența documentelor în engleză și română? | [Edițiile documentației](Readme_Editions.md) |
 | Ce modul gestionează contractul modificat? | [Arhitectură](../Architecture.md) și ghidul de modul indicat |
-| Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../Testing.md) |
+| Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../testing/Testing.md) |
 | Ce rămâne nerezolvat și ce ar închide constatarea? | [Feedback](../feedback/README.md) |
 | Unde se fac validarea și sincronizarea? | [Dezvoltare](../Development.md) |
 | Ce practici pentru cod și teste au verificări executabile? | [Politica importurilor, responsabilităților și regresiilor stabile](Code_And_Documentation_Policy.md) |

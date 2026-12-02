@@ -185,7 +185,7 @@ mvn -B -ntp -pl atf-core -am "-Dtest=ConfigManagerFileContractTest,BaseTestUICon
 </details>
 
 Prima comandă rulează selecția completă a Core; a doua focalizează regresiile
-Core existente. [Testare](../docs/Testing.md) descrie verificările complete locale,
+Core existente. [Testare](../docs/testing/Testing.md) descrie verificările complete locale,
 de browser și de raportare.
 
 Testele și fixture-urile comune aparțin rădăcinii test a Core. Clasificatorul tests este partajat numai în scop test; [responsabilitatea testelor](../docs/Module_Test_Ownership.md) explică selecțiile și limitele artefactelor.

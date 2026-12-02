@@ -10,7 +10,7 @@ apoi inspectează sursa, criteriul de verificare și suita menținută indicate 
 de a afirma o acoperire.
 
 Pentru alt proiect sau limbaj, folosește separat
-[protocolul reutilizabil de analiză](../artifacts/atlas/README.md) și șablonul său de dovezi.
+[protocolul reutilizabil de analiză](intake/README.md) și șablonul său de dovezi.
 Această hartă rămâne specifică framework-ului ATF; analiza generată aparține
 rădăcinii de artefacte selectate.
 
@@ -118,7 +118,7 @@ flowchart LR
 Evaluările opționale 1–100 declară responsabilul revizuirii, aria, justificarea, limitele, afirmațiile sursă și dovezile păstrate.
 
 - Calitatea proiectului și calitatea Atlas au grupuri și axe ponderate separate.
-- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../artifacts/reviews/README.md#retained-snapshots).
+- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../docs/quality/Review_Evidence.md#retained-snapshots).
 - Nicio verificare automată și niciun inventar al surselor nu stabilesc înțelegerea semantică completă sau o notă automată de calitate.
 
 <a id="behavior-cases-and-negative-scope"></a>
@@ -148,7 +148,7 @@ flowchart LR
 - [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative-observations) deține câmpurile.
 - Invariantele grafului, mutațiile metamorfice și verificările de componentă ale publicării îmbunătățesc coerența declarată.
 - Revizuirea umană verifică în continuare sensul sursei.
-- Constatările aparțin [feedback-ului despre comportament](../artifacts/reviews/README.md#retained-snapshots).
+- Constatările aparțin [feedback-ului despre comportament](../docs/quality/Review_Evidence.md#retained-snapshots).
 
 </details>
 
@@ -174,7 +174,7 @@ node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.tes
 
 Această selecție verifică documentația și arhitectura declarată; nu execută
 scenariile de afaceri ale aplicației. Comenzile menținute pentru comportament
-și pregătirea browserelor aparțin ghidului [Testare](../docs/Testing.md).
+și pregătirea browserelor aparțin ghidului [Testare](../docs/testing/Testing.md).
 
 - [Acoperire și limitele dovezilor](Coverage_Map.md)
 - [Contractul raportului complet și al eșecurilor constructive](Report_Contract.md)

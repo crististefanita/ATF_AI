@@ -1,7 +1,7 @@
 # Feedback și TODO-uri pentru framework
 
 Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor; reviziile
-încheiate aparțin [artefactelor păstrate](../../artifacts/reviews/README.md).
+încheiate aparțin [artefactelor păstrate](../quality/Review_Evidence.md).
 [Ghidul rapoartelor](../../artifacts/reports/README.md) deține păstrarea rezultatelor de execuție.
 
 <a id="active-todos"></a>
@@ -18,7 +18,7 @@ Fiecare element deschis are un responsabil și criterii observabile de închider
 <a id="verified-corrections"></a>
 ## Corecții verificate
 
-Regulile stabile aparțin ghidurilor responsabile. [Reviziile păstrate](../../artifacts/reviews/README.md)
+Regulile stabile aparțin ghidurilor responsabile. [Reviziile păstrate](../quality/Review_Evidence.md)
 conțin istoricul încheiat; aici rămân doar lucrările deschise și criteriile lor.
 
 <a id="recording-and-closing-feedback"></a>

@@ -1,5 +1,7 @@
 package com.atf.governance.documentation;
 
+import com.atf.governance.GovernanceFiles;
+
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -40,9 +42,10 @@ public final class DocumentationReadabilityRules {
     /** Strategy-specific presentation checks; source truth and semantic review remain separate obligations. */
     static List<String> validateTestingStrategy(List<String> lines) {
         List<String> findings = new ArrayList<>();
-        String relative = "docs/Testing.md";
+        String relative = GovernanceFiles.TESTING_STRATEGY;
         String fence = null;
         boolean mermaid = false;
+        boolean shell = false;
         boolean commentOpen = false;
         boolean matrix = false;
         boolean matrixHeadingSeen = false;
@@ -57,6 +60,9 @@ public final class DocumentationReadabilityRules {
                 if (marker.matches() && marker.group(1).charAt(0) == fence.charAt(0)
                         && marker.group(1).length() >= fence.length() && marker.group(2).isBlank()) {
                     fence = null;
+                } else if (shell && MAVEN.matcher(line).find()) {
+                    findings.add(relative + ":" + (index + 1)
+                            + " DOC-STRATEGY-SCOPE move executable Maven recipes to Testing_Commands.md; keep proof selection and evidence limits in the strategy");
                 } else if (mermaid && !line.startsWith("%%")) {
                     Matcher direction = Pattern.compile("^(?:flowchart|graph)\\s+(LR|RL|TB|TD|BT)\\b").matcher(line);
                     if (direction.find()) {
@@ -78,6 +84,7 @@ public final class DocumentationReadabilityRules {
             if (marker.matches()) {
                 fence = marker.group(1);
                 mermaid = marker.group(2).strip().equals("mermaid") && detailsDepth == 0;
+                shell = SHELL_LANGUAGES.contains(marker.group(2).strip().split("\\s+", 2)[0].toLowerCase(Locale.ROOT));
                 continue;
             }
             Matcher tags = TAG.matcher(withoutCodeSpans(line));
@@ -121,7 +128,7 @@ public final class DocumentationReadabilityRules {
         String relative = root.relativize(file).toString().replace('\\', '/');
         boolean inspectProse = !relative.startsWith("docs/feedback/") || relative.equals("docs/feedback/README.md");
         // The strategy owner is a rapid decision guide; detailed contracts retain concise multi-sentence explanations.
-        boolean orientation = relative.equals("docs/Testing.md") || file.getFileName().toString().equalsIgnoreCase("README.md");
+        boolean orientation = relative.equals(GovernanceFiles.TESTING_STRATEGY) || file.getFileName().toString().equalsIgnoreCase("README.md");
         Deque<Disclosure> disclosures = new ArrayDeque<>();
         Paragraph paragraph = new Paragraph();
         String fence = null;

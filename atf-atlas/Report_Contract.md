@@ -655,7 +655,7 @@ inventate. Documentul final și codul/comentariile sunt în engleză, conform ci
 <a id="source-evidence-and-behavior"></a>
 ## Sursă, dovezi și comportament
 
-[Protocolul de intrare](../artifacts/atlas/README.md) și verificările exacte ale
+[Protocolul de intrare](intake/README.md) și verificările exacte ale
 sursei/citatelor/dovezilor se aplică în continuare. Raportul complet încorporează
 starea capturată și distinge explicit revizuirea sursei de execuție. Guvernanța
 înrudită nu acoperă complet fiecare propoziție. Verificările nesusținute rămân
@@ -848,7 +848,7 @@ suplimentar intrările exacte cu indexare de la zero din sourceRefs ale afirmaț
 criteriului. Fiecare intrare selectată trebuie să corespundă sourcePath al subiectului,
 iar subiecții păstrați împreună trebuie să acopere fiecare oracleRefIndices selectat
 de caz. Indicii nu sunt numere de linii; referințele selectate au deja startLine,
-endLine și quote exacte. Consultă [forma copiabilă a subiectului](../artifacts/atlas/Project_Map_Template.md#declared-breadth-record).
+endLine și quote exacte. Consultă [forma copiabilă a subiectului](intake/Project_Map_Template.md#declared-breadth-record).
 
 <a id="evidence-bound-review-axes"></a>
 ## Axe de revizuire susținute de dovezi

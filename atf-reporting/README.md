@@ -121,7 +121,7 @@ mvn -B -ntp -Paggregate test
 </details>
 
 Verificările native protejează integrarea modulului; regresiile între module protejează
-ciclul de viață și prezentarea. [Testare](../docs/Testing.md) definește și verificările
+ciclul de viață și prezentarea. [Testare](../docs/testing/Testing.md) definește și verificările
 agregate și acceptanța artefactelor în browsere reale. Inspectează rapoartele și
 atașamentele emise, împreună cu rezultatul testelor.
 

@@ -129,7 +129,7 @@ public class FrameworkArchitectureGovernanceTest {
     public void artifactGuidesAndTemplatesRemainOwnedWhileDeclaredRunBundlesAreExcluded() throws Exception {
         try (GovernanceFiles.Fixture fixture = reactor()) {
             fixture.write("artifacts/README.md", "# Artifacts\n\n[Missing owner](Missing.md)\n");
-            fixture.write("artifacts/atlas/Project_Map_Template.md", "# Project map\n");
+            fixture.write("atf-atlas/intake/Project_Map_Template.md", "# Project map\n");
             String drive = "R:";
             String machinePath = drive + "/private/report";
             fixture.write("artifacts/reports/runs/run/index.html", machinePath);
@@ -162,7 +162,7 @@ public class FrameworkArchitectureGovernanceTest {
                     "Output-like names within owned resources must remain traversed.");
 
             Assert.assertTrue(files.contains(fixture.root.resolve("artifacts/README.md")));
-            Assert.assertTrue(files.contains(fixture.root.resolve("artifacts/atlas/Project_Map_Template.md")));
+            Assert.assertTrue(files.contains(fixture.root.resolve("atf-atlas/intake/Project_Map_Template.md")));
             Assert.assertTrue(files.contains(fixture.root.resolve(owned)), "Owned source resources cannot be hidden by an output path name.");
             Assert.assertTrue(files.contains(fixture.root.resolve(currentOwned)), "Owned current resources remain source.");
             Assert.assertTrue(files.contains(fixture.root.resolve(publicationOwned)), "Owned publication resources remain source.");

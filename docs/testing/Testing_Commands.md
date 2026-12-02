@@ -1,7 +1,7 @@
 <a id="framework-testing-command-cookbook"></a>
 # Colecția comenzilor de testare a framework-ului
 
-Alege limitele dovezii în [Testare](../Testing.md) înaintea unei rețete.
+Alege limitele dovezii în [Testare](Testing.md) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 

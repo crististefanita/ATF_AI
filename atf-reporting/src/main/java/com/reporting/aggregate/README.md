@@ -38,4 +38,4 @@ mvn -B -ntp -Paggregate test
 
 Verifică numărătorile, stările, temporizările și atașamentele generate. Comenzile complete,
 locațiile artefactelor și regulile pentru dovezi aparțin ghidului
-[Testare](../../../../../../../docs/Testing.md).
+[Testare](../../../../../../../docs/testing/Testing.md).

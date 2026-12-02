@@ -28,5 +28,5 @@ pentru rezolvarea resurselor de execuție.
 [Regresiile de configurație](../../../../test/java/com/support/config/ConfigManagerFileContractTest.java)
 și [regresiile YAML](../../../../test/java/com/support/contract/yaml)
 protejează aceste contracte în suita locală menținută.
-Folosește [Testare](../../../../../../docs/Testing.md) pentru execuția izolată
+Folosește [Testare](../../../../../../docs/testing/Testing.md) pentru execuția izolată
 a verificărilor native și între module.

@@ -60,4 +60,4 @@ aparține atf-reporting.
 și [paritatea browserelor](../../../../../../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java)
 protejează compoziția și comportamentul. Rulează verificările focalizate și acceptanța
 completă de browser potrivită schimbării, conform
-[Testare](../../../../../../../docs/Testing.md).
+[Testare](../../../../../../../docs/testing/Testing.md).

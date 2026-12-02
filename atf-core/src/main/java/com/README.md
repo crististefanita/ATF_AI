@@ -23,5 +23,5 @@ Semnăturile publice Core rămân independente de SDK-urile furnizorilor de brow
 ## Verificare
 
 Rulează verificările native Core și regresiile între module afectate dintr-o
-copie izolată a reactorului. [Testare](../../../../../docs/Testing.md) definește
+copie izolată a reactorului. [Testare](../../../../../docs/testing/Testing.md) definește
 comenzile menținute și regulile pentru dovezi.

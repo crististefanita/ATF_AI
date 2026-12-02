@@ -18,12 +18,14 @@ public final class DocumentationGovernanceFixtures {
     public static GovernanceFiles.Fixture documentation() throws Exception {
         GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture();
         fixture.write("docs/governance/readme-edition.properties", "language=en\n");
-        for (String guide : List.of("artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md", "artifacts/reviews/README.md")) {
+        for (String guide : List.of("artifacts/README.md", "artifacts/reports/README.md", "atf-atlas/intake/README.md", "docs/quality/Review_Evidence.md")) {
             fixture.write(guide, "# Artifact owner\n\n## Overview\n\nEvidence scope.\n\n## Ownership\n\nMaintain the contract.\n\n## Verification\n\nInspect the existing checks.\n");
         }
-        fixture.write("artifacts/atlas/Project_Map_Template.md", "# Project map template\n\nRecord source facts and explicit unknowns.\n");
+        fixture.write("atf-atlas/intake/Project_Map_Template.md", "# Project map template\n\nRecord source facts and explicit unknowns.\n");
         fixture.write("tools/collect-artifacts.mjs", "// Collection tooling fixture.\n");
         fixture.write("tools/collect-artifacts.test.mjs", "// Tooling regression fixture.\n");
+        fixture.write("tools/publication/extent-publication.mjs", "// Extent publication fixture.\n");
+        fixture.write("tools/publication/extent-publication.test.mjs", "// Extent publication regression fixture.\n");
         fixture.write("tools/verify-atlas.mjs", "// Atlas verification fixture.\n");
         fixture.write("tools/verify-atlas.test.mjs", "// Atlas verifier regression fixture.\n");
         for (String tool : List.of("atlas/analysis/atlas-semantics.mjs", "atlas/analysis/atlas-semantics.test.mjs", "atlas/reader/atlas-reader.mjs", "atlas/reader/atlas-reader.test.mjs", "atlas/reader/atlas-reader-graphs.mjs", "atlas/reader/atlas-reader-graphs.test.mjs", "atlas/calibration/atlas-calibration.mjs", "atlas/calibration/atlas-calibration.test.mjs", "atlas/publication/atlas-report.mjs", "atlas/publication/atlas-report.test.mjs", "atlas/analysis/atlas-knowledge.mjs",
@@ -46,7 +48,7 @@ public final class DocumentationGovernanceFixtures {
                 + "\n## How to choose a consumer route\n\n"
                 + "[Playwright](atf-playwright/README.md#consumer-example)\n\n"
                 + "[Selenium](atf-selenium/README.md#consumer-example)\n\n"
-                + "[Architecture](docs/Architecture.md)\n\n[Testing](docs/Testing.md)\n\n"
+                + "[Architecture](docs/Architecture.md)\n\n[Testing](docs/testing/Testing.md)\n\n"
                 + "<a id=\"start\"></a>\n## Build and verify\n\nRun current checks in the documented staging copy.\n\n"
                 + "<a id=\"consumer-migration\"></a>\n## Configure and migrate\n\nUse the declared module coordinates.\n\n"
                 + "## Read by task\n\n[Governance](docs/governance/README.md)\n\n"
@@ -54,7 +56,7 @@ public final class DocumentationGovernanceFixtures {
                 + "[Coverage](atf-atlas/Coverage_Map.md)\n\n[Artifacts](artifacts/README.md)\n\n"
                 + "[Documentation index](docs/README.md)\n\n[Feedback](docs/feedback/README.md)\n");
         fixture.write("docs/Architecture.md", "# Architecture\n\n## Runtime\n\n" + diagram());
-        fixture.write("docs/Testing.md", "# Testing\n\nRun the maintained suites in staging.\n");
+        fixture.write("docs/testing/Testing.md", "# Testing\n\nRun the maintained suites in staging.\n");
         fixture.write("docs/testing/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
         fixture.write("docs/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
         String modules = GovernanceFiles.MODULES.stream().map(module -> "<module>" + module + "</module>")

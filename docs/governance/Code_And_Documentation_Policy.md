@@ -386,17 +386,17 @@ testelor trecute nu stabilește singur acoperirea sau calitatea zonei.
 ## Adoptarea regulilor revizuite
 
 Păstrați doar reguli justificate de contractele ATF_AI și de controale independente.
-Proveniența și comparațiile istorice aparțin [artefactelor de revizie](../../artifacts/reviews/README.md).
+Proveniența și comparațiile istorice aparțin [artefactelor de revizie](../quality/Review_Evidence.md).
 O regulă importată nu devine automat contract al proiectului.
 
 <a id="reader-oriented-guides"></a>
 ## Ghiduri orientate către cititor
 
 Cerința DOC-READ-001: păstrează vizibilă decizia cititorului înaintea detaliilor
-de implementare sau execuție. Strategia canonică rămâne la docs/Testing.md; NU TREBUIE mutată sau duplicată
-în docs/testing/Testing.md. Directorul testing deține rețetele și detaliile
-de proiectare a testelor.
-Testing.md deține strategia și dovezile;
+de implementare sau execuție. Strategia canonică se află la docs/testing/Testing.md și TREBUIE să rămână
+singurul responsabil al strategiei, fără duplicat la docs/Testing.md. Directorul testing
+grupează strategia, rețetele și proiectarea testelor. Testing.md deține selecția
+verificărilor și limitele dovezilor;
 [ghidul de comenzi](../testing/Testing_Commands.md) legat deține rețetele reproductibile.
 
 Cerința DOC-STRATEGY-001: Testing.md folosește diagrame compacte `flowchart LR`
@@ -418,6 +418,10 @@ Păstrează matricele de versiuni, rezolvarea cache-ului și precedența configu
 și trimite la acele operații. Cazurile de componentă pentru lizibilitate resping
 fluxuri verticale, direcții lipsă sau duplicate și comparații incomplete, apoi
 exersează corecția reală cu diagnostice care au responsabil.
+
+Cerința DOC-STRATEGY-003: rețetele Maven executabile aparțin Testing_Commands.md,
+inclusiv cele din details închis. Controlul strategiei ignoră exemplele literale
+și comentariile; cazurile negative resping rețeta și verifică eliminarea ei.
 
 | Sarcina cititorului | Structură preferată | Ce trebuie să rămână explicit |
 |---|---|---|
@@ -582,7 +586,7 @@ din cod decid sensul săgeților; limita de dimensiune nu justifică relații in
   certifică sensul fiecărei fraze sau orice renderer, font ori ecran.
 
 Vezi [harta Core](../../atf-core/README.md#module-boundary) și
-[strategia de verificare](../Testing.md).
+[strategia de verificare](../testing/Testing.md).
 
 Cerința DOC-RENDER-IDENTITY-002: acceptanța curentă cere schema 2 pentru manifest
 și captură. Leagă fiecare vedere de SHA-256 al fișierelor Markdown/HTML, de sursa

@@ -135,7 +135,7 @@ Verificările bibliotecilor rulează în modulele lor din amonte.
 
 Scenariile aplicației rămân selecții explicite de clase. Cer URL-uri/conturi
 configurate și pot crea date; rezultatele locale nu stabilesc acceptanța aplicației.
-[Auditul UI păstrat](../docs/Testing.md#retained-product-ui-audit) menține subiectele
+[Auditul UI păstrat](../docs/testing/Testing.md#retained-product-ui-audit) menține subiectele
 existente și identitățile originale ale dovezilor.
 
 <a id="evidence-and-maintenance"></a>
@@ -147,5 +147,5 @@ oracolul respingerii reușește. [Principiile vii](../docs/Living_Architecture_U
 păstrează limita explicită a curățării datelor aplicației.
 
 Păstrează sursa exactă, selecția, rezultatele native și artefactele fiecărei rulări
-în afara surselor. [Testare](../docs/Testing.md) deține strategia;
+în afara surselor. [Testare](../docs/testing/Testing.md) deține strategia;
 [feedback-ul](../docs/feedback/README.md) înregistrează lucrul acceptat și închiderea delimitată.

@@ -130,7 +130,7 @@ mvn -B -ntp -Paggregate test
 Selecția implicită rulează verificări native ale modulelor și regresiile existente de framework și guvernanță.
 
 - Profilul browser selectează fixture-uri locale și necesită binare pregătite; profilul aggregate publică și dovezi Extent.
-- [Testare](docs/Testing.md) descrie precondițiile, comenzile selective și limitele dovezilor.
+- [Testare](docs/testing/Testing.md) selectează limitele dovezilor și trimite către rețetele de execuție.
 - Scenariile existente ale produsului rămân opționale; acest ghid nu adaugă scenarii.
 
 <a id="configuration"></a>
@@ -187,7 +187,7 @@ flowchart LR
 | Nevoie | Continuă cu |
 |---|---|
 | Înțelegerea limitelor modulelor și furnizorilor | [Arhitectură](docs/Architecture.md) |
-| Selectarea verificărilor și interpretarea dovezilor | [Testare](docs/Testing.md) |
+| Selectarea verificărilor și interpretarea dovezilor | [Testare](docs/testing/Testing.md) |
 | Configurarea unui browser pentru consumator | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
 | Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/Failure_Diagnostics.md) |
 | Înțelegerea contractelor detaliate de ciclu de viață UI/API | Arhitectura vie în [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |

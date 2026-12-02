@@ -7,7 +7,7 @@
 Fiecare rând numește o capabilitate, sursa/suportul său, un criteriu de verificare
 existent și selecția menținută care îl atinge. Aceasta este o hartă de lectură selectată,
 fără pretenția unui inventar complet sau a unei execuții noi. Consultă
-[Testare](../docs/Testing.md) pentru comenzi și [feedback](../docs/feedback/README.md)
+[Testare](../docs/testing/Testing.md) pentru selecția dovezilor și [feedback](../docs/feedback/README.md)
 pentru rezultate observate și acceptanță nerezolvată.
 
 | Capabilitate și rezultat observat | Sursă sau suport | Criteriu existent de verificare | Selecție menținută și limitele dovezii |

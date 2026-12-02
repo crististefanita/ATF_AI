@@ -13,7 +13,7 @@ Păstrează HTML-ul intermediar, Markdown-ul, manifestele și rezultatele auditu
 în afara acelui director. Directorul livrării conține exact un fișier obișnuit,
 atlas.html; fișierele auxiliare non-HTML și fișierele imbricate sunt de asemenea respinse.
 Un index cu pagini multiple nu este raportul final de înțelegere.
-Consultă [contractul raportului complet](../../atf-atlas/Report_Contract.md).
+Consultă [contractul raportului complet](../Report_Contract.md).
 
 Leagă intrările de sursa reală și de documentele complete:
 
@@ -35,7 +35,7 @@ Leagă intrările de sursa reală și de documentele complete:
 ## Profilul curent de preluare
 
 Pentru o analiză nouă folosește intrarea guvernată `understand` și
-[profilurile curente legate de sursă](../../atf-atlas/Report_Contract.md#current-source-bound-authoring-profiles).
+[profilurile curente legate de sursă](../Report_Contract.md#current-source-bound-authoring-profiles).
 Capturile vechi fără versiune și cele cu grafuri mici rămân istorice prin `publish`.
 
 | Intrare | Declarație curentă |
@@ -328,13 +328,13 @@ Cititorul explică scopul business, arhitectura și comportamentele proiectului.
 - Păstrează verdictul observat separat de rezultatul așteptat al scenariului și afișează revizia parțială.
 - Verifică navigarea din secțiuni închise, capturile native, lizibilitatea și identitatea octeților selectați.
 
-[Contractul](../../atf-atlas/Report_Contract.md) definește schema și limitele; [componenta de calibrare](../../tools/atlas/calibration/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
+[Contractul](../Report_Contract.md) definește schema și limitele; [componenta de calibrare](../../tools/atlas/calibration/atlas-calibration.mjs) explică eșecurile și calea de reparație. Notele pe axe rămân evaluări motivate, nu rate de teste.
 
-Revizia semantică folosește observații distincte, surse responsabile și criterii independente pentru fiecare fațetă, cu limite vizibile. Identitatea Atlasului rămâne compactă; data aparține încrederii. Vezi [contractul semantic](../../atf-atlas/Report_Contract.md#semantic-review-and-compact-identity).
+Revizia semantică folosește observații distincte, surse responsabile și criterii independente pentru fiecare fațetă, cu limite vizibile. Identitatea Atlasului rămâne compactă; data aparține încrederii. Vezi [contractul semantic](../Report_Contract.md#semantic-review-and-compact-identity).
 
 Pentru aprofundarea observațiilor, păstrează criteriul numit, nivelul real al dovezii și limitele vizibile. Separă verdictul componentei de statusul răspunsului observat și octeții capturați de acceptanța completă a aplicației.
 
-Pentru BOUNDED_OBSERVATIONS_V2, copiați retainedProofs din auditul precedent și declarați openQuestions pentru fiecare decizie PARTIAL. Fiecare întrebare are id, question și evidenceNeeded; rămâne informație despre limite, nu ToDo pentru un flux de produs. [Contract și compararea randării](../../atf-atlas/Report_Contract.md#successive-application-boundaries).
+Pentru BOUNDED_OBSERVATIONS_V2, copiați retainedProofs din auditul precedent și declarați openQuestions pentru fiecare decizie PARTIAL. Fiecare întrebare are id, question și evidenceNeeded; rămâne informație despre limite, nu ToDo pentru un flux de produs. [Contract și compararea randării](../Report_Contract.md#successive-application-boundaries).
 
 <a id="map-opening-and-scoped-scores"></a>
 ## Deschiderea hărții și notele delimitate

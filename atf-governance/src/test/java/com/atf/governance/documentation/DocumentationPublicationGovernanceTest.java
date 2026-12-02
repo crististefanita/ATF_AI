@@ -100,7 +100,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test(dataProvider = "invalidMavenSelections")
     public void executableCommandsRejectMissingOrUnsupportedSelections(String command) throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\n```powershell\n" + command + "\n```\n");
+            append(fixture, "docs/testing/Testing.md", "\n```powershell\n" + command + "\n```\n");
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-COMMAND");
         }
     }
@@ -108,7 +108,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test
     public void executableCommandsAcceptQuotedCurrentSelectionsAndLiteralExamples() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\n```powershell\n"
+            append(fixture, "docs/testing/Testing.md", "\n```powershell\n"
                     + "mvn -B -ntp test\n"
                     + "mvn -pl atf-tests -am -Pbrowser test\n"
                     + "mvn -f atf-tests/pom.xml -Paggregate verify\n"
@@ -127,7 +127,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test
     public void defaultAndProfileSuitesAreResolvedFromTheirCurrentPomDeclarations() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\n```powershell\nmvn test\nmvn -Pbrowser test\n```\n");
+            append(fixture, "docs/testing/Testing.md", "\n```powershell\nmvn test\nmvn -Pbrowser test\n```\n");
             Files.delete(fixture.root.resolve("atf-tests/src/test/resources/suites/framework-browser.xml"));
             Files.delete(fixture.root.resolve("atf-tests/src/test/resources/suites/framework-local.xml"));
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
@@ -141,7 +141,7 @@ public class DocumentationPublicationGovernanceTest {
         try (GovernanceFiles.Fixture fixture = documentation()) {
             String pom = Files.readString(fixture.root.resolve("atf-tests/pom.xml"));
             fixture.write("atf-tests/pom.xml", pom.replace("<id>browser</id>", "<id>renamed-browser</id>"));
-            append(fixture, "docs/Testing.md", "\n```powershell\nmvn -Pbrowser test\n"
+            append(fixture, "docs/testing/Testing.md", "\n```powershell\nmvn -Pbrowser test\n"
                     + "mvn -pl atf-core -Dtest=ProbeTest test\n```\n");
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(failures, "DOC-COMMAND profile is not declared");
@@ -153,7 +153,7 @@ public class DocumentationPublicationGovernanceTest {
     public void declaredDefaultsRejectSourceDriftUnknownKeysDuplicatesAndEmptyClaims() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
             fixture.write("atf-core/src/main/resources/framework.properties", "ui.engine=selenium\nauth.token=\nreports.dir=target/reports\n");
-            append(fixture, "docs/Testing.md", "\n```properties defaults\nunknown.setting=value\n"
+            append(fixture, "docs/testing/Testing.md", "\n```properties defaults\nunknown.setting=value\n"
                     + "auth.token=\nauth.token=\n```\n\n```properties defaults\n# Empty claim\n```\n");
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(failures, "DOC-DEFAULT ui.engine differs");
@@ -166,7 +166,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test
     public void defaultDeclarationsPreserveBlankValuesAndDoNotMisclassifyOverrideExamples() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\n```properties defaults\nauth.token=\nreports.dir=target/reports\n```\n"
+            append(fixture, "docs/testing/Testing.md", "\n```properties defaults\nauth.token=\nreports.dir=target/reports\n```\n"
                     + "\n```properties example\nui.engine=selenium\nunknown.local.option=value\n```\n"
                     + "\n````markdown\n```properties defaults\nunknown.example=not-a-claim\n```\n````\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
@@ -203,7 +203,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test(dataProvider = "stableReceiptMarkers")
     public void stableOwnerGuidesRejectExecutionReceiptsAndReviewScorecards(String receipt) throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\n" + receipt + "\n");
+            append(fixture, "docs/testing/Testing.md", "\n" + receipt + "\n");
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-LIFECYCLE");
         }
     }
@@ -211,7 +211,7 @@ public class DocumentationPublicationGovernanceTest {
     @Test
     public void lifecyclePreservesContractsFeedbackReceiptsAndFencedCounterexamples() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Testing.md", "\nPASS requires actual execution; a copied report is not new evidence.\n"
+            append(fixture, "docs/testing/Testing.md", "\nPASS requires actual execution; a copied report is not new evidence.\n"
                     + "\n```text\n393 tests passed on 2026-11-24. Rating: 88/100.\n```\n");
             fixture.write("docs/feedback/Historical_Receipt.md", "# Historical receipt\n\nStatus: VERIFIED on 2026-11-24.\n"
                     + "\n393 tests passed.\n\n```powershell\nmvn -Pold-profile test\n```\n");
@@ -251,8 +251,8 @@ public class DocumentationPublicationGovernanceTest {
             fixture.write("atf-api/src/test/java/example/ApiProbeTest.java",
                     "package example; public class ApiProbeTest { @org.testng.annotations.Test public void check() {} }\n");
             String command = "mvn -pl atf-tests " + (scenario.alsoMake ? "-am " : "") + "-Dtest=ApiProbeTest test";
-            append(fixture, "docs/Testing.md", "\n```powershell\n" + command + "\n```\n");
-            Path file = fixture.root.resolve("docs/Testing.md");
+            append(fixture, "docs/testing/Testing.md", "\n```powershell\n" + command + "\n```\n");
+            Path file = fixture.root.resolve("docs/testing/Testing.md");
             List<String> owned = DocumentationExecutionRules.validate(fixture.root, file, Files.readAllLines(file),
                     DocumentationExecutionRules.inventory(fixture.root));
             if (scenario.valid) {
@@ -267,9 +267,9 @@ public class DocumentationPublicationGovernanceTest {
         try (GovernanceFiles.Fixture owner = documentation(); GovernanceFiles.Fixture other = documentation()) {
             DocumentationExecutionRules.Inventory inventory = DocumentationExecutionRules.inventory(owner.root);
             IllegalArgumentException mismatch = Assert.expectThrows(IllegalArgumentException.class, () ->
-                    DocumentationExecutionRules.validate(other.root, other.root.resolve("docs/Testing.md"), List.of(), inventory));
+                    DocumentationExecutionRules.validate(other.root, other.root.resolve("docs/testing/Testing.md"), List.of(), inventory));
             Assert.assertTrue(mismatch.getMessage().contains("another reactor root"));
-            assertValid(DocumentationExecutionRules.validate(other.root, other.root.resolve("docs/Testing.md"), List.of(),
+            assertValid(DocumentationExecutionRules.validate(other.root, other.root.resolve("docs/testing/Testing.md"), List.of(),
                     DocumentationExecutionRules.inventory(other.root)));
         }
     }

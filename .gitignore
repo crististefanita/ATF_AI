@@ -11,9 +11,6 @@
 
 # Generated evidence bundles; artifact documentation remains tracked.
 /artifacts/reports/runs/
-/artifacts/atlas/runs/
 
 # Selected current publication; maintained owner guides remain tracked.
-/artifacts/publication.json
 /artifacts/reports/current/
-/artifacts/atlas/current/

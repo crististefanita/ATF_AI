@@ -210,6 +210,6 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 </details>
 
 Contractele locale nu stabilesc autorizarea API la distanță sau scrierea în aplicație.
-Vezi [Testare](../docs/Testing.md) pentru selecție și limitele dovezilor.
+Vezi [Testare](../docs/testing/Testing.md) pentru selecție și limitele dovezilor.
 
 Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/Module_Test_Ownership.md#java-package-migration). Construiește Core/API din același checkpoint validat; vezi [coerența artefactelor](../docs/Module_Test_Ownership.md#coherent-artifact-versions).

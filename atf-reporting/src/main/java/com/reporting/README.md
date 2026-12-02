@@ -28,4 +28,4 @@ starea observată în browser. Execuția obișnuită nu necesită rapoarte istor
 Suita menținută de raportare verifică local contractele de ciclu de viață și
 prezentare. Publicarea agregată Extent și atașamentele din browsere reale
 au selecții explicite de acceptanță în
-[Testare](../../../../../../docs/Testing.md).
+[Testare](../../../../../../docs/testing/Testing.md).

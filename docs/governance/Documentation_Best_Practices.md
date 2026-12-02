@@ -57,8 +57,8 @@ necesită în continuare o revizie reală a randării.
 </details>
 
 <a id="eight-direct-files-per-documentation-or-test-directory"></a>
-Păstrează docs/Testing.md ca responsabil al strategiei; folosește docs/testing
-doar pentru rețete și detalii de proiectare a testelor. Revizuiește Living
+Păstrează strategia, rețetele și proiectarea testelor împreună în docs/testing,
+cu un responsabil pentru fiecare decizie a cititorului. Revizuiește Living
 Markdown și HTML împreună față de codul actual, păstrând cele douăsprezece
 principii și limita explicită a curățării.
 
