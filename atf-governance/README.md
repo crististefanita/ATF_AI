@@ -77,7 +77,7 @@ the target's accepted rules before promotion into a local gate.
 | Owner | Contract |
 |---|---|
 | ProjectReviewInputs | Source admission, snapshot, hashes and evidence |
-| ProjectJavaRules | Syntax, comments and cohesion candidates |
+| ProjectJavaRules | Syntax, comments and distinct declaration/file metrics |
 | ProjectDocumentationRules | Shared readability without the local schema |
 
 ## Ownership

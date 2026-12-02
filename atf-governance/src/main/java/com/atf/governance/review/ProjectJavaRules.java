@@ -30,7 +30,7 @@ final class ProjectJavaRules {
         if (compiler == null) throw new IllegalStateException("PORT-JDK: use a complete JDK with the compiler module.");
         List<Path> paths = new ArrayList<>();
         List<Map<String, Object>> findings = new ArrayList<>();
-        Map<String, List<String>> packages = new LinkedHashMap<>();
+        Map<String, List<Declaration>> packages = new LinkedHashMap<>();
         for (var entry : source.entrySet()) if (entry.getKey().endsWith(".java")) {
             paths.add(snapshot.resolve(entry.getKey()));
             String lexicalComments = JavaSourceScanner.commentsOnly(entry.getValue());
@@ -53,7 +53,7 @@ final class ProjectJavaRules {
                 String scope = relative.substring(0, relative.lastIndexOf('/') + 1);
                 for (Tree declaration : unit.getTypeDecls()) if (declaration instanceof ClassTree)
                     packages.computeIfAbsent(scope + " :: " + packageName, key -> new ArrayList<>())
-                            .add(relative + "#" + ((ClassTree) declaration).getSimpleName());
+                            .add(new Declaration(relative, ((ClassTree) declaration).getSimpleName().toString()));
             }
         }
         for (var diagnostic : diagnostics.getDiagnostics()) if (diagnostic.getKind() == Diagnostic.Kind.ERROR)
@@ -61,11 +61,27 @@ final class ProjectJavaRules {
                     + " at " + (diagnostic.getSource() == null ? "<source>" : ProjectReviewInputs.relative(snapshot, Path.of(diagnostic.getSource().toUri())))
                     + ':' + diagnostic.getLineNumber() + "; repair the source or select a compatible JDK.");
         packages.forEach((name, types) -> {
-            if (types.size() > 8) findings.add(finding("PORT-JAVA-PACKAGE-REVIEW", types.get(0).split("#", 2)[0], 1,
-                    name + ": " + types.size() + " top-level declarations; identities=" + types,
-                    "Review semantic ownership within this directory/source-set. Eight types is an advisory trigger; preserve reviewed identity exceptions and test growth/substitution before adopting a gate."));
+            if (types.size() > 8) {
+                int sourceFiles = (int) types.stream().map(type -> type.path).distinct().count();
+                Map<String, Object> candidate = finding("PORT-JAVA-PACKAGE-REVIEW", types.get(0).path, 1,
+                        name + ": " + types.size() + " top-level declarations in " + sourceFiles + " source files; identities=" + types,
+                        "Review semantic ownership and the target's metric. Eight declarations is an advisory trigger, distinct from a file budget; preserve exact identity exceptions and test growth/substitution before adopting a gate.");
+                candidate.put("evidence", ProjectReviewInputs.row("metric", "TOP_LEVEL_DECLARATIONS", "value", types.size(),
+                        "sourceFileCount", sourceFiles, "declarations", types.stream().map(type ->
+                                ProjectReviewInputs.row("path", type.path, "type", type.name)).collect(java.util.stream.Collectors.toList())));
+                findings.add(candidate);
+            }
         });
         return findings;
+    }
+
+    private static final class Declaration {
+        private final String path;
+        private final String name;
+
+        private Declaration(String path, String name) { this.path = path; this.name = name; }
+
+        @Override public String toString() { return path + '#' + name; }
     }
 
     static Map<String, Object> finding(String rule, String path, long line, String observed, String repair) {

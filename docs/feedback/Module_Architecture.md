@@ -11,13 +11,13 @@ Status: TODO. Owner: governance and documentation.
 Priority 64 (impact 70 / exposure 60 / urgency 55).
 Baseline quality 86 (correctness 90 / verification 85 / clarity 82).
 
-Source admission has controls for output-named packages and resources,
-malformed syntax, relocation and retained evidence. Syntax parsers isolate caller
-search paths. The [adoption contract](../governance/Portable_Review_Adoption.md)
-separates invariants from preferences; J0/J1/J4 source reviews remain advisory.
+Portable findings retain explicit metrics and structured source identities.
+J1 calibration distinguishes its owned style and cohesion baselines from pending
+presentation recommendations. The [adoption contract](../governance/Portable_Review_Adoption.md)
+keeps target decisions separate from the source-review verdict.
 
-- Target owners must accept or reject individual candidates against their
-  approved rules; external review does not automatically promote a gate.
+- Resolve the remaining J1 presentation recommendations against its approved
+  policy; gate adoption still needs target-owned tests and source-bound decisions.
 - Qualify another OS and Java language level before broad portability claims.
   Two JDK distributions in the same family do not establish those boundaries.
 - Maven roots outside src and rendering need separate qualification; syntax
@@ -25,7 +25,7 @@ separates invariants from preferences; J0/J1/J4 source reviews remain advisory.
 - Close this item after those boundaries and target-owner adoption qualify
   without weakening existing controls.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/portable-adoption-m014-20261201`.
+Evidence: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

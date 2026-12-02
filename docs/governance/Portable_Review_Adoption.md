@@ -42,6 +42,22 @@ Classify each candidate as a proposed fix, accepted design, detector limitation
 or deferred owner review. A source location alone cannot establish a defect;
 inspect the statement or declaration that produced the finding.
 
+### Check the unit before adopting a limit
+
+Package findings expose their metric and source identities in evidence. A file
+budget and a declaration budget answer different questions; compare the target's
+actual rule before classifying a candidate.
+
+| Field | Meaning | Review use |
+|---|---|---|
+| metric / value | TOP_LEVEL_DECLARATIONS and its count | Includes package-private top-level types |
+| sourceFileCount | Distinct Java source paths | Compare with a target's file budget |
+| declarations | Separate path and type fields | Verify identity without splitting display text |
+
+Eight files may contain ten declarations. An exact reviewed exception may also
+permit nine files; retain its named identities and growth/substitution controls.
+Neither situation authorizes increasing this framework's own limits.
+
 <details>
 <summary>Record an auditable decision</summary>
 
@@ -56,6 +72,9 @@ Keep accepted-design decisions separate from detector defects. Changed source,
 rule implementation or producer invalidates the earlier decision's applicability;
 inspect a fresh report rather than suppressing candidates with a larger cap.
 This is an owner review contract, not an automatic waiver engine.
+
+Use the structured path and type fields for source binding. The human-readable
+identity text is for display; a real filename may itself contain a hash sign.
 
 </details>
 
