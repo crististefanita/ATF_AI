@@ -51,8 +51,19 @@ public class FeedbackGovernanceTest {
 
     private static void assertDocumentRoles(GovernanceFiles.Fixture fixture) throws Exception {
         String retired = "docs/feedback/Completed.md", comparison = "docs/Foreign_Comparison.md";
-        fixture.write(retired, "# Closed review\n\nStatus: VERIFIED. Owner: reporting.\n");
-        assertFinding(FeedbackDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-SCOPE");
+        for (String completed : List.of("Status: VERIFIED.", "**Status: VERIFIED.**", "__Status:__ **CLOSED.**",
+                "Status: **COMPLETED.**", "<p><strong>Status:</strong> DONE.</p>")) {
+            fixture.write(retired, "# Closed review\n\n" + completed + " Owner: reporting.\n");
+            List<String> findings = FeedbackDocumentationRules.validate(fixture.root);
+            assertFinding(findings, "DOC-FEEDBACK-SCOPE");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+        }
+        for (String literal : List.of("<!-- >\nStatus: VERIFIED.\n-->", "```text\nStatus: VERIFIED.\n```",
+                "`Status: VERIFIED.`", "Status_: VERIFIED.", "Sta_t_us: VERIFIED.",
+                "**Status: TODO.** Owner: documentation governance.")) {
+            fixture.write(retired, "# Pending review\n\n" + literal + "\n");
+            assertValid(FeedbackDocumentationRules.validate(fixture.root));
+        }
         Files.delete(fixture.root.resolve(retired));
         fixture.write(comparison, "# Framework ranking\n\nATF_AI versus atf-j0: 95 versus 90.\n");
         List<String> findings = FeedbackDocumentationRules.validate(fixture.root);

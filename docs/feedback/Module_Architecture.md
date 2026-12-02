@@ -34,25 +34,21 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-API settings, anchor projection and code spans have registered owners behind
-the existing facade. Independent literal/comment controls and real repairs
-qualify fragment truth; traversal and root composition still need separation.
-Size remains a review signal, not a reason to relocate untested complexity.
-
-Markdown/HTML legends now share one owner with named limits. Document roles and
-captured-review integrity have their own controls. Traversal and root rule
-composition remain pending.
+Pending boundary: traversal and root rule composition still share the Markdown
+facade. Extract by interpretation responsibility; file size alone does not
+justify moving untested complexity.
 
 - Extract the remaining root/interpretation responsibilities behind the facade, preserving callers,
   diagnostic tokens, observed evidence and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing
-  executable identities, negative cases and repaired controls.
+  executable identities, negative cases and repaired controls. Include formatted
+  prose and literal/comment counterexamples when changing interpretation rules.
 - Qualify source ownership, directory budgets and EN/RO guidance together.
   Do not raise limits or introduce a generic rule router to accommodate a move.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/source-anchors-20261202`.
+Evidence: `${ATF_WORK_ROOT}/reviews/live-comparison-20261202`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

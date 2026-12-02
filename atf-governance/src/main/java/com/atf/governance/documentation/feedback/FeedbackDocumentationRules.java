@@ -25,6 +25,8 @@ public final class FeedbackDocumentationRules {
     private static final int MAX_TOTAL_BYTES = 16 * 1024 * 1024;
     private static final Pattern FOREIGN_PROJECT = Pattern.compile("(?i)\\batf[-_ ]j[0-9]+\\b|\\bWhist\\b|\\bJ[0148]\\b");
     private static final Pattern COMPLETED = Pattern.compile("(?im)^Status:\\s*(?:VERIFIED|CLOSED|DONE|COMPLETED)\\b");
+    private static final Pattern STATUS_EMPHASIS = Pattern.compile(
+            "(?<![\\p{L}\\p{N}])(\\*{1,2}|_{1,2})(?=\\S)(.+?)(?<=\\S)\\1(?![\\p{L}\\p{N}])");
     private static final Pattern SCORECARD = Pattern.compile("(?im)^#{1,6}\\s+.*(?:compar|rank|rating|score)");
 
     private enum DocumentRole { PROJECT_GUIDE, PENDING_FEEDBACK }
@@ -48,12 +50,13 @@ public final class FeedbackDocumentationRules {
             List<String> visible = MarkdownDocumentationRules.withoutFences(Files.readAllLines(file), root, file,
                     new ArrayList<>(), new HashSet<>());
             String prose = String.join("\n", MarkdownDocumentationRules.withoutInlineCode(visible))
+                    .replaceAll("(?s)<!--.*?(?:-->|\\z)", "")
                     .replaceAll("<[^>]*>", "").replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1");
             if (FOREIGN_PROJECT.matcher(prose).find() && (role == DocumentRole.PROJECT_GUIDE || SCORECARD.matcher(prose).find())) {
                 findings.add(relative + ":1 DOC-GUIDE-SCOPE explain this project's current contracts; retain foreign-project comparisons and ratings in captured review artifacts");
             }
             if (role == DocumentRole.PENDING_FEEDBACK && !relative.equals("docs/feedback/README.md")
-                    && COMPLETED.matcher(prose).find()) {
+                    && COMPLETED.matcher(STATUS_EMPHASIS.matcher(prose).replaceAll("$2")).find()) {
                 findings.add(relative + ":1 DOC-FEEDBACK-SCOPE pending feedback cannot retain completed review narratives; promote stable rules and preserve the original review in artifacts");
             }
         }

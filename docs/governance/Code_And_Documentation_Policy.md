@@ -49,6 +49,9 @@ does not establish the expected failure. Unknown findings remain unclassified.
   not establish behavioral correctness.
 - Bound external processes, network waits and browser waits. A timeout must
   identify the failed operation and preserve useful diagnostics.
+- Polling controls inspect requested pauses and observation counts. An exhausted
+  budget must not request another pause; avoid using host scheduling latency as
+  the expected result. Distinguish the polling budget from callback cancellation.
 - Restore changed properties, engine state and listeners in cleanup that also
   runs after failure. Do not convert an unexpected exception into a passing test.
 - Maintained TestNG source annotations must omit `enabled` or use literal `true`
@@ -704,6 +707,11 @@ owners, priority, quality and observable closure criteria. Promote stable rules
 to their owner before retiring completed narratives; preserve incoming links
 and original proof in Git or the external dossier. Do not repeat scores or
 execution journals in the active section or the module feedback owner page.
+
+Markdown emphasis and HTML wrappers do not change a declared completion status.
+Fenced examples, inline code and HTML comments are not status declarations.
+The [feedback controls](../../atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java)
+reject formatted completions and accept literal examples and actionable repairs.
 
 Priority and quality use separate integer scales from 1 to 100. Priority is
 round(0.50 × impact + 0.30 × exposure/risk + 0.20 × urgency). Quality is

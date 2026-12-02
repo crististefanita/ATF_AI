@@ -109,7 +109,7 @@ existing precedence.
 The boolean boundary covers headless, console details, runtime metadata and the three screenshot flags.
 
 - Screenshot handling reuses the same boolean reader.
-- WaitUtils reuses the validated seconds reader; explicit Duration overloads keep their separate existing contract.
+- WaitUtils reads validated configured seconds; explicit Duration budgets follow the observation rules below.
 - Supported zoom normalization remains unchanged.
 
 ```mermaid
@@ -142,11 +142,13 @@ tests inject acquisition failures; they do not establish live-site acceptance.
 | Decision | Existing contract | Evidence boundary |
 |---|---|---|
 | Wait for a state | Return the first matching observation; on expiry, return the last observed value | A returned value alone does not establish a match or a real-time deadline |
+| Explicit polling budget | Nonnegative timeout representable as nanoseconds; positive interval; invalid inputs fail before observation | Zero permits one observation without a pause |
+| Polling pause | Measure elapsed time monotonically; cap each requested pause to the remaining budget | A blocking supplier or predicate cannot be preempted |
 | Require a condition | The condition wrapper raises the caller assertion when no match was observed | Supplier errors and blocking operations keep their own failure boundary |
 | Run Core without reporting | Optional logger lookup is absent; explicitly requiring a logger fails clearly | Console-only callbacks do not create an Extent report |
 
 The [wait components](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
-compare values and observation counts. [Core-only reporting](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
+compare values, observation counts and requested pauses without using host scheduling latency as the budget oracle. [Core-only reporting](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
 and [provider discovery](src/test/java/com/reporting/spi/ReportingBackendLoaderTest.java)
 separate no provider, one provider and ambiguity before construction. The backend
 is selected during class initialization; classpath changes do not hot-replace it.
