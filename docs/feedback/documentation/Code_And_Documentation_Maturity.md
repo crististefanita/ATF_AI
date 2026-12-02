@@ -371,10 +371,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată selecțiile Maven sau ale suitei; cele punctate arată
-utilizarea fixture-urilor comune. Comenzile de reverificare diagnostică enumeră
-direct aceiași responsabili. Nu s-au adăugat metode E2E, emulatoare,
-funcționalități runtime sau metode de test noi.
+- Săgețile continue arată selecțiile Maven sau ale suitei; cele punctate arată utilizarea fixture-urilor comune.
+- Comenzile de reverificare diagnostică enumeră direct aceiași responsabili.
+- Nu s-au adăugat metode E2E, emulatoare, funcționalități runtime sau metode de test noi.
 
 </details>
 

@@ -49,10 +49,9 @@ flowchart LR
 <details>
 <summary>Legendă: responsabilitate și limita execuției</summary>
 
-Săgețile pleacă din verificări către colaboratorii folosiți. Componentele și
-scenariile aplicației folosesc helperele de produs; selectorii protejează paginile
-aplicației. Intrările locale verifică componentele, iar scenariile aplicației
-cer mediul și identitățile proprii și rămân selecții explicite.
+- Săgețile pleacă din verificări către colaboratorii folosiți.
+- Componentele și scenariile aplicației folosesc helperele de produs; selectorii protejează paginile aplicației.
+- Intrările locale verifică componentele, iar scenariile aplicației cer mediul și identitățile proprii și rămân selecții explicite.
 
 </details>
 
@@ -109,9 +108,8 @@ flowchart LR
 <details>
 <summary>Legendă: scenariu și responsabilitatea validării</summary>
 
-Săgețile arată intenția scenariului, execuția, starea observată și validarea
-deținută. Helperele validării produsului rămân în main; cazurile adnotate și
-dublurile private ale motorului rămân în test.
+- Săgețile arată intenția scenariului, execuția, starea observată și validarea deținută.
+- Helperele validării produsului rămân în main; cazurile adnotate și dublurile private ale motorului rămân în test.
 
 </details>
 

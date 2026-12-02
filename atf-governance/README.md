@@ -47,9 +47,9 @@ flowchart LR
 <details>
 <summary>Legendă: inspecție și controale independente</summary>
 
-Săgețile arată inspecția și invocarea regulilor. O constatare identifică regula
-observată, proprietarul și reverificarea. Testele păstrează încălcarea și repararea
-reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
+- Săgețile arată inspecția și invocarea regulilor.
+- O constatare identifică regula observată, proprietarul și reverificarea.
+- Testele păstrează încălcarea și repararea reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
 
 </details>
 

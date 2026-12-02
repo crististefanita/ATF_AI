@@ -55,9 +55,8 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată succesiunea punctelor de control. Revenirea punctată necesită corecție
-sau reconciliere și validare repetată; sincronizarea urmează revizuirii sursei și
-confirmării unei stări live compatibile.
+- Săgețile arată succesiunea punctelor de control.
+- Revenirea punctată necesită corecție sau reconciliere și validare repetată; sincronizarea urmează revizuirii sursei și confirmării unei stări live compatibile.
 
 </details>
 

@@ -24,9 +24,9 @@ flowchart LR
 <details>
 <summary>Legendă: deciziile de adoptare</summary>
 
-Săgețile descriu procesul de revizie. Responsabilul clasifică observațiile și
-dovedește regula locală propusă prin cazuri pozitive, negative și reparate.
-CLI-ul nu decide adoptarea și nu modifică proiectul consumator.
+- Săgețile descriu procesul de revizie.
+- Responsabilul clasifică observațiile și dovedește regula locală propusă prin cazuri pozitive, negative și reparate.
+- CLI-ul nu decide adoptarea și nu modifică proiectul consumator.
 
 </details>
 

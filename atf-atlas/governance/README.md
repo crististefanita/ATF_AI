@@ -22,10 +22,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezilor</summary>
 
-Săgețile arată intrările revizuirii și verificările acceptanței. O regulă istorică
-de stil informează contractul curent; nu certifică sursa de astăzi și nu
-înlocuiește inspecția documentului generat. O observație eșuată rămâne vizibilă
-în timpul reparării.
+- Săgețile arată intrările revizuirii și verificările acceptanței.
+- O regulă istorică de stil informează contractul curent; nu certifică sursa de astăzi și nu înlocuiește inspecția documentului generat.
+- O observație eșuată rămâne vizibilă în timpul reparării.
 
 </details>
 

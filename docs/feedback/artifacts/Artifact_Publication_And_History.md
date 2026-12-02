@@ -65,9 +65,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile indică păstrarea și publicarea. Nu reprezintă un flux nou de
-produs sau o nouă execuție a testelor păstrate. O selecție istorică eșuată rămâne
-eșuată după relocare.
+- Săgețile indică păstrarea și publicarea.
+- Nu reprezintă un flux nou de produs sau o nouă execuție a testelor păstrate.
+- O selecție istorică eșuată rămâne eșuată după relocare.
 
 </details>
 

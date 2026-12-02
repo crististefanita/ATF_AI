@@ -40,8 +40,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue sunt dependențe între biblioteci. Cele punctate reprezintă
-trasabilitatea documentației sau utilizarea în teste; Atlas nu introduce dependențe Maven.
+- Săgețile continue sunt dependențe între biblioteci.
+- Cele punctate reprezintă trasabilitatea documentației sau utilizarea în teste;
+- Atlas nu introduce dependențe Maven.
 
 </details>
 
@@ -107,11 +108,10 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile descriu revizuirea și asamblarea dovezilor. Sunt separate de diagrama
-dependențelor de execuție de mai sus. Un proiect simplu nu necesită module sau
-teste inventate. Comportamentul verificat din surse păstrează acel statut; un
-comportament sau criteriu executat necesită identitatea exactă a cazului păstrat,
-sursa responsabilă citată și rezultatul său.
+- Săgețile descriu revizuirea și asamblarea dovezilor.
+- Sunt separate de diagrama dependențelor de execuție de mai sus.
+- Un proiect simplu nu necesită module sau teste inventate.
+- Comportamentul verificat din surse păstrează acel statut; un comportament sau criteriu executat necesită identitatea exactă a cazului păstrat, sursa responsabilă citată și rezultatul său.
 
 </details>
 
@@ -144,12 +144,11 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată întrebările despre dovezi la redactare, nu ramuri de execuție
-inventate. [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative-observations)
-deține câmpurile. Invariantele grafului, mutațiile metamorfice și verificările de
-componentă ale publicării îmbunătățesc coerența declarată. Revizuirea umană
-verifică în continuare sensul sursei. Constatările aparțin
-[feedback-ului despre comportament](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
+- Săgețile arată întrebările despre dovezi la redactare, nu ramuri de execuție inventate.
+- [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative-observations) deține câmpurile.
+- Invariantele grafului, mutațiile metamorfice și verificările de componentă ale publicării îmbunătățesc coerența declarată.
+- Revizuirea umană verifică în continuare sensul sursei.
+- Constatările aparțin [feedback-ului despre comportament](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
 
 </details>
 

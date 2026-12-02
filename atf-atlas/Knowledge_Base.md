@@ -33,9 +33,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată utilizarea cunoștințelor și validarea. Regăsirea oferă context de
-politică, niciodată dovezi de execuție. O cerință veche citată nu poate certifica
-actualul cod al proiectului.
+- Săgețile arată utilizarea cunoștințelor și validarea.
+- Regăsirea oferă context de politică, niciodată dovezi de execuție.
+- O cerință veche citată nu poate certifica actualul cod al proiectului.
 
 </details>
 
@@ -115,11 +115,11 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată porți succesive de revizuire, nu apeluri de execuție. Un eșec păstrează
-dovada observată și calea delimitată de remediere. Repară declarația sau corespondența
-cu sursa absentă, apoi rerulează controlul înainte de selecția completă. Creșterea
-numărului de fișiere, fluxuri sau a scorului lexical nu stabilește o înțelegere
-mai profundă. Fațetele PARTIAL/UNKNOWN oneste rămân rezultate utile.
+- Săgețile arată porți succesive de revizuire, nu apeluri de execuție.
+- Un eșec păstrează dovada observată și calea delimitată de remediere.
+- Repară declarația sau corespondența cu sursa absentă, apoi rerulează controlul înainte de selecția completă.
+- Creșterea numărului de fișiere, fluxuri sau a scorului lexical nu stabilește o înțelegere mai profundă.
+- Fațetele PARTIAL/UNKNOWN oneste rămân rezultate utile.
 
 </details>
 

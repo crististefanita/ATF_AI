@@ -22,10 +22,11 @@ flowchart LR
 <details>
 <summary>Legendă: producere, păstrare și selecție</summary>
 
-Săgețile urmăresc ieșirile aceleiași rulări încheiate. Extent explică pașii;
-XML-ul și sursa executată păstrează rezultatul și identitatea. Colectarea copiază
-octeții originali, iar publicarea selectează cititori și dovezi legate explicit.
-Niciuna dintre aceste operații nu execută teste sau schimbă un FAIL în PASS.
+- Săgețile urmăresc ieșirile aceleiași rulări încheiate.
+- Extent explică pașii;
+- XML-ul și sursa executată păstrează rezultatul și identitatea.
+- Colectarea copiază octeții originali, iar publicarea selectează cititori și dovezi legate explicit.
+- Niciuna dintre aceste operații nu execută teste sau schimbă un FAIL în PASS.
 
 </details>
 

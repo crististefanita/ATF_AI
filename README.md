@@ -70,9 +70,10 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată dependențe de compilare selectate. Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
-
-Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent. [Atlas](atf-atlas/README.md) rămâne exclusiv documentație, în afara reactorului.
+- Săgețile continue arată dependențe de compilare selectate.
+- Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
+- Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
+- [Atlas](atf-atlas/README.md) rămâne exclusiv documentație, în afara reactorului.
 
 </details>
 
@@ -94,7 +95,11 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată calea contractului ales. Cele punctate arată raportarea opțională a ciclului de viață TestNG. Calea API nu pornește un browser; furnizorul UI se alege înainte de inițializare. Paginile și aserțiunile produsului aparțin consumatorului. [Arhitectura](docs/Architecture.md) explică detaliile contractelor.
+- Săgețile continue arată calea contractului ales.
+- Cele punctate arată raportarea opțională a ciclului de viață TestNG.
+- Calea API nu pornește un browser; furnizorul UI se alege înainte de inițializare.
+- Paginile și aserțiunile produsului aparțin consumatorului.
+- [Arhitectura](docs/Architecture.md) explică detaliile contractelor.
 
 </details>
 

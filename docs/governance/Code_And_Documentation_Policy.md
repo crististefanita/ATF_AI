@@ -255,6 +255,15 @@ scopul și precondițiile esențiale vizibile înaintea diagramei. Exemplele lit
 corespunde sursei. Inspectează randarea reală.
 Diagramele explică POM-ul sau implementarea; nu înlocuiesc aceste surse.
 
+Cerința DOC-PRESENT-003: scrie fiecare legendă de diagramă întreținută în cel puțin
+două buleturi neordonate, fiecare cu 3–45 de cuvinte vizibile. Explică sensul
+săgeților și responsabilitatea sau limitele reale; indentează continuările.
+Paragrafele de proză, listele de etichete, listele imbricate și buleturile ascunse
+în comentarii sau blocuri literale nu satisfac regula. Păstrează secțiunea
+descriptivă colapsată. Controlul de componentă verifică forma delimitată;
+revizuirea sursei și randării verifică sensul. Versiunea Living HTML statică
+păstrează aceeași prezentare prin buleturi colapsate.
+
 Folosește titluri Markdown semantice, tabele minimale, blocuri de cod tipizate
 și etichete concise. Pune detaliile secundare în ghidul responsabil sau
 într-un bloc `<details>` numit. Păstrează stilizarea rendererului în afara
@@ -435,14 +444,17 @@ pauză/consolă/întrerupere adaptează principiul responsabilității din arhiv
 la contractele documentate ale execuției ATF_AI, fără a pretinde o regulă
 veche copiată literal. `DocumentedBuildContracts` verifică documentația
 factuală de build; `DocumentationLifecycleGovernanceTest` ține istoricul
-livrărilor în afara contractelor stabile. Adaptează principiile la cele cinci
+livrărilor în afara contractelor stabile. Adaptează principiile la cele șapte
 module, TestNG și responsabilitatea acestui depozit. Cataloagele de spații de
 lucru, regulile consumatorilor și aliasurile lingvistice J0 nu sunt contracte ATF_AI.
 <a id="reader-oriented-guides"></a>
 ## Ghiduri orientate către cititor
 
 Cerința DOC-READ-001: păstrează vizibilă decizia cititorului înaintea detaliilor
-de implementare sau execuție. Testing.md deține strategia și dovezile;
+de implementare sau execuție. Strategia canonică rămâne la docs/Testing.md; NU TREBUIE mutată sau duplicată
+în docs/testing/Testing.md. Directorul testing deține rețetele și detaliile
+de proiectare a testelor.
+Testing.md deține strategia și dovezile;
 [ghidul de comenzi](../testing/Testing_Commands.md) legat deține rețetele reproductibile.
 
 Cerința DOC-STRATEGY-001: Testing.md folosește diagrame compacte `flowchart LR`
@@ -708,9 +720,9 @@ flowchart LR
 <details>
 <summary>Legendă: limita reviziei surselor</summary>
 
-Săgețile arată capturarea și inspecția surselor. Copia păstrează octeții UTF-8
-originali. Un candidat cere revizie față de baseline-ul aprobat al proiectului;
-nu dovedește un defect, acceptanța aplicației sau randarea observată.
+- Săgețile arată capturarea și inspecția surselor.
+- Copia păstrează octeții UTF-8 originali.
+- Un candidat cere revizie față de baseline-ul aprobat al proiectului; nu dovedește un defect, acceptanța aplicației sau randarea observată.
 
 </details>
 

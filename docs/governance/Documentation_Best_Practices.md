@@ -23,6 +23,7 @@ Folosiți un verb sau o relație scurtă; explicați actorii, sensul săgeților
 detaliile omise în legenda închisă imediat următoare. Poziția nodului nu constituie un contract.
 
 - Porniți de la o singură întrebare. Scurtați numele nodurilor; mutați inventarele claselor într-un tabel de responsabilități.
+- Explică săgețile și responsabilitatea sau limitele în cel puțin două buleturi concise; păstrează legenda colapsată.
 - Folosiți consecvent stilul compact de mai jos. Păstrați semantica diagramelor de secvență și stare.
 - Inspectați responsabilul real, POM-ul sau calea apelurilor înainte de a descrie o relație.
 - Inspectați randarea la lățimile desktop declarate. Sintaxa sursei nu demonstrează lizibilitatea sau adevărul de business.
@@ -40,8 +41,8 @@ flowchart LR
 <details>
 <summary>Legendă: intenție, responsabilitate și dovadă</summary>
 
-Săgețile selectează o responsabilitate delimitată și păstrează rezultatul observat.
-Acesta este un model de mentenanță; comportamentul aplicației cere testele selectate.
+- Săgețile selectează o responsabilitate delimitată și păstrează rezultatul observat.
+- Acesta este un model de mentenanță; comportamentul aplicației cere testele selectate.
 
 </details>
 
@@ -52,6 +53,11 @@ necesită în continuare o revizie reală a randării.
 </details>
 
 <a id="eight-direct-files-per-documentation-or-test-directory"></a>
+Păstrează docs/Testing.md ca responsabil al strategiei; folosește docs/testing
+doar pentru rețete și detalii de proiectare a testelor. Revizuiește Living
+Markdown și HTML împreună față de codul actual, păstrând cele douăsprezece
+principii și limita explicită a curățării.
+
 ## Opt fișiere directe pe director de documentație sau teste
 
 Cerința GOV-DIR-001: fiecare director cu Markdown menținut și fiecare director

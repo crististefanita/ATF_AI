@@ -28,9 +28,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată păstrarea și selecția explicită. Colectarea, mutarea și verificările
-publicației nu execută teste și nu certifică rezultatele lor. Un raport de test
-eșuat rămâne eșuat după colectare.
+- Săgețile arată păstrarea și selecția explicită.
+- Colectarea, mutarea și verificările publicației nu execută teste și nu certifică rezultatele lor.
+- Un raport de test eșuat rămâne eșuat după colectare.
 
 </details>
 

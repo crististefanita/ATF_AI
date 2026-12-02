@@ -79,8 +79,8 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată responsabilitatea dovezilor. Consecvența auditului este
-separată de succesul execuției și de acoperirea semantică exhaustivă.
+- Săgețile arată responsabilitatea dovezilor.
+- Consecvența auditului este separată de succesul execuției și de acoperirea semantică exhaustivă.
 
 </details>
 

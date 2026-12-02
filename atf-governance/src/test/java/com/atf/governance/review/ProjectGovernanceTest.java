@@ -138,7 +138,7 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(report.contains("DOC-DIAGRAM-DISCLOSURE"));
         String repair = diagram.replace("flowchart TB", DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR")
                 .replace("A[Intent] --> B[Evidence]", "A[Intent] -->|guides| B[Evidence]")
-                + "\n<details>\n<summary>Legend: evidence direction</summary>\n\nArrows connect intent to observed evidence.\n</details>\n";
+                + "\n<details>\n<summary>Legend: evidence direction</summary>\n\n- Arrows connect intent to observed evidence.\n- Local observations retain their fixture boundary.\n</details>\n";
         write("README.md", repair);
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("horizontal")), 0);
         Assert.assertTrue(DocumentationPresentationRules.validatePortable("atf-core/README.md", List.of(repair.split("\\R", -1))).isEmpty(),

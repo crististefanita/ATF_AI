@@ -23,6 +23,12 @@ Lucrul încheiat se retrage din tabelul activ. [Politica responsabilităților](
 și [ghidul auditului](../quality/Static_Analysis.md) dețin comportamentul actual; Git păstrează
 sursele originale, observațiile eșuate și narațiunile încheiate M-012/M-013.
 
+Revizuirea documentației păstrează Testing.md la calea canonică, reconciliază
+perechea Living cu responsabilii actuali și conservă cele douăsprezece principii.
+Legendele diagramelor folosesc buleturi schematice în secțiuni colapsate;
+controalele de componentă păstrează abaterile cu proză, repararea reală și
+diagnosticele utile. Limita curățării LD-11 și criteriile M-014/M-016 rămân explicite.
+
 <a id="recording-and-closing-feedback"></a>
 ## Înregistrarea și închiderea feedback-ului
 

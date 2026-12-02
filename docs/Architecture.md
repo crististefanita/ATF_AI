@@ -24,9 +24,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată dependențe de compilare selectate. Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
-
-Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
+- Săgețile continue arată dependențe de compilare selectate.
+- Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
+- Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
 
 </details>
 
@@ -90,8 +90,8 @@ sequenceDiagram
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată apeluri sau publicări direcționate; cea punctată întoarce
-o stare observată. Secvența arată limitele responsabilităților, fără să enumere fiecare apel TestNG.
+- Săgețile continue arată apeluri sau publicări direcționate; cea punctată întoarce o stare observată.
+- Secvența arată limitele responsabilităților, fără să enumere fiecare apel TestNG.
 
 </details>
 

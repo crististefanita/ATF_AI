@@ -539,8 +539,8 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile descriu revizia publicării, nu comportamentul aplicației. Identitățile
-surselor și execuțiilor originale rămân neschimbate de o actualizare a prezentării.
+- Săgețile descriu revizia publicării, nu comportamentul aplicației.
+- Identitățile surselor și execuțiilor originale rămân neschimbate de o actualizare a prezentării.
 
 </details>
 

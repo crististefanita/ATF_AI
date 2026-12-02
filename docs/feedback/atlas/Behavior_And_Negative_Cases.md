@@ -26,9 +26,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată asamblarea dovezilor și verificările de întreținere. Nu introduc un
-flux nou de produs. Revizia umană rămâne responsabilă pentru a stabili dacă fiecare caz
-descrie implementarea și aserțiunea efective.
+- Săgețile arată asamblarea dovezilor și verificările de întreținere.
+- Nu introduc un flux nou de produs.
+- Revizia umană rămâne responsabilă pentru a stabili dacă fiecare caz descrie implementarea și aserțiunea efective.
 
 </details>
 

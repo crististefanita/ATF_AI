@@ -46,9 +46,11 @@ flowchart LR
 <details>
 <summary>Legendă: dependențe și limita reutilizării</summary>
 
-Săgețile continue arată utilizarea bibliotecilor. API deține execuția HTTP și
-contractele răspunsurilor; Core oferă configurarea și raportarea neutră. Adaptoarele
-de browser și Extent sunt opțiuni independente. Endpoint-urile și datele de produs aparțin consumatorului.
+- Săgețile continue arată utilizarea bibliotecilor.
+- API deține execuția HTTP și contractele răspunsurilor;
+- Core oferă configurarea și raportarea neutră.
+- Adaptoarele de browser și Extent sunt opțiuni independente.
+- Endpoint-urile și datele de produs aparțin consumatorului.
 
 </details>
 
@@ -139,9 +141,9 @@ flowchart LR
 <details>
 <summary>Legendă: observație, programare și acceptanță</summary>
 
-Săgețile arată o invocare de polling. Helper-ul returnează ultima observație la
-expirarea bugetului; validatorul decide acceptanța. Un callback poate bloca,
-deci consumatorul limitează separat cererea de rețea sau procesul.
+- Săgețile arată o invocare de polling.
+- Helper-ul returnează ultima observație la expirarea bugetului; validatorul decide acceptanța.
+- Un callback poate bloca, deci consumatorul limitează separat cererea de rețea sau procesul.
 
 </details>
 

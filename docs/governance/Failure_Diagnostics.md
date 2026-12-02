@@ -27,9 +27,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată o corecție bazată pe dovada observată. O reverificare eșuată
-revine la investigare; o remediere sugerată devine verificată numai prin
-inspecție și execuție. Feedback-ul închide numai criteriile de acceptanță demonstrate.
+- Săgețile arată o corecție bazată pe dovada observată.
+- O reverificare eșuată revine la investigare; o remediere sugerată devine verificată numai prin inspecție și execuție.
+- Feedback-ul închide numai criteriile de acceptanță demonstrate.
 
 </details>
 

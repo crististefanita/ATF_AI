@@ -46,7 +46,9 @@ flowchart LR
 <details>
 <summary>Legendă: selecție, responsabilitate și rezultate</summary>
 
-Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implementarea Extent. Modulul deține publicarea, sesiunile, atașamentele și finalizarea. Acceptanța agregată produce un cititor Extent separat din cazurile executate.
+- Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implementarea Extent.
+- Modulul deține publicarea, sesiunile, atașamentele și finalizarea.
+- Acceptanța agregată produce un cititor Extent separat din cazurile executate.
 
 </details>
 

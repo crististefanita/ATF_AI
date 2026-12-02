@@ -21,10 +21,10 @@ flowchart LR
 <details>
 <summary>Legendă: execuție, dovezi și revizuire</summary>
 
-Săgețile descriu un singur reper de sursă. Procesul reușit al analizorului
-confirmă execuția; constatările cer revizuire. Cazul remediat primește o rulare
-separată. Păstrează rezultatul anterior și distinge defecte confirmate, modele
-justificate, fals pozitive și recomandări din afara scopului curent.
+- Săgețile descriu un singur reper de sursă.
+- Procesul reușit al analizorului confirmă execuția; constatările cer revizuire.
+- Cazul remediat primește o rulare separată.
+- Păstrează rezultatul anterior și distinge defecte confirmate, modele justificate, fals pozitive și recomandări din afara scopului curent.
 
 </details>
 

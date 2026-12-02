@@ -23,9 +23,10 @@ flowchart LR
 <details>
 <summary>Legendă: responsabilitate și dovadă</summary>
 
-Săgețile arată ordinea verificării. Fixture-ul precede acțiunea și eliberează contextul
-la sfârșitul invocării. Fluxul oferă observații; validarea compară cu un rezultat
-așteptat independent. Raportarea păstrează verdictul și limitele, fără a înlocui oracolul.
+- Săgețile arată ordinea verificării.
+- Fixture-ul precede acțiunea și eliberează contextul la sfârșitul invocării.
+- Fluxul oferă observații; validarea compară cu un rezultat așteptat independent.
+- Raportarea păstrează verdictul și limitele, fără a înlocui oracolul.
 
 </details>
 

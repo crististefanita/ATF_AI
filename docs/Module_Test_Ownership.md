@@ -34,9 +34,9 @@ flowchart LR
 <details>
 <summary>Legendă: responsabilitatea verificării și dovada</summary>
 
-Săgețile arată responsabilitatea verificării. Rezultatele locale unei biblioteci
-protejează contractele declarate; componentele produsului și verificările dintre
-furnizori au subiecte distincte. Scenariile existente ale aplicației rămân selecții opționale explicite.
+- Săgețile arată responsabilitatea verificării.
+- Rezultatele locale unei biblioteci protejează contractele declarate; componentele produsului și verificările dintre furnizori au subiecte distincte.
+- Scenariile existente ale aplicației rămân selecții opționale explicite.
 
 </details>
 
@@ -72,10 +72,9 @@ flowchart LR
 <details>
 <summary>Legendă: classpath pentru execuție și verificare</summary>
 
-Săgeata continuă de execuție reprezintă o dependență normală de bibliotecă.
-Săgeata punctată există numai la verificare. JAR-ul de test partajat conține
-atât clasele de test Core, cât și fixture-uri; suitele explicite ale proprietarilor
-împiedică executarea implicită a acelor clase dependente în alt modul.
+- Săgeata continuă de execuție reprezintă o dependență normală de bibliotecă.
+- Săgeata punctată există numai la verificare.
+- JAR-ul de test partajat conține atât clasele de test Core, cât și fixture-uri; suitele explicite ale proprietarilor împiedică executarea implicită a acelor clase dependente în alt modul.
 
 </details>
 

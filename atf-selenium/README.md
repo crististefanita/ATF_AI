@@ -45,7 +45,9 @@ flowchart LR
 <details>
 <summary>Legendă: selecție și responsabilitatea sesiunii</summary>
 
-Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire. Furnizorul creează motorul Selenium, iar UIActions îl folosește prin contractul neutru. Motorul deține sesiunea; tipurile SDK rămân în adaptor.
+- Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire.
+- Furnizorul creează motorul Selenium, iar UIActions îl folosește prin contractul neutru.
+- Motorul deține sesiunea; tipurile SDK rămân în adaptor.
 
 </details>
 

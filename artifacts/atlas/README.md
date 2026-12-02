@@ -43,9 +43,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată secvența analizei. Fiecare concluzie factuală trimite la o sursă
-observată sau la un rezultat de execuție păstrat. Necunoscutele rămân vizibile,
-fără a fi completate din arhitectura unui proiect fără legătură.
+- Săgețile arată secvența analizei.
+- Fiecare concluzie factuală trimite la o sursă observată sau la un rezultat de execuție păstrat.
+- Necunoscutele rămân vizibile, fără a fi completate din arhitectura unui proiect fără legătură.
 
 </details>
 

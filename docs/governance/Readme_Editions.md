@@ -46,9 +46,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva
-observată la responsabil. Verificările urmează revizuirii textelor complete.
-Publicarea urmează stării sursă validate și nu stabilește singură calitatea semantică.
+- Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva observată la responsabil.
+- Verificările urmează revizuirii textelor complete.
+- Publicarea urmează stării sursă validate și nu stabilește singură calitatea semantică.
 
 </details>
 

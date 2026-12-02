@@ -49,7 +49,10 @@ flowchart LR
 <details>
 <summary>Legendă: compoziție și granița dependențelor</summary>
 
-Săgețile continue arată configurarea și ciclul de viață care folosește motorul UI neutru și evenimentele de raportare. Săgețile punctate arată implementări externe ale contractelor Core; Core nu depinde de niciuna. Execuția API aparține [atf-api](../atf-api/README.md).
+- Săgețile continue arată configurarea și ciclul de viață care folosește motorul UI neutru și evenimentele de raportare.
+- Săgețile punctate arată implementări externe ale contractelor Core;
+- Core nu depinde de niciuna.
+- Execuția API aparține [atf-api](../atf-api/README.md).
 
 </details>
 
@@ -126,7 +129,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Validarea precedă alocarea. Ramura de eșec eliberează numai resursele dobândite și păstrează cauza inițială, cu eșecurile distincte de curățare suprimate. Închiderea normală eliberează sesiunea și curăță starea interacțiunilor chiar dacă motorul aruncă o excepție.
+- Validarea precedă alocarea.
+- Ramura de eșec eliberează numai resursele dobândite și păstrează cauza inițială, cu eșecurile distincte de curățare suprimate.
+- Închiderea normală eliberează sesiunea și curăță starea interacțiunilor chiar dacă motorul aruncă o excepție.
 
 </details>
 

@@ -44,6 +44,8 @@ limitele originale ale execuției.
 [Politica pentru cod și documentație](governance/Code_And_Documentation_Policy.md) definește regulile de revizuire.
 
 - README-urile modulelor descriu utilizarea și verificarea; ghidurile pachetelor explică responsabilitățile locale.
+- Testing.md rămâne aici ca responsabil al strategiei; testing/ conține rețete și detalii de proiectare a testelor.
+- Living Markdown deține contractele păstrate între straturi; versiunea HTML proiectează același conținut.
 - [Atlasul](../atf-atlas/README.md) separat leagă capabilitățile de sursele și testele existente și de limitele dovezilor.
 - Trimite către acești responsabili în loc să copiezi contractele într-un alt ghid.
 

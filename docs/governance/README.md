@@ -37,10 +37,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Fluxul leagă o afirmație factuală de responsabilul și dovada sa. O verificare eșuată
-revine la sursa sau documentul responsabil; nu autorizează slăbirea verificării.
-Regulile stabile rămân în ghidul responsabilului, iar feedback-ul înregistrează lacunele
-rămase și dovezile de închidere la limitele declarate.
+- Fluxul leagă o afirmație factuală de responsabilul și dovada sa.
+- O verificare eșuată revine la sursa sau documentul responsabil; nu autorizează slăbirea verificării.
+- Regulile stabile rămân în ghidul responsabilului, iar feedback-ul înregistrează lacunele rămase și dovezile de închidere la limitele declarate.
 
 </details>
 
@@ -84,10 +83,9 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile disting verificările automate de revizuirea semantică și vizuală. Ambele
-trasee contribuie cu dovezi; niciunul nu certifică singur o traducere sau întregul
-comportament de execuție. Urmează [procedura de revizuire](Code_And_Documentation_Policy.md#apply-the-documentation-review-in-practice)
-și [contractul edițiilor](Readme_Editions.md) înainte de sincronizare.
+- Săgețile disting verificările automate de revizuirea semantică și vizuală.
+- Ambele trasee contribuie cu dovezi; niciunul nu certifică singur o traducere sau întregul comportament de execuție.
+- Urmează [procedura de revizuire](Code_And_Documentation_Policy.md#apply-the-documentation-review-in-practice) și [contractul edițiilor](Readme_Editions.md) înainte de sincronizare.
 
 </details>
 

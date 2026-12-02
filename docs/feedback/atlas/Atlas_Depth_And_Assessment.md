@@ -29,12 +29,11 @@ flowchart LR
 <details>
 <summary>Legendă: relații și limita dovezii</summary>
 
-Săgețile arată succesiunea reviziei. Un control mecanic trecut verifică structura
-și proveniența declarate; revizorul verifică în continuare sensul de la sursă la proză.
-Feedback-ul rămâne IN PROGRESS până când verificările sale declarate se finalizează. Prioritatea și
-calitatea folosesc grilele separate din [registru](../README.md); niciuna nu reprezintă o
-rată de trecere a testelor. Calitatea inițială rămâne păstrată când calitatea livrată este
-înregistrată ulterior.
+- Săgețile arată succesiunea reviziei.
+- Un control mecanic trecut verifică structura și proveniența declarate; revizorul verifică în continuare sensul de la sursă la proză.
+- Feedback-ul rămâne IN PROGRESS până când verificările sale declarate se finalizează.
+- Prioritatea și calitatea folosesc grilele separate din [registru](../README.md); niciuna nu reprezintă o rată de trecere a testelor.
+- Calitatea inițială rămâne păstrată când calitatea livrată este înregistrată ulterior.
 
 </details>
 
