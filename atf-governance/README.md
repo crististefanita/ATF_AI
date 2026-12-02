@@ -63,6 +63,11 @@ Păstrează rapoartele originale, respinge intrările incomplete și verifică s
 [Ghidul auditului](../docs/quality/Static_Analysis.md#maintained-audit-command) deține comenzile
 colapsate, stările, limitele blocării și structura dovezilor.
 
+[Ciclul guvernat de îmbunătățire](../docs/quality/Static_Analysis.md#governed-improvement-loop)
+leagă observații, contraexemple, corecții și cunoaștere revizuită.
+[Evaluatorul documentației API](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
+deține faptele configurației în spatele fațadei Markdown existente.
+
 <a id="ownership"></a>
 <a id="reusable-project-review"></a>
 ## Revizia reutilizabilă a proiectelor

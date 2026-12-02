@@ -203,3 +203,20 @@ specifice testării. Introdu un serviciu sau flux pentru operații reale ori
 compoziție; folosește un validator pentru comparația independentă așteptat/observat.
 [Procesul de analiză statică](../quality/Static_Analysis.md) furnizează candidați
 de revizie pentru dimensiune și duplicare, fără a trata numărul de linii drept corectitudine.
+
+<a id="additional-e2e-decision"></a>
+<a id="proof-before-an-additional-journey"></a>
+## Dovadă înaintea unui traseu suplimentar
+
+Un E2E suplimentar cere o lipsă business denumită pe care traseele existente și
+verificările de nivel inferior nu o pot dovedi. Înregistrează ținta, identitățile,
+rezultatul observabil și curățarea înaintea alegerii acestei limite de execuție.
+
+Contractele existente ale trimiterii înregistrării verifică acum ambele fabrici
+cu un eșec al unui câmp obligatoriu. Verifică aceeași cauză, absența scrierilor
+ulterioare și zero trimiteri, fără browser. Aceasta dovedește oprirea locală;
+traseele existente rămân responsabile pentru înregistrarea și profilul reale.
+
+Păstrează lipsa și planul dovezii în [feedback](../feedback/README.md).
+Adaugă un traseu după revizia lipsei și a mediului controlat, apoi actualizează
+împreună inventarul executabil, suita responsabilă și ghidurile EN/RO.

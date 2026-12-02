@@ -677,8 +677,12 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
+| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
 
 Parsarea Markdown comună rămâne în fațadă în această extragere incrementală.
+Fațada setărilor API deleagă evaluatorului înregistrat; apelanții și codurile
+diagnosticelor rămân stabile. [Ciclul de îmbunătățire](../quality/Static_Analysis.md#governed-improvement-loop)
+cere dovezi independente înaintea promovării unei observații revizuite într-o regulă.
 Coeziunea pachetelor se revizuiește separat de lungimea fișierelor. Păstrați
 contractele clientului API separate de validare; helperii de teste rămân lângă
 responsabilul dovezii. Pragul de dimensiune este consultativ până când perimetrul,
