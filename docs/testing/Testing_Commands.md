@@ -465,7 +465,7 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 | Rezultate Surefire/TestNG | target/surefire-reports al fiecărui modul testat |
 | Rezultate între module | atf-tests/target/surefire-reports |
 | Rapoarte Extent | atf-tests/target/reports |
-| Publicare Extent agregată | atf-reporting/target/atf-core-aggregate-report-extent/extent/ATFCoreAggregateExtentReport.html |
+| Publicare Extent agregată | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
 | Rezumatul și înregistrarea rulării independente | `artifacts/runs/<unique-id>/README.md` și run.json |
 
 Raportul agregat păstrează calea nativă a producătorului. Proprietățile de execuție

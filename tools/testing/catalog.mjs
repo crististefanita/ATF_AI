@@ -91,7 +91,7 @@ const steps = {
     [...reportingReactor.filter(module => module !== 'atf-reporting').map(localSuite),
       suite('atf-reporting', 'aggregate'), 'artifacts/reports/README.md',
       'atf-reporting/src/main/java/com/reporting/aggregate/artifact/AggregateReportFiles.java',
-      'atf-reporting/src/test/java/com/reporting/contract/aggregate/AtfCoreAggregateArtifacts.java']),
+      'atf-reporting/src/test/java/com/reporting/contract/config/AtfCoreAggregateConfig.java']),
   browser: maven('browser', 'browser', ['-o', '-Pbrowser', 'test'], modules,
     modules.map(module => browserModules.includes(module) ? suite(module, 'browser') : localSuite(module)),
     { requiresPreflight: 'prepared-browsers' }),
