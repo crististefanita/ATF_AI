@@ -25,7 +25,7 @@ din rapoarte istorice.
 ## Verificare
 
 Profilul aggregate selectează suita din [atf-reporting](../../../../../../pom.xml), cu rezultatele native în modulul responsabil. Directorul implicit al raportului este
-atf-reporting/target/atf-core-aggregate-report-extent.
+atf-reporting/target/atf-core-aggregate-report.
 
 <details>
 <summary>Comanda de publicare agregată</summary>
