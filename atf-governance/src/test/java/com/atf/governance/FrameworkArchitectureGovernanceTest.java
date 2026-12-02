@@ -132,6 +132,9 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write("atf-atlas/intake/Project_Map_Template.md", "# Project map\n");
             String drive = "R:";
             String machinePath = drive + "/private/report";
+            String runBundle = "artifacts/runs/report-run";
+            fixture.write(runBundle + "/README.md", "# Run receipt\n" + machinePath + "\n[Native proof](missing.xml)\n");
+            fixture.write(runBundle + "/quality/result.txt", machinePath);
             fixture.write("artifacts/reports/runs/run/index.html", machinePath);
             fixture.write("artifacts/atlas/runs/project/run/map.md", machinePath);
             fixture.write("artifacts/reports/current/native.xml", machinePath);
@@ -147,6 +150,10 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write(nestedOwned, "# Maintained contract\n");
             String nestedRunsOwned = "docs/artifacts/reports/runs/contract.md";
             fixture.write(nestedRunsOwned, "# Maintained run contract\n");
+            String nestedRunGuide = "docs/artifacts/runs/README.md";
+            fixture.write(nestedRunGuide, "# Maintained run guidance\n");
+            String ownedRunResource = "atf-core/src/main/resources/artifacts/runs/contract.json";
+            fixture.write(ownedRunResource, "{}");
             fixture.write("artifacts/reports/current/e2e/deep/report.json", "{}");
             fixture.write("target/ignored/deep/Generated.java", "class Generated {}\n");
             fixture.write(".git/ignored/deep/Generated.java", "class Generated {}\n");
@@ -154,7 +161,7 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write("atf-core/src/main/resources/target/owned/contract.json", "{}");
             List<Path> visited = new java.util.ArrayList<>();
             List<java.nio.file.Path> files = GovernanceFiles.files(fixture.root, "", visited::add);
-            for (String excluded : List.of("target/ignored", ".git/ignored", ".tmp/ignored", "artifacts/reports/current/e2e")) {
+            for (String excluded : List.of("target/ignored", ".git/ignored", ".tmp/ignored", "artifacts/reports/current/e2e", runBundle)) {
                 Assert.assertFalse(visited.stream().anyMatch(path -> path.startsWith(fixture.root.resolve(excluded))),
                         "Excluded generated descendants must not be traversed: " + excluded);
             }
@@ -168,12 +175,19 @@ public class FrameworkArchitectureGovernanceTest {
             Assert.assertTrue(files.contains(fixture.root.resolve(publicationOwned)), "Owned publication resources remain source.");
             Assert.assertTrue(files.contains(fixture.root.resolve(nestedOwned)), "Only reactor-root current publications are excluded.");
             Assert.assertTrue(files.contains(fixture.root.resolve(nestedRunsOwned)), "Nested maintained run documents remain governed.");
+            Assert.assertTrue(files.contains(fixture.root.resolve(nestedRunGuide)), "A maintained guide outside reactor-root run evidence remains governed.");
+            Assert.assertTrue(files.contains(fixture.root.resolve(ownedRunResource)), "Owned run resources remain governed.");
+            Assert.assertFalse(files.stream().anyMatch(path -> path.startsWith(fixture.root.resolve(runBundle))),
+                    "Generated run guides and evidence are outside the maintained inventory.");
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/reports/runs/run/index.html")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/atlas/runs/project/run/map.md")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/reports/current/native.xml")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/atlas/current/project/atlas.html")));
             Assert.assertFalse(files.contains(fixture.root.resolve("artifacts/publication.json")));
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "artifacts/README.md:3 DOC-LINK");
+            List<String> documentation = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(documentation, "artifacts/README.md:3 DOC-LINK");
+            Assert.assertFalse(documentation.stream().anyMatch(finding -> finding.startsWith(runBundle)),
+                    "Generated run guides must not produce source documentation findings.");
             assertValid(GovernanceFiles.validatePortablePaths(fixture.root));
         }
         try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture(Files.createDirectories(Path.of("target")))) {

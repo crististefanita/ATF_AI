@@ -5,7 +5,7 @@
 
 Extent prezintă rezultatele, pașii și atașamentele selecției executate prin
 [Reporting](../../atf-reporting/README.md). XML-ul nativ, sursele capturate și
-auditurile rămân împreună în istoricul extern al acelei rulări.
+auditurile rămân împreună în pachetul înregistrat al rulării sau arhiva sa externă originală.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -23,6 +23,32 @@ Extent -->|afișează| Reader["Index în proiect"]
 - Un raport copiat sau o verificare de structură nu demonstrează o execuție nouă.
 
 </details>
+
+<a id="standalone-reporting-receipt"></a>
+## Înregistrarea independentă a raportării
+
+Profilul extent menținut execută agregarea existentă a raportării într-o copie
+izolată, fiind invocat din rădăcina unui checkout cu sursa comisă. Scrie raportul
+nativ la `artifacts/runs/<unique-id>/extent/report/ATFCoreAggregateExtentReport.html`.
+Deschide mai întâi README.md al rulării: trimite la run.json, rezultatele
+controalelor independente, XML/loguri originale și hash-urile artefactelor înregistrate.
+
+<details>
+<summary>Planifică și execută selecția Extent existentă de raportare</summary>
+
+```powershell
+node tools/testing/run.mjs extent --plan
+node tools/testing/run.mjs extent
+```
+
+</details>
+
+Planul afișează doar JSON și nu execută teste. Raportarea acoperă selecția proprie;
+nu oferă acceptanță externă/live. Un rezultat nativ eșuat sau incomplet își
+păstrează starea.
+
+[Contractul rulării](../README.md#governed-test-runs) separă
+aceste dovezi de publicarea anterioară reports/current.
 
 <a id="where-to-read-extent-reports"></a>
 ## Unde citim rapoartele Extent
@@ -60,8 +86,10 @@ iar [contractul artefactelor](../README.md) delimitează publicarea din proiect.
 <a id="collection"></a>
 ## Colectare
 
-Colectorul păstrează o rulare completă într-o destinație externă unică, cu
+Pentru capturile brute anterioare, colectorul păstrează o rulare completă într-o destinație externă unică, cu
 manifest și hash-uri. Nu suprascrie o rulare existentă și nu deduce verdictul testelor.
+Execuțiile independente înregistrează deja dovezile selectate într-un pachet unic
+al rulării; păstrează acea înregistrare alături de fișierele native originale.
 
 <details>
 <summary>Colectați dovezile originale în istoricul extern</summary>
@@ -108,9 +136,24 @@ node --test tools/collect-artifacts.test.mjs tools/publication/extent-publicatio
 
 </details>
 
-Controlul publicării acceptă checkout-ul curat sau cititoare Extent cu index și
-resurse valide. Respinge XML/JSON/TAP, Atlasuri, arhive, fișiere străine, legături
-simbolice și cititoare lipsă; auditul verdictelor rămâne separat în dovezile externe.
+Controlul structurii verifică separarea directoarelor și cititoarele Extent
+selectate cu resurse valide. Subarborele cititoarelor selectate respinge
+XML/JSON/TAP, Atlasuri, arhive, fișiere străine, legături simbolice și cititoare lipsă.
+
+<details>
+<summary>Verifică fișierele indexate ale unei rulări independente capturate</summary>
+
+Înlocuiește recorded-run-id cu numele directorului capturat sub artifacts/runs.
+
+```powershell
+node tools/testing/run.mjs --verify 'recorded-run-id'
+```
+
+</details>
+
+Verificatorul separat al rulării controlează țintele și hash-urile înregistrate.
+Verdictele native și datele originale ale analizoarelor/acoperirii își păstrează
+scopul; verificarea integrității nu execută teste și nu schimbă un rezultat eșuat.
 
 <details>
 <summary>Rute anterioare ale raportării</summary>

@@ -97,6 +97,32 @@ modulelor stau în target. Configurația portabilă folosește locații relative
 <a id="maintained-audit-command"></a>
 ## Comanda menținută pentru audit
 
+Profilul independent quality compilează inițial și invocă auditul existent
+într-o execuție izolată. Pornește din rădăcina unui checkout cu sursa comisă, în
+mediul menținut cu Node.js 24+, JDK, Maven și Git.
+
+<details>
+<summary>Inspectează planul de încredere și rulează auditul de calitate menținut</summary>
+
+```powershell
+node tools/testing/run.mjs quality --plan
+node tools/testing/run.mjs quality
+```
+
+</details>
+
+Înregistrarea independentă din `artifacts/runs/<unique-id>/` trimite la compilarea
+inițială și audit ca pași cu scop independent. Înregistrarea auditului nativ rămâne
+la quality/quality/audit/run.json în acel pachet, alături de logurile originale,
+rapoarte și hash-urile artefactelor.
+
+Cititoarele analizoarelor își păstrează tipul
+nativ; extent/ este rezervat HTML-ului Extent nativ. Compilarea inițială pregătită
+nu oferă dovadă de test, iar un rezultat analizat cere în continuare revizuirea constatărilor.
+
+Stările QualityAudit native de mai jos descriu acel producător, separat de starea
+terminală a rulării independente și rezultatele controalelor celorlalte profiluri.
+
 Folosește [punctul de intrare QualityAudit](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java),
 bazat pe JDK, dintr-o copie izolată și curată. Comanda rulează metodele fixate de
 guvernanță, apoi SpotBugs, PMD/CPD și Checkstyle, secvențial. Verify păstrează suita

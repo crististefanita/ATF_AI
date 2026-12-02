@@ -74,6 +74,26 @@ flowchart LR
 | Playwright | [Furnizor Playwright](../../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Resurse dobândite, starea paginii și răspunsul | Colaboratorii nu dovedesc comportamentul Chromium |
 | Selenium | [Furnizor Selenium](../../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Resurse dobândite, starea paginii și răspunsul | Dovada browserului se leagă de binarul, driverul și CDP-ul tipizat selectate |
 
+<a id="standalone-selection"></a>
+<a id="governed-test-runs"></a>
+## Selecție independentă și înregistrări ale rulărilor
+
+Folosește [punctul de intrare independent](Testing_Commands.md#standalone-execution)
+din rădăcina unui checkout cu sursa comisă. Catalogul local de încredere leagă
+profilul de comenzi fixe și ancore de sursă cu hash. Regăsirea planului afișează
+selecția; execuția gestionează izolarea și produce un pachet ignorat, identificat
+unic, cu README.md și run.json în rădăcină.
+
+- Profilurile unit și component selectează contracte focalizate existente; local și governance păstrează selecțiile Java și Node menținute.
+- Coverage înregistrează contoarele execuției, quality păstrează observațiile analizoarelor, iar extent reține acceptanța nativă a raportării.
+- Execuția în browser este o selecție explicită pe fixture-uri locale controlate, cu browsere reale pregătite.
+- Profilul all acoperă axele locale menținute; suitele externe/live și implementarea în mediu rămân separate.
+- Citește starea și dovezile native ale fiecărui control. Un control eșuat, incomplet, blocat sau omis nu oferă dovadă de reușită.
+
+[Contractul artefactelor](../../artifacts/README.md#governed-test-runs) deține
+înregistrarea și păstrarea rulărilor. Starea terminală a orchestrării descrie
+rularea; rezultatele native susțin afirmațiile limitate ale controalelor cu scop independent.
+
 <a id="local-baseline"></a>
 ## Verificarea locală de bază
 
@@ -141,6 +161,9 @@ pentru verificările selectate ale integrării și raportului.
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](../Module_Test_Ownership.md) |
 | Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](../Development.md) |
 
-Rulați din rădăcina reactorului copiei de validare. Păstrați compilările, cache-urile
-și istoricul rulărilor în afara checkout-urilor sursă și live; păstrați [principiile de arhitectură](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
+Invocă punctul de intrare independent din checkout-ul cu sursa comisă; rulează
+rețetele native manuale din rădăcina reactorului unei copii de validare. Păstrează
+compilările și cache-urile izolate, iar înregistrările colectate în
+`artifacts/runs/<unique-id>/`, conform [contractului artefactelor](../../artifacts/README.md).
+Păstrează [principiile de arhitectură](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 la revizia ciclului de viață, pașilor auditabili și validărilor business.

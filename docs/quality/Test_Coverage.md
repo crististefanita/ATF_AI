@@ -67,8 +67,29 @@ O compilare reușită nu demonstrează singură că măsurarea este completă.
 <a id="reproducible-use"></a>
 ## Utilizare reproductibilă
 
+Profilul independent coverage măsoară selecția Java locală implicită completă
+prin producătorul coverage-audit existent. Invocă-l din rădăcina unui checkout
+cu sursa comisă; lansatorul gestionează compilarea izolată.
+
+<details>
+<summary>Planifică și rulează selecția menținută de acoperire</summary>
+
+```powershell
+node tools/testing/run.mjs coverage --plan
+node tools/testing/run.mjs coverage
+```
+
+</details>
+
+README.md și run.json ale rulării înregistrează verdictele native originale,
+intrările și hash-urile artefactelor. Rapoartele de acoperire rămân sub
+`coverage/<module>/report/index.html` în `artifacts/runs/<unique-id>/`; sunt măsurări
+JaCoCo, separate de HTML-ul Extent nativ din extent/. Finalizarea unui plan sau a
+orchestrării nu validează singură cohorta, numitorul ori completitudinea măsurării.
+
 Rulați [rețetele colapsate de acoperire](../testing/Testing_Commands.md#coverage-audit)
-dintr-o copie izolată de validare. Profilul scrie date per modul în
+manual dintr-o copie izolată de validare când reproduceți producătorul nativ.
+Profilul scrie date per modul în
 target/coverage/jacoco.exec și HTML/XML/CSV în target/coverage/report.
 
 | Înregistrare necesară | Păstrați extern |
@@ -91,8 +112,9 @@ argumentele lipsă ale agentului, formatele lipsă și filtrarea generală. Cont
 invalide sunt reparate și reverificate; rulările native califică separat instrumentarea efectivă.
 
 Acoperirea rulează separat de comanda QualityAudit pentru analiză statică.
-Păstrați HTML, XML/CSV și exec în afara artefactelor proiectului, conform
-[contractului de publicare doar Extent](../../artifacts/README.md). [Feedback-ul](../feedback/README.md)
+Păstrați HTML, XML/CSV și exec în pachetul înregistrat al rulării sau arhiva externă
+originală, conform [contractului artefactelor](../../artifacts/README.md#governed-test-runs).
+Separați-le de rapoartele Extent selectate. [Feedback-ul](../feedback/README.md)
 păstrează acceptanța în așteptare; măsurările finalizate rămân dovezi externe.
 
 Pentru [colecțiile API](../../atf-api/README.md#collection-validation), comparați

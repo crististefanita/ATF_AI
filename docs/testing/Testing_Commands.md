@@ -5,10 +5,69 @@ Alege limitele dovezii în [Testare](Testing.md) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 
+<a id="standalone-execution"></a>
+## Execuție independentă
+
+Invocă punctul de intrare menținut din rădăcina unui checkout cu sursa comisă.
+Acesta regăsește un profil aprobat în catalogul local, verifică ancorele de sursă
+de încredere și hash-urile, apoi gestionează execuția izolată și colectarea
+dovezilor.
+
+Pregătește Git, Node.js 24+, JDK și Maven; execuția în browser cere și
+mediile pregătite mai jos. Lansatorul acceptă nume de profil și --plan, cu
+argumente fixe, fără comenzi shell arbitrare sau generate de un LLM.
+Modul separat `--verify <run-id>` verifică țintele și hash-urile înregistrate ale unei rulări existente.
+
+Folosește JAVA_HOME sau un JDK în PATH; quality cere și MAVEN_HOME. Opțiunea
+ATF_WORK_ROOT alege un director existent pentru clonele temporare, în afara
+checkout-ului (altfel se folosește directorul temporar al sistemului de operare).
+ATF_MAVEN_REPO selectează un cache Maven furnizat de apelant.
+
+| Profil | Selecție menținută | Limita dovezii |
+|---|---|---|
+| unit | Clase Core existente, pur locale | Contractele unitare selectate |
+| component | Contracte API/Core existente, cu mediu controlat | Colaborarea componentelor selectate |
+| local | Suitele Java implicite ale reactorului și verificările Node menținute | Baza locală menținută completă |
+| governance | Selecția Java de guvernanță, cu dependențe și verificări Node | Contractele susținute de sursă, structură și instrumente |
+| coverage | Selecția Java locală implicită completă, cu coverage-audit | Contoarele execuției selectate și verdictele native |
+| quality | Compilarea inițială și producătorii QualityAudit existenți | Observațiile analizoarelor și completitudinea auditului în scopul lor |
+| extent | Agregarea existentă a raportării | Publicarea Extent nativă și testele sale proprii |
+| browser | Fixture-uri locale menținute pentru browser, selectate explicit | Browsere reale pregătite, pe pagini locale controlate |
+| all | Axele unit, component, Java local, Node, coverage, quality și Extent | Axele locale menținute complete; browser și suitele externe/live rămân separate |
+
+<details>
+<summary>Inspectează un plan de încredere și execută un profil menținut</summary>
+
+```powershell
+node tools/testing/run.mjs local --plan
+node tools/testing/run.mjs local
+node tools/testing/run.mjs all --plan
+node tools/testing/run.mjs all
+node tools/testing/run.mjs browser
+```
+
+</details>
+
+Planul afișează JSON doar la ieșirea standard; nu creează dovezi de execuție și
+nu rulează teste. Fiecare execuție creează `artifacts/runs/<unique-id>/`, ignorat de Git,
+cu README.md și run.json în rădăcină. Rezumatul trimite la dovezile pașilor după
+tip și stare, logurile/XML native originale și hash-urile artefactelor înregistrate.
+
+Doar extent/ conține HTML Extent nativ. Rapoartele native de acoperire și analiză
+își păstrează tipurile proprii; reports/current păstrează cititoarele selectate anterior.
+
+Citește rezultatele controalelor cu scop independent și erorile originale înaintea
+acceptării unei afirmații. Finalizarea orchestrării și trecerea unui control sunt
+observații distincte.
+
+Profilul all nu face implementare automată în mediu și nu
+pretinde acceptanță externă/live. Profilul browser este explicit și păstrează
+rezultatele fiecărui furnizor.
+
 <a id="run-location-and-scope"></a>
 ## Locația și domeniul rulării
 
-Rulează fiecare comandă Maven de mai jos din rădăcina reactorului unei copii
+Rulează fiecare comandă Maven manuală de mai jos din rădăcina reactorului unei copii
 temporare de validare, conform [Dezvoltare](../Development.md). Nu compila în
 checkout-ul de dezvoltare sau live. Păstrează cache-urile Maven/browser și dovezile
 fiecărei rulări în afara acestor checkout-uri sursă.
@@ -31,6 +90,9 @@ Comanda din rădăcină rulează suitele locale ale bibliotecilor,
 pentru configurație, execuție API, delegare UI și raportare. Exclud cazurile dependente
 de browser, fixture-urile cu eșec intenționat și scenariile live de aplicație.
 O compilare reușită sau o suită omisă nu reprezintă dovezi de execuție.
+
+Această rețetă Maven selectează suite Java. Profilul independent local rulează
+și verificările Node aprobate, înregistrând separat dovezile lor.
 
 <a id="selective-checks"></a>
 ## Verificări selective
@@ -404,9 +466,10 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 | Rezultate Surefire/TestNG | target/surefire-reports al fiecărui modul testat |
 | Rezultate între module | atf-tests/target/surefire-reports |
 | Rapoarte Extent | atf-tests/target/reports |
-| Publicare agregată | atf-reporting/target/atf-core-aggregate-report |
+| Publicare Extent agregată | atf-reporting/target/atf-core-aggregate-report-extent/extent/ATFCoreAggregateExtentReport.html |
+| Rezumatul și înregistrarea rulării independente | `artifacts/runs/<unique-id>/README.md` și run.json |
 
-Directorul agregat păstrează numele de compatibilitate. Proprietățile de execuție
+Raportul agregat păstrează calea nativă a producătorului. Proprietățile de execuție
 pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate
 pentru fiecare rulare de acceptanță, ca o rerulare focalizată să nu suprascrie XML-ul anterior.
 

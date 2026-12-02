@@ -15,6 +15,10 @@ Nu compila în checkout-ul de dezvoltare sau live. Copiază punctul de control d
 al sursei într-un director separat de validare și rulează Maven acolo. Folosește
 o copie nouă de validare sau o locație unică a dovezilor pentru fiecare rulare de acceptanță.
 
+Pentru profilurile guvernate, apelează [orchestratorul](testing/Testing.md#governed-test-runs)
+din checkout-ul curat. El pregătește copii temporare și păstrează rezultatele
+indexate în directorul ignorat artifacts/runs al apelantului.
+
 Începe din rădăcina reactorului de dezvoltare. Rezolvă suprascrierea opțională
 ATF_WORK_ROOT oferită de apelant sau derivă un director de lucru vecin din
 locația curentă a proiectului:
@@ -92,8 +96,9 @@ Păstrează separat rolurile rezultatelor:
   pentru fiecare proiect în arborii ignorați artifacts/reports/current și
   ${ATF_EVIDENCE_ROOT}/atlas/current din live. Respectă [contractul publicării artefactelor](../artifacts/README.md);
   aceste copii rămân date locale, separate de sincronizarea Git și execuția compilării.
-- Rulările complete, încercările eșuate, controalele temporare de randare și capturile
-  Atlas anterioare rămân împreună în istoricul extern imuabil.
+- Păstrează dosarele rulărilor guvernate în directorul ignorat artifacts/runs al apelantului.
+  Păstrează în istoricul extern punctele de control selectate pentru retenție îndelungată.
+- Păstrează în istoricul extern controalele temporare de randare și capturile Atlas anterioare.
 - Inventarul publicării consemnează identitățile sursei capturate; selectarea unui
   instantaneu nu îl transformă în cel mai recent HEAD.
 
@@ -111,7 +116,7 @@ sau un strat activ de instrucțiuni pentru agenți/skill-uri.
 explică responsabilitățile locale ale implementării. [Politica de revizuire](governance/Code_And_Documentation_Policy.md)
 canonică definește lista de verificare; ghidurile modulelor descriu numai aplicarea ei concretă.
 
-Guvernanța din atf-tests verifică responsabilitățile modulelor, limitele surselor și
+Guvernanța din atf-governance verifică responsabilitățile modulelor, limitele surselor și
 documentația menținută. Modificările unui control trebuie să păstreze un fixture util
 care eșuează sau o regresie comportamentală; simpla mutare a sursei nu justifică
 slăbirea unei limite.
