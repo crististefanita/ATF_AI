@@ -12,6 +12,74 @@ import java.util.Set;
 public final class StaticAnalysisRules {
     private StaticAnalysisRules() { }
 
+    /** Coverage is an explicit observation profile, separate from static-analyzer discovery. */
+    public static List<String> validateCoverage(Path root) throws Exception {
+        List<String> findings = new ArrayList<>();
+        Element pom = GovernanceFiles.pom(root.resolve("pom.xml"));
+        List<Element> profiles = named(GovernanceFiles.children(GovernanceFiles.child(pom, "profiles"), "profile"), "id", "coverage-audit");
+        if (profiles.size() != 1) return List.of(coverageProblem("COVERAGE-PROFILE", "declare exactly one opt-in coverage-audit profile"));
+        Element profile = profiles.get(0), properties = GovernanceFiles.child(profile, "properties");
+        if (GovernanceFiles.child(profile, "activation") != null
+                || GovernanceFiles.child(properties, "argLine") == null || GovernanceFiles.child(properties, "atf.coverage.argLine") == null
+                || !GovernanceFiles.text(properties, "argLine", "").isBlank()
+                || !GovernanceFiles.text(properties, "atf.coverage.argLine", "").isBlank())
+            findings.add(coverageProblem("COVERAGE-MODE", "keep activation explicit and both JVM argument defaults empty"));
+        List<Element> plugins = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(profile, "build"), "plugins"), "plugin");
+        List<Element> agents = named(plugins, "artifactId", "jacoco-maven-plugin");
+        if (agents.size() != 1) return List.of(coverageProblem("COVERAGE-TOOL", "declare one JaCoCo Maven plugin"));
+        Element agent = agents.get(0);
+        if (!"org.jacoco".equals(GovernanceFiles.text(agent, "groupId", ""))
+                || !GovernanceFiles.text(agent, "version", "").matches("[0-9]+(?:\\.[0-9]+)+"))
+            findings.add(coverageProblem("COVERAGE-VERSION", "pin a released numeric org.jacoco plugin version"));
+        for (String bypass : List.of("includes", "excludes", "rules", "check")) {
+            if (agent.getElementsByTagName(bypass).getLength() > 0)
+                findings.add(coverageProblem("COVERAGE-SCOPE", "remove unreviewed filtering or thresholds: " + bypass));
+        }
+        org.w3c.dom.NodeList skips = agent.getElementsByTagName("skip");
+        for (int index = 0; index < skips.getLength(); index++) if (!skips.item(index).getTextContent().strip().equals("false"))
+            findings.add(coverageProblem("COVERAGE-SCOPE", "do not skip the declared measurement"));
+        List<Element> executions = GovernanceFiles.children(GovernanceFiles.child(agent, "executions"), "execution");
+        if (executions.size() != 2) findings.add(coverageProblem("COVERAGE-LIFECYCLE", "retain exactly the capture and report executions"));
+        coverageExecution(executions, "coverage-data", "initialize", "prepare-agent", Map.of(
+                "propertyName", "atf.coverage.argLine", "destFile", "${project.build.directory}/coverage/jacoco.exec", "append", "false"), findings);
+        coverageExecution(executions, "coverage-report", "verify", "report", Map.of(
+                "dataFile", "${project.build.directory}/coverage/jacoco.exec", "outputDirectory", "${project.build.directory}/coverage/report"), findings);
+        List<Element> reports = named(executions, "id", "coverage-report");
+        if (reports.size() == 1) {
+            List<Element> formats = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(reports.get(0), "configuration"), "formats"), "format");
+            if (formats.size() != 3 || !formats.stream().map(Element::getTextContent).map(String::strip).collect(java.util.stream.Collectors.toSet()).equals(Set.of("HTML", "XML", "CSV")))
+                findings.add(coverageProblem("COVERAGE-FORMATS", "retain native HTML, XML and CSV outputs"));
+        }
+        List<Element> forks = named(plugins, "artifactId", "maven-surefire-plugin");
+        Element config = forks.size() == 1 ? GovernanceFiles.child(forks.get(0), "configuration") : null;
+        if (!"@{atf.coverage.argLine} ${argLine}".equals(GovernanceFiles.text(config, "argLine", ""))
+                || !"1".equals(GovernanceFiles.text(config, "forkCount", ""))
+                || !"true".equals(GovernanceFiles.text(config, "reuseForks", "")))
+            findings.add(coverageProblem("COVERAGE-FORK", "retain the late agent, caller JVM arguments and one reused test fork per module"));
+        return findings;
+    }
+
+    private static List<Element> named(List<Element> values, String field, String expected) {
+        return values.stream().filter(value -> expected.equals(GovernanceFiles.text(value, field, ""))).collect(java.util.stream.Collectors.toList());
+    }
+
+    private static void coverageExecution(List<Element> executions, String id, String phase, String goal,
+                                          Map<String, String> settings, List<String> findings) {
+        List<Element> selected = named(executions, "id", id);
+        if (selected.size() != 1) { findings.add(coverageProblem("COVERAGE-LIFECYCLE", "restore one " + id)); return; }
+        Element execution = selected.get(0), config = GovernanceFiles.child(execution, "configuration");
+        List<Element> goals = GovernanceFiles.children(GovernanceFiles.child(execution, "goals"), "goal");
+        if (!phase.equals(GovernanceFiles.text(execution, "phase", "")) || goals.size() != 1 || !goals.get(0).getTextContent().strip().equals(goal))
+            findings.add(coverageProblem("COVERAGE-LIFECYCLE", "restore " + id + " at " + phase + " with only " + goal));
+        for (Map.Entry<String, String> setting : settings.entrySet()) if (!setting.getValue().equals(GovernanceFiles.text(config, setting.getKey(), "")))
+            findings.add(coverageProblem("COVERAGE-DATA", id + " requires " + setting.getKey() + '=' + setting.getValue()));
+    }
+
+    private static String coverageProblem(String code, String repair) {
+        return "pom.xml: " + code + ": Repair hint: " + repair
+                + "; see docs/quality/Test_Coverage.md. Recheck StaticAnalysisGovernanceTest; preserve original execution data, source identity and cohort scope.";
+    }
+
     static List<String> validate(Path root) throws Exception {
         List<String> findings = new ArrayList<>();
         Element pom = GovernanceFiles.pom(root.resolve("pom.xml"));

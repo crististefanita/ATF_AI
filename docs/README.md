@@ -19,6 +19,9 @@ owner guides keep the detailed contract, and feedback keeps reproducible gaps.
 | Which acceptance criteria remain open? | [Feedback and TODOs](feedback/README.md) |
 | How are reports preserved and another project mapped? | [Artifacts](../artifacts/README.md) and [reusable Atlas intake](../atf-atlas/intake/README.md) |
 
+For test-executed lines and branches, use [Java coverage](quality/Test_Coverage.md).
+Coverage evidence remains external; the strategy defines what the check establishes.
+
 ## Module owners
 
 | Module | Owner document |

@@ -8,6 +8,7 @@ public class StaticAnalysisGovernanceTest {
     @Test
     public void maintainedAuditProfilePinsToolsAndPreservesMainAndTestDiscovery() throws Exception {
         Assert.assertEquals(StaticAnalysisRules.validate(GovernanceFiles.root()), java.util.List.of());
+        Assert.assertEquals(StaticAnalysisRules.validateCoverage(GovernanceFiles.root()), java.util.List.of());
     }
 
     @Test
@@ -46,6 +47,41 @@ public class StaticAnalysisGovernanceTest {
             Assert.assertTrue(StaticAnalysisRules.validate(fixture.root).stream().anyMatch(finding -> finding.contains("QUALITY-RULESET")));
             fixture.write("config/quality/checkstyle.xml", checkstyle);
             Assert.assertEquals(StaticAnalysisRules.validate(fixture.root), java.util.List.of());
+            assertCoverageControls(fixture, original);
         }
+    }
+
+    private static void assertCoverageControls(GovernanceFiles.Fixture fixture, String original) throws Exception {
+        String signature = "<id>coverage-audit</id>";
+        int begin = original.lastIndexOf("<profile>", original.indexOf(signature)), end = original.indexOf("</profile>", begin) + "</profile>".length();
+        String profile = original.substring(begin, end);
+        java.util.List<String> mutations = java.util.List.of(
+                profile.replace("0.8.16", "LATEST"), profile.replace("org.jacoco", "unreviewed.owner"),
+                profile.replace(signature, signature + "<activation><activeByDefault>true</activeByDefault></activation>"),
+                profile.replace("<goal>prepare-agent</goal>", "<goal>help</goal>"),
+                profile.replace("<phase>verify</phase>", "<phase>test</phase>"),
+                profile.replace("<append>false</append>", "<append>true</append>"),
+                profile.replace("@{atf.coverage.argLine}", "${atf.coverage.argLine}"),
+                profile.replace(" ${argLine}", ""), profile.replace("<forkCount>1</forkCount>", "<forkCount>0</forkCount>"),
+                profile.replace("<reuseForks>true</reuseForks>", "<reuseForks>false</reuseForks>"),
+                profile.replace("<format>XML</format>", ""),
+                profile.replace("<append>false</append>", "<append>false</append><excludes><exclude>**</exclude></excludes>"),
+                profile.replace("<append>false</append>", "<append>false</append><skip>true</skip>"),
+                profile.replace("${project.build.directory}/coverage/report", "reports/current"));
+        for (String mutation : mutations) {
+            Assert.assertNotEquals(mutation, profile, "A coverage control must change a real source setting.");
+            fixture.write("pom.xml", original.replace(profile, mutation));
+            java.util.List<String> findings = StaticAnalysisRules.validateCoverage(fixture.root);
+            Assert.assertFalse(findings.isEmpty());
+            Assert.assertTrue(findings.stream().allMatch(finding -> finding.contains("Repair hint:") && finding.contains("docs/quality/Test_Coverage.md")));
+            fixture.write("pom.xml", original);
+            Assert.assertEquals(StaticAnalysisRules.validateCoverage(fixture.root), java.util.List.of());
+        }
+        for (String changed : java.util.List.of(original.replace(profile, ""), original.replace(profile, profile + profile))) {
+            fixture.write("pom.xml", changed);
+            Assert.assertTrue(StaticAnalysisRules.validateCoverage(fixture.root).stream().anyMatch(x -> x.contains("COVERAGE-PROFILE")));
+        }
+        fixture.write("pom.xml", original);
+        Assert.assertEquals(StaticAnalysisRules.validateCoverage(fixture.root), java.util.List.of());
     }
 }

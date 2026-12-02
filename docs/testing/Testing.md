@@ -86,6 +86,13 @@ Start with the changed owner's checks, then run the relevant complete selection.
 Keep focused outcomes distinct from full qualification; [recipes](Testing_Commands.md#selective-checks)
 and the [inventory policy](../governance/Code_And_Documentation_Policy.md#existing-test-quality) define their operational boundaries.
 
+## Coverage supports review
+
+[Java coverage](../quality/Test_Coverage.md) identifies lines and branches executed
+by an explicit cohort. It does not establish assertion quality or test level.
+Review the contract, independent oracle and collaborators before turning a counter
+into a ToDo; keep each selection's evidence separate.
+
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
 ## Application acceptance

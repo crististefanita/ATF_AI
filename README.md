@@ -34,6 +34,7 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | Mockito | Mocks for isolated component checks | [Module checks](docs/Module_Test_Ownership.md) · `test` |
 | ArchUnit | Compiled dependency boundaries | [Governance](atf-governance/README.md) · `test` |
 | SpotBugs + PMD/CPD + Checkstyle | Optional auditable code-quality discovery | [Static analysis](docs/quality/Static_Analysis.md) · build |
+| JaCoCo | Optional line and branch coverage of selected tests | [Coverage](docs/quality/Test_Coverage.md) · [Profile](pom.xml) · build |
 | Gson | API JSON payloads and Selenium log parsing | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
 | SnakeYAML Engine | Framework YAML contract metadata | [Core support](atf-core/src/main/java/com/support/README.md) |
 | Lombok | Compile-time code generation | [Compiler configuration](pom.xml) · `provided` |

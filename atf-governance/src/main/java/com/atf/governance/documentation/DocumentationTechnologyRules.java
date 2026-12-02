@@ -79,6 +79,7 @@ final class DocumentationTechnologyRules {
                 {"Mockito", "docs/Module_Test_Ownership.md", "", "test"},
                 {"ArchUnit", "atf-governance/README.md", "", "test"},
                 {"SpotBugs + PMD/CPD + Checkstyle", "docs/quality/Static_Analysis.md", "", "discovery"},
+                {"JaCoCo", "docs/quality/Test_Coverage.md", "pom.xml", "discovery"},
                 {"Gson", "atf-api/README.md", "atf-selenium/README.md", ""},
                 {"SnakeYAML Engine", "atf-core/src/main/java/com/support/README.md", "", ""},
                 {"Lombok", "pom.xml", "", "provided"},
@@ -122,7 +123,7 @@ final class DocumentationTechnologyRules {
                     findings.add(location + "Node.js must retain its standalone maintenance scope");
             } else if (technology[3].equals("discovery")) {
                 if (!row.get(2).matches(".* · (?:build|compilare)"))
-                    findings.add(location + "static analysis must retain its explicit build-tool discovery scope");
+                    findings.add(location + technology[0] + " must retain its explicit build-tool scope");
             } else if (!technology[3].isEmpty() && !row.get(2).endsWith('`' + technology[3] + '`')) {
                 findings.add(location + technology[0] + " must retain scope " + technology[3]);
             }
@@ -167,6 +168,7 @@ final class DocumentationTechnologyRules {
                 .stream().filter(profile -> "quality-audit".equals(GovernanceFiles.text(profile, "id", ""))).findFirst().orElse(null);
         List<String> toolFindings = new ArrayList<>();
         StaticAnalysisRules.validatePlugins(qualityProfile, toolFindings);
+        toolFindings.addAll(StaticAnalysisRules.validateCoverage(root));
         for (String finding : toolFindings) findings.add(location + "optional analyzer declaration: " + finding);
         return findings;
     }

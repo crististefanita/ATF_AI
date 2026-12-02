@@ -198,6 +198,9 @@ Preserve reports after each completed producer before another invocation.
 
 </details>
 
+Execution coverage is measured separately through [JaCoCo](Test_Coverage.md).
+QualityAudit does not produce or interpret coverage reports.
+
 ## Governance and scoring
 
 [Profile checks](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)

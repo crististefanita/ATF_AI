@@ -114,3 +114,9 @@ links and missing readers; verdict auditing remains separate in external evidenc
 Use the current contracts above for selection, history and verification.
 
 </details>
+
+Each reader owns its local resources: an image or script from another reader's
+folder cannot attest this execution. Verification also follows script/style
+resources without interpreting literal text inside script bodies.
+[JaCoCo reports](../../docs/quality/Test_Coverage.md), execution data and measurement
+inputs remain in external history alongside native outcomes.

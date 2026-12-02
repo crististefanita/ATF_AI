@@ -296,25 +296,49 @@ node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
 
 The command above executes the maintenance controls. To recheck one already
 published native reader without launching browsers or changing its evidence,
-select its existing four-file engine directory from the reactor root:
+set ATF_UI_AUDIT_ROOT to its preserved external four-file engine directory:
 
 <details>
 <summary>Recheck one already-published native UI reader without launching a browser</summary>
 
 ```powershell
-$engine = 'playwright'
-$auditRoot = Join-Path (Get-Location).Path "artifacts/reports/current/e2e/$engine"
+$auditRoot = $env:ATF_UI_AUDIT_ROOT
+if (-not $auditRoot) { throw 'Set ATF_UI_AUDIT_ROOT to the external four-file audit bundle' }
 node tools/verify-ui-e2e-audit.mjs --source "$auditRoot/source.json" --xml "$auditRoot/native.xml" --html "$auditRoot/ExtentReport.html" --capture "$auditRoot/audit.json"
 ```
 
 </details>
 
-Choose selenium for the other published engine. These files are publication
-prerequisites and are absent in a source-only checkout. audit.json is the
+Select the other engine by choosing its own external bundle. Only its Extent
+reader is published in project artifacts; native audit inputs stay external. audit.json is the
 preserved native DOM capture, not the consistency result printed by this command.
 The checker reads the original files and writes its verdict to standard output;
 preserve a new receipt outside source when recording that recheck. A PASSED
 consistency result retains the original native PASS, FAIL and SKIP outcomes.
+
+<a id="coverage-audit"></a>
+## Java execution coverage
+
+The optional coverage-audit profile measures main-code execution separately from
+test verdicts. The [coverage guide](../quality/Test_Coverage.md) explains
+denominators, cohorts and interpretation limits.
+
+<details>
+<summary>Measure existing local tests in a validation copy</summary>
+
+```powershell
+mvn -B -ntp -Pcoverage-audit -pl atf-api -am clean verify
+# Alternatively, the entire default local selection:
+mvn -B -ntp -Pcoverage-audit clean verify
+```
+
+</details>
+
+Run the alternatives in separate copies or retain outputs before rerunning.
+Each module writes target/coverage/jacoco.exec and target/coverage/report with
+HTML/XML/CSV. Preserve them externally with Surefire outcomes, exact sources and
+classes. Missing data or class mismatches invalidate the measurement.
+These commands do not enable E2E selections; do not combine them with live profiles.
 
 ## Explicit configuration
 

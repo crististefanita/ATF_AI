@@ -44,11 +44,16 @@ export function validateExtentPublication({artifactRoot}) {
         const markup = publishedMarkup(html);
         if (!/<div\b[^>]*class=["'][^"']*\btest-view\b/i.test(markup)
             || !/<(?:div|ul)\b[^>]*class=["'][^"']*\btest-list\b/i.test(markup)) fail(location, 'The selected HTML must contain published Extent test views, not marker text inside scripts or comments.');
-        for (const match of markup.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
-          const href = match[1]; if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) continue;
+        const resourceMarkup = html.replace(/<!--[\s\S]*?(?:-->|$)|(<(script|style)\b[^>]*>)[\s\S]*?<\/\2\s*>/gi,
+          (_, opening, tag) => opening ? opening + '</' + tag + '>' : '');
+        const readerRoot = path.dirname(path.join(root, location));
+        for (const match of resourceMarkup.matchAll(/\b(src|href)=(["'])(.*?)\2/gi)) {
+          const href = match[3]; if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) continue;
           let decoded;try { decoded = decodeURIComponent(href.split(/[?#]/, 1)[0]); } catch { fail(location, 'An asset reference has invalid URL encoding.'); }
-          const resource = path.resolve(path.dirname(path.join(root, location)), decoded);
+          const resource = path.resolve(readerRoot, decoded);
           if (!inside(resource) || !fs.existsSync(resource) || !fs.statSync(resource).isFile()) fail(location, 'A required local report asset is missing or escapes the publication.');
+          const asset = match[1].toLowerCase() === 'src' || /\.(?:png|jpe?g|gif|webp|svg|css|js|woff2?|ttf)$/i.test(resource);
+          if (asset && !resource.startsWith(readerRoot + path.sep)) fail(location, 'Local assets must belong to this reader; another report cannot supply its image, script or stylesheet.');
           requiredAssets.add(resource);
         }
         readers.push(location);continue;

@@ -1,0 +1,90 @@
+# Java test coverage
+
+Coverage shows which compiled code a selected test cohort executed. Use it to
+locate review candidates, then inspect the test's independent oracle and the
+source contract before deciding whether a gap needs work.
+
+## From selection to evidence
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Cohort["Checks"] -->|runs| Code["Code"]
+    Code -->|records| Counts["Counters"]
+    Counts -->|guides| Review["Review"]
+    Review -->|informs| Work["Feedback"]
+```
+
+<details>
+<summary>Legend: measured execution and reviewed meaning</summary>
+
+- Arrows describe one source checkpoint and one explicit cohort.
+- JaCoCo records execution; assertion review establishes what the test actually protects.
+- Unit, component and mixed cohorts need source-reviewed selections; the tool does not infer those categories.
+- Feedback retains the source, counter, owner and required proof before a gap becomes accepted work.
+
+</details>
+
+## Tool and scope
+
+The opt-in coverage-audit [parent profile](../../pom.xml) pins
+[JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/maven.html), available under
+[EPL 2.0](https://www.jacoco.org/jacoco/trunk/doc/license.html). It attaches the
+agent to one reused Surefire fork per module and retains caller JVM arguments.
+
+| Observation | Meaning | Review action |
+|---|---|---|
+| Instruction coverage | Executed bytecode instructions | Locate code absent from the selected execution |
+| Line coverage | Source lines with executed instructions | Inspect uncovered and partially exercised lines |
+| Branch coverage | Executed if/switch outcomes | Inspect missing decisions and independent expectations |
+| Zero total branches | No measured branch denominator | Report N/A rather than a fabricated percentage |
+
+[Counter definitions](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+exclude exception handling from branch counts. Source highlighting requires
+matching debug information; generated-code filtering also affects the denominator.
+Keep exception and original-cause assertions even when counters are green.
+
+## Cohorts before percentages
+
+The [testing strategy](../testing/Testing.md) chooses the behavior boundary.
+TestNG XML selects the existing methods; a reviewed selection may contain
+unit-level policy checks, component collaborations or both.
+
+- Record selected classes and methods, parameters, source identities and actual native test counts.
+- Compare the same main-class denominator and bytecode before interpreting cohort differences.
+- Keep each cohort's execution data and native reports separate before another run replaces them.
+- A module report includes that module's main classes; cross-module execution needs merged data from the same checkpoint.
+- Child JVMs are outside the Surefire agent by default; their passing tests can leave parent coverage gaps.
+
+No numerical coverage threshold is enabled. Missing execution data, absent
+reports or class-mismatch diagnostics make the declared measurement incomplete.
+A successful build alone cannot establish measurement completeness.
+
+## Reproducible use
+
+Run the [collapsed coverage recipes](../testing/Testing_Commands.md#coverage-audit)
+from an isolated validation copy. The profile writes per-module data to
+target/coverage/jacoco.exec and HTML/XML/CSV to target/coverage/report.
+
+| Required record | Retain externally |
+|---|---|
+| Inputs | Source checkpoint, clean/dirty state, JDK/Maven/tool versions and hashes |
+| Execution | Exact arguments, cohort definition, native outcomes and processing diagnostics |
+| Coverage | Original exec, HTML, XML/CSV and corresponding main class/source hashes |
+| Decision | A source-backed gap, its owner, limits and a focused recheck |
+
+Use the [JaCoCo CLI](https://www.jacoco.org/jacoco/trunk/doc/cli.html) to combine
+compatible execution data with the exact main classes and sources when a
+cross-module view is needed. Retain the original module reports alongside it.
+
+## Governance and feedback
+
+[StaticAnalysisGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)
+rejects implicit activation, floating versions, stale-data append, missing agent
+arguments, missing formats and blanket filtering. Invalid controls are repaired
+and checked again; native runs separately qualify actual instrumentation.
+
+Coverage runs separately from the static-analysis QualityAudit command.
+Keep its HTML, XML/CSV and exec outside project artifacts, following the
+[Extent-only publication contract](../../artifacts/README.md). [Feedback](../feedback/README.md)
+retains pending acceptance; completed measurements remain in external evidence.

@@ -51,6 +51,25 @@ file size alone does not justify moving untested complexity.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
+<a id="m-017"></a>
+## M-017: local API collection-validation oracles
+
+Status: TODO. Owner: API module.
+Priority 72 (impact 80 / exposure 60 / urgency 70).
+Initial quality 88 (correctness 92 / verification 88 / clarity 80).
+
+The API-local selection protects execution and budgets. Collection validation through
+[ApiContractValidator](../../atf-api/src/main/java/com/api/validation/ApiContractValidator.java)
+and [ResponseValidator](../../atf-api/src/main/java/com/api/validation/ResponseValidator.java)
+also needs independent local oracles, beyond inspecting the source's shape.
+[Coverage](../quality/Test_Coverage.md) identifies review subjects; an unexecuted
+counter alone establishes neither a defect nor absence of testing in another selection.
+
+- Correlate cross-module data, identical main classes and callers before declaring a global gap.
+- Extend API-owned local checks for valid, empty, missing or malformed collections, size boundaries and mismatched fields.
+- Use the public contract, independent expectations and exact rejection; preserve the cause and reporting observations.
+- Close after qualifying accepted oracles and reviewing remaining branches, with external source-bound evidence; do not add E2E for this gap.
+
 <details>
 <summary>Retained routes for completed module decisions</summary>
 

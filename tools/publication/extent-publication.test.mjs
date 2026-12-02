@@ -42,7 +42,21 @@ test('local report assets must exist inside the selected reader and the index mu
   f.write('reports/current/index.html',"<a href='e2e/playwright/ExtentReport.html'>Playwright</a>");assert.equal(f.check().reports,1);
   f.write('reports/current/index.html','<a href="e2e/playwright/ExtentReport.html">Playwright</a>');assert.equal(f.check().reports,1);
   f.write('reports/current/e2e/playwright/ExtentReport.html',reader.replace('</body>','<img src="../../../../../outside.png"></body>'));rejected(f.check);
+  assertReaderAssetOwnership(f);
 });
+
+function assertReaderAssetOwnership(f) {
+  fs.unlinkSync(path.join(f.root,'reports/current/e2e/playwright/assets/capture.png'));
+  f.write('reports/current/index.html','<a href="e2e/playwright/ExtentReport.html">PW</a><a href="e2e/selenium/ExtentReport.html">SE</a>');
+  f.write('reports/current/e2e/selenium/ExtentReport.html',reader.replace('</body>','<img src="assets/capture.png"></body>'));
+  f.write('reports/current/e2e/selenium/assets/capture.png','image');
+  f.write('reports/current/e2e/playwright/ExtentReport.html',reader.replace('</body>','<img src="../selenium/assets/capture.png"></body>'));rejected(f.check);
+  f.write('reports/current/e2e/playwright/ExtentReport.html',reader.replace('</body>','<script src="assets/runtime.js"></script>'));rejected(f.check);
+  f.write('reports/current/e2e/playwright/assets/runtime.js','const note = \'<img src="missing.png">\';');
+  assert.equal(f.check().reports,2);
+  f.write('reports/current/e2e/playwright/ExtentReport.html',reader.replace('</body>','<script src="assets/runtime.js">const note = \'<img src="missing.png">\';</script></body>'));
+  assert.equal(f.check().reports,2,'Script payload is literal; its actual dependency is still required.');
+}
 test('empty current output, temporary folders and symbolic links are rejected',t=>{
   const f=fixture(t);f.write('reports/current/index.html','Empty');rejected(f.check);f.publish();
   f.write('reports/current/tmp/data.json','data');rejected(f.check);fs.rmSync(path.join(f.root,'reports/current/tmp'),{recursive:true});
