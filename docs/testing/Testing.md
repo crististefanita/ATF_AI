@@ -81,10 +81,10 @@ profile to fixed commands and hashed source anchors. Plan retrieval prints the
 selection, and execution owns isolation and produces an ignored, uniquely identified
 run bundle with README.md and run.json at its root.
 
-- Unit and component profiles select existing focused contracts, and local and governance retain their maintained Java and Node selections.
-- Coverage records execution counters, quality retains analyzer observations, and extent preserves native reporting acceptance.
+- The `unit` and `component` profiles run the classes assigned to their level in the [local classification](#local-test-classification).
+- The `all` profile runs the default Java tests with JaCoCo in one reactor execution. The same run then records the Node checks, quality audit and native Extent aggregate.
 - Browser execution is an explicit selection against controlled local fixtures with prepared real browsers.
-- The all profile covers the maintained local axes. External/live suites and deployment use their explicit workflows.
+- External application and deployment checks use their own explicit workflows.
 - Read each gate's own status and native evidence. A failed, incomplete, blocked or skipped check supplies no passing proof.
 
 The [artifact contract](../../artifacts/README.md#governed-test-runs) owns run
@@ -102,6 +102,27 @@ and the [application local suite](../../atf-tests/src/test/resources/suites/fram
 - Governance checks supported source and documentation contracts, including negative inputs and real repairs.
 - Browser-dependent and live application selections remain opt-in; dependency test classes are not selected implicitly.
 
+<a id="local-test-classification"></a>
+### Class ownership and proof levels
+
+The [source inventory](../../tools/testing/local-test-classification.json) covers
+all 71 classes selected by the six default `framework-local.xml` suites. It
+records each owning module, fully qualified class name and reason for its level.
+Plan retrieval stops if the inventory and the default suites disagree.
+
+| Axis | Reviewed selection | What to look for |
+|---|---|---|
+| Unit | 13 classes | Direct values and intentional rejections |
+| Component | 58 classes | Controlled collaboration or a structural contract |
+| Governance | Own suite in `atf-governance` | Architecture, source and documentation rules |
+
+- Review the oracle and collaborators to assign a level. Keep classes that span both levels in the component axis.
+- Structural contracts establish properties of source or configuration. Application behavior requires its own observations.
+- `coverage/cohorts.json` assigns each Surefire test invocation to one axis using its owning module and class.
+- `FailureAttachmentRegistryTest` explicitly owns two nested TestNG fixtures.
+  The cohort record preserves the native class names and attributes both invocations
+  to the owning component class. Each nested fixture needs an explicit inventory registration.
+
 Start with the changed owner's checks, then run the relevant complete selection.
 Keep focused outcomes distinct from full qualification; [recipes](Testing_Commands.md#selective-checks)
 and the [inventory policy](../governance/Code_And_Documentation_Policy.md#existing-test-quality) define their operational boundaries.
@@ -109,9 +130,9 @@ and the [inventory policy](../governance/Code_And_Documentation_Policy.md#existi
 ## Coverage supports review
 
 [Java coverage](../quality/Test_Coverage.md) identifies lines and branches executed
-by an explicit cohort. It does not establish assertion quality or test level.
-Review the contract, independent oracle and collaborators before turning a counter
-into a ToDo; keep each selection's evidence separate.
+by the Java selection. The cohort record counts actual test invocations by proof
+level. Review the contract, independent oracle and collaborators before turning a
+counter into a ToDo.
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -139,6 +160,10 @@ expected/actual comparison; a negative case passes when its intended rejection i
 - Preserve original failures and source identities; compilation, an empty selection or SKIP supplies no execution proof.
 - The reporting aggregate covers its owned component selection; other modules retain their own Surefire results.
 - A report describes the executed scope; controlled presentation inputs do not establish application behavior.
+
+The [local publication recipe](Testing_Commands.md#publish-the-local-extent-reader)
+curates the reporting aggregate from one `all` run with status `COMPLETE`. Its
+tracked reader lives under `artifacts/reports/local/`.
 
 The [report contract](../../artifacts/reports/README.md#retained-ui-report-publication)
 owns publication and retention. Use the [reporting recipes](Testing_Commands.md#reporting-acceptance)

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { classificationSource, declaredLocalClasses, validateClassification } from './cohorts.mjs';
 
 const modules = [
   'atf-core', 'atf-api', 'atf-playwright', 'atf-selenium',
@@ -21,23 +22,8 @@ const qualityTimeoutMinutes = 130;
 const suite = (module, selection) => `${module}/src/test/resources/suites/framework-${selection}.xml`;
 const localSuite = module => suite(module, module === governanceModule ? 'governance' : 'local');
 
-const focus = {
-  unit: {
-    'atf-core': [
-      'com.support.contract.yaml.YamlScalarListsContractTest',
-      'com.support.contract.yaml.YamlScalarsContractTest',
-      'com.ui.engine.window.UIWindowSizeResolverContractTest',
-    ],
-  },
-  component: {
-    'atf-core': ['com.ui.runtime.BaseTestUIContractTest'],
-    'atf-api': [
-      'com.api.contract.ApiCollectionValidationContractTest',
-      'com.api.contract.ApiCoreExecutionArchitectureContractTest',
-      'com.api.contract.ApiResponseRejectionContractTest',
-    ],
-  },
-};
+const localOwners = modules.filter(module => module !== governanceModule);
+const classifiedProfiles = new Set(['all', 'coverage', 'local', 'unit', 'component']);
 
 const profiles = Object.freeze({
   unit: ['unit'],
@@ -48,7 +34,7 @@ const profiles = Object.freeze({
   quality: ['quality-bootstrap', 'quality'],
   extent: ['extent'],
   browser: ['browser'],
-  all: ['unit', 'component', 'local', 'node', 'coverage', 'quality-bootstrap', 'quality', 'extent'],
+  all: ['coverage', 'node', 'quality-bootstrap', 'quality', 'extent'],
 });
 
 export const testingProfiles = Object.freeze(Object.keys(profiles));
@@ -60,21 +46,37 @@ const maven = (id, kind, args, stepModules, evidence, extra = {}) => ({
   timeoutMinutes: standardTimeoutMinutes, evidence: [...commonEvidence(stepModules), ...evidence], ...extra,
 });
 
-function focusedStep(id) {
-  const expectedClasses = focus[id];
-  const stepModules = Object.keys(expectedClasses);
-  const selectors = Object.values(expectedClasses).flat().map(name => name.split('.').at(-1));
-  const testSources = Object.entries(expectedClasses).flatMap(([module, classes]) =>
-    classes.map(name => `${module}/src/test/java/${name.replaceAll('.', '/')}.java`));
+async function loadClassification(root) {
+  const files = localOwners.map(localSuite);
+  const [inventory, ...suites] = await Promise.all([classificationSource, ...files].map(file =>
+    readFile(path.join(root, file), 'utf8')));
+  const selected = Object.fromEntries(localOwners.map((module, index) =>
+    [module, declaredLocalClasses(suites[index], files[index])]));
+  const {levelsByModule, fixtureOwners} = validateClassification(JSON.parse(inventory), selected);
+  const sources = [classificationSource, 'tools/testing/cohorts.mjs', ...files];
+  for (const [module, classes] of Object.entries(selected)) {
+    for (const name of classes) sources.push(module + '/src/test/java/' + name.replaceAll('.', '/') + '.java');
+  }
+  return {levels: levelsByModule, fixtureOwners, sources};
+}
+
+function classifiedStep(id, classification) {
+  const focused = id === 'unit' || id === 'component';
+  const expectedClasses = Object.fromEntries(Object.entries(classification.levels).map(([module, levels]) =>
+    [module, Object.keys(levels).filter(name => !focused || levels[name] === id)]));
+  const scope = {classification: classification.levels, fixtureOwners: classification.fixtureOwners, expectedClasses};
+  if (!focused) {
+    const step = steps[id];
+    return {...step, ...scope, evidence: [...step.evidence, ...classification.sources]};
+  }
+  const owners = Object.keys(expectedClasses).filter(module => expectedClasses[module].length > 0);
   return maven(id, id, [
-    '-pl', stepModules.join(','), '-am', `-Dtest=${selectors.join(',')}`,
+    '-pl', owners.join(','), '-am', '-Dtest=' + Object.values(expectedClasses).flat().join(','),
     '-Dsurefire.failIfNoSpecifiedTests=false', 'test',
-  ], stepModules, testSources, { expectedClasses });
+  ], owners, classification.sources, scope);
 }
 
 const steps = {
-  unit: focusedStep('unit'),
-  component: focusedStep('component'),
   local: maven('local', 'local', ['test'], modules, modules.map(localSuite)),
   governance: maven('governance', 'governance', ['-pl', governanceModule, '-am', 'test'],
     governanceReactor, [...governanceReactor.map(localSuite), 'docs/governance/README.md']),
@@ -155,8 +157,12 @@ export async function resolvePlan(projectRoot, profile) {
     if (!sources.has(relative)) sources.set(relative, readEvidence(root, relative));
     return sources.get(relative);
   };
+  const classification = classifiedProfiles.has(profile) ? await loadClassification(root) : null;
   const resolved = await Promise.all(profiles[profile].map(async id => {
-    const { evidence, ...step } = id === 'node' ? await resolveNodeStep(root) : steps[id];
+    let candidate = steps[id];
+    if (['unit', 'component', 'local', 'coverage'].includes(id)) candidate = classifiedStep(id, classification);
+    if (id === 'node') candidate = await resolveNodeStep(root);
+    const { evidence, ...step } = candidate;
     const citations = await Promise.all([...new Set(evidence)].map(resolveSource));
     return { ...structuredClone(step), sources: citations };
   }));

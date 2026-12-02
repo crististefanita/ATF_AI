@@ -133,6 +133,7 @@ public final class GovernanceFiles {
         List<String> parts = new ArrayList<>();
         for (Path part : root.relativize(file)) parts.add(part.toString());
         if (!ownedSource && parts.equals(List.of("artifacts", "publication.json"))) return false;
+        if (!ownedSource && parts.size() >= 3 && parts.subList(0, 3).equals(List.of("artifacts", "reports", "local"))) return false;
         for (int index = 0; index < parts.size(); index++) {
             String part = parts.get(index);
             if (!ownedSource && EXCLUDED.contains(part)) return false;

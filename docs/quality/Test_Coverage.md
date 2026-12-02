@@ -1,6 +1,6 @@
 # Java test coverage
 
-Coverage shows which compiled code a selected test cohort executed. Use it to
+Coverage shows which compiled code a selected test run executed. Use it to
 locate review candidates, then inspect the test's independent oracle and the
 source contract before deciding whether a gap needs work.
 
@@ -18,9 +18,9 @@ flowchart LR
 <details>
 <summary>Legend: measured execution and reviewed meaning</summary>
 
-- Arrows describe one source checkpoint and one explicit cohort.
-- JaCoCo records execution; assertion review establishes what the test actually protects.
-- Unit, component and mixed cohorts need source-reviewed selections; the tool does not infer those categories.
+- Arrows describe one source checkpoint and one Java selection.
+- JaCoCo records execution. Review the assertions to establish what a test protects.
+- The reviewed inventory and Surefire results establish the proof axes and invocation counts.
 - Feedback retains the source, counter, owner and required proof before a gap becomes accepted work.
 
 </details>
@@ -46,13 +46,14 @@ Keep exception and original-cause assertions even when counters are green.
 
 ## Cohorts before percentages
 
-The [testing strategy](../testing/Testing.md) chooses the behavior boundary.
-TestNG XML selects the existing methods; a reviewed selection may contain
-unit-level policy checks, component collaborations or both.
+The [local classification](../testing/Testing.md#local-test-classification)
+assigns an owning module and proof level to each class in the default local
+suites. The `atf-governance` suite supplies its own axis. A class that spans
+unit and component checks belongs to component.
 
-- Record selected classes and methods, parameters, source identities and actual native test counts.
-- Compare the same main-class denominator and bytecode before interpreting cohort differences.
-- Keep each cohort's execution data and native reports separate before another run replaces them.
+- `coverage/cohorts.json` reconciles original Surefire invocations by owning class into `unit`, `component` and `governance`. Each invocation belongs to one axis.
+- Suite or class drift stops planning. Missing or unmatched native evidence makes the run incomplete.
+- JaCoCo percentages describe the combined Java selection. To compare code coverage for different selections, keep their native files separate and use the same main classes and bytecode.
 - A module report includes that module's main classes; cross-module execution needs merged data from the same checkpoint.
 - Child JVMs are outside the Surefire agent by default; their passing tests can leave parent coverage gaps.
 
@@ -62,9 +63,9 @@ A successful build alone cannot establish measurement completeness.
 
 ## Reproducible use
 
-The standalone coverage profile measures the complete default Java local
-selection through the existing coverage-audit producer. Invoke it from the
-repository root of a committed checkout, and the runner owns its isolated build.
+The standalone `coverage` profile and the `coverage` step of `all` use the
+same Maven profile. Each runs the full default Java selection once with JaCoCo.
+Invoke the runner from a committed checkout for an isolated build.
 
 <details>
 <summary>Plan and run the maintained coverage selection</summary>
@@ -76,9 +77,9 @@ node tools/testing/run.mjs coverage
 
 </details>
 
-The run's README.md and run.json register original native verdicts, inputs and
-artifact hashes. JaCoCo measurement readers remain under `coverage/<module>/report/index.html`
-inside `artifacts/runs/<unique-id>/`.
+The run's `README.md` and `run.json` register native verdicts, inputs and artifact
+hashes. Within `artifacts/runs/<unique-id>/`, read the cohort record at
+`coverage/cohorts.json` and JaCoCo at `coverage/<module>/report/index.html`.
 
 Native Extent report HTML retains the extent/ kind. Validate the cohort,
 denominator and measurement completeness from their scoped gate and native outputs.
@@ -106,7 +107,7 @@ rejects implicit activation, floating versions, stale-data append, missing agent
 arguments, missing formats and blanket filtering. Invalid controls are repaired
 and checked again; native runs separately qualify actual instrumentation.
 
-Coverage runs separately from the static-analysis QualityAudit command.
+The `all` profile gives JaCoCo and QualityAudit separate execution steps and evidence.
 Preserve its HTML, XML/CSV and exec in the registered run bundle or original
 external archive, following the [artifact contract](../../artifacts/README.md#governed-test-runs).
 

@@ -51,25 +51,11 @@ file size alone does not justify moving untested complexity.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-018"></a>
-## M-018: classify the remaining local test inventory
-
-Status: TODO. Owner: test owners and governance.
-Priority 65 (impact 70 / exposure 65 / urgency 55).
-Baseline quality 85 (correctness 95 / verification 80 / clarity 80).
-
-The default Maven suites include several proof boundaries. The focused
-unit and component profiles classify selected existing contracts. The complete
-local profile retains its mixed scope.
-
-- Review the remaining [test owners](../Module_Test_Ownership.md) against their fixtures, collaborators and independent oracles.
-- Reconcile each approved classification with the executed class and method inventory. Preserve parameterized cases and negative assertions.
-- Close when coverage and test counts can be compared on the same reviewed cohort without duplicate counting or unowned classifications.
-
-Evidence owner: [governed test runs](../testing/Testing.md#governed-test-runs).
-
 <details>
 <summary>Retained routes for completed module decisions</summary>
+
+<a id="m-018"></a>
+<a id="m-018-classify-the-remaining-local-test-inventory"></a>
 <a id="m-017"></a>
 <a id="m-017-local-api-collection-validation-oracles"></a>
 
@@ -125,6 +111,7 @@ Evidence owner: [governed test runs](../testing/Testing.md#governed-test-runs).
 
 | Decision area | Stable owner |
 |---|---|
+| Local test levels and native counts | [Test owners](../Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
 | Collection-validation proof | [API contract](../../atf-api/README.md#collection-validation) |
 | Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |

@@ -28,15 +28,15 @@ the limit of each step.
 
 | Profile | Maintained selection | Proof boundary |
 |---|---|---|
-| unit | Existing pure local Core classes | Selected unit contracts |
-| component | Existing controlled API/Core contracts | Selected component collaboration |
+| unit | All classes classified as unit tests | Local values and intentional rejections |
+| component | All classes classified as component tests | Controlled collaboration and structural contracts |
 | local | Default Java reactor suites and maintained Node checks | Complete maintained local baseline |
 | governance | Governance Java selection with dependencies and Node checks | Supported source, structure and tooling contracts |
-| coverage | Complete default Java local selection with coverage-audit | Selected execution counters and native verdicts |
+| coverage | Default Java suites with JaCoCo | Execution counters, native verdicts and proof axes |
 | quality | Bootstrap and existing QualityAudit producers | Scoped analyzer observations and audit completeness |
 | extent | Existing reporting aggregate | Native Extent publication and its owned tests |
 | browser | Maintained local browser fixtures, explicitly selected | Real prepared browsers against controlled local pages |
-| all | Unit, component, Java local, Node, coverage, quality and Extent axes | Complete maintained local axes. Browser and external/live suites require explicit selection |
+| all | Default Java suites with JaCoCo, Node, quality and Extent | Maintained local proof in one run bundle |
 
 <details>
 <summary>Inspect a trusted plan and execute a maintained profile</summary>
@@ -44,6 +44,8 @@ the limit of each step.
 ```powershell
 node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
+node tools/testing/run.mjs unit
+node tools/testing/run.mjs component
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
@@ -51,9 +53,18 @@ node tools/testing/run.mjs browser
 
 </details>
 
+The `unit` and `component` commands select every class at that level in the
+[reviewed inventory](Testing.md#local-test-classification) by its fully qualified
+name. Browser fixtures and application journeys use separate entry points.
+
+The `all` plan runs `coverage`, `node`, `quality-bootstrap`, `quality` and
+`extent` in that order. The `coverage` step runs the default Java reactor once
+with JaCoCo and registers `coverage/cohorts.json`. The `extent` step runs the
+reporting aggregate in its own scope.
+
 The plan prints JSON to standard output only. Each execution creates ignored `artifacts/runs/<unique-id>/`
-with README.md and run.json at its root. The summary links step evidence by
-kind and status, original native logs/XML and registered artifact hashes.
+with one `README.md` index and `run.json` at its root. The index links scoped
+results, original native logs and XML, and registered artifact hashes.
 
 Only extent/ contains native Extent report HTML. Native coverage and analyzer
 readers retain their own kinds, and reports/current keeps its earlier selected readers.
@@ -68,8 +79,9 @@ acceptance use their explicit workflows. The browser profile is explicit and pre
 
 Run every manual Maven command below from the reactor root of a disposable validation
 copy, following [Development](../Development.md). Do not build in the development
-or live checkout. Keep Maven/browser caches and each run's evidence outside
-those source checkouts.
+or live checkout. Keep Maven/browser caches and the evidence from manual commands
+outside those source checkouts. The standalone runner records its own indexed
+bundle under artifacts/runs.
 
 ## Local baseline
 
@@ -292,6 +304,23 @@ collects executed cases and publishes Extent evidence.
 Inspect the generated artifacts as well as the TestNG outcome: verify counts,
 statuses, timing, attachments and declared output paths.
 
+### Publish the local Extent reader
+
+Use the ID of one `all` run with status `COMPLETE` from the current revision.
+The publisher checks its registered Extent evidence and writes the tracked reader,
+index and receipt under `artifacts/reports/local/`. The retained reports under
+`artifacts/reports/current/` have their own publication workflow.
+
+<details>
+<summary>Publish the validated reader from one complete local run</summary>
+
+```powershell
+$runId = 'replace-with-complete-all-run-id'
+node tools/publication/local-extent.mjs $runId
+```
+
+</details>
+
 ## Application journeys
 
 Product support and opt-in application classes live in atf-tests. Configure
@@ -454,6 +483,8 @@ Under the default configuration, paths are relative to the validation copy:
 | Extent reports | atf-tests/target/reports |
 | Aggregate Extent publication | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
 | Standalone run summary and registration | `artifacts/runs/<unique-id>/README.md` and run.json |
+| Reconciled Java test invocations | `artifacts/runs/<unique-id>/coverage/cohorts.json` |
+| Curated local Extent reader | `artifacts/reports/local/index.html` |
 
 The aggregate reader retains its native producer path. Runtime properties can
 redirect report output. Preserve a fresh copy or unique result directories for

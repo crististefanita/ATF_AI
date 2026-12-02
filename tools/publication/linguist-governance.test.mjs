@@ -62,6 +62,12 @@ test('Linguist excludes Extent output while keeping authored HTML and Java detec
     'artifacts/reports/current/index.html': 'unset',
     'artifacts/reports/current/e2e/playwright/ExtentReport.html': 'unset',
     'artifacts/reports/current/e2e/selenium/ExtentReport.html': 'unset',
+    'artifacts/reports/local/index.html': 'unset',
+    'artifacts/reports/local/report/ATFCoreAggregateExtentReport.html': 'unset',
+    'artifacts/reports/local/receipt.json': 'unspecified',
+    'artifacts/reports/local/report/assets/theme.css': 'unspecified',
+    'docs/artifacts/reports/local/report.html': 'unspecified',
+    'atf-core/src/main/resources/artifacts/reports/local/report.html': 'unspecified',
     [runReport]: 'unset',
     'artifacts/runs/20261202-001/extent/ui/playwright/ExtentReport.html': 'unset',
     'artifacts/runs/20261202-001/coverage/index.html': 'unspecified',
@@ -86,4 +92,22 @@ test('Linguist governance catches a missing release rule and a blanket HTML excl
   const withoutReleaseRule = contents.split(/\r?\n/).filter(line => line.trim() !== releaseRule).join('\n');
   gitAttributes(t, withoutReleaseRule)({[releaseReport]: 'unspecified'});
   gitAttributes(t, `${contents}\n*.html -${attribute}\n`)({[livingHtml]: 'unset'});
+});
+
+test('tracked local publication preserves native Git bytes without broad source exclusions', t => {
+  const {git, root} = gitFixture(t);
+  fs.copyFileSync(new URL('../../.gitignore', import.meta.url), path.join(root, '.gitignore'));
+  fs.writeFileSync(path.join(root, '.gitattributes'), rules());
+  const native = 'artifacts/reports/local/report/ATFCoreAggregateExtentReport.html';
+  const css = 'artifacts/reports/local/report/assets/theme.css';
+  const authored = 'docs/example.html';
+  const values = git('check-attr', '-z', 'text', '--', native, css, authored).split('\0');
+  assert.deepEqual(values, [native, 'text', 'unset', css, 'text', 'unset', authored, 'text', 'unspecified', '']);
+  assert.throws(() => git('check-ignore', '--', native, css), error => error.status === 1);
+  const bytes = Buffer.from('native\r\ncontent\n');
+  fs.mkdirSync(path.dirname(path.join(root, native)), {recursive:true});
+  fs.writeFileSync(path.join(root, native), bytes);
+  git('-c', 'core.autocrlf=true', 'add', '--', '.gitattributes', native);
+  const blob = execFileSync('git', ['show', ':' + native], {cwd:root});
+  assert.deepEqual(blob, bytes);
 });
