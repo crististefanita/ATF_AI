@@ -67,7 +67,7 @@ async function nativeResults(modules, workspace, target, step) {
   return {results, missing, classMismatches};
 }
 
-const aggregate = 'atf-reporting/target/atf-core-aggregate-report-extent';
+const aggregate = 'atf-reporting/target/atf-core-aggregate-report';
 const aggregateReader = 'ATFCoreAggregateExtentReport.html';
 const aggregateManifest = 'native-aggregate/README.md';
 

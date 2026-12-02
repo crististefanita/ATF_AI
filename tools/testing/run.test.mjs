@@ -10,7 +10,7 @@ const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missi
 const success = {exitCode: 0};
 const testStep = {kind: 'unit', command: 'mvn'};
 const reportFile = 'ATFCoreAggregateExtentReport.html';
-const aggregate = 'atf-reporting/target/atf-core-aggregate-report-extent/extent';
+const aggregate = 'atf-reporting/target/atf-core-aggregate-report/extent';
 const view = '<div class="test-view"><ul class="test-list"><li class="test-item">One</li></ul></div>';
 
 test('native cases determine verdict even when the process exits successfully', () => {

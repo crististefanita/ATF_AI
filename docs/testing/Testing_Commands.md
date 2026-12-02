@@ -448,7 +448,7 @@ Under the default configuration, paths are relative to the validation copy:
 | Surefire/TestNG results | Each tested module's target/surefire-reports |
 | Cross-module results | atf-tests/target/surefire-reports |
 | Extent reports | atf-tests/target/reports |
-| Aggregate Extent publication | atf-reporting/target/atf-core-aggregate-report-extent/extent/ATFCoreAggregateExtentReport.html |
+| Aggregate Extent publication | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
 | Standalone run summary and registration | `artifacts/runs/<unique-id>/README.md` and run.json |
 
 The aggregate reader retains its native producer path. Runtime properties can
