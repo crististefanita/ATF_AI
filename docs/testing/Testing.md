@@ -75,6 +75,7 @@ flowchart LR
 | Selenium | [Furnizor Selenium](../../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Resurse dobândite, starea paginii și răspunsul | Dovada browserului se leagă de binarul, driverul și CDP-ul tipizat selectate |
 
 <a id="standalone-selection"></a>
+<a id="standalone-selection-and-receipts"></a>
 <a id="governed-test-runs"></a>
 ## Selecție independentă și înregistrări ale rulărilor
 
