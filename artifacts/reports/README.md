@@ -124,3 +124,9 @@ simbolice și cititoare lipsă; auditul verdictelor rămâne separat în dovezil
 Folosiți contractele curente de mai sus pentru selecție, istoric și verificare.
 
 </details>
+
+Fiecare cititor deține propriile resurse locale: o imagine sau un script din
+folderul altui cititor nu poate atesta această execuție. Verificarea urmărește și
+resursele script/style, fără a interpreta textul literal din corpul scriptului.
+Rapoartele [JaCoCo](../../docs/quality/Test_Coverage.md), datele exec și sursele
+măsurării rămân în istoricul extern, alături de rezultatele native.

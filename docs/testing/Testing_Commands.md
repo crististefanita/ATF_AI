@@ -308,25 +308,50 @@ node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
 
 Comanda de mai sus execută controalele de mentenanță. Pentru reverificarea unui
 cititor nativ deja publicat fără lansarea browserelor sau schimbarea dovezilor,
-selectează directorul său existent cu patru fișiere din rădăcina reactorului:
+setează ATF_UI_AUDIT_ROOT la directorul extern păstrat cu cele patru fișiere ale motorului:
 
 <details>
 <summary>Reverifică un cititor UI nativ deja publicat fără lansarea browserului</summary>
 
 ```powershell
-$engine = 'playwright'
-$auditRoot = Join-Path (Get-Location).Path "artifacts/reports/current/e2e/$engine"
+$auditRoot = $env:ATF_UI_AUDIT_ROOT
+if (-not $auditRoot) { throw 'Set ATF_UI_AUDIT_ROOT to the external four-file audit bundle' }
 node tools/verify-ui-e2e-audit.mjs --source "$auditRoot/source.json" --xml "$auditRoot/native.xml" --html "$auditRoot/ExtentReport.html" --capture "$auditRoot/audit.json"
 ```
 
 </details>
 
-Alege selenium pentru celălalt motor publicat. Aceste fișiere sunt precondiții ale
-publicării și lipsesc într-un checkout numai cu surse. audit.json este captura
+Selectează celălalt motor prin propriul pachet extern. Doar cititorul Extent
+este publicat în artefactele proiectului; intrările native ale auditului rămân externe. audit.json este captura
 DOM nativă păstrată, nu rezultatul consistenței afișat de această comandă.
 Verificatorul citește fișierele originale și scrie verdictul la ieșirea standard;
 păstrează o înregistrare nouă în afara sursei când consemnezi reverificarea.
 Un rezultat de consistență PASSED păstrează rezultatele native originale PASS, FAIL și SKIP.
+
+<a id="coverage-audit"></a>
+<a id="java-execution-coverage"></a>
+## Acoperirea codului Java
+
+Profilul opțional coverage-audit măsoară execuția codului principal, separat de
+verdictul testelor. [Ghidul de acoperire](../quality/Test_Coverage.md) explică
+numitorii, cohortele și limitele interpretării.
+
+<details>
+<summary>Măsoară testele locale existente într-o copie de validare</summary>
+
+```powershell
+mvn -B -ntp -Pcoverage-audit -pl atf-api -am clean verify
+# Alternatively, the entire default local selection:
+mvn -B -ntp -Pcoverage-audit clean verify
+```
+
+</details>
+
+Rulați alternativele în copii distincte sau păstrați ieșirile înainte de reluare.
+Fiecare modul scrie target/coverage/jacoco.exec și target/coverage/report cu
+HTML/XML/CSV. Păstrați-le extern împreună cu rezultatele Surefire, sursele și
+clasele exacte. Lipsa datelor sau nepotrivirea claselor invalidează măsurarea.
+Comenzile nu activează selecțiile E2E; nu le combinați cu profiluri live.
 
 <a id="explicit-configuration"></a>
 ## Configurație explicită

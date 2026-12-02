@@ -207,6 +207,9 @@ păstrează de asemenea. Salvează rapoartele după fiecare producător încheia
 </details>
 
 <a id="governance-and-scoring"></a>
+Acoperirea execuției se măsoară separat, prin [JaCoCo](Test_Coverage.md).
+QualityAudit nu produce și nu interpretează rapoarte de acoperire.
+
 ## Guvernanță și notare
 
 [Verificările profilului](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)

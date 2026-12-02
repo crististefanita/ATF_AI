@@ -22,6 +22,9 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 | Cum se păstrează rapoartele și se descrie alt proiect? | [Artefacte](../artifacts/README.md) și [protocolul Atlas reutilizabil](../atf-atlas/intake/README.md) |
 
 <a id="module-owners"></a>
+Pentru linii și ramuri executate de teste, folosiți [acoperirea Java](quality/Test_Coverage.md).
+Dovezile de acoperire rămân externe; strategia stabilește semnificația verificării.
+
 ## Responsabilii modulelor
 
 | Modul | Document responsabil |

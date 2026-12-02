@@ -326,6 +326,20 @@ test('actual audit failures resolve to a live owner and a runnable four-input re
     assert.ok(anchors.has(fragment),'Missing emitted owner fragment: '+owner);
   };
   assertOwnerFragment(fs.readFileSync(file,'utf8'));
+  const cookbook=fs.readFileSync(path.join(root,'docs/testing/Testing_Commands.md'),'utf8');
+  const assertExternalRecipe=markdown=>{
+    const recipes=[...markdown.matchAll(/```powershell\r?\n([\s\S]*?)```/g)].map(match=>match[1]);
+    const recipe=recipes.find(text=>text.includes('node tools/verify-ui-e2e-audit.mjs --source'));
+    assert.ok(recipe,'Repair hint: retain one four-input UI audit recipe in the command cookbook.');
+    assert.ok(recipe.includes('$auditRoot = $env:ATF_UI_AUDIT_ROOT') && recipe.includes('if (-not $auditRoot) { throw'),
+      'Repair hint: require the caller-selected external audit bundle before rechecking retained evidence.');
+    assert.ok(!recipe.includes('artifacts/reports/current'),'Repair hint: native XML/JSON stay external to the Extent-only publication.');
+    for(const name of ['source.json','native.xml','ExtentReport.html','audit.json']) assert.ok(recipe.includes('$auditRoot/'+name));
+  };
+  assertExternalRecipe(cookbook);
+  assert.throws(()=>assertExternalRecipe(cookbook.replace('$auditRoot = $env:ATF_UI_AUDIT_ROOT','$auditRoot = "artifacts/reports/current"')),/Repair hint:/);
+  assert.throws(()=>assertExternalRecipe(cookbook.replace('if (-not $auditRoot) { throw','if ($false) { throw')),/Repair hint:/);
+
   assertOwnerFragment('# Component owner\n\n<a id="'+fragment+'"></a>\n');
   assertOwnerFragment('# '+fragment.replaceAll('-',' ')+'\n');
   for(const markdown of [

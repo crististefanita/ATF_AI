@@ -35,6 +35,7 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/Module_Test_Ownership.md) · `test` |
 | ArchUnit | Limitele dependențelor compilate | [Guvernanță](atf-governance/README.md) · `test` |
 | SpotBugs + PMD/CPD + Checkstyle | Descoperire locală opțională și auditabilă a calității codului | [Analiză statică](docs/quality/Static_Analysis.md) · compilare |
+| JaCoCo | Acoperire opțională a liniilor și ramurilor pentru testele selectate | [Acoperire](docs/quality/Test_Coverage.md) · [Profil](pom.xml) · compilare |
 | Gson | Date JSON pentru API și parsarea logurilor Selenium | [API](atf-api/README.md) · [Selenium](atf-selenium/README.md) |
 | SnakeYAML Engine | Metadatele contractelor YAML ale framework-ului | [Suport Core](atf-core/src/main/java/com/support/README.md) |
 | Lombok | Generare de cod în timpul compilării | [Configurarea compilatorului](pom.xml) · `provided` |

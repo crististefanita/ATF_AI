@@ -11,6 +11,7 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 |---|---|---|---:|---:|---|---|
 | M-014 | Califică adoptarea J1 și limitele rămase de portabilitate | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 | M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
+| M-017 | Califică local oracolele validării colecțiilor API | Modulul API | 72 | 88 | TODO | [Criterii observabile](Module_Architecture.md#m-017) |
 
 Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
 Fiecare element deschis are un responsabil și criterii observabile de închidere.

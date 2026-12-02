@@ -90,6 +90,14 @@ independentă și [suita locală a aplicației](../../atf-tests/src/test/resourc
 relevantă. Separați rezultatele focalizate de calificarea completă;
 [rețetele](Testing_Commands.md#selective-checks) și [politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc limitele operaționale.
 
+<a id="coverage-supports-review"></a>
+## Acoperirea susține revizia
+
+[Acoperirea Java](../quality/Test_Coverage.md) arată ce linii și ramuri au fost
+executate de o cohortă explicită. Nu stabilește calitatea aserțiunilor sau nivelul
+testului. Verificați contractul, oracolul independent și colaboratorii înainte de
+a transforma un contor într-un ToDo; păstrați separat dovada fiecărei selecții.
+
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
 <a id="application-acceptance"></a>
