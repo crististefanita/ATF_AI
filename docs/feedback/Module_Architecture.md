@@ -36,25 +36,21 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Setările API, proiecția ancorelor și fragmentele de cod au responsabili
-înregistrați în spatele fațadei existente. Controalele independente ale contextelor
-literale/comentariilor și reparările reale califică fragmentele; parcurgerea și
-compoziția principală cer încă separare. Dimensiunea nu justifică relocarea complexității netestate.
-
-Legendele Markdown/HTML au acum un responsabil comun, cu limite numite.
-Rolurile documentelor și integritatea reviziilor capturate au controale proprii.
-Separarea traversării și compunerii regulilor rămâne deschisă.
+Limită deschisă: parcurgerea și compunerea regulilor principale folosesc încă
+fațada Markdown. Extrage după responsabilitatea de interpretare; dimensiunea
+fișierului nu justifică mutarea complexității netestate.
 
 - Extrage responsabilitățile rămase de prezentare și interpretare în spatele fațadei, păstrând apelanții,
   codurile diagnosticelor, dovezile observate și indiciile de reverificare.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
-  executabile, cazurile negative și controalele reparate existente.
+  executabile, cazurile negative și controalele reparate existente. Include proză
+  formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
 - Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
   EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/source-anchors-20261202`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/live-comparison-20261202`.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>

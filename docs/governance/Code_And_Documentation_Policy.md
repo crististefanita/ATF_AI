@@ -54,6 +54,9 @@ așteptat. Constatările necunoscute rămân neclasificate.
   de două ori nu stabilește corectitudinea comportamentală.
 - Limitează procesele externe și așteptările de rețea/browser. Expirarea trebuie
   să identifice operația eșuată și să păstreze diagnostice utile.
+- Controalele de polling inspectează pauzele cerute și numărul observațiilor. Un
+  buget epuizat nu cere altă pauză; evită latența planificatorului gazdei ca rezultat
+  așteptat. Separă bugetul de polling de anularea callback-urilor.
 - Restaurează proprietățile schimbate, starea motorului și listener-ele prin
   curățare care rulează și după eșec. Nu transforma o excepție neașteptată într-un test trecut.
 - Anotările TestNG întreținute din sursă trebuie să omită `enabled` sau să
@@ -749,6 +752,11 @@ responsabili, prioritate, calitate și criterii observabile de închidere. Promo
 regulile stabile la responsabil înainte de retragerea narațiunilor încheiate;
 păstrați legăturile și dovezile originale în Git sau dosarul extern. Nu repetați
 note și jurnale de execuție în secțiunea activă sau pagina de feedback a modulelor.
+
+Evidențierea Markdown și elementele HTML nu schimbă un status declarat de încheiere.
+Exemplele în blocuri de cod, codul inline și comentariile HTML nu declară statusuri.
+[Controalele feedback-ului](../../atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java)
+resping încheierile formatate și acceptă exemplele literale și reparările acționabile.
 
 Prioritatea și calitatea au scări întregi distincte de la 1 la 100. Prioritatea
 este round(0.50 × impact + 0.30 × expunere/risc + 0.20 × urgență). Calitatea este

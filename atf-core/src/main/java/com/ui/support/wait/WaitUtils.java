@@ -6,7 +6,7 @@ import com.ui.runtime.DriverManager;
 import com.ui.wait.UiSleeper;
 
 import java.time.Duration;
-import java.time.Instant;
+import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -96,18 +96,30 @@ public final class WaitUtils {
                                   Predicate<T> condition,
                                   Duration timeout,
                                   Duration pollInterval) {
-        Instant end = Instant.now().plus(timeout);
-        T value;
-
-        do {
-            value = supplier.get();
+        Objects.requireNonNull(supplier, "supplier");
+        Objects.requireNonNull(condition, "condition");
+        Objects.requireNonNull(timeout, "timeout");
+        Objects.requireNonNull(pollInterval, "pollInterval");
+        if (timeout.isNegative()) {
+            throw new IllegalArgumentException("timeout must not be negative: " + timeout);
+        }
+        if (pollInterval.isNegative() || pollInterval.isZero()) {
+            throw new IllegalArgumentException("pollInterval must be positive: " + pollInterval);
+        }
+        long budget = timeout.toNanos();
+        long started = System.nanoTime();
+        while (true) {
+            T value = supplier.get();
             if (condition.test(value)) {
                 return value;
             }
-            sleep(pollInterval);
-        } while (Instant.now().isBefore(end));
-
-        return value;
+            long remaining = budget - (System.nanoTime() - started);
+            if (remaining <= 0) {
+                return value;
+            }
+            Duration available = Duration.ofNanos(remaining);
+            sleep(pollInterval.compareTo(available) > 0 ? available : pollInterval);
+        }
     }
 
     public static void pause(Duration duration) {

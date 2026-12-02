@@ -14,6 +14,9 @@ import com.support.config.UiRuntimeOptions;
 import com.ui.contract.support.StubUiEngine;
 import com.ui.contract.support.UiEngineThreadLocalTestSupport;
 import com.ui.support.wait.WaitUtils;
+import com.ui.wait.UiSleeper;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
@@ -21,7 +24,9 @@ import org.testng.annotations.DataProvider;
 
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @AtfContractSuiteRef(AtfContractNarrativeIds.Suite.WAIT_UTILS_CONTRACT_TEST_SUITE)
@@ -57,6 +62,7 @@ public class WaitUtilsContractTest {
 
     @Test
     public void wait_until_returns_first_matching_value_before_timeout() {
+        assertPollingInputs();
         AtomicInteger attempts = new AtomicInteger();
 
         Integer value = WaitUtils.waitUntil(
@@ -83,6 +89,44 @@ public class WaitUtilsContractTest {
 
         Assert.assertTrue(attempts.get() >= 1, "Expected waitUntil to evaluate the supplier at least once");
         Assert.assertEquals(value, Integer.valueOf(attempts.get()));
+        assertRequestedPausesRespectBudget();
+    }
+
+    private static void assertPollingInputs() {
+        AtomicInteger observations = new AtomicInteger();
+        for (Duration interval : List.of(Duration.ZERO, Duration.ofMillis(-1))) {
+            IllegalArgumentException failure = Assert.expectThrows(IllegalArgumentException.class, () ->
+                    WaitUtils.waitUntil(observations::incrementAndGet, value -> true, Duration.ofSeconds(1), interval));
+            Assert.assertTrue(failure.getMessage().contains("pollInterval"));
+        }
+        IllegalArgumentException failure = Assert.expectThrows(IllegalArgumentException.class, () ->
+                WaitUtils.waitUntil(observations::incrementAndGet, value -> true, Duration.ofMillis(-1), Duration.ofMillis(1)));
+        Assert.assertTrue(failure.getMessage().contains("timeout"));
+        Assert.assertEquals(observations.get(), 0, "Invalid explicit budgets must fail before observation");
+    }
+
+    private static void assertRequestedPausesRespectBudget() {
+        // Inspect requested pauses instead of using host scheduling latency as the oracle.
+        try (MockedStatic<UiSleeper> sleeper = Mockito.mockStatic(UiSleeper.class)) {
+            List<Duration> pauses = new ArrayList<>();
+            sleeper.when(() -> UiSleeper.pause(Mockito.any(Duration.class))).thenAnswer(call -> {
+                pauses.add(call.getArgument(0));
+                return true;
+            });
+            AtomicInteger observations = new AtomicInteger();
+            Integer last = WaitUtils.waitUntil(observations::incrementAndGet, value -> false, Duration.ZERO, Duration.ofHours(1));
+            Assert.assertEquals(last, Integer.valueOf(1));
+            Assert.assertEquals(observations.get(), 1, "A zero budget permits one observation");
+            Assert.assertTrue(pauses.isEmpty(), "An exhausted budget must not request a pause");
+
+            observations.set(0);
+            Duration budget = Duration.ofMinutes(10);
+            Integer found = WaitUtils.waitUntil(observations::incrementAndGet, value -> value == 2, budget, Duration.ofHours(1));
+            Assert.assertEquals(found, Integer.valueOf(2));
+            Assert.assertEquals(pauses.size(), 1);
+            Assert.assertTrue(pauses.get(0).compareTo(Duration.ZERO) > 0);
+            Assert.assertTrue(pauses.get(0).compareTo(budget) <= 0, "The requested pause cannot exceed the remaining budget");
+        }
     }
 
     @Test

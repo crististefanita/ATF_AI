@@ -113,7 +113,7 @@ fallback-ul vechi pentru așteptare își păstrează precedența existentă.
 Limita pentru booleeni acoperă headless, detaliile consolei, metadatele runtime și cele trei opțiuni de captură.
 
 - Tratarea capturilor reutilizează același cititor.
-- WaitUtils reutilizează cititorul validat de secunde; suprasarcinile cu Duration explicit își păstrează contractul separat.
+- WaitUtils citește secundele configurate validate; bugetele Duration explicite urmează regulile de observare de mai jos.
 - Normalizarea acceptată a zoom-ului rămâne neschimbată.
 
 ```mermaid
@@ -147,11 +147,13 @@ injectează eșecuri de achiziție; nu demonstrează acceptanța unui site live.
 | Decizie | Contract existent | Limita dovezii |
 |---|---|---|
 | Așteaptă o stare | Returnează prima observație care satisface condiția; la expirare, returnează ultima valoare observată | O valoare returnată nu demonstrează singură o potrivire sau un termen de timp real |
+| Buget explicit de polling | Timeout nenegativ reprezentabil în nanosecunde; interval pozitiv; intrările invalide sunt respinse înainte de observare | Zero permite o observare fără pauză |
+| Pauză de polling | Măsoară monoton timpul scurs; limitează fiecare pauză cerută la bugetul rămas | Un furnizor de observații sau predicat blocant nu poate fi întrerupt |
 | Cere o condiție | Învelișul pentru condiție ridică aserțiunea apelantului când nu s-a observat o potrivire | Erorile furnizorului și operațiile blocante păstrează propria limită de eșec |
 | Rulează Core fără raportare | Căutarea opțională nu găsește un jurnal; cererea explicită a unui jurnal eșuează clar | Callback-urile numai pentru consolă nu creează un raport Extent |
 
 [Componentele de așteptare](src/test/java/com/ui/contract/WaitUtilsContractTest.java)
-compară valorile și numărul observațiilor. [Raportarea numai cu Core](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
+compară valorile, numărul observațiilor și pauzele cerute, fără a folosi latența planificatorului gazdei ca oracol pentru buget. [Raportarea numai cu Core](src/test/java/com/reporting/ConsoleOnlyReportingContractTest.java)
 și [descoperirea furnizorilor](src/test/java/com/reporting/spi/ReportingBackendLoaderTest.java)
 separă lipsa furnizorului, un furnizor și ambiguitatea înainte de construire.
 Backend-ul este selectat la inițializarea clasei; modificarea classpath-ului nu îl
