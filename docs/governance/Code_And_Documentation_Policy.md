@@ -643,15 +643,20 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
+| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Orientarea principală, poziția hărții modulelor și navigarea | Stări de proiecție independente, contraexemple ascunse/literale și diagnostice ordonate prin fațadă |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Ținte vizibile din titluri și HTML | Respingerea comentariilor/exemplelor și reparare cu țintă reală |
 | [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Delimitatori backtick pereche și poziții originale | Controalele existente pentru escapare și fragmente multilinie |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri ale ghidurilor/feedback-ului și revizii capturate | Respingerea încheierilor și coruperea conținutului |
 
-Parsarea Markdown comună rămâne în fațadă în această extragere incrementală.
-Fațada setărilor API deleagă evaluatorului înregistrat; apelanții și codurile
-diagnosticelor rămân stabile. [Ciclul de îmbunătățire](../quality/Static_Analysis.md#governed-improvement-loop)
+Parsarea Markdown comună și etichetele localizate ale titlurilor rămân în fațadă.
+
+- Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
+- Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.
+- Contractele apelanților și codurile diagnosticelor rămân stabile.
+
+[Ciclul de îmbunătățire](../quality/Static_Analysis.md#governed-improvement-loop)
 cere dovezi independente înaintea promovării unei observații revizuite într-o regulă.
 Coeziunea pachetelor se revizuiește separat de lungimea fișierelor. Păstrați
 contractele clientului API separate de validare; helperii de teste rămân lângă

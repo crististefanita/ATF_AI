@@ -19,14 +19,15 @@ separă deciziile țintei de verdictul reviziei surselor.
 
 - Decideți recomandările J1 de prezentare rămase față de politica aprobată;
   adoptarea ca poartă cere teste deținute de țintă și decizii legate de surse exacte.
-- Calificați alt OS și alt nivel Java înaintea afirmațiilor largi de portabilitate.
-  Două distribuții JDK din aceeași familie nu dovedesc aceste limite.
+- Calificați alt OS și comportamentul de compilare/execuție al țintei înaintea
+  afirmațiilor largi de portabilitate. Calificarea CLI între niveluri Java, doar pe
+  surse, nu dovedește dependențele, compatibilitatea reactorului sau comportamentul aplicației.
 - Rădăcinile Maven din afara src și randarea au nevoie de calificare separată;
   inspecția sintaxei nu dovedește dependențele sau comportamentul aplicației.
 - Închideți constatarea după calificarea acestor limite și adoptarea regulilor
   de către responsabilul țintei, fără slăbirea controalelor existente.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
 
 <a id="m-016"></a>
 <a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
@@ -36,9 +37,9 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Limită deschisă: parcurgerea și compunerea regulilor principale folosesc încă
-fațada Markdown. Extrage după responsabilitatea de interpretare; dimensiunea
-fișierului nu justifică mutarea complexității netestate.
+Limită deschisă: parcurgerea fișierelor, interpretarea Markdown comună și orchestrarea
+între documente rămân în fațadă. Extrage după responsabilitatea de interpretare;
+dimensiunea fișierului nu justifică mutarea complexității netestate.
 
 - Extrage responsabilitățile rămase de prezentare și interpretare în spatele fațadei, păstrând apelanții,
   codurile diagnosticelor, dovezile observate și indiciile de reverificare.
@@ -50,7 +51,7 @@ fișierului nu justifică mutarea complexității netestate.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/live-comparison-20261202`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>

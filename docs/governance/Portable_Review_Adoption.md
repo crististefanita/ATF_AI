@@ -117,6 +117,25 @@ un prag instabil de test.
 
 </details>
 
+<a id="compiler-and-runtime-boundary"></a>
+## Limita compilatorului și a execuției
+
+CLI-ul portabil este compilat pentru formatul fișierelor de clasă Java 11 și cere un JDK complet.
+Compilatorul care rulează determină sintaxa Java acceptată; compatibilitatea
+fișierelor de clasă nu face validă sintaxa nouă a consumatorului pe un compilator mai vechi.
+
+| Limita intrării | Interpretare așteptată | Limita dovezii |
+|---|---|---|
+| Sintaxă Java compatibilă | Inspectează sursele capturate și păstrează candidații expliciți | Parsarea nu rezolvă dependențe și nu execută codul consumatorului |
+| Sintaxă mai nouă decât compilatorul care rulează | Returnează INCOMPLETE cu eșecul PORT-SYNTAX observat | Alege un JDK compatibil; nu raporta o inspecție goală drept succes |
+| Sursă compatibilă reparată | Folosește o ieșire nouă și inspectează din nou | Păstrează refuzul inițial și identitatea sursei |
+
+Calificarea nativă între JDK-uri trebuie să păstreze hash-urile surselor,
+identitatea producătorului, versiunile compilatorului/execuției și codurile originale
+de ieșire. Exercită intrări valide, incompatibile și reparate, inclusiv căi UTF-8
+prin intrarea config. Aceasta califică limita CLI numită pe OS-ul folosit;
+nu califică întregul reactor, alte sisteme de operare sau aplicația consumatoare.
+
 Stările emise disting revizia completă de inspecția incompletă. Numărul de
 candidați nu este număr de defecte sau clasament al proiectelor. Altă distribuție
 JDK pe același OS reduce un risc; alt OS și alt nivel al limbajului Java cer

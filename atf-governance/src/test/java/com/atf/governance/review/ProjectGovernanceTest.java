@@ -34,7 +34,9 @@ public class ProjectGovernanceTest {
         for (Process child : children) if (child.isAlive()) {
             child.descendants().forEach(ProcessHandle::destroyForcibly);
             child.destroyForcibly();
-            child.waitFor(10, TimeUnit.SECONDS);
+            if (!child.waitFor(10, TimeUnit.SECONDS)) {
+                throw new IOException("Owned child remains active; retain its fixture before deletion: " + allocation);
+            }
         }
         children.clear();
         Path owned = allocation;
@@ -246,6 +248,7 @@ public class ProjectGovernanceTest {
 
     @Test
     public void nativeEntryUsesOnlyTheRuleClassesAndDistinguishesAdmissionFromReview() throws Exception {
+        assertCleanupRetainsAnUnreleasedChild();
         Path classes = Path.of(ProjectGovernance.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         Path java = Path.of(System.getProperty("java.home"), "bin", executable);
@@ -268,6 +271,36 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(invalid.waitFor(45, TimeUnit.SECONDS));
         Assert.assertEquals(invalid.exitValue(), 2);
         Assert.assertFalse(Files.exists(allocation.resolve("missing-out")));
+    }
+
+    private void assertCleanupRetainsAnUnreleasedChild() throws Exception {
+        UnreleasedProcess child = new UnreleasedProcess();
+        children.add(child);
+        Path owned = allocation;
+        IOException failure = Assert.expectThrows(IOException.class, this::releaseOnlyTheAllocatedFixture);
+        Assert.assertTrue(failure.getMessage().contains("retain its fixture before deletion"));
+        Assert.assertEquals(allocation, owned, "A refused cleanup must retain its owned boundary");
+        Assert.assertTrue(Files.isRegularFile(root.resolve("module/src/main/java/example/Owner.java")));
+        Assert.assertTrue(child.stopRequested, "Cleanup must request termination before refusing deletion");
+        child.active = false;
+        releaseOnlyTheAllocatedFixture();
+        Assert.assertFalse(Files.exists(owned), "An exited child permits cleanup of only its fixture");
+        allocateSourceAndEvidenceBoundary();
+    }
+
+    private static final class UnreleasedProcess extends Process {
+        private boolean active = true;
+        private boolean stopRequested;
+        @Override public boolean isAlive() { return active; }
+        @Override public Process destroyForcibly() { stopRequested = true; return this; }
+        @Override public boolean waitFor(long timeout, TimeUnit unit) { return !active; }
+        @Override public int waitFor() { throw new UnsupportedOperationException("Use the bounded process wait"); }
+        @Override public int exitValue() { if (active) throw new IllegalThreadStateException("Still active"); return 0; }
+        @Override public void destroy() { stopRequested = true; }
+        @Override public java.util.stream.Stream<ProcessHandle> descendants() { return java.util.stream.Stream.empty(); }
+        @Override public java.io.InputStream getInputStream() { return java.io.InputStream.nullInputStream(); }
+        @Override public java.io.InputStream getErrorStream() { return java.io.InputStream.nullInputStream(); }
+        @Override public java.io.OutputStream getOutputStream() { return java.io.OutputStream.nullOutputStream(); }
     }
 
     @Test
