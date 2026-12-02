@@ -250,6 +250,14 @@ public final class GovernanceFiles {
                 "FeedbackGovernanceTest", "DocumentationPublicationGovernanceTest");
         String modulePresentation = documentation + ",DocumentationReadabilityRulesTest";
         String policy = "docs/governance/Code_And_Documentation_Policy.md";
+        help(result, "DOC-GUIDE-SCOPE DOC-FEEDBACK-SCOPE",
+                "A maintained project guide contains a foreign-framework ranking, or pending feedback retains a completed review.",
+                "Keep this project's current roles and contracts in guides. Keep reproducible gaps and closure criteria in feedback. Preserve completed reviews and comparisons as captured artifacts with their original source identity; update incoming owner links, then recheck the actual repair in both editions.",
+                "artifacts/reviews/README.md#ownership", "FeedbackGovernanceTest");
+        help(result, "DOC-REVIEW-ARCHIVE",
+                "The captured review archive differs from its manifest or loses a declared original payload.",
+                "Restore the original ZIP and declared per-entry digests; preserve source revision, language and source path. Do not edit or translate captured review bytes to satisfy a current guide. Recheck container and payload identities independently; preserved narratives do not certify their historical test assertions.",
+                "artifacts/reviews/README.md#verification", "FeedbackGovernanceTest");
         String structure = "docs/Architecture.md";
         help(result, "DIRECTORY-FILE-LIMIT",
                 "An authored documentation or verification directory exceeds eight direct files, including helpers and READMEs.",

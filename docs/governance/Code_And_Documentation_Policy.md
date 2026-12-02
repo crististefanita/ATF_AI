@@ -378,75 +378,14 @@ diferite și urmează [grila feedback-ului](../feedback/README.md); numărul
 testelor trecute nu stabilește singur acoperirea sau calitatea zonei.
 
 <a id="selective-adoption-from-the-archive-and-j0"></a>
-## Adoptare selectivă din arhivă și J0
+<a id="selective-adoption-from-the-archive-and-j0"></a>
+<a id="adopting-reviewed-rules"></a>
+## Adoptarea regulilor revizuite
 
-Referințele arhivate de mai jos sunt căi Git la commitul `main_mcp`
-`70a7279c2a9560d39e6bd2554cd2f96a88626692`; nu sunt căi curente în copia de
-lucru sau skills active.
+Păstrați doar reguli justificate de contractele ATF_AI și de controale independente.
+Proveniența și comparațiile istorice aparțin [artefactelor de revizie](../../artifacts/reviews/README.md).
+O regulă importată nu devine automat contract al proiectului.
 
-| Sursă arhivată | Decizie | Principiu păstrat |
-|---|---|---|
-| Politica pentru cod | Adaptează | Datorie cu responsabil, criterii de reparare și eliminarea excepțiilor învechite; bugetele, rădăcinile și permisiunile vechi rămân arhivate |
-| README pentru cod | Adaptează | Coeziunea, compatibilitatea Java și responsabilitatea dependențelor aparțin revizuirii și testelor existente de guvernanță |
-| Scoruri cu dovezi | Adaptează | Notele revizuirii necesită axe declarate, dovezi și calcul reproductibil; numărarea cuvintelor-cheie nu este un oracol |
-| Limita completitudinii | Adoptă principiul | Succesul suitei și acoperirea produsului sunt afirmații diferite, cu dovezi separate de acceptanță |
-| Testul densității aserțiunilor | Respinge ca oracol de calitate | Densitatea indiciilor de aserțiune nu poate înlocui inspecția aserțiunilor și a cazurilor negative semnificative |
-| Pachete de execuție retrase | Nu restaura | Refolosește regulile utile ca documentație/guvernanță fără registrul, fațadele sau stiva runtime retrase |
-
-<details>
-<summary>Căi arhivate și proveniența exactă a regulilor</summary>
-
-Politica pentru cod:
-
-```text
-src/main/resources/skills/codequality/contracts/code-quality.yml
-```
-
-README pentru cod:
-
-```text
-src/main/java/com/ai/skills/codequality/README.md
-```
-
-Scoruri cu dovezi:
-
-```text
-src/main/java/com/ai/skills/atlas/rules/scoring/AtlasScoreEvidenceTraceRule.java
-AtlasScoreOverallCalculationRule.java
-```
-
-Limita completitudinii:
-
-```text
-src/main/java/com/ai/skills/atlas/rules/scoring/limits/AtlasSuiteCompletenessSeparationRule.java
-```
-
-Testul densității aserțiunilor:
-
-```text
-src/test/java/com/ai/skills/codequality/tests/AtfCodeQualityAssertionDensityContractTest.java
-```
-
-Pachete de execuție retrase:
-
-```text
-src/main/java/com/ai/skills
-src/main/java/com/ai/skills
-```
-
-</details>
-
-Referințele J0 susțin aceeași separare: `AtfPackageCohesionGovernanceTest`
-folosește inventare revizuite și respinge excepțiile învechite;
-`AtfSourceReadabilityGovernanceTest` verifică importurile duplicate și
-păstrează vizibile căile legale ale pachetelor sursă. Controalele curente de
-pauză/consolă/întrerupere adaptează principiul responsabilității din arhivă
-la contractele documentate ale execuției ATF_AI, fără a pretinde o regulă
-veche copiată literal. `DocumentedBuildContracts` verifică documentația
-factuală de build; `DocumentationLifecycleGovernanceTest` ține istoricul
-livrărilor în afara contractelor stabile. Adaptează principiile la cele șapte
-module, TestNG și responsabilitatea acestui depozit. Cataloagele de spații de
-lucru, regulile consumatorilor și aliasurile lingvistice J0 nu sunt contracte ATF_AI.
 <a id="reader-oriented-guides"></a>
 ## Ghiduri orientate către cititor
 
@@ -676,6 +615,18 @@ acestui contract. Folosește [ghidul de proiectare](../testing/Test_Design_Best_
 
 Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../testing/Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
 
+<a id="document-roles"></a>
+## Rolurile documentelor
+
+- Ghidurile explică numai scopul, arhitectura și contractele actuale ale ATF_AI.
+- Feedback-ul păstrează probleme reproductibile, responsabili și criterii de închidere.
+- Artefactele păstrează comparații, note și revizii încheiate cu identitatea originală.
+- Regulile de întreținere a edițiilor sunt detalii pentru mentenanți; nu domină povestea proiectului.
+
+DOC-ROLE-001 interzice comparațiile cu alte framework-uri în ghidurile curente și
+reviziile încheiate în fișierele problemelor deschise. DOC-REVIEW-ARCHIVE verifică
+manifestul și octeții arhivați; nu certifică afirmațiile istorice.
+
 <a id="documentation-rule-owners"></a>
 ## Responsabilitățile regulilor de documentație
 
@@ -692,6 +643,8 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Ținte vizibile din titluri și HTML | Respingerea comentariilor/exemplelor și reparare cu țintă reală |
 | [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Delimitatori backtick pereche și poziții originale | Controalele existente pentru escapare și fragmente multilinie |
+| [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
+| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri ale ghidurilor/feedback-ului și revizii capturate | Respingerea încheierilor și coruperea conținutului |
 
 Parsarea Markdown comună rămâne în fațadă în această extragere incrementală.
 Fațada setărilor API deleagă evaluatorului înregistrat; apelanții și codurile
@@ -821,5 +774,5 @@ existent pentru rezultatele generate. Separați după responsabilitate și valid
 împreună pachetele, suitele, legăturile și edițiile EN/RO.
 
 DOC-GRAPH-001 cere și o etichetă semantică pe fiecare săgeată de flux și stilul
-compact documentat. Adaptați principiul J0, păstrați controale negative și
+compact documentat. Păstrați controale negative și
 reparate independente, apoi inspectați randarea efectivă și responsabilul real.

@@ -6,6 +6,7 @@ import com.atf.governance.JavaSourceScanner;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
 import com.atf.governance.documentation.markdown.MarkdownAnchorRules;
 import com.atf.governance.documentation.markdown.MarkdownCodeSpans;
+import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 
 import java.net.URLDecoder;
 import java.io.StringReader;
@@ -59,7 +60,7 @@ public final class MarkdownDocumentationRules {
     private static final Pattern FEEDBACK_ID = Pattern.compile("[A-Z]+-\\d{3}");
     public static final String EDITION = "docs/governance/readme-edition.properties";
     private static final List<String> ARTIFACT_GUIDES = List.of(
-            "artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md");
+            "artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md", "artifacts/reviews/README.md");
 
     private MarkdownDocumentationRules() { }
 
@@ -170,6 +171,7 @@ public final class MarkdownDocumentationRules {
         validateFeedback(root, violations);
         validateAtlasBoundary(root, violations);
         validateLivingPair(root, violations);
+        violations.addAll(FeedbackDocumentationRules.validate(root));
         Path englishPolicy = root.resolve("docs/governance/Code_And_Documentation_Policy.md");
         if (Files.isRegularFile(englishPolicy)
                 && !Files.readString(englishPolicy).replaceAll("\\s+", " ").contains("MUST be written in English")) {
@@ -1120,6 +1122,35 @@ public final class MarkdownDocumentationRules {
         return findings;
     }
 
+    private static final int LIVING_PRINCIPLE_COUNT = 12;
+    private static final String RETAINED_PRINCIPLES_ANCHOR = "<a id=\"retained-principles\"></a>";
+    private static final String CLEANUP_PRINCIPLE = "LD-11";
+    private static final String CLEANUP_PROOF_GAP = "ACCOUNT_DELETION_NOT_IMPLEMENTED";
+
+    private enum LivingState {
+        MAINTAINED, PARTIAL;
+
+        static LivingState parse(String value) {
+            return Arrays.stream(values()).filter(state -> state.name().equals(value)).findFirst().orElse(null);
+        }
+    }
+
+    /** Explicit positions preserve the published table schema independently of enum order. */
+    private enum LivingColumn {
+        ID(0, "ID"), INTENT(1, "intent"), IMPLEMENTATION(2, "implementation"),
+        CHECK(3, "check"), STATE(4, "state"), PROOF_BOUNDARY(5, "proof boundary");
+
+        final int htmlIndex;
+        final String description;
+
+        LivingColumn(int htmlIndex, String description) {
+            this.htmlIndex = htmlIndex;
+            this.description = description;
+        }
+
+        String markdown(String[] cells) { return cells[htmlIndex + 1]; }
+    }
+
     /** A bounded source/check map; MAINTAINED is not an inferred execution or coverage verdict. */
     public static List<String> validateRetainedLivingPrinciples(Path root, String markdown) throws Exception {
         List<String> findings = new ArrayList<>();
@@ -1128,14 +1159,14 @@ public final class MarkdownDocumentationRules {
                 root, file, new ArrayList<>(), new HashSet<>());
         List<Integer> markers = new ArrayList<>();
         for (int index = 0; index < lines.size(); index++) {
-            if (lines.get(index).strip().equals("<a id=\"retained-principles\"></a>")) markers.add(index);
+            if (lines.get(index).strip().equals(RETAINED_PRINCIPLES_ANCHOR)) markers.add(index);
         }
         if (markers.size() != 1) {
             findings.add(LIVING + ".md:1 DOC-LIVING-PRINCIPLES require one retained-principles anchor, found " + markers.size());
             return findings;
         }
         Set<String> required = new LinkedHashSet<>();
-        for (int index = 1; index <= 12; index++) required.add(String.format(Locale.ROOT, "LD-%02d", index));
+        for (int index = 1; index <= LIVING_PRINCIPLE_COUNT; index++) required.add(String.format(Locale.ROOT, "LD-%02d", index));
         Set<String> seen = new HashSet<>();
         boolean headingSeen = false;
         for (int index = markers.get(0) + 1; index < lines.size(); index++) {
@@ -1146,35 +1177,36 @@ public final class MarkdownDocumentationRules {
             }
             if (!line.matches("^\\|\\s*LD-[^|]*\\|.*")) continue;
             String[] cells = line.split("\\|", -1);
-            String id = cells[1].strip();
+            String id = LivingColumn.ID.markdown(cells).strip();
             String prefix = location(root, file, index) + "DOC-LIVING-PRINCIPLES " + id + " ";
             if (!required.contains(id)) findings.add(prefix + "unknown principle " + id);
             if (!seen.add(id)) findings.add(prefix + "duplicate " + id);
-            if (cells.length != 8) {
+            if (cells.length != LivingColumn.values().length + 2) {
                 findings.add(prefix + "requires six declared table columns");
                 continue;
             }
-            if (cells[2].isBlank() || cells[6].isBlank()) findings.add(prefix + "requires an intent and explicit proof boundary");
-            if (id.equals("LD-02") && !cells[2].contains("UIActions")) {
+            if (LivingColumn.INTENT.markdown(cells).isBlank() || LivingColumn.PROOF_BOUNDARY.markdown(cells).isBlank()) findings.add(prefix + "requires an intent and explicit proof boundary");
+            if (id.equals("LD-02") && !LivingColumn.INTENT.markdown(cells).contains("UIActions")) {
                 findings.add(prefix + "preserve the UIActions interaction owner");
             }
-            if (id.equals("LD-03") && (!cells[2].contains("Selenium") || !cells[2].contains("Playwright"))) {
+            if (id.equals("LD-03") && (!LivingColumn.INTENT.markdown(cells).contains("Selenium") || !LivingColumn.INTENT.markdown(cells).contains("Playwright"))) {
                 findings.add(prefix + "preserve the Selenium/Playwright wait distinction");
             }
-            if (id.equals("LD-04") && (!cells[2].contains("WaitUtils")
-                    || !cells[6].contains("WaitUtils") || !cells[6].contains("FAIL"))) {
+            if (id.equals("LD-04") && (!LivingColumn.INTENT.markdown(cells).contains("WaitUtils")
+                    || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains("WaitUtils") || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains("FAIL"))) {
                 findings.add(prefix + "preserve WaitUtils observation and enclosing verdict ownership");
             }
-            String state = cells[5].strip();
-            if (!Set.of("MAINTAINED", "PARTIAL").contains(state)) {
-                findings.add(prefix + "unsupported state " + state + "; source/check routes cannot infer execution or complete coverage");
+            String declaredState = LivingColumn.STATE.markdown(cells).strip();
+            LivingState state = LivingState.parse(declaredState);
+            if (state == null) {
+                findings.add(prefix + "unsupported state " + declaredState + "; source/check routes cannot infer execution or complete coverage");
             }
-            if (id.equals("LD-11") && (!state.equals("PARTIAL")
-                    || !cells[6].contains("ACCOUNT_DELETION_NOT_IMPLEMENTED"))) {
+            if (id.equals(CLEANUP_PRINCIPLE) && (state != LivingState.PARTIAL
+                    || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains(CLEANUP_PROOF_GAP))) {
                 findings.add(prefix + "LD-11 cleanup remains PARTIAL with ACCOUNT_DELETION_NOT_IMPLEMENTED until its owner supplies independent deletion proof");
             }
-            validatePrincipleRoutes(root, file, cells[3], false, prefix, findings);
-            validatePrincipleRoutes(root, file, cells[4], true, prefix, findings);
+            validatePrincipleRoutes(root, file, LivingColumn.IMPLEMENTATION.markdown(cells), false, prefix, findings);
+            validatePrincipleRoutes(root, file, LivingColumn.CHECK.markdown(cells), true, prefix, findings);
         }
         for (String id : required) if (!seen.contains(id)) {
             findings.add(LIVING + ".md:1 DOC-LIVING-PRINCIPLES missing " + id + "; restore its source/check owners and proof boundary");
@@ -1227,17 +1259,17 @@ public final class MarkdownDocumentationRules {
         boolean headingSeen = false;
         for (String sourceLine : visible) {
             String line = sourceLine.strip();
-            if (line.equals("<a id=\"retained-principles\"></a>")) { section = true; continue; }
+            if (line.equals(RETAINED_PRINCIPLES_ANCHOR)) { section = true; continue; }
             if (!section) continue;
             if (line.matches("^#{1,3}\\s+.*")) { if (headingSeen) break; headingSeen = true; }
             if (!line.matches("^\\|\\s*LD-[^|]*\\|.*")) continue;
             String[] cells = line.split("\\|", -1);
-            if (cells.length != 8 || expected.put(cells[1].strip(), cells) != null) {
+            if (cells.length != LivingColumn.values().length + 2 || expected.put(LivingColumn.ID.markdown(cells).strip(), cells) != null) {
                 findings.add(prefix + "projection requires a unique six-column Markdown principle map");
                 return findings;
             }
         }
-        if (expected.size() != 12) {
+        if (expected.size() != LIVING_PRINCIPLE_COUNT) {
             findings.add(prefix + "projection requires the complete twelve-row Markdown principle map");
             return findings;
         }
@@ -1248,27 +1280,26 @@ public final class MarkdownDocumentationRules {
             return findings;
         }
         Set<String> seen = new HashSet<>();
-        String[] fields = {"ID", "intent", "implementation", "check", "state", "proof boundary"};
         for (List<LivingHtmlCell> cells : projection.rows) {
                 String id = cells.get(0).text.toString().strip();
                 if (!expected.containsKey(id)) { findings.add(prefix + "unknown principle " + id); continue; }
                 if (!seen.add(id)) findings.add(prefix + "duplicate " + id);
-                if (cells.size() != 6) { findings.add(prefix + id + " requires six projected columns"); continue; }
+                if (cells.size() != LivingColumn.values().length) { findings.add(prefix + id + " requires six projected columns"); continue; }
                 String[] sourceCells = expected.get(id);
-                for (int column = 0; column < cells.size(); column++) {
-                    String sourceText = normalizeHeading(sourceCells[column + 1]
+                for (LivingColumn column : LivingColumn.values()) {
+                    String sourceText = normalizeHeading(column.markdown(sourceCells)
                             .replaceAll("\\[([^\\]]+)]\\([^)]+\\)", "$1"));
-                    String actualText = cells.get(column).text.toString().replaceAll("\\s+", " ").strip();
+                    String actualText = cells.get(column.htmlIndex).text.toString().replaceAll("\\s+", " ").strip();
                     if (!sourceText.equals(actualText)) {
-                        findings.add(prefix + id + " " + fields[column] + " differs from Markdown; expected="
+                        findings.add(prefix + id + " " + column.description + " differs from Markdown; expected="
                                 + sourceText + "; observed=" + actualText);
                     }
-                    if (column == 2 || column == 3) {
+                    if (column == LivingColumn.IMPLEMENTATION || column == LivingColumn.CHECK) {
                         List<String> sourceLinks = new ArrayList<>();
-                        Matcher links = LINK.matcher(sourceCells[column + 1]);
+                        Matcher links = LINK.matcher(column.markdown(sourceCells));
                         while (links.find()) sourceLinks.add(links.group(1).strip());
-                        List<String> actualLinks = cells.get(column).links;
-                        if (!sourceLinks.equals(actualLinks)) findings.add(prefix + id + " " + fields[column]
+                        List<String> actualLinks = cells.get(column.htmlIndex).links;
+                        if (!sourceLinks.equals(actualLinks)) findings.add(prefix + id + " " + column.description
                                 + " hrefs differ from Markdown; expected=" + sourceLinks + "; observed=" + actualLinks);
                     }
                 }

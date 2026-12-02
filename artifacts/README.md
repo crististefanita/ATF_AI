@@ -15,6 +15,7 @@ Această zonă prezintă rapoartele curente selectate și artefactele de înțel
 | Păstrarea rapoartelor ATF, resurselor, jurnalelor și provenienței | [Rapoarte](reports/README.md) | Un pachet cu căi relative la sursă, cataloage pe categorii și manifest SHA-256 |
 | Înțelegerea unui proiect ales de apelant | [Protocol Atlas](atlas/README.md) | O hartă de proiect bazată pe dovezi, cu necunoscute explicite |
 | Înțelegerea comportamentului ATF existent și a limitelor dovezilor | [Atlasul framework-ului](../atf-atlas/README.md) | Trasabilitate între surse, teste și contracte |
+| Revizii istorice și contextul dovezilor | [Arhiva reviziilor](reviews/README.md) | Originale păstrate; fără note curente de maturitate |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -48,6 +49,10 @@ Ghidul rapoartelor gestionează colectarea imuabilă.
 artifacts/
   README.md
   publication.json
+  reviews/
+    README.md
+    history.xml
+    history.zip
   atlas/
     README.md
     Project_Map_Template.md
@@ -66,7 +71,7 @@ artifacts/
       per-engine native XML, source manifest and audit JSON
 ```
 
-O copie curată a surselor poate conține numai cele patru ghiduri/șabloane urmărite.
+O copie curată păstrează ghidurile, șabloanele și arhiva delimitată a reviziilor.
 O publicație completată are un inventar publication.json care leagă fiecare
 fișier curent și fiecare README/index generat de calea relativă, dimensiune și
 SHA-256. Înregistrările Atlas identifică proiectul și revizia sursei capturate.

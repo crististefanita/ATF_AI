@@ -1,8 +1,8 @@
 # Feedback și TODO-uri pentru framework
 
-Registrul trimite la lucrul deschis. Regulile stabile aparțin ghidului responsabil;
-reviziile încheiate și intrările evaluării rămân în Git și dovezi externe.
-[Ghidul rapoartelor](../../artifacts/reports/README.md) deține regulile de retenție.
+Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor; reviziile
+încheiate aparțin [artefactelor păstrate](../../artifacts/reviews/README.md).
+[Ghidul rapoartelor](../../artifacts/reports/README.md) deține păstrarea rezultatelor de execuție.
 
 <a id="active-todos"></a>
 ## TODO-uri active
@@ -12,22 +12,14 @@ reviziile încheiate și intrările evaluării rămân în Git și dovezi extern
 | M-014 | Califică adoptarea J1 și limitele rămase de portabilitate | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 | M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
 
-Registrul acoperă guvernanța, stabilitatea și documentația framework-ului.
-Iterația întărește dovezile de componentă. Un E2E suplimentar cere o lipsă business
-documentată și acceptanță controlată; emulatoarele și Atlas nou rămân în afara perimetrului.
+Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
+Fiecare element deschis are un responsabil și criterii observabile de închidere.
 
 <a id="verified-corrections"></a>
 ## Corecții verificate
 
-Lucrul încheiat se retrage din tabelul activ. [Politica responsabilităților](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-și [ghidul auditului](../quality/Static_Analysis.md) dețin comportamentul actual; Git păstrează
-sursele originale, observațiile eșuate și narațiunile încheiate M-012/M-013.
-
-Revizuirea documentației păstrează Testing.md la calea canonică, reconciliază
-perechea Living cu responsabilii actuali și conservă cele douăsprezece principii.
-Legendele diagramelor folosesc buleturi schematice în secțiuni colapsate;
-controalele de componentă păstrează abaterile cu proză, repararea reală și
-diagnosticele utile. Limita curățării LD-11 și criteriile M-014/M-016 rămân explicite.
+Regulile stabile aparțin ghidurilor responsabile. [Reviziile păstrate](../../artifacts/reviews/README.md)
+conțin istoricul încheiat; aici rămân doar lucrările deschise și criteriile lor.
 
 <a id="recording-and-closing-feedback"></a>
 ## Înregistrarea și închiderea feedback-ului

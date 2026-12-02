@@ -84,11 +84,9 @@ el însuși caracterul diez.
 
 </details>
 
-J0 oferă controale pentru excepții exacte și substituție; J1 demonstrează
-responsabilități explicite pentru surse și controale pentru pachete cu nume de
-ieșiri. J4 oferă un CLI reutilizabil pentru documentație, cu diagnostice
-structurate. Bucla istorică main_mcp oferă semnale reproductibile și reverificări,
-fără a importa infrastructura sa de execuție.
+Adoptarea cere controale pentru excepții, responsabilități sursă explicite și
+diagnostice structurate. Fiecare regulă revizuită păstrează semnalul, repararea
+și reverificarea reproductibile.
 
 <a id="source-and-portability-limits"></a>
 ## Limitele surselor și ale portabilității

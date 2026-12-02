@@ -39,7 +39,8 @@ public class LivingPrinciplesGovernanceTest {
         Assert.assertTrue(figure.find(), "The maintained companion must have an actual source diagram.");
         String first = figure.group();
         for (String broken : List.of(html.replace(first, ""), html.replace(first, "<!--" + first + "-->"),
-                html.replace("<details>", "<details open>"), html.replace("<ul>", "<p>").replace("</ul>", "</p>"),
+                html.replace("<details>", "<details open>"),
+                html.replaceAll("(<summary>)(Legend[^<]*)(</summary>)", "$1Legendary$3"), html.replace("<ul>", "<p>").replace("</ul>", "</p>"),
                 html.replaceAll("(?is)<li>.*?</li>", "<li>Label</li>"))) {
             Assert.assertNotEquals(broken, html);
             List<String> findings = DocumentationPresentationRules.validateLivingHtmlLegends(markdown, broken);

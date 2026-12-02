@@ -232,3 +232,8 @@ de implementare și verificare independentă. Dovada Extent randată trebuie să
 observațiile înregistrate de o nouă execuție a aplicației sau MCP.
 
 Separă în documentul de înțelegere limitele cunoscute ale sursei de întrebările despre mediu, fără a le elimina din audit. Traseele rotunjite adaptează stilul vizual calm arhivat, păstrând sensul grafului real. Curăță spațiul de mentenanță prin arhive istorice verificate și eliminarea rezultatelor regenerabile; păstrează sursa, dovezile originale și referințele fixate direct utilizabile.
+
+<a id="relationship-review"></a>
+## Revizuirea relațiilor
+
+Identificați actorul fiecărei săgeți și separați apelurile de transferul datelor. Datele intră în validare; validatorul deține comparația și verdictul. Cerința obligatorie KB-GRAPH-READABILITY păstrează această verificare chiar fără potrivire lexicală.

@@ -950,7 +950,9 @@ public class FrameworkArchitectureGovernanceTest {
     public void validatorRejectsProductSupportAndMismatchedPackageLocations() throws Exception {
         for (String qualified : List.of("com.atf.governance.documentation.api.DocumentationApiSettingsRules",
                 "com.atf.governance.documentation.markdown.MarkdownAnchorRules",
-                "com.atf.governance.documentation.markdown.MarkdownCodeSpans")) {
+                "com.atf.governance.documentation.markdown.MarkdownCodeSpans",
+                "com.atf.governance.documentation.diagram.DiagramLegendRules",
+                "com.atf.governance.documentation.feedback.FeedbackDocumentationRules")) {
             try (GovernanceFiles.Fixture fixture = reactor()) {
                 String namespace = qualified.substring(0, qualified.lastIndexOf('.'));
                 String name = qualified.substring(qualified.lastIndexOf('.') + 1);

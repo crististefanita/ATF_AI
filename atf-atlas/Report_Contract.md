@@ -599,7 +599,7 @@ Proiectul poate folosi orice limbă sau sistem de construire și poate să nu ai
 Directorul cititorului este `delivery/` sub noua rulare de analiză.
 
 - Singurul său HTML este `delivery/atlas.html`, numărând toți descendenții.
-- Combinarea identităților unor ținte separate, precum AI și J1, sau adăugarea unui
+- Combinarea identităților unor ținte separate, precum două proiecte diferite, sau adăugarea unui
   alt HTML în acel director încalcă contractul livrării.
 - Selectează explicit un monorepo și domeniul său când monorepo-ul este ținta;
   nu importa fapte dintr-un proiect fără legătură.
@@ -1062,3 +1062,10 @@ Măsoară atât cadrul tabloului de bord, cât și pe cel al detaliilor față d
 - Verificările existente pentru distanțe, sursă, maturitate, legendă/referințe locale și lipsa derulării orizontale rămân independente.
 
 O diagramă mai mică nu reprezintă o înțelegere mai profundă. Păstrează HTML-ul acceptat anterior și identitatea sursei sale înaintea unei analize noi. Reconstruiește pe sursa live și dovezile originale calificate într-un director nou cu timestamp; compară sensul sursei, geometria nativă și amprentele exacte ale rezultatului. Repetă generarea într-un director de ieșire independent, fără a copia analiza sau HTML-ul anterior. Rezultatele stabile stabilesc repetabilitate limitată, fără a certifica automat sensul.
+
+<a id="relationship-meaning"></a>
+## Sensul relațiilor
+
+Contractul curent cere revizuirea relațiilor față de sursa reală.
+
+`ATLAS-RELATION-MEANING-001: Read every relationship from its source to its target; identify the actor that performs the action and distinguish calls from observed-data transfer. Data enters validation; the validator owns the comparison and verdict. Check each label against the live owner before geometry review. A passing style gate is not proof of semantic correctness.`

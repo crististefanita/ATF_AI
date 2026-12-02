@@ -189,5 +189,5 @@ Documentația canonică este în engleză; traducerile README în română urmea
 definește versiunile exacte și pregătirea portabilă. Folosește ruta Manager existentă,
 cu un browser selectat explicit și un cache ATF de rezervă, separat și gol;
 un driver explicit sau din cache poate ocoli altfel selecția browserului făcută de Manager.
-Criteriile curente de acceptanță și de schimbare a versiunii sunt păstrate în
-[feedback-ul de compatibilitate a browserelor](../docs/feedback/ui/Browser_Compatibility_And_Portability.md#f-008).
+Calificarea istorică rămâne în [artefactele de revizie](../artifacts/reviews/README.md#retained-snapshots);
+pregătirea și alegerea versiunilor aparțin matricei de mai sus.

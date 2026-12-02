@@ -6,6 +6,9 @@ import {fileURLToPath} from 'node:url';
 import {AtlasGovernanceError, requireAtlas, parseAtlasJson} from '../publication/atlas-diagnostics.mjs';
 
 const defaultRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
+const RETRIEVAL_LIMITS=Object.freeze({defaultOptional:4,maxOptional:100,maxQueryCharacters:4096});
+const TERM_WEIGHT=Object.freeze({topic:5,title:3,body:1});
+const CITATION_KIND=Object.freeze({ARCHIVE:'ARCHIVE',CURRENT_CONTRACT:'CURRENT_CONTRACT'});
 const corpusPath='atf-atlas/knowledge/atlas-contracts.json';
 const archiveRevision='70a7279c2a9560d39e6bd2554cd2f96a88626692';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -50,9 +53,9 @@ export function validateAtlasKnowledge(knowledge,{root=defaultRoot}={}){
     need(Array.isArray(record.topics)&&record.topics.length>0&&record.topics.every(nonempty)&&new Set(record.topics).size===record.topics.length,'Knowledge topics must be nonempty and unique: '+record.id);
     need(Array.isArray(record.sources)&&record.sources.length>0,'Knowledge citations are required: '+record.id);
     for(const citation of record.sources){
-      need(citation&&['ARCHIVE','CURRENT_CONTRACT'].includes(citation.kind),'Unsupported knowledge citation kind: '+record.id);
+      need(citation&&Object.values(CITATION_KIND).includes(citation.kind),'Unsupported knowledge citation kind: '+record.id);
       relativeFile(citation.path);need(nonempty(citation.quote)&&citation.quote.trim().length>=20,'Knowledge citation needs a useful exact excerpt: '+record.id);
-      if(citation.kind==='ARCHIVE'){
+      if(citation.kind===CITATION_KIND.ARCHIVE){
         need(citation.revision===archiveRevision&&typeof citation.sha256==='string'&&/^[a-f0-9]{64}$/.test(citation.sha256),'Archived citation needs its pinned revision and a string raw blob digest: '+record.id);
       }else{
         need(citation.path==='atf-atlas/Report_Contract.md','Current decisions belong to the canonical report contract: '+record.id);
@@ -77,14 +80,14 @@ export function loadAtlasKnowledge({root=defaultRoot}={}){
   return {...knowledge,corpusSha256:validated.corpusSha256,sourceSha256:hash(bytes),corpusIdentity:'CANONICAL_JSON_WITH_SORTED_OBJECT_KEYS'};
 }
 
-export function retrieveAtlasKnowledge({query,root=defaultRoot,limit=4}={}){
-  need(nonempty(query)&&query.length<=4096,'Provide a nonempty knowledge query up to 4096 characters');
-  need(Number.isInteger(limit)&&limit>=0&&limit<=100,'Optional retrieval limit must be an integer from 0 to 100');
+export function retrieveAtlasKnowledge({query,root=defaultRoot,limit=RETRIEVAL_LIMITS.defaultOptional}={}){
+  need(nonempty(query)&&query.length<=RETRIEVAL_LIMITS.maxQueryCharacters,'Provide a nonempty knowledge query up to 4096 characters');
+  need(Number.isInteger(limit)&&limit>=0&&limit<=RETRIEVAL_LIMITS.maxOptional,'Optional retrieval limit must be an integer from 0 to 100');
   const knowledge=loadAtlasKnowledge({root}),queryTerms=tokens(query);
   const ranking=knowledge.records.map(record=>{
     const topicTerms=new Set(tokens(record.topics.join(' '))),titleTerms=new Set(tokens(record.title)),bodyTerms=new Set(tokens(record.requirement));
     const matchedTerms=queryTerms.filter(term=>topicTerms.has(term)||titleTerms.has(term)||bodyTerms.has(term));
-    const score=queryTerms.reduce((sum,term)=>sum+(topicTerms.has(term)?5:0)+(titleTerms.has(term)?3:0)+(bodyTerms.has(term)?1:0),0);
+    const score=queryTerms.reduce((sum,term)=>sum+(topicTerms.has(term)?TERM_WEIGHT.topic:0)+(titleTerms.has(term)?TERM_WEIGHT.title:0)+(bodyTerms.has(term)?TERM_WEIGHT.body:0),0);
     return {id:record.id,score,mandatory:record.mandatory,matchedTerms};
   }).sort((left,right)=>right.score-left.score||(left.id<right.id?-1:left.id>right.id?1:0));
   const optional=ranking.filter(record=>!record.mandatory&&record.score>0).slice(0,limit),selected=new Set([...ranking.filter(record=>record.mandatory),...optional].map(record=>record.id));
@@ -99,7 +102,7 @@ export function verifyAtlasKnowledgeArchive({root=defaultRoot,knowledge=loadAtla
   const validated=validateAtlasKnowledge(knowledge,{root}),checked=new Map();
   need(fs.existsSync(path.join(root,'.git')),'Archive verification needs the selected repository Git metadata. Restore the local archive reference explicitly; this check never fetches.');
   for(const record of knowledge.records)for(const citation of record.sources){
-    if(citation.kind!=='ARCHIVE')continue;
+    if(citation.kind!==CITATION_KIND.ARCHIVE)continue;
     const identity=citation.revision+':'+citation.path;let bytes=checked.get(identity);
     if(!bytes){
       try{bytes=execFileSync('git',['-C',root,'show',identity],{windowsHide:true,maxBuffer:5*1024*1024,stdio:['ignore','pipe','pipe']});}

@@ -2,6 +2,13 @@
 # Edițiile documentației în engleză și română
 
 <a id="ownership-and-scope"></a>
+Contractul următor este destinat mentenanților edițiilor. Cititorii proiectului
+pot începe cu [prezentarea ATF_AI](../../README.md); reviziile și dovezile
+aparțin [artefactelor](../../artifacts/reviews/README.md).
+
+<details>
+<summary>Contract tehnic pentru întreținerea edițiilor</summary>
+
 ## Responsabilitate și domeniu
 
 Ramura main deține frameworkul și documentația în engleză. Ramura main_RO
@@ -174,3 +181,5 @@ diagramele și blocurile pliabile. Intrările lipsă, duplicate, străine, parț
 sau învechite eșuează. Revizorul declarat rămâne responsabil pentru calitatea
 semantică pe care verificările deterministe nu o pot stabili. O verificare
 reușită a perechii are exact limitele declarate.
+
+</details>

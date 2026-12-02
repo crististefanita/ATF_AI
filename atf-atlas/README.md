@@ -65,7 +65,7 @@ Contractul Atlas în engleză, arhivat la `main_mcp:docs/prompts/html_EN/atlas/b
 
 - Regulile sale vizuale dedicate, secțiunile pliabile, trasabilitatea comportamentului și limitele auditului sunt adaptate prin contractul curent.
 - Punctele de intrare arhivate pentru execuție și notele automate rămân retrase.
-- `ATF_Context_Atlas.md` din J0 oferă modelul complementar de lectură: subiect, responsabil, contract, sursă și apelant.
+- Modelul de citire leagă subiectul, responsabilul, contractul, sursa și apelantul.
 
 <a id="complete-understanding-report"></a>
 ## Raport complet de înțelegere
@@ -118,7 +118,7 @@ flowchart LR
 Evaluările opționale 1–100 declară responsabilul revizuirii, aria, justificarea, limitele, afirmațiile sursă și dovezile păstrate.
 
 - Calitatea proiectului și calitatea Atlas au grupuri și axe ponderate separate.
-- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../docs/feedback/atlas/Atlas_Depth_And_Assessment.md).
+- Criteriile și câmpurile verificabile aparțin [contractului raportului](Report_Contract.md); observațiile curente și dovezile de închidere aparțin [feedback-ului despre profunzime](../artifacts/reviews/README.md#retained-snapshots).
 - Nicio verificare automată și niciun inventar al surselor nu stabilesc înțelegerea semantică completă sau o notă automată de calitate.
 
 <a id="behavior-cases-and-negative-scope"></a>
@@ -148,7 +148,7 @@ flowchart LR
 - [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative-observations) deține câmpurile.
 - Invariantele grafului, mutațiile metamorfice și verificările de componentă ale publicării îmbunătățesc coerența declarată.
 - Revizuirea umană verifică în continuare sensul sursei.
-- Constatările aparțin [feedback-ului despre comportament](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
+- Constatările aparțin [feedback-ului despre comportament](../artifacts/reviews/README.md#retained-snapshots).
 
 </details>
 

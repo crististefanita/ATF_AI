@@ -80,7 +80,7 @@ flowchart LR
     Flow["Flux"] -->|apelează| Actions["UIActions"]
     Actions -->|deleagă| Engine["UIEngine"]
     Engine -->|citește| State["Stare"]
-    State -->|compară| Validate["Validare"]
+    State -->|intră în| Validate["Validare"]
 ```
 
 <details>
@@ -120,7 +120,7 @@ flowchart LR
     Steps["Pași"] -->|coordonează| Service["Serviciu"]
     Service -->|apelează| HTTP["Apel HTTP"]
     HTTP -->|returnează| Response["Răspuns"]
-    Response -->|compară| Validate["Validator"]
+    Response -->|intră în| Validate["Validator"]
 ```
 
 <details>

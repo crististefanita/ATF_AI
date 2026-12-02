@@ -2,6 +2,10 @@
 # Bune practici pentru documentație
 
 <a id="the-root-tells-the-project-story"></a>
+Explicați fiecare săgeată ca relație între sursă și destinație. Datele observate
+intră în validare; validatorul deține comparația și verdictul. Verificați sensul
+în cod înaintea stilului și a randării.
+
 ## README-ul principal prezintă povestea proiectului
 
 Explicați scopul, limita consumatorului, rolurile modulelor și calea de execuție
@@ -88,12 +92,11 @@ Java rămâne o analiză consultativă distinctă.
 | Etichete pe săgeți și stil compact | DiagramStyleRulesTest | Adevăr, geometrie și echilibru vizual |
 | Legende, proză, tabele și comenzi | DocumentationReadabilityRulesTest | Valoarea informației și sensul traducerii |
 
-Controalele păstrează intrări negative și reparări reale. Indicațiile de eșec
-numesc responsabilul și reverificarea. Principiile adoptate provin din standardul
-de documentație J0 și testele sale pentru diagrame/coeziune; acest framework
-își păstrează contractele proprii TestNG și de module.
+Controalele păstrează intrările negative și reparările reale. Indicațiile numesc
+responsabilul și reverificarea. ATF_AI deține contractele sale TestNG și de module.
 
-Textul săgeților rămâne peste pragul măsurat existent de 13px. Deplasarea în sus cu 18px urmează referința J0 și separă textul de săgeată; randarea verifică în continuare încadrarea și decuparea.
+Textul săgeților rămâne peste pragul măsurat de 13px. Deplasarea în sus cu 18px
+separă textul de săgeată; randarea verifică încadrarea și decuparea.
 
 <a id="fragment-truth"></a>
 ## Adevărul fragmentelor

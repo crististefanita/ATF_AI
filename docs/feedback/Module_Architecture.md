@@ -41,6 +41,10 @@ Setările API, proiecția ancorelor și fragmentele de cod au responsabili
 literale/comentariilor și reparările reale califică fragmentele; parcurgerea și
 compoziția principală cer încă separare. Dimensiunea nu justifică relocarea complexității netestate.
 
+Legendele Markdown/HTML au acum un responsabil comun, cu limite numite.
+Rolurile documentelor și integritatea reviziilor capturate au controale proprii.
+Separarea traversării și compunerii regulilor rămâne deschisă.
+
 - Extrage responsabilitățile rămase de prezentare și interpretare în spatele fațadei, păstrând apelanții,
   codurile diagnosticelor, dovezile observate și indiciile de reverificare.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
