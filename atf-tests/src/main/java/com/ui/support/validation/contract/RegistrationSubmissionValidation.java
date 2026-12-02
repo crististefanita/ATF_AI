@@ -1,19 +1,39 @@
 package com.ui.support.validation.contract;
+
+import com.reporting.StepLogger;
 import com.ui.support.model.RegistrationData;
 import com.ui.support.pages.RegisterPage;
 import org.testng.Assert;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.IntSupplier;
 
 /** Product submission oracles; field values remain private to assertions, including passwords. */
 public final class RegistrationSubmissionValidation {
     public void copiedIdentity(RegistrationData original, RegistrationData changed, String email, String password) {
-            Assert.assertEquals(original.email(), email, "Changing a copy must preserve the original identity");
-            Assert.assertEquals(original.postal(), "10001");
-            Assert.assertEquals(changed.email(), "changed@example.com");
-            Assert.assertEquals(changed.postal(), "20002");
-            Assert.assertEquals(changed.firstName(), "John");
-            Assert.assertEquals(changed.password(), password);
+        Assert.assertEquals(original.email(), email, "Changing a copy must preserve the original identity");
+        Assert.assertEquals(original.postal(), "10001");
+        Assert.assertEquals(changed.email(), "changed@example.com");
+        Assert.assertEquals(changed.postal(), "20002");
+        Assert.assertEquals(changed.firstName(), "John");
+        Assert.assertEquals(changed.password(), password);
     }
+
+    public void requiredFieldFailure(Runnable registration, RuntimeException original,
+                                     Map<String, String> values, IntSupplier submissions) {
+        AtomicReference<AssertionError> observed = new AtomicReference<>();
+        StepLogger.withExpectedFailureLogging(() -> observed.set(Assert.expectThrows(AssertionError.class, registration::run)));
+        AssertionError failure = observed.get();
+        Assert.assertSame(failure.getCause(), original, "The action must retain the original field failure");
+        Assert.assertTrue(failure.getMessage().contains("Type into element: Date of Birth"),
+                "The failed action must identify the required field");
+        Assert.assertEquals(submissions.getAsInt(), 0, "A failed required field must prevent submission");
+        Assert.assertEquals(values.keySet(), Set.of(RegisterPage.FIRST_NAME, RegisterPage.LAST_NAME),
+                "No later form fields may be populated after the original failure");
+        Assert.assertFalse(StepLogger.testHasFailed(), "An acknowledged negative contract must not leak failure state");
+    }
+
     public void oneSubmission(int submissions, int sessionClears, String errorText, String email, String password, Map<String,String> values) {
         Assert.assertEquals(submissions, 1);
         Assert.assertEquals(sessionClears, 0);

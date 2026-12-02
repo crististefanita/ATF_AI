@@ -63,6 +63,11 @@ It preserves original reports, rejects incomplete inputs and checks main/test sc
 The [audit guide](../docs/quality/Static_Analysis.md#maintained-audit-command) owns collapsed
 commands, outcome meanings, locking limits and the evidence layout.
 
+The [governed improvement loop](../docs/quality/Static_Analysis.md#governed-improvement-loop)
+connects observations, counterexamples, corrections and reviewed knowledge.
+The [API documentation evaluator](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
+owns configuration facts behind the existing Markdown facade.
+
 ## Reusable project review
 
 [ProjectGovernance](src/main/java/com/atf/governance/review/ProjectGovernance.java)

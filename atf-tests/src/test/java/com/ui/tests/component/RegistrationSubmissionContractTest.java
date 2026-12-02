@@ -22,11 +22,13 @@ public class RegistrationSubmissionContractTest {
     @Test
     public void positiveUserSubmissionDoesNotHideFirstFormErrorWithAnotherIdentity() {
         assertOneSubmission(false);
+        assertDobFailureStopsSubmission(false);
     }
 
     @Test
     public void positiveCustomerSubmissionDoesNotHideFirstFormErrorWithAnotherIdentity() {
         assertOneSubmission(true);
+        assertDobFailureStopsSubmission(true);
     }
 
     private void assertOneSubmission(boolean customer) {
@@ -49,11 +51,28 @@ public class RegistrationSubmissionContractTest {
         verify.oneSubmission(engine.submissions, engine.sessionClears, engine.getText(RegisterPage.ANY_ERROR), email, password, engine.values);
     }
 
+    private void assertDobFailureStopsSubmission(boolean customer) {
+        RuntimeException original = new IllegalStateException("Required date-of-birth field is unavailable");
+        RejectedRegistrationEngine engine = new RejectedRegistrationEngine(original);
+        UiEngineThreadLocalTestSupport.setEngineForCurrentThread(engine);
+        RegistrationService service = new RegistrationService();
+        verify.requiredFieldFailure(() -> {
+            if (customer) service.registerValidCustomer();
+            else service.registerValidUser();
+        }, original, engine.values, () -> engine.submissions);
+    }
+
     private static final class RejectedRegistrationEngine extends StubUiEngine {
+        private final RuntimeException dobFailure;
         private int submissions;
         private int sessionClears;
         private final java.util.Map<String, String> values = new java.util.HashMap<>();
-        @Override public void type(String selector, String value) { values.put(selector, value); }
+        private RejectedRegistrationEngine() { this(null); }
+        private RejectedRegistrationEngine(RuntimeException dobFailure) { this.dobFailure = dobFailure; }
+        @Override public void type(String selector, String value) {
+            if (RegisterPage.DOB.equals(selector) && dobFailure != null) throw dobFailure;
+            values.put(selector, value);
+        }
         @Override public void select(String selector, String value) { values.put(selector, value); }
         @Override public String getValue(String selector) { return values.getOrDefault(selector, ""); }
         @Override public void click(String selector) {

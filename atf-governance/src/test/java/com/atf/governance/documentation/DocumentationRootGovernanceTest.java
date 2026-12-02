@@ -1,6 +1,7 @@
 package com.atf.governance.documentation;
 
 import com.atf.governance.GovernanceFiles;
+import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -16,6 +17,7 @@ import java.util.LinkedHashSet;
 import java.nio.file.Path;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.append;
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.assertFinding;
@@ -61,26 +63,48 @@ public class DocumentationRootGovernanceTest {
             fixture.write("README.md", Files.readString(fixture.root.resolve("README.md"))
                     .replace("docs/Unavailable.md", "docs/Architecture.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            String api = Files.readString(fixture.root.resolve("atf-api/README.md"));
-            String row = api.lines().filter(line -> line.contains("`api.wait.timeout.seconds`")).findFirst().orElseThrow();
-            for (String broken : List.of(api.replace("`10`", "`11`"), api.replace(row, ""), api + row + "\n",
-                    api.replace(row, row.replace("`> 0`", "`>= 0`")), api.replace("utils/WaitUtils.java)", "client/ApiConfigKeys.java)"))) {
-                fixture.write("atf-api/README.md", broken);
-                List<String> rejected = MarkdownDocumentationRules.validate(fixture.root);
-                assertFinding(rejected, "DOC-API-CONFIG");
-                Assert.assertTrue(GovernanceFiles.problems(rejected).contains("Repair hint: Inspect ApiConfigKeys"));
-            }
-            fixture.write("atf-api/README.md", api + "\n<!--\n" + row + "\n-->\n\n```text\n" + row + "\n```\n");
-            append(fixture, "atf-api/src/main/java/com/api/client/ApiConfigKeys.java",
-                    "// static final String FAKE = \"api.fake\";\n");
-            assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            fixture.write("atf-api/README.md", api);
-            String defaults = Files.readString(fixture.root.resolve("atf-core/src/main/resources/framework.properties"));
-            fixture.write("atf-core/src/main/resources/framework.properties", defaults.replace("api.wait.timeout.seconds=10", "api.wait.timeout.seconds=11"));
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-API-CONFIG");
-            fixture.write("atf-core/src/main/resources/framework.properties", defaults);
-            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            assertApiSettingsControls(fixture);
         }
+    }
+
+    private static void assertApiSettingsControls(GovernanceFiles.Fixture fixture) throws Exception {
+        String api = Files.readString(fixture.root.resolve("atf-api/README.md"));
+        String row = api.lines().filter(line -> line.contains("`api.wait.timeout.seconds`")).findFirst().orElseThrow();
+        for (String broken : List.of(api.replace("`10`", "`11`"), api.replace(row, ""), api + row + "\n",
+                api.replace(row, row.replace("`> 0`", "`>= 0`")), api.replace("utils/WaitUtils.java)", "client/ApiConfigKeys.java)"))) {
+            fixture.write("atf-api/README.md", broken);
+            List<String> rejected = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(rejected, "DOC-API-CONFIG");
+            Assert.assertTrue(GovernanceFiles.problems(rejected).contains("Repair hint: Inspect ApiConfigKeys"));
+            assertApiOwnerDelegation(fixture.root, broken);
+        }
+        fixture.write("atf-api/README.md", api + "\n<!--\n" + row + "\n-->\n\n```text\n" + row + "\n```\n");
+        append(fixture, "atf-api/src/main/java/com/api/client/ApiConfigKeys.java",
+                "// static final String FAKE = \"api.fake\";\n");
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        fixture.write("atf-api/README.md", api);
+        String defaults = Files.readString(fixture.root.resolve("atf-core/src/main/resources/framework.properties"));
+        fixture.write("atf-core/src/main/resources/framework.properties", defaults.replace("api.wait.timeout.seconds=10", "api.wait.timeout.seconds=11"));
+        assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-API-CONFIG");
+        fixture.write("atf-core/src/main/resources/framework.properties", defaults);
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+        fixture.write("atf-core/src/main/resources/framework.properties",
+                "api.wait.timeout.seconds=" + (char) 92 + "u0G12\n");
+        List<String> malformed = DocumentationApiSettingsRules.validate(fixture.root, api.lines().collect(Collectors.toList()));
+        assertFinding(malformed, "DOC-API-CONFIG");
+        Assert.assertTrue(GovernanceFiles.problems(malformed).contains("framework.properties (IllegalArgumentException)"),
+                "Malformed defaults must retain their observed source and failure kind");
+        assertApiOwnerDelegation(fixture.root, api);
+        fixture.write("atf-core/src/main/resources/framework.properties", defaults);
+        Assert.assertTrue(DocumentationApiSettingsRules.validate(fixture.root, api.lines().collect(Collectors.toList())).isEmpty(),
+                "A repaired defaults file must clear the owned finding");
+        assertValid(MarkdownDocumentationRules.validate(fixture.root));
+    }
+
+    private static void assertApiOwnerDelegation(Path root, String markdown) throws Exception {
+        List<String> lines = markdown.lines().collect(Collectors.toList());
+        Assert.assertEquals(MarkdownDocumentationRules.validateApiSettings(root, lines),
+                DocumentationApiSettingsRules.validate(root, lines), "The facade must preserve the owner's diagnostic list");
     }
 
     @Test

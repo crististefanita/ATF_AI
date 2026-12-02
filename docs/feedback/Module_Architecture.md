@@ -34,11 +34,12 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-MarkdownDocumentationRules still combines document traversal, root overview
-composition and Markdown interpretation. Its size is a review signal; moving
-methods without an independent contract would only relocate the complexity.
+API settings now have a registered evaluator behind the existing facade, with
+independent invalid-default and repair controls. MarkdownDocumentationRules
+still combines document traversal, root overview composition and interpretation.
+Its size remains a review signal, not a reason to relocate untested complexity.
 
-- Extract one cohesive evaluator behind the existing facade, preserving callers,
+- Extract the remaining root/interpretation responsibilities behind the facade, preserving callers,
   diagnostic tokens, observed evidence and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing
   executable identities, negative cases and repaired controls.
@@ -47,7 +48,7 @@ methods without an independent contract would only relocate the complexity.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/readability-boundaries-20261202`.
+Evidence: `${ATF_WORK_ROOT}/reviews/improvement-loop-20261202`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

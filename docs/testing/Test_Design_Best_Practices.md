@@ -204,3 +204,19 @@ test-only dependencies. Introduce a service or flow for real operations or
 composition; use a validator for the independent expected/observed comparison.
 The [static-analysis process](../quality/Static_Analysis.md) supplies size and
 duplication candidates for review, without treating line counts as correctness.
+
+<a id="additional-e2e-decision"></a>
+## Proof before an additional journey
+
+An additional E2E needs a named business gap that the existing journeys and
+lower-level checks cannot establish. Record the target, identities, observable
+result and cleanup before selecting that execution boundary.
+
+The existing registration submission contracts now challenge both factory routes
+with a required-field failure. They verify the original cause, no later field
+writes and zero submissions, without a browser. That proves local stop behavior;
+the existing journeys remain responsible for real registration and profile state.
+
+Keep the gap and proof plan in [feedback](../feedback/README.md).
+Add a journey after reviewing the gap and controlled environment, then update
+the executable inventory, owning suite and EN/RO guidance together.

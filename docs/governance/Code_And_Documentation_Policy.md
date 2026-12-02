@@ -636,8 +636,12 @@ move an invariant with its negative and repaired controls, not by file length.
 | DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
+| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
 
 Shared Markdown parsing remains in the facade during this incremental extraction.
+The API settings facade delegates to its registered evaluator; callers and
+diagnostic tokens remain stable. The [improvement loop](../quality/Static_Analysis.md#governed-improvement-loop)
+requires independent evidence before promoting a reviewed observation into a rule.
 Package cohesion is reviewed independently of file length. In particular, keep
 API client and validation contracts separate; test helpers stay with their proof
 owner. A package-size trigger is advisory until its scope, exact exceptions and

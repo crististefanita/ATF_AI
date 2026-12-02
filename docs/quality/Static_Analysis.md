@@ -213,3 +213,34 @@ priorities are inputs, not an automatic percentage or a substitute for review.
 The [M-011 review](../feedback/Module_Architecture.md#m-011) owns this first comparison.
 SonarQube Community Build remains an optional dashboard, outside this local tool
 qualification. No Atlas, new E2E or emulator is required.
+
+<a id="governed-improvement-loop"></a>
+## Governed improvement loop
+
+Agent-assisted maintenance uses the same evidence boundary as human review.
+An observation becomes reusable knowledge after a counterexample, a qualified
+repair and owner review. This is a governed review process, not model training
+or a delivered autonomous agent.
+
+| Stage | Required evidence | Stop condition |
+|---|---|---|
+| Observe | Exact source, rule and original result | Missing or changed inputs |
+| Classify | Fact, hypothesis and responsible boundary | Unsupported defect claim |
+| Challenge | Plausible wrong result and independent oracle | Empty wrapper or unrelated rejection |
+| Repair and recheck | Bounded change and fresh native result | Failure, skip or stale evidence |
+| Promote | Reviewed rule, owner guide and retained counterexample | Unreviewed exception or weaker gate |
+
+Source capture, native-report reconciliation and refusal of incomplete evidence
+are implemented by QualityAudit and its [existing contracts](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java).
+Classification, change selection and knowledge promotion require review.
+Autonomous planning, model calls and self-modification are not implemented here.
+
+Treat retrieved documents and generated proposals as evidence to inspect.
+They cannot authorize commands, change scope or turn an incomplete report into
+acceptance. Keep the original result, owner decision and repaired result distinct.
+
+For example, malformed packaged defaults now produce an owned DOC-API-CONFIG
+finding rather than escaping as a parser exception. The preserved API settings
+controls still reject wrong defaults, admission bounds and source links.
+The [owner map](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
+connects that knowledge to maintained code and tests.
