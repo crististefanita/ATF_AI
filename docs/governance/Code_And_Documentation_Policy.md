@@ -678,6 +678,8 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
+| [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Ținte vizibile din titluri și HTML | Respingerea comentariilor/exemplelor și reparare cu țintă reală |
+| [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Delimitatori backtick pereche și poziții originale | Controalele existente pentru escapare și fragmente multilinie |
 
 Parsarea Markdown comună rămâne în fațadă în această extragere incrementală.
 Fațada setărilor API deleagă evaluatorului înregistrat; apelanții și codurile

@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Set;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
@@ -265,11 +266,43 @@ public class DocumentationStructureGovernanceTest {
 
     @Test
     public void validatorIgnoresLiteralMarkdownExamplesWhenResolvingLinksAndAnchors() throws Exception {
+        List<List<String>> literalTargets = List.of(
+                List.of("<!--", "## Hidden", "<a id=\"hidden\"></a>", "-->"),
+                List.of("`<a id=\"hidden\"></a>`"),
+                List.of("``<a id=\"hidden\"></a>``"),
+                List.of("`sample", "## Hidden", "<a id=\"hidden\"></a>", "sample`"),
+                List.of("\\<a id=\"hidden\"></a>"),
+                List.of("~~~html", "<!--", "~~~"),
+                List.of("<!-- `", "```markdown", "## Hidden", "-->"),
+                List.of("`<!--`"));
+        for (List<String> literal : literalTargets) {
+            List<String> document = new ArrayList<>(literal);
+            document.add("## Visible");
+            Assert.assertEquals(MarkdownDocumentationRules.anchors(document), Set.of("visible"),
+                    "Comment/code syntax must neither create targets nor hide a later real heading: " + literal);
+        }
+        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("## Visible", "<!-- unclosed", "## Hidden")),
+                Set.of("visible"), "An unclosed comment must not manufacture a target");
+        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("## API `request`")), Set.of("api-request"),
+                "A real heading retains its inline-code text");
+        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("<!-- ## Visible -->", "## Visible", "## Visible")),
+                Set.of("visible", "visible-1"), "Hidden headings must not consume duplicate suffixes");
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "README.md", "\n````markdown\n[Example](missing.md)\n## Hidden\n```\n````\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             Set<String> anchors = MarkdownDocumentationRules.anchors(Files.readAllLines(fixture.root.resolve("README.md")));
             Assert.assertFalse(anchors.contains("hidden"), "Fenced headings do not create real anchors");
+            String target = "docs/Comment target.md";
+            append(fixture, "README.md", "\n[Owned target](docs/Comment%20target.md#hidden)\n");
+            for (List<String> literal : literalTargets.subList(0, 5)) {
+                fixture.write(target, "# Target\n\n" + String.join("\n", literal) + "\n");
+                List<String> findings = MarkdownDocumentationRules.validate(fixture.root);
+                assertFinding(findings, "DOC-ANCHOR");
+                Assert.assertTrue(GovernanceFiles.problems(findings).contains("docs/Comment%20target.md#hidden"),
+                        "The finding must retain the actual unresolved route");
+                append(fixture, target, "\n<a id=\"hidden\"></a>\n");
+                assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            }
         }
     }
 

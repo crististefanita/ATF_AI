@@ -68,6 +68,11 @@ leagă observații, contraexemple, corecții și cunoaștere revizuită.
 [Evaluatorul documentației API](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
 deține faptele configurației în spatele fațadei Markdown existente.
 
+[Proiecția ancorelor](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
+și [fragmentele de cod](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
+au responsabili separați. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+definește țintele suportate și controalele contextelor literale.
+
 <a id="ownership"></a>
 <a id="reusable-project-review"></a>
 ## Revizia reutilizabilă a proiectelor

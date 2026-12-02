@@ -36,10 +36,10 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Setările API au acum un evaluator înregistrat în spatele fațadei existente, cu
-controale independente pentru valori implicite invalide și reparare.
-MarkdownDocumentationRules combină încă parcurgerea documentelor, compoziția
-prezentării principale și interpretarea; dimensiunea nu justifică relocarea complexității netestate.
+Setările API, proiecția ancorelor și fragmentele de cod au responsabili
+înregistrați în spatele fațadei existente. Controalele independente ale contextelor
+literale/comentariilor și reparările reale califică fragmentele; parcurgerea și
+compoziția principală cer încă separare. Dimensiunea nu justifică relocarea complexității netestate.
 
 - Extrage responsabilitățile rămase de prezentare și interpretare în spatele fațadei, păstrând apelanții,
   codurile diagnosticelor, dovezile observate și indiciile de reverificare.
@@ -50,7 +50,7 @@ prezentării principale și interpretarea; dimensiunea nu justifică relocarea c
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/improvement-loop-20261202`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/source-anchors-20261202`.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>

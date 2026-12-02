@@ -88,3 +88,25 @@ de documentație J0 și testele sale pentru diagrame/coeziune; acest framework
 își păstrează contractele proprii TestNG și de module.
 
 Textul săgeților rămâne peste pragul măsurat existent de 13px. Deplasarea în sus cu 18px urmează referința J0 și separă textul de săgeată; randarea verifică în continuare încadrarea și decuparea.
+
+<a id="fragment-truth"></a>
+## Adevărul fragmentelor
+
+Un fragment local trebuie să identifice o țintă reală suportată, nu un cuvânt
+identic dintr-un comentariu sau exemplu literal. Evaluatorul suportă titluri ATX
+și identificatori expliciți pentru ancore/titluri; este un parser limitat al depozitului.
+
+| Context | Comportamentul țintei | Dovadă existentă |
+|---|---|---|
+| Titlu real sau țintă explicită | Păstrează ținta și sufixul titlului | Controale pentru duplicate și căi codificate |
+| Comentariu HTML sau exemplu delimitat | Nu creează țintă | Controale pentru interacțiunea comentariu/bloc |
+| Cod în linie sau etichetă cu escapare | Nu creează țintă HTML explicită | Respingerea literalului și reparare cu țintă reală |
+
+[Contractul sursă](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+verifică mulțimea exactă, ruta nerezolvată și repararea reală. Comentariile nu pot
+consuma sufixele titlurilor sau schimba starea parserului apelului următor.
+Pozițiile fragmentelor de cod și fațada publică Markdown păstrează contractul existent.
+
+Revizuiește separat sensul randat când introduci altă construcție Markdown.
+Nu copia un parser străin și nu extinde sintaxa acceptată fără un contraexemplu
+local și o decizie privind ținta suportată.
