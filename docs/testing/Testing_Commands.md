@@ -12,12 +12,12 @@ checkout. It retrieves an approved profile from the local catalog, verifies
 trusted source anchors and hashes, then owns the isolated execution and evidence
 collection.
 
-Prepare Git, Node.js 24+, JDK and Maven; browser execution also needs the
-prepared runtimes described below. The runner accepts profile names and --plan,
-with fixed command arguments rather than arbitrary shell or LLM-generated commands.
+Prepare Git, Node.js 24+, JDK and Maven, and use the
+prepared runtimes described below for browser execution. The runner accepts
+profile names and --plan, using fixed command arguments from the maintained catalog.
 The separate `--verify <run-id>` mode checks an existing run's registered targets and hashes.
 
-Use JAVA_HOME or a JDK on PATH; quality also requires MAVEN_HOME. The optional
+Use JAVA_HOME or a JDK on PATH, and set MAVEN_HOME for quality. The optional
 ATF_WORK_ROOT selects an existing scratch-clone parent outside the checkout
 (otherwise the operating-system temporary directory is used). ATF_MAVEN_REPO
 selects a caller-provided Maven cache.
@@ -32,7 +32,7 @@ selects a caller-provided Maven cache.
 | quality | Bootstrap and existing QualityAudit producers | Scoped analyzer observations and audit completeness |
 | extent | Existing reporting aggregate | Native Extent publication and its owned tests |
 | browser | Maintained local browser fixtures, explicitly selected | Real prepared browsers against controlled local pages |
-| all | Unit, component, Java local, Node, coverage, quality and Extent axes | Complete maintained local axes; browser and external/live suites remain separate |
+| all | Unit, component, Java local, Node, coverage, quality and Extent axes | Complete maintained local axes. Browser and external/live suites require explicit selection |
 
 <details>
 <summary>Inspect a trusted plan and execute a maintained profile</summary>
@@ -47,19 +47,18 @@ node tools/testing/run.mjs browser
 
 </details>
 
-The plan prints JSON to standard output only; it creates no execution evidence
-and runs no tests. Each execution creates ignored `artifacts/runs/<unique-id>/`
+The plan prints JSON to standard output only. Each execution creates ignored `artifacts/runs/<unique-id>/`
 with README.md and run.json at its root. The summary links step evidence by
 kind and status, original native logs/XML and registered artifact hashes.
 
 Only extent/ contains native Extent report HTML. Native coverage and analyzer
-readers retain their own kinds; reports/current keeps its earlier selected readers.
+readers retain their own kinds, and reports/current keeps its earlier selected readers.
 
 Read independently scoped gate results and original failures before accepting a
 claim. Completion of orchestration and a passing gate are distinct observations.
 
-The all profile performs no automatic deployment and claims no external/live
-acceptance. The browser profile is explicit and preserves each provider's results.
+The all profile selects only its maintained local axes. Deployment and external/live
+acceptance use their explicit workflows. The browser profile is explicit and preserves each provider's results.
 
 ## Run location and scope
 

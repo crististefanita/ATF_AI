@@ -3,7 +3,7 @@
 ## Overview
 
 This directory separates standalone run evidence from selected Extent readers.
-The maintained runner writes each execution to ignored `runs/<unique-id>/`;
+The maintained runner writes each execution to ignored `runs/<unique-id>/`, and
 reports/current retains the earlier reader publication. Historical EN/RO reviews
 and Atlases keep their existing external ownership under ATF_EVIDENCE_ROOT.
 
@@ -32,13 +32,13 @@ ANALYZED, PREPARED, FAILED, INCOMPLETE or BLOCKED. Read their scope: preparation
 does not execute tests, and completed analysis still needs findings review.
 
 Evidence directories use the step kind, with a step identifier when that kind
-has multiple steps. Maven evidence preserves `native/<module>/TEST-*.xml`; coverage
+has multiple steps. Maven evidence preserves `native/<module>/TEST-*.xml`, and coverage
 keeps `coverage/<module>/report/index.html`, the quality receipt remains at
 quality/quality/audit/run.json, and the Extent reader is
 extent/report/ATFCoreAggregateExtentReport.html. These paths are relative to the
 unique run root.
 
-README.md links the recorded artifacts; run.json retains their
+README.md links the recorded artifacts, and run.json retains their
 identities and hashes. --plan prints JSON to standard output only.
 
 ## Ownership
@@ -70,21 +70,19 @@ artifacts/
       governance/atlas-construction/ExtentReport.html
 ```
 
-A clean checkout contains the maintained guides; runs and selected readers are
+The maintained guides are tracked, and run bundles and selected readers are
 ignored local output. Each run has README.md and run.json at its root. Step
 directories retain their kind, status, original logs and native XML.
 
-Only extent/
-holds native Extent report HTML; coverage and analyzer outputs retain their own
-native kind and meaning. The receipt registers captured artifacts and their hashes.
+Native Extent report HTML belongs to extent/. Coverage and analyzer outputs
+retain their native kind and meaning. The receipt registers captured artifacts and their hashes.
 
 Run the [standalone command](../docs/testing/Testing_Commands.md#standalone-execution)
 from a committed checkout. Its catalog binds approved profiles to trusted source
-anchors and hashes; it accepts neither an LLM-generated command nor arbitrary
-shell input. The plan describes the selection without establishing execution proof.
+anchors, hashes and fixed command arguments. The plan describes the approved selection.
 
-Inspect each gate and its native results before accepting a claim. A finished
-orchestration can contain a failed or incomplete gate; preserve that outcome.
+Inspect each gate and its native results before accepting a claim. Preserve
+original failed or incomplete gate outcomes with the terminal receipt.
 An absent report, skipped check or failed producer supplies no passing evidence.
 
 ## Verification
@@ -115,5 +113,5 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 </details>
 
 The separate --verify gate validates indexed run targets and hashes. Its success
-confirms bundle integrity; the [report contract](reports/README.md) retains the
+confirms bundle integrity. The [report contract](reports/README.md) retains the
 original execution verdicts and proof limits.

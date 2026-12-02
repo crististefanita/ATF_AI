@@ -213,6 +213,7 @@ export async function verifyRunBundle(root) {
       expected.set(relative, file);
     }
     const links = [...(step.log ? [step.log] : []), ...(step.native?.readers ?? []).map(reader => directory + '/' + reader)];
+    if (step.native?.extentSummary?.manifest) links.push(directory + '/' + step.native.extentSummary.manifest);
     for (const target of links) {
       if (!expected.has(target) || !index.includes('](' + target + ')')) fail('Missing evidence link ' + target);
     }

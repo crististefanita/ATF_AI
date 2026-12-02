@@ -42,8 +42,8 @@ node tools/testing/run.mjs extent
 
 </details>
 
-The plan prints JSON only and executes no tests. Reporting covers its owned
-selection; it supplies no external/live acceptance. A failed or incomplete
+The plan prints JSON only. Reporting covers its owned selection, and external/live
+acceptance uses its explicitly configured workflow. A failed or incomplete
 native result retains that status.
 
 The [run contract](../README.md#governed-test-runs)
@@ -84,7 +84,7 @@ the [artifact contract](../README.md) defines project publication scope.
 For earlier raw captures, the collector preserves a complete run in a unique external destination with
 manifest and hashes. It does not overwrite an existing run or infer test verdicts.
 Standalone executions already register their selected evidence in a unique run
-bundle; preserve that receipt with its original native files.
+bundle and preserve that receipt with its original native files.
 
 <details>
 <summary>Collect original evidence into external history</summary>
@@ -144,8 +144,8 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 </details>
 
 The separate run verifier checks registered targets and hashes. Native verdicts
-and original analyzer/coverage data keep their scope; integrity verification
-does not execute tests or change a failed outcome.
+and original analyzer/coverage data keep their scope. Integrity verification
+preserves the original test outcomes.
 
 <details>
 <summary>Earlier reporting routes</summary>

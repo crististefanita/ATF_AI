@@ -64,7 +64,7 @@ A successful build alone cannot establish measurement completeness.
 
 The standalone coverage profile measures the complete default Java local
 selection through the existing coverage-audit producer. Invoke it from the
-repository root of a committed checkout; the runner owns its isolated build.
+repository root of a committed checkout, and the runner owns its isolated build.
 
 <details>
 <summary>Plan and run the maintained coverage selection</summary>
@@ -77,10 +77,11 @@ node tools/testing/run.mjs coverage
 </details>
 
 The run's README.md and run.json register original native verdicts, inputs and
-artifact hashes. Coverage readers remain under `coverage/<module>/report/index.html`
-inside `artifacts/runs/<unique-id>/`; they are JaCoCo measurements, separate from
-native Extent report HTML in extent/. A completed plan or orchestration alone
-does not validate the cohort, denominator or measurement completeness.
+artifact hashes. JaCoCo measurement readers remain under `coverage/<module>/report/index.html`
+inside `artifacts/runs/<unique-id>/`.
+
+Native Extent report HTML retains the extent/ kind. Validate the cohort,
+denominator and measurement completeness from their scoped gate and native outputs.
 
 Run the [collapsed coverage recipes](../testing/Testing_Commands.md#coverage-audit)
 manually from an isolated validation copy when reproducing the native producer.
@@ -108,7 +109,8 @@ and checked again; native runs separately qualify actual instrumentation.
 Coverage runs separately from the static-analysis QualityAudit command.
 Preserve its HTML, XML/CSV and exec in the registered run bundle or original
 external archive, following the [artifact contract](../../artifacts/README.md#governed-test-runs).
-Keep them separate from selected Extent readers. [Feedback](../feedback/README.md)
+
+Selected Extent readers retain their publication kind. [Feedback](../feedback/README.md)
 retains pending acceptance; completed measurements remain in external evidence.
 
 For [API collections](../../atf-api/README.md#collection-validation), compare the

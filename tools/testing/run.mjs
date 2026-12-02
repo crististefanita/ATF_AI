@@ -8,7 +8,7 @@ import {resolvePlan, sourceDigest} from './catalog.mjs';
 import {collectEvidence, evidenceFiles, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
-const qualityConfig = 'target/atf-test-quality.properties';
+const qualityConfig = 'atf-governance/target/atf-test-quality.properties';
 const maxStepMs = 30 * 60 * 1000;
 const windows = process.platform === 'win32';
 const safeId = /^[a-z][a-z0-9-]+$/;

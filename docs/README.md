@@ -20,7 +20,8 @@ owner guides keep the detailed contract, and feedback keeps reproducible gaps.
 | How are reports preserved and another project mapped? | [Artifacts](../artifacts/README.md) and [reusable Atlas intake](../atf-atlas/intake/README.md) |
 
 For test-executed lines and branches, use [Java coverage](quality/Test_Coverage.md).
-Coverage evidence remains external; the strategy defines what the check establishes.
+Governed coverage evidence is registered in `artifacts/runs/<unique-id>/`, and
+historical evidence keeps its original archive. The strategy defines what the check establishes.
 
 ## Module owners
 

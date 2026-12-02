@@ -109,9 +109,9 @@ audit as independently scoped steps. The native audit receipt remains at
 quality/quality/audit/run.json within that bundle, with original logs, reports
 and artifact hashes.
 
-Its analyzer readers retain their native kind; extent/
-is reserved for native Extent report HTML. A prepared bootstrap supplies no test
-proof, and an analyzed tool result still requires findings review.
+Its analyzer readers retain their native kind, and extent/
+is reserved for native Extent report HTML. A prepared bootstrap records build
+readiness, and an analyzed tool result requires findings review.
 
 The native QualityAudit statuses below describe that producer, separately from
 the standalone run's terminal state and other profiles' gate results.

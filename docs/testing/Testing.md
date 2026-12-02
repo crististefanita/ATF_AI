@@ -78,17 +78,17 @@ flowchart LR
 Use the [standalone entry point](Testing_Commands.md#standalone-execution) from
 the repository root of a committed checkout. Its trusted local catalog maps a
 profile to fixed commands and hashed source anchors. Plan retrieval prints the
-selection; execution owns isolation and produces an ignored, uniquely identified
+selection, and execution owns isolation and produces an ignored, uniquely identified
 run bundle with README.md and run.json at its root.
 
-- Unit and component profiles select existing focused contracts; local and governance retain their maintained Java and Node selections.
+- Unit and component profiles select existing focused contracts, and local and governance retain their maintained Java and Node selections.
 - Coverage records execution counters, quality retains analyzer observations, and extent preserves native reporting acceptance.
 - Browser execution is an explicit selection against controlled local fixtures with prepared real browsers.
-- The all profile covers the maintained local axes; external/live suites and deployment remain separate.
+- The all profile covers the maintained local axes. External/live suites and deployment use their explicit workflows.
 - Read each gate's own status and native evidence. A failed, incomplete, blocked or skipped check supplies no passing proof.
 
 The [artifact contract](../../artifacts/README.md#governed-test-runs) owns run
-registration and retention. A terminal orchestration state describes the run;
+registration and retention. A terminal orchestration state describes the run, and
 native results establish the limited claims of each independently scoped gate.
 
 ## Local baseline
@@ -153,7 +153,7 @@ for the selected integration and reader checks.
 | Locate source, tests and shared helpers | [Module ownership](../Module_Test_Ownership.md) |
 | Prepare an isolated validation copy and retain evidence | [Development](../Development.md) |
 
-Invoke the standalone entry point from the committed checkout; run manual native
+Invoke the standalone entry point from the committed checkout and run manual native
 recipes from the reactor root of a validation copy. Keep builds and caches in
 isolation and retain collected receipts in `artifacts/runs/<unique-id>/`, following
 the [artifact contract](../../artifacts/README.md). Retain the [living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
