@@ -179,6 +179,49 @@ The retry budget counts retries after the initial call. A zero budget still
 executes once. Expiry or transport completion is not a business assertion;
 response validators decide whether the observation meets the expected contract.
 
+<a id="collection-validation"></a>
+## Collection validation
+
+[ResponseValidator](src/main/java/com/api/validation/ResponseValidator.java) compares
+individual observations. [ApiContractValidator](src/main/java/com/api/validation/ApiContractValidator.java)
+composes pagination and filtering checks; the consumer owns the schema and expectations.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Response["Response"] -->|applies| Contract["Contract"]
+    Contract -->|compares| Body["Body + headers"]
+    Contract -->|checks| Schema["Schema"]
+    Body -->|supports| Verdict["Verdict"]
+    Schema -->|supports| Verdict
+```
+
+<details>
+<summary>Legend: independent conditions and verdict</summary>
+
+- Arrows show proof responsibilities; each composition retains its own verified order.
+- The body must be a JSON array before size checks; null, objects and scalars are not empty collections.
+- Comparisons use caller-declared bounds, headers and values; the schema separately defines admitted fields and types.
+- Reporting retains the diagnostic, original failure and cause; every opened step closes after acceptance or rejection.
+
+</details>
+
+| Observation | Existing contract | Local proof |
+|---|---|---|
+| Empty array | Zero size is valid; a required nonempty collection rejects it | Positive case and exact rejection |
+| JSON null or another JSON type | Explicit shape rejection | All three collection checks reject the input |
+| Wrong size, headers or fields | Compare with an independent expectation | Rejection at the correct stage and repaired control |
+| Malformed JSON or missing schema | Propagate the original failure | Type, cause, identity and closed steps |
+
+The [executable contract](src/test/java/com/api/contract/ApiCollectionValidationContractTest.java)
+uses in-memory REST Assured responses, a reporting observer and a
+[private test schema](src/test/resources/schemas/collection-contract.json).
+It sends no HTTP requests.
+
+Fixtures and schema remain in module verification,
+outside the production JAR. [Java coverage](../docs/quality/Test_Coverage.md)
+supports review of these oracles.
+
 <a id="verification-packages"></a>
 <details>
 <summary>Verification packages and private fixtures</summary>

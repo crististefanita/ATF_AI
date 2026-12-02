@@ -90,7 +90,7 @@ public final class ApiContractValidator {
         try {
             assertion.run();
             StepLogger.pass("Contract validated");
-        } catch (AssertionError e) {
+        } catch (RuntimeException | AssertionError e) {
             StepLogger.fail(e.getMessage(), e);
             throw e;
         }

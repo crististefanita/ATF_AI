@@ -11,7 +11,6 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 |---|---|---|---:|---:|---|---|
 | M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
-| M-017 | Qualify local API collection-validation oracles | API module | 72 | 88 | TODO | [Observable criteria](Module_Architecture.md#m-017) |
 
 The register tracks framework governance, stability and documentation gaps.
 Each pending item has an owner and observable closure criteria.

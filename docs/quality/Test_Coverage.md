@@ -88,3 +88,14 @@ Coverage runs separately from the static-analysis QualityAudit command.
 Keep its HTML, XML/CSV and exec outside project artifacts, following the
 [Extent-only publication contract](../../artifacts/README.md). [Feedback](../feedback/README.md)
 retains pending acceptance; completed measurements remain in external evidence.
+
+For [API collections](../../atf-api/README.md#collection-validation), compare the
+retained and expanded selections against the same final main classes. Preserve
+each execution separately before replacing data. A code repair can change the
+denominator; report that separately from the tests' contribution and review
+remaining branches without exclusions to obtain a desired percentage.
+
+After copying sources into an already-built validation copy, perform a clean
+rebuild. Copying can preserve an older timestamp than the existing class even
+when content differs. An incremental no-change result does not establish
+source/bytecode correspondence; retain the command and rebuilt inputs.
