@@ -53,28 +53,11 @@ dimensiunea fișierului nu justifică mutarea complexității netestate.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-017"></a>
-<a id="m-017-local-api-collection-validation-oracles"></a>
-## M-017: oracole locale pentru validarea colecțiilor API
-
-Status: TODO. Responsabil: modulul API.
-Prioritate 72 (impact 80 / expunere 60 / urgență 70).
-Calitate inițială 88 (corectitudine 92 / verificare 88 / claritate 80).
-
-Selecția locală API protejează execuția și bugetele. Validarea colecțiilor prin
-[ApiContractValidator](../../atf-api/src/main/java/com/api/validation/ApiContractValidator.java)
-și [ResponseValidator](../../atf-api/src/main/java/com/api/validation/ResponseValidator.java)
-are nevoie și de oracole locale independente, nu doar de verificarea formei sursei.
-[Acoperirea](../quality/Test_Coverage.md) identifică subiecți de revizie; un contor
-neexecutat nu demonstrează singur un defect sau absența testării în altă selecție.
-
-- Corelează datele între module, aceleași clase principale și apelanții înainte de a declara o lacună globală.
-- Extinde verificările locale deținute de API pentru colecții valide, goale, lipsă sau malformate, limite de dimensiune și câmpuri neconforme.
-- Folosește contractul public, așteptări independente și respingerea exactă; păstrează cauza și observațiile raportării.
-- Închide după calificarea oracolelor acceptate și revizia ramurilor rămase, cu dovezi externe legate de surse; nu adăuga E2E pentru această lacună.
-
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
+<a id="m-017"></a>
+<a id="m-017-local-api-collection-validation-oracles"></a>
+
 
 <a id="acceptance-evidence"></a>
 <a id="artifact-inspection"></a>
@@ -127,6 +110,7 @@ neexecutat nu demonstrează singur un defect sau absența testării în altă se
 
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
+| Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
 | Extragerea evaluatorilor documentației | [Responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |

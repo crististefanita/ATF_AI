@@ -24,7 +24,9 @@ final class ResponseJsonAssertions {
     }
 
     static List<?> rootArray(Response response) {
-        return response.jsonPath().getList("$");
+        Object root = response.jsonPath().get("$");
+        Assert.assertTrue(root instanceof List<?>, "Expected response body to be a JSON array");
+        return (List<?>) root;
     }
 
     static void assertEveryFieldEquals(Response response, String jsonPath, Object expectedValue) {

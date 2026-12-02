@@ -13,7 +13,7 @@ public final class SchemaValidator {
             StepLogger.logDetail("Validate: schema=" + schemaClasspath);
             resp.then().assertThat().body(JsonSchemaValidator.matchesJsonSchemaInClasspath(schemaClasspath));
             StepLogger.pass("Schema valid");
-        } catch (AssertionError e) {
+        } catch (RuntimeException | AssertionError e) {
             StepLogger.fail(e.getMessage(), e);
             throw e;
         }

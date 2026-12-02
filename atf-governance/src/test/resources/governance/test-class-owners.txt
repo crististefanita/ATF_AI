@@ -1,4 +1,5 @@
 # Reviewed owner of every existing executable TestNG source type.
+atf-api|com.api.contract.ApiCollectionValidationContractTest
 atf-api|com.api.contract.ApiCoreExecutionArchitectureContractTest
 atf-api|com.api.contract.BaseTestAPIContractTest
 atf-api|com.api.contract.ConsoleSignatureContractTest

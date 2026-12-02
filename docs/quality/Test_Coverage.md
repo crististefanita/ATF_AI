@@ -94,3 +94,14 @@ Acoperirea rulează separat de comanda QualityAudit pentru analiză statică.
 Păstrați HTML, XML/CSV și exec în afara artefactelor proiectului, conform
 [contractului de publicare doar Extent](../../artifacts/README.md). [Feedback-ul](../feedback/README.md)
 păstrează acceptanța în așteptare; măsurările finalizate rămân dovezi externe.
+
+Pentru [colecțiile API](../../atf-api/README.md#collection-validation), comparați
+selecția păstrată cu cea extinsă pe aceleași clase principale finale. Păstrați
+separat fiecare execuție înaintea înlocuirii datelor. O corecție de cod poate
+schimba numitorul; raportați-o separat de contribuția testelor și revizuiți
+ramurile rămase fără excluderi pentru obținerea unui procent dorit.
+
+După copierea surselor într-o copie de validare deja compilată, executați o
+recompilare curată. Copierea poate păstra un timestamp mai vechi decât clasa
+existentă, deși conținutul diferă. O compilare incrementală fără modificări nu
+dovedește corespondența sursă–bytecode; păstrați comanda și intrările reconstruite.

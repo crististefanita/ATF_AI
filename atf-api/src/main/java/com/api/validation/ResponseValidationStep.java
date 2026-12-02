@@ -11,7 +11,7 @@ final class ResponseValidationStep {
         try {
             assertion.run();
             StepLogger.pass("Validated");
-        } catch (AssertionError e) {
+        } catch (RuntimeException | AssertionError e) {
             StepLogger.fail(e.getMessage(), e);
             throw e;
         }

@@ -14,9 +14,9 @@ explică rezultatul observat. Folosește numai straturile necesare subiectului.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Fixture["Context"] -->|pregătește| Test["Test"]
-    Test -->|apelează| Flow["Acțiuni sau flux"]
-    Flow -->|observă| State["Observație"]
-    State -->|furnizează| Validate["Validare"]
+    Test -->|apelează| Flow["Acțiune"]
+    Flow -->|observă| State["Rezultat"]
+    State -->|oferă| Validate["Validare"]
     Validate -->|înregistrează| Verdict["Dovadă"]
 ```
 
@@ -24,6 +24,7 @@ flowchart LR
 <summary>Legendă: responsabilitate și dovadă</summary>
 
 - Săgețile arată ordinea verificării.
+- Acțiunea poate fi un apel direct, o operație de serviciu sau un flux; rezultatul observat rămâne separat de valoarea așteptată.
 - Fixture-ul precede acțiunea și eliberează contextul la sfârșitul invocării.
 - Fluxul oferă observații; validarea compară cu un rezultat așteptat independent.
 - Raportarea păstrează verdictul și limitele, fără a înlocui oracolul.
@@ -221,3 +222,10 @@ traseele existente rămân responsabile pentru înregistrarea și profilul reale
 Păstrează lipsa și planul dovezii în [feedback](../feedback/README.md).
 Adaugă un traseu după revizia lipsei și a mediului controlat, apoi actualizează
 împreună inventarul executabil, suita responsabilă și ghidurile EN/RO.
+
+[Validarea locală a colecțiilor API](../../atf-api/README.md#collection-validation)
+exemplifică acest model: testul numește condiția, fixture-ul construiește răspunsul,
+iar observatorul verifică diagnosticul, ordinea și închiderea pașilor. Cazul
+negativ repară intrarea sau așteptarea și dovedește apoi acceptarea. Comparați
+dimensiunile și valorile declarate cu rezultatul; nu calculați așteptarea prin
+aceeași funcție verificată. Curățarea raportării aparține @AfterMethod(alwaysRun = true).

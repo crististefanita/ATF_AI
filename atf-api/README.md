@@ -184,6 +184,49 @@ Bugetul numără reîncercările după apelul inițial. Bugetul zero execută to
 o dată. Expirarea sau încheierea transportului nu reprezintă o aserțiune business;
 validatorii răspunsului decid dacă observația respectă contractul așteptat.
 
+<a id="collection-validation"></a>
+## Validarea colecțiilor
+
+[ResponseValidator](src/main/java/com/api/validation/ResponseValidator.java) compară
+observațiile individuale. [ApiContractValidator](src/main/java/com/api/validation/ApiContractValidator.java)
+compune verificările pentru paginare și filtrare; consumatorul deține schema și așteptările.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Response["Răspuns"] -->|aplică| Contract["Contract"]
+    Contract -->|compară| Body["Corp + antete"]
+    Contract -->|verifică| Schema["Schemă"]
+    Body -->|susține| Verdict["Verdict"]
+    Schema -->|susține| Verdict
+```
+
+<details>
+<summary>Legendă: condiții independente și verdict</summary>
+
+- Săgețile arată responsabilitățile dovezii; fiecare compoziție păstrează propria ordine verificată.
+- Corpul trebuie să fie un tablou JSON înaintea verificării dimensiunii; null, obiectele și scalarii nu sunt colecții goale.
+- Comparațiile folosesc limitele, antetele și valorile declarate de apelant; schema stabilește separat câmpurile și tipurile admise.
+- Raportarea păstrează diagnosticul, eroarea originală și cauza; fiecare pas deschis se închide după acceptare sau respingere.
+
+</details>
+
+| Observație | Contract existent | Dovada locală |
+|---|---|---|
+| Tablou gol | Dimensiunea zero este validă; o colecție obligatoriu nevidă îl respinge | Caz pozitiv și respingere precisă |
+| JSON null sau alt tip JSON | Respingere explicită a formei | Cele trei verificări de colecție resping intrarea |
+| Dimensiune, antete sau câmpuri neconforme | Comparare cu așteptarea independentă | Respingere la etapa corectă și control reparat |
+| JSON malformat sau schemă absentă | Propagarea erorii originale | Tip, cauză, identitate și pași închiși |
+
+[Contractul executabil](src/test/java/com/api/contract/ApiCollectionValidationContractTest.java)
+folosește răspunsuri REST Assured în memorie, un observator de raportare și o
+[schemă privată de test](src/test/resources/schemas/collection-contract.json).
+Nu execută cereri HTTP.
+
+Fixture-urile și schema rămân în verificarea modulului,
+în afara JAR-ului de producție. [Acoperirea Java](../docs/quality/Test_Coverage.md)
+completează revizia acestor oracole.
+
 <a id="verification-packages"></a>
 <details>
 <summary>Pachete de verificare și fixture-uri private</summary>
