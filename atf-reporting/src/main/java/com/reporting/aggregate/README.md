@@ -21,7 +21,7 @@ from historical reports.
 ## Verification
 
 The aggregate profile selects the suite in [atf-reporting](../../../../../../pom.xml), with native results in the owning module. The default report directory is
-atf-reporting/target/atf-core-aggregate-report-extent.
+atf-reporting/target/atf-core-aggregate-report.
 
 <details>
 <summary>Aggregate publication command</summary>
