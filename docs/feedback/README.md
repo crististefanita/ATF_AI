@@ -11,6 +11,7 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 |---|---|---|---:|---:|---|---|
 | M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
+| M-018 | Reconcile the remaining local test inventory by proof boundary | Test owners | 65 | 85 | TODO | [Classification criteria](Module_Architecture.md#m-018) |
 
 The register tracks framework governance, stability and documentation gaps.
 Each pending item has an owner and observable closure criteria.
@@ -23,6 +24,8 @@ preserve completed history; this register retains pending work and closure crite
 
 Response rejection and report language classification are qualified in their owner guides.
 [API validation](../../atf-api/README.md#collection-validation) · [Extent reporting](../../artifacts/reports/README.md)
+
+Governed test execution and run retention are owned by the [testing strategy](../testing/Testing.md#governed-test-runs).
 
 <a id="recording-and-closing-feedback"></a>
 ## Recording and closing feedback

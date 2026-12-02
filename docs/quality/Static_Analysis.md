@@ -90,6 +90,32 @@ target. The portable configuration uses project-relative locations.
 <a id="maintained-audit-command"></a>
 ## Maintained audit command
 
+The standalone quality profile bootstraps and invokes the existing audit in an
+isolated execution. Start from the repository root of a committed checkout with
+the maintained Node.js 24+, JDK, Maven and Git environment.
+
+<details>
+<summary>Inspect the trusted plan and run the maintained quality audit</summary>
+
+```powershell
+node tools/testing/run.mjs quality --plan
+node tools/testing/run.mjs quality
+```
+
+</details>
+
+The standalone receipt in `artifacts/runs/<unique-id>/` links the bootstrap and
+audit as independently scoped steps. The native audit receipt remains at
+quality/quality/audit/run.json within that bundle, with original logs, reports
+and artifact hashes.
+
+Its analyzer readers retain their native kind; extent/
+is reserved for native Extent report HTML. A prepared bootstrap supplies no test
+proof, and an analyzed tool result still requires findings review.
+
+The native QualityAudit statuses below describe that producer, separately from
+the standalone run's terminal state and other profiles' gate results.
+
 Use the JDK-only [QualityAudit entry point](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java)
 from a clean isolated checkout. The command runs pinned governance methods,
 then SpotBugs, PMD/CPD and Checkstyle sequentially. Ordinary verify retains the

@@ -62,8 +62,29 @@ A successful build alone cannot establish measurement completeness.
 
 ## Reproducible use
 
+The standalone coverage profile measures the complete default Java local
+selection through the existing coverage-audit producer. Invoke it from the
+repository root of a committed checkout; the runner owns its isolated build.
+
+<details>
+<summary>Plan and run the maintained coverage selection</summary>
+
+```powershell
+node tools/testing/run.mjs coverage --plan
+node tools/testing/run.mjs coverage
+```
+
+</details>
+
+The run's README.md and run.json register original native verdicts, inputs and
+artifact hashes. Coverage readers remain under `coverage/<module>/report/index.html`
+inside `artifacts/runs/<unique-id>/`; they are JaCoCo measurements, separate from
+native Extent report HTML in extent/. A completed plan or orchestration alone
+does not validate the cohort, denominator or measurement completeness.
+
 Run the [collapsed coverage recipes](../testing/Testing_Commands.md#coverage-audit)
-from an isolated validation copy. The profile writes per-module data to
+manually from an isolated validation copy when reproducing the native producer.
+The profile writes per-module data to
 target/coverage/jacoco.exec and HTML/XML/CSV to target/coverage/report.
 
 | Required record | Retain externally |
@@ -85,8 +106,9 @@ arguments, missing formats and blanket filtering. Invalid controls are repaired
 and checked again; native runs separately qualify actual instrumentation.
 
 Coverage runs separately from the static-analysis QualityAudit command.
-Keep its HTML, XML/CSV and exec outside project artifacts, following the
-[Extent-only publication contract](../../artifacts/README.md). [Feedback](../feedback/README.md)
+Preserve its HTML, XML/CSV and exec in the registered run bundle or original
+external archive, following the [artifact contract](../../artifacts/README.md#governed-test-runs).
+Keep them separate from selected Extent readers. [Feedback](../feedback/README.md)
 retains pending acceptance; completed measurements remain in external evidence.
 
 For [API collections](../../atf-api/README.md#collection-validation), compare the

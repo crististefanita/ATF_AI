@@ -71,6 +71,26 @@ flowchart LR
 | Playwright | [Playwright provider](../../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Acquired resources, page state and response | Collaborators do not prove Chromium behavior |
 | Selenium | [Selenium provider](../../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Acquired resources, page state and response | Browser proof binds the selected binary, driver and typed CDP |
 
+<a id="standalone-selection"></a>
+<a id="governed-test-runs"></a>
+## Standalone selection and receipts
+
+Use the [standalone entry point](Testing_Commands.md#standalone-execution) from
+the repository root of a committed checkout. Its trusted local catalog maps a
+profile to fixed commands and hashed source anchors. Plan retrieval prints the
+selection; execution owns isolation and produces an ignored, uniquely identified
+run bundle with README.md and run.json at its root.
+
+- Unit and component profiles select existing focused contracts; local and governance retain their maintained Java and Node selections.
+- Coverage records execution counters, quality retains analyzer observations, and extent preserves native reporting acceptance.
+- Browser execution is an explicit selection against controlled local fixtures with prepared real browsers.
+- The all profile covers the maintained local axes; external/live suites and deployment remain separate.
+- Read each gate's own status and native evidence. A failed, incomplete, blocked or skipped check supplies no passing proof.
+
+The [artifact contract](../../artifacts/README.md#governed-test-runs) owns run
+registration and retention. A terminal orchestration state describes the run;
+native results establish the limited claims of each independently scoped gate.
+
 ## Local baseline
 
 The default reactor selects each library's owned local suite, independent
@@ -133,6 +153,8 @@ for the selected integration and reader checks.
 | Locate source, tests and shared helpers | [Module ownership](../Module_Test_Ownership.md) |
 | Prepare an isolated validation copy and retain evidence | [Development](../Development.md) |
 
-Run from the reactor root of the validation copy. Keep builds, caches and run
-history outside source and live checkouts; retain the [living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
+Invoke the standalone entry point from the committed checkout; run manual native
+recipes from the reactor root of a validation copy. Keep builds and caches in
+isolation and retain collected receipts in `artifacts/runs/<unique-id>/`, following
+the [artifact contract](../../artifacts/README.md). Retain the [living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 when reviewing lifecycle, audit steps and business validations.

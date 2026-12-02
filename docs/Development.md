@@ -13,6 +13,10 @@ Do not build in the development or live checkout. Copy the intended source
 checkpoint into a separate validation directory and run Maven there. Use a
 fresh validation copy or unique evidence location for each acceptance run.
 
+For governed profiles, invoke the [test runner](testing/Testing.md#governed-test-runs)
+from the clean checkout. It prepares disposable copies and keeps the indexed
+results under the caller’s ignored artifacts/runs directory.
+
 Start at the development reactor root. Resolve the optional caller-provided
 ATF_WORK_ROOT override, or derive a sibling work directory from the current
 project location:
@@ -89,8 +93,9 @@ Keep each output role separate:
   into live's ignored artifacts/reports/current and ${ATF_EVIDENCE_ROOT}/atlas/current trees.
   Follow the [artifact publication contract](../artifacts/README.md); these copies
   remain local data, separate from Git synchronization and build execution.
-- Full runs, failed attempts, temporary render controls and prior Atlas captures
-  remain together in external immutable history.
+- Keep governed run bundles under the caller’s ignored artifacts/runs directory.
+  Preserve selected checkpoints in external history when they require long-term retention.
+- Keep temporary render controls and prior Atlas captures in external history.
 - The publication inventory records captured source identities; selecting a
   snapshot does not make it the latest HEAD.
 

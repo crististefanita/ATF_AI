@@ -8,6 +8,7 @@ import test from 'node:test';
 const attribute = 'linguist-detectable';
 const releaseRule = 'release/** -linguist-detectable';
 const releaseReport = 'release/framework/nested/ExtentReport.html';
+const runReport = 'artifacts/runs/20261202-001/extent/ExtentReport.html';
 const livingHtml = 'docs/Living_Architecture_UI_API_doc_v1_0.html';
 const repair = 'Repair hint: scope .gitattributes to release/** and the Extent output paths documented in artifacts/reports/README.md.';
 const attributes = new URL('../../.gitattributes', import.meta.url);
@@ -17,7 +18,7 @@ function rules() {
   return fs.readFileSync(attributes, 'utf8');
 }
 
-function gitAttributes(t, contents) {
+function gitFixture(t) {
   const temporary = fs.realpathSync(os.tmpdir());
   const root = fs.mkdtempSync(path.join(temporary, 'atf-linguist-'));
   t.after(() => {
@@ -33,6 +34,11 @@ function gitAttributes(t, contents) {
     cwd: root, env, encoding: 'utf8', timeout: 15000
   });
   git('init', '--quiet', '--template=');
+  return {git, root};
+}
+
+function gitAttributes(t, contents) {
+  const {git, root} = gitFixture(t);
   fs.writeFileSync(path.join(root, '.gitattributes'), contents);
   return expected => {
     const subjects = Object.keys(expected);
@@ -56,10 +62,23 @@ test('Linguist excludes Extent output while keeping authored HTML and Java detec
     'artifacts/reports/current/index.html': 'unset',
     'artifacts/reports/current/e2e/playwright/ExtentReport.html': 'unset',
     'artifacts/reports/current/e2e/selenium/ExtentReport.html': 'unset',
+    [runReport]: 'unset',
+    'artifacts/runs/20261202-001/extent/ui/playwright/ExtentReport.html': 'unset',
+    'artifacts/runs/20261202-001/coverage/index.html': 'unspecified',
+    'artifacts/runs/20261202-001/extent/manifest.json': 'unspecified',
     'artifacts/reports/README.md': 'unspecified',
     [livingHtml]: 'unspecified',
     'atf-api/src/main/java/com/api/client/ApiExecutionReporter.java': 'unspecified'
   });
+});
+
+test('Git ignores generated runs and keeps maintained artifact guides visible', t => {
+  const {git, root} = gitFixture(t);
+  fs.copyFileSync(new URL('../../.gitignore', import.meta.url), path.join(root, '.gitignore'));
+  const runManifest = 'artifacts/runs/20261202-001/manifest.json';
+  const observed = git('check-ignore', '--', runReport, runManifest, 'artifacts/README.md', 'artifacts/reports/README.md');
+  assert.deepEqual(observed.trim().split(/\r?\n/), [runReport, runManifest],
+    'Repair hint: Ignore /artifacts/runs/ in .gitignore while preserving the maintained artifact guides.');
 });
 
 test('Linguist governance catches a missing release rule and a blanket HTML exclusion', t => {

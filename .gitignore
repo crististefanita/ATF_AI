@@ -10,6 +10,7 @@
 **/allure-results/
 
 # Generated evidence bundles; artifact documentation remains tracked.
+/artifacts/runs/
 /artifacts/reports/runs/
 
 # Selected current publication; maintained owner guides remain tracked.

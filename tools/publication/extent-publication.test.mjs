@@ -20,7 +20,27 @@ const rejected = f => assert.throws(f, error => error.message.startsWith('ARTIFA
 test('clean checkout and selected Extent readers have distinct states',t=>{
   const f=fixture(t);assert.equal(f.check().status,'SOURCE_ONLY');f.publish();assert.deepEqual(f.check(),{status:'EXTENT_ONLY',reports:1,assets:0});
 });
-test('native proof, translation, Atlas and review payloads remain external even below subject directories',t=>{
+test('run evidence stays separate and does not change the Extent publication state', t => {
+  const f = fixture(t);
+  f.write('runs/qa-pass/component/results.tap', 'TAP version 13');
+  f.write('runs/qa-pass/coverage/jacoco.xml', '<report/>');
+  f.write('runs/qa-pass/extent/ExtentReport.html', reader);
+  assert.deepEqual(f.check(), {status:'SOURCE_ONLY', reports:0, assets:0});
+  f.publish();
+  assert.deepEqual(f.check(), {status:'EXTENT_ONLY', reports:1, assets:0});
+  f.write('reports/current/e2e/playwright/ExtentReport.html', reader.replace('</body>',
+    '<a href="../../../../runs/qa-pass/component/results.tap">Run data</a></body>'));
+  assert.throws(f.check, /Selected readers must be independent of generated run files/);
+});
+test('a run lane cannot be a file or linked directory', t => {
+  const f = fixture(t);
+  const runs = f.write('runs');
+  rejected(f.check);
+  fs.unlinkSync(runs);
+  fs.symlinkSync(path.join(f.root, 'reports'), runs, 'junction');
+  rejected(f.check);
+});
+test('native proof, translation, Atlas and review payloads cannot enter the Extent publication',t=>{
   const f=fixture(t);f.publish();
   for(const name of['native.xml','source.json','audit.json','results.tap','README.md','atlas.html','ExtentReport.html.json']){
     const file=f.write('reports/current/e2e/playwright/'+name,'Retained externally');rejected(f.check);fs.unlinkSync(file);assert.equal(f.check().reports,1);

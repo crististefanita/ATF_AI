@@ -4,9 +4,66 @@ Choose the proof boundary in [Testing](Testing.md) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 
+<a id="standalone-execution"></a>
+## Standalone execution
+
+Invoke the maintained entry point from the repository root of a committed
+checkout. It retrieves an approved profile from the local catalog, verifies
+trusted source anchors and hashes, then owns the isolated execution and evidence
+collection.
+
+Prepare Git, Node.js 24+, JDK and Maven; browser execution also needs the
+prepared runtimes described below. The runner accepts profile names and --plan,
+with fixed command arguments rather than arbitrary shell or LLM-generated commands.
+The separate `--verify <run-id>` mode checks an existing run's registered targets and hashes.
+
+Use JAVA_HOME or a JDK on PATH; quality also requires MAVEN_HOME. The optional
+ATF_WORK_ROOT selects an existing scratch-clone parent outside the checkout
+(otherwise the operating-system temporary directory is used). ATF_MAVEN_REPO
+selects a caller-provided Maven cache.
+
+| Profile | Maintained selection | Proof boundary |
+|---|---|---|
+| unit | Existing pure local Core classes | Selected unit contracts |
+| component | Existing controlled API/Core contracts | Selected component collaboration |
+| local | Default Java reactor suites and maintained Node checks | Complete maintained local baseline |
+| governance | Governance Java selection with dependencies and Node checks | Supported source, structure and tooling contracts |
+| coverage | Complete default Java local selection with coverage-audit | Selected execution counters and native verdicts |
+| quality | Bootstrap and existing QualityAudit producers | Scoped analyzer observations and audit completeness |
+| extent | Existing reporting aggregate | Native Extent publication and its owned tests |
+| browser | Maintained local browser fixtures, explicitly selected | Real prepared browsers against controlled local pages |
+| all | Unit, component, Java local, Node, coverage, quality and Extent axes | Complete maintained local axes; browser and external/live suites remain separate |
+
+<details>
+<summary>Inspect a trusted plan and execute a maintained profile</summary>
+
+```powershell
+node tools/testing/run.mjs local --plan
+node tools/testing/run.mjs local
+node tools/testing/run.mjs all --plan
+node tools/testing/run.mjs all
+node tools/testing/run.mjs browser
+```
+
+</details>
+
+The plan prints JSON to standard output only; it creates no execution evidence
+and runs no tests. Each execution creates ignored `artifacts/runs/<unique-id>/`
+with README.md and run.json at its root. The summary links step evidence by
+kind and status, original native logs/XML and registered artifact hashes.
+
+Only extent/ contains native Extent report HTML. Native coverage and analyzer
+readers retain their own kinds; reports/current keeps its earlier selected readers.
+
+Read independently scoped gate results and original failures before accepting a
+claim. Completion of orchestration and a passing gate are distinct observations.
+
+The all profile performs no automatic deployment and claims no external/live
+acceptance. The browser profile is explicit and preserves each provider's results.
+
 ## Run location and scope
 
-Run every Maven command below from the reactor root of a disposable validation
+Run every manual Maven command below from the reactor root of a disposable validation
 copy, following [Development](../Development.md). Do not build in the development
 or live checkout. Keep Maven/browser caches and each run's evidence outside
 those source checkouts.
@@ -28,6 +85,9 @@ and the independent [governance suite](../../atf-governance/src/test/resources/s
 for configuration, API execution, UI delegation and reporting. They exclude
 browser-dependent cases, intentional failure fixtures and live application
 journeys. A successful compile or a skipped suite is not execution evidence.
+
+This Maven recipe selects Java suites. The standalone local profile also runs
+the approved Node checks and registers their separate evidence.
 
 ## Selective checks
 
@@ -389,9 +449,10 @@ Under the default configuration, paths are relative to the validation copy:
 | Surefire/TestNG results | Each tested module's target/surefire-reports |
 | Cross-module results | atf-tests/target/surefire-reports |
 | Extent reports | atf-tests/target/reports |
-| Aggregate publication | atf-reporting/target/atf-core-aggregate-report |
+| Aggregate Extent publication | atf-reporting/target/atf-core-aggregate-report-extent/extent/ATFCoreAggregateExtentReport.html |
+| Standalone run summary and registration | `artifacts/runs/<unique-id>/README.md` and run.json |
 
-The aggregate directory retains its compatibility name. Runtime properties can
+The aggregate reader retains its native producer path. Runtime properties can
 redirect report output. Preserve a fresh copy or unique result directories for
 each acceptance run so a focused rerun cannot overwrite earlier XML.
 

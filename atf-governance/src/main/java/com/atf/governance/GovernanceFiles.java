@@ -136,6 +136,7 @@ public final class GovernanceFiles {
         for (int index = 0; index < parts.size(); index++) {
             String part = parts.get(index);
             if (!ownedSource && EXCLUDED.contains(part)) return false;
+            if (!ownedSource && index == 1 && part.equals("runs") && parts.get(0).equals("artifacts")) return false;
             if (!ownedSource && index == 2 && Set.of("runs", "current").contains(part)
                     && parts.get(0).equals("artifacts")
                     && Set.of("reports", "atlas").contains(parts.get(1))) return false;

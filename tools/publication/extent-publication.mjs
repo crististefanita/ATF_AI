@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Checks selected Extent readers, not native verdicts retained in external evidence. */
+/** Checks selected Extent readers. The test runner owns evidence under runs. */
 export function validateExtentPublication({artifactRoot}) {
   const fail = (observed, meaning) => { throw new Error('ARTIFACT-PUBLICATION\nObserved: ' + observed
     + '\nFailure meaning: ' + meaning
-    + '\nRepair hint: Keep only Extent readers and their required assets under reports/current. Move native XML, JSON, TAP, Atlas and review history to the external evidence root; preserve original bytes before removal.'
+    + '\nRepair hint: Keep only Extent readers and their required assets under reports/current. Preserve native test and tool evidence in its run bundle. Keep Atlas and review history in the external evidence archive.'
     + '\nOwner: artifacts/README.md#ownership\nRecheck: node tools/collect-artifacts.mjs --check-layout <artifact-root>'); };
   if (typeof artifactRoot !== 'string' || !artifactRoot) fail('<artifact-root>', 'Supply an existing artifact root.');
   const root = path.resolve(artifactRoot), readers = [], assets = [], requiredAssets = new Set();
@@ -24,7 +24,9 @@ export function validateExtentPublication({artifactRoot}) {
   const owner = (relative, allowed) => {
     for (const entry of entries(relative)) if (!allowed.includes(entry.name) || entry.isSymbolicLink()) fail(path.join(relative, entry.name), 'This output does not belong to the Extent publication.');
   };
-  owner('', ['README.md', 'reports']); regular('README.md');
+  owner('', ['README.md', 'reports', 'runs']); regular('README.md');
+  const runs = path.join(root, 'runs');
+  if (fs.existsSync(runs) && !fs.lstatSync(runs).isDirectory()) fail('runs', 'Use an ordinary directory for generated run evidence.');
   owner('reports', ['README.md', 'current']); regular('reports/README.md');
   const current = path.join(root, 'reports/current');
   if (!fs.existsSync(current)) return {status:'SOURCE_ONLY', reports:0, assets:0};
@@ -52,6 +54,7 @@ export function validateExtentPublication({artifactRoot}) {
           let decoded;try { decoded = decodeURIComponent(href.split(/[?#]/, 1)[0]); } catch { fail(location, 'An asset reference has invalid URL encoding.'); }
           const resource = path.resolve(readerRoot, decoded);
           if (!inside(resource) || !fs.existsSync(resource) || !fs.statSync(resource).isFile()) fail(location, 'A required local report asset is missing or escapes the publication.');
+          if (path.relative(root, resource).split(path.sep)[0].toLowerCase() === 'runs') fail(location, 'Selected readers must be independent of generated run files.');
           const asset = match[1].toLowerCase() === 'src' || /\.(?:png|jpe?g|gif|webp|svg|css|js|woff2?|ttf)$/i.test(resource);
           if (asset && !resource.startsWith(readerRoot + path.sep)) fail(location, 'Local assets must belong to this reader; another report cannot supply its image, script or stylesheet.');
           requiredAssets.add(resource);

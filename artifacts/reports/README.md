@@ -4,7 +4,7 @@
 
 Extent presents outcomes, steps and attachments from the selection executed through
 [Reporting](../../atf-reporting/README.md). Native XML, captured source and audits
-remain together in that run's external history.
+remain together in the registered run bundle or its original external archive.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -22,6 +22,32 @@ Extent -->|exposes| Reader["Project index"]
 - A copied reader or layout check supplies no new execution proof.
 
 </details>
+
+<a id="standalone-reporting-receipt"></a>
+## Standalone reporting receipt
+
+The maintained extent profile executes the existing reporting aggregate from
+an isolated copy, invoked at the root of a committed checkout. It writes the
+native reader to `artifacts/runs/<unique-id>/extent/report/ATFCoreAggregateExtentReport.html`.
+Open the run's README.md first: it links run.json, independent gate results,
+original XML/logs and registered artifact hashes.
+
+<details>
+<summary>Plan and execute the existing Extent reporting selection</summary>
+
+```powershell
+node tools/testing/run.mjs extent --plan
+node tools/testing/run.mjs extent
+```
+
+</details>
+
+The plan prints JSON only and executes no tests. Reporting covers its owned
+selection; it supplies no external/live acceptance. A failed or incomplete
+native result retains that status.
+
+The [run contract](../README.md#governed-test-runs)
+keeps this evidence separate from the earlier reports/current publication.
 
 ## Where to read Extent reports
 
@@ -55,8 +81,10 @@ the [artifact contract](../README.md) defines project publication scope.
 
 ## Collection
 
-The collector preserves a complete run in a unique external destination with
+For earlier raw captures, the collector preserves a complete run in a unique external destination with
 manifest and hashes. It does not overwrite an existing run or infer test verdicts.
+Standalone executions already register their selected evidence in a unique run
+bundle; preserve that receipt with its original native files.
 
 <details>
 <summary>Collect original evidence into external history</summary>
@@ -100,9 +128,24 @@ node --test tools/collect-artifacts.test.mjs tools/publication/extent-publicatio
 
 </details>
 
-The publication check accepts a clean checkout or indexed Extent readers with
-valid assets. It rejects XML/JSON/TAP, Atlases, archives, foreign files, symbolic
-links and missing readers; verdict auditing remains separate in external evidence.
+The layout check verifies directory separation and selected Extent readers with
+valid assets. The selected-reader subtree rejects XML/JSON/TAP, Atlases, archives,
+foreign files, symbolic links and missing readers.
+
+<details>
+<summary>Verify a captured standalone run's indexed files</summary>
+
+Replace recorded-run-id with the captured directory name under artifacts/runs.
+
+```powershell
+node tools/testing/run.mjs --verify 'recorded-run-id'
+```
+
+</details>
+
+The separate run verifier checks registered targets and hashes. Native verdicts
+and original analyzer/coverage data keep their scope; integrity verification
+does not execute tests or change a failed outcome.
 
 <details>
 <summary>Earlier reporting routes</summary>
