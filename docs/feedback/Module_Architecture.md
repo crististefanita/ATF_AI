@@ -26,7 +26,7 @@ keeps target decisions separate from the source-review verdict.
 - Close this item after those boundaries and target-owner adoption qualify
   without weakening existing controls.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
+Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-016"></a>
 ## M-016: separate the remaining documentation rule responsibilities
@@ -39,7 +39,7 @@ Pending boundary: file traversal, shared Markdown interpretation and cross-docum
 orchestration remain in the facade. Extract by interpretation responsibility;
 file size alone does not justify moving untested complexity.
 
-- Extract the remaining root/interpretation responsibilities behind the facade, preserving callers,
+- Extract the remaining shared traversal/interpretation and cross-document responsibilities, preserving callers,
   diagnostic tokens, observed evidence and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing
   executable identities, negative cases and repaired controls. Include formatted
@@ -49,7 +49,7 @@ file size alone does not justify moving untested complexity.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
+Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

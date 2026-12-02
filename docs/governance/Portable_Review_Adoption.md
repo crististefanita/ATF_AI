@@ -107,6 +107,27 @@ qualify a change; elapsed time is an observation, never a flaky test threshold.
 
 </details>
 
+<details>
+<summary>Declared build facts and native qualification</summary>
+
+| Reader | Uses | Proof boundary |
+|---|---|---|
+| Portable source CLI | Captured Java/Markdown and root POM bytes | No dependency or consumer build execution |
+| Owned command evaluator | Declared module aliases, profiles, suites and source defaults | No effective Maven model resolution |
+| Native qualification | Offline validate on controlled reactors | Only the named selection boundary is established |
+
+Declared direct dependency edges use unique literal group/artifact coordinates.
+A renamed artifact can belong to a different directory; a same-named external
+group cannot supply a reactor test owner. An inventory cannot be reused for a
+different reactor root. Version mediation, property-expanded coordinates and
+profile-added dependencies require separate effective-model qualification.
+
+Keep original native logs and source identities alongside positive, negative
+and repaired controls. A metadata check is not execution of its documented test
+command or acceptance of an application.
+
+</details>
+
 ## Compiler and runtime boundary
 
 The portable CLI targets Java 11 class files and requires a full JDK. The

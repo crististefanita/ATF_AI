@@ -1303,7 +1303,8 @@ public class FrameworkArchitectureGovernanceTest {
                 "com.atf.governance.documentation.markdown.MarkdownCodeSpans",
                 "com.atf.governance.documentation.diagram.DiagramLegendRules",
                 "com.atf.governance.documentation.feedback.FeedbackDocumentationRules",
-                "com.atf.governance.documentation.root.RootReadmeRules")) {
+                "com.atf.governance.documentation.root.RootReadmeRules",
+                "com.atf.governance.documentation.execution.DocumentationExecutionRules")) {
             try (GovernanceFiles.Fixture fixture = reactor()) {
                 String namespace = qualified.substring(0, qualified.lastIndexOf('.'));
                 String name = qualified.substring(qualified.lastIndexOf('.') + 1);

@@ -599,6 +599,7 @@ move an invariant with its negative and repaired controls, not by file length.
 | DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
+| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Declared Maven selections and source-backed defaults | Renamed/external coordinates, root binding and repaired selections |
 | [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Root orientation, module-map placement and navigation | Independent projection states, hidden/literal counterexamples and ordered facade diagnostics |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Visible heading and HTML targets | Comment/literal rejection and real-target repair |
@@ -611,6 +612,7 @@ Shared Markdown parsing and localized heading data remain in the facade.
 - The root evaluator preserves the existing projection type and ordered findings.
 - Shared parsing supplies the example-presence fact; the root owner evaluates placement.
 - Existing caller contracts and diagnostic tokens remain stable.
+- Execution facts belong to one reactor root; directory names and Maven artifact identities remain distinct.
 
 The [improvement loop](../quality/Static_Analysis.md#governed-improvement-loop)
 requires independent evidence before promoting a reviewed observation into a rule.
