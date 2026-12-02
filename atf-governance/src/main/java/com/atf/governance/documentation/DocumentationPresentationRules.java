@@ -1,6 +1,7 @@
 package com.atf.governance.documentation;
 
 import com.atf.governance.GovernanceFiles;
+import com.atf.governance.documentation.diagram.DiagramLegendRules;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +16,12 @@ public final class DocumentationPresentationRules {
     private static final Pattern FLOW = Pattern.compile("^(?:flowchart|graph)\\s+(LR|RL|TB|TD|BT)\\b");
     private static final Pattern NESTED_DIRECTION = Pattern.compile("^direction\\s+(LR|RL|TB|TD|BT)\\b");
     private static final Pattern DETAILS = Pattern.compile("(?i)^<details(?:\\s[^>]*)?>\\s*$");
-    private static final Pattern SUMMARY = Pattern.compile("(?is)<summary\\b[^>]*>(.*?)</summary\\s*>");
     private static final Pattern NODE = Pattern.compile("\\b([A-Za-z_]\\w*)\\s*(?:\\[|\\{)\\s*\"([^\"\\r\\n]+)\"\\s*(?:]|})");
+
+    private static final int MIN_MODULE_NODES = 4;
+    private static final int MAX_MODULE_NODES = 8;
+    private static final int MAX_NODE_LINES = 2;
+    private static final int MAX_NODE_LINE_CODEPOINTS = 24;
 
     private DocumentationPresentationRules() { }
 
@@ -29,38 +34,9 @@ public final class DocumentationPresentationRules {
         return validate(relative, lines, false);
     }
 
-    /** Checks the maintained static Living HTML shape; it does not infer SVG meaning or geometry. */
+    /** Static Living legend checks share the Markdown policy owner. */
     public static List<String> validateLivingHtmlLegends(String markdown, String html) {
-        int expected = 0;
-        String fence = null;
-        for (String line : markdown.replaceAll("(?s)<!--.*?-->", "").split("\\R", -1)) {
-            Matcher marker = FENCE.matcher(line);
-            if (!marker.matches()) continue;
-            if (fence == null) {
-                fence = marker.group(1);
-                if (marker.group(2).strip().equals("mermaid")) expected++;
-            } else if (marker.group(1).charAt(0) == fence.charAt(0)
-                    && marker.group(1).length() >= fence.length() && marker.group(2).isBlank()) fence = null;
-        }
-        String visible = html.replaceAll("(?s)<!--.*?-->", "")
-                .replaceAll("(?is)<pre\\b[^>]*>.*?</pre\\s*>", "");
-        Matcher figure = Pattern.compile("(?is)<figure\\b[^>]*>.*?</figure\\s*>").matcher(visible);
-        Pattern legend = Pattern.compile("(?is)^\\s*<details([^>]*)>\\s*<summary\\b[^>]*>(Legend[^<]+)</summary>\\s*<ul>\\s*(.*?)</ul>\\s*</details>");
-        int observed = 0;
-        boolean valid = true;
-        while (figure.find()) {
-            observed++;
-            Matcher next = legend.matcher(visible.substring(figure.end()));
-            if (!figure.group().contains("<svg") || !next.find()
-                    || DocumentationReadabilityRules.hasOpenAttribute(next.group(1))) { valid = false; continue; }
-            String body = next.group(3);
-            Matcher item = Pattern.compile("(?is)<li>(.*?)</li>").matcher(body);
-            StringBuilder bullets = new StringBuilder();
-            while (item.find()) bullets.append("- ").append(item.group(1).replaceAll("\\s+", " ")).append('\n');
-            if (!body.replaceAll("(?is)<li>.*?</li>", "").isBlank() || !schematicLegend(bullets.toString())) valid = false;
-        }
-        return valid && observed == expected ? List.of() : List.of(
-                "docs/Living_Architecture_UI_API_doc_v1_0.html:1 DOC-LIVING-LEGENDS retain one static figure per Markdown diagram and its immediately adjacent closed, descriptive legend with concise unordered bullets; expected=" + expected + ", observed=" + observed);
+        return DiagramLegendRules.validateLivingHtmlLegends(markdown, html);
     }
 
     private static List<String> validate(String relative, List<String> lines, boolean localModuleContracts) {
@@ -87,7 +63,7 @@ public final class DocumentationPresentationRules {
                     if (mermaid) {
                         inspectDirection(relative, opening, body, findings);
                         findings.addAll(DiagramStyleRules.validate(relative, opening, body));
-                        inspectLegend(relative, lines, index + 1, findings);
+                        findings.addAll(DiagramLegendRules.validateMarkdown(relative, lines, index + 1));
                         if (module) inspectModuleMap(relative, opening, body, findings);
                     }
                     fence = null;
@@ -193,13 +169,13 @@ public final class DocumentationPresentationRules {
                         + " DOC-MODULE-DIAGRAM one node must retain one meaning: " + node.group(1));
                 String[] rows = label.split("(?i)<br\\s*/?\\s*>", -1);
                 boolean longLine = java.util.Arrays.stream(rows).map(value -> value.replaceAll("<[^>]*>", "").strip())
-                        .anyMatch(value -> value.isBlank() || value.codePointCount(0, value.length()) > 24);
-                if (rows.length > 2 || longLine) findings.add(relative + ":" + (opening + index + 1)
+                        .anyMatch(value -> value.isBlank() || value.codePointCount(0, value.length()) > MAX_NODE_LINE_CODEPOINTS);
+                if (rows.length > MAX_NODE_LINES || longLine) findings.add(relative + ":" + (opening + index + 1)
                         + " DOC-MODULE-DIAGRAM label for " + node.group(1)
                         + " exceeds two nonempty lines of 24 characters; name the responsibility briefly and explain exact classes in the legend or owner table");
             }
         }
-        if (nodes.size() < 4 || nodes.size() > 8) findings.add(relative + ":" + opening
+        if (nodes.size() < MIN_MODULE_NODES || nodes.size() > MAX_MODULE_NODES) findings.add(relative + ":" + opening
                 + " DOC-MODULE-DIAGRAM observed " + nodes.size()
                 + " explicitly labelled nodes; retain 4–8 meaningful responsibilities and move the class inventory to the owner table; then inspect actual rendering");
     }
@@ -230,56 +206,5 @@ public final class DocumentationPresentationRules {
         }
     }
 
-    private static void inspectLegend(String relative, List<String> lines, int start, List<String> findings) {
-        int next = start;
-        while (next < lines.size() && lines.get(next).isBlank()) next++;
-        boolean valid = next < lines.size() && DETAILS.matcher(lines.get(next).strip()).matches()
-                && !DocumentationReadabilityRules.hasOpenAttribute(lines.get(next).strip().substring("<details".length()));
-        StringBuilder content = new StringBuilder();
-        int depth = 0;
-        boolean closed = false;
-        if (valid) {
-            for (int index = next; index < lines.size(); index++) {
-                String value = lines.get(index).strip();
-                if (value.matches("(?i)<details(?:\\s[^>]*)?>")) depth++;
-                if (value.matches("(?i)</details\\s*>")) {
-                    if (--depth == 0) { closed = true; break; }
-                }
-                content.append(lines.get(index)).append('\n');
-            }
-        }
-        Matcher summary = SUMMARY.matcher(content);
-        if (valid && closed && summary.find()) {
-            String label = summary.group(1).replaceAll("<[^>]*>", "").strip();
-            String explanation = content.substring(summary.end()).replaceAll("<[^>]*>", "").strip();
-            valid = label.toLowerCase(java.util.Locale.ROOT).startsWith("legend") && label.length() > 9
-                    && !explanation.isBlank();
-        } else valid = false;
-        if (!valid) findings.add(relative + ":" + (start + 1)
-                + " DOC-DIAGRAM-DISCLOSURE the next block must be one closed legend with a descriptive summary and explanation; put arrows, responsibilities and omitted detail immediately below the diagram, before another paragraph or table");
-        else if (!schematicLegend(content.substring(summary.end()))) findings.add(relative + ":" + (start + 1)
-                + " DOC-DIAGRAM-LEGEND-BULLETS explain the diagram with at least two concise unordered bullets inside its closed legend; use 3–45 visible words per item, covering relationships and ownership or limits, without prose paragraphs or literal substitutes");
-    }
 
-    private static boolean schematicLegend(String body) {
-        String visible = body.replaceAll("(?s)<!--.*?-->", "");
-        List<String> bullets = new ArrayList<>();
-        StringBuilder item = null;
-        for (String line : visible.split("\\R", -1)) {
-            if (line.isBlank()) continue;
-            if (line.matches("^[-*+]\\s+\\S.*")) {
-                if (item != null) bullets.add(item.toString());
-                item = new StringBuilder(line.substring(2));
-            } else if (item != null && line.matches("^ {2,}\\S.*")
-                    && !line.strip().matches("^(?:[-*+]|[0-9]+[.)])\\s+.*")) item.append(' ').append(line.strip());
-            else return false;
-        }
-        if (item != null) bullets.add(item.toString());
-        return bullets.size() >= 2 && bullets.stream().allMatch(value -> {
-            String text = value.replaceAll("\\[([^]]+)]\\([^)]*\\)", "$1").replaceAll("<[^>]*>", "")
-                    .replaceAll("[*_`]+", "").strip();
-            int words = text.isEmpty() ? 0 : text.split("\\s+").length;
-            return words >= 3 && words <= 45;
-        });
-    }
 }

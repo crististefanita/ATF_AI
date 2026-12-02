@@ -76,7 +76,7 @@ flowchart LR
     Flow["Flow"] -->|calls| Actions["UIActions"]
     Actions -->|delegates| Engine["UIEngine"]
     Engine -->|reads| State["State"]
-    State -->|compares| Validate["Validation"]
+    State -->|input to| Validate["Validation"]
 ```
 
 <details>
@@ -115,7 +115,7 @@ flowchart LR
     Steps["Steps"] -->|coordinate| Service["Service"]
     Service -->|calls| HTTP["HTTP call"]
     HTTP -->|returns| Response["Response"]
-    Response -->|compares| Validate["Validator"]
+    Response -->|input to| Validate["Validator"]
 ```
 
 <details>

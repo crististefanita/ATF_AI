@@ -346,75 +346,13 @@ source/evidence reference. Priority and quality assess different questions and
 follow the [feedback rubric](../feedback/README.md); a count of passing tests does
 not by itself establish coverage or area quality.
 
-## Selective adoption from the archive and J0
+<a id="selective-adoption-from-the-archive-and-j0"></a>
+## Adopting reviewed rules
 
-The archived references below are Git paths at
-`main_mcp` commit `70a7279c2a9560d39e6bd2554cd2f96a88626692`; they are not current
-working-tree paths or active skills.
+Retain rules justified by ATF_AI contracts and independent controls. Historical
+provenance and comparisons belong to [review artifacts](../../artifacts/reviews/README.md).
+An imported rule does not automatically become this project's contract.
 
-| Archived source | Decision | Retained principle |
-|---|---|---|
-| Code quality policy | Adapt | Owned debt, repair criteria and stale-exception removal; legacy budgets, source roots and allowances stay archived |
-| Code quality README | Adapt | Cohesion, Java compatibility and dependency ownership belong to review and existing governance tests |
-| Evidence-aware scoring | Adapt | Review scores need declared axes, evidence and a reproducible calculation; keyword counts are not an oracle |
-| Completeness boundary | Adopt principle | Suite success and product coverage are different claims with separate acceptance evidence |
-| Assertion-density test | Reject as quality oracle | Assertion-cue density cannot replace inspection of assertions and meaningful negative cases |
-| Retired runtime packages | Do not restore | Reuse useful rules as documentation/governance without the retired registry, facades or runtime stack |
-
-<details>
-<summary>Archived source paths and exact rule provenance</summary>
-
-Code quality policy:
-
-```text
-src/main/resources/skills/codequality/contracts/code-quality.yml
-```
-
-Code quality README:
-
-```text
-src/main/java/com/ai/skills/codequality/README.md
-```
-
-Evidence-aware scoring:
-
-```text
-src/main/java/com/ai/skills/atlas/rules/scoring/AtlasScoreEvidenceTraceRule.java
-AtlasScoreOverallCalculationRule.java
-```
-
-Completeness boundary:
-
-```text
-src/main/java/com/ai/skills/atlas/rules/scoring/limits/AtlasSuiteCompletenessSeparationRule.java
-```
-
-Assertion-density test:
-
-```text
-src/test/java/com/ai/skills/codequality/tests/AtfCodeQualityAssertionDensityContractTest.java
-```
-
-Retired runtime packages:
-
-```text
-src/main/java/com/ai/skills
-src/main/java/com/ai/skills
-```
-
-</details>
-
-J0 references inform the same separation: `AtfPackageCohesionGovernanceTest`
-uses reviewed inventories and rejects stale exceptions;
-`AtfSourceReadabilityGovernanceTest` checks duplicate imports and keeps legal
-source-package paths visible. Current
-pause/console/interrupt controls adapt the archive's ownership principle to
-ATF_AI's documented execution contracts rather than claiming a verbatim old rule.
-`DocumentedBuildContracts` checks factual build documentation; and
-`DocumentationLifecycleGovernanceTest` keeps delivery history out of stable
-contracts. Adapt those principles to this repository's seven modules, TestNG
-and ownership. J0 workspace catalogs, consumer rules and language aliases are
-not ATF_AI contracts.
 ## Reader-oriented guides
 
 Requirement DOC-READ-001: keep the reader's decision visible before implementation
@@ -633,6 +571,18 @@ contract body. Use the [test design guide](../testing/Test_Design_Best_Practices
 
 Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../testing/Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
 
+<a id="document-roles"></a>
+## Document roles
+
+- Guides explain only ATF_AI's current purpose, architecture and contracts.
+- Feedback retains reproducible gaps, owners and closure criteria.
+- Artifacts preserve comparisons, scores and completed reviews with their original identity.
+- Edition-maintenance rules are maintainer detail; they do not dominate the project story.
+
+DOC-ROLE-001 rejects foreign-framework comparisons in current guides and completed
+reviews in pending issue files. DOC-REVIEW-ARCHIVE verifies the manifest and
+captured bytes; it does not certify historical assertions.
+
 <a id="documentation-rule-owners"></a>
 ## Documentation rule owners
 
@@ -649,6 +599,8 @@ move an invariant with its negative and repaired controls, not by file length.
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Visible heading and HTML targets | Comment/literal rejection and real-target repair |
 | [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Matching backtick runs and original offsets | Existing escaped and multiline span controls |
+| [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
+| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Guide/feedback roles and captured review bytes | Completed-record rejection and inner payload corruption |
 
 Shared Markdown parsing remains in the facade during this incremental extraction.
 The API settings facade delegates to its registered evaluator; callers and
@@ -776,5 +728,5 @@ files count. Preserve existing source-inventory exclusions for generated output.
 Split by ownership and qualify packages, suites, links and EN/RO together.
 
 DOC-GRAPH-001 additionally requires a semantic label on every flowchart edge
-and the documented compact baseline. Adapt J0's principle, retain independent
+and the documented compact baseline. Retain independent
 negative and repaired controls, then inspect the actual rendering and live owner.

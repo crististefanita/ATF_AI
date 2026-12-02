@@ -572,7 +572,7 @@ ATLAS-REPORT-001 applies to ordinary and knowledge-assisted Atlas authoring.
 Its reader delivery directory is `delivery/` under the new analysis run.
 
 - Its only HTML is `delivery/atlas.html`, counting all descendants.
-- Combining separate target identities, such as AI and J1, or adding another HTML
+- Combining separate target identities, such as two unrelated projects, or adding another HTML
   in that directory violates the delivery contract.
 - Select a monorepo and its scope explicitly when that monorepo is the target;
   do not import facts from an unrelated project.
@@ -1010,3 +1010,9 @@ Measure both the dashboard and detail frame against fixed navigation. A visible 
 - Existing clearance, source, maturity, local legend/reference and no-scroll guards remain independent.
 
 A smaller canvas is not deeper understanding. Preserve the prior accepted HTML and its source identity before a fresh intake. Rebuild from the live source and original qualified receipts into a new timestamped directory; compare source meaning, native geometry and exact output digests. Repeat generation in an independent output root without copying the prior analysis or HTML. Stable outputs establish bounded repeatability, not automatic semantic truth.
+
+## Relationship meaning
+
+The current authoring contract requires source-grounded relationship review.
+
+`ATLAS-RELATION-MEANING-001: Read every relationship from its source to its target; identify the actor that performs the action and distinguish calls from observed-data transfer. Data enters validation; the validator owns the comparison and verdict. Check each label against the live owner before geometry review. A passing style gate is not proof of semantic correctness.`

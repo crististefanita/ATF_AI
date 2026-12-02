@@ -251,7 +251,8 @@ public final class DocumentationReadabilityRules {
         return matched;
     }
 
-    static boolean hasOpenAttribute(String attributes) {
+    /** Reads the actual attribute name; quoted values containing open are data. */
+    public static boolean hasOpenAttribute(String attributes) {
         Matcher attribute = ATTRIBUTE.matcher(attributes);
         while (attribute.find()) if (attribute.group(1).equalsIgnoreCase("open")) return true;
         return false;

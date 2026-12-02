@@ -1,6 +1,7 @@
 package com.atf.governance.documentation;
 
 import com.atf.governance.GovernanceFiles;
+import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -23,6 +24,7 @@ import static com.atf.governance.documentation.DocumentationGovernanceFixtures.a
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.diagram;
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.documentation;
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.hash;
+import static com.atf.governance.documentation.DocumentationGovernanceFixtures.writeReviewArchive;
 
 /**
  * Protects feedback schema, evidence-bound scores and the documentation-only Atlas boundary.
@@ -42,7 +44,38 @@ public class FeedbackGovernanceTest {
             }
             fixture.write(path, original);
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            assertDocumentRoles(fixture);
+            assertArchiveIntegrity(fixture);
         }
+    }
+
+    private static void assertDocumentRoles(GovernanceFiles.Fixture fixture) throws Exception {
+        String retired = "docs/feedback/Completed.md", comparison = "docs/Foreign_Comparison.md";
+        fixture.write(retired, "# Closed review\n\nStatus: VERIFIED. Owner: reporting.\n");
+        assertFinding(FeedbackDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-SCOPE");
+        Files.delete(fixture.root.resolve(retired));
+        fixture.write(comparison, "# Framework ranking\n\nATF_AI versus atf-j0: 95 versus 90.\n");
+        List<String> findings = FeedbackDocumentationRules.validate(fixture.root);
+        assertFinding(findings, "DOC-GUIDE-SCOPE");
+        Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+        fixture.write(comparison, "# Project responsibilities\n\nExplain the current module contract and its owned verification.\n");
+        assertValid(FeedbackDocumentationRules.validate(fixture.root));
+    }
+
+    private static void assertArchiveIntegrity(GovernanceFiles.Fixture fixture) throws Exception {
+        byte[] original = "Captured historical review.\n".getBytes(StandardCharsets.UTF_8);
+        writeReviewArchive(fixture, original, original);
+        assertValid(FeedbackDocumentationRules.validateArchive(fixture.root));
+        writeReviewArchive(fixture, "Changed historical review.\n".getBytes(StandardCharsets.UTF_8), original);
+        List<String> findings = FeedbackDocumentationRules.validateArchive(fixture.root);
+        assertFinding(findings, "DOC-REVIEW-ARCHIVE payload digest differs");
+        Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+        writeReviewArchive(fixture, original, original);
+        String manifest = Files.readString(fixture.root.resolve("artifacts/reviews/history.xml"));
+        fixture.write("artifacts/reviews/history.xml", manifest.replace("language=\"en\"", "language=\"xx\""));
+        assertFinding(FeedbackDocumentationRules.validateArchive(fixture.root), "DOC-REVIEW-ARCHIVE invalid or duplicate history record");
+        writeReviewArchive(fixture, original, original);
+        assertValid(FeedbackDocumentationRules.validateArchive(fixture.root));
     }
 
     @Test

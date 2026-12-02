@@ -1,5 +1,9 @@
 # Documentation best practices
 
+Explain each arrow as a relationship between its source and target. Observed
+data enters validation; the validator owns the comparison and verdict. Check
+meaning against the code before styling and rendering.
+
 ## The root tells the project story
 
 Explain the purpose, consumer boundary, module roles and execution path before
@@ -80,11 +84,11 @@ portable Java type-count review remains a separate advisory analysis.
 | Edge labels and compact baseline | DiagramStyleRulesTest | Truth, geometry and visual balance |
 | Legends, prose, tables and commands | DocumentationReadabilityRulesTest | Information value and translation meaning |
 
-The controls retain negative inputs and real repairs. Failure hints name the
-owner and recheck. The adopted principles come from J0's documentation standard
-and diagram/cohesion tests; this framework keeps its own TestNG and module contracts.
+Controls retain independent negative inputs and real repairs. Hints name the
+owner and recheck. ATF_AI owns its TestNG and module contracts.
 
-Edge text stays above the existing 13px measured floor. The 18px upward offset follows the J0 reference and clears the arrow; rendering still verifies fit and clipping.
+Edge text stays above the measured 13px floor. The 18px upward offset separates
+text from the arrow; rendering still verifies fit and clipping.
 
 <a id="fragment-truth"></a>
 ## Fragment truth

@@ -145,10 +145,17 @@ public class DocumentationReadabilityRulesTest {
             Assert.assertTrue(report.contains("Repair hint:"));
             Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#reader-orientation-and-diagrams"));
         }
+        assertSchematicLegendControls(graph, legend);
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + legend).split("\\n", -1))).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md",
+                List.of((graph + legend.replace("<details>", "<details data-note=\"the word open is data\">")).split("\\n", -1))).isEmpty());
+    }
+
+    private static void assertSchematicLegendControls(String graph, String legend) {
         String bullets = "- Arrows show delegation.\n- Vendor details stay with the provider.";
         for (String body : List.of("Arrows show delegation; vendor details stay with the provider.",
                 "- Arrows show delegation.", "- Arrows\n- Provider", "The diagram delegates calls.\n<!--\n" + bullets + "\n-->",
-                "\u0060\u0060\u0060text\n" + bullets + "\n\u0060\u0060\u0060", "- " + "detail ".repeat(46) + "\n- Arrows show delegation.",
+                "```text\n" + bullets + "\n```", "- " + "detail ".repeat(46) + "\n- Arrows show delegation.",
                 bullets + "\n\nAn unrelated prose paragraph.", bullets + "\n  - A nested list item.")) {
             String broken = legend.replace(bullets, body);
             List<String> findings = DocumentationPresentationRules.validatePortable("guide.md", List.of((graph + broken).split("\\n", -1)));
@@ -160,9 +167,9 @@ public class DocumentationReadabilityRulesTest {
         }
         String wrapped = legend.replace("Vendor details stay", "Vendor details\n  stay");
         Assert.assertTrue(DocumentationPresentationRules.validatePortable("guide.md", List.of((graph + wrapped).split("\\n", -1))).isEmpty());
-        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + legend).split("\\n", -1))).isEmpty());
-        Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md",
-                List.of((graph + legend.replace("<details>", "<details data-note=\"the word open is data\">")).split("\\n", -1))).isEmpty());
+        String maximum = "- " + "detail ".repeat(45).strip() + "\n- Arrows show delegation.";
+        Assert.assertTrue(DocumentationPresentationRules.validatePortable("guide.md",
+                List.of((graph + legend.replace(bullets, maximum)).split("\\n", -1))).isEmpty());
     }
 
     @Test

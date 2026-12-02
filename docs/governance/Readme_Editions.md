@@ -1,5 +1,12 @@
 # English and Romanian documentation editions
 
+The following contract is for edition maintainers. Project readers can start
+with the [ATF_AI overview](../../README.md); reviews and evidence belong to
+[artifacts](../../artifacts/reviews/README.md).
+
+<details>
+<summary>Technical contract for edition maintenance</summary>
+
 ## Ownership and scope
 
 The main branch owns the English framework and documentation. The main_RO branch
@@ -165,3 +172,5 @@ Its required dimensions are language, meaning, conditions, facts, links, diagram
 and disclosures. Missing, duplicate, foreign, partial or stale entries fail.
 The declared reviewer remains responsible for semantic quality that deterministic
 checks cannot establish. A passing pair check has exactly those stated limits.
+
+</details>

@@ -39,6 +39,10 @@ the existing facade. Independent literal/comment controls and real repairs
 qualify fragment truth; traversal and root composition still need separation.
 Size remains a review signal, not a reason to relocate untested complexity.
 
+Markdown/HTML legends now share one owner with named limits. Document roles and
+captured-review integrity have their own controls. Traversal and root rule
+composition remain pending.
+
 - Extract the remaining root/interpretation responsibilities behind the facade, preserving callers,
   diagnostic tokens, observed evidence and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing

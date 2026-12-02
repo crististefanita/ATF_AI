@@ -1,8 +1,8 @@
 # Framework feedback and TODOs
 
-This register routes pending work. Stable rules belong to the owning guide;
-original completed reviews and assessment inputs remain in Git and external
-evidence. The [report guide](../../artifacts/reports/README.md) owns report retention.
+This register routes pending work. Stable rules belong to owner guides; completed
+reviews belong to [captured artifacts](../../artifacts/reviews/README.md).
+The [report guide](../../artifacts/reports/README.md) owns execution-report retention.
 
 <a id="active-todos"></a>
 ## Active TODOs
@@ -12,22 +12,14 @@ evidence. The [report guide](../../artifacts/reports/README.md) owns report rete
 | M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
 
-The register covers framework governance, stability and documentation. Current
-iteration strengthens component proof. Additional E2E needs a documented
-business gap and controlled acceptance; emulators and new Atlas work stay outside scope.
+The register tracks framework governance, stability and documentation gaps.
+Each pending item has an owner and observable closure criteria.
 
 <a id="verified-corrections"></a>
 ## Verified corrections
 
-Completed work is retired from the active table. The [rule-owner policy](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
-and [audit guide](../quality/Static_Analysis.md) own current behavior; Git preserves the
-original source, failed observations and completed M-012/M-013 review narratives.
-
-The documentation review keeps Testing.md at its canonical route, reconciles the
-Living pair with current owners and preserves all twelve principles. Diagram
-legends use closed schematic bullet disclosures; component controls retain
-prose-only violations, the real repair and actionable diagnostics. The LD-11
-cleanup limit and pending M-014/M-016 criteria remain explicit.
+Stable rules belong to their owner guides. [Captured reviews](../../artifacts/reviews/README.md)
+preserve completed history; this register retains pending work and closure criteria.
 
 <a id="recording-and-closing-feedback"></a>
 ## Recording and closing feedback

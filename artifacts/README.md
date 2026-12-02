@@ -13,6 +13,7 @@ This area presents selected current reports and project-understanding artifacts.
 | Preserve ATF reports, assets, logs and provenance | [Reports](reports/README.md) | A source-relative bundle, category catalogs and SHA-256 manifest |
 | Understand a caller-selected project | [Atlas intake](atlas/README.md) | An evidence-backed project map with explicit unknowns |
 | Understand existing ATF behavior and proof limits | [Framework Atlas](../atf-atlas/README.md) | Source/test/contract traceability |
+| Historical reviews and evidence context | [Review archive](reviews/README.md) | Captured originals; no current maturity ranking |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -45,6 +46,10 @@ The reports guide owns immutable collection.
 artifacts/
   README.md
   publication.json
+  reviews/
+    README.md
+    history.xml
+    history.zip
   atlas/
     README.md
     Project_Map_Template.md
@@ -63,7 +68,7 @@ artifacts/
       per-engine native XML, source manifest and audit JSON
 ```
 
-A clean source checkout may contain only the four tracked guides/template.
+A clean source checkout retains the guides, templates and bounded review archive.
 A populated publication has one publication.json inventory binding every
 current payload and generated README/index to its relative path, byte count and
 SHA-256. Atlas records identify their project and captured source revision.

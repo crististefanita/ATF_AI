@@ -221,3 +221,7 @@ implementation/oracle selections. Rendered Extent proof must visibly distinguish
 recorded observations from a fresh application or MCP execution.
 
 Separate known source limits from environment questions in the reader, without deleting either from the audit. Rounded routes adapt the archived calm visual style while preserving actual graph meaning. Clean maintenance storage through verified cold archives and regenerable-output removal; preserve source, original evidence and directly usable pinned references.
+
+## Relationship review
+
+Identify the actor of each arrow and distinguish calls from data transfer. Data enters validation; the validator owns the comparison and verdict. Mandatory KB-GRAPH-READABILITY retains this review even without lexical overlap.

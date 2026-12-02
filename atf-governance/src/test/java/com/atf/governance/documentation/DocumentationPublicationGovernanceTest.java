@@ -23,6 +23,7 @@ import static com.atf.governance.documentation.DocumentationGovernanceFixtures.a
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.diagram;
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.documentation;
 import static com.atf.governance.documentation.DocumentationGovernanceFixtures.hash;
+import static com.atf.governance.documentation.DocumentationGovernanceFixtures.writeReviewArchive;
 
 /**
  * Protects complete living HTML pairs, navigation, executable command declarations and stable owner guides.
@@ -212,6 +213,11 @@ public class DocumentationPublicationGovernanceTest {
                     + "\n```text\n393 tests passed on 2026-11-24. Rating: 88/100.\n```\n");
             fixture.write("docs/feedback/Historical_Receipt.md", "# Historical receipt\n\nStatus: VERIFIED on 2026-11-24.\n"
                     + "\n393 tests passed.\n\n```powershell\nmvn -Pold-profile test\n```\n");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-SCOPE");
+            String narrative = Files.readString(fixture.root.resolve("docs/feedback/Historical_Receipt.md"));
+            byte[] captured = narrative.getBytes(StandardCharsets.UTF_8);
+            writeReviewArchive(fixture, captured, captured);
+            Files.delete(fixture.root.resolve("docs/feedback/Historical_Receipt.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
     }

@@ -63,6 +63,11 @@ test('retrieval is deterministic, ranked and limits optional records without evi
   assert.ok(first.mandatoryIds.every(id=>first.selectedIds.includes(id)));
   assert.ok(first.citations.every(citation=>first.selectedIds.includes(citation.recordId)));
   assert.equal(first.retrievalScope,'DETERMINISTIC_LEXICAL_POLICY_CONTEXT');
+  const graph=first.records.find(record=>record.id==='KB-GRAPH-READABILITY');
+  assert.ok(graph.mandatory);assert.match(graph.requirement,/Data enters validation; the validator owns the comparison and verdict/);
+  assert.ok(graph.sources.some(source=>source.kind==='CURRENT_CONTRACT'&&source.quote.startsWith('ATLAS-RELATION-MEANING-001:')));
+  const changed=raw();changed.records.find(record=>record.id==='KB-GRAPH-READABILITY').sources.at(-1).quote='A different relationship review replaces the declared authoring contract.';
+  expectKnowledgeFailure(()=>validateAtlasKnowledge(changed));
 });
 
 test('query ties are resolved by stable ID rather than record file order',t=>{

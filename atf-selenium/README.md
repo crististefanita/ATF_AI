@@ -184,5 +184,5 @@ The [maintained browser/driver/CDP matrix](../docs/Testing.md#selenium-pinned-ma
 owns exact versions and portable preparation. It uses the existing Manager route
 with an explicitly selected browser and a separate empty ATF fallback cache;
 an explicit or cached driver can otherwise bypass Manager's browser selection.
-Current acceptance and version-change criteria are retained in
-[browser compatibility feedback](../docs/feedback/ui/Browser_Compatibility_And_Portability.md#f-008).
+Historical qualification remains in [review artifacts](../artifacts/reviews/README.md#retained-snapshots);
+current preparation and version choices belong to the matrix above.

@@ -78,10 +78,8 @@ identity text is for display; a real filename may itself contain a hash sign.
 
 </details>
 
-J0 supplies exact exception and substitution controls; J1 demonstrates explicit
-source ownership and output-named package controls. J4 supplies a reusable
-documentation CLI with structured diagnostics. The historical main_mcp review
-loop supplies reproducible signals and rechecks, without importing its runtime.
+Adoption requires exception controls, explicit source ownership and structured
+diagnostics. Each reviewed rule retains reproducible signals, repair and recheck.
 
 ## Source and portability limits
 

@@ -4,7 +4,11 @@ import com.atf.governance.GovernanceFiles;
 
 import org.testng.Assert;
 
+import java.io.ByteArrayOutputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.List;
@@ -14,7 +18,7 @@ public final class DocumentationGovernanceFixtures {
     public static GovernanceFiles.Fixture documentation() throws Exception {
         GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture();
         fixture.write("docs/governance/readme-edition.properties", "language=en\n");
-        for (String guide : List.of("artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md")) {
+        for (String guide : List.of("artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md", "artifacts/reviews/README.md")) {
             fixture.write(guide, "# Artifact owner\n\n## Overview\n\nEvidence scope.\n\n## Ownership\n\nMaintain the contract.\n\n## Verification\n\nInspect the existing checks.\n");
         }
         fixture.write("artifacts/atlas/Project_Map_Template.md", "# Project map template\n\nRecord source facts and explicit unknowns.\n");
@@ -154,4 +158,29 @@ public final class DocumentationGovernanceFixtures {
         Assert.assertTrue(failures.stream().allMatch(GovernanceFiles::hasDiagnosticHelp),
                 "Existing negative fixtures must exercise owned diagnostic guidance. " + GovernanceFiles.problems(failures));
     }
+
+    /** Builds a declared review archive for independent container/payload controls. */
+    public static void writeReviewArchive(GovernanceFiles.Fixture fixture, byte[] payload, byte[] declared) throws Exception {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        String entry = "en/docs/feedback/Review.md";
+        try (ZipOutputStream zip = new ZipOutputStream(output)) {
+            zip.putNextEntry(new ZipEntry(entry));
+            zip.write(payload);
+            zip.closeEntry();
+        }
+        byte[] bytes = output.toByteArray();
+        Path archive = fixture.root.resolve("artifacts/reviews/history.zip");
+        Files.createDirectories(archive.getParent());
+        Files.write(archive, bytes);
+        fixture.write("artifacts/reviews/history.xml", "<review-history version=\"1\" archive=\"history.zip\" sha256=\"" + historyDigest(bytes)
+                + "\"><record path=\"" + entry + "\" language=\"en\" source-revision=\"" + "0".repeat(40)
+                + "\" source-path=\"docs/feedback/Review.md\" sha256=\"" + historyDigest(declared) + "\"/></review-history>");
+    }
+
+    private static String historyDigest(byte[] bytes) throws Exception {
+        StringBuilder hash = new StringBuilder();
+        for (byte value : MessageDigest.getInstance("SHA-256").digest(bytes)) hash.append(String.format("%02x", value & 0xff));
+        return hash.toString();
+    }
+
 }

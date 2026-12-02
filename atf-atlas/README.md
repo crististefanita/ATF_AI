@@ -60,7 +60,7 @@ The archived English Atlas contract at `main_mcp:docs/prompts/html_EN/atlas/busi
 
 - Its dedicated visual rules, collapsible sections, behavior trace and audit boundary are adapted through the current contract.
 - Archived runtime entry points and automatic scores remain retired.
-- J0's `ATF_Context_Atlas.md` provides the complementary reading pattern: topic, owner, contract, source and caller.
+- The reading model connects topic, owner, contract, source and caller.
 
 ## Complete understanding report
 
@@ -111,7 +111,7 @@ flowchart LR
 Optional 1–100 assessments declare the reviewer, scope, rationale, limitations, source claims and retained evidence.
 
 - Project quality and Atlas quality have separate groups and weighted axes.
-- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../docs/feedback/atlas/Atlas_Depth_And_Assessment.md).
+- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../artifacts/reviews/README.md#retained-snapshots).
 - Neither an automated gate nor a source inventory establishes full semantic understanding or an automatic quality score.
 
 ## Behavior cases and negative scope
@@ -140,7 +140,7 @@ flowchart LR
 - The [case contract](Report_Contract.md#behavior-cases-and-negative-observations) owns the fields.
 - Focused graph invariants, metamorphic mutations and publisher component fixtures improve declared coherence.
 - Human review still checks source meaning.
-- Findings belong to [behavior feedback](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
+- Findings belong to [behavior feedback](../artifacts/reviews/README.md#retained-snapshots).
 
 </details>
 
