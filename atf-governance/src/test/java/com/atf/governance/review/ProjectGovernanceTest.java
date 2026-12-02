@@ -143,6 +143,18 @@ public class ProjectGovernanceTest {
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("horizontal")), 0);
         Assert.assertTrue(DocumentationPresentationRules.validatePortable("atf-core/README.md", List.of(repair.split("\\R", -1))).isEmpty(),
                 "A foreign module name cannot import ATF_AI's overview or technology schema.");
+        String targetStyle = repair.replace("font-size: 14px", "font-size: 12px").replace("```", "~~~");
+        write("README.md", targetStyle);
+        Path editorial = allocation.resolve("target-style");
+        Assert.assertEquals(ProjectGovernance.run(root, editorial), 1,
+                "A different target style remains an advisory candidate, including tilde fences.");
+        String editorialReport = Files.readString(editorial.resolve("review.json"));
+        Assert.assertTrue(editorialReport.contains("DOC-DIAGRAM-STYLE"));
+        Assert.assertTrue(editorialReport.contains("REVIEW_REQUIRED"));
+        Assert.assertTrue(editorialReport.contains("\"severity\":\"REVIEW\""));
+        Assert.assertTrue(editorialReport.contains("\"error\":null"));
+        Assert.assertEquals(Files.readString(editorial.resolve("source/README.md")), targetStyle,
+                "Calibration cannot rewrite the target's style to manufacture a passing review.");
     }
 
     @Test
@@ -183,6 +195,32 @@ public class ProjectGovernanceTest {
         Assert.assertFalse(substituted.contains("Owner.java#Owner"));
         Files.delete(root.resolve("module/src/main/java/example/NewType.java"));
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("eight")), 0);
+
+        String bundled = "module/src/main/java/example/Bundle#types.java";
+        Files.move(root.resolve("module/src/main/java/example/Type1.java"), root.resolve(bundled));
+        write(bundled, "package example; class Type1 {} class ContextualRule {} class RuleDefinition {}\n");
+        Map<String, String> bundledSource = ProjectReviewInputs.capture(root);
+        List<Map<String, Object>> candidates = ProjectJavaRules.inspect(root, bundledSource);
+        Assert.assertEquals(candidates.size(), 1);
+        Map<String, Object> candidate = candidates.get(0);
+        Assert.assertEquals(candidate.get("path"), bundled, "A hash in a real source filename is not a type separator.");
+        Assert.assertTrue(bundledSource.containsKey((String) candidate.get("path")));
+        Map<?, ?> evidence = (Map<?, ?>) candidate.get("evidence");
+        Assert.assertNotNull(evidence, "Adoption needs declared metric units and source identities.");
+        Assert.assertEquals(evidence.get("metric"), "TOP_LEVEL_DECLARATIONS");
+        Assert.assertEquals(evidence.get("value"), 10);
+        Assert.assertEquals(evidence.get("sourceFileCount"), 8);
+        List<?> declarations = (List<?>) evidence.get("declarations");
+        Assert.assertEquals(declarations.size(), 10);
+        Assert.assertEquals(declarations.stream().filter(value -> bundled.equals(((Map<?, ?>) value).get("path"))).count(), 3L);
+        Assert.assertTrue(declarations.contains(Map.of("path", bundled, "type", "ContextualRule")));
+        write(bundled, "package example; class Type1 {} class ContextualRule {} class ReplacementDefinition {}\n");
+        Object replaced = ProjectJavaRules.inspect(root, ProjectReviewInputs.capture(root)).get(0).get("evidence");
+        List<?> changed = (List<?>) ((Map<?, ?>) replaced).get("declarations");
+        Assert.assertTrue(changed.contains(Map.of("path", bundled, "type", "ReplacementDefinition")));
+        Assert.assertFalse(changed.contains(Map.of("path", bundled, "type", "RuleDefinition")));
+        write(bundled, "package example; class Type1 {}\n");
+        Assert.assertTrue(ProjectJavaRules.inspect(root, ProjectReviewInputs.capture(root)).isEmpty());
     }
 
     @Test

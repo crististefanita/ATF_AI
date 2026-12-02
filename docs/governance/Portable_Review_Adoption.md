@@ -45,6 +45,23 @@ Clasificați fiecare candidat ca reparare propusă, design acceptat, limitare a
 detectorului sau revizie amânată la responsabil. O locație din sursă nu dovedește
 singură un defect; inspectați afirmația sau declarația care a produs constatarea.
 
+<a id="check-the-unit-before-adopting-a-limit"></a>
+### Verifică unitatea înaintea adoptării unui prag
+
+Constatările pentru pachete expun metrica și identitățile surselor în evidence.
+Un buget de fișiere și unul de declarații răspund unor întrebări diferite;
+comparați regula reală a țintei înainte de clasificarea candidatului.
+
+| Câmp | Semnificație | Utilizare în revizie |
+|---|---|---|
+| metric / value | TOP_LEVEL_DECLARATIONS și numărul său | Include tipurile de nivel superior cu acces la pachet |
+| sourceFileCount | Căi distincte de surse Java | Compară cu bugetul de fișiere al țintei |
+| declarations | Câmpuri separate path și type | Verifică identitatea fără a împărți textul de afișare |
+
+Opt fișiere pot conține zece declarații. O excepție revizuită exact poate permite
+și nouă fișiere; păstrați identitățile numite și controalele de creștere/substituție.
+Niciuna dintre situații nu autorizează mărirea limitelor acestui framework.
+
 <details>
 <summary>Înregistrează o decizie auditabilă</summary>
 
@@ -60,6 +77,10 @@ Schimbarea sursei, implementării regulii sau producătorului invalidează
 aplicabilitatea deciziei anterioare; inspectați un raport nou în loc să ascundeți
 candidații prin mărirea pragului. Acesta este un contract de revizie a
 responsabilului, nu un mecanism automat de excepții.
+
+Folosiți câmpurile structurate path și type pentru legarea de sursă. Textul
+identității pentru cititor servește afișării; un nume real de fișier poate conține
+el însuși caracterul diez.
 
 </details>
 

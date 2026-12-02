@@ -79,7 +79,7 @@ față de regulile acceptate ale țintei, înainte de adoptarea ca poartă local
 | Responsabil | Contract |
 |---|---|
 | ProjectReviewInputs | Admiterea surselor, copie, hashuri și dovezi |
-| ProjectJavaRules | Sintaxă, comentarii și candidați de coeziune |
+| ProjectJavaRules | Sintaxă, comentarii și metrici distincte pentru declarații/fișiere |
 | ProjectDocumentationRules | Lizibilitate comună fără schema locală |
 
 ## Responsabilități

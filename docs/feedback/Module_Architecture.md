@@ -12,13 +12,13 @@ Status: TODO. Responsabil: guvernanță și documentație.
 Prioritate 64 (impact 70 / expunere 60 / urgență 55).
 Calitate inițială 86 (corectitudine 90 / verificare 85 / claritate 82).
 
-Admiterea surselor are controale pentru pachete și resurse cu nume de ieșiri,
-sintaxă invalidă, relocare și dovezi păstrate. Parserii de sintaxă izolează căile
-de căutare ale apelantului. [Contractul de adoptare](../governance/Portable_Review_Adoption.md)
-separă invarianții de preferințe; reviziile J0/J1/J4 rămân consultative.
+Constatările portabile păstrează metrici explicite și identități structurate ale
+surselor. Calibrarea J1 distinge stilul și coeziunea aprobate de recomandările
+rămase de prezentare. [Contractul de adoptare](../governance/Portable_Review_Adoption.md)
+separă deciziile țintei de verdictul reviziei surselor.
 
-- Responsabilii țintelor trebuie să accepte sau să respingă candidații individuali
-  față de regulile aprobate; revizia externă nu promovează automat o regulă.
+- Decideți recomandările J1 de prezentare rămase față de politica aprobată;
+  adoptarea ca poartă cere teste deținute de țintă și decizii legate de surse exacte.
 - Calificați alt OS și alt nivel Java înaintea afirmațiilor largi de portabilitate.
   Două distribuții JDK din aceeași familie nu dovedesc aceste limite.
 - Rădăcinile Maven din afara src și randarea au nevoie de calificare separată;
@@ -26,7 +26,7 @@ separă invarianții de preferințe; reviziile J0/J1/J4 rămân consultative.
 - Închideți constatarea după calificarea acestor limite și adoptarea regulilor
   de către responsabilul țintei, fără slăbirea controalelor existente.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/portable-adoption-m014-20261201`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
