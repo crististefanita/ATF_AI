@@ -733,7 +733,10 @@ public class FrameworkArchitectureGovernanceTest {
             String path = "atf-tests/src/test/java/com/ui/tests/ScenarioTest.java";
             String repaired = "package com.ui.tests; class ScenarioTest { @org.testng.annotations.Test void check(){ validation.accepts(observed); } }";
             for (String oracle : List.of("org.testng.Assert.assertTrue(observed);", "Assert.expectThrows(Error.class, action);",
-                    "ResponseValidator.statusIs(response, 200);", "SchemaValidator.validate(response, schema);")) {
+                    "ResponseValidator.statusIs(response, 200);", "SchemaValidator.validate(response, schema);",
+                    "org.hamcrest.MatcherAssert.assertThat(observed, expected);",
+                    "org . testng . asserts . SoftAssert soft = new org . testng . asserts . SoftAssert();",
+                    "assert observed;")) {
                 fixture.write(path, repaired.replace("validation.accepts(observed);", oracle));
                 List<String> failures = FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root);
                 assertFinding(failures, "APPLICATION-VALIDATION-LAYER");
@@ -741,9 +744,19 @@ public class FrameworkArchitectureGovernanceTest {
                 fixture.write(path, repaired);
                 assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
             }
-            fixture.write(path, "package com.ui.tests; import static org.testng.Assert.assertEquals; class ScenarioTest { @org.testng.annotations.Test void check(){ assertEquals(1,1); } }");
-            assertFinding(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root), "APPLICATION-VALIDATION-LAYER");
-            fixture.write(path, repaired.replace("validation.accepts(observed);", "String sample = \"Assert.assertTrue(true)\"; /* ResponseValidator.statusIs(x,200); */ validation.accepts(observed);"));
+            for (String dependency : List.of("import static org.testng.Assert.assertEquals;",
+                    "import static org . testng . Assert . assertEquals;",
+                    "import static org.hamcrest.MatcherAssert.assertThat;",
+                    "import org.testng.asserts.SoftAssert;", "import org.testng.asserts.Assertion;")) {
+                fixture.write(path, repaired.replace("class ScenarioTest", dependency + " class ScenarioTest"));
+                List<String> failures = FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root);
+                assertFinding(failures, "APPLICATION-VALIDATION-LAYER");
+                Assert.assertTrue(GovernanceFiles.problems(failures).contains("dependency="),
+                        "The finding must retain its observed assertion dependency");
+                fixture.write(path, repaired);
+                assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
+            }
+            fixture.write(path, repaired.replace("validation.accepts(observed);", "String sample = \"Assert.assertTrue(true); org.hamcrest.MatcherAssert.assertThat(x,y)\"; /* import org.testng.asserts.SoftAssert; assert observed; */ validation.accepts(observed);"));
             assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
         }
     }

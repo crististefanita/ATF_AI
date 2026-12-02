@@ -28,6 +28,29 @@ separă deciziile țintei de verdictul reviziei surselor.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
 
+<a id="m-016"></a>
+<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
+## M-016: separarea responsabilităților rămase pentru regulile documentației
+
+Status: TODO. Responsabil: guvernanța documentației.
+Prioritate 63 (impact 70 / expunere 60 / urgență 50).
+Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
+
+MarkdownDocumentationRules combină încă parcurgerea documentelor, compoziția
+prezentării principale și interpretarea Markdown. Dimensiunea este un semnal
+de revizie; mutarea metodelor fără un contract independent doar ar reloca complexitatea.
+
+- Extrage un evaluator coerent în spatele fațadei existente, păstrând apelanții,
+  codurile diagnosticelor, dovezile observate și indiciile de reverificare.
+- Separă orchestrarea datelor de test de evaluator; păstrează identitățile
+  executabile, cazurile negative și controalele reparate existente.
+- Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
+  EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
+- Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
+  și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
+
+Dovezi: `${ATF_WORK_ROOT}/reviews/readability-boundaries-20261202`.
+
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
 

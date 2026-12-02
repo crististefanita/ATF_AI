@@ -169,3 +169,37 @@ Guvernanța respinge dependențele directe de aserțiuni în clasele atf-tests a
 inclusiv importurile statice; comentariile și exemplele nu sunt verificări executabile.
 Indiciul trimite aici și cere repararea contraexemplului. Separarea structurală nu
 dovedește oracolul: verificările locale trebuie să respingă dovezile greșite.
+
+<a id="small-boundaries-useful-failures"></a>
+## Limite mici, eșecuri utile
+
+Cerința TEST-DESIGN-003: extrage o responsabilitate păstrând limita de acceptanță
+și dovada respingerii. Mai puține linii reprezintă un semnal de revizie, nu
+permisiunea de a ascunde aserțiuni, uni instrucțiuni sau adăuga un execute gol.
+
+| Decizie | Păstrează vizibil | Dovadă existentă |
+|---|---|---|
+| Orchestrarea testului | Intrare, acțiune și validare denumită | Regula stratului de validare al aplicației |
+| Capacitate reutilizabilă | Apelanți reali și dependențe corecte | Responsabilitatea modulelor și compilarea |
+| Observație invalidă | Condiția respinsă și valoarea utilă observată | Contraexemplele locale pentru identitate |
+
+Validatorul identității atribuite cere un răspuns și un ID nenul; zero și valorile
+negative rămân acceptate la această limită. Validatorul identității pozitive cere
+și o valoare mai mare decât zero. Datele absente trebuie să producă o aserțiune
+care explică observația, în locul unei excepții de dereferențiere.
+
+[Contractul existent de identitate](../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
+verifică ID-uri atribuite, absente, zero și negative cu răspunsuri în memorie.
+Verifică și limitele originale de acceptanță pentru răspuns, conținut și schemă.
+Acestea sunt verificări de componentă, nu dovezi ale acceptanței API reale.
+
+Regula surselor recunoaște Assert/Assertion/SoftAssert din TestNG, MatcherAssert
+din Hamcrest, validatorii HTTP/schemă deținuți și instrucțiunile Java assert.
+Numele calificate și importurile statice rămân dependențe și când includ spații;
+comentariile și exemplele din șiruri rămân în afara regulii.
+
+Păstrează colaboratorii artificiali privați lângă contract când cer dependențe
+specifice testării. Introdu un serviciu sau flux pentru operații reale ori
+compoziție; folosește un validator pentru comparația independentă așteptat/observat.
+[Procesul de analiză statică](../quality/Static_Analysis.md) furnizează candidați
+de revizie pentru dimensiune și duplicare, fără a trata numărul de linii drept corectitudine.
