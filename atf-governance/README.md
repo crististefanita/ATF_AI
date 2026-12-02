@@ -68,6 +68,11 @@ connects observations, counterexamples, corrections and reviewed knowledge.
 The [API documentation evaluator](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
 owns configuration facts behind the existing Markdown facade.
 
+[Anchor projection](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
+and [code spans](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
+have separate parser owners. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+defines supported targets and literal-context controls.
+
 ## Reusable project review
 
 [ProjectGovernance](src/main/java/com/atf/governance/review/ProjectGovernance.java)

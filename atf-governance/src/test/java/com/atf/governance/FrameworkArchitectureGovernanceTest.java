@@ -948,18 +948,24 @@ public class FrameworkArchitectureGovernanceTest {
 
     @Test
     public void validatorRejectsProductSupportAndMismatchedPackageLocations() throws Exception {
-        try (GovernanceFiles.Fixture fixture = reactor()) {
-            String directory = "atf-governance/src/main/java/com/atf/governance/documentation/api/";
-            String owner = directory + "DocumentationApiSettingsRules.java";
-            fixture.write(owner, "package com.atf.governance.documentation.api; public class DocumentationApiSettingsRules {}");
-            assertValid(FrameworkArchitectureRules.validate(fixture.root));
-            String extra = directory + "Unreviewed.java";
-            fixture.write(extra, "package com.atf.governance.documentation.api; public class Unreviewed {}");
-            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
-            Files.delete(fixture.root.resolve(owner));
-            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
-            Files.delete(fixture.root.resolve(extra));
-            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+        for (String qualified : List.of("com.atf.governance.documentation.api.DocumentationApiSettingsRules",
+                "com.atf.governance.documentation.markdown.MarkdownAnchorRules",
+                "com.atf.governance.documentation.markdown.MarkdownCodeSpans")) {
+            try (GovernanceFiles.Fixture fixture = reactor()) {
+                String namespace = qualified.substring(0, qualified.lastIndexOf('.'));
+                String name = qualified.substring(qualified.lastIndexOf('.') + 1);
+                String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
+                String owner = directory + name + ".java";
+                fixture.write(owner, "package " + namespace + "; public class " + name + " {}");
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+                String extra = directory + "Unreviewed.java";
+                fixture.write(extra, "package " + namespace + "; public class Unreviewed {}");
+                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+                Files.delete(fixture.root.resolve(owner));
+                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+                Files.delete(fixture.root.resolve(extra));
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
         }
         try (GovernanceFiles.Fixture fixture = reactor()) {
             fixture.write("atf-core/src/main/java/com/ui/support/pages/CheckoutPage.java",

@@ -637,6 +637,8 @@ move an invariant with its negative and repaired controls, not by file length.
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
+| [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Visible heading and HTML targets | Comment/literal rejection and real-target repair |
+| [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Matching backtick runs and original offsets | Existing escaped and multiline span controls |
 
 Shared Markdown parsing remains in the facade during this incremental extraction.
 The API settings facade delegates to its registered evaluator; callers and

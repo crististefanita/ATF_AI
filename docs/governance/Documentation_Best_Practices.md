@@ -80,3 +80,25 @@ owner and recheck. The adopted principles come from J0's documentation standard
 and diagram/cohesion tests; this framework keeps its own TestNG and module contracts.
 
 Edge text stays above the existing 13px measured floor. The 18px upward offset follows the J0 reference and clears the arrow; rendering still verifies fit and clipping.
+
+<a id="fragment-truth"></a>
+## Fragment truth
+
+A local fragment must identify a real supported target, rather than a matching
+word inside a comment or literal example. The anchor evaluator supports ATX
+headings and explicit anchor/heading IDs; it is a bounded repository parser.
+
+| Context | Target behavior | Existing proof |
+|---|---|---|
+| Real heading or explicit target | Retain the target and heading suffix | Duplicate and encoded-path controls |
+| HTML comment or fenced example | Create no target | Comment/fence interaction controls |
+| Inline code or escaped tag | Create no explicit HTML target | Literal rejection and real-target repair |
+
+The [source contract](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+checks the exact anchor set, unresolved route and actual repair. Comments cannot
+consume heading suffixes or change the next call's parser state.
+Code-span offsets and the public Markdown facade retain their existing contract.
+
+Review rendered meaning separately when introducing another Markdown construct.
+Do not copy a foreign parser or enlarge its accepted syntax without a local
+counterexample and a supported-target decision.
