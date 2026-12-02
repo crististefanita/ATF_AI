@@ -60,6 +60,9 @@ test('Extent preserves the original reader, contained assets and reconciled prod
     await writeFile(report, '<style>' + view + '</style>');
     const args = {step: {kind: 'extent', command: 'mvn', modules: []}, workspace, target, moduleNames: []};
     await assert.rejects(collectEvidence(args), /no executed test view/);
+    const absoluteAsset = 'file:' + '/outside.png';
+    await writeFile(report, view + '<img src="' + absoluteAsset + '">');
+    await assert.rejects(collectEvidence(args), /originating filesystem/);
     await writeFile(report, view + '<img src="../missing.png">');
     await assert.rejects(collectEvidence(args), /escapes/);
     await writeFile(report, view + '<img src="local.png">');

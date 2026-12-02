@@ -115,7 +115,7 @@ async function collectExtent(workspace, target) {
     (_, opening, tag) => opening ? opening + '</' + tag + '>' : '');
   const assets = [];
   for (const [, href] of markup.matchAll(/\b(?:src|href)=(?:["'])([^"']+)(?:["'])/gi)) {
-    if (/^file:/i.test(href)) throw new Error('Extent asset must not reference the originating filesystem');
+    if (href.toLowerCase().startsWith('file:')) throw new Error('Extent asset must not reference the originating filesystem');
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) continue;
     const relative = decodeURIComponent(href.split(/[?#]/, 1)[0]);
     if (!relative || relative.includes('\\') || path.posix.isAbsolute(relative)
