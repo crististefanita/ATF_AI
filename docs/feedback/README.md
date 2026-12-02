@@ -21,6 +21,9 @@ Each pending item has an owner and observable closure criteria.
 Stable rules belong to their owner guides. [Captured reviews](../quality/Review_Evidence.md)
 preserve completed history; this register retains pending work and closure criteria.
 
+Response rejection and report language classification are qualified in their owner guides.
+[API validation](../../atf-api/README.md#collection-validation) · [Extent reporting](../../artifacts/reports/README.md)
+
 <a id="recording-and-closing-feedback"></a>
 ## Recording and closing feedback
 

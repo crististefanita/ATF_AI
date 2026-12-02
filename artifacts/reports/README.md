@@ -95,7 +95,7 @@ audit JSON in their original layout; project selection preserves the HTML bytes.
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
-node --test tools/collect-artifacts.test.mjs tools/publication/extent-publication.test.mjs tools/verify-ui-e2e-audit.test.mjs
+node --test tools/collect-artifacts.test.mjs tools/publication/extent-publication.test.mjs tools/verify-ui-e2e-audit.test.mjs tools/publication/linguist-governance.test.mjs
 ```
 
 </details>
@@ -120,3 +120,11 @@ folder cannot attest this execution. Verification also follows script/style
 resources without interpreting literal text inside script bodies.
 [JaCoCo reports](../../docs/quality/Test_Coverage.md), execution data and measurement
 inputs remain in external history alongside native outcomes.
+
+GitHub language statistics exclude the release tree and HTML generated in the
+Extent publication, runtime and aggregate output directories. Repository source
+and authored HTML keep their normal attributes.
+
+The Git fixture checks the
+actual path matching and detects overly broad exclusions.
+[Path rules](../../.gitattributes) · [Linguist governance](../../tools/publication/linguist-governance.test.mjs)

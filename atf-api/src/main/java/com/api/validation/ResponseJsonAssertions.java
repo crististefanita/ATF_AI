@@ -20,6 +20,7 @@ final class ResponseJsonAssertions {
 
     static List<ApiValidationError> validationErrors(Response response) {
         ApiValidationError[] errors = response.as(ApiValidationError[].class);
+        Assert.assertNotNull(errors, "Expected validation errors array");
         return Arrays.asList(errors);
     }
 
@@ -49,10 +50,10 @@ final class ResponseJsonAssertions {
             String expectedMessageFragment
     ) {
         List<ApiValidationError> errors = validationErrors(response);
-        Assert.assertNotNull(errors, "Expected validation errors array");
         Assert.assertFalse(errors.isEmpty(), "Expected at least one validation error");
 
         for (ApiValidationError error : errors) {
+            Assert.assertNotNull(error, "Expected a validation error object");
             String actualField = error.field;
             String actualMessage = error.message;
             StepLogger.logDetail("field=" + actualField + ", message=" + actualMessage);

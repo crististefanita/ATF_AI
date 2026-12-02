@@ -12,6 +12,7 @@ final class ErrorPayloadAssertions {
     static void messageEquals(Response resp, String expectedMessage) {
         ResponseValidationStep.run("Validate: message=" + expectedMessage, () -> {
             ApiErrorMessage actual = ResponseJsonAssertions.errorMessage(resp);
+            Assert.assertNotNull(actual, "Expected an error message object");
             StepLogger.logDetail("actual=" + actual.message);
             Assert.assertEquals(actual.message, expectedMessage, "Unexpected error message");
         });

@@ -222,6 +222,15 @@ Fixtures and schema remain in module verification,
 outside the production JAR. [Java coverage](../docs/quality/Test_Coverage.md)
 supports review of these oracles.
 
+Missing content type and pagination headers stop validation before body parsing.
+A field projection can return null for an absent field. Use the schema's required
+properties to distinguish absence from an explicitly permitted null value.
+
+The API response checks cover missing and blank rate-limit headers, wrong status
+or message, and missing validation-error objects. A rejected payload produces an
+assertion at the relevant validation step and closes the reporting scope.
+[Response rejection checks](src/test/java/com/api/contract/ApiResponseRejectionContractTest.java)
+
 <a id="verification-packages"></a>
 <details>
 <summary>Verification packages and private fixtures</summary>
