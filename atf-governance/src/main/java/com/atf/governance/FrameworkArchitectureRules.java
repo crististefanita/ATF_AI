@@ -672,8 +672,10 @@ public final class FrameworkArchitectureRules {
                 && source.file.getFileName().toString().equals("FeedbackDocumentationRules.java");
         boolean rootDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.root")
                 && source.file.getFileName().toString().equals("RootReadmeRules.java");
+        boolean executionDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.execution")
+                && source.file.getFileName().toString().equals("DocumentationExecutionRules.java");
         if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance")
-                && !portableReview && !documentationOwner && !layoutOwner && !apiDocumentationOwner && !markdownOwner && !diagramOwner && !feedbackOwner && !rootDocumentationOwner)
+                && !portableReview && !documentationOwner && !layoutOwner && !apiDocumentationOwner && !markdownOwner && !diagramOwner && !feedbackOwner && !rootDocumentationOwner && !executionDocumentationOwner)
             violations.add(location + "PACKAGE-OWNER source governance helpers belong under com.atf.governance");
         for (String engine : List.of("playwright", "selenium")) {
             String implementation = "com.ui.engine." + engine;

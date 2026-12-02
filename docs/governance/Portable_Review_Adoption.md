@@ -117,6 +117,28 @@ un prag instabil de test.
 
 </details>
 
+<details>
+<summary>Fapte de compilare declarate și calificare nativă</summary>
+
+| Cititor | Folosește | Limita dovezii |
+|---|---|---|
+| CLI portabil de surse | Octeții capturați Java/Markdown și POM-ul rădăcină | Fără rezolvarea dependențelor sau compilarea consumatorului |
+| Evaluatorul comenzilor proiectului | Aliasuri de module, profiluri, suite și valori implicite declarate | Fără rezolvarea modelului Maven efectiv |
+| Calificare nativă | Validate offline pe reactoare controlate | Este stabilită doar limita de selecție numită |
+
+Muchiile dependențelor directe declarate folosesc coordonate literale unice de
+grup/artefact. Un artefact redenumit poate aparține altui director; un grup extern
+cu același nume nu poate furniza proprietarul unui test din reactor. Inventarul
+nu poate fi refolosit pentru altă rădăcină de reactor. Medierea versiunilor,
+coordonatele cu proprietăți și dependențele adăugate prin profiluri cer calificarea
+separată a modelului efectiv.
+
+Păstrează jurnalele native originale și identitățile surselor lângă controalele
+pozitive, negative și reparate. Verificarea metadatelor nu execută comanda de
+testare documentată și nu acceptă o aplicație.
+
+</details>
+
 <a id="compiler-and-runtime-boundary"></a>
 ## Limita compilatorului și a execuției
 

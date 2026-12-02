@@ -643,6 +643,7 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
+| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Selecții Maven declarate și valori implicite din sursă | Coordonate redenumite/externe, legarea de rădăcină și selecții reparate |
 | [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Orientarea principală, poziția hărții modulelor și navigarea | Stări de proiecție independente, contraexemple ascunse/literale și diagnostice ordonate prin fațadă |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Ținte vizibile din titluri și HTML | Respingerea comentariilor/exemplelor și reparare cu țintă reală |
@@ -655,6 +656,7 @@ Parsarea Markdown comună și etichetele localizate ale titlurilor rămân în f
 - Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
 - Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.
 - Contractele apelanților și codurile diagnosticelor rămân stabile.
+- Faptele de execuție aparțin unei rădăcini de reactor; directoarele și identitățile artefactelor Maven rămân distincte.
 
 [Ciclul de îmbunătățire](../quality/Static_Analysis.md#governed-improvement-loop)
 cere dovezi independente înaintea promovării unei observații revizuite într-o regulă.

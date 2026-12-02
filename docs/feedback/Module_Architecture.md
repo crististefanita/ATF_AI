@@ -27,7 +27,7 @@ separă deciziile țintei de verdictul reviziei surselor.
 - Închideți constatarea după calificarea acestor limite și adoptarea regulilor
   de către responsabilul țintei, fără slăbirea controalelor existente.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-016"></a>
 <a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
@@ -41,7 +41,7 @@ Limită deschisă: parcurgerea fișierelor, interpretarea Markdown comună și o
 între documente rămân în fațadă. Extrage după responsabilitatea de interpretare;
 dimensiunea fișierului nu justifică mutarea complexității netestate.
 
-- Extrage responsabilitățile rămase de prezentare și interpretare în spatele fațadei, păstrând apelanții,
+- Extrage responsabilitățile comune rămase de parcurgere, interpretare și coordonare între documente, păstrând apelanții,
   codurile diagnosticelor, dovezile observate și indiciile de reverificare.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
   executabile, cazurile negative și controalele reparate existente. Include proză
@@ -51,7 +51,7 @@ dimensiunea fișierului nu justifică mutarea complexității netestate.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 
-Dovezi: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
+Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
