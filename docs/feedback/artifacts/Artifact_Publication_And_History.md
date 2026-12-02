@@ -63,9 +63,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show preservation and publication. They do not represent a new product
-flow or a new execution of retained tests. A historical failed selection remains
-failed after relocation.
+- Arrows show preservation and publication.
+- They do not represent a new product flow or a new execution of retained tests.
+- A historical failed selection remains failed after relocation.
 
 </details>
 

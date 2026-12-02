@@ -22,9 +22,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show selected compile dependencies. Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
-
-Core exposes no REST Assured, Playwright, Selenium or Extent SDK types.
+- Solid arrows show selected compile dependencies.
+- Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
+- Core exposes no REST Assured, Playwright, Selenium or Extent SDK types.
 
 </details>
 
@@ -87,8 +87,8 @@ sequenceDiagram
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show directed calls or publication; the dotted arrow returns an
-observed state. The sequence maps responsibility boundaries, not every TestNG callback.
+- Solid arrows show directed calls or publication; the dotted arrow returns an observed state.
+- The sequence maps responsibility boundaries, not every TestNG callback.
 
 </details>
 

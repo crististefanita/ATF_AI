@@ -75,8 +75,8 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show evidence responsibility. Audit consistency is separate from
-execution success and from exhaustive semantic coverage.
+- Arrows show evidence responsibility.
+- Audit consistency is separate from execution success and from exhaustive semantic coverage.
 
 </details>
 

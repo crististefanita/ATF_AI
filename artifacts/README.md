@@ -26,9 +26,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show preservation and explicit selection. Collection, relocation and
-publication checks do not execute tests or certify their outcomes. A failed
-test report remains failed after collection.
+- Arrows show preservation and explicit selection.
+- Collection, relocation and publication checks do not execute tests or certify their outcomes.
+- A failed test report remains failed after collection.
 
 </details>
 

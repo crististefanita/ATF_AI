@@ -47,9 +47,9 @@ flowchart LR
 <details>
 <summary>Legend: inspection and independent controls</summary>
 
-Arrows show inspection and rule invocation. A finding identifies the observed
-rule, owner and recheck. Tests retain the violation and the real repair;
-inspection does not establish remote application behavior.
+- Arrows show inspection and rule invocation.
+- A finding identifies the observed rule, owner and recheck.
+- Tests retain the violation and the real repair; inspection does not establish remote application behavior.
 
 </details>
 

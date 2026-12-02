@@ -350,9 +350,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show the explicit Maven or suite selection; dotted arrows show
-shared fixture use. Diagnostic recheck commands name the same owners directly.
-No E2E method, emulator, runtime feature or new test method was added.
+- Solid arrows show the explicit Maven or suite selection; dotted arrows show shared fixture use.
+- Diagnostic recheck commands name the same owners directly.
+- No E2E method, emulator, runtime feature or new test method was added.
 
 </details>
 

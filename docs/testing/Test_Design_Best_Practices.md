@@ -23,10 +23,10 @@ flowchart LR
 <details>
 <summary>Legend: responsibility and evidence</summary>
 
-Arrows show verification order. The fixture precedes the action and releases
-context when the invocation ends. The flow supplies observations; validation
-compares them with an independent expected result. Reporting preserves the
-verdict and limits rather than replacing the oracle.
+- Arrows show verification order.
+- The fixture precedes the action and releases context when the invocation ends.
+- The flow supplies observations; validation compares them with an independent expected result.
+- Reporting preserves the verdict and limits rather than replacing the oracle.
 
 </details>
 

@@ -34,10 +34,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-The flow connects a factual claim to its owner and proof. A failed check returns
-to the responsible source or document; it does not authorize weakening the check.
-Stable rules stay in their owner guide, while feedback records remaining gaps
-and scoped closure evidence.
+- The flow connects a factual claim to its owner and proof.
+- A failed check returns to the responsible source or document; it does not authorize weakening the check.
+- Stable rules stay in their owner guide, while feedback records remaining gaps and scoped closure evidence.
 
 </details>
 
@@ -79,10 +78,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows separate automated checks from semantic and visual review. Both paths
-contribute evidence; neither path alone certifies a translation or complete
-runtime behavior. Follow the [review procedure](Code_And_Documentation_Policy.md#apply-the-documentation-review-in-practice)
-and [edition contract](Readme_Editions.md) before synchronization.
+- Arrows separate automated checks from semantic and visual review.
+- Both paths contribute evidence; neither path alone certifies a translation or complete runtime behavior.
+- Follow the [review procedure](Code_And_Documentation_Policy.md#apply-the-documentation-review-in-practice) and [edition contract](Readme_Editions.md) before synchronization.
 
 </details>
 

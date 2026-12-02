@@ -68,9 +68,10 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show selected compile dependencies. Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
-
-Core exposes no REST Assured, Playwright, Selenium or Extent SDK types. [Atlas](atf-atlas/README.md) remains documentation-only, outside the reactor.
+- Solid arrows show selected compile dependencies.
+- Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
+- Core exposes no REST Assured, Playwright, Selenium or Extent SDK types.
+- [Atlas](atf-atlas/README.md) remains documentation-only, outside the reactor.
 
 </details>
 
@@ -91,7 +92,11 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show the active contract path. Dotted arrows show optional TestNG lifecycle reporting. The API path has no browser session; the UI provider is selected before setup. Product pages and assertions stay with the consumer. [Architecture](docs/Architecture.md) explains the contracts in depth.
+- Solid arrows show the active contract path.
+- Dotted arrows show optional TestNG lifecycle reporting.
+- The API path has no browser session; the UI provider is selected before setup.
+- Product pages and assertions stay with the consumer.
+- [Architecture](docs/Architecture.md) explains the contracts in depth.
 
 </details>
 

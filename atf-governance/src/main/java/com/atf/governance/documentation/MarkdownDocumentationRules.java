@@ -85,6 +85,10 @@ public final class MarkdownDocumentationRules {
 
     public static List<String> validate(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
+        if (!Files.isRegularFile(root.resolve("docs/Testing.md"))
+                || Files.exists(root.resolve("docs/testing/Testing.md"))) {
+            violations.add("docs/Testing.md:1 DOC-STRATEGY-LOCATION keep the canonical strategy at docs/Testing.md; docs/testing owns recipes and test-design detail, not a second or relocated strategy");
+        }
         String edition = readmeEdition(root, violations);
         Map<String, Set<String>> execution = executionInventory(root);
         Set<Path> diagramDocuments = new HashSet<>();
@@ -1076,6 +1080,7 @@ public final class MarkdownDocumentationRules {
         if (!Files.isRegularFile(markdown) || !Files.isRegularFile(htmlFile)) return;
         String canonical = Files.readString(markdown).replace("\r\n", "\n");
         String html = Files.readString(htmlFile);
+        violations.addAll(DocumentationPresentationRules.validateLivingHtmlLegends(canonical, html));
         String edition = readmeEdition(root, new ArrayList<>());
         if (!html.matches("(?is).*<html\\b[^>]*\\blang=[\"']" + edition + "[\"'].*")) {
             violations.add(LIVING + ".html:1 DOC-PAIR HTML language must match the declared documentation edition");

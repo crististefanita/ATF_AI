@@ -46,9 +46,11 @@ flowchart LR
 <details>
 <summary>Legend: dependencies and reusable boundary</summary>
 
-Solid arrows show library use. API owns HTTP execution and response contracts;
-Core supplies configuration and neutral reporting. Browser adapters and Extent
-are independent choices. Product endpoints and business fixtures belong to the consumer.
+- Solid arrows show library use.
+- API owns HTTP execution and response contracts;
+- Core supplies configuration and neutral reporting.
+- Browser adapters and Extent are independent choices.
+- Product endpoints and business fixtures belong to the consumer.
 
 </details>
 
@@ -135,9 +137,9 @@ flowchart LR
 <details>
 <summary>Legend: observation, scheduling and acceptance</summary>
 
-Arrows show one polling invocation. The helper returns the last observation
-when its budget expires; the validator decides acceptance. A callback can block,
-so its network/process deadline remains the consumer's responsibility.
+- Arrows show one polling invocation.
+- The helper returns the last observation when its budget expires; the validator decides acceptance.
+- A callback can block, so its network/process deadline remains the consumer's responsibility.
 
 </details>
 

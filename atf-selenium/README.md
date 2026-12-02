@@ -45,7 +45,9 @@ flowchart LR
 <details>
 <summary>Legend: selection and session ownership</summary>
 
-Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery. The provider creates the Selenium engine; UIActions uses it through the neutral contract. The engine owns its session; SDK types stay in the adapter.
+- Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery.
+- The provider creates the Selenium engine; UIActions uses it through the neutral contract.
+- The engine owns its session; SDK types stay in the adapter.
 
 </details>
 

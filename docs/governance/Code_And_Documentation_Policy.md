@@ -237,6 +237,14 @@ examples and commented diagrams are data; a mere nonempty legend is not proof
 that its explanation matches the source. Inspect the actual rendering.
 Diagrams explain the POM or implementation; they do not replace either source.
 
+Requirement DOC-PRESENT-003: write every maintained diagram legend as at least
+two unordered bullets, each with 3–45 visible words. Explain arrow meaning and
+actual ownership or limits; wrap continuation lines with indentation. Prose
+paragraphs, token lists, nested lists and bullets hidden in comments or literal
+fences do not satisfy the rule. Keep the descriptive disclosure closed. The
+component guard checks this bounded shape; source and visual review check meaning.
+The static Living companion retains the same collapsed bullet presentation.
+
 Use semantic Markdown headings, minimal tables, typed code fences and concise
 labels. Place secondary detail in its owner guide or a named `<details>` block.
 Keep renderer styling out of Markdown rather than embedding local fonts or CSS.
@@ -410,7 +418,9 @@ not ATF_AI contracts.
 ## Reader-oriented guides
 
 Requirement DOC-READ-001: keep the reader's decision visible before implementation
-or execution detail. Testing.md owns strategy and evidence; the linked
+or execution detail. The canonical strategy stays at docs/Testing.md; it MUST
+NOT move to docs/testing/Testing.md or gain a duplicate there. That directory
+owns recipes and test-design detail. Testing.md owns strategy and evidence; the linked
 [command cookbook](../testing/Testing_Commands.md) owns reproducible recipes.
 
 Requirement DOC-STRATEGY-001: Testing.md uses compact `flowchart LR` diagrams
@@ -667,9 +677,9 @@ flowchart LR
 <details>
 <summary>Legend: source review boundary</summary>
 
-Arrows show source capture and inspection. The snapshot retains original UTF-8
-bytes. A candidate asks for review against the project's approved baseline; it
-does not establish a defect, application acceptance or observed rendering.
+- Arrows show source capture and inspection.
+- The snapshot retains original UTF-8 bytes.
+- A candidate asks for review against the project's approved baseline; it does not establish a defect, application acceptance or observed rendering.
 
 </details>
 

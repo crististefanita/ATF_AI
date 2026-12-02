@@ -32,7 +32,7 @@ public class DocumentationReadabilityRulesTest {
         String diagram = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA[\"Consumer\"] -->|uses| B[\"Provider\"]\n"
                 + "B -->|uses| C[\"Engine\"]\nC -->|uses| D[\"Session\"]\n```\n";
         String legend = "\n<details>\n<summary>Legend: resource ownership</summary>\n\n"
-                + "Arrows show creation and calls; the engine closes its owned session.\n</details>\n";
+                + "- Arrows show creation and calls.\n- The engine closes its owned session.\n</details>\n";
         String prefix = "# Module\n\nThe module supplies one reusable adapter.\n\n"
                 + "<a id=\"overview\"></a>\n<a id=\"at-a-glance\"></a>\n## At a glance\n\n"
                 + "| Decision | Contract |\n|---|---|\n| Result | Neutral browser execution. |\n"
@@ -132,10 +132,12 @@ public class DocumentationReadabilityRulesTest {
     @Test
     public void diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints() {
         String graph = "# Guide\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA -->|uses| B\n```\n\n";
-        String legend = "<details>\n<summary>Legend: ownership</summary>\n\nArrows show delegation; vendor details stay with the provider.\n\n</details>\n";
+        String legend = "<details>\n<summary>Legend: ownership</summary>\n\n- Arrows show delegation.\n- Vendor details stay with the provider.\n\n</details>\n";
         for (String broken : List.of("", "Unrelated text.\n\n" + legend,
                 legend.replace("<details>", "<details open>"), legend.replace("Legend: ownership", "More"),
-                legend.replace("Arrows show delegation; vendor details stay with the provider.", ""),
+                legend.replace("- Arrows show delegation.\n- Vendor details stay with the provider.", ""),
+                legend.replace("- Arrows show delegation.\n- Vendor details stay with the provider.",
+                        "<!--\n- Arrows show delegation.\n- Vendor details stay with the provider.\n-->"),
                 legend.replace("</details>", ""))) {
             List<String> findings = DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + broken).split("\\n", -1)));
             assertFinding(findings, "DOC-DIAGRAM-DISCLOSURE", "next block");
@@ -143,6 +145,21 @@ public class DocumentationReadabilityRulesTest {
             Assert.assertTrue(report.contains("Repair hint:"));
             Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#reader-orientation-and-diagrams"));
         }
+        String bullets = "- Arrows show delegation.\n- Vendor details stay with the provider.";
+        for (String body : List.of("Arrows show delegation; vendor details stay with the provider.",
+                "- Arrows show delegation.", "- Arrows\n- Provider", "The diagram delegates calls.\n<!--\n" + bullets + "\n-->",
+                "\u0060\u0060\u0060text\n" + bullets + "\n\u0060\u0060\u0060", "- " + "detail ".repeat(46) + "\n- Arrows show delegation.",
+                bullets + "\n\nAn unrelated prose paragraph.", bullets + "\n  - A nested list item.")) {
+            String broken = legend.replace(bullets, body);
+            List<String> findings = DocumentationPresentationRules.validatePortable("guide.md", List.of((graph + broken).split("\\n", -1)));
+            assertFinding(findings, "DOC-DIAGRAM-LEGEND-BULLETS", "at least two");
+            String report = GovernanceFiles.problems(findings);
+            Assert.assertTrue(report.contains("Repair hint:"));
+            Assert.assertTrue(report.contains("DocumentationReadabilityRulesTest"));
+            Assert.assertTrue(report.contains("#reader-orientation-and-diagrams"));
+        }
+        String wrapped = legend.replace("Vendor details stay", "Vendor details\n  stay");
+        Assert.assertTrue(DocumentationPresentationRules.validatePortable("guide.md", List.of((graph + wrapped).split("\\n", -1))).isEmpty());
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + legend).split("\\n", -1))).isEmpty());
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md",
                 List.of((graph + legend.replace("<details>", "<details data-note=\"the word open is data\">")).split("\\n", -1))).isEmpty());
@@ -165,7 +182,7 @@ public class DocumentationReadabilityRulesTest {
 
     @Test
     public void sharedPresentationRulesPreserveLiteralExamplesCommentsAndSequenceMeaning() {
-        String legend = "\n<details>\n<summary>Legend: call sequence</summary>\n\nArrows show calls.\n</details>\n";
+        String legend = "\n<details>\n<summary>Legend: call sequence</summary>\n\n- Arrows show calls.\n- The sequence preserves caller order.\n</details>\n";
         for (String direction : List.of("TB", "TD", "BT", "RL")) {
             String invalid = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart " + direction + "\nA -->|uses| B\n```\n" + legend;
             List<String> findings = DocumentationPresentationRules.validate("README.md", List.of(invalid.split("\\n", -1)));

@@ -20,6 +20,7 @@ label. Use a short verb or relation; explain actors, arrow meaning and omitted
 detail in the immediately adjacent closed legend. Node position alone is not a contract.
 
 - Start with one question. Keep node names short; move class inventories to an owner table.
+- Explain arrows and ownership or limits in at least two concise legend bullets; keep the legend collapsed.
 - Use the compact baseline below consistently. Preserve sequence and state semantics.
 - Check the actual owner, POM or call path before describing a relationship.
 - Inspect the rendered diagram at the declared desktop widths. Source syntax cannot prove readability or business truth.
@@ -37,8 +38,8 @@ flowchart LR
 <details>
 <summary>Legend: intent, ownership and evidence</summary>
 
-The arrows select a bounded responsibility and retain its observed result.
-This is a maintenance model; actual application behavior needs its selected tests.
+- The arrows select a bounded responsibility and retain its observed result.
+- This is a maintenance model; actual application behavior needs its selected tests.
 
 </details>
 
@@ -46,6 +47,10 @@ The directive uses 15px node text, 14px edge text, linear routes and 24px node
 spacing. Density, label fit and contrast still require a real rendering review.
 
 </details>
+
+Keep docs/Testing.md as the strategy owner; use docs/testing only for recipes
+and test-design detail. Review Living Markdown and HTML together against
+current code, preserving its twelve principles and explicit cleanup limit.
 
 ## Eight direct files per documentation or test directory
 

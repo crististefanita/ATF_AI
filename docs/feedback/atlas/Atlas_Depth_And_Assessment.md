@@ -27,12 +27,11 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show the review sequence. A passing mechanical gate verifies its declared
-structure and provenance; the reviewer still checks the source-to-prose meaning.
-Feedback remains IN PROGRESS until its stated gates complete. Priority and
-quality use the separate rubrics in the [register](../README.md); neither is a
-test pass rate. Baseline quality remains preserved when delivered quality is
-later recorded.
+- Arrows show the review sequence.
+- A passing mechanical gate verifies its declared structure and provenance; the reviewer still checks the source-to-prose meaning.
+- Feedback remains IN PROGRESS until its stated gates complete.
+- Priority and quality use the separate rubrics in the [register](../README.md); neither is a test pass rate.
+- Baseline quality remains preserved when delivered quality is later recorded.
 
 </details>
 

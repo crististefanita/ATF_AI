@@ -517,8 +517,8 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows describe publication review, not application behavior. The original source
-and execution identities remain unchanged by a presentation refresh.
+- Arrows describe publication review, not application behavior.
+- The original source and execution identities remain unchanged by a presentation refresh.
 
 </details>
 

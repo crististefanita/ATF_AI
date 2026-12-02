@@ -20,9 +20,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show review inputs and acceptance gates. An archived style rule informs
-the current contract; it does not certify today's source or replace inspection
-of the generated document. A failed observation stays visible during repair.
+- Arrows show review inputs and acceptance gates.
+- An archived style rule informs the current contract; it does not certify today's source or replace inspection of the generated document.
+- A failed observation stays visible during repair.
 
 </details>
 

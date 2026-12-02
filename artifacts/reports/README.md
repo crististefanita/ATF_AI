@@ -20,10 +20,11 @@ flowchart LR
 <details>
 <summary>Legend: production, preservation and selection</summary>
 
-Arrows follow outputs from the same completed run. Extent explains steps;
-XML and executed source retain the result and identity. Collection copies
-original bytes; publication selects explicitly bound readers and proof.
-Neither operation executes tests or changes a FAIL into PASS.
+- Arrows follow outputs from the same completed run.
+- Extent explains steps;
+- XML and executed source retain the result and identity.
+- Collection copies original bytes; publication selects explicitly bound readers and proof.
+- Neither operation executes tests or changes a FAIL into PASS.
 
 </details>
 

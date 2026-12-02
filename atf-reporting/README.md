@@ -46,7 +46,9 @@ flowchart LR
 <details>
 <summary>Legend: selection, ownership and outcomes</summary>
 
-Arrows show TestNG lifecycle and neutral Core step events reaching the Extent backend. This module owns publication, sessions, attachments and finalization. Aggregate acceptance produces a separate Extent reader from executed case records.
+- Arrows show TestNG lifecycle and neutral Core step events reaching the Extent backend.
+- This module owns publication, sessions, attachments and finalization.
+- Aggregate acceptance produces a separate Extent reader from executed case records.
 
 </details>
 

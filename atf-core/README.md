@@ -49,7 +49,10 @@ flowchart LR
 <details>
 <summary>Legend: composition and dependency boundary</summary>
 
-Solid arrows show configuration and the lifecycle using a neutral UI engine and reporting events. Dotted arrows show external implementations of Core contracts; Core does not depend on either implementation. API execution belongs to [atf-api](../atf-api/README.md).
+- Solid arrows show configuration and the lifecycle using a neutral UI engine and reporting events.
+- Dotted arrows show external implementations of Core contracts;
+- Core does not depend on either implementation.
+- API execution belongs to [atf-api](../atf-api/README.md).
 
 </details>
 
@@ -122,7 +125,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Validation precedes allocation. The failure branch releases only acquired resources and preserves the original cause, with distinct cleanup failures suppressed. Normal teardown closes the session and clears interaction state even when engine shutdown throws.
+- Validation precedes allocation.
+- The failure branch releases only acquired resources and preserves the original cause, with distinct cleanup failures suppressed.
+- Normal teardown closes the session and clears interaction state even when engine shutdown throws.
 
 </details>
 

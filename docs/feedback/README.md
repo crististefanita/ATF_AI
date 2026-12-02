@@ -23,6 +23,12 @@ Completed work is retired from the active table. The [rule-owner policy](../gove
 and [audit guide](../quality/Static_Analysis.md) own current behavior; Git preserves the
 original source, failed observations and completed M-012/M-013 review narratives.
 
+The documentation review keeps Testing.md at its canonical route, reconciles the
+Living pair with current owners and preserves all twelve principles. Diagram
+legends use closed schematic bullet disclosures; component controls retain
+prose-only violations, the real repair and actionable diagnostics. The LD-11
+cleanup limit and pending M-014/M-016 criteria remain explicit.
+
 <a id="recording-and-closing-feedback"></a>
 ## Recording and closing feedback
 

@@ -52,9 +52,8 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show the checkpoint sequence. Dotted returns require correction or
-reconciliation and renewed validation; synchronization follows a source review
-and compatible live state.
+- Arrows show the checkpoint sequence.
+- Dotted returns require correction or reconciliation and renewed validation; synchronization follows a source review and compatible live state.
 
 </details>
 

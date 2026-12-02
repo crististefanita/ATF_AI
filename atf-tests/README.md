@@ -49,10 +49,9 @@ flowchart LR
 <details>
 <summary>Legend: responsibility and execution boundary</summary>
 
-Arrows run from checks to the collaborators they use. Application components
-and journeys use product helpers; selector checks protect application pages.
-Local inputs qualify components, while application journeys require their
-deployment and identities and remain explicitly selected.
+- Arrows run from checks to the collaborators they use.
+- Application components and journeys use product helpers; selector checks protect application pages.
+- Local inputs qualify components, while application journeys require their deployment and identities and remain explicitly selected.
 
 </details>
 
@@ -107,9 +106,8 @@ flowchart LR
 <details>
 <summary>Legend: scenario and validation ownership</summary>
 
-Arrows show scenario intent, execution, observed state and owned validation.
-Product validation helpers stay in main; annotated cases and private engine
-doubles stay in test.
+- Arrows show scenario intent, execution, observed state and owned validation.
+- Product validation helpers stay in main; annotated cases and private engine doubles stay in test.
 
 </details>
 

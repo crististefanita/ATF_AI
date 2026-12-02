@@ -37,8 +37,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows are library dependencies. Dotted arrows represent documentation
-traceability or test use; Atlas introduces no Maven dependency.
+- Solid arrows are library dependencies.
+- Dotted arrows represent documentation traceability or test use;
+- Atlas introduces no Maven dependency.
 
 </details>
 
@@ -100,10 +101,10 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows describe review and evidence assembly. They are separate from the runtime
-dependency diagram above. A simple project needs no invented modules or tests.
-Source-reviewed behavior retains that status; an executed behavior or oracle
-requires its exact retained testcase identity, quoted source owner and outcome.
+- Arrows describe review and evidence assembly.
+- They are separate from the runtime dependency diagram above.
+- A simple project needs no invented modules or tests.
+- Source-reviewed behavior retains that status; an executed behavior or oracle requires its exact retained testcase identity, quoted source owner and outcome.
 
 </details>
 
@@ -135,11 +136,11 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show authoring evidence questions, not invented runtime branches.
-The [case contract](Report_Contract.md#behavior-cases-and-negative-observations)
-owns the fields. Focused graph invariants, metamorphic mutations and publisher
-component fixtures improve declared coherence. Human review still checks source
-meaning. Findings belong to [behavior feedback](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
+- Arrows show authoring evidence questions, not invented runtime branches.
+- The [case contract](Report_Contract.md#behavior-cases-and-negative-observations) owns the fields.
+- Focused graph invariants, metamorphic mutations and publisher component fixtures improve declared coherence.
+- Human review still checks source meaning.
+- Findings belong to [behavior feedback](../docs/feedback/atlas/Behavior_And_Negative_Cases.md).
 
 </details>
 

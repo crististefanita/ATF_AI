@@ -33,9 +33,9 @@ flowchart LR
 <details>
 <summary>Legend: test responsibility and proof</summary>
 
-Arrows show verification responsibility. Library-local results protect their
-declared contracts; product components and product selector checks have separate
-subjects. Existing application journeys remain explicit opt-in selections.
+- Arrows show verification responsibility.
+- Library-local results protect their declared contracts; product components and product selector checks have separate subjects.
+- Existing application journeys remain explicit opt-in selections.
 
 </details>
 
@@ -69,10 +69,9 @@ flowchart LR
 <details>
 <summary>Legend: runtime and verification classpaths</summary>
 
-The solid runtime arrow represents a normal library dependency. The dotted
-arrow exists only during verification. A shared test JAR contains Core test
-classes as well as fixtures; explicit owned suites prevent implicit execution
-of those dependency classes in another module.
+- The solid runtime arrow represents a normal library dependency.
+- The dotted arrow exists only during verification.
+- A shared test JAR contains Core test classes as well as fixtures; explicit owned suites prevent implicit execution of those dependency classes in another module.
 
 </details>
 

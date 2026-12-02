@@ -30,8 +30,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show knowledge use and validation. Retrieval is policy context, never
-execution evidence. A cited old requirement cannot certify today's project code.
+- Arrows show knowledge use and validation.
+- Retrieval is policy context, never execution evidence.
+- A cited old requirement cannot certify today's project code.
 
 </details>
 
@@ -108,11 +109,11 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show successive review gates, not runtime calls. A failure keeps its
-observed evidence and bounded repair route. Repair the missing declaration or
-source correspondence, then rerun that control before the full selection.
-Increasing file counts, flow counts or a lexical score does not establish deeper
-understanding. Honest PARTIAL/UNKNOWN facets remain useful output.
+- Arrows show successive review gates, not runtime calls.
+- A failure keeps its observed evidence and bounded repair route.
+- Repair the missing declaration or source correspondence, then rerun that control before the full selection.
+- Increasing file counts, flow counts or a lexical score does not establish deeper understanding.
+- Honest PARTIAL/UNKNOWN facets remain useful output.
 
 </details>
 

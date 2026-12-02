@@ -22,9 +22,9 @@ flowchart LR
 <details>
 <summary>Legend: adoption decisions</summary>
 
-Arrows describe the review process. The owner classifies candidates and proves
-the proposed local rule with positive, negative and repaired cases. The CLI
-does not make adoption decisions or modify a consumer project.
+- Arrows describe the review process.
+- The owner classifies candidates and proves the proposed local rule with positive, negative and repaired cases.
+- The CLI does not make adoption decisions or modify a consumer project.
 
 </details>
 

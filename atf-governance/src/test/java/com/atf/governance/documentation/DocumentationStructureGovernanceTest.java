@@ -36,6 +36,16 @@ public class DocumentationStructureGovernanceTest {
             Assert.assertEquals(MarkdownDocumentationRules.readmeEdition(fixture.root, new java.util.ArrayList<>()), "en");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             assertValid(MarkdownDocumentationRules.validateCompilableExamples(fixture.root));
+            Path strategy = fixture.root.resolve("docs/Testing.md");
+            Path relocated = fixture.root.resolve("docs/testing/Testing.md");
+            Files.copy(strategy, relocated);
+            List<String> duplicate = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(duplicate, "DOC-STRATEGY-LOCATION");
+            Assert.assertTrue(GovernanceFiles.problems(duplicate).contains("Repair hint:"));
+            Files.delete(strategy);
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-LOCATION");
+            Files.move(relocated, strategy);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
             String policy = Files.readString(fixture.root.resolve("docs/governance/Code_And_Documentation_Policy.md"));
             fixture.write("docs/governance/Code_And_Documentation_Policy.md", policy.replace("MUST be written", "MUST\nbe written"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));

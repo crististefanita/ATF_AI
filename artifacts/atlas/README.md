@@ -40,9 +40,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show the analysis sequence. Every factual conclusion routes to observed
-source or a preserved execution result. Unknowns remain visible instead of being
-filled from an unrelated project's architecture.
+- Arrows show the analysis sequence.
+- Every factual conclusion routes to observed source or a preserved execution result.
+- Unknowns remain visible instead of being filled from an unrelated project's architecture.
 
 </details>
 

@@ -283,6 +283,18 @@ public final class GovernanceFiles {
                 "A maintained diagram loses the agreed horizontal reading or its immediately adjacent explained legend.",
                 "Reduce the diagram to one question and use a compact LR flow. Put one balanced details block immediately after the fence, without open, with a descriptive Legend summary and the arrow meaning, actors and omitted detail. Keep sequence/state/class semantics and verify rendered geometry; a short source label is not visual proof.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-DIAGRAM-LEGEND-BULLETS",
+                "A diagram legend uses dense prose, a token list or literal examples instead of a scannable explanation.",
+                "Keep the adjacent legend closed. Write at least two unordered bullets of 3–45 visible words each: explain arrows and the actual owner or proof limit. Preserve meaning, links and both editions; wrapped continuation lines are allowed. Review the rendered explanation against its diagram and source; item counts cannot certify meaning.",
+                policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-STRATEGY-LOCATION",
+                "The strategy was relocated or duplicated under the execution cookbook directory.",
+                "Restore docs/Testing.md and remove docs/testing/Testing.md after reconciling its content and links. Keep commands and test-design guidance under docs/testing. Recheck both the missing-owner and duplicate-owner controls without changing the canonical route.",
+                policy + "#reader-oriented-guides", "DocumentationStructureGovernanceTest");
+        help(result, "DOC-LIVING-LEGENDS",
+                "The static Living companion loses a source diagram or its schematic collapsed legend.",
+                "Regenerate the HTML from reviewed Markdown. Preserve one SVG figure per diagram and the adjacent closed details/summary/ul/li structure; use concise meaningful bullets. Check source metadata, principle projection and actual rendering in both editions; structural correspondence alone cannot certify visual or semantic quality.",
+                "docs/Living_Architecture_UI_API_doc_v1_0.md#living-refresh", "LivingPrinciplesGovernanceTest");
         help(result, "RETIRED-REPORTING",
                 "A dependency restores a reporting backend outside the maintained Extent scope.",
                 "Remove the retired SDK from direct, profile and managed dependencies. Keep reporting.engine=extent and the Extent aggregate selection; recheck dependency and executable-source ownership. Historical evidence remains historical.",

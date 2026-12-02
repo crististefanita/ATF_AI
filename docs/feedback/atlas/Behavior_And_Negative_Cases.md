@@ -25,9 +25,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show evidence assembly and maintenance checks. They do not introduce a
-new product flow. Human review remains responsible for whether each case
-describes the actual implementation and assertion.
+- Arrows show evidence assembly and maintenance checks.
+- They do not introduce a new product flow.
+- Human review remains responsible for whether each case describes the actual implementation and assertion.
 
 </details>
 

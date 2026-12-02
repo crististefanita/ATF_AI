@@ -25,9 +25,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Arrows show a correction based on observed evidence. A failed recheck returns to
-investigation; a suggested repair becomes verified only through inspection and
-execution. Feedback closes only the demonstrated acceptance criteria.
+- Arrows show a correction based on observed evidence.
+- A failed recheck returns to investigation; a suggested repair becomes verified only through inspection and execution.
+- Feedback closes only the demonstrated acceptance criteria.
 
 </details>
 

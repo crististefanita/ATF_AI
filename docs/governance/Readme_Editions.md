@@ -43,9 +43,9 @@ flowchart LR
 <details>
 <summary>Legend: relationships and proof boundary</summary>
 
-Solid arrows show delivery order; the dashed arrow returns observed drift to
-its owner. Checks follow full-text review. Publishing follows the validated
-source state and does not establish semantic quality by itself.
+- Solid arrows show delivery order; the dashed arrow returns observed drift to its owner.
+- Checks follow full-text review.
+- Publishing follows the validated source state and does not establish semantic quality by itself.
 
 </details>
 

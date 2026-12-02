@@ -19,10 +19,10 @@ flowchart LR
 <details>
 <summary>Legend: execution, evidence and review</summary>
 
-Arrows describe one source checkpoint. A successful analyzer process establishes
-execution; findings still need review. A repaired case gets a separate rerun.
-Keep the earlier result and distinguish confirmed defects, justified patterns,
-false positives and recommendations outside the current scope.
+- Arrows describe one source checkpoint.
+- A successful analyzer process establishes execution; findings still need review.
+- A repaired case gets a separate rerun.
+- Keep the earlier result and distinguish confirmed defects, justified patterns, false positives and recommendations outside the current scope.
 
 </details>
 

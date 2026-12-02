@@ -31,6 +31,23 @@ public class LivingPrinciplesGovernanceTest {
     @Test
     public void retainedLivingPrinciplesHaveConcreteOwnersAndBoundedEvidence() throws Exception {
         assertValid(MarkdownDocumentationRules.validateRetainedLivingPrinciples(GovernanceFiles.root()));
+        Path root = GovernanceFiles.root();
+        String markdown = Files.readString(root.resolve("docs/Living_Architecture_UI_API_doc_v1_0.md"));
+        String html = Files.readString(root.resolve("docs/Living_Architecture_UI_API_doc_v1_0.html"));
+        assertValid(DocumentationPresentationRules.validateLivingHtmlLegends(markdown, html));
+        Matcher figure = Pattern.compile("(?is)<figure\\b[^>]*>.*?</figure>").matcher(html);
+        Assert.assertTrue(figure.find(), "The maintained companion must have an actual source diagram.");
+        String first = figure.group();
+        for (String broken : List.of(html.replace(first, ""), html.replace(first, "<!--" + first + "-->"),
+                html.replace("<details>", "<details open>"), html.replace("<ul>", "<p>").replace("</ul>", "</p>"),
+                html.replaceAll("(?is)<li>.*?</li>", "<li>Label</li>"))) {
+            Assert.assertNotEquals(broken, html);
+            List<String> findings = DocumentationPresentationRules.validateLivingHtmlLegends(markdown, broken);
+            assertFinding(findings, "DOC-LIVING-LEGENDS");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("LivingPrinciplesGovernanceTest"));
+        }
+        assertValid(DocumentationPresentationRules.validateLivingHtmlLegends(markdown, html));
     }
 
     @DataProvider(name = "livingPrincipleMutations")
