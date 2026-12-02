@@ -81,18 +81,18 @@ flowchart LR
 Folosește [punctul de intrare independent](Testing_Commands.md#standalone-execution)
 din rădăcina unui checkout cu sursa comisă. Catalogul local de încredere leagă
 profilul de comenzi fixe și ancore de sursă cu hash. Regăsirea planului afișează
-selecția; execuția gestionează izolarea și produce un pachet ignorat, identificat
+selecția, iar execuția gestionează izolarea și produce un pachet ignorat, identificat
 unic, cu README.md și run.json în rădăcină.
 
-- Profilurile unit și component selectează contracte focalizate existente; local și governance păstrează selecțiile Java și Node menținute.
+- Profilurile unit și component selectează contracte focalizate existente, iar local și governance păstrează selecțiile Java și Node menținute.
 - Coverage înregistrează contoarele execuției, quality păstrează observațiile analizoarelor, iar extent reține acceptanța nativă a raportării.
 - Execuția în browser este o selecție explicită pe fixture-uri locale controlate, cu browsere reale pregătite.
-- Profilul all acoperă axele locale menținute; suitele externe/live și implementarea în mediu rămân separate.
+- Profilul all acoperă axele locale menținute. Suitele externe/live și implementarea în mediu folosesc fluxurile explicite proprii.
 - Citește starea și dovezile native ale fiecărui control. Un control eșuat, incomplet, blocat sau omis nu oferă dovadă de reușită.
 
 [Contractul artefactelor](../../artifacts/README.md#governed-test-runs) deține
 înregistrarea și păstrarea rulărilor. Starea terminală a orchestrării descrie
-rularea; rezultatele native susțin afirmațiile limitate ale controalelor cu scop independent.
+rularea, iar rezultatele native susțin afirmațiile limitate ale controalelor cu scop independent.
 
 <a id="local-baseline"></a>
 ## Verificarea locală de bază
@@ -161,7 +161,7 @@ pentru verificările selectate ale integrării și raportului.
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](../Module_Test_Ownership.md) |
 | Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](../Development.md) |
 
-Invocă punctul de intrare independent din checkout-ul cu sursa comisă; rulează
+Invocă punctul de intrare independent din checkout-ul cu sursa comisă și rulează
 rețetele native manuale din rădăcina reactorului unei copii de validare. Păstrează
 compilările și cache-urile izolate, iar înregistrările colectate în
 `artifacts/runs/<unique-id>/`, conform [contractului artefactelor](../../artifacts/README.md).

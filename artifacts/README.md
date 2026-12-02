@@ -5,7 +5,7 @@
 ## Prezentare generală
 
 Acest director separă dovezile rulărilor independente de rapoartele Extent selectate.
-Lansatorul menținut scrie fiecare execuție în `runs/<unique-id>/`, ignorat de Git;
+Lansatorul menținut scrie fiecare execuție în `runs/<unique-id>/`, ignorat de Git, iar
 reports/current păstrează publicarea anterioară pentru citire. Reviziile istorice
 EN/RO și Atlasurile își păstrează responsabilitatea externă sub ATF_EVIDENCE_ROOT.
 
@@ -34,13 +34,13 @@ PASSED, ANALYZED, PREPARED, FAILED, INCOMPLETE sau BLOCKED. Citește scopul lor:
 pregătirea nu execută teste, iar analiza terminată cere revizuirea constatărilor.
 
 Directoarele dovezilor folosesc tipul pasului, cu un identificator când acel tip
-are mai mulți pași. Dovezile Maven păstrează `native/<module>/TEST-*.xml`; acoperirea
+are mai mulți pași. Dovezile Maven păstrează `native/<module>/TEST-*.xml`, iar acoperirea
 păstrează `coverage/<module>/report/index.html`, înregistrarea calității rămâne la
 quality/quality/audit/run.json, iar raportul Extent este
 extent/report/ATFCoreAggregateExtentReport.html. Aceste căi sunt relative la
 rădăcina unică a rulării.
 
-README.md trimite la artefactele înregistrate; run.json
+README.md trimite la artefactele înregistrate, iar run.json
 le păstrează identitățile și hash-urile. --plan afișează JSON doar la ieșirea standard.
 
 <a id="ownership"></a>
@@ -73,23 +73,22 @@ artifacts/
       governance/atlas-construction/ExtentReport.html
 ```
 
-Un checkout curat conține ghidurile menținute; rulările și cititoarele selectate
+Ghidurile menținute sunt urmărite de Git, iar rulările și cititoarele selectate
 sunt rezultate locale ignorate. Fiecare rulare are README.md și run.json în
 rădăcină. Directoarele pașilor păstrează tipul, starea, logurile originale și
 XML-ul nativ.
 
-Doar extent/ conține HTML Extent nativ; rezultatele acoperirii și
+HTML-ul Extent nativ aparține directorului extent/. Rezultatele acoperirii și
 analizoarelor își păstrează tipul și sensul. Înregistrarea reține artefactele
 capturate și hash-urile lor.
 
 Rulează [comanda independentă](../docs/testing/Testing_Commands.md#standalone-execution)
 dintr-un checkout cu sursa comisă. Catalogul leagă profilurile aprobate de ancore
-de sursă de încredere și hash-uri; nu acceptă comenzi generate de un LLM sau
-intrări shell arbitrare. Planul descrie selecția fără a oferi dovadă de execuție.
+de sursă de încredere, hash-uri și argumente fixe ale comenzilor. Planul descrie selecția aprobată.
 
 Inspectează fiecare control și rezultatele native înaintea acceptării unei afirmații.
-O orchestrare terminată poate avea un control eșuat sau incomplet; păstrează acel
-rezultat. Un raport absent, un test omis ori un producător eșuat nu oferă dovadă de reușită.
+Păstrează rezultatele originale ale controalelor eșuate sau incomplete cu înregistrarea
+terminală. Un raport absent, un test omis ori un producător eșuat nu oferă dovadă de reușită.
 
 <a id="verification"></a>
 ## Verificare
@@ -120,5 +119,5 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 </details>
 
 Controlul separat --verify validează țintele și hash-urile indexate ale rulării.
-Reușita lui confirmă integritatea pachetului; [contractul rapoartelor](reports/README.md)
+Reușita lui confirmă integritatea pachetului. [Contractul rapoartelor](reports/README.md)
 păstrează verdictele originale ale execuției și limitele dovezii.

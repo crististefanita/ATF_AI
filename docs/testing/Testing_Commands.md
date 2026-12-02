@@ -13,12 +13,12 @@ Acesta regăsește un profil aprobat în catalogul local, verifică ancorele de 
 de încredere și hash-urile, apoi gestionează execuția izolată și colectarea
 dovezilor.
 
-Pregătește Git, Node.js 24+, JDK și Maven; execuția în browser cere și
-mediile pregătite mai jos. Lansatorul acceptă nume de profil și --plan, cu
-argumente fixe, fără comenzi shell arbitrare sau generate de un LLM.
+Pregătește Git, Node.js 24+, JDK și Maven și folosește mediile
+pregătite mai jos pentru execuția în browser. Lansatorul acceptă nume de profil
+și --plan, folosind argumente fixe ale comenzilor din catalogul menținut.
 Modul separat `--verify <run-id>` verifică țintele și hash-urile înregistrate ale unei rulări existente.
 
-Folosește JAVA_HOME sau un JDK în PATH; quality cere și MAVEN_HOME. Opțiunea
+Folosește JAVA_HOME sau un JDK în PATH și setează MAVEN_HOME pentru quality. Opțiunea
 ATF_WORK_ROOT alege un director existent pentru clonele temporare, în afara
 checkout-ului (altfel se folosește directorul temporar al sistemului de operare).
 ATF_MAVEN_REPO selectează un cache Maven furnizat de apelant.
@@ -33,7 +33,7 @@ ATF_MAVEN_REPO selectează un cache Maven furnizat de apelant.
 | quality | Compilarea inițială și producătorii QualityAudit existenți | Observațiile analizoarelor și completitudinea auditului în scopul lor |
 | extent | Agregarea existentă a raportării | Publicarea Extent nativă și testele sale proprii |
 | browser | Fixture-uri locale menținute pentru browser, selectate explicit | Browsere reale pregătite, pe pagini locale controlate |
-| all | Axele unit, component, Java local, Node, coverage, quality și Extent | Axele locale menținute complete; browser și suitele externe/live rămân separate |
+| all | Axele unit, component, Java local, Node, coverage, quality și Extent | Axele locale menținute complete. Browser și suitele externe/live cer selecție explicită |
 
 <details>
 <summary>Inspectează un plan de încredere și execută un profil menținut</summary>
@@ -48,20 +48,19 @@ node tools/testing/run.mjs browser
 
 </details>
 
-Planul afișează JSON doar la ieșirea standard; nu creează dovezi de execuție și
-nu rulează teste. Fiecare execuție creează `artifacts/runs/<unique-id>/`, ignorat de Git,
+Planul afișează JSON doar la ieșirea standard. Fiecare execuție creează `artifacts/runs/<unique-id>/`, ignorat de Git,
 cu README.md și run.json în rădăcină. Rezumatul trimite la dovezile pașilor după
 tip și stare, logurile/XML native originale și hash-urile artefactelor înregistrate.
 
 Doar extent/ conține HTML Extent nativ. Rapoartele native de acoperire și analiză
-își păstrează tipurile proprii; reports/current păstrează cititoarele selectate anterior.
+își păstrează tipurile proprii, iar reports/current păstrează cititoarele selectate anterior.
 
 Citește rezultatele controalelor cu scop independent și erorile originale înaintea
 acceptării unei afirmații. Finalizarea orchestrării și trecerea unui control sunt
 observații distincte.
 
-Profilul all nu face implementare automată în mediu și nu
-pretinde acceptanță externă/live. Profilul browser este explicit și păstrează
+Profilul all selectează doar axele locale menținute proprii. Implementarea în mediu și
+acceptanța externă/live folosesc fluxurile explicite proprii. Profilul browser este explicit și păstrează
 rezultatele fiecărui furnizor.
 
 <a id="run-location-and-scope"></a>

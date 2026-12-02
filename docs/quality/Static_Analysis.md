@@ -117,8 +117,8 @@ la quality/quality/audit/run.json în acel pachet, alături de logurile original
 rapoarte și hash-urile artefactelor.
 
 Cititoarele analizoarelor își păstrează tipul
-nativ; extent/ este rezervat HTML-ului Extent nativ. Compilarea inițială pregătită
-nu oferă dovadă de test, iar un rezultat analizat cere în continuare revizuirea constatărilor.
+nativ, iar extent/ este rezervat HTML-ului Extent nativ. Compilarea inițială pregătită
+înregistrează disponibilitatea pentru compilare, iar un rezultat analizat cere revizuirea constatărilor.
 
 Stările QualityAudit native de mai jos descriu acel producător, separat de starea
 terminală a rulării independente și rezultatele controalelor celorlalte profiluri.

@@ -69,7 +69,7 @@ O compilare reușită nu demonstrează singură că măsurarea este completă.
 
 Profilul independent coverage măsoară selecția Java locală implicită completă
 prin producătorul coverage-audit existent. Invocă-l din rădăcina unui checkout
-cu sursa comisă; lansatorul gestionează compilarea izolată.
+cu sursa comisă, iar lansatorul gestionează compilarea izolată.
 
 <details>
 <summary>Planifică și rulează selecția menținută de acoperire</summary>
@@ -82,10 +82,11 @@ node tools/testing/run.mjs coverage
 </details>
 
 README.md și run.json ale rulării înregistrează verdictele native originale,
-intrările și hash-urile artefactelor. Rapoartele de acoperire rămân sub
-`coverage/<module>/report/index.html` în `artifacts/runs/<unique-id>/`; sunt măsurări
-JaCoCo, separate de HTML-ul Extent nativ din extent/. Finalizarea unui plan sau a
-orchestrării nu validează singură cohorta, numitorul ori completitudinea măsurării.
+intrările și hash-urile artefactelor. Rapoartele măsurărilor JaCoCo rămân sub
+`coverage/<module>/report/index.html` în `artifacts/runs/<unique-id>/`.
+
+HTML-ul Extent nativ își păstrează tipul extent/. Validează cohorta, numitorul și
+completitudinea măsurării din controlul cu scop propriu și rezultatele native.
 
 Rulați [rețetele colapsate de acoperire](../testing/Testing_Commands.md#coverage-audit)
 manual dintr-o copie izolată de validare când reproduceți producătorul nativ.
@@ -114,7 +115,8 @@ invalide sunt reparate și reverificate; rulările native califică separat inst
 Acoperirea rulează separat de comanda QualityAudit pentru analiză statică.
 Păstrați HTML, XML/CSV și exec în pachetul înregistrat al rulării sau arhiva externă
 originală, conform [contractului artefactelor](../../artifacts/README.md#governed-test-runs).
-Separați-le de rapoartele Extent selectate. [Feedback-ul](../feedback/README.md)
+
+Rapoartele Extent selectate își păstrează tipul publicării. [Feedback-ul](../feedback/README.md)
 păstrează acceptanța în așteptare; măsurările finalizate rămân dovezi externe.
 
 Pentru [colecțiile API](../../atf-api/README.md#collection-validation), comparați

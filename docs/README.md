@@ -23,7 +23,8 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 
 <a id="module-owners"></a>
 Pentru linii și ramuri executate de teste, folosiți [acoperirea Java](quality/Test_Coverage.md).
-Dovezile de acoperire rămân externe; strategia stabilește semnificația verificării.
+Dovezile de acoperire guvernate se înregistrează în `artifacts/runs/<unique-id>/`,
+iar dovezile istorice își păstrează arhiva originală. Strategia stabilește semnificația verificării.
 
 ## Responsabilii modulelor
 

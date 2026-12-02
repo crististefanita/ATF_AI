@@ -43,8 +43,8 @@ node tools/testing/run.mjs extent
 
 </details>
 
-Planul afișează doar JSON și nu execută teste. Raportarea acoperă selecția proprie;
-nu oferă acceptanță externă/live. Un rezultat nativ eșuat sau incomplet își
+Planul afișează doar JSON. Raportarea acoperă selecția proprie, iar acceptanța
+externă/live folosește fluxul configurat explicit. Un rezultat nativ eșuat sau incomplet își
 păstrează starea.
 
 [Contractul rulării](../README.md#governed-test-runs) separă
@@ -89,7 +89,7 @@ iar [contractul artefactelor](../README.md) delimitează publicarea din proiect.
 Pentru capturile brute anterioare, colectorul păstrează o rulare completă într-o destinație externă unică, cu
 manifest și hash-uri. Nu suprascrie o rulare existentă și nu deduce verdictul testelor.
 Execuțiile independente înregistrează deja dovezile selectate într-un pachet unic
-al rulării; păstrează acea înregistrare alături de fișierele native originale.
+al rulării și păstrează acea înregistrare alături de fișierele native originale.
 
 <details>
 <summary>Colectați dovezile originale în istoricul extern</summary>
@@ -153,7 +153,7 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 
 Verificatorul separat al rulării controlează țintele și hash-urile înregistrate.
 Verdictele native și datele originale ale analizoarelor/acoperirii își păstrează
-scopul; verificarea integrității nu execută teste și nu schimbă un rezultat eșuat.
+scopul. Verificarea integrității păstrează rezultatele originale ale testelor.
 
 <details>
 <summary>Rute anterioare ale raportării</summary>
