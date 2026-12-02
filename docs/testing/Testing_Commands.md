@@ -22,6 +22,10 @@ ATF_WORK_ROOT selects an existing scratch-clone parent outside the checkout
 (otherwise the operating-system temporary directory is used). ATF_MAVEN_REPO
 selects a caller-provided Maven cache.
 
+Each ordinary step has a 60-minute limit. The quality audit has 130 minutes for
+its four bounded producers and audit preparation. The plan and receipt record
+the limit of each step.
+
 | Profile | Maintained selection | Proof boundary |
 |---|---|---|
 | unit | Existing pure local Core classes | Selected unit contracts |

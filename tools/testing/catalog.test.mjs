@@ -21,6 +21,7 @@ test('named profiles resolve to owned commands and reproducible source hashes', 
   for (const plan of resolved) {
     for (const step of plan.steps) {
       assert.ok(['mvn', 'node', 'java'].includes(step.command));
+      assert.equal(step.timeoutMinutes, step.id === 'quality' ? 130 : 60, step.id);
       assert.ok(step.sources.length > 0);
       assert.equal(new Set(step.sources.map(source => source.path)).size, step.sources.length);
       for (const source of step.sources) {

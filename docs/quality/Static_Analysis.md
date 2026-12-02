@@ -174,7 +174,7 @@ use ASCII relative names; invocation.json binds the properties and class hashes.
 This improves transport without certifying every downstream tool's Unicode paths.
 
 Run the bootstrap and entry point from the same frozen checkout. Each producer
-has a bounded timeout. A per-checkout file lock serializes cooperating audit
+has a 30-minute timeout recorded in its invocation. A per-checkout file lock serializes cooperating audit
 runners; ordinary Maven commands must also run separately or in another checkout.
 The runner does not create an ASCII fallback after a Unicode launch failure.
 
