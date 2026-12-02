@@ -227,6 +227,15 @@ Fixture-urile și schema rămân în verificarea modulului,
 în afara JAR-ului de producție. [Acoperirea Java](../docs/quality/Test_Coverage.md)
 completează revizia acestor oracole.
 
+Lipsa tipului de conținut sau a antetelor de paginare oprește validarea înaintea
+parsării corpului. Proiecția poate întoarce null pentru un câmp absent. Folosiți
+proprietățile obligatorii din schemă pentru a distinge absența de un null permis explicit.
+
+Verificările API acoperă antete de rată absente sau goale, stare ori mesaj greșit
+și obiecte de eroare absente. Respingerea corpului produce o aserțiune la pasul
+relevant și închide pasul de raportare.
+[Verificările de respingere](src/test/java/com/api/contract/ApiResponseRejectionContractTest.java)
+
 <a id="verification-packages"></a>
 <details>
 <summary>Pachete de verificare și fixture-uri private</summary>

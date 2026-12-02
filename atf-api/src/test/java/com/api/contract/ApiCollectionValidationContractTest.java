@@ -3,6 +3,7 @@ package com.api.contract;
 import com.api.contract.ApiCollectionFixtures.CollectionCheck;
 import com.api.contract.ApiCollectionFixtures.CollectionPath;
 import com.api.contract.ApiCollectionFixtures.SizeCheck;
+import com.api.validation.ApiContractValidator;
 import com.api.validation.ResponseValidator;
 import com.reporting.StepLogger;
 import io.restassured.path.json.exception.JsonPathException;
@@ -14,7 +15,10 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.api.contract.ApiCollectionFixtures.ONE;
 import static com.api.contract.ApiCollectionFixtures.SCHEMA;
@@ -25,6 +29,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 /** Public validation contracts on in-memory REST Assured responses, with no server or request execution. */
 public class ApiCollectionValidationContractTest {
@@ -98,6 +104,40 @@ public class ApiCollectionValidationContractTest {
         observation.rejects(AssertionError.class, fragment, stage, layers,
                 () -> path.validate(response(body, contentType, page, limit), SCHEMA));
         observation.repair(path);
+    }
+
+    @Test(dataProvider = "schemaPaths")
+    public void nullContentTypeStopsBeforeReadingTheBody(CollectionPath path) {
+        Response missing = mock(Response.class);
+        observation.rejects(AssertionError.class, "Expected content type to contain: application/json",
+                "Validate: content-type~=application/json", path.failureLayers(), () -> path.validate(missing, SCHEMA));
+        verify(missing, never()).jsonPath();
+        verify(missing, never()).then();
+        observation.repair(path);
+    }
+
+    @Test
+    public void filterRejectsASecondConditionThatDoesNotMatch() {
+        Map<String, Object> filters = new LinkedHashMap<>();
+        filters.put("status", "active");
+        filters.put("id", 7);
+        observation.rejects(AssertionError.class, "found 8", "Validate: every id=7", 2,
+                () -> ApiContractValidator.filteredJsonCollection(response(TWO), 2, SCHEMA, filters));
+        observation.reset();
+        StepLogger.withConsoleMuted(() -> ApiContractValidator.filteredJsonCollection(response(ONE), 2, SCHEMA, filters));
+        observation.passed();
+    }
+
+    @Test
+    public void schemaDistinguishesAnAbsentFieldFromAnExplicitNull() {
+        String schema = "schemas/nullable-status-contract.json";
+        Map<String, Object> filters = Collections.singletonMap("status", null);
+        observation.rejects(AssertionError.class, "status", "Validate JSON schema", 2,
+                () -> ApiContractValidator.filteredJsonCollection(response("[{\"id\":7}]"), 2, schema, filters));
+        observation.reset();
+        StepLogger.withConsoleMuted(() -> ApiContractValidator.filteredJsonCollection(
+                response("[{\"id\":7,\"status\":null}]"), 2, schema, filters));
+        observation.passed();
     }
 
     @Test(dataProvider = "malformedBodies")
@@ -209,6 +249,9 @@ public class ApiCollectionValidationContractTest {
     @DataProvider
     public Object[][] wrongEvidence() {
         return new Object[][]{
+                {CollectionPath.PAGINATED, "[broken", null, "1", "2", "Expected content type", "Validate: content-type~=application/json", 2},
+                {CollectionPath.PAGINATED, "[broken", "application/json", null, "2", "Unexpected header value for: X-Pagination-Page", "Validate: header X-Pagination-Page=1", 2},
+                {CollectionPath.COMBINED, "[broken", "application/json", "1", null, "Unexpected header value for: X-Pagination-Limit", "Validate: header X-Pagination-Limit=2", 3},
                 {CollectionPath.PAGINATED, ONE, "text/plain", "1", "2", "Expected content type", "Validate: content-type~=application/json", 2},
                 {CollectionPath.PAGINATED, ONE, "application/json", "9", "2", "Unexpected header value for: X-Pagination-Page", "Validate: header X-Pagination-Page=1", 2},
                 {CollectionPath.PAGINATED, ONE, "application/json", "1", "7", "Unexpected header value for: X-Pagination-Limit", "Validate: header X-Pagination-Limit=2", 2},

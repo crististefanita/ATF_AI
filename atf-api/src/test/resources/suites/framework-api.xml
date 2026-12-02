@@ -4,6 +4,7 @@
     <test name="atf-api api">
         <classes>
             <class name="com.api.contract.ApiCollectionValidationContractTest"/>
+            <class name="com.api.contract.ApiResponseRejectionContractTest"/>
             <class name="com.api.contract.BaseTestAPIContractTest"/>
             <class name="com.api.contract.ApiCoreExecutionArchitectureContractTest"/>
         </classes>

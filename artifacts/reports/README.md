@@ -103,7 +103,7 @@ auditul JSON în structura lor originală; copierea în proiect păstrează octe
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
-node --test tools/collect-artifacts.test.mjs tools/publication/extent-publication.test.mjs tools/verify-ui-e2e-audit.test.mjs
+node --test tools/collect-artifacts.test.mjs tools/publication/extent-publication.test.mjs tools/verify-ui-e2e-audit.test.mjs tools/publication/linguist-governance.test.mjs
 ```
 
 </details>
@@ -130,3 +130,11 @@ folderul altui cititor nu poate atesta această execuție. Verificarea urmăreș
 resursele script/style, fără a interpreta textul literal din corpul scriptului.
 Rapoartele [JaCoCo](../../docs/quality/Test_Coverage.md), datele exec și sursele
 măsurării rămân în istoricul extern, alături de rezultatele native.
+
+Statisticile de limbaj GitHub exclud arborele release și HTML-ul generat în
+directoarele Extent de publicare, execuție și agregare. Codul și HTML-ul scris
+pentru proiect își păstrează atributele obișnuite.
+
+Testul Git verifică potrivirea
+căilor și detectează excluderile prea largi.
+[Regulile de căi](../../.gitattributes) · [Guvernanța Linguist](../../tools/publication/linguist-governance.test.mjs)

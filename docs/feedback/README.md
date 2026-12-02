@@ -21,6 +21,9 @@ Fiecare element deschis are un responsabil și criterii observabile de închider
 Regulile stabile aparțin ghidurilor responsabile. [Reviziile păstrate](../quality/Review_Evidence.md)
 conțin istoricul încheiat; aici rămân doar lucrările deschise și criteriile lor.
 
+Respingerea răspunsurilor și clasificarea rapoartelor sunt verificate în ghidurile responsabile.
+[Validarea API](../../atf-api/README.md#collection-validation) · [Raportarea Extent](../../artifacts/reports/README.md)
+
 <a id="recording-and-closing-feedback"></a>
 ## Înregistrarea și închiderea feedback-ului
 

@@ -21,8 +21,8 @@ import static org.mockito.Mockito.verify;
 
 /** Local response inputs and independent reporting observations; never sends a request. */
 final class ApiCollectionFixtures {
-    private static final String RECHECK = "Repair hint: inspect the public collection validator and its nested reporting boundary; "
-            + "see atf-api/README.md#collection-validation. Recheck ApiCollectionValidationContractTest in the API module.";
+    private static final String RECHECK = "Repair hint: inspect the public API validator and its nested reporting boundary. "
+            + "See atf-api/README.md#collection-validation and rerun the owning contract in the API module.";
     static final String SCHEMA = "schemas/collection-contract.json";
     static final String ONE = "[{\"id\":7,\"status\":\"active\"}]";
     static final String TWO = "[{\"id\":7,\"status\":\"active\"},{\"id\":8,\"status\":\"active\"}]";
@@ -44,8 +44,17 @@ final class ApiCollectionFixtures {
     }
 
     static Response response(String body, String contentType, String page, String limit) {
-        return new ResponseBuilder().setStatusCode(200).setContentType(contentType).setBody(body)
-                .setHeader("X-Pagination-Page", page).setHeader("X-Pagination-Limit", limit).build();
+        ResponseBuilder builder = new ResponseBuilder().setStatusCode(200).setBody(body);
+        if (contentType != null) {
+            builder.setContentType(contentType);
+        }
+        if (page != null) {
+            builder.setHeader("X-Pagination-Page", page);
+        }
+        if (limit != null) {
+            builder.setHeader("X-Pagination-Limit", limit);
+        }
+        return builder.build();
     }
 
     void passes(CollectionPath path) {
