@@ -12,7 +12,7 @@ Keep intermediate HTML, Markdown, manifests and audit/render outputs outside
 that reader directory. The delivery directory contains exactly one ordinary file,
 atlas.html; non-HTML sidecars and nested files are also rejected. A multi-page
 index is not the final understanding report.
-See the [complete report contract](../../atf-atlas/Report_Contract.md).
+See the [complete report contract](../Report_Contract.md).
 
 Bind the intake to its actual source and complete documents:
 
@@ -32,7 +32,7 @@ Bind the intake to its actual source and complete documents:
 ## Current intake profile
 
 For new authoring, use the governed `understand` entry point and the
-[current source-bound profiles](../../atf-atlas/Report_Contract.md#current-source-bound-authoring-profiles).
+[current source-bound profiles](../Report_Contract.md#current-source-bound-authoring-profiles).
 Earlier unversioned and small-graph captures remain historical under `publish`.
 
 | Input | Current declaration |
@@ -312,13 +312,13 @@ The reader explains business purpose, project architecture and behavior. Archite
 - Keep the observed verdict separate from the expected scenario outcome and expose partial review depth.
 - Exercise navigation from closed sections, native screenshots, readability and the identity of selected bytes.
 
-The [contract](../../atf-atlas/Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
+The [contract](../Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
 
-Semantic qualification uses distinct facet observations, owned source and independent oracles, with visible remaining limits. Atlas identity stays compact; review date belongs with confidence. See the [semantic contract](../../atf-atlas/Report_Contract.md#semantic-review-and-compact-identity).
+Semantic qualification uses distinct facet observations, owned source and independent oracles, with visible remaining limits. Atlas identity stays compact; review date belongs with confidence. See the [semantic contract](../Report_Contract.md#semantic-review-and-compact-identity).
 
 For observation refinement, retain the named oracle, actual proof level and visible non-claims. Distinguish a component verdict from an observed response status, and captured bytes from complete application acceptance.
 
-For BOUNDED_OBSERVATIONS_V2, copy retainedProofs from the prior audit and declare openQuestions for each PARTIAL decision. Every question has id, question and evidenceNeeded; it is boundary information, not a product-flow TODO. [Contract and rendering comparison](../../atf-atlas/Report_Contract.md#successive-application-boundaries).
+For BOUNDED_OBSERVATIONS_V2, copy retainedProofs from the prior audit and declare openQuestions for each PARTIAL decision. Every question has id, question and evidenceNeeded; it is boundary information, not a product-flow TODO. [Contract and rendering comparison](../Report_Contract.md#successive-application-boundaries).
 
 ## Map opening and scoped scores
 

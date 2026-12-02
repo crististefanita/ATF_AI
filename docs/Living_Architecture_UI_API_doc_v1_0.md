@@ -16,7 +16,7 @@ reporting, governance and application checks. Public packages follow responsibil
 | Reader question | Owner guide |
 |---|---|
 | Which library can I reuse? | [Modules and boundaries](Architecture.md) |
-| What does a test selection prove? | [Testing strategy](Testing.md) |
+| What does a test selection prove? | [Testing strategy](testing/Testing.md) |
 | Where are commands and browser preparation? | [Execution recipes](testing/Testing_Commands.md) |
 | How do flows and validations stay separate? | [Test design](testing/Test_Design_Best_Practices.md) |
 | Who preserves reports and results? | [Report publication](../artifacts/reports/README.md) |

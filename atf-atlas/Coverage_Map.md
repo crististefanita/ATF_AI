@@ -5,7 +5,7 @@
 Each row names a capability, its source/support, an existing oracle and the
 maintained selection that reaches it. This is a curated reading map, not a
 complete inventory or a claim of fresh execution. Consult
-[Testing](../docs/Testing.md) for commands and [feedback](../docs/feedback/README.md)
+[Testing](../docs/testing/Testing.md) for proof selection and [feedback](../docs/feedback/README.md)
 for observed results and unresolved acceptance.
 
 | Capability and observed outcome | Source or support | Existing oracle | Maintained selection and proof scope |

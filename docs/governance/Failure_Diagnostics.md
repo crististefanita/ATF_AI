@@ -62,7 +62,7 @@ independent of these explanatory fields.
 | Waits, console, interruption and paths | [Execution and paths](Code_And_Documentation_Policy.md#visibility-and-execution) | Use established owners and caller-supplied roots |
 | Suite wiring and inventory | [Existing-test quality](Code_And_Documentation_Policy.md#existing-test-quality) | Restore the affected existing regression and supported selection |
 | Markdown structure, route or diagram | [Documentation and rendering](#documentation-and-rendering) | Repair the real target, syntax or explanatory legend |
-| Examples, commands and defaults | [Testing](../Testing.md) | Align examples with actual public APIs and declarations |
+| Examples, commands and defaults | [Testing](../testing/Testing.md) | Align examples with actual public APIs and declarations |
 | Documentation editions | [Edition contract](Readme_Editions.md) | Preserve code, links, anchors, commands, topology and identical non-document source |
 | Inline code or numeric translation facts | [Protected documentation facts](Readme_Editions.md#existing-executable-checks) | Compare the reported code span or numeric row with its canonical source; retain semantic review |
 | Living architecture pair | [Essential source](../Living_Architecture_UI_API_doc_v1_0.md) | Synchronize HTML/Markdown, source digest and navigation |

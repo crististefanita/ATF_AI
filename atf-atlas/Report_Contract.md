@@ -624,7 +624,7 @@ links. `The final document is English; code and comments remain English.`
 
 ## Source, evidence and behavior
 
-The [intake](../artifacts/atlas/README.md) and exact source/quote/evidence checks
+The [intake](intake/README.md) and exact source/quote/evidence checks
 still apply. The complete report embeds the captured state and explicitly
 distinguishes source review from execution. Related governance is not complete
 coverage of each clause. Unsupported checks remain NOT_MAPPED. A failed retained
@@ -810,7 +810,7 @@ the exact zero-based entries in that oracle claim's sourceRefs. Each selected
 entry must match its subject's sourcePath, and the retained subjects together
 must cover every case-selected oracleRefIndices entry. Indices are not line
 numbers; the selected references already own their exact startLine, endLine and
-quote. See the [copyable subject shape](../artifacts/atlas/Project_Map_Template.md#declared-breadth-record).
+quote. See the [copyable subject shape](intake/Project_Map_Template.md#declared-breadth-record).
 
 ## Evidence-bound review axes
 

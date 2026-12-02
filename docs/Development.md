@@ -32,7 +32,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Check that the resolved work root is outside both source checkouts before
 creating directories. Choose a unique child of validation for each snapshot;
-enter that snapshot's reactor root before running [Testing](Testing.md) commands.
+enter that snapshot's reactor root before running [Testing](testing/Testing.md) commands.
 These variables are shell setup, not framework configuration. In feedback,
 `${ATF_WORK_ROOT}/...` denotes a path below this resolved external root; it is
 portable provenance notation, not a literal PowerShell path.
@@ -66,7 +66,7 @@ flowchart LR
    Preserve its provenance, including the base commit and any uncommitted diff
    used for validation.
 4. Run affected native checks, the local/governance suite and browser/reporting
-   acceptance as appropriate. [Testing](Testing.md) owns the commands.
+   acceptance as appropriate. The [command cookbook](testing/Testing_Commands.md) owns execution recipes.
 5. Preserve failed observations and inspect artifacts. Review the source and
    documentation diff, then commit the verified checkpoint on main.
 6. Reconcile and validate the Romanian documentation edition against the chosen main
@@ -86,7 +86,7 @@ Keep each output role separate:
   in external validation/evidence directories.
 - At the owner's explicit selection, publish a minimal selected proof set,
   one audited retained-UI Extent reader per engine and one Atlas HTML per project
-  into live's ignored artifacts/reports/current and artifacts/atlas/current trees.
+  into live's ignored artifacts/reports/current and ${ATF_EVIDENCE_ROOT}/atlas/current trees.
   Follow the [artifact publication contract](../artifacts/README.md); these copies
   remain local data, separate from Git synchronization and build execution.
 - Full runs, failed attempts, temporary render controls and prior Atlas captures

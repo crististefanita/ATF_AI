@@ -204,6 +204,6 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 </details>
 
 These local contracts do not establish remote API authorization or application writes.
-See [Testing](../docs/Testing.md) for selection and evidence boundaries.
+See [Testing](../docs/testing/Testing.md) for selection and evidence boundaries.
 
 Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/Module_Test_Ownership.md#java-package-migration). Build Core/API from the same qualified checkpoint; see [artifact coherence](../docs/Module_Test_Ownership.md#coherent-artifact-versions).

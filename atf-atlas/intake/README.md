@@ -6,9 +6,9 @@ Use this intake protocol to understand any caller-selected project from its actu
 
 - It is independent of Java, Maven, ATF modules or a particular test runner.
 - The reviewer supplies source access, revision and analysis scope; the [project-map template](Project_Map_Template.md) makes evidence and unknowns explicit.
-- The [complete report contract](../../atf-atlas/Report_Contract.md) defines the target-specific reader deliverable, and the [knowledge base](../../atf-atlas/Knowledge_Base.md) supplies cited authoring policy.
+- The [complete report contract](../Report_Contract.md) defines the target-specific reader deliverable, and the [knowledge base](../Knowledge_Base.md) supplies cited authoring policy.
 
-The [framework Atlas](../../atf-atlas/README.md) maps ATF's existing behavior and tests.
+The [framework Atlas](../README.md) maps ATF's existing behavior and tests.
 
 - This area owns the broader project-understanding protocol and the selected reader publication.
 - Full analysis inputs belong in external history.
@@ -24,7 +24,7 @@ The invoking reviewer owns the target/scope and evidence.
 
 Produce full intakes and immutable captures outside the live checkout.
 
-- Select one verified standalone HTML per project for atlas/current/project-id/atlas.html, using the [publication contract](../README.md).
+- Select one verified standalone HTML per project for atlas/current/project-id/atlas.html, using the [publication contract](../../artifacts/README.md).
 - Current means the selected published snapshot: preserve its captured revision instead of claiming that a move or a documentation-only commit refreshed its source analysis.
 - Keep original intakes, source indexes, evidence dependencies and failed renders in external history.
 - The current directory has no additional analysis JSON, sidecars or historical captures inside a project's reader directory.
@@ -50,15 +50,15 @@ flowchart LR
 
 Use this request with a reviewer or assistant that can read the selected project:
 
-> Apply `artifacts/atlas/README.md` to `<project-root>` at `<revision>`.
-> Inspect `<requested-scope>` using `artifacts/atlas/Project_Map_Template.md`.
+> Apply `atf-atlas/intake/README.md` to `<project-root>` at `<revision>`.
+> Inspect `<requested-scope>` using `atf-atlas/intake/Project_Map_Template.md`.
 > Select an external artifact root. Save `project-map.md`, `source-index.json`
 > and `open-questions.md` under
 > `<artifact-root>/atlas/runs/<project-id>/<analysis-id>/`.
 > Publish exactly one complete understanding HTML for this selected project as
 > `<artifact-root>/atlas/runs/<project-id>/<analysis-id>/delivery/atlas.html`.
 > After verification, promote its unchanged HTML to the live selected publication
-> at `artifacts/atlas/current/<project-id>/atlas.html` and update publication.json.
+> at `${ATF_EVIDENCE_ROOT}/atlas/current/<project-id>/atlas.html` and update publication.json.
 > Identify source facts, executed evidence, inferred conclusions and unknowns.
 > Preserve target files and do not run or change anything beyond the requested task.
 
@@ -85,7 +85,7 @@ The generated source index records each inspected path, role and evidence scope.
 - Open questions identify the missing fact and its owner; they are not automatic requests to add product/E2E tests.
 - Analysis time and execution time are separate.
 
-Fresh `understand` follows the [current profiles](../../atf-atlas/Report_Contract.md#current-source-bound-authoring-profiles). Render a diagram only for at least three meaningful nodes and two real relationships; use reasoned `TEXT_ONLY` for a compact owner. Concrete case comparisons, actual Git capture and local/consumed origins retain their proof limits.
+Fresh `understand` follows the [current profiles](../Report_Contract.md#current-source-bound-authoring-profiles). Render a diagram only for at least three meaningful nodes and two real relationships; use reasoned `TEXT_ONLY` for a compact owner. Concrete case comparisons, actual Git capture and local/consumed origins retain their proof limits.
 
 ## Declared review units and seven facets
 
@@ -105,7 +105,7 @@ For every unit, record source-relative scopePaths, owned claimIds, explicit shar
 - Each facet declares REVIEWED, PARTIAL, UNKNOWN or NOT_APPLICABLE, claimIds and an explanation.
 - Reviewed/partial facets need source evidence; reviewed behavior needs a traced existing flow.
 - Dependency nodes link unitId, flows link unitIds, and unit flowIds link back.
-- The [template](Project_Map_Template.md) and [contract](../../atf-atlas/Report_Contract.md#declared-understanding-breadth) describe the exact fields.
+- The [template](Project_Map_Template.md) and [contract](../Report_Contract.md#declared-understanding-breadth) describe the exact fields.
 - A captured file count does not establish review depth.
 
 An EXECUTED claim used by a behavior or oracle supplies executionSubjects for every referenced run: exact XML testClass/testName or flat TAP testName, evidenceId and a sourcePath already quoted by that claim.
@@ -140,7 +140,7 @@ A finite case can include a supported cycle.
 
 - ALL_DECLARED_EDGES covers only the declared edge set, not every implementation branch or loop schedule.
 - Source meaning remains a review obligation.
-- See the [case template](Project_Map_Template.md#behavior-case-witnesses) and [contract](../../atf-atlas/Report_Contract.md#behavior-cases-and-negative-observations).
+- See the [case template](Project_Map_Template.md#behavior-case-witnesses) and [contract](../Report_Contract.md#behavior-cases-and-negative-observations).
 
 ## Reader delivery and knowledge
 
@@ -221,7 +221,7 @@ The checker validates declared consistency, not truth inferred from keywords or 
 ### Reader projection and construction dossier
 
 Author analysis.reader from the actual project purpose, owners and cases. Use
-the [current contract](../../atf-atlas/Report_Contract.md#source-bound-business-projection),
+the [current contract](../Report_Contract.md#source-bound-business-projection),
 not another project's content. Retain semantic review and technical-only scope
 classifications in the original analysis.
 
@@ -239,4 +239,4 @@ The reader explains business purpose, project architecture and behavior. Archite
 - Keep the observed verdict separate from the expected scenario outcome and expose partial review depth.
 - Exercise navigation from closed sections, native screenshots, readability and the identity of selected bytes.
 
-The [contract](../../atf-atlas/Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.
+The [contract](../Report_Contract.md) defines the schema and limits; the [calibration component](../../tools/atlas/calibration/atlas-calibration.mjs) explains failures and repair routes. Axis ratings remain reasoned review judgments, not test pass rates.

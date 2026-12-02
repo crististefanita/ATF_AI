@@ -60,7 +60,7 @@ public final class MarkdownDocumentationRules {
     private static final Pattern FEEDBACK_ID = Pattern.compile("[A-Z]+-\\d{3}");
     public static final String EDITION = "docs/governance/readme-edition.properties";
     private static final List<String> ARTIFACT_GUIDES = List.of(
-            "artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md", "artifacts/reviews/README.md");
+            "artifacts/README.md", "artifacts/reports/README.md", "atf-atlas/intake/README.md", "docs/quality/Review_Evidence.md");
 
     private MarkdownDocumentationRules() { }
 
@@ -87,20 +87,20 @@ public final class MarkdownDocumentationRules {
 
     public static List<String> validate(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
-        if (!Files.isRegularFile(root.resolve("docs/Testing.md"))
-                || Files.exists(root.resolve("docs/testing/Testing.md"))) {
-            violations.add("docs/Testing.md:1 DOC-STRATEGY-LOCATION keep the canonical strategy at docs/Testing.md; docs/testing owns recipes and test-design detail, not a second or relocated strategy");
+        if (!Files.isRegularFile(root.resolve(GovernanceFiles.TESTING_STRATEGY))
+                || Files.exists(root.resolve("docs/Testing.md"))) {
+            violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-LOCATION keep one strategy at docs/testing/Testing.md; remove the legacy docs/Testing.md copy after reconciling its links");
         }
         String edition = readmeEdition(root, violations);
         DocumentationExecutionRules.Inventory execution = DocumentationExecutionRules.inventory(root);
         Set<Path> diagramDocuments = new HashSet<>();
         List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/Architecture.md",
-                "docs/Testing.md", "docs/testing/Testing_Commands.md", "docs/Development.md", "docs/feedback/README.md",
+                "docs/testing/Testing.md", "docs/testing/Testing_Commands.md", "docs/Development.md", "docs/feedback/README.md",
                 "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/Failure_Diagnostics.md",
                 "atf-atlas/README.md", "atf-atlas/Coverage_Map.md", LIVING + ".md", LIVING + ".html"));
         for (String module : GovernanceFiles.MODULES) required.add(module + "/README.md");
         required.addAll(ARTIFACT_GUIDES);
-        required.addAll(List.of("artifacts/atlas/Project_Map_Template.md", "tools/collect-artifacts.mjs", "tools/collect-artifacts.test.mjs",
+        required.addAll(List.of("atf-atlas/intake/Project_Map_Template.md", "tools/collect-artifacts.mjs", "tools/collect-artifacts.test.mjs", "tools/publication/extent-publication.mjs", "tools/publication/extent-publication.test.mjs",
                 "tools/verify-atlas.mjs", "tools/verify-atlas.test.mjs",
                 "atf-atlas/Report_Contract.md", "atf-atlas/Knowledge_Base.md", "atf-atlas/assets/atlas.css",
                 "atf-atlas/knowledge/atlas-contracts.json", "tools/atlas/analysis/atlas-semantics.mjs", "tools/atlas/analysis/atlas-semantics.test.mjs", "tools/atlas/reader/atlas-reader.mjs", "tools/atlas/reader/atlas-reader.test.mjs", "tools/atlas/reader/atlas-reader-graphs.mjs", "tools/atlas/reader/atlas-reader-graphs.test.mjs", "tools/atlas/calibration/atlas-calibration.mjs", "tools/atlas/calibration/atlas-calibration.test.mjs", "tools/atlas/publication/atlas-report.mjs", "tools/atlas/publication/atlas-report.test.mjs",
@@ -619,7 +619,7 @@ public final class MarkdownDocumentationRules {
     }
 
     private static void validateAtlasBoundary(Path root, List<String> violations) throws Exception {
-        for (String area : List.of("atf-atlas", "artifacts/atlas")) {
+        for (String area : List.of("atf-atlas")) {
             Path atlas = root.resolve(area);
             if (Files.exists(atlas.resolve("pom.xml")) || !GovernanceFiles.files(atlas, ".java").isEmpty()
                     || !GovernanceFiles.files(atlas, ".class").isEmpty() || !GovernanceFiles.files(atlas, ".jar").isEmpty()) {

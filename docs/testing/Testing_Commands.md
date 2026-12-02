@@ -1,6 +1,6 @@
 # Framework testing command cookbook
 
-Choose the proof boundary in [Testing](../Testing.md) before selecting a recipe.
+Choose the proof boundary in [Testing](Testing.md) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 

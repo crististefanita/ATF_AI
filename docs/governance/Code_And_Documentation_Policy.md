@@ -353,15 +353,15 @@ not by itself establish coverage or area quality.
 ## Adopting reviewed rules
 
 Retain rules justified by ATF_AI contracts and independent controls. Historical
-provenance and comparisons belong to [review artifacts](../../artifacts/reviews/README.md).
+provenance and comparisons belong to [review artifacts](../quality/Review_Evidence.md).
 An imported rule does not automatically become this project's contract.
 
 ## Reader-oriented guides
 
 Requirement DOC-READ-001: keep the reader's decision visible before implementation
-or execution detail. The canonical strategy stays at docs/Testing.md; it MUST
-NOT move to docs/testing/Testing.md or gain a duplicate there. That directory
-owns recipes and test-design detail. Testing.md owns strategy and evidence; the linked
+or execution detail. The canonical strategy lives at docs/testing/Testing.md; it MUST remain
+the only strategy owner, without a duplicate at docs/Testing.md. The testing directory
+groups strategy, recipes and test design. Testing.md owns proof selection and evidence limits; the linked
 [command cookbook](../testing/Testing_Commands.md) owns reproducible recipes.
 
 Requirement DOC-STRATEGY-001: Testing.md uses compact `flowchart LR` diagrams
@@ -382,6 +382,10 @@ command cookbook. The strategy explains why a selection supplies a particular
 proof and links to those operations. The readability component cases reject
 vertical flows, missing or duplicate lanes and incomplete comparison rows,
 then exercise the actual repair with owned diagnostics.
+
+Requirement DOC-STRATEGY-003: executable Maven recipes belong in Testing_Commands.md,
+including recipes inside closed details. Strategy scope checks ignore literal
+examples and comments; negative cases reject the recipe and verify its removal.
 
 | Reader task | Preferred structure | What must remain explicit |
 |---|---|---|
@@ -539,7 +543,7 @@ arrow meaning; a size budget cannot justify invented relationships.
   certify every sentence or every renderer, font and screen.
 
 See the [Core map](../../atf-core/README.md#module-boundary) and
-[verification strategy](../Testing.md).
+[verification strategy](../testing/Testing.md).
 
 Requirement DOC-RENDER-IDENTITY-002: current acceptance requires schema 2 for inputs
 and capture. Bind each view to Markdown/HTML SHA-256, the source actually loaded

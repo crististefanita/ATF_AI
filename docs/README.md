@@ -12,12 +12,12 @@ owner guides keep the detailed contract, and feedback keeps reproducible gaps.
 | Where are runnable recipes without obscuring strategy? | [Collapsed command cookbook](testing/Testing_Commands.md) |
 | How do fixtures, actions and validations make tests readable? | [Test design](testing/Test_Design_Best_Practices.md) |
 | How do I run and interpret the free code-quality audit? | [Static analysis](quality/Static_Analysis.md) |
-| Which existing checks establish the behavior I changed? | [Testing](Testing.md) and [Atlas coverage map](../atf-atlas/Coverage_Map.md) |
+| Which existing checks establish the behavior I changed? | [Testing](testing/Testing.md) and [Atlas coverage map](../atf-atlas/Coverage_Map.md) |
 | Where should edits, validation copies, caches and evidence live? | [Development](Development.md) |
 | How should code, tests, READMEs and diagrams be reviewed? | [Governance policies](governance/README.md) |
 | How do UI/API lifecycle, steps and reporting contracts work? | Living architecture in [Markdown](Living_Architecture_UI_API_doc_v1_0.md) and [HTML](Living_Architecture_UI_API_doc_v1_0.html) |
 | Which acceptance criteria remain open? | [Feedback and TODOs](feedback/README.md) |
-| How are reports preserved and another project mapped? | [Artifacts](../artifacts/README.md) and [reusable Atlas intake](../artifacts/atlas/README.md) |
+| How are reports preserved and another project mapped? | [Artifacts](../artifacts/README.md) and [reusable Atlas intake](../atf-atlas/intake/README.md) |
 
 ## Module owners
 
@@ -40,7 +40,7 @@ original execution scope.
 The [code and documentation policy](governance/Code_And_Documentation_Policy.md) owns review rules.
 
 - Module READMEs describe use and verification; package guides explain local responsibilities.
-- Testing.md stays here as the strategy owner; testing/ contains recipes and test-design detail.
+- testing/ groups the testing strategy, command cookbook and test-design guide under distinct owners.
 - Living Markdown owns retained cross-layer contracts; its HTML companion projects the same content.
 - The separate [Atlas](../atf-atlas/README.md) connects capabilities to existing source/tests and their proof limits.
 - Link to these owners rather than copying their contracts into another guide.

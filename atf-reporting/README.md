@@ -116,7 +116,7 @@ mvn -B -ntp -Paggregate test
 </details>
 
 Native checks protect module integration; cross-module regressions protect
-lifecycle and presentation behavior. [Testing](../docs/Testing.md) also defines
+lifecycle and presentation behavior. [Testing](../docs/testing/Testing.md) also defines
 aggregate and real-browser artifact acceptance. Inspect the emitted
 reports and attachments as well as the test result.
 

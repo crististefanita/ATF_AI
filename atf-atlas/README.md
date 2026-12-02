@@ -8,7 +8,7 @@ then inspect the linked source, oracle and maintained suite before making a
 coverage claim.
 
 For another project or language, use the separate
-[reusable project intake](../artifacts/atlas/README.md) and its evidence template.
+[reusable project intake](intake/README.md) and its evidence template.
 This map remains specific to the ATF framework; generated analysis belongs in
 the selected artifact root.
 
@@ -111,7 +111,7 @@ flowchart LR
 Optional 1–100 assessments declare the reviewer, scope, rationale, limitations, source claims and retained evidence.
 
 - Project quality and Atlas quality have separate groups and weighted axes.
-- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../artifacts/reviews/README.md#retained-snapshots).
+- The rubric and machine fields belong to the [report contract](Report_Contract.md); current observations and closure evidence belong to [depth feedback](../docs/quality/Review_Evidence.md#retained-snapshots).
 - Neither an automated gate nor a source inventory establishes full semantic understanding or an automatic quality score.
 
 ## Behavior cases and negative scope
@@ -140,7 +140,7 @@ flowchart LR
 - The [case contract](Report_Contract.md#behavior-cases-and-negative-observations) owns the fields.
 - Focused graph invariants, metamorphic mutations and publisher component fixtures improve declared coherence.
 - Human review still checks source meaning.
-- Findings belong to [behavior feedback](../artifacts/reviews/README.md#retained-snapshots).
+- Findings belong to [behavior feedback](../docs/quality/Review_Evidence.md#retained-snapshots).
 
 </details>
 
@@ -165,7 +165,7 @@ node --test tools/verify-atlas.test.mjs tools/atlas/publication/atlas-report.tes
 
 This selection checks the documentation and declared architecture; it does not
 execute the application's business journeys. The maintained behavioral commands
-and browser preparation belong to [Testing](../docs/Testing.md).
+and browser preparation belong to [Testing](../docs/testing/Testing.md).
 
 - [Coverage and proof boundaries](Coverage_Map.md)
 - [Complete report and constructive failure contract](Report_Contract.md)

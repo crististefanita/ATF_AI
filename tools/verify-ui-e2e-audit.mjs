@@ -39,7 +39,7 @@ function requireAudit(condition, rule, location, meaning) {
   if (!condition) throw new Error('UI-E2E-AUDIT ' + rule + '\nObserved: ' + location
     + '\nFailure meaning: ' + meaning
     + '\nRepair hint: Preserve original native results; repair the owned source, capture or reporting path, then recapture and reconcile the same retained subjects.'
-    + '\nOwner: docs/Testing.md#existing-product-e2e-audit'
+    + '\nOwner: docs/testing/Testing.md#existing-product-e2e-audit'
     + '\nRecheck: node tools/verify-ui-e2e-audit.mjs --source <source.json> --xml <TEST-TestSuite.xml> --html <extent.html> --capture <native-dom.json>');
 }
 function decode(value, xml = false) {

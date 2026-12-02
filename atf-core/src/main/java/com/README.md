@@ -19,5 +19,5 @@ Core public signatures remain independent of browser and reporting vendor SDKs.
 ## Verification
 
 Run native Core checks and the affected cross-module regressions from an
-isolated reactor copy. [Testing](../../../../../docs/Testing.md) owns the
+isolated reactor copy. [Testing](../../../../../docs/testing/Testing.md) owns the
 maintained commands and evidence rules.

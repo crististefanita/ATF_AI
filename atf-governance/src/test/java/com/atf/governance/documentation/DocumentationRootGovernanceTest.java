@@ -155,8 +155,8 @@ public class DocumentationRootGovernanceTest {
     @Test
     public void artifactOwnersAndIntakeTemplateAreRequiredAndAtlasStaysDocumentationOnly() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            for (String path : List.of("artifacts/README.md", "artifacts/reports/README.md", "artifacts/atlas/README.md",
-                    "artifacts/atlas/Project_Map_Template.md", "tools/collect-artifacts.mjs", "tools/collect-artifacts.test.mjs",
+            for (String path : List.of("artifacts/README.md", "artifacts/reports/README.md", "atf-atlas/intake/README.md",
+                    "atf-atlas/intake/Project_Map_Template.md", "tools/collect-artifacts.mjs", "tools/collect-artifacts.test.mjs", "tools/publication/extent-publication.mjs", "tools/publication/extent-publication.test.mjs",
                     "tools/verify-atlas.mjs", "tools/verify-atlas.test.mjs",
                     "atf-atlas/Report_Contract.md", "atf-atlas/Knowledge_Base.md", "atf-atlas/assets/atlas.css",
                     "atf-atlas/knowledge/atlas-contracts.json", "tools/atlas/analysis/atlas-semantics.mjs", "tools/atlas/analysis/atlas-semantics.test.mjs", "tools/atlas/reader/atlas-reader.mjs", "tools/atlas/reader/atlas-reader.test.mjs", "tools/atlas/reader/atlas-reader-graphs.mjs", "tools/atlas/reader/atlas-reader-graphs.test.mjs", "tools/atlas/calibration/atlas-calibration.mjs", "tools/atlas/calibration/atlas-calibration.test.mjs", "tools/atlas/publication/atlas-report.mjs", "tools/atlas/publication/atlas-report.test.mjs",
@@ -170,8 +170,8 @@ public class DocumentationRootGovernanceTest {
                 assertFinding(MarkdownDocumentationRules.validate(fixture.root), path + ":1 DOC-MISSING");
                 fixture.write(path, original);
             }
-            fixture.write("artifacts/atlas/Analyzer.java", "class Analyzer {}\n");
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "artifacts/atlas:1 DOC-ATLAS-BOUNDARY");
+            fixture.write("atf-atlas/intake/Analyzer.java", "class Analyzer {}\n");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "atf-atlas:1 DOC-ATLAS-BOUNDARY");
         }
     }
 

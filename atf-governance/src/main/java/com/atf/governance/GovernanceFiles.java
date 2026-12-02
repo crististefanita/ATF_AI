@@ -25,6 +25,7 @@ import java.util.stream.Stream;
 
 /** Filesystem and secure POM primitives shared by the governance validators. */
 public final class GovernanceFiles {
+    public static final String TESTING_STRATEGY = "docs/testing/Testing.md";
     public static final List<String> MODULES = List.of(
             "atf-core", "atf-api", "atf-playwright", "atf-selenium", "atf-reporting", "atf-governance", "atf-tests");
     private static final Set<String> EXCLUDED = Set.of(
@@ -253,11 +254,11 @@ public final class GovernanceFiles {
         help(result, "DOC-GUIDE-SCOPE DOC-FEEDBACK-SCOPE",
                 "A maintained project guide contains a foreign-framework ranking, or pending feedback retains a completed review.",
                 "Keep this project's current roles and contracts in guides. Keep reproducible gaps and closure criteria in feedback. Preserve completed reviews and comparisons as captured artifacts with their original source identity; update incoming owner links, then recheck the actual repair in both editions.",
-                "artifacts/reviews/README.md#ownership", "FeedbackGovernanceTest");
+                "docs/quality/Review_Evidence.md#ownership", "FeedbackGovernanceTest");
         help(result, "DOC-REVIEW-ARCHIVE",
                 "The captured review archive differs from its manifest or loses a declared original payload.",
                 "Restore the original ZIP and declared per-entry digests; preserve source revision, language and source path. Do not edit or translate captured review bytes to satisfy a current guide. Recheck container and payload identities independently; preserved narratives do not certify their historical test assertions.",
-                "artifacts/reviews/README.md#verification", "FeedbackGovernanceTest");
+                "docs/quality/Review_Evidence.md#verification", "FeedbackGovernanceTest");
         String structure = "docs/Architecture.md";
         help(result, "DIRECTORY-FILE-LIMIT",
                 "An authored documentation or verification directory exceeds eight direct files, including helpers and READMEs.",
@@ -295,9 +296,13 @@ public final class GovernanceFiles {
                 "A diagram legend uses dense prose, a token list or literal examples instead of a scannable explanation.",
                 "Keep the adjacent legend closed. Write at least two unordered bullets of 3–45 visible words each: explain arrows and the actual owner or proof limit. Preserve meaning, links and both editions; wrapped continuation lines are allowed. Review the rendered explanation against its diagram and source; item counts cannot certify meaning.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-STRATEGY-SCOPE",
+                "The strategy mixes proof selection with an executable Maven recipe.",
+                "Move executable Maven recipes to Testing_Commands.md and link their purpose from the strategy. Keep boundary selection, observable oracles and proof limits visible; a literal example or comment is not an executable recipe. Recheck the rejected recipe and repaired source.",
+                policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
         help(result, "DOC-STRATEGY-LOCATION",
-                "The strategy was relocated or duplicated under the execution cookbook directory.",
-                "Restore docs/Testing.md and remove docs/testing/Testing.md after reconciling its content and links. Keep commands and test-design guidance under docs/testing. Recheck both the missing-owner and duplicate-owner controls without changing the canonical route.",
+                "The canonical testing strategy is missing, remains only at the legacy route or has a duplicate root copy.",
+                "Restore the strategy at docs/testing/Testing.md and remove the legacy docs/Testing.md copy after reconciling content and links. Keep execution recipes in Testing_Commands.md and test design in Test_Design_Best_Practices.md. Recheck missing, legacy-only and duplicate owners.",
                 policy + "#reader-oriented-guides", "DocumentationStructureGovernanceTest");
         help(result, "DOC-LIVING-LEGENDS",
                 "The static Living companion loses a source diagram or its schematic collapsed legend.",
@@ -354,7 +359,7 @@ public final class GovernanceFiles {
         help(result, "SUITE-MISSING SUITE-EMPTY SUITE-UNDECLARED SUITE-XML SUITE-FILTER SUITE-DUPLICATE SUITE-OWNER SUITE-CLASS",
                 "A maintained selection is absent, malformed, filtered or points to an invalid class.",
                 "Inspect the reported suite XML and existing class; restore explicit supported wiring and retain separate opt-in application selections.",
-                "docs/Testing.md", architecture);
+                "docs/testing/Testing.md", architecture);
         help(result, "SUITE-INVOCATIONS",
                 "A selected source test can be suppressed or its execution count is not explicit.",
                 "Repair the owned test annotation: omit enabled or use true, and omit invocationCount or use a positive integer literal. Preserve the method, assertions and maintained selection; parse-only governance does not resolve constants.",
@@ -474,7 +479,7 @@ public final class GovernanceFiles {
         help(result, "DOC-README-EXAMPLE DOC-JAVA-COMPILE",
                 "A required consumer example is absent or does not compile against the current public API.",
                 "Inspect the compiler evidence and repair the example at its README owner; retain a useful consumer assertion and the maintained compile fence.",
-                "docs/Testing.md", documentation);
+                "docs/testing/Testing.md", documentation);
         help(result, "DOC-PAIR",
                 "The maintained living architecture HTML and Markdown no longer describe the same source contract.",
                 "Reconcile both formats, source digest, real headings and local navigation; retain the essential document in both formats without adding executable scripts.",

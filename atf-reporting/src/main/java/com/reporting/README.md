@@ -24,4 +24,4 @@ observed browser state. Ordinary execution requires no historical reports.
 The maintained reporting suite exercises local lifecycle and presentation
 contracts. Extent aggregate publication and real-browser attachments
 have explicit acceptance selections in
-[Testing](../../../../../../docs/Testing.md).
+[Testing](../../../../../../docs/testing/Testing.md).

@@ -55,4 +55,4 @@ belongs to atf-reporting.
 and [browser parity](../../../../../../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java)
 protect composition and behavior. Run the focused checks and complete browser
 acceptance appropriate to the change, following
-[Testing](../../../../../../../docs/Testing.md).
+[Testing](../../../../../../../docs/testing/Testing.md).

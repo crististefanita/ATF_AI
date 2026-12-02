@@ -34,4 +34,4 @@ mvn -B -ntp -Paggregate test
 
 Check the generated counts, statuses, timing and attachments. Full commands,
 artifact locations and evidence rules belong to
-[Testing](../../../../../../../docs/Testing.md).
+[Testing](../../../../../../../docs/testing/Testing.md).

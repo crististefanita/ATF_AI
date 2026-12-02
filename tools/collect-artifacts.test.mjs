@@ -310,13 +310,16 @@ test('linked publication directories cannot expose or modify outside evidence', 
 });
 
 test('the layout CLI is read-only and rejects mixed collection arguments', t => {
-  const f = publicationFixture(t), before = publicationState(f.artifactRoot);
-  const script = fileURLToPath(new URL('./collect-artifacts.mjs', import.meta.url));
-  const accepted = spawnSync(process.execPath, [script, '--check-layout', f.artifactRoot], {encoding:'utf8', windowsHide:true, timeout:30000});
-  assert.equal(accepted.status, 0, accepted.stderr); assert.equal(JSON.parse(accepted.stdout).status, 'COMPLETE');
-  const rejected = spawnSync(process.execPath, [script, '--check-layout', f.artifactRoot, '--source', f.source], {encoding:'utf8', windowsHide:true, timeout:30000});
+  const f = fixture(t), artifactRoot = path.join(f.root, 'extent-publication');
+  fs.mkdirSync(path.join(artifactRoot,'reports'),{recursive:true});
+  fs.writeFileSync(path.join(artifactRoot,'README.md'),'Project publication');
+  fs.writeFileSync(path.join(artifactRoot,'reports/README.md'),'Extent readers');
+  const before = publicationState(artifactRoot), script = fileURLToPath(new URL('./collect-artifacts.mjs', import.meta.url));
+  const accepted = spawnSync(process.execPath, [script, '--check-layout', artifactRoot], {encoding:'utf8', windowsHide:true, timeout:30000});
+  assert.equal(accepted.status, 0, accepted.stderr); assert.equal(JSON.parse(accepted.stdout).status, 'SOURCE_ONLY');
+  const rejected = spawnSync(process.execPath, [script, '--check-layout', artifactRoot, '--source', f.source], {encoding:'utf8', windowsHide:true, timeout:30000});
   assert.notEqual(rejected.status, 0); assert.match(rejected.stderr, /without collection options/);
-  assert.deepEqual(publicationState(f.artifactRoot), before);
+  assert.deepEqual(publicationState(artifactRoot), before);
 });
 
 function retainedE2ePublication(f, engine, {runId = 'retained-' + engine, sourceRevision = 'c'.repeat(40), skipped = false} = {}) {

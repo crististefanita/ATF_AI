@@ -132,7 +132,7 @@ Library-local checks run in their upstream owner modules, not through this suite
 
 Application journeys remain explicit class selections. They need configured
 URLs/accounts and can create data; local results do not establish application acceptance.
-The [retained UI audit](../docs/Testing.md#retained-product-ui-audit) keeps its
+The [retained UI audit](../docs/testing/Testing.md#retained-product-ui-audit) keeps its
 existing subjects and original evidence identities.
 
 ## Evidence and maintenance
@@ -143,5 +143,5 @@ oracle succeeds. The [living principles](../docs/Living_Architecture_UI_API_doc_
 retain the explicit application-data cleanup boundary.
 
 Preserve each run's exact source, selection, native outcomes and artifacts outside
-the source checkout. [Testing](../docs/Testing.md) owns strategy;
+the source checkout. [Testing](../docs/testing/Testing.md) owns strategy;
 [feedback](../docs/feedback/README.md) records accepted work and bounded closure.

@@ -2,7 +2,7 @@
 
 The following contract is for edition maintainers. Project readers can start
 with the [ATF_AI overview](../../README.md); reviews and evidence belong to
-[artifacts](../../artifacts/reviews/README.md).
+[artifacts](../quality/Review_Evidence.md).
 
 <details>
 <summary>Technical contract for edition maintenance</summary>

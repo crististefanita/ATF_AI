@@ -1,7 +1,7 @@
 # Framework feedback and TODOs
 
 This register routes pending work. Stable rules belong to owner guides; completed
-reviews belong to [captured artifacts](../../artifacts/reviews/README.md).
+reviews belong to [captured artifacts](../quality/Review_Evidence.md).
 The [report guide](../../artifacts/reports/README.md) owns execution-report retention.
 
 <a id="active-todos"></a>
@@ -18,7 +18,7 @@ Each pending item has an owner and observable closure criteria.
 <a id="verified-corrections"></a>
 ## Verified corrections
 
-Stable rules belong to their owner guides. [Captured reviews](../../artifacts/reviews/README.md)
+Stable rules belong to their owner guides. [Captured reviews](../quality/Review_Evidence.md)
 preserve completed history; this register retains pending work and closure criteria.
 
 <a id="recording-and-closing-feedback"></a>

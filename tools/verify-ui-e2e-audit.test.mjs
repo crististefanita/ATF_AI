@@ -116,7 +116,7 @@ function fixture(options={}){
 const first=subject(retainedUiE2eInventory[0]),second=subject(retainedUiE2eInventory[1]);
 const rebind=value=>{value.capture.sourceManifestSha256=sha(value.sourceManifestText);value.capture.surefireXmlSha256=sha(value.surefireXml);value.capture.htmlSha256=sha(value.extentHtml);return value;};
 const sourceChange=(value,edit)=>{const source=JSON.parse(value.sourceManifestText);edit(source);value.sourceManifestText=JSON.stringify(source);return rebind(value);};
-const rejected=(value,rule)=>assert.throws(()=>verifyUiE2eAudit(value),error=>error.message.startsWith('UI-E2E-AUDIT '+rule+'\n')&&error.message.includes('Owner: docs/Testing.md#existing-product-e2e-audit')&&error.message.includes('Repair hint:')&&error.message.includes('Recheck:'));
+const rejected=(value,rule)=>assert.throws(()=>verifyUiE2eAudit(value),error=>error.message.startsWith('UI-E2E-AUDIT '+rule+'\n')&&error.message.includes('Owner: docs/testing/Testing.md#existing-product-e2e-audit')&&error.message.includes('Repair hint:')&&error.message.includes('Recheck:'));
 
 for(const engine of ['playwright','selenium']){
   test('complete original '+engine+' subject/step/PNG evidence reconciles without claiming execution attestation',()=>{

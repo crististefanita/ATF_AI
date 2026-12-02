@@ -47,19 +47,19 @@ public class DocumentationEditionGovernanceTest {
             en.write("docs/governance/readme-edition.properties", "language=en\n");
             ro.write("docs/governance/readme-edition.properties", "language=ro\n");
             String original = "# Testing\n\nRun existing checks from an isolated validation copy and retain the original native results with their exact source checkpoint.\n";
-            en.write("docs/Testing.md", original);
-            ro.write("docs/Testing.md", original);
+            en.write("docs/testing/Testing.md", original);
+            ro.write("docs/testing/Testing.md", original);
             assertFinding(DocumentationTranslationRules.validateLanguage(ro.root), "DOC-EDITION-LANGUAGE");
             assertFinding(DocumentationTranslationRules.validatePair(en.root, ro.root), "DOC-EDITION-UNTRANSLATED");
             String translated = "# Testare\n\nPentru verificare, rulați testele existente într-o copie izolată și păstrați rezultatele native originale împreună cu versiunea exactă a sursei.\n";
-            ro.write("docs/Testing.md", translated);
+            ro.write("docs/testing/Testing.md", translated);
             writeTranslationReview(en, ro);
             assertValid(DocumentationTranslationRules.validateLanguage(ro.root));
             assertValid(DocumentationTranslationRules.validatePair(en.root, ro.root));
-            ro.write("docs/Testing.md", translated + "\n" + original.substring(original.indexOf("Run existing")));
+            ro.write("docs/testing/Testing.md", translated + "\n" + original.substring(original.indexOf("Run existing")));
             assertFinding(DocumentationTranslationRules.validatePair(en.root, ro.root), "DOC-EDITION-UNTRANSLATED");
             assertFinding(DocumentationTranslationRules.validateReview(ro.root), "DOC-TRANSLATION-STALE");
-            ro.write("docs/Testing.md", translated);
+            ro.write("docs/testing/Testing.md", translated);
             assertValid(DocumentationTranslationRules.validatePair(en.root, ro.root));
         }
     }
@@ -91,8 +91,8 @@ public class DocumentationEditionGovernanceTest {
         try (GovernanceFiles.Fixture en = new GovernanceFiles.Fixture(); GovernanceFiles.Fixture ro = new GovernanceFiles.Fixture()) {
             en.write("docs/governance/readme-edition.properties", "language=en\n");
             ro.write("docs/governance/readme-edition.properties", "language=ro\n");
-            en.write("docs/Testing.md", "# Testing\n\nInspect the retained evidence.\n\n" + literal + "\n");
-            ro.write("docs/Testing.md", "# Testare\n\nPentru verificare, inspectați dovezile păstrate.\n\n" + literal + "\n");
+            en.write("docs/testing/Testing.md", "# Testing\n\nInspect the retained evidence.\n\n" + literal + "\n");
+            ro.write("docs/testing/Testing.md", "# Testare\n\nPentru verificare, inspectați dovezile păstrate.\n\n" + literal + "\n");
             writeTranslationReview(en, ro);
             assertValid(DocumentationTranslationRules.validatePair(en.root, ro.root));
         }
@@ -108,12 +108,12 @@ public class DocumentationEditionGovernanceTest {
         try (GovernanceFiles.Fixture en = new GovernanceFiles.Fixture(); GovernanceFiles.Fixture ro = new GovernanceFiles.Fixture()) {
             en.write("docs/governance/readme-edition.properties", "language=en\n");
             ro.write("docs/governance/readme-edition.properties", "language=ro\n");
-            en.write("docs/Testing.md", "# Testing\n\n- " + first + "\n  " + second + "\n");
+            en.write("docs/testing/Testing.md", "# Testing\n\n- " + first + "\n  " + second + "\n");
             String intro = "# Testare\n\nPentru verificare, inspectați dovezile native păstrate.\n\n";
-            ro.write("docs/Testing.md", intro + "- Keep the original native outcomes\n  and exact source checkpoint " + second + "\n");
+            ro.write("docs/testing/Testing.md", intro + "- Keep the original native outcomes\n  and exact source checkpoint " + second + "\n");
             writeTranslationReview(en, ro);
             assertFinding(DocumentationTranslationRules.validatePair(en.root, ro.root), "DOC-EDITION-UNTRANSLATED");
-            ro.write("docs/Testing.md", intro + "- Păstrați rezultatele native originale și reperul exact al sursei\n"
+            ro.write("docs/testing/Testing.md", intro + "- Păstrați rezultatele native originale și reperul exact al sursei\n"
                     + "  când revizuiți un contract selectat al framework-ului și păstrați fiecare eșec observat.\n");
             writeTranslationReview(en, ro);
             assertValid(DocumentationTranslationRules.validatePair(en.root, ro.root));
@@ -187,15 +187,15 @@ public class DocumentationEditionGovernanceTest {
         try (GovernanceFiles.Fixture en = new GovernanceFiles.Fixture(); GovernanceFiles.Fixture ro = new GovernanceFiles.Fixture()) {
             en.write("docs/governance/readme-edition.properties", "language=en\n");
             ro.write("docs/governance/readme-edition.properties", "language=ro\n");
-            en.write("docs/Testing.md", "# Testing\n\nInspect the native evidence.\n");
-            ro.write("docs/Testing.md", "# Testare\n\nVerificați dovezile native pentru testele existente.\n");
+            en.write("docs/testing/Testing.md", "# Testing\n\nInspect the native evidence.\n");
+            ro.write("docs/testing/Testing.md", "# Testare\n\nVerificați dovezile native pentru testele existente.\n");
             writeTranslationReview(en, ro);
             String original = Files.readString(ro.root.resolve(DocumentationTranslationRules.REVIEW));
             String changed;
             switch (mutation) {
                 case "missing": changed = original.replaceAll("<document[^>]+/>", ""); break;
                 case "duplicate": changed = original.replace("</translation-review>", original.substring(original.indexOf("<document "), original.indexOf("/>") + 2) + "</translation-review>"); break;
-                case "unowned": changed = original.replace("docs/Testing.md", "../Unowned.md"); break;
+                case "unowned": changed = original.replace("docs/testing/Testing.md", "../Unowned.md"); break;
                 case "hash": changed = original.replaceAll("ro-sha256=\"[a-f0-9]+\"", "ro-sha256=\"wrong\""); break;
                 case "dimensions": changed = original.replace("language meaning conditions facts links diagrams disclosures", "language"); break;
                 case "method": changed = original.replace("source-grounded-full-text", "title-only"); break;
@@ -211,9 +211,9 @@ public class DocumentationEditionGovernanceTest {
 
     private static void writeTranslationReview(GovernanceFiles.Fixture en, GovernanceFiles.Fixture ro) throws Exception {
         String xml = "<translation-review version=\"1\" method=\"source-grounded-full-text\" reviewer=\"Fixture reviewer\" retrieval-sha256=\""
-                + DocumentationTranslationRules.digest("Retained fixture policy context") + "\"><document path=\"docs/Testing.md\" status=\"REVIEWED\" checks=\"language meaning conditions facts links diagrams disclosures\" en-sha256=\""
-                + DocumentationTranslationRules.digest(Files.readString(en.root.resolve("docs/Testing.md"))) + "\" ro-sha256=\""
-                + DocumentationTranslationRules.digest(Files.readString(ro.root.resolve("docs/Testing.md"))) + "\"/></translation-review>\n";
+                + DocumentationTranslationRules.digest("Retained fixture policy context") + "\"><document path=\"docs/testing/Testing.md\" status=\"REVIEWED\" checks=\"language meaning conditions facts links diagrams disclosures\" en-sha256=\""
+                + DocumentationTranslationRules.digest(Files.readString(en.root.resolve("docs/testing/Testing.md"))) + "\" ro-sha256=\""
+                + DocumentationTranslationRules.digest(Files.readString(ro.root.resolve("docs/testing/Testing.md"))) + "\"/></translation-review>\n";
         en.write(DocumentationTranslationRules.REVIEW, xml);
         ro.write(DocumentationTranslationRules.REVIEW, xml);
     }
@@ -252,7 +252,7 @@ public class DocumentationEditionGovernanceTest {
                     + "    Match -->|no| Budget{\"Budget remains?\"}\n"
                     + "    Budget --> Match\n    classDef decision fill:#eef\n```\n"
                     + "\n## Repeated section\n\nFirst decision.\n\n## Repeated section\n\nSecond decision.\n";
-            en.write("docs/Testing.md", "# Testing" + tail + graph);
+            en.write("docs/testing/Testing.md", "# Testing" + tail + graph);
             String translatedGraph = graph.replace("## Module boundary", "## Granița modulului")
                     .replace("[\"Input\"]", "[\"Intrare\"]").replace("{\"Ready?\"}", "{\"Gata?\"}")
                     .replace("[\"Observation\"]", "[\"Observație\"]")
@@ -261,10 +261,10 @@ public class DocumentationEditionGovernanceTest {
                     .replace("## Repeated section", "<a id=\"repeated-section-1\"></a>\n## Secțiune repetată")
                     .replace("First decision.", "Prima decizie.").replace("Second decision.", "A doua decizie.");
             String translated = "<a id=\"testing\"></a>\n# Testare" + tail + translatedGraph;
-            ro.write("docs/Testing.md", translated);
+            ro.write("docs/testing/Testing.md", translated);
             assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
             Assert.assertTrue(translated.contains(before), "The selected counterexample must mutate its input.");
-            ro.write("docs/Testing.md", translated.replace(before, after));
+            ro.write("docs/testing/Testing.md", translated.replace(before, after));
             List<String> findings = MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root);
             assertFinding(findings, rule);
             Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint:"));
@@ -275,7 +275,7 @@ public class DocumentationEditionGovernanceTest {
                 Assert.assertTrue(findings.stream().anyMatch(finding -> finding.contains("missing=")),
                         "An alias repair needs the actual missing target, including genuine heading suffixes.");
             }
-            ro.write("docs/Testing.md", translated);
+            ro.write("docs/testing/Testing.md", translated);
             assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
         }
     }

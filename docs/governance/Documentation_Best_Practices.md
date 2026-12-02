@@ -52,8 +52,8 @@ spacing. Density, label fit and contrast still require a real rendering review.
 
 </details>
 
-Keep docs/Testing.md as the strategy owner; use docs/testing only for recipes
-and test-design detail. Review Living Markdown and HTML together against
+Keep the testing strategy, recipes and test-design detail together under docs/testing,
+with one owner per reader decision. Review Living Markdown and HTML together against
 current code, preserving its twelve principles and explicit cleanup limit.
 
 ## Eight direct files per documentation or test directory

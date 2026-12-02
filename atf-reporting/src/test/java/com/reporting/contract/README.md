@@ -39,6 +39,6 @@ mvn -B -ntp -Paggregate test
 </details>
 
 Browser rendering and screenshot checks use the explicit browser profile after
-preparation. [Testing](../../../../../../../docs/Testing.md) owns setup and artifact
+preparation. [Testing](../../../../../../../docs/testing/Testing.md) owns setup and artifact
 acceptance. Inspect generated reports as well as TestNG results, and preserve
 each run separately.

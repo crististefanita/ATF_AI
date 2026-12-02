@@ -137,7 +137,7 @@ attachments to the correct test. Aggregate writers preserve executed outcomes,
 counts, timing and runtime evidence with a caller-owned descriptor.
 
 Ordinary execution requires no historical report or calibration file.
-[Testing](Testing.md) distinguishes native results, application acceptance and
+[Testing](testing/Testing.md) distinguishes native results, application acceptance and
 artifact inspection. [Feedback](feedback/README.md) records incomplete checks
 and evidence-backed corrections.
 

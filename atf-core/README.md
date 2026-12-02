@@ -178,7 +178,7 @@ mvn -B -ntp -pl atf-core -am "-Dtest=ConfigManagerFileContractTest,BaseTestUICon
 </details>
 
 The first command runs the complete owned Core selection; the second focuses
-on existing Core regressions. [Testing](../docs/Testing.md) owns complete local, browser and
+on existing Core regressions. [Testing](../docs/testing/Testing.md) owns complete local, browser and
 reporting acceptance.
 
 Core contracts and shared fixtures belong to its test tree. The tests classifier is shared only in test scope; [test ownership](../docs/Module_Test_Ownership.md) explains selections and artifact boundaries.
