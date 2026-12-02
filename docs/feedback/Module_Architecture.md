@@ -27,6 +27,28 @@ keeps target decisions separate from the source-review verdict.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
 
+<a id="m-016"></a>
+## M-016: separate the remaining documentation rule responsibilities
+
+Status: TODO. Owner: documentation governance.
+Priority 63 (impact 70 / exposure 60 / urgency 50).
+Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
+
+MarkdownDocumentationRules still combines document traversal, root overview
+composition and Markdown interpretation. Its size is a review signal; moving
+methods without an independent contract would only relocate the complexity.
+
+- Extract one cohesive evaluator behind the existing facade, preserving callers,
+  diagnostic tokens, observed evidence and recheck hints.
+- Keep fixture orchestration separate from the evaluator; preserve existing
+  executable identities, negative cases and repaired controls.
+- Qualify source ownership, directory budgets and EN/RO guidance together.
+  Do not raise limits or introduce a generic rule router to accommodate a move.
+- Close after each retained responsibility has a named owner and independent
+  focused proof, with unchanged acceptance of the maintained documents.
+
+Evidence: `${ATF_WORK_ROOT}/reviews/readability-boundaries-20261202`.
+
 <details>
 <summary>Retained routes for completed module decisions</summary>
 

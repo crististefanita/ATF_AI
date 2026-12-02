@@ -625,14 +625,22 @@ public final class FrameworkArchitectureRules {
     /** Scenarios call named product validations; low-level oracles remain in their owned helpers. */
     public static List<String> validateApplicationValidationLayers(Path root) throws Exception {
         List<String> findings = new ArrayList<>();
-        Pattern assertionImport = Pattern.compile("\\bimport\\s+(?:static\\s+)?(?:org\\.testng\\.Assert|com\\.api\\.validation\\.(?:ResponseValidator|SchemaValidator))(?:[.;])");
-        Pattern directOracle = Pattern.compile("\\b(?:Assert\\s*\\.\\s*(?:assert\\w*|expectThrows|fail)|(?:ResponseValidator|SchemaValidator)\\s*\\.)");
+        List<String> assertionOwners = List.of("org.testng.Assert", "org.testng.asserts.Assertion",
+                "org.testng.asserts.SoftAssert", "org.hamcrest.MatcherAssert",
+                "com.api.validation.ResponseValidator", "com.api.validation.SchemaValidator");
+        Pattern directOracle = Pattern.compile("\\b(?:(?:Assert|MatcherAssert)\\s*\\.\\s*(?:assert\\w*|expectThrows|fail)"
+                + "|(?:ResponseValidator|SchemaValidator)\\s*\\.|assert\\s)");
         for (Path file : GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java")) {
             String raw = Files.readString(file);
             if (!ownsTestAnnotation(raw)) continue;
             String code = JavaSourceScanner.codeOnly(raw);
-            if (assertionImport.matcher(code).find() || directOracle.matcher(code).find()) {
-                findings.add(GovernanceFiles.relative(root, file) + ": APPLICATION-VALIDATION-LAYER low-level assertion dependency in an application scenario; delegate the same oracle to an owned validation helper");
+            String owner = assertionOwners.stream().filter(type -> JavaSourceScanner.containsCodeNamespace(code, type))
+                    .findFirst().orElse("");
+            Matcher oracle = directOracle.matcher(code);
+            if (!owner.isEmpty() || oracle.find()) {
+                String observed = owner.isEmpty() ? oracle.group().strip() : owner;
+                findings.add(GovernanceFiles.relative(root, file) + ": APPLICATION-VALIDATION-LAYER low-level assertion dependency="
+                        + observed + " in an application scenario; delegate the same oracle to an owned validation helper");
             }
         }
         return findings;

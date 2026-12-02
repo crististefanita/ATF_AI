@@ -22,24 +22,31 @@ public class UserValidationContractTest {
 
     @Test
     public void assignedAndPositiveIdentitiesKeepTheirDifferentBoundaries() {
-        UserResponse assigned = new UserResponse(); assigned.id = 7;
-        UserResponse absent = new UserResponse();
-        UserResponse zero = new UserResponse(); zero.id = 0;
-        verify.identityBoundaries(validation, assigned, absent, zero);
+        verify.identityBoundaries(validation, userWithId(7), userWithId(null), userWithId(0), userWithId(-7));
     }
+
     @Test
     public void statusValidationRejectsTheWrongExpectedStatus() {
         verify.statusBoundaries(validation, response(200, "{}"));
     }
+
     @Test
     public void bodyValidationRejectsUnrelatedEvidence() {
         verify.bodyBoundaries(validation, response(422, JsonUtils.toJson(List.of(Map.of("field", "email")))));
     }
+
     @Test
     public void schemaValidationRejectsAnIncompleteUser() {
         Response valid = response(201, JsonUtils.toJson(Map.of("id", 7, "name", "Test User", "email", "test@example.com", "gender", "male", "status", "active")));
         verify.schemaBoundaries(validation, valid, response(201, JsonUtils.toJson(Map.of("id", 7))));
     }
+
+    private static UserResponse userWithId(Integer id) {
+        UserResponse user = new UserResponse();
+        user.id = id;
+        return user;
+    }
+
     private static Response response(int status, String body) {
         return new ResponseBuilder().setStatusCode(status).setContentType("application/json").setBody(body).build();
     }

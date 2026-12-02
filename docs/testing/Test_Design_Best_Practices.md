@@ -170,3 +170,37 @@ Governance rejects direct assertion dependencies in annotated atf-tests classes,
 including static imports; comments and examples are not executable checks.
 Its hint points here and requires a repaired counterexample. Structural separation
 does not prove an oracle: local component checks must reject wrong evidence.
+
+<a id="small-boundaries-useful-failures"></a>
+## Small boundaries, useful failures
+
+Requirement TEST-DESIGN-003: extract a responsibility while preserving its
+acceptance boundary and rejection evidence. Fewer lines are a review signal,
+not permission to hide assertions, merge statements or add an empty execute wrapper.
+
+| Decision | Keep visible | Existing proof |
+|---|---|---|
+| Test orchestration | Input, action and named validation | Application validation-layer guard |
+| Reusable capability | Real callers and correct dependencies | Module ownership and compilation |
+| Invalid observation | Rejected condition and useful actual value | Local identity counterexamples |
+
+The assigned-identity validator requires a response and a non-null ID; zero and
+negative IDs remain accepted at that boundary. The positive-identity validator
+also requires a value greater than zero. Missing data must produce an assertion
+explaining the observation, rather than a dereference exception.
+
+The existing [identity contract](../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
+exercises assigned, absent, zero and negative IDs with in-memory responses.
+It also verifies the original response, body and schema acceptance boundaries.
+These are component checks, not evidence of live API acceptance.
+
+The source guard recognizes TestNG Assert/Assertion/SoftAssert, Hamcrest
+MatcherAssert, the owned HTTP/schema validators and Java assert statements.
+Qualified names and static imports remain dependencies when formatted with
+whitespace; comments and string examples remain outside this rule.
+
+Keep private artificial collaborators beside the contract when they require
+test-only dependencies. Introduce a service or flow for real operations or
+composition; use a validator for the independent expected/observed comparison.
+The [static-analysis process](../quality/Static_Analysis.md) supplies size and
+duplication candidates for review, without treating line counts as correctness.
