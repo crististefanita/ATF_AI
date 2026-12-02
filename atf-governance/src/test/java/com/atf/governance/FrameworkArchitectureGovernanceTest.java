@@ -948,27 +948,7 @@ public class FrameworkArchitectureGovernanceTest {
 
     @Test
     public void validatorRejectsProductSupportAndMismatchedPackageLocations() throws Exception {
-        for (String qualified : List.of("com.atf.governance.documentation.api.DocumentationApiSettingsRules",
-                "com.atf.governance.documentation.markdown.MarkdownAnchorRules",
-                "com.atf.governance.documentation.markdown.MarkdownCodeSpans",
-                "com.atf.governance.documentation.diagram.DiagramLegendRules",
-                "com.atf.governance.documentation.feedback.FeedbackDocumentationRules")) {
-            try (GovernanceFiles.Fixture fixture = reactor()) {
-                String namespace = qualified.substring(0, qualified.lastIndexOf('.'));
-                String name = qualified.substring(qualified.lastIndexOf('.') + 1);
-                String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
-                String owner = directory + name + ".java";
-                fixture.write(owner, "package " + namespace + "; public class " + name + " {}");
-                assertValid(FrameworkArchitectureRules.validate(fixture.root));
-                String extra = directory + "Unreviewed.java";
-                fixture.write(extra, "package " + namespace + "; public class Unreviewed {}");
-                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
-                Files.delete(fixture.root.resolve(owner));
-                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
-                Files.delete(fixture.root.resolve(extra));
-                assertValid(FrameworkArchitectureRules.validate(fixture.root));
-            }
-        }
+        assertRegisteredDocumentationOwners();
         try (GovernanceFiles.Fixture fixture = reactor()) {
             fixture.write("atf-core/src/main/java/com/ui/support/pages/CheckoutPage.java",
                     "package com.ui.support.pages; class CheckoutPage {}");
@@ -1316,5 +1296,29 @@ public class FrameworkArchitectureGovernanceTest {
         Assert.assertTrue(failures.stream().anyMatch(failure -> GovernanceFiles.matchesFinding(failure, code)), "Expected " + code + "; " + GovernanceFiles.problems(failures));
         Assert.assertTrue(failures.stream().allMatch(GovernanceFiles::hasDiagnosticHelp),
                 "Existing negative fixtures must exercise owned diagnostic guidance. " + GovernanceFiles.problems(failures));
+    }
+    private static void assertRegisteredDocumentationOwners() throws Exception {
+        for (String qualified : List.of("com.atf.governance.documentation.api.DocumentationApiSettingsRules",
+                "com.atf.governance.documentation.markdown.MarkdownAnchorRules",
+                "com.atf.governance.documentation.markdown.MarkdownCodeSpans",
+                "com.atf.governance.documentation.diagram.DiagramLegendRules",
+                "com.atf.governance.documentation.feedback.FeedbackDocumentationRules",
+                "com.atf.governance.documentation.root.RootReadmeRules")) {
+            try (GovernanceFiles.Fixture fixture = reactor()) {
+                String namespace = qualified.substring(0, qualified.lastIndexOf('.'));
+                String name = qualified.substring(qualified.lastIndexOf('.') + 1);
+                String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
+                String owner = directory + name + ".java";
+                fixture.write(owner, "package " + namespace + "; public class " + name + " {}");
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+                String extra = directory + "Unreviewed.java";
+                fixture.write(extra, "package " + namespace + "; public class Unreviewed {}");
+                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+                Files.delete(fixture.root.resolve(owner));
+                assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
+                Files.delete(fixture.root.resolve(extra));
+                assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
+        }
     }
 }

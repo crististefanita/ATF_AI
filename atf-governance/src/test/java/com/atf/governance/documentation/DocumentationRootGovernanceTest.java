@@ -2,6 +2,7 @@ package com.atf.governance.documentation;
 
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
+import com.atf.governance.documentation.root.RootReadmeRules;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -10,6 +11,7 @@ import org.testng.annotations.Test;
 import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.Arrays;
@@ -37,6 +39,7 @@ public class DocumentationRootGovernanceTest {
             String link = "[Feedback](docs/feedback/README.md)";
             fixture.write("README.md", original + "\n" + link + "\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            assertRootProjectionControls(fixture);
             fixture.write("README.md", original.replace("](docs/feedback/README.md)", "](./docs/feedback/README.md#active-todos)"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             for (String hidden : List.of("<!-- " + link + " -->", "`" + link + "`",
@@ -47,6 +50,40 @@ public class DocumentationRootGovernanceTest {
             fixture.write("README.md", original + "\n" + link + "\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
+    }
+
+    private enum RootFact { ORIENTATION, MODULE_MAP, TECHNOLOGY }
+
+    private static void assertRootProjectionControls(GovernanceFiles.Fixture fixture) throws Exception {
+        List<String> visible = new ArrayList<>(MarkdownDocumentationRules.visibleRootReadme(fixture.root,
+                fixture.root.resolve("README.md"), new ArrayList<>()));
+        String technology = "<a id=\"technology-stack\"></a>";
+        Assert.assertFalse(visible.contains(technology), "The general fixture intentionally omits technology detail");
+        assertRootProjection(visible, Set.of(RootFact.ORIENTATION, RootFact.MODULE_MAP));
+        int nextSection = visible.indexOf("## The design in one view");
+        Assert.assertTrue(nextSection >= 0, "Place the technology target inside the real orientation section");
+        visible.add(nextSection, technology);
+        assertRootProjection(visible, Set.of(RootFact.values()));
+        List<String> missingModule = visible.stream().filter(line -> !line.startsWith("| [atf-api]"))
+                .collect(Collectors.toList());
+        Assert.assertNotEquals(missingModule, visible, "Remove the actual API module row");
+        assertRootProjection(missingModule, Set.of(RootFact.ORIENTATION, RootFact.TECHNOLOGY));
+        List<String> missingOrientation = visible.stream().map(line ->
+                line.equals("## At a glance") || line.equals("## Pe scurt") ? "## Details" : line)
+                .collect(Collectors.toList());
+        Assert.assertNotEquals(missingOrientation, visible, "Replace the actual first orientation heading");
+        assertRootProjection(missingOrientation, Set.of());
+    }
+
+    private static void assertRootProjection(List<String> visible, Set<RootFact> expected) {
+        RootReadmeRules.Overview owner = RootReadmeRules.rootOverview(visible);
+        MarkdownDocumentationRules.RootOverview facade = MarkdownDocumentationRules.rootOverview(visible);
+        Assert.assertEquals(owner.orientation, expected.contains(RootFact.ORIENTATION), "Owned orientation");
+        Assert.assertEquals(owner.moduleMap, expected.contains(RootFact.MODULE_MAP), "Owned module map");
+        Assert.assertEquals(owner.technologySection, expected.contains(RootFact.TECHNOLOGY), "Owned technology section");
+        Assert.assertEquals(facade.orientation, expected.contains(RootFact.ORIENTATION), "Facade orientation");
+        Assert.assertEquals(facade.moduleMap, expected.contains(RootFact.MODULE_MAP), "Facade module map");
+        Assert.assertEquals(facade.technologySection, expected.contains(RootFact.TECHNOLOGY), "Facade technology section");
     }
 
     @Test
@@ -359,6 +396,8 @@ public class DocumentationRootGovernanceTest {
             Assert.assertNotEquals(broken, original, "An orientation control must change the real source.");
             fixture.write("README.md", broken);
             List<String> findings = MarkdownDocumentationRules.validateAtAGlance(fixture.root);
+            Assert.assertEquals(findings, RootReadmeRules.validateAtAGlance(fixture.root),
+                    "Facade delegation must preserve the owner's ordered diagnostics");
             assertFinding(findings, "DOC-README-AT-A-GLANCE");
             String report = GovernanceFiles.problems(findings);
             Assert.assertTrue(report.contains("Repair hint: Keep At a glance / Pe scurt"));

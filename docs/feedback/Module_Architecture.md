@@ -18,14 +18,15 @@ keeps target decisions separate from the source-review verdict.
 
 - Resolve the remaining J1 presentation recommendations against its approved
   policy; gate adoption still needs target-owned tests and source-bound decisions.
-- Qualify another OS and Java language level before broad portability claims.
-  Two JDK distributions in the same family do not establish those boundaries.
+- Qualify another OS and target build/runtime behavior before broad portability
+  claims. Source-only CLI qualification across Java language levels does not
+  establish dependency resolution, reactor compatibility or application behavior.
 - Maven roots outside src and rendering need separate qualification; syntax
   inspection does not establish dependencies or application behavior.
 - Close this item after those boundaries and target-owner adoption qualify
   without weakening existing controls.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/j1-adoption-m014-20261201`.
+Evidence: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
 
 <a id="m-016"></a>
 ## M-016: separate the remaining documentation rule responsibilities
@@ -34,9 +35,9 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-Pending boundary: traversal and root rule composition still share the Markdown
-facade. Extract by interpretation responsibility; file size alone does not
-justify moving untested complexity.
+Pending boundary: file traversal, shared Markdown interpretation and cross-document
+orchestration remain in the facade. Extract by interpretation responsibility;
+file size alone does not justify moving untested complexity.
 
 - Extract the remaining root/interpretation responsibilities behind the facade, preserving callers,
   diagnostic tokens, observed evidence and recheck hints.
@@ -48,7 +49,7 @@ justify moving untested complexity.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 
-Evidence: `${ATF_WORK_ROOT}/reviews/live-comparison-20261202`.
+Evidence: `${ATF_WORK_ROOT}/reviews/root-ownership-portability-20261202`.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

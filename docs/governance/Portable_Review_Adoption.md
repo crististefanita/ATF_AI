@@ -107,6 +107,24 @@ qualify a change; elapsed time is an observation, never a flaky test threshold.
 
 </details>
 
+## Compiler and runtime boundary
+
+The portable CLI targets Java 11 class files and requires a full JDK. The
+executing compiler determines accepted Java syntax; class-file compatibility
+does not make newer consumer syntax valid on an older compiler.
+
+| Input boundary | Expected interpretation | Proof limit |
+|---|---|---|
+| Compatible Java syntax | Inspect the captured source and retain explicit candidates | Parsing does not resolve dependencies or execute consumer code |
+| Syntax newer than the executing compiler | Return INCOMPLETE with the observed PORT-SYNTAX failure | Choose a compatible JDK; do not report an empty successful inspection |
+| Repaired compatible source | Use a fresh output and inspect again | Retain the original refusal and source identity |
+
+Native cross-JDK qualification must preserve source digests, producer identity,
+compiler/runtime versions and original exits. Exercise valid, incompatible and
+repaired inputs, including UTF-8 path data through the config entry point.
+This qualifies the named CLI boundary on the executing OS; it does not qualify
+the whole reactor, other operating systems or a consumer application.
+
 The emitted statuses distinguish completed review from incomplete inspection.
 A candidate count is neither a defect count nor a project ranking. Another
 JDK distribution on the same OS narrows one risk; another OS and a different

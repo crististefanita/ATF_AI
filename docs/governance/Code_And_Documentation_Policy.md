@@ -599,15 +599,20 @@ move an invariant with its negative and repaired controls, not by file length.
 | DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
+| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Root orientation, module-map placement and navigation | Independent projection states, hidden/literal counterexamples and ordered facade diagnostics |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
 | [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Visible heading and HTML targets | Comment/literal rejection and real-target repair |
 | [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Matching backtick runs and original offsets | Existing escaped and multiline span controls |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Guide/feedback roles and captured review bytes | Completed-record rejection and inner payload corruption |
 
-Shared Markdown parsing remains in the facade during this incremental extraction.
-The API settings facade delegates to its registered evaluator; callers and
-diagnostic tokens remain stable. The [improvement loop](../quality/Static_Analysis.md#governed-improvement-loop)
+Shared Markdown parsing and localized heading data remain in the facade.
+
+- The root evaluator preserves the existing projection type and ordered findings.
+- Shared parsing supplies the example-presence fact; the root owner evaluates placement.
+- Existing caller contracts and diagnostic tokens remain stable.
+
+The [improvement loop](../quality/Static_Analysis.md#governed-improvement-loop)
 requires independent evidence before promoting a reviewed observation into a rule.
 Package cohesion is reviewed independently of file length. In particular, keep
 API client and validation contracts separate; test helpers stay with their proof
