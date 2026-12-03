@@ -202,6 +202,12 @@ export async function evidenceFiles(root, directory = root) {
   return files;
 }
 
+export function nodeStepStatus(result, tap) {
+  if (!tap || !Number.isInteger(result?.exitCode) || result.timedOut || result.signal) return 'INCOMPLETE';
+  if (result.exitCode !== 0) return tap.failed > 0 ? 'FAILED' : 'INCOMPLETE';
+  return tap.tests > 0 && tap.passed === tap.tests ? 'PASSED' : 'INCOMPLETE';
+}
+
 export async function verifyRunBundle(root) {
   const fail = message => { throw new Error('ATF-RUN-EVIDENCE · ' + message + '. Inspect the run and its original files. Owner: artifacts/README.md#governed-test-runs'); };
   if (!(await lstat(root)).isDirectory()) fail('Run bundle must be an ordinary directory');
@@ -246,6 +252,22 @@ export async function verifyRunBundle(root) {
   for (const file of observed) {
     const registered = expected.get(file.path);
     if (!registered || registered.sha256 !== file.sha256 || registered.bytes !== file.bytes) fail('Unregistered or changed file ' + file.path);
+  }
+  for (const step of run.steps) {
+    if (step.id !== 'node' || !['PASSED', 'FAILED'].includes(step.status)) continue;
+    if (step.log !== step.directory + '/tool.log') fail('Missing original Node test log');
+    let tap;
+    try {
+      tap = readNodeTap(await readFile(path.join(root, step.log), 'utf8'));
+    } catch (error) {
+      if (error.code === 'NATIVE-TAP') fail('Node verdict differs from original TAP evidence');
+      throw error;
+    }
+    if (nodeStepStatus(step.result, tap) !== step.status) fail('Node verdict differs from original TAP evidence');
+    const saved = step.native?.tap;
+    if (saved && ['tests', 'passed', 'failed', 'cancelled', 'skipped', 'todo'].some(key => saved[key] !== tap[key])) {
+      fail('Saved Node counters differ from original TAP evidence');
+    }
   }
   return {id: run.id, status: run.status, steps: run.steps.length, files: observed.length};
 }

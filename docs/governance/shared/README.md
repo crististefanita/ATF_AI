@@ -51,7 +51,7 @@ flowchart LR
 | Disciplina surselor | Proiecții lexicale cu Unicode; importuri duplicate și spații de nume | Responsabili SDK, familii de pachete și politica limbii engleze |
 | Modele de compilare | XML securizat și fapte Maven literale | Graful celor șapte module și domeniile dependențelor |
 | Inventarul testelor | Admiterea canonică a fișierelor Java și SHA-256 publicat | Șapte rădăcini TestNG, identitatea metodelor și baza revizuită |
-| Rapoarte native | Scheme ale analizoarelor, contoare și reconcilierea completă a intrărilor | Rezolvarea surselor înghețate, bytecode așteptat și identități exacte ale testelor |
+| Rapoarte native | Schemele analizoarelor, contoarele și identificarea sursei | Inventarul înghețat, clasele compilate așteptate și identitățile exacte ale testelor |
 | Markdown | Ancore, fragmente de cod, celule, secțiuni colapsabile și proiecții ale edițiilor | Teme tehnologice, contracte bilingve, limite de text și relațiile reale ale modulelor |
 | Feedback | Liniile vizibile ale politicii și celulele Markdown | Prioritate și calitate distincte, ciclul de viață și starea goală explicită |
 | Coeziunea directoarelor | Numărul de fișiere pentru grupurile admise | Directoare cu surse scrise manual, opt fișiere directe și zero excepții |
@@ -77,6 +77,12 @@ Proiecția Living HTML deține modelul semantic cu douăsprezece principii și �
 Folosește [feedback-ul producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) pentru mecanisme comune. Include versiunea publicată, cel mai mic caz reproductibil, rezultatul așteptat și reverificarea în proiectul consumator.
 
 <a id="java-targets-and-portability"></a>
+[Tabelul responsabilităților auditului](../../quality/Static_Analysis.md) urmărește un raport nativ de la invocarea Maven până la verdictul proiectului. Biblioteca identifică fișierele sursă și compară declarațiile. Proiectul alege inventarul modulelor, adnotarea TestNG și metodele obligatorii.
+
+[Runnerul Node](../../../tools/testing/run.mjs) admite un jurnal TAP liniar când rezultatele individuale corespund planului și celor șase contoare. Rezultatele lipsă sau contoarele duplicate lasă rularea incompletă. [Cititorul comun](../../../tools/evidence/native-test-reports.mjs) furnizează dovezile, iar proiectul stabilește verdictul procesului.
+
+Totalurile Surefire trebuie să corespundă rezultatelor fiecărei invocări păstrate. Două rânduri de date cu același nume de metodă TestNG reprezintă două execuții.
+
 ## Ținte Java și portabilitate
 
 Modulele aplicației continuă să țintească Java 11. Numai atf-governance țintește Java 21 pentru a consuma biblioteca comună și API-urile sintactice JDK. Rularea guvernanței necesită așadar un JDK Java 21 complet; niciun adaptor de producție nu moștenește dependența de guvernanță.
