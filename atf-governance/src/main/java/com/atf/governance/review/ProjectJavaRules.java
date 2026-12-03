@@ -4,8 +4,6 @@ import com.atf.governance.JavaSourceScanner;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.JavacTask;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -13,12 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.StandardLocation;
-import javax.tools.ToolProvider;
 
 /** AST syntax and bounded review candidates; metrics do not establish semantic cohesion or a language oracle. */
 final class ProjectJavaRules {
@@ -26,8 +18,6 @@ final class ProjectJavaRules {
     private ProjectJavaRules() { }
 
     static List<Map<String, Object>> inspect(Path snapshot, Map<String, String> source) throws Exception {
-        var compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) throw new IllegalStateException("PORT-JDK: use a complete JDK with the compiler module.");
         List<Path> paths = new ArrayList<>();
         List<Map<String, Object>> findings = new ArrayList<>();
         Map<String, List<Declaration>> packages = new LinkedHashMap<>();
@@ -41,13 +31,10 @@ final class ProjectJavaRules {
                         "Review the authored comment in English; localized strings remain test data. Line numbers use Java's Unicode-translated lexical source."));
             }
         }
-        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
-        try (StandardJavaFileManager manager = compiler.getStandardFileManager(diagnostics, null, StandardCharsets.UTF_8)) {
-            manager.setLocationFromPaths(StandardLocation.CLASS_PATH, List.of());
-            manager.setLocationFromPaths(StandardLocation.SOURCE_PATH, List.of());
-            manager.setLocationFromPaths(StandardLocation.ANNOTATION_PROCESSOR_PATH, List.of());
-            JavacTask task = (JavacTask) compiler.getTask(null, manager, diagnostics, List.of("-proc:none"), null, manager.getJavaFileObjectsFromPaths(paths));
-            for (CompilationUnitTree unit : task.parse()) {
+        if (paths.isEmpty()) return findings;
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(snapshot, paths)) {
+            for (var selected : context.sources()) {
+                CompilationUnitTree unit = selected.facts().tree();
                 String relative = ProjectReviewInputs.relative(snapshot, Path.of(unit.getSourceFile().toUri()));
                 String packageName = unit.getPackageName() == null ? "<default>" : unit.getPackageName().toString();
                 String scope = relative.substring(0, relative.lastIndexOf('/') + 1);
@@ -55,11 +42,11 @@ final class ProjectJavaRules {
                     packages.computeIfAbsent(scope + " :: " + packageName, key -> new ArrayList<>())
                             .add(new Declaration(relative, ((ClassTree) declaration).getSimpleName().toString()));
             }
+        } catch (atf.governance.jvm.JavaSourceContext.AnalysisException invalid) {
+            var problem = invalid.problems().get(0);
+            throw new IllegalStateException("PORT-SYNTAX: cannot complete AST review at " + problem.file()
+                    + ':' + problem.line() + "; repair the source or select a compatible JDK.", invalid);
         }
-        for (var diagnostic : diagnostics.getDiagnostics()) if (diagnostic.getKind() == Diagnostic.Kind.ERROR)
-            throw new IllegalStateException("PORT-SYNTAX: cannot complete AST review: " + diagnostic.getCode()
-                    + " at " + (diagnostic.getSource() == null ? "<source>" : ProjectReviewInputs.relative(snapshot, Path.of(diagnostic.getSource().toUri())))
-                    + ':' + diagnostic.getLineNumber() + "; repair the source or select a compatible JDK.");
         packages.forEach((name, types) -> {
             if (types.size() > 8) {
                 int sourceFiles = (int) types.stream().map(type -> type.path).distinct().count();

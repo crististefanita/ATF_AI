@@ -1,0 +1,73 @@
+# Shared governance
+
+The pinned Governance Kit owns portable inspection mechanisms. This reactor owns its module contracts, TestNG selection, accepted thresholds and original evidence. Thin adapters preserve native diagnostics while one implementation receives reusable fixes.
+
+## At a glance
+
+| Decision | Owner |
+|---|---|
+| Reusable analysis | Published Governance Kit and neutral Core lexer |
+| Project acceptance | Native TestNG checks and negative/repair fixtures |
+| Source truth | Explicit inventory, immutable text and one AST batch per analysis |
+| Evidence authority | Original producer, frozen checkout and reviewed source identities |
+
+## From source to an owned finding
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Inputs["Declared sources"] -->|snapshots| Facts["Shared source facts"]
+    Facts -->|inform| Policy["Local acceptance policy"]
+    Policy -->|explains| Findings["Finding and repair"]
+```
+
+<details>
+<summary>Legend: mechanisms and project decisions</summary>
+
+- Source facts describe syntax without resolving application dependencies.
+- Local policy chooses the accepted modules, runners and owners.
+- Findings retain an observed condition and a concrete repair route.
+
+</details>
+
+<details>
+<summary>References: implementation and retained contracts</summary>
+
+- [Module boundary](../../../atf-governance/README.md#module-boundary) owns the verification entry point.
+- [Architecture rules](../../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) retain project decisions.
+- [Native governance suite](../../../atf-governance/src/test/resources/suites/framework-governance.xml) retains executable ownership.
+
+</details>
+
+## Reuse and local responsibility
+
+| Mechanism | Shared implementation | Local responsibility |
+|---|---|---|
+| Java syntax | One admitted AST batch; scopes and declaration facts | TestNG imports, shadowing, enablement and method identities |
+| Source discipline | Unicode-aware lexical projections; duplicate imports and namespaces | SDK owners, package families and English policy |
+| Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
+| Native reports | Analyzer schemas, counters and complete input reconciliation | Frozen source resolver, expected bytecode and exact test identities |
+| Documentation | Reference links, readable prose, edition projections and diagram budgets | Technology/topic dictionaries, translation policy and module story |
+| Evidence | Immutable observations and explicit invalid-input categories | Checkout capture, producer invocation and original receipt authority |
+
+FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts. JavaSourceScanner, code-span and anchor APIs are compatibility facades. The QualityAudit entry point retains orchestration and source authority; it does not manufacture analyzer outcomes.
+
+The MarkdownDocumentationRules and GovernanceFiles routers retain local orchestration and perimeter policy. The Living HTML projection owns the project-specific twelve-principle, six-column semantic model; common HTML/Markdown facts do not certify its business meaning.
+
+## Java targets and portability
+
+Application modules continue to target Java 11. Only atf-governance targets Java 21 to consume the shared library and the JDK syntax APIs. Running governance therefore requires a full Java 21 JDK; no production adapter inherits the governance dependency.
+
+- Paths resolve from the selected project root.
+- The context snapshots the admitted files once. One compiler task analyzes the whole batch, and the context closes at the end of the invocation.
+- Measurements describe elapsed time and task counts for that inventory. Each project retains its semantic checks.
+
+## Qualification boundary
+
+Retained native fixtures challenge malformed syntax, false namespace references, literal examples, incomplete report inventories, inconsistent totals and their real repairs. Module ownership and historical method baselines remain local oracles.
+
+A syntax pass does not prove type resolution, runtime behavior, business correctness or visual quality. Documentation examples keep their real Java 11 compilation check; source parsing does not replace that authority.
+
+## Loaded publication boundary
+
+The audit CLI verifies the loaded analyzer, native-test, XML-report and XML-reader classes against the frozen checkout’s pinned binary pairs before launching Maven. A substituted cached archive fails this admission; restoring the exact publication repairs it. Source-set labels are explicit audit profile data, so arbitrary layouts do not inherit application folder assumptions.

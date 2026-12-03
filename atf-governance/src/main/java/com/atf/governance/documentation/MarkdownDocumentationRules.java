@@ -36,9 +36,8 @@ import javax.swing.text.html.parser.ParserDelegator;
 /** Composes maintained documentation contracts and shared Markdown interpretation. */
 public final class MarkdownDocumentationRules {
     public static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
-    public static final Pattern LINK = Pattern.compile("\\[[^]\\r\\n]+]\\((<[^>]+>|(?:[^()\\r\\n]|\\([^()\\r\\n]*\\))+)\\)");
-    public static final Pattern REFERENCE_DEFINITION = Pattern.compile("^ {0,3}\\[([^]\\r\\n]+)]:\\s*(?:<([^>]+)>|(\\S+))(?:\\s+.*)?$");
-    private static final Pattern REFERENCE = Pattern.compile("!?\\[([^]\\r\\n]+)](?:\\[([^]\\r\\n]*)])?");
+    public static final Pattern LINK = atf.governance.documentation.links.MarkdownLinkSyntax.INLINE;
+    public static final Pattern REFERENCE_DEFINITION = atf.governance.documentation.links.MarkdownLinkSyntax.DEFINITION;
     public static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
     private static final Pattern EDITORIAL_ARTIFACT = Pattern.compile("@@CODE_\\d+@@|ZXQ\\d+ZQ|\\u2581");
     public static final Pattern TABLE_NUMBER = Pattern.compile("(?<![\\p{L}\\p{N}_])\\d+(?:[.,/-]\\d+)*(?:%)?");
@@ -301,37 +300,8 @@ public final class MarkdownDocumentationRules {
     }
 
     public static List<String> tableCells(String line) {
-        List<String> cells = new ArrayList<>();
-        StringBuilder cell = new StringBuilder();
-        int codeDelimiter = 0;
-        for (int index = 0; index < line.length(); index++) {
-            char value = line.charAt(index);
-            if (value == '\\' && index + 1 < line.length() && line.charAt(index + 1) == '|') {
-                cell.append('|');
-                index++;
-                continue;
-            }
-            if (value == '`') {
-                int end = index + 1;
-                while (end < line.length() && line.charAt(end) == '`') end++;
-                int run = end - index;
-                if (codeDelimiter == 0) codeDelimiter = run;
-                else if (run == codeDelimiter) codeDelimiter = 0;
-                cell.append(line, index, end);
-                index = end - 1;
-                continue;
-            }
-            if (value == '|' && codeDelimiter == 0) {
-                cells.add(cell.toString());
-                cell.setLength(0);
-            } else cell.append(value);
-        }
-        cells.add(cell.toString());
-        if (!cells.isEmpty() && cells.get(0).isBlank() && line.stripLeading().startsWith("|")) cells.remove(0);
-        if (!cells.isEmpty() && cells.get(cells.size() - 1).isBlank() && line.stripTrailing().endsWith("|")) {
-            cells.remove(cells.size() - 1);
-        }
-        return cells;
+        return atf.governance.markdown.MarkdownSource.tableCells(line).stream()
+                .map(cell -> cell.replace("\\|", "|")).collect(Collectors.toList());
     }
 
     private static void validateReadmeStyle(Path root, Path file, List<String> lines, List<String> violations) {
@@ -507,8 +477,8 @@ public final class MarkdownDocumentationRules {
     private static void validateFeedback(Path root, List<String> violations) throws Exception {
         Path register = root.resolve("docs/feedback/README.md");
         if (!Files.isRegularFile(register)) return;
-        List<String> lines = withoutFences(Files.readAllLines(register), root, register,
-                new ArrayList<>(), new HashSet<>());
+        List<String> lines = atf.governance.documentation.profiled.FeedbackTableRules.policyLines(
+                Files.readString(register), "<!-- feedback:empty -->");
         Set<String> seen = new HashSet<>();
         boolean active = false;
         boolean verified = false;
@@ -945,52 +915,30 @@ public final class MarkdownDocumentationRules {
 
     public static List<String> withoutFences(List<String> lines, Path root, Path file, List<String> violations,
                                                Set<Path> diagramDocuments, boolean english) {
-        List<String> visible = new ArrayList<>();
-        String fence = null;
-        String language = "";
-        int opening = -1;
-        List<String> diagram = new ArrayList<>();
-        for (int index = 0; index < lines.size(); index++) {
-            String line = lines.get(index);
-            Matcher candidate = FENCE.matcher(line);
-            if (fence == null && candidate.matches()) {
-                fence = candidate.group(1);
-                language = candidate.group(2).strip();
-                opening = index;
-                if (language.isBlank()) violations.add(location(root, file, index)
-                        + "DOC-FENCE-LANGUAGE declare a language or text for a literal output block");
-                diagram.clear();
-                visible.add("");
-            } else if (fence != null && candidate.matches()
-                    && candidate.group(1).charAt(0) == fence.charAt(0)
-                    && candidate.group(1).length() >= fence.length() && candidate.group(2).isBlank()) {
-                if (language.equals("mermaid")) {
-                    inspectDiagram(root, file, opening, diagram, violations);
-                    diagramDocuments.add(file);
-                    int next = index + 1;
-                    while (next < lines.size() && lines.get(next).isBlank()) next++;
-                    if (next == lines.size() || lines.get(next).strip().matches("^(?:#{1,6}\\s|```|~~~|</details>).*")) {
-                        violations.add(location(root, file, index) + "DOC-DIAGRAM-LEGEND explain the diagram immediately after its fence");
-                    }
-                }
-                fence = null;
-                visible.add("");
-            } else if (fence != null) {
-                if (language.equals("mermaid")) {
-                    diagram.add(line);
-                    // Link validation still ignores all fenced examples.
-                    if (english && ROMANIAN_PROSE.matcher(line).find()) {
-                        violations.add(location(root, file, index) + "DOC-LANGUAGE known Romanian marker in diagram labels");
-                    }
-                    if (!line.stripLeading().startsWith("%%") && EDITORIAL_ARTIFACT.matcher(line).find()) {
-                        violations.add(location(root, file, index) + "DOC-EDITORIAL remove unresolved translation or drafting markers from diagram labels");
-                    }
-                }
-                visible.add("");
-            } else visible.add(line);
+        var source = atf.governance.markdown.MarkdownSource.parse(String.join("\n", lines));
+        for (var block : source.blocks()) {
+            int opening = block.start() - 1;
+            if (block.language().isBlank()) violations.add(location(root, file, opening)
+                    + "DOC-FENCE-LANGUAGE declare a language or text for a literal output block");
+            if (!block.closed()) violations.add(location(root, file, opening) + "DOC-FENCE close the declared block");
+            if (!block.language().equals("mermaid")) continue;
+            List<String> diagram = List.of(block.body().split("\n", -1));
+            for (int index = 0; index < diagram.size(); index++) {
+                String line = diagram.get(index);
+                if (english && ROMANIAN_PROSE.matcher(line).find()) violations.add(location(root, file, block.start() + index)
+                        + "DOC-LANGUAGE known Romanian marker in diagram labels");
+                if (!line.stripLeading().startsWith("%%") && EDITORIAL_ARTIFACT.matcher(line).find())
+                    violations.add(location(root, file, block.start() + index) + "DOC-EDITORIAL remove unresolved translation or drafting markers from diagram labels");
+            }
+            if (!block.closed()) continue;
+            inspectDiagram(root, file, opening, diagram, violations);
+            diagramDocuments.add(file);
+            int next = block.end();
+            while (next < lines.size() && lines.get(next).isBlank()) next++;
+            if (next == lines.size() || lines.get(next).strip().matches("^(?:#{1,6}\\s|\u0060\u0060\u0060|~~~|</details>).*"))
+                violations.add(location(root, file, block.end() - 1) + "DOC-DIAGRAM-LEGEND explain the diagram immediately after its fence");
         }
-        if (fence != null) violations.add(location(root, file, opening) + "DOC-FENCE close the " + fence + " block");
-        return visible;
+        return source.visibleLines();
     }
 
     private static void inspectDiagram(Path root, Path file, int opening, List<String> lines, List<String> violations) {
@@ -1001,70 +949,28 @@ public final class MarkdownDocumentationRules {
         }
     }
 
-    private static void validateLinks(Path root, Path file, List<String> lines, List<String> violations) throws Exception {
-        Set<String> definitions = new HashSet<>();
-        for (int index = 0; index < lines.size(); index++) {
-            Matcher definition = REFERENCE_DEFINITION.matcher(lines.get(index));
-            if (definition.matches()) {
-                definitions.add(referenceId(definition.group(1)));
-                validateTarget(root, file, index, definition.group(2) == null ? definition.group(3) : definition.group(2), violations);
-            }
-        }
-        for (int index = 0; index < lines.size(); index++) {
-            String line = lines.get(index);
-            if (REFERENCE_DEFINITION.matcher(line).matches()) continue;
-            Matcher link = LINK.matcher(line);
-            List<int[]> inlineRanges = new ArrayList<>();
-            while (link.find()) {
-                if (escaped(line, link.start())) continue;
-                inlineRanges.add(new int[]{link.start(), link.end()});
-                String target = link.group(1).strip();
-                if (target.startsWith("<")) target = target.substring(1, target.indexOf('>'));
-                else target = target.replaceFirst("\\s+[\"'].*$", "");
-                validateTarget(root, file, index, target, violations);
-            }
-            Matcher reference = REFERENCE.matcher(line);
-            while (reference.find()) {
-                if (escaped(line, reference.start())) continue;
-                int start = reference.start();
-                if (inlineRanges.stream().anyMatch(range -> start >= range[0] && start < range[1])) continue;
-                if (reference.group(2) != null) {
-                    String id = reference.group(2).isEmpty() ? reference.group(1) : reference.group(2);
-                    if (!definitions.contains(referenceId(id))) {
-                        violations.add(location(root, file, index) + "DOC-LINK missing reference definition: " + id);
-                    }
-                }
-            }
+    private static void validateLinks(Path root, Path file, List<String> lines, List<String> violations) {
+        var shared = new ArrayList<atf.governance.documentation.DocumentationGovernanceSupport.Violation>();
+        atf.governance.documentation.links.DocumentationLocalLinks.validate(file, root, lines,
+                atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
+        for (var finding : shared) {
+            String code = finding.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK";
+            String observed = finding.finding().replace("local link points to missing HTML fragment:", "missing HTML fragment:")
+                    .replace("local link points to missing target:", "missing target:");
+            violations.add(finding.file().toString().replace('\\', '/') + ":" + finding.line() + ' ' + code + ' ' + observed);
         }
     }
 
-    private static void validateTarget(Path root, Path file, int index, String target, List<String> violations) throws Exception {
-        if (target.matches("(?i)^(?:https?|mailto):.*") || target.contains("${")) return;
-        try {
-            int fragment = target.indexOf('#');
-            String path = decode(fragment < 0 ? target : target.substring(0, fragment));
-            String anchor = fragment < 0 ? "" : decode(target.substring(fragment + 1));
-            Path destination = path.isEmpty() ? file : file.getParent().resolve(path).normalize();
-            if (!destination.toAbsolutePath().startsWith(root.toAbsolutePath().normalize())) {
-                violations.add(location(root, file, index) + "DOC-LINK keep repository links inside the checkout: " + target);
-            } else if (!Files.exists(destination)) {
-                violations.add(location(root, file, index) + "DOC-LINK missing target: " + target);
-            } else if (!anchor.isEmpty() && destination.toString().toLowerCase(Locale.ROOT).endsWith(".md")
-                    && !anchors(Files.readAllLines(destination)).contains(anchor)) {
-                violations.add(location(root, file, index) + "DOC-ANCHOR missing fragment: " + target);
-            } else if (!anchor.isEmpty() && destination.toString().toLowerCase(Locale.ROOT).endsWith(".html")) {
-                Matcher htmlAnchor = Pattern.compile("(?is)\\bid=[\"']([^\"']+)[\"']").matcher(Files.readString(destination));
-                Set<String> ids = new HashSet<>();
-                while (htmlAnchor.find()) ids.add(htmlAnchor.group(1));
-                if (!ids.contains(anchor)) violations.add(location(root, file, index) + "DOC-ANCHOR missing HTML fragment: " + target);
-            }
-        } catch (IllegalArgumentException invalid) {
-            violations.add(location(root, file, index) + "DOC-LINK invalid path or percent escape: " + target);
+    private static void validateTarget(Path root, Path file, int index, String target, List<String> violations) {
+        var shared = new ArrayList<atf.governance.documentation.DocumentationGovernanceSupport.Violation>();
+        atf.governance.documentation.links.DocumentationLocalLinks.validateTarget(file, root, index + 1, target,
+                atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
+        for (var finding : shared) {
+            String code = finding.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK";
+            String observed = finding.finding().replace("local link points to missing HTML fragment:", "missing HTML fragment:")
+                    .replace("local link points to missing target:", "missing target:");
+            violations.add(finding.file().toString().replace('\\', '/') + ":" + finding.line() + ' ' + code + ' ' + observed);
         }
-    }
-
-    private static String referenceId(String id) {
-        return id.strip().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
 
     public static List<String> withoutInlineCode(List<String> lines) {

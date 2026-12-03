@@ -47,14 +47,8 @@ final class ProjectReviewInputs {
             if (!Files.isRegularFile(root.resolve(marker), LinkOption.NOFOLLOW_LINKS))
                 throw new IOException("PORT-ROOT: restore the explicit project marker " + marker);
         try {
-            var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
-            factory.setNamespaceAware(true);
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
-            factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            var model = factory.newDocumentBuilder().parse(root.resolve("pom.xml").toFile()).getDocumentElement();
+            var model = atf.governance.xml.XmlDocuments.parse(root.resolve("pom.xml"),
+                    atf.governance.xml.XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
             if (!"project".equals(model.getLocalName()) || model.getNamespaceURI() != null
                     && !model.getNamespaceURI().equals("http://maven.apache.org/POM/4.0.0"))
                 throw new IOException("PORT-ROOT: select an ordinary Maven project model.");

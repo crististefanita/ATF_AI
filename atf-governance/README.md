@@ -18,6 +18,7 @@ Governance protects module boundaries, source discipline, test selection and doc
 
 | Technology | Role in this module | Maven scope |
 |---|---|---|
+| [Governance Kit](../docs/governance/shared/README.md) | Portable inspection algorithms and immutable facts | `compile` |
 | TestNG | Lifecycle hooks and test contracts | `compile` |
 | ArchUnit | Compiled runtime dependency boundaries | `test` |
 | [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `test` |
@@ -29,7 +30,7 @@ Governance protects module boundaries, source discipline, test selection and doc
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
 
-Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) sets the Java 11 target.
+Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) keeps application modules on Java 11; this governance module targets Java 21 for the pinned shared library.
 
 </details>
 
@@ -57,7 +58,7 @@ flowchart LR
 <a id="auditable-quality-maintenance"></a>
 ## Auditable quality maintenance
 
-The JDK-only [QualityAudit entry point](src/main/java/com/atf/governance/QualityAudit.java)
+The [QualityAudit entry point](src/main/java/com/atf/governance/QualityAudit.java)
 coordinates native governance and static analyzers from a frozen checkout.
 It preserves original reports, rejects incomplete inputs and checks main/test scope.
 The [audit guide](../docs/quality/Static_Analysis.md#maintained-audit-command) owns collapsed
@@ -70,7 +71,7 @@ owns configuration facts behind the existing Markdown facade.
 
 [Anchor projection](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
 and [code spans](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
-have separate parser owners. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+delegate to one shared lexical and anchor implementation. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
 defines supported targets and literal-context controls.
 
 ## Reusable project review
@@ -96,7 +97,7 @@ the target's accepted rules before promotion into a local gate.
 |---|---|
 | [Main rules](src/main/java/com/atf/governance) | Architecture, source, documentation and translation inspection |
 | [Annotated contracts](src/test/java) | Existing governance checks, source discipline and negative fixtures |
-| [Method inventory](src/test/resources/governance) | All 637 maintained methods across seven module test trees |
+| [Method inventory](src/test/resources/governance) | All 660 maintained methods across seven module test trees |
 | [Default suite](src/test/resources/suites/framework-governance.xml) | Explicit owned class selection |
 
 Runtime libraries are test dependencies for provider discovery and compilation
@@ -141,8 +142,8 @@ Preserve original outcomes, verify the repair and keep its proof boundary explic
 
 The [review component](tools/readme-rendering.mjs) compares local captures with
 source labels and checks effective text size, clipping, tables and the paired
-desktop-width matrix. Node.js 18+ runs these optional verification tools; it is not
-a Maven runtime dependency of the rule library.
+desktop-width matrix. These optional tools require Node.js `>=24.22.3 <25`,
+as pinned by the tools descriptor. Node is not a Maven runtime dependency.
 
 <details>
 <summary>Run rendering component controls</summary>
@@ -171,3 +172,13 @@ bound to their revisions, with the [policy limits](../docs/governance/Code_And_D
 Installed-adapter comparisons and registry discovery are verified here.
 Neutral actions belong to Core and real-browser contracts to each adapter;
 see [test owners](../docs/Module_Test_Ownership.md).
+
+## Shared implementation and local acceptance
+
+[The shared governance contract](../docs/governance/shared/README.md) maps reusable mechanisms, thin compatibility facades and retained project authority. Native TestNG fixtures remain the acceptance oracle.
+
+[Shared maintenance tooling](../tools/README.md) documents the pinned loader, project profiles and binary tool archive.
+
+Diagram legend structure, word budgets and static Living HTML checks use the same common bullet projection. [Local presentation profiles](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) retain module names, overview rows and suite routes; [legend policy](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) retains calibrated labels and budgets.
+
+Source checks preserve existing negative and repaired fixtures; actual rendering and relationship meaning still need independent review.

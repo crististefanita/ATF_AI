@@ -50,6 +50,11 @@ test('all runs the existing safe checks and isolates the advisory tools and Exte
   const selected = id => steps.find(step => step.id === id);
   assert.equal(selected('quality').requiresStep, 'quality-bootstrap');
   assert.equal(selected('quality').outputArgument, '--output');
+  const descriptor=JSON.parse(await readFile(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary;
+  assert.deepEqual(selected('quality').args,['-cp',[
+    'atf-governance/target/classes',descriptor.jar,...descriptor.dependencies.map(dependency=>dependency.jar),
+  ].join(path.delimiter),'com.atf.governance.QualityAudit']);
+  assert.ok(selected('quality').sources.some(source=>source.path==='lib/library-provenance.json'));
   assert.ok(selected('coverage').args.includes('-Pcoverage-audit'));
   assert.ok(selected('extent').args.includes('-Paggregate'));
   assert.ok(selected('extent').sources.some(source => source.path.endsWith('/framework-aggregate.xml')));
@@ -91,4 +96,22 @@ test('invalid selectors and unresolved or live suite sources stop planning', asy
     await writeFile(target, contents);
   }));
   await assert.rejects(resolvePlan(copy, 'extent'), /Unreviewed selection in .*framework-aggregate\.xml/);
+});
+
+test('quality planning refuses altered shared dependencies and restores its portable pinned classpath after repair',async t=>{
+  const plan=await planAtRoot('quality'),copy=await mkdtemp(path.join(os.tmpdir(),'atf-quality-plan-'));
+  t.after(()=>rm(copy,{recursive:true,force:true}));
+  const descriptor=JSON.parse(await readFile(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary;
+  const dependencies=[descriptor,...descriptor.dependencies];
+  const paths=new Set([...plan.steps.flatMap(step=>step.sources.map(source=>source.path)),...dependencies.map(dependency=>dependency.jar)]);
+  await Promise.all([...paths].map(async relative=>{
+    const target=path.join(copy,relative);await mkdir(path.dirname(target),{recursive:true});
+    await writeFile(target,await readFile(path.join(root,relative)));
+  }));
+  const jar=path.join(copy,descriptor.dependencies[0].jar),original=await readFile(jar);
+  await writeFile(jar,Buffer.concat([original,Buffer.from('changed')]));
+  await assert.rejects(resolvePlan(copy,'quality'),/QUALITY-CLASSPATH: restore the published dependency bytes/);
+  await writeFile(jar,original);
+  const repaired=(await resolvePlan(copy,'quality')).steps.find(step=>step.id==='quality');
+  assert.deepEqual(repaired.args,plan.steps.find(step=>step.id==='quality').args);
 });

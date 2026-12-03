@@ -1325,6 +1325,10 @@ public class FrameworkArchitectureGovernanceTest {
                 String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
                 String owner = directory + name + ".java";
                 fixture.write(owner, "package " + namespace + "; public class " + name + " {}");
+                if (Set.of("MarkdownAnchorRules", "MarkdownCodeSpans", "DiagramLegendRules").contains(name)) {
+                    assertFinding(FrameworkArchitectureRules.validate(fixture.root), "SHARED-GOVERNANCE");
+                    fixture.write(owner, Files.readString(GovernanceFiles.root().resolve(owner)));
+                }
                 assertValid(FrameworkArchitectureRules.validate(fixture.root));
                 String extra = directory + "Unreviewed.java";
                 fixture.write(extra, "package " + namespace + "; public class Unreviewed {}");

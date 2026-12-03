@@ -258,7 +258,57 @@ public final class QualityAudit {
             String relative = "com/atf/governance/" + name + ".class";
             result.put(relative, QualityAuditInputs.sha(Files.readAllBytes(classes.resolve(relative))));
         }
+        result.putAll(libraryBindings(root));
         return result;
+    }
+
+    /** The actual CLI binds loaded report/XML algorithms to the frozen checkout's physical publications. */
+    static Map<String, String> libraryBindings(Path root) throws Exception {
+        try {
+            Element module = GovernanceFiles.pom(root.resolve("atf-governance/pom.xml"));
+            String version = dependencyVersion(root, module, "atf-governance-kit");
+            var result = new LinkedHashMap<String, String>();
+            verifyLibrary(root, "atf-governance-kit", version, result, atf.governance.reports.NativeAnalyzerReports.class,
+                    atf.governance.reports.NativeTestReports.class, atf.governance.reports.NativeXmlReports.class,
+                    atf.governance.xml.XmlDocuments.class);
+            Element kit = GovernanceFiles.pom(root.resolve("lib/atf-governance-kit-" + version + ".pom"));
+            String coreVersion = dependencyVersion(root, kit, "atf-core");
+            verifyLibrary(root, "atf-core", coreVersion, result, atf.core.files.AtfJavaSourceReferences.class);
+            return java.util.Collections.unmodifiableMap(result);
+        } catch (Exception invalid) {
+            throw new java.io.IOException("QUALITY-RUNNER-DRIFT: Repair hint: Bootstrap the pinned binary pairs and launch the audit with those exact archives; retain the failed evidence. Owner: docs/quality/Static_Analysis.md.", invalid);
+        }
+    }
+
+    private static String dependencyVersion(Path root, Element pom, String artifact) throws Exception {
+        var declarations = GovernanceFiles.children(GovernanceFiles.child(pom, "dependencies"), "dependency").stream()
+                .filter(item -> "atf.api".equals(GovernanceFiles.text(item, "groupId", ""))
+                        && artifact.equals(GovernanceFiles.text(item, "artifactId", ""))).toList();
+        if (declarations.size() != 1) throw new IllegalArgumentException("One declared pinned library dependency required");
+        String version = GovernanceFiles.text(declarations.get(0), "version", "");
+        if (version.isBlank()) {
+            Element parent = GovernanceFiles.pom(root.resolve("pom.xml"));
+            var managed = GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.child(parent, "dependencyManagement"), "dependencies"), "dependency").stream()
+                    .filter(item -> "atf.api".equals(GovernanceFiles.text(item, "groupId", ""))
+                            && artifact.equals(GovernanceFiles.text(item, "artifactId", ""))).toList();
+            if (managed.size() != 1) throw new IllegalArgumentException("One managed pinned library version required");
+            version = GovernanceFiles.text(managed.get(0), "version", "");
+        }
+        if (version.startsWith("\u0024{")) version = GovernanceFiles.text(GovernanceFiles.child(GovernanceFiles.pom(root.resolve("pom.xml")), "properties"),
+                version.substring(2, version.length() - 1), "");
+        if (!version.matches("[A-Za-z0-9_.-]+")) throw new IllegalArgumentException("Literal pinned library version required");
+        return version;
+    }
+
+    private static void verifyLibrary(Path root, String artifact, String version, Map<String, String> bindings, Class<?>... anchors) throws Exception {
+        String jar = "lib/" + artifact + '-' + version + ".jar", pom = "lib/" + artifact + '-' + version + ".pom";
+        String jarHash = atf.governance.evidence.CanonicalFiles.digest(root.resolve(jar));
+        String pomHash = atf.governance.evidence.CanonicalFiles.digest(root.resolve(pom));
+        var pair = new atf.governance.publication.PublishedLibrary.Pair("atf.api:" + artifact + ':' + version, jar, pom, jarHash, pomHash);
+        for (Class<?> anchor : anchors) atf.governance.publication.PublishedLibrary.verifyPair(root, pair,
+                atf.governance.LibraryIdentity.loaded(anchor));
+        bindings.put(jar, jarHash);
+        bindings.put(pom, pomHash);
     }
 
     private static int maven(Path root, Path phase, Path home, Path repository, List<String> goals) throws Exception {

@@ -9,6 +9,10 @@
   <name>atf-governance</name>
   <dependencies>
     <dependency>
+      <groupId>atf.api</groupId>
+      <artifactId>atf-governance-kit</artifactId>
+    </dependency>
+    <dependency>
       <groupId>com.tngtech.archunit</groupId>
       <artifactId>archunit</artifactId>
       <version>1.5.1</version>
@@ -53,6 +57,7 @@
     </dependency>
   </dependencies>
   <properties>
+    <maven.compiler.release>21</maven.compiler.release>
     <atf.governance.suite>src/test/resources/suites/framework-governance.xml</atf.governance.suite>
   </properties>
   <build>

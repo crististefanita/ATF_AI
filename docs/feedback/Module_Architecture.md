@@ -35,12 +35,13 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-Pending boundary: file traversal, shared Markdown interpretation and cross-document
-orchestration remain in the facade. Extract by interpretation responsibility;
-file size alone does not justify moving untested complexity.
+Pending boundary: project-specific cross-document orchestration and the retained
+Living HTML contract still share the local policy facade. Common traversal,
+Markdown interpretation and reusable evaluators now belong to the shared-library
+candidate; [M-019](#m-019) tracks its native qualification.
 
-- Extract the remaining shared traversal/interpretation and cross-document responsibilities, preserving callers,
-  diagnostic tokens, observed evidence and recheck hints.
+- Separate local orchestration from the Living HTML policy when independently
+  justified, preserving callers, diagnostic tokens, observations and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing
   executable identities, negative cases and repaired controls. Include formatted
   prose and literal/comment counterexamples when changing interpretation rules.
@@ -140,3 +141,10 @@ contracts; they do not relabel a historical execution as current acceptance.
 <a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
 
 </details>
+
+<a id="m-019"></a>
+## M-019 — Shared governance acceptance
+
+Qualify the pinned shared library through all retained source, architecture, documentation and quality-report fixtures. Preserve TestNG identities and application Java 11 targets; require Java 21 only in governance. Confirm one compiler task for each admitted source-analysis batch, immutable facts and rejection/repair of renamed copied engines.
+
+Native report parsing must preserve processing failures, exact testcase totals, frozen source ownership and complete main/test inventories. The [shared contract](../governance/shared/README.md) owns the mechanism/policy boundary. Retire this pending item only after real native qualification and paired documentation review.
