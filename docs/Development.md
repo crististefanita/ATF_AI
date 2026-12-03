@@ -1,6 +1,8 @@
 <a id="isolated-development-and-synchronization"></a>
 # Dezvoltare izolată și sincronizare
 
+Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](governance/shared/README.md) necesită Java 21 numai în guvernanță.
+
 <a id="working-roles"></a>
 ## Rolurile locațiilor
 

@@ -189,8 +189,8 @@ Numai datele declarate pentru publicație/istoric de la rădăcină sunt în afa
 guvernanței surselor; un director artifacts din surse rămâne guvernat. Protocolul se bazează
 pe revizuire susținută de dovezi; nu pretinde un test universal de analiză semantică.
 
-Înaintea publicării, rulează verificatorul opțional de mentenanță Node 20+ din
-rădăcina reactorului ATF_AI. Git trebuie să fie disponibil pentru ținte cu metadate Git:
+Înaintea publicării, rulează verificatorul opțional de mentenanță cu Node.js
+`>=24.22.3 <25` din rădăcina reactorului ATF_AI. Git este necesar pentru o sursă cu Git:
 
 ```powershell
 $targetRoot = (Resolve-Path -LiteralPath $env:ATLAS_SOURCE_ROOT -ErrorAction Stop).Path

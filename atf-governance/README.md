@@ -18,6 +18,7 @@ Guvernanța protejează granițele modulelor, disciplina surselor, selecția tes
 
 | Tehnologie | Rol în modul | Scop Maven |
 |---|---|---|
+| [Governance Kit](../docs/governance/shared/README.md) | Algoritmi portabili de inspecție și fapte imuabile | `compile` |
 | TestNG | Hook-uri de ciclu de viață și contracte de test | `compile` |
 | ArchUnit | Limitele dependențelor compilate de execuție | `test` |
 | [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `test` |
@@ -30,6 +31,7 @@ Guvernanța protejează granițele modulelor, disciplina surselor, selecția tes
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
 
 Coordonate: `com.ai:atf-governance:1.0.0`. [Părintele](../pom.xml) stabilește ținta Java 11.
+Numai guvernanța țintește Java 21; modulele aplicației păstrează Java 11.
 
 </details>
 
@@ -57,8 +59,8 @@ flowchart LR
 <a id="auditable-quality-maintenance"></a>
 ## Mentenanță auditabilă a calității
 
-[Punctul de intrare QualityAudit](src/main/java/com/atf/governance/QualityAudit.java),
-bazat pe JDK, coordonează guvernanța nativă și analizoarele dintr-o copie fixată.
+[Punctul de intrare QualityAudit](src/main/java/com/atf/governance/QualityAudit.java)
+coordonează guvernanța nativă și analizoarele dintr-o copie fixată.
 Păstrează rapoartele originale, respinge intrările incomplete și verifică scopul main/test.
 [Ghidul auditului](../docs/quality/Static_Analysis.md#maintained-audit-command) deține comenzile
 colapsate, stările, limitele blocării și structura dovezilor.
@@ -70,7 +72,7 @@ deține faptele configurației în spatele fațadei Markdown existente.
 
 [Proiecția ancorelor](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
 și [fragmentele de cod](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
-au responsabili separați. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+deleagă către o singură implementare comună lexicală și pentru ancore. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
 definește țintele suportate și controalele contextelor literale.
 
 <a id="ownership"></a>
@@ -98,7 +100,7 @@ față de regulile acceptate ale țintei, înainte de adoptarea ca poartă local
 |---|---|
 | [Reguli main](src/main/java/com/atf/governance) | Inspecția arhitecturii, surselor, documentației și traducerilor |
 | [Contracte adnotate](src/test/java) | Verificări existente de guvernanță, disciplină a surselor și fixture-uri negative |
-| [Inventar de metode](src/test/resources/governance) | Toate cele 637 de metode menținute din cele șapte rădăcini de test |
+| [Inventar de metode](src/test/resources/governance) | Toate cele 660 de metode menținute din cele șapte rădăcini de test |
 | [Suită implicită](src/test/resources/suites/framework-governance.xml) | Selecție explicită a claselor proprii |
 
 Bibliotecile runtime sunt dependențe de test pentru descoperirea furnizorilor și
@@ -145,8 +147,8 @@ un eșec. Păstrează rezultatele originale, verifică repararea și explică li
 
 [Componenta de verificare](tools/readme-rendering.mjs) compară capturile locale
 cu etichetele sursei și verifică dimensiunea textului, tăierile, tabelele și
-matricea EN/RO de lățimi desktop. Node.js 18+ execută aceste unelte opționale de
-verificare; nu este o dependență Maven de execuție a bibliotecii de reguli.
+matricea EN/RO de lățimi desktop. Aceste unelte opționale cer Node.js `>=24.22.3 <25`,
+conform descriptorului uneltelor. Node nu este o dependență Maven de execuție.
 
 <details>
 <summary>Rulează controalele componentei de randare</summary>
@@ -176,3 +178,14 @@ Capturile istorice rămân legate de reviziile lor, cu [limitele politicii](../d
 Comparațiile structurale dintre adaptoarele instalate și descoperirea registrului
 sunt verificate aici. Acțiunile neutre aparțin Core, iar browser-ul real fiecărui
 adaptor; vezi [proprietarii testelor](../docs/Module_Test_Ownership.md).
+
+<a id="shared-implementation-and-local-acceptance"></a>
+## Implementare comună și acceptanță locală
+
+[Contractul guvernanței comune](../docs/governance/shared/README.md) descrie mecanismele reutilizabile, fațadele subțiri de compatibilitate și autoritatea păstrată a proiectului. Cazurile TestNG native rămân oracolul acceptanței.
+
+[Uneltele comune de mentenanță](../tools/README.md) documentează încărcătorul fixat, profilurile proiectului și arhiva binară a uneltelor.
+
+Structura legendelor, limitele de cuvinte și verificările Living HTML folosesc aceeași proiecție comună a bullet-urilor. [Profilurile locale](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) păstrează modulele, rândurile prezentării și rutele suitelor; [politica legendelor](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) păstrează etichetele și limitele calibrate.
+
+Verificările păstrează cazurile negative și reparate; randarea reală și sensul relațiilor cer în continuare o revizie independentă.

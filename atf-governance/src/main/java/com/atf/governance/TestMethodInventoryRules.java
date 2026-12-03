@@ -4,14 +4,8 @@ import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.JavacTask;
 
 import javax.lang.model.element.Modifier;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -28,10 +22,10 @@ import java.util.stream.Collectors;
 /** Pins executable TestNG method identities independently of the selected class list. */
 final class TestMethodInventoryRules {
     static final String INVENTORY = "atf-governance/src/test/resources/governance/test-method-inventory.txt";
-    private static final String INVENTORY_SHA256 = "e102e4b64c285764e757d3ec1ce6c9f45e26bd7775a5d42061d30c5e531ee380";
+    private static final String INVENTORY_SHA256 = "53d7a196acf423479418dfa448711fab98219bc9b7a260d91b50c280ea7093ae";
 
     static final String OWNER_INVENTORY = "atf-governance/src/test/resources/governance/test-class-owners.txt";
-    private static final String OWNER_SHA256 = "8c2dd0f7d321c5a9c913ac808c798b66a802ac941fe8baaba124d1e2a272ca11";
+    private static final String OWNER_SHA256 = "542dab13aac7fd6b028fadf6dabced51adf7afe2d3d140942a8084ce8a5827eb";
 
     private TestMethodInventoryRules() { }
 
@@ -48,8 +42,10 @@ final class TestMethodInventoryRules {
                 .collect(Collectors.toList());
         List<String> violations = validateEntries(expected);
         Set<String> current = new TreeSet<>();
+        List<Path> testSources = new ArrayList<>();
         for (String module : GovernanceFiles.MODULES)
-            current.addAll(inventory(root.resolve(module).resolve("src/test/java"), violations));
+            testSources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java"));
+        current.addAll(inventory(root, testSources, violations));
         violations.addAll(compare(expected, current));
         violations.addAll(validateOwners(root, current));
         return violations.stream().distinct().collect(Collectors.toList());
@@ -131,14 +127,18 @@ final class TestMethodInventoryRules {
             violations.add("TEST-METHOD-SOURCE source inventory must not be empty");
             return Set.of();
         }
-        var compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) throw new IllegalStateException("Test method governance requires a JDK compiler");
-        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        return inventory(sourceRoot, sources, violations);
+    }
+
+    private static Set<String> inventory(Path root, List<Path> sources, List<String> violations) throws IOException {
+        if (sources.isEmpty()) {
+            violations.add("TEST-METHOD-SOURCE source inventory must not be empty");
+            return Set.of();
+        }
         Set<String> methods = new TreeSet<>();
-        try (StandardJavaFileManager files = compiler.getStandardFileManager(diagnostics, null, StandardCharsets.UTF_8)) {
-            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
-                    List.of("-proc:none", "--release", "11"), null, files.getJavaFileObjectsFromPaths(sources));
-            for (CompilationUnitTree unit : task.parse()) {
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
+            for (var selected : context.sources()) {
+                CompilationUnitTree unit = selected.facts().tree();
                 boolean imported = unit.getImports().stream().anyMatch(value -> !value.isStatic()
                         && Set.of("org.testng.annotations.Test", "org.testng.annotations.*")
                         .contains(value.getQualifiedIdentifier().toString()));
@@ -164,9 +164,9 @@ final class TestMethodInventoryRules {
                     }
                 }
             }
+        } catch (atf.governance.jvm.JavaSourceContext.AnalysisException invalid) {
+            for (var problem : invalid.problems()) violations.add("TEST-METHOD-SOURCE " + problem.file() + ':' + problem.line() + ": " + problem.message());
         }
-        diagnostics.getDiagnostics().stream().filter(value -> value.getKind() == Diagnostic.Kind.ERROR)
-                .forEach(value -> violations.add("TEST-METHOD-SOURCE " + value));
         return methods;
     }
 

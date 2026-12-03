@@ -182,14 +182,8 @@ public final class StaticAnalysisRules {
     }
 
     private static void validateCheckstyle(Path file, List<String> findings) throws Exception {
-        javax.xml.parsers.DocumentBuilderFactory parser = javax.xml.parsers.DocumentBuilderFactory.newInstance();
-        parser.setFeature(javax.xml.XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        parser.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        parser.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        parser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-        parser.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        parser.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        Element checker = parser.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
+        Element checker = atf.governance.xml.XmlDocuments.parse(file,
+                atf.governance.xml.XmlDocuments.DtdPolicy.INERT).getDocumentElement();
         List<Element> walkers = GovernanceFiles.children(checker, "module");
         List<Element> checks = walkers.size() == 1 ? GovernanceFiles.children(walkers.get(0), "module") : List.of();
         Set<String> reviewed = Set.of("AvoidStarImport", "RedundantImport", "UnusedImports", "OneStatementPerLine",

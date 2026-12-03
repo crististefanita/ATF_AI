@@ -142,7 +142,7 @@ testare documentată și nu acceptă o aplicație.
 <a id="compiler-and-runtime-boundary"></a>
 ## Limita compilatorului și a execuției
 
-CLI-ul portabil este compilat pentru formatul fișierelor de clasă Java 11 și cere un JDK complet.
+CLI-ul portabil țintește fișiere de clasă Java 21 și necesită un JDK 21 complet. Modulele aplicației păstrează ținta Java 11.
 Compilatorul care rulează determină sintaxa Java acceptată; compatibilitatea
 fișierelor de clasă nu face validă sintaxa nouă a consumatorului pe un compilator mai vechi.
 

@@ -37,12 +37,11 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Limită deschisă: parcurgerea fișierelor, interpretarea Markdown comună și orchestrarea
-între documente rămân în fațadă. Extrage după responsabilitatea de interpretare;
-dimensiunea fișierului nu justifică mutarea complexității netestate.
+Limită deschisă: orchestrarea între documente specifică proiectului și contractul
+Living HTML păstrat împart încă fațada locală de politică. [Biblioteca de guvernanță](../governance/shared/README.md) deține parcurgerea comună, interpretarea Markdown și regulile reutilizabile.
 
-- Extrage responsabilitățile comune rămase de parcurgere, interpretare și coordonare între documente, păstrând apelanții,
-  codurile diagnosticelor, dovezile observate și indiciile de reverificare.
+- Separă orchestrarea locală de politica Living HTML când există o justificare
+  independentă, păstrând apelanții, codurile, observațiile și indiciile de reverificare.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
   executabile, cazurile negative și controalele reparate existente. Include proză
   formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
@@ -127,5 +126,10 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 <a id="m-015"></a>
 <a id="m-015-governed-story-directories-and-diagrams"></a>
 <a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
+
+<a id="m-019"></a>
+<a id="m-019--shared-governance-acceptance"></a>
+<a id="m-019--acceptanța-guvernanței-comune"></a>
+[Guvernanța comună](../governance/shared/README.md) descrie responsabilitatea implementării și acceptanța nativă.
 
 </details>

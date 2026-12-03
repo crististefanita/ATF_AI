@@ -6,6 +6,8 @@ Alegeți comportamentul protejat, modulul responsabil și cea mai mică verifica
 care îl poate observa. Strategia explică dovada; [ghidul comenzilor](Testing_Commands.md)
 deține rețetele de execuție, iar [ghidul de proiectare](Test_Design_Best_Practices.md) deține structura testelor.
 
+Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
+
 <a id="choose-the-proof-boundary"></a>
 ## Alegeți limita dovezii
 

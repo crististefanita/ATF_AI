@@ -9,17 +9,13 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.ModifiersTree;
 import com.sun.source.tree.ParenthesizedTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.JavacTask;
+import com.sun.source.tree.TryTree;
+import com.sun.source.tree.MemberSelectTree;
+import com.sun.source.tree.MethodInvocationTree;
 import org.w3c.dom.Element;
+import com.sun.source.util.TreeScanner;
 
 import javax.lang.model.element.Modifier;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -91,11 +87,16 @@ public final class FrameworkArchitectureRules {
         List<String> violations = new ArrayList<>();
         Set<String> observedPauses = new HashSet<>();
         Set<String> observedConsoles = new HashSet<>();
+        List<Path> executionSources = new ArrayList<>();
         for (String module : GovernanceFiles.MODULES) {
             if (Set.of("atf-tests", "atf-governance").contains(module)) continue;
-            for (Path file : GovernanceFiles.files(root.resolve(module).resolve("src/main/java"), ".java")) {
+            executionSources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/main/java"), ".java"));
+        }
+        if (!executionSources.isEmpty()) try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, executionSources)) {
+            for (var selected : context.sources()) {
+                Path file = selected.path();
                 String source = GovernanceFiles.relative(root, file);
-                for (String event : JavaTypeReferences.executionPolicyEvents(Files.readString(file))) {
+                for (String event : JavaTypeReferences.executionPolicyEvents(selected.facts().tree())) {
                     if (event.equals("PAUSE")) {
                         observedPauses.add(source);
                         if (!PAUSE_OWNERS.contains(source)) violations.add(source + ": EXECUTION-PAUSE use the owned API/UI/contract sleeper");
@@ -185,15 +186,7 @@ public final class FrameworkArchitectureRules {
     }
 
     private static Element suite(Path file) throws Exception {
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
-        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        factory.setExpandEntityReferences(false);
-        return factory.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
+        return atf.governance.xml.XmlDocuments.parse(file, atf.governance.xml.XmlDocuments.DtdPolicy.INERT).getDocumentElement();
     }
 
     public static Set<String> executableTests(Path root, List<String> violations) throws Exception {
@@ -205,13 +198,9 @@ public final class FrameworkArchitectureRules {
             violations.add("SUITE-SOURCE verification source inventory must not be empty");
             return executable;
         }
-        javax.tools.JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) throw new IllegalStateException("Suite governance requires a JDK compiler");
-        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
-        try (StandardJavaFileManager files = compiler.getStandardFileManager(diagnostics, null, null)) {
-            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
-                    List.of("-proc:none", "--release", "11"), null, files.getJavaFileObjectsFromPaths(sources));
-            for (CompilationUnitTree unit : task.parse()) {
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
+            for (var selected : context.sources()) {
+                CompilationUnitTree unit = selected.facts().tree();
                 String namespace = unit.getPackageName() == null ? "" : unit.getPackageName().toString();
                 boolean imported = unit.getImports().stream().anyMatch(value -> !value.isStatic()
                         && Set.of("org.testng.annotations.Test", "org.testng.annotations.*")
@@ -244,9 +233,9 @@ public final class FrameworkArchitectureRules {
                     }
                 }
             }
+        } catch (atf.governance.jvm.JavaSourceContext.AnalysisException invalid) {
+            for (var problem : invalid.problems()) violations.add("SUITE-SOURCE " + problem.file() + ':' + problem.line() + ": " + problem.message());
         }
-        diagnostics.getDiagnostics().stream().filter(value -> value.getKind() == Diagnostic.Kind.ERROR)
-                .forEach(value -> violations.add("SUITE-SOURCE " + value));
         return executable;
     }
 
@@ -281,6 +270,58 @@ public final class FrameworkArchitectureRules {
                             + " must omit invocationCount or use a positive integer literal; observed invocationCount=" + assignment.getExpression());
                 }
             }
+        }
+    }
+
+    /** Shared algorithms are loaded from their publication; only these exact compatibility facades keep old names. */
+    public static List<String> validateSharedGovernance(Path root) throws Exception {
+        List<Path> sources = new ArrayList<>();
+        for (String module : GovernanceFiles.MODULES) for (String tree : List.of("main", "test"))
+            sources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/" + tree + "/java"), ".java"));
+        if (sources.isEmpty()) return List.of("SHARED-GOVERNANCE source inventory must not be empty");
+        var facades = List.of(
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/QualityAuditReports.java"),
+                        "com.atf.governance.QualityAuditReports", Set.of("atf.governance.reports.NativeAnalyzerReports",
+                        "atf.governance.reports.NativeTestReports", "atf.governance.reports.NativeXmlReports")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DiagramStyleRules.java"),
+                        "com.atf.governance.documentation.DiagramStyleRules", Set.of("atf.governance.markdown.MermaidGraph")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/JavaSourceScanner.java"),
+                        "com.atf.governance.JavaSourceScanner", Set.of("atf.governance.jvm.JavaLexicalFacts")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java"),
+                        "com.atf.governance.JavaTypeReferences", Set.of("atf.governance.jvm.JavaSourceParser",
+                        "atf.governance.jvm.references.ScopedJavaReferences", "atf.governance.jvm.references.JdkExecutionFacts")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java"),
+                        "com.atf.governance.documentation.markdown.MarkdownAnchorRules", Set.of("atf.governance.documentation.links.MarkdownAnchorIndex")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java"),
+                        "com.atf.governance.documentation.markdown.MarkdownCodeSpans", Set.of("atf.governance.markdown.MarkdownCodeSpans")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationEditionRules.java"),
+                        "com.atf.governance.documentation.DocumentationEditionRules", Set.of("atf.governance.documentation.html.EditionFiles")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTranslationRules.java"),
+                        "com.atf.governance.documentation.DocumentationTranslationRules", Set.of("atf.governance.documentation.html.TranslationProjection",
+                        "atf.governance.documentation.html.TranslationReviewRules", "atf.governance.documentation.html.HtmlEditionRules")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationReadabilityRules.java"),
+                        "com.atf.governance.documentation.DocumentationReadabilityRules", Set.of("atf.governance.documentation.readability.ReadabilityRules")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java"),
+                        "com.atf.governance.documentation.DocumentationPresentationRules", Set.of("atf.governance.documentation.diagram.DiagramPresentationRules",
+                        "atf.governance.documentation.profiled.TechnologyOverviewRules")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java"),
+                        "com.atf.governance.documentation.diagram.DiagramLegendRules", Set.of("atf.governance.documentation.diagram.WordLegendRules")));
+        var profile = atf.governance.ownership.LegacyImplementationRules.Profile.consumer(facades);
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
+            return atf.governance.ownership.LegacyImplementationRules.inspect(context, profile).stream()
+                    .map(finding -> finding.file() + ":" + finding.line() + " SHARED-GOVERNANCE "
+                            + finding.observed() + "; " + finding.hint()).collect(Collectors.toList());
         }
     }
 
@@ -325,7 +366,8 @@ public final class FrameworkArchitectureRules {
             }
             validatePom(module, GovernanceFiles.pom(pom), reactorVersion, graph.get(module), violations);
         }
-        for (String module : graph.keySet()) detectCycle(module, graph, new LinkedHashSet<>(), violations);
+        for (var cycle : atf.governance.graph.DirectedGraphs.cycles(graph))
+            violations.add("pom.xml: DEPENDENCY-CYCLE " + cycle.subList(0, cycle.size() - 1) + " -> " + cycle.get(cycle.size() - 1));
         Map<String, Source> sources = inventory(root, violations);
         for (Source source : sources.values()) validateSource(root, source, sources, violations);
         violations.addAll(validateApplicationTestSubjects(root, sources));
@@ -334,6 +376,7 @@ public final class FrameworkArchitectureRules {
         if (Files.isRegularFile(actionContract)) for (String finding : JavaTypeReferences.actionLifecycleProblems(Files.readString(actionContract)))
             violations.add(GovernanceFiles.relative(root, actionContract) + ": " + finding);
         validateServices(root, sources, violations);
+        violations.addAll(validateSharedGovernance(root));
         return violations.stream().distinct().collect(Collectors.toList());
     }
 
@@ -354,6 +397,9 @@ public final class FrameworkArchitectureRules {
             violations.add(location + "MODULE-VERSION inherit the reactor version " + reactorVersion + "; found " + ownVersion);
         }
         validateManagedVersions(pom, module + "/pom.xml", reactorVersion, violations);
+        String release = GovernanceFiles.text(GovernanceFiles.child(pom, "properties"), "maven.compiler.release", "");
+        if (!release.isEmpty() && !release.equals(module.equals("atf-governance") ? "21" : "11"))
+            violations.add(location + "SDK-OWNERSHIP application modules target Java 11; only governance targets Java 21");
         if (!"com.ai".equals(GovernanceFiles.text(pom, "groupId", GovernanceFiles.text(parent, "groupId", "")))) {
             violations.add(location + "MODULE-COORDINATE expected groupId com.ai");
         }
@@ -406,6 +452,8 @@ public final class FrameworkArchitectureRules {
                         violations.add(contextLocation + "DEPENDENCY-DIRECTION " + artifact + ':' + scope + " is outside " + expected);
                     }
                 }
+                if (group.equals("atf.api") && artifact.equals("atf-governance-kit") && !module.equals("atf-governance"))
+                    violations.add(contextLocation + "SDK-OWNERSHIP the common governance library belongs only to atf-governance");
                 if (group.equals("io.rest-assured") && !module.equals("atf-api"))
                     violations.add(contextLocation + "SDK-OWNERSHIP REST Assured dependencies belong to atf-api");
                 if (group.equals("org.mockito") && !scope.equals("test"))
@@ -485,51 +533,47 @@ public final class FrameworkArchitectureRules {
         }
     }
 
-    private static void detectCycle(String node, Map<String, Set<String>> graph,
-                                    LinkedHashSet<String> visiting, List<String> violations) {
-        if (!visiting.add(node)) {
-            violations.add("pom.xml: DEPENDENCY-CYCLE " + visiting + " -> " + node);
-            return;
-        }
-        for (String next : graph.getOrDefault(node, Set.of())) detectCycle(next, graph, visiting, violations);
-        visiting.remove(node);
-    }
-
     private static Map<String, Source> inventory(Path root, List<String> violations) throws Exception {
         Map<String, Source> sources = new LinkedHashMap<>();
-        for (String module : GovernanceFiles.MODULES) {
-            Path sourceRoot = root.resolve(module).resolve("src/main/java");
-            List<Path> files = GovernanceFiles.files(sourceRoot, ".java");
-            for (Path file : files) if (ownsTestAnnotation(Files.readString(file)))
-                violations.add(GovernanceFiles.relative(root, file) + ": TESTS-ANNOTATION move annotated TestNG classes and fixtures to src/test/java");
-            if (Set.of("atf-tests", "atf-governance").contains(module)) {
-                for (Path file : GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java")) {
-                    if (!ownsTestAnnotation(Files.readString(file)))
-                        violations.add(GovernanceFiles.relative(root, file) + ": TESTS-HELPER move non-executable helpers to src/main/java");
+        List<Path> productionSources = new ArrayList<>();
+        for (String module : GovernanceFiles.MODULES)
+            productionSources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/main/java"), ".java"));
+        if (productionSources.isEmpty()) return sources;
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, productionSources)) {
+            for (String module : GovernanceFiles.MODULES) {
+                Path sourceRoot = root.resolve(module).resolve("src/main/java");
+                List<Path> files = GovernanceFiles.files(sourceRoot, ".java");
+                for (Path file : files) if (ownsTestAnnotation(Files.readString(file)))
+                    violations.add(GovernanceFiles.relative(root, file) + ": TESTS-ANNOTATION move annotated TestNG classes and fixtures to src/test/java");
+                if (Set.of("atf-tests", "atf-governance").contains(module)) {
+                    for (Path file : GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java")) {
+                        if (!ownsTestAnnotation(Files.readString(file)))
+                            violations.add(GovernanceFiles.relative(root, file) + ": TESTS-HELPER move non-executable helpers to src/main/java");
+                    }
                 }
-            }
-            for (Path file : files) {
-                if (file.getFileName().toString().equals("package-info.java") || file.getFileName().toString().equals("module-info.java")) continue;
-                String code = JavaSourceScanner.codeOnly(Files.readString(file));
-                Matcher packageName = PACKAGE.matcher(code);
-                if (!packageName.find()) {
-                    violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE missing named package");
-                    continue;
-                }
-                String namespace = packageName.group(1).replaceAll("\\s", "");
-                String simpleName = file.getFileName().toString().replaceFirst("\\.java$", "");
-                String name = namespace + '.' + simpleName;
-                Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
-                if (!sourceRoot.relativize(file).equals(expected)) {
-                    violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE-PATH expected " + expected);
-                }
-                Source previous = sources.putIfAbsent(name, new Source(module, file, namespace, code));
-                if (previous != null) violations.add(GovernanceFiles.relative(root, file) + ": DUPLICATE-TYPE " + name + " also in " + previous.module);
-                boolean productSupport = namespace.startsWith("com.ui.support") || namespace.startsWith("com.api.support");
-                if (!Set.of("atf-tests", "atf-governance").contains(module) && ((productSupport && !(module.equals("atf-core") && COMPATIBILITY_SUPPORT.contains(name)))
-                        || namespace.equals("com.atf") || namespace.startsWith("com.atf.")
-                        || namespace.startsWith("com.ui.tests") || namespace.startsWith("com.api.tests"))) {
-                    violations.add(GovernanceFiles.relative(root, file) + ": TEST-PRODUCT-LEAK move product helpers to atf-tests/src/main/java and annotated tests to src/test/java");
+                for (Path file : files) {
+                    if (file.getFileName().toString().equals("package-info.java") || file.getFileName().toString().equals("module-info.java")) continue;
+                    String code = context.source(file).facts().codeOnly();
+                    Matcher packageName = PACKAGE.matcher(code);
+                    if (!packageName.find()) {
+                        violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE missing named package");
+                        continue;
+                    }
+                    String namespace = packageName.group(1).replaceAll("\\s", "");
+                    String simpleName = file.getFileName().toString().replaceFirst("\\.java$", "");
+                    String name = namespace + '.' + simpleName;
+                    Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
+                    if (!sourceRoot.relativize(file).equals(expected)) {
+                        violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE-PATH expected " + expected);
+                    }
+                    Source previous = sources.putIfAbsent(name, new Source(module, file, namespace, code, context.source(file).facts()));
+                    if (previous != null) violations.add(GovernanceFiles.relative(root, file) + ": DUPLICATE-TYPE " + name + " also in " + previous.module);
+                    boolean productSupport = namespace.startsWith("com.ui.support") || namespace.startsWith("com.api.support");
+                    if (!Set.of("atf-tests", "atf-governance").contains(module) && ((productSupport && !(module.equals("atf-core") && COMPATIBILITY_SUPPORT.contains(name)))
+                            || namespace.equals("com.atf") || namespace.startsWith("com.atf.")
+                            || namespace.startsWith("com.ui.tests") || namespace.startsWith("com.api.tests"))) {
+                        violations.add(GovernanceFiles.relative(root, file) + ": TEST-PRODUCT-LEAK move product helpers to atf-tests/src/main/java and annotated tests to src/test/java");
+                    }
                 }
             }
         }
@@ -590,27 +634,32 @@ public final class FrameworkArchitectureRules {
         List<String> findings = new ArrayList<>();
         List<Map.Entry<String, Source>> subjects = sources.entrySet().stream()
                 .filter(entry -> entry.getValue().module.equals("atf-tests")).collect(Collectors.toList());
-        for (Path file : GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java")) {
-            String raw = Files.readString(file);
-            if (!ownsTestAnnotation(raw)) continue;
-            String code = JavaSourceScanner.codeOnly(raw);
-            Matcher namespace = PACKAGE.matcher(code);
-            if (!namespace.find()) continue;
-            String ownPackage = namespace.group(1).replaceAll("\\s", "");
-            String body = IMPORT.matcher(code).replaceAll("");
-            Set<String> usedTypes = JavaTypeReferences.simpleTypes(body);
-            boolean applicationSubject = false;
-            for (Map.Entry<String, Source> subject : subjects) {
-                String qualified = subject.getKey(), simple = qualified.substring(qualified.lastIndexOf('.') + 1);
-                boolean imported = Pattern.compile("\\bimport\\s+" + Pattern.quote(qualified) + "\\s*;").matcher(code).find()
-                        || Pattern.compile("\\bimport\\s+" + Pattern.quote(subject.getValue().namespace) + "\\.\\*\\s*;").matcher(code).find();
-                boolean resolvedSimple = usedTypes.contains(simple) && !hasDifferentExplicitImport(code, simple, qualified)
-                        && (ownPackage.equals(subject.getValue().namespace) || imported);
-                boolean qualifiedUse = Pattern.compile("(?<![\\w$.])" + Pattern.quote(qualified) + "(?![\\w$])").matcher(body).find();
-                if (resolvedSimple || qualifiedUse) { applicationSubject = true; break; }
+        List<Path> testSources = GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java");
+        if (testSources.isEmpty()) return findings;
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, testSources)) {
+            for (var selected : context.sources()) {
+                Path file = selected.path();
+                String raw = selected.text();
+                if (!ownsTestAnnotation(raw)) continue;
+                String code = JavaSourceScanner.codeOnly(raw);
+                Matcher namespace = PACKAGE.matcher(code);
+                if (!namespace.find()) continue;
+                String ownPackage = namespace.group(1).replaceAll("\\s", "");
+                String body = IMPORT.matcher(code).replaceAll("");
+                Set<String> usedTypes = JavaTypeReferences.simpleTypes(selected.facts().tree());
+                boolean applicationSubject = false;
+                for (Map.Entry<String, Source> subject : subjects) {
+                    String qualified = subject.getKey(), simple = qualified.substring(qualified.lastIndexOf('.') + 1);
+                    boolean imported = Pattern.compile("\\bimport\\s+" + Pattern.quote(qualified) + "\\s*;").matcher(code).find()
+                            || Pattern.compile("\\bimport\\s+" + Pattern.quote(subject.getValue().namespace) + "\\.\\*\\s*;").matcher(code).find();
+                    boolean resolvedSimple = usedTypes.contains(simple) && !hasDifferentExplicitImport(code, simple, qualified)
+                            && (ownPackage.equals(subject.getValue().namespace) || imported);
+                    boolean qualifiedUse = Pattern.compile("(?<![\\w$.])" + Pattern.quote(qualified) + "(?![\\w$])").matcher(body).find();
+                    if (resolvedSimple || qualifiedUse) { applicationSubject = true; break; }
+                }
+                if (!applicationSubject) findings.add(GovernanceFiles.relative(root, file)
+                        + ": APPLICATION-TEST-SUBJECT no used application-owned main type; move framework-only contracts to Core, their adapter or governance");
             }
-            if (!applicationSubject) findings.add(GovernanceFiles.relative(root, file)
-                    + ": APPLICATION-TEST-SUBJECT no used application-owned main type; move framework-only contracts to Core, their adapter or governance");
         }
         return findings;
     }
@@ -700,6 +749,8 @@ public final class FrameworkArchitectureRules {
                 violations.add(location + "SDK-OWNERSHIP " + sdk + " is outside " + source.module);
             }
         }
+        if (!source.module.equals("atf-governance") && JavaSourceScanner.containsCodeNamespace(source.code, "atf.governance"))
+            violations.add(location + "SDK-OWNERSHIP common governance imports belong only to atf-governance");
         for (String retired : List.of("com.mcp", "com.agent", "com.agents", "com.generation")) {
             if (JavaSourceScanner.containsCodeNamespace(source.code, retired)) violations.add(location + "RETIRED-GENERATION " + retired);
         }
@@ -737,8 +788,8 @@ public final class FrameworkArchitectureRules {
                 .filter(entry -> entry.getValue().namespace.equals(source.namespace))
                 .filter(entry -> !mayReference(source.module, entry.getValue().module)).collect(Collectors.toList());
         if (!samePackage.isEmpty()) {
-            try {
-                Set<String> simpleTypes = JavaTypeReferences.simpleTypes(Files.readString(source.file));
+            {
+                Set<String> simpleTypes = JavaTypeReferences.simpleTypes(source.facts.tree());
                 for (Map.Entry<String, Source> entry : samePackage) {
                     String name = entry.getKey();
                     String simple = name.substring(name.lastIndexOf('.') + 1);
@@ -747,8 +798,6 @@ public final class FrameworkArchitectureRules {
                                 + " belongs to " + entry.getValue().module);
                     }
                 }
-            } catch (java.io.IOException failure) {
-                throw new IllegalStateException("Cannot read source for type ownership: " + source.file, failure);
             }
         }
     }
@@ -805,17 +854,72 @@ public final class FrameworkArchitectureRules {
         }
     }
 
+    /** Scoped action-contract style: real per-invocation release, with resource mechanics outside test bodies. */
+    static List<String> actionLifecycleProblems(String source) {
+        List<String> problems = new ArrayList<>();
+        boolean before = false, after = false;
+        for (Tree declaration : atf.governance.jvm.JavaSourceFacts.parse(source).tree().getTypeDecls()) {
+            if (!(declaration instanceof ClassTree)) continue;
+            for (Tree member : ((ClassTree) declaration).getMembers()) {
+                if (!(member instanceof MethodTree)) continue;
+                MethodTree method = (MethodTree) member;
+                if (alwaysRun(method, "BeforeMethod")) before = true;
+                if (alwaysRun(method, "AfterMethod")) {
+                    boolean[] releases = {false};
+                    new TreeScanner<Void, Void>() {
+                        @Override public Void visitMethodInvocation(MethodInvocationTree call, Void unused) {
+                            if (call.getMethodSelect() instanceof MemberSelectTree
+                                    && ((MemberSelectTree) call.getMethodSelect()).getIdentifier().contentEquals("close")) releases[0] = true;
+                            return super.visitMethodInvocation(call, unused);
+                        }
+                    }.scan(method.getBody(), null);
+                    after |= releases[0];
+                }
+                boolean test = method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
+                        annotation.getAnnotationType().toString().equals("Test")
+                                || annotation.getAnnotationType().toString().equals("org.testng.annotations.Test"));
+                if (test) new TreeScanner<Void, Void>() {
+                    @Override public Void visitTry(TryTree block, Void unused) {
+                        if (block.getFinallyBlock() != null) problems.add("TEST-LIFECYCLE-READABILITY "
+                                + method.getName() + " duplicates fixture cleanup inside the test body");
+                        return super.visitTry(block, unused);
+                    }
+                }.scan(method.getBody(), null);
+            }
+        }
+        if (!before || !after) problems.add("TEST-INVOCATION-CLEANUP require alwaysRun BeforeMethod and an AfterMethod that actually closes its fixture");
+        return problems;
+    }
+
+    private static boolean alwaysRun(MethodTree method, String name) {
+        return method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
+                (annotation.getAnnotationType().toString().equals(name)
+                        || annotation.getAnnotationType().toString().equals("org.testng.annotations." + name))
+                && annotation.getArguments().stream().anyMatch(argument -> argument instanceof AssignmentTree
+                        && ((AssignmentTree) argument).getVariable().toString().equals("alwaysRun")
+                        && unwrap(((AssignmentTree) argument).getExpression()) instanceof LiteralTree
+                        && Boolean.TRUE.equals(((LiteralTree) unwrap(((AssignmentTree) argument).getExpression())).getValue())));
+    }
+
+
+    private static Tree unwrap(Tree tree) {
+        while (tree instanceof ParenthesizedTree) tree = ((ParenthesizedTree) tree).getExpression();
+        return tree;
+    }
+
     private static final class Source {
         final String module;
         final Path file;
         final String namespace;
         final String code;
+        final atf.governance.jvm.JavaSourceFacts facts;
 
-        Source(String module, Path file, String namespace, String code) {
+        Source(String module, Path file, String namespace, String code, atf.governance.jvm.JavaSourceFacts facts) {
             this.module = module;
             this.file = file;
             this.namespace = namespace;
             this.code = code;
+            this.facts = facts;
         }
     }
 }

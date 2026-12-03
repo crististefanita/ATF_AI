@@ -71,7 +71,7 @@ node tools/collect-artifacts.mjs --check-layout artifacts
 
 </details>
 
-- Deschide `local/index.html` pentru raport și `local/receipt.json` pentru proveniența lui.
+- Deschide [indexul local](local/index.html) pentru raport și `local/receipt.json` pentru proveniența lui.
 - HTML-ul Extent acoperă selecția dedicată de raportare executată în pasul Extent.
 - Pachetul complet păstrează dovezile native unitare, de componentă, de guvernanță, de acoperire și de calitate.
 
@@ -190,7 +190,6 @@ scopul. Verificarea integrității păstrează rezultatele originale ale testelo
 
 <a id="report-archives"></a>
 <a id="extent-reports-and-evidence"></a>
-<a id="overview"></a>
 <a id="extent-readers"></a>
 <a id="reading-evidence"></a>
 
