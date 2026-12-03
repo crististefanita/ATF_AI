@@ -1,12 +1,14 @@
 package com.atf.governance;
 
+import atf.governance.ProjectScope;
+import atf.governance.evidence.CanonicalFiles;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -48,7 +50,7 @@ final class QualityAuditInputs {
             Path file = checkedSource(root, source.getKey()), destination = output.resolve("source").resolve(source.getKey());
             Files.createDirectories(destination.getParent());
             Files.copy(file, destination);
-            require(sha(Files.readAllBytes(destination)).equals(source.getValue()), "QUALITY-SOURCE", "Recapture source changed during collection.");
+            require(CanonicalFiles.digest(destination).equals(source.getValue()), "QUALITY-SOURCE", "Recapture source changed during collection.");
         }
         QualityAuditInputs snapshot = new QualityAuditInputs(root, commit, modules, files);
         snapshot.assertUnchanged();
@@ -99,15 +101,16 @@ final class QualityAuditInputs {
         return absolute.toRealPath();
     }
 
-    static Path checkedSource(Path root, String relative) throws Exception {
-        Path file = root.resolve(relative).normalize();
-        require(!relative.isBlank() && !Path.of(relative).isAbsolute() && file.startsWith(root)
-                && Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS) && file.toRealPath().startsWith(root),
-                "QUALITY-SOURCE-PATH", "Keep captured files inside the checkout without symbolic links: " + relative);
-        Path current = file;
-        while (!current.equals(root)) {
+    static Path checkedSource(Path root, String relative) throws IOException {
+        final ProjectScope scope;
+        try {
+            scope = ProjectScope.required(root, List.of(relative));
+        } catch (IOException | InvalidPathException invalid) {
+            throw failure("QUALITY-SOURCE-PATH", "Use a canonical relative audit input inside the checkout: " + relative, invalid);
+        }
+        Path file = scope.files().getFirst();
+        for (Path current = file; !current.equals(scope.root()); current = current.getParent()) {
             require(!Files.isSymbolicLink(current), "QUALITY-SOURCE-PATH", "Replace linked audit inputs with ordinary source files.");
-            current = current.getParent();
         }
         return file;
     }
@@ -116,7 +119,7 @@ final class QualityAuditInputs {
         Map<String, String> hashes = new LinkedHashMap<>();
         for (String file : git(root, "ls-files", "-z").split("\u0000")) {
             if (!file.isEmpty()) {
-                hashes.put(file, sha(Files.readAllBytes(checkedSource(root, file))));
+                hashes.put(file, CanonicalFiles.digest(checkedSource(root, file)));
             }
         }
         return hashes;
@@ -149,18 +152,15 @@ final class QualityAuditInputs {
         return result;
     }
 
-    static String sha(byte[] bytes) throws Exception {
-        StringBuilder text = new StringBuilder();
-        for (byte value : MessageDigest.getInstance("SHA-256").digest(bytes)) {
-            text.append(String.format(java.util.Locale.ROOT, "%02x", value & 255));
-        }
-        return text.toString();
-    }
-
     static void require(boolean valid, String code, String repair) throws IOException {
         if (!valid) {
-            throw new IOException(code + ": Repair hint: " + repair + " Owner: docs/quality/Static_Analysis.md. Preserve earlier evidence; recheck with QualityAudit in a clean isolated checkout.");
+            throw failure(code, repair, null);
         }
+    }
+
+    private static IOException failure(String code, String repair, Throwable cause) {
+        return new IOException(code + ": Repair hint: " + repair + " Owner: docs/quality/Static_Analysis.md."
+                + " Preserve earlier evidence; recheck with QualityAudit in a clean isolated checkout.", cause);
     }
 
     static void write(Path file, Object value) throws Exception {

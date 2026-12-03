@@ -149,14 +149,16 @@ so its scope relies on the validated configuration and completed producer.
 
 Requirements: the maintained JDK/Maven environment, Git and MAVEN_HOME, or the
 explicit --maven-home option. Choose a new output directory outside the checkout.
-The optional --maven-repo selects a shared external cache; otherwise the runner
-uses the local repository under the user's home. Arbitrary Maven flags are rejected.
+Use a separate Maven repository for each parallel checkout. Bootstrap and audit
+share that repository within a checkout so Windows can load the published JARs
+without another checkout reinstalling them. Arbitrary Maven flags are rejected.
 
 ```powershell
-mvn -B -ntp "-DskipTests" -pl atf-governance -am package
+$auditRepo = [IO.Path]::GetFullPath("../quality-maven-001")
+mvn -B -ntp "-Dmaven.repo.local=$auditRepo" "-DskipTests" -pl atf-governance -am package
 $governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
 $governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001
+java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001 --maven-repo $auditRepo
 ```
 
 For Unicode option values on Windows, use an ASCII-named configuration file
@@ -165,6 +167,7 @@ Only root, output, maven-home and maven-repo are accepted; duplicate keys fail.
 
 ```properties
 output=../quality-audit-001
+maven-repo=../quality-maven-001
 ```
 
 ```powershell

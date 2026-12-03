@@ -53,9 +53,12 @@ The optional tools revision is pinned separately from the unchanged Java library
 <summary>Commands — existing component checks</summary>
 
 ```powershell
+node --test tools/governance/common-tools.test.mjs tools/testing/catalog.test.mjs tools/testing/run.test.mjs
 node --test tools/verify-ui-e2e-audit.test.mjs atf-governance/tools/readme-rendering.test.mjs
 ```
 
-These checks use synthetic component inputs and retained evidence shapes. Application E2E execution is a different selection in the testing guide.
+The first command checks the published bindings, execution plan and run receipts.
+The second uses synthetic component inputs and retained evidence shapes.
+The testing guide owns application E2E selection.
 
 </details>

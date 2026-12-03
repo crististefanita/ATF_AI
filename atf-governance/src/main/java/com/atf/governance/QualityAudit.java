@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.evidence.CanonicalFiles;
 import org.w3c.dom.Element;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
@@ -121,7 +122,7 @@ public final class QualityAudit {
                     if ("governance".equals(phaseName)) {
                         Path nativeFile = copy(root.resolve("atf-governance/target/surefire-reports/TEST-TestSuite.xml"), phase.resolve("native/TEST-TestSuite.xml"));
                         Map<String, Object> result = QualityAuditReports.governance(nativeFile, expected);
-                        reports.add(QualityAuditInputs.row("path", relative(output, nativeFile), "sha256", QualityAuditInputs.sha(Files.readAllBytes(nativeFile)), "result", result));
+                        reports.add(QualityAuditInputs.row("path", relative(output, nativeFile), "sha256", CanonicalFiles.digest(nativeFile), "result", result));
                         if (!"PASSED".equals(result.get("status"))) {
                             phaseRecord.put("status", "GOVERNANCE_FAILED");
                             run.put("status", "GOVERNANCE_FAILED");
@@ -135,7 +136,7 @@ public final class QualityAudit {
                                 Path nativeFile = copy(root.resolve(module + "/target/" + REPORTS.get(tool)), phase.resolve("native/" + module + '/' + REPORTS.get(tool)));
                                 Map<String, Object> report = QualityAuditReports.analyzer(tool, module, nativeFile, source);
                                 report.put("path", relative(output, nativeFile));
-                                report.put("sha256", QualityAuditInputs.sha(Files.readAllBytes(nativeFile)));
+                                report.put("sha256", CanonicalFiles.digest(nativeFile));
                                 reports.add(report);
                             }
                             copyReaders(root.resolve(module + "/target/reports"), phase.resolve("readers/" + module));
@@ -256,7 +257,7 @@ public final class QualityAudit {
         Map<String, String> result = new LinkedHashMap<>();
         for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs", "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules")) {
             String relative = "com/atf/governance/" + name + ".class";
-            result.put(relative, QualityAuditInputs.sha(Files.readAllBytes(classes.resolve(relative))));
+            result.put(relative, CanonicalFiles.digest(classes.resolve(relative)));
         }
         result.putAll(libraryBindings(root));
         return result;
@@ -302,8 +303,8 @@ public final class QualityAudit {
 
     private static void verifyLibrary(Path root, String artifact, String version, Map<String, String> bindings, Class<?>... anchors) throws Exception {
         String jar = "lib/" + artifact + '-' + version + ".jar", pom = "lib/" + artifact + '-' + version + ".pom";
-        String jarHash = atf.governance.evidence.CanonicalFiles.digest(root.resolve(jar));
-        String pomHash = atf.governance.evidence.CanonicalFiles.digest(root.resolve(pom));
+        String jarHash = CanonicalFiles.digest(root.resolve(jar));
+        String pomHash = CanonicalFiles.digest(root.resolve(pom));
         var pair = new atf.governance.publication.PublishedLibrary.Pair("atf.api:" + artifact + ':' + version, jar, pom, jarHash, pomHash);
         for (Class<?> anchor : anchors) atf.governance.publication.PublishedLibrary.verifyPair(root, pair,
                 atf.governance.LibraryIdentity.loaded(anchor));
@@ -350,8 +351,8 @@ public final class QualityAudit {
         Files.writeString(file, String.join("\n", encoded) + '\n', StandardCharsets.UTF_8);
         Path java = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java");
         QualityAuditInputs.write(phase.resolve("invocation.json"), QualityAuditInputs.row("java", java.toString(), "arguments", arguments,
-                "argumentFileSha256", QualityAuditInputs.sha(Files.readAllBytes(file)), "mavenBootJarSha256", QualityAuditInputs.sha(Files.readAllBytes(boot.get(0))),
-                "bootstrapClasses", bootstrap, "propertiesSha256", QualityAuditInputs.sha(Files.readAllBytes(properties)), "vmArguments", vmArguments,
+                "argumentFileSha256", CanonicalFiles.digest(file), "mavenBootJarSha256", CanonicalFiles.digest(boot.get(0)),
+                "bootstrapClasses", bootstrap, "propertiesSha256", CanonicalFiles.digest(properties), "vmArguments", vmArguments,
                 "workingDirectory", phase.toString(), "timeoutSeconds", PHASE_TIMEOUT_SECONDS));
         ProcessBuilder builder = new ProcessBuilder(java.toString(), "@arguments.txt").directory(phase.toFile()).redirectErrorStream(true).redirectOutput(phase.resolve("maven.log").toFile());
         for (String name : List.of("JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "MAVEN_OPTS")) {
@@ -416,6 +417,6 @@ public final class QualityAudit {
         String relative = group.replace('.', '/') + '/' + name + '/' + version + '/' + name + '-' + version + ".jar";
         Path file = repository.resolve(relative);
         QualityAuditInputs.require(Files.isRegularFile(file), "QUALITY-ARTIFACT", "Retain the resolved analyzer/plugin artifact in the selected Maven repository: " + relative);
-        artifacts.add(QualityAuditInputs.row("path", relative, "sha256", QualityAuditInputs.sha(Files.readAllBytes(file))));
+        artifacts.add(QualityAuditInputs.row("path", relative, "sha256", CanonicalFiles.digest(file)));
     }
 }

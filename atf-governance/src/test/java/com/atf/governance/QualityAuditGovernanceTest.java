@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.evidence.CanonicalFiles;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -125,14 +126,21 @@ public class QualityAuditGovernanceTest {
         Path output = QualityAuditInputs.reserveOutput(fixture.project, fixture.base.resolve("evidence with spaces " + (char) 0x03a9));
         Assert.assertTrue(Files.isDirectory(output));
         reject("QUALITY-OUTPUT", () -> QualityAuditInputs.reserveOutput(fixture.project, output));
-        reject("QUALITY-SOURCE-PATH", () -> QualityAuditInputs.checkedSource(fixture.project, "../native.xml"));
+        Path project = fixture.project.toRealPath();
+        for (String invalid : List.of("../native.xml", "atf-core/../pom.xml", project.resolve("pom.xml").toString())) {
+            reject("QUALITY-SOURCE-PATH", () -> QualityAuditInputs.checkedSource(project, invalid));
+        }
+        Assert.assertEquals(QualityAuditInputs.checkedSource(project, "atf-core/pom.xml"), project.resolve("atf-core/pom.xml"));
     }
 
     @Test
     public void sourceFreezeRejectsDirtyInputAndCommitDriftWithRepair() throws Exception {
+        Path streamedSource = fixture.writeProject("streamed-source.txt", "a".repeat(1_000_000));
         fixture.git();
         Path output = Files.createDirectory(fixture.base.resolve("source-evidence"));
         QualityAuditInputs original = QualityAuditInputs.capture(fixture.project, output);
+        Assert.assertEquals(original.files.get("streamed-source.txt"), "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
+        Assert.assertEquals(Files.mismatch(streamedSource, output.resolve("source/streamed-source.txt")), -1L);
         byte[] before = Files.readAllBytes(fixture.project.resolve("pom.xml"));
         Files.writeString(fixture.project.resolve("pom.xml"), "changed");
         reject("QUALITY-SOURCE-DRIFT", original::assertUnchanged);
@@ -287,7 +295,7 @@ public class QualityAuditGovernanceTest {
             Map<String, String> files = new LinkedHashMap<>();
             for (String area : List.of("main", "test")) {
                 String file = module + "/src/" + area + "/java/com/Example" + (area.equals("test") ? "Test" : "") + ".java";
-                files.put(file, QualityAuditInputs.sha(Files.readAllBytes(project.resolve(file))));
+                files.put(file, CanonicalFiles.digest(project.resolve(file)));
             }
             return new QualityAuditInputs(project.toRealPath(), "a".repeat(40), List.of(module), files);
         }

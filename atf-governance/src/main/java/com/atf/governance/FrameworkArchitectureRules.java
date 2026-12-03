@@ -283,7 +283,7 @@ public final class FrameworkArchitectureRules {
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/QualityAuditReports.java"),
                         "com.atf.governance.QualityAuditReports", Set.of("atf.governance.reports.NativeAnalyzerReports",
-                        "atf.governance.reports.NativeTestReports", "atf.governance.reports.NativeXmlReports")),
+                        "atf.governance.reports.NativeTestReports")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DiagramStyleRules.java"),
                         "com.atf.governance.documentation.DiagramStyleRules", Set.of("atf.governance.markdown.MermaidGraph")),

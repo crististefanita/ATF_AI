@@ -52,14 +52,16 @@ the Markdown projection and structural checks.
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-020"></a>
-## M-020: share the native TAP reader
+<a id="m-020-share-the-native-tap-reader"></a>
+## M-020: share native TAP and Surefire readers
 
-The [test runner](../../tools/testing/run.mjs) can accept a zero-exit log containing
-only summary counters. Reproduce it with one reported pass and zero TAP test points.
+The [runner](../../tools/testing/run.mjs) can accept a zero-exit TAP log with one
+reported pass and zero test points. Its [Surefire reader](../../tools/testing/evidence.mjs)
+can also accept `failures="0"` beside an actual `<failure/>` when class totals match.
 
-- Expose a standalone reader with neutral diagnostics in the shared tools library.
-- Prove rejection of footer-only input and duplicated counters. Reconcile native TAP fixtures and retain the existing Atlas adapter contract.
-- Delegate parsing in ATF_AI and retain local selection, cohorts and run statuses.
+- Route both cases to [atf-j0 Governance Kit feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md). Publish independent readers with neutral diagnostics and preserve the existing verification adapters.
+- Reject TAP footer-only and duplicate counters. Reconcile Surefire counters against actual outcomes and retain each repeated TestNG data-provider invocation.
+- Adopt the qualified release in ATF_AI. Retain the local selection, cohorts and decision about run status.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

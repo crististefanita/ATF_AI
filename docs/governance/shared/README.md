@@ -46,11 +46,12 @@ flowchart LR
 | Java syntax | One admitted AST batch; scopes and declaration facts | TestNG imports, shadowing, enablement and method identities |
 | Source discipline | Unicode-aware lexical projections; duplicate imports and namespaces | SDK owners, package families and English policy |
 | Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
+| Test inventory | Canonical Java file admission and published SHA-256 | Seven TestNG roots, method identity and reviewed baseline |
 | Native reports | Analyzer schemas, counters and complete input reconciliation | Frozen source resolver, expected bytecode and exact test identities |
 | Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
 | Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
 | Directory cohesion | File counts for the admitted groups | Authored directories, eight direct files and no exemptions |
-| Evidence | Immutable observations and explicit invalid-input categories | Checkout capture, producer invocation and original receipt authority |
+| Evidence | Streaming file hashes and canonical required paths | Frozen checkout, no-link policy, producer scope and original receipts |
 
 FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts.
 JavaSourceScanner preserves its caller contract.
@@ -59,6 +60,16 @@ Markdown uses the shared APIs directly. QualityAudit owns invocation and preserv
 
 MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
 The Living HTML projection owns the twelve-principle, six-column semantic model.
+
+## Route findings to their owner
+
+| Observation | Owner | Closure evidence |
+|---|---|---|
+| Reproducible defect in a portable rule, report reader or evidence admission | atf-j0 Governance Kit | Producer fixture, published version and consumer regression |
+| Project-specific threshold, TestNG selection or Extent evidence requirement | ATF_AI governance | Local policy and native invalid/repaired controls |
+| Confirmed source or test defect | Owning ATF_AI module | Targeted repair and fresh native result |
+
+Use [producer feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) for shared mechanisms. Include the publication version, the smallest reproducer, the expected result and the consumer recheck.
 
 ## Java targets and portability
 

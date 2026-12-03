@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import atf.governance.publication.PublishedLibrary;
+import atf.governance.sources.SourceInventory;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
@@ -10,7 +12,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -41,18 +42,18 @@ final class TestMethodInventoryRules {
                 .filter(line -> !line.isBlank() && !line.startsWith("#"))
                 .collect(Collectors.toList());
         List<String> violations = validateEntries(expected);
-        Set<String> current = new TreeSet<>();
         List<Path> testSources = new ArrayList<>();
-        for (String module : GovernanceFiles.MODULES)
-            testSources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java"));
-        current.addAll(inventory(root, testSources, violations));
+        for (String module : GovernanceFiles.MODULES) {
+            testSources.addAll(SourceInventory.files(root.resolve(module).resolve("src/test/java")));
+        }
+        Set<String> current = inventory(root, testSources, violations);
         violations.addAll(compare(expected, current));
-        violations.addAll(validateOwners(root, current));
+        violations.addAll(validateOwners(root, current, Set.copyOf(testSources)));
         return violations.stream().distinct().collect(Collectors.toList());
     }
 
     /** A correct method signature must also remain in its explicitly reviewed test owner. */
-    private static List<String> validateOwners(Path root, Set<String> methods) throws Exception {
+    private static List<String> validateOwners(Path root, Set<String> methods, Set<Path> testSources) throws Exception {
         Path file = root.resolve(OWNER_INVENTORY);
         if (!Files.isRegularFile(file) || !OWNER_SHA256.equals(sha256(file)))
             return List.of(OWNER_INVENTORY + ": TEST-CLASS-OWNER review the owner inventory and its digest together");
@@ -69,7 +70,7 @@ final class TestMethodInventoryRules {
         for (String identity : methods) {
             String type = identity.substring(0, identity.indexOf('#'));
             for (String module : GovernanceFiles.MODULES) {
-                if (Files.isRegularFile(root.resolve(module).resolve("src/test/java").resolve(type.replace('.', '/') + ".java"))) {
+                if (testSources.contains(root.resolve(module).resolve("src/test/java").resolve(type.replace('.', '/') + ".java"))) {
                     String previous = observed.putIfAbsent(type, module);
                     if (previous != null && !previous.equals(module))
                         violations.add("TEST-CLASS-OWNER duplicate source owner for " + type + ": " + previous + " and " + module);
@@ -122,12 +123,7 @@ final class TestMethodInventoryRules {
     }
 
     static Set<String> inventory(Path sourceRoot, List<String> violations) throws IOException {
-        List<Path> sources = GovernanceFiles.files(sourceRoot, ".java");
-        if (sources.isEmpty()) {
-            violations.add("TEST-METHOD-SOURCE source inventory must not be empty");
-            return Set.of();
-        }
-        return inventory(sourceRoot, sources, violations);
+        return inventory(sourceRoot, SourceInventory.files(sourceRoot), violations);
     }
 
     private static Set<String> inventory(Path root, List<Path> sources, List<String> violations) throws IOException {
@@ -174,10 +170,7 @@ final class TestMethodInventoryRules {
     static String sha256(Path path) throws Exception {
         byte[] canonical = Files.readString(path, StandardCharsets.UTF_8).replace("\r\n", "\n")
                 .getBytes(StandardCharsets.UTF_8);
-        byte[] digest = MessageDigest.getInstance("SHA-256").digest(canonical);
-        StringBuilder result = new StringBuilder();
-        for (byte value : digest) result.append(String.format("%02x", value & 0xff));
-        return result.toString();
+        return PublishedLibrary.sha256(canonical);
     }
 
     private static boolean testAnnotation(com.sun.source.tree.ModifiersTree modifiers, boolean imported) {
