@@ -174,7 +174,7 @@ public class QualityAuditGovernanceTest {
         try (java.io.Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             values.store(writer, "Component UTF-8 input");
         }
-        Assert.assertEquals(QualityAuditMaven.read(file).getProperty("output"), path);
+        Assert.assertEquals(atf.governance.maven.MavenAuditBootstrap.read(file).getProperty("output"), path);
         Assert.assertEquals(QualityAudit.options(new String[]{"--config", file.toString()}).get("--output"), path);
         Files.writeString(file, "output=one\noutput=two\n");
         reject("QUALITY-ARGUMENT", () -> QualityAudit.options(new String[]{"--config", file.toString()}));
@@ -185,8 +185,9 @@ public class QualityAuditGovernanceTest {
         Map<String, String> actual = QualityAudit.runnerClasses(GovernanceFiles.root());
         Set<String> expected = new java.util.LinkedHashSet<>();
         for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs",
-                "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules"))
+                "QualityAuditReports", "StaticAnalysisRules"))
             expected.add("com/atf/governance/" + name + ".class");
+        expected.add("atf/governance/maven/MavenAuditBootstrap.class");
         var properties = GovernanceFiles.child(GovernanceFiles.pom(GovernanceFiles.root().resolve("pom.xml")), "properties");
         String kitVersion = GovernanceFiles.text(properties, "atf.governancekit.version", "");
         String coreVersion = GovernanceFiles.text(properties, "atf.governance.core.version", "");
@@ -194,7 +195,7 @@ public class QualityAuditGovernanceTest {
         Assert.assertFalse(coreVersion.isBlank());
         for (String artifact : List.of("atf-governance-kit-" + kitVersion, "atf-core-" + coreVersion))
             for (String extension : List.of(".jar", ".pom")) expected.add("lib/" + artifact + extension);
-        Assert.assertEquals(actual.keySet(), expected, "Retain all seven checkout classes and both exact published archive/POM pairs");
+        Assert.assertEquals(actual.keySet(), expected, "Retain the six checkout classes, shared Maven bootstrap and both exact published archive/POM pairs");
         Assert.assertTrue(actual.values().stream().allMatch(hash -> hash.matches("[a-f0-9]{64}")));
         Files.createDirectories(fixture.project.resolve("atf-governance/target/classes"));
         reject("QUALITY-RUNNER", () -> QualityAudit.runnerClasses(fixture.project));

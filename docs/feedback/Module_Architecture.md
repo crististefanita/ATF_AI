@@ -129,7 +129,7 @@ care conține doar contoarele din sumar. Reproduceți cazul cu un succes raporta
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
 | Extragerea evaluatorilor documentației | [Responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
-| Execuția auditului nativ | [Ghidul auditului](../quality/Static_Analysis.md) |
+| Lansarea Maven, atribuirea sursei și testele obligatorii | [Instrumente comune și decizii locale](../quality/Static_Analysis.md) |
 | Retenția feedback-ului | [Politica ciclului](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 Țintele de compatibilitate păstrează legăturile existente. Trimit la contractele

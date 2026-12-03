@@ -50,7 +50,7 @@ flowchart LR
 | Sintaxă Java | Un lot AST admis; domenii și fapte despre declarații | Importuri TestNG, mascarea numelor, activare și identități ale metodelor |
 | Disciplina surselor | Proiecții lexicale cu Unicode; importuri duplicate și spații de nume | Responsabili SDK, familii de pachete și politica limbii engleze |
 | Modele de compilare | XML securizat și fapte Maven literale | Graful celor șapte module și domeniile dependențelor |
-| Rapoarte native | Scheme ale analizoarelor, contoare și reconcilierea completă a intrărilor | Rezolvarea surselor înghețate, bytecode așteptat și identități exacte ale testelor |
+| Rapoarte native | Schemele analizoarelor, contoarele și identificarea sursei | Inventarul înghețat, clasele compilate așteptate și identitățile exacte ale testelor |
 | Markdown | Ancore, fragmente de cod, celule, secțiuni colapsabile și proiecții ale edițiilor | Teme tehnologice, contracte bilingve, limite de text și relațiile reale ale modulelor |
 | Feedback | Liniile vizibile ale politicii și celulele Markdown | Prioritate și calitate distincte, ciclul de viață și starea goală explicită |
 | Coeziunea directoarelor | Numărul de fișiere pentru grupurile admise | Directoare cu surse scrise manual, opt fișiere directe și zero excepții |
@@ -65,6 +65,8 @@ MarkdownDocumentationRules și GovernanceFiles dețin orchestrarea locală și p
 Proiecția Living HTML deține modelul semantic cu douăsprezece principii și șase coloane.
 
 <a id="java-targets-and-portability"></a>
+[Tabelul responsabilităților auditului](../../quality/Static_Analysis.md) urmărește un raport nativ de la invocarea Maven până la verdictul proiectului. Biblioteca identifică fișierele sursă și compară declarațiile. Proiectul alege inventarul modulelor, adnotarea TestNG și metodele obligatorii.
+
 ## Ținte Java și portabilitate
 
 Modulele aplicației continuă să țintească Java 11. Numai atf-governance țintește Java 21 pentru a consuma biblioteca comună și API-urile sintactice JDK. Rularea guvernanței necesită așadar un JDK Java 21 complet; niciun adaptor de producție nu moștenește dependența de guvernanță.

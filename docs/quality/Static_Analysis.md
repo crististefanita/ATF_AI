@@ -240,6 +240,17 @@ păstrează de asemenea. Salvează rapoartele după fiecare producător încheia
 Acoperirea execuției se măsoară separat, prin [JaCoCo](Test_Coverage.md).
 QualityAudit nu produce și nu interpretează rapoarte de acoperire.
 
+## Cine decide asupra unei constatări
+
+| Intrare | Biblioteca de guvernanță | Decizia ATF_AI |
+|---|---|---|
+| Invocare Maven | Pornește distribuția Maven selectată cu lista originală de argumente UTF-8 | Alege obiectivele, durata maximă, copia de lucru și directorul de dovezi |
+| XML de analiză | Citește versiunile, diagnosticele, grupurile de duplicare și observațiile la nivel de clasă | Admite modulul ales, clasele compilate și pragurile configurate |
+| Poziția în sursă | Caută calea exactă sau un sufix unic în inventarul înghețat al modulului | Respinge un fișier ambiguu înainte de a atribui constatarea |
+| Declarații de test | Identifică metodele cu adnotarea selectată și compară inventarele nominale | Cere identitățile TestNG aprobate și reconciliază rezultatele native |
+
+Două module pot conține fiecare câte un `Card.java`. Auditul poate atribui o constatare unui modul numai dacă identifică fișierul prin calea admisă. O observație SpotBugs la nivel de clasă își păstrează precizia originală.
+
 ## Guvernanță și notare
 
 [Verificările profilului](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)

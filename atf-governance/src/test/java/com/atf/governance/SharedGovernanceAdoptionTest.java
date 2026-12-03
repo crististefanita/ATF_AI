@@ -75,6 +75,12 @@ public class SharedGovernanceAdoptionTest {
                     .anyMatch(item -> item.contains("SHARED-GOVERNANCE")), "A renamed package cannot legitimize a copied engine.");
             fixture.write(file, "package renamed; class ProjectAcceptancePolicy {}");
             Assert.assertTrue(FrameworkArchitectureRules.validateSharedGovernance(fixture.root).isEmpty());
+            String launcher = "atf-governance/src/main/java/com/atf/governance/QualityAudit.java";
+            fixture.write(launcher, "package com.atf.governance; class QualityAudit { void launch() {} }");
+            Assert.assertTrue(FrameworkArchitectureRules.validateSharedGovernance(fixture.root).stream()
+                    .anyMatch(item -> item.contains("QualityAudit")), "A locally implemented launcher must not pass as shared delegation.");
+            fixture.write(launcher, "package com.atf.governance; class QualityAudit { void launch() { atf.governance.maven.MavenAuditBootstrap.prepare(null, null, null, null, null); } }");
+            Assert.assertTrue(FrameworkArchitectureRules.validateSharedGovernance(fixture.root).isEmpty());
         }
     }
 
