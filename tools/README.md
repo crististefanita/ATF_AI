@@ -57,9 +57,12 @@ Revizia opțională tools este fixată separat de biblioteca Java neschimbată. 
 <summary>Comenzi — verificări existente de componentă</summary>
 
 ```powershell
+node --test tools/governance/common-tools.test.mjs tools/testing/catalog.test.mjs tools/testing/run.test.mjs
 node --test tools/verify-ui-e2e-audit.test.mjs atf-governance/tools/readme-rendering.test.mjs
 ```
 
-Verificările folosesc intrări sintetice de componentă și structuri de dovezi păstrate. Execuția E2E a aplicației are o selecție separată în ghidul de testare.
+Prima comandă verifică legăturile publicate, planul de execuție și recipisele rulărilor.
+A doua folosește intrări sintetice de componentă și structuri de dovezi păstrate.
+Ghidul de testare stabilește selecția E2E a aplicației.
 
 </details>

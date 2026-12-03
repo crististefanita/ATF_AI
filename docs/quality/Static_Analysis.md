@@ -156,14 +156,16 @@ constatări; scopul său se bazează pe configurația validată și producătoru
 
 Cerințe: mediul JDK/Maven menținut, Git și MAVEN_HOME sau opțiunea explicită
 --maven-home. Alege un director nou de dovezi în afara copiei surselor.
-Opțiunea --maven-repo selectează un cache extern comun; implicit se folosește
-depozitul local din directorul utilizatorului. Argumentele Maven arbitrare sunt respinse.
+Folosește un depozit Maven separat pentru fiecare copie rulată în paralel.
+Pregătirea și auditul folosesc același depozit în acea copie, astfel încât Windows
+să încarce JAR-urile publicate fără reinstalări din altă copie. Argumentele Maven arbitrare sunt respinse.
 
 ```powershell
-mvn -B -ntp "-DskipTests" -pl atf-governance -am package
+$auditRepo = [IO.Path]::GetFullPath("../quality-maven-001")
+mvn -B -ntp "-Dmaven.repo.local=$auditRepo" "-DskipTests" -pl atf-governance -am package
 $governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
 $governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001
+java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001 --maven-repo $auditRepo
 ```
 
 Pentru valori Unicode pe Windows, folosește un fișier de configurare cu nume
@@ -172,6 +174,7 @@ Sunt acceptate doar root, output, maven-home și maven-repo; cheile duplicate e�
 
 ```properties
 output=../quality-audit-001
+maven-repo=../quality-maven-001
 ```
 
 ```powershell

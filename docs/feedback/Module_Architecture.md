@@ -55,14 +55,17 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
-## M-020: folosiți un cititor comun pentru TAP nativ
+<a id="m-020-share-native-tap-and-surefire-readers"></a>
+<a id="m-020-folosiți-un-cititor-comun-pentru-tap-nativ"></a>
+## M-020: cititoare comune pentru TAP și Surefire native
 
-[Runnerul de teste](../../tools/testing/run.mjs) poate accepta un jurnal cu cod zero
-care conține doar contoarele din sumar. Reproduceți cazul cu un succes raportat și zero rezultate TAP individuale.
+[Runnerul](../../tools/testing/run.mjs) poate accepta un jurnal TAP cu cod zero,
+un succes raportat și zero rezultate individuale. [Cititorul Surefire](../../tools/testing/evidence.mjs)
+poate accepta `failures="0"` lângă un `<failure/>` real când totalurile claselor coincid.
 
-- Expuneți un cititor independent, cu diagnostice neutre, din biblioteca comună de unelte.
-- Dovediți respingerea jurnalului cu doar sumar și a contoarelor duplicate. Reconciliați fixture-urile TAP native și păstrați contractul adaptorului Atlas.
-- Delegați parsarea în ATF_AI și păstrați local selecția, cohortele și stările rulării.
+- Trimite ambele cazuri către [feedback-ul Governance Kit din atf-j0](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md). Publică cititoare independente cu diagnostice neutre și păstrează adaptoarele de verificare existente.
+- Respinge jurnalele TAP cu doar sumar și contoarele duplicate. Reconciliază contoarele Surefire cu rezultatele reale și păstrează fiecare invocare repetată a unui furnizor de date TestNG.
+- Adoptă versiunea calificată în ATF_AI. Păstrează local selecția, cohortele și decizia despre starea rulării.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>

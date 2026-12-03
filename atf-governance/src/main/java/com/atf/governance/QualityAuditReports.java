@@ -1,6 +1,5 @@
 package com.atf.governance;
 
-import org.w3c.dom.Element;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -14,26 +13,12 @@ final class QualityAuditReports {
             "com.atf.governance.ArchitectureBytecodeGovernanceTest", "com.atf.governance.QualityAuditGovernanceTest");
     private QualityAuditReports() { }
 
-    static Element xml(Path file, String rootName) throws Exception {
-        try { return atf.governance.reports.NativeXmlReports.root(file, rootName); }
-        catch (atf.governance.reports.NativeXmlReports.InvalidReport invalid) { throw localFailure(invalid); }
-    }
-
-    static List<Element> nodes(Element root, String name) throws Exception {
-        try { return atf.governance.reports.NativeXmlReports.descendants(root, name); }
-        catch (atf.governance.reports.NativeXmlReports.InvalidReport invalid) { throw localFailure(invalid); }
-    }
-
-    static int integer(Element root, String attribute) throws Exception {
-        try { return atf.governance.reports.NativeXmlReports.nonnegativeInteger(root, attribute); }
-        catch (atf.governance.reports.NativeXmlReports.InvalidReport invalid) { throw localFailure(invalid); }
-    }
-
     static Map<String, Object> analyzer(String tool, String module, Path nativeFile, QualityAuditInputs source) throws Exception {
-        var profile = new atf.governance.reports.NativeAnalyzerReports.Profile(javaSources(source, module),
+        Set<String> sources = javaSources(source, module);
+        var profile = new atf.governance.reports.NativeAnalyzerReports.Profile(sources,
                 Set.of(source.root.resolve(module + "/target/classes").toString(), source.root.resolve(module + "/target/test-classes").toString()),
                 source.files, 100, (file, type) -> source.source(module, file, type),
-                javaSources(source, module).stream().collect(Collectors.toMap(file -> file,
+                sources.stream().collect(Collectors.toMap(file -> file,
                         file -> file.contains("/src/test/") ? "test" : "main")));
         try {
             var result = new java.util.LinkedHashMap<>(atf.governance.reports.NativeAnalyzerReports.read(tool, nativeFile, profile));

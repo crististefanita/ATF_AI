@@ -654,6 +654,10 @@ public class FrameworkArchitectureGovernanceTest {
         }
         try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
             String path = "atf-tests/src/test/java/com/ui/tests/fixture/SampleTest.java";
+            String owned = "atf-tests/src/test/java/com/ui/tests/fixture/target/OwnedTest.java";
+            fixture.write(owned, "package com.ui.tests.fixture.target; import org.testng.annotations.Test; "
+                    + "class OwnedTest { @Test public void inOwnedSource() {} }");
+            fixture.write("atf-tests/target/generated-test-sources/GeneratedTest.java", "not authored Java");
             fixture.write(path, "package com.ui.tests.fixture; import org.testng.annotations.Test; "
                     + "class SampleTest { @Test public void preserved() {} "
                     + "@Test public void overloaded(String value) {} @Test public void overloaded(int value) {} }");
@@ -663,6 +667,7 @@ public class FrameworkArchitectureGovernanceTest {
             assertValid(sourceErrors);
             Assert.assertTrue(baseline.contains("com.ui.tests.fixture.SampleTest#overloaded(String)"));
             Assert.assertTrue(baseline.contains("com.ui.tests.fixture.SampleTest#overloaded(int)"));
+            Assert.assertTrue(baseline.contains("com.ui.tests.fixture.target.OwnedTest#inOwnedSource()"));
 
             fixture.write(path, "package com.ui.tests.fixture; import org.testng.annotations.Test; "
                     + "class SampleTest { @Test public void overloaded(String value) {} "
