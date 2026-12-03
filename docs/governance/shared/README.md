@@ -70,7 +70,7 @@ Proiecția Living HTML deține modelul semantic cu douăsprezece principii și �
 
 | Observație | Responsabil | Dovezi de închidere |
 |---|---|---|
-| Defect reproductibil într-o regulă portabilă, cititor de raport sau admiterea dovezilor | atf-j0 Governance Kit | Caz la producător, versiune publicată și regresie în proiectul consumator |
+| Defect reproductibil într-o regulă portabilă, cititor de raport sau admiterea dovezilor | Producătorul Governance Kit | Caz la producător, versiune publicată și regresie în proiectul consumator |
 | Prag, selecție TestNG sau cerință Extent specifică proiectului | Guvernanța ATF_AI | Politică locală și controale native negative/cu remediere |
 | Defect confirmat în surse sau teste | Modulul responsabil din ATF_AI | Remediere punctuală și rezultat nativ nou |
 
