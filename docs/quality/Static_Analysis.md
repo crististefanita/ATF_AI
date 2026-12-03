@@ -231,6 +231,17 @@ Preserve reports after each completed producer before another invocation.
 Execution coverage is measured separately through [JaCoCo](Test_Coverage.md).
 QualityAudit does not produce or interpret coverage reports.
 
+## Who decides a finding
+
+| Input | Governance Kit | ATF_AI decision |
+|---|---|---|
+| Maven invocation | Starts the selected Maven installation with the original UTF-8 argument list | Chooses goals, timeout, checkout and evidence directory |
+| Analyzer XML | Reads tool versions, diagnostics, duplication groups and class-only observations | Admits the selected module, compiled classes and configured thresholds |
+| Source location | Resolves an exact path or a unique suffix against the frozen module inventory | Rejects an ambiguous file before assigning a finding |
+| Test declarations | Finds declared methods for the selected annotation and compares named inventories | Requires the approved TestNG identities and reconciles their native results |
+
+Two modules can both contain `Card.java`. The audit can attribute a finding to one module only when its admitted path identifies the file. A class-only SpotBugs finding keeps its original precision.
+
 ## Governance and scoring
 
 [Profile checks](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)

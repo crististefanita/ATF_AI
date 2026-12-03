@@ -46,7 +46,7 @@ flowchart LR
 | Java syntax | One admitted AST batch; scopes and declaration facts | TestNG imports, shadowing, enablement and method identities |
 | Source discipline | Unicode-aware lexical projections; duplicate imports and namespaces | SDK owners, package families and English policy |
 | Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
-| Native reports | Analyzer schemas, counters and complete input reconciliation | Frozen source resolver, expected bytecode and exact test identities |
+| Native reports | Analyzer schemas, counters and source attribution | Frozen inventory, expected bytecode and exact test identities |
 | Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
 | Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
 | Directory cohesion | File counts for the admitted groups | Authored directories, eight direct files and no exemptions |
@@ -59,6 +59,8 @@ Markdown uses the shared APIs directly. QualityAudit owns invocation and preserv
 
 MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
 The Living HTML projection owns the twelve-principle, six-column semantic model.
+
+The [audit responsibility table](../../quality/Static_Analysis.md) traces a native report from the Maven invocation to a project verdict. The kit resolves source locations and compares declarations. The project selects the module inventory, TestNG annotation and mandatory methods.
 
 ## Java targets and portability
 

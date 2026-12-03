@@ -281,6 +281,15 @@ public final class FrameworkArchitectureRules {
         if (sources.isEmpty()) return List.of("SHARED-GOVERNANCE source inventory must not be empty");
         var facades = List.of(
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/QualityAudit.java"),
+                        "com.atf.governance.QualityAudit", Set.of("atf.governance.maven.MavenAuditBootstrap")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java"),
+                        "com.atf.governance.QualityAuditInputs", Set.of("atf.governance.reports.NativeSourceLocations")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
+                        Path.of("atf-governance/src/main/java/com/atf/governance/TestMethodInventoryRules.java"),
+                        "com.atf.governance.TestMethodInventoryRules", Set.of("atf.governance.jvm.tests.ReviewedTestMethods")),
+                new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/QualityAuditReports.java"),
                         "com.atf.governance.QualityAuditReports", Set.of("atf.governance.reports.NativeAnalyzerReports",
                         "atf.governance.reports.NativeTestReports", "atf.governance.reports.NativeXmlReports")),

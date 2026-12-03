@@ -7,7 +7,7 @@ This directory contains immutable inputs for governance. The framework keeps its
 
 | Publication | Responsibility | Runtime |
 | --- | --- | --- |
-| Governance Kit `1.0.0-g3` | Source, documentation, evidence and publication checks | Java 21 |
+| Governance Kit `1.0.0-g6` | Source, documentation, evidence and publication checks | Java 21 |
 | Neutral Core `1.0.0-c6` | Lexical facts used by Governance Kit | Java 21 |
 | Governance tools `1.0.0-g2-t2` | Reusable Node engines and verified runtime assets | Node.js `>=24.22.3 <25` |
 

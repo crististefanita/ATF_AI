@@ -126,7 +126,7 @@ only summary counters. Reproduce it with one reported pass and zero TAP test poi
 | Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |
 | Documentation evaluator extraction | [Rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
-| Native audit execution | [Audit guide](../quality/Static_Analysis.md) |
+| Maven launch, source attribution and required tests | [Shared tools and local decisions](../quality/Static_Analysis.md) |
 | Feedback retention | [Lifecycle policy](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 These compatibility targets preserve incoming links. They route to maintained
