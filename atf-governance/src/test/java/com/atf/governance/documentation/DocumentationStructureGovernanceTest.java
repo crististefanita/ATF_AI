@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.documentation.links.MarkdownAnchorIndex;
 import com.atf.governance.GovernanceFiles;
 
 import org.testng.Assert;
@@ -157,6 +158,10 @@ public class DocumentationStructureGovernanceTest {
                 {"# Review\n\n```\nliteral output\n```\n", "DOC-FENCE-LANGUAGE"},
                 {"# Review\n\n~~~\nliteral output\n~~~\n", "DOC-FENCE-LANGUAGE"},
                 {"# Review\n\n<details><summary>Contract</summary>\nUnclosed detail.\n", "DOC-README-DETAILS"},
+                {"# Review\n\n<details><summary></summary>\nContract\n</details>\n", "DOC-README-DETAILS"},
+                {"# Review\n\n</summary>\n", "DOC-README-DETAILS"},
+                {"# Review\n\n<details>\nContract\n<summary>Owner</summary>\n</details>\n", "DOC-README-DETAILS"},
+                {"# Review\n\n<details open><summary>Owner</summary>\nContract\n</details>\n", "DOC-README-DETAILS"},
                 {"# Review\n\n<style>body { color: red; }</style>\n", "DOC-README-STYLE"}
         };
     }
@@ -171,7 +176,11 @@ public class DocumentationStructureGovernanceTest {
             Assert.assertTrue(report.contains("Observed: docs/Review.md:"));
             Assert.assertTrue(report.contains("Repair hint:"));
             Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#reader-orientation-and-diagrams"));
-            fixture.write("docs/Review.md", "# Review\n\n## Contract\n\nOwned behavior.\n");
+            fixture.write("docs/Review.md", "# Review\n\n## Contract\n\n"
+                    + "<details><summary>Owner</summary>\nOwned behavior.\n</details>\n\n"
+                    + "Literal examples: `<details open>` and `<style>`.\n"
+                    + "<!-- </summary><details open><style> -->\n\n"
+                    + "```text\n<details open><summary></summary><style>\n```\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
     }
@@ -267,7 +276,7 @@ public class DocumentationStructureGovernanceTest {
 
     @Test
     public void validatorAcceptsDuplicateHeadingAnchorsExplicitAnchorsAndEncodedPaths() throws Exception {
-        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of(
+        Assert.assertEquals(MarkdownAnchorIndex.anchors(List.of(
                         "<a id=\"module-boundary\"></a>", "## Module boundary", "## Module boundary",
                         "## Module boundary-1", "## Module boundary")),
                 Set.of("module-boundary", "module-boundary-1", "module-boundary-1-1", "module-boundary-2"),
@@ -295,19 +304,19 @@ public class DocumentationStructureGovernanceTest {
         for (List<String> literal : literalTargets) {
             List<String> document = new ArrayList<>(literal);
             document.add("## Visible");
-            Assert.assertEquals(MarkdownDocumentationRules.anchors(document), Set.of("visible"),
+            Assert.assertEquals(MarkdownAnchorIndex.anchors(document), Set.of("visible"),
                     "Comment/code syntax must neither create targets nor hide a later real heading: " + literal);
         }
-        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("## Visible", "<!-- unclosed", "## Hidden")),
+        Assert.assertEquals(MarkdownAnchorIndex.anchors(List.of("## Visible", "<!-- unclosed", "## Hidden")),
                 Set.of("visible"), "An unclosed comment must not manufacture a target");
-        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("## API `request`")), Set.of("api-request"),
+        Assert.assertEquals(MarkdownAnchorIndex.anchors(List.of("## API `request`")), Set.of("api-request"),
                 "A real heading retains its inline-code text");
-        Assert.assertEquals(MarkdownDocumentationRules.anchors(List.of("<!-- ## Visible -->", "## Visible", "## Visible")),
+        Assert.assertEquals(MarkdownAnchorIndex.anchors(List.of("<!-- ## Visible -->", "## Visible", "## Visible")),
                 Set.of("visible", "visible-1"), "Hidden headings must not consume duplicate suffixes");
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "README.md", "\n````markdown\n[Example](missing.md)\n## Hidden\n```\n````\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            Set<String> anchors = MarkdownDocumentationRules.anchors(Files.readAllLines(fixture.root.resolve("README.md")));
+            Set<String> anchors = MarkdownAnchorIndex.anchors(Files.readAllLines(fixture.root.resolve("README.md")));
             Assert.assertFalse(anchors.contains("hidden"), "Fenced headings do not create real anchors");
             String target = "docs/Comment target.md";
             append(fixture, "README.md", "\n[Owned target](docs/Comment%20target.md#hidden)\n");

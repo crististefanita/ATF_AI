@@ -295,14 +295,10 @@ declară limba sau `text` pentru rezultat literal; `java compile` și
 `properties defaults` își păstrează sensul executabil. Exemplele în blocuri
 pot ilustra Markdown invalid fără a deveni structura documentului.
 
-Guvernanța existentă a documentației aplică verificările de echilibru al
-blocurilor pliabile, markup de prezentare și artefacte editoriale limitate
-tuturor documentelor Markdown întreținute, nu numai README-urilor.
-Tokenurile nerezolvate precum `@@CODE_0@@`, `ZXQ005ZQ` și resturile de
-delimitare a cuvintelor produse de tokenizer aparțin intrărilor editoriale de
-reparat, nu prozei vizibile sau etichetelor diagramelor. Exemplele literale
-rămân date. Aceste modele finite completează editarea umană; nu pot certifica
-orice problemă de ortografie, limbă sau semantică.
+Verificările comune inspectează marcajele de prezentare și secțiunile colapsabile în tot Markdown-ul menținut.
+Detaliile opționale se deschid la cerere și au un singur sumar vizibil înaintea conținutului.
+Exemplele literale din comentarii, cod inline și blocuri delimitate rămân date.
+Regula editorială locală detectează marcajele de redactare rămase în proză și etichetele diagramelor.
 
 Fiecare diagramă are o explicație adiacentă a săgeților, responsabilităților
 și omisiunilor. Revizuirea umană compară explicația cu responsabilitatea
@@ -649,8 +645,7 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Selecții Maven declarate și valori implicite din sursă | Coordonate redenumite/externe, legarea de rădăcină și selecții reparate |
 | [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Orientarea principală, poziția hărții modulelor și navigarea | Stări de proiecție independente, contraexemple ascunse/literale și diagnostice ordonate prin fațadă |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
-| [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Ținte vizibile din titluri și HTML | Respingerea comentariilor/exemplelor și reparare cu țintă reală |
-| [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Delimitatori backtick pereche și poziții originale | Controalele existente pentru escapare și fragmente multilinie |
+| [Verificări Markdown comune](shared/README.md#reuse-and-local-responsibility) | Ancore, fragmente de cod, celule și structura secțiunilor colapsabile | Text ascuns, sumare fără pereche și remedieri colapsate |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri ale ghidurilor/feedback-ului și revizii capturate | Respingerea încheierilor și coruperea conținutului |
 
@@ -699,14 +694,13 @@ flowchart LR
 | Poarta Maven locală | Arhitectură locală, cataloage, ediții și contracte de componentă | Verdicte native de test |
 | QualityAudit | Checkout local înghețat și analizatoare native selectate | Dovezi originale ale producătorilor |
 
-CLI-ul portabil cere un JDK 21 complet, clasele modulului de guvernanță și arhivele
-Governance Kit/Core fixate în rețeta de mai jos. Capturează
-Markdown, Java sub un segment src și POM-ul rădăcină, inclusiv fișierele create
-încă neurmărite de Git. Numele generate sunt excluse înainte de src; pachetele
-cu nume de ieșiri și resursele Markdown de sub src rămân vizibile. Metadatele Git
-și lib/release/artifacts din rădăcină rămân excluse, cu politica de selecție în
-source.json. Respinge rădăcini lipsă, surse
-Java absente, sintaxă invalidă, intrări legate, ieșiri refolosite și derivă observată.
+CLI-ul portabil cere un JDK 21 complet, clasele de guvernanță și arhivele
+Governance Kit/Core fixate mai jos. Inventarul include Markdown scris manual, Java
+sub un segment src sau o rădăcină Maven literală main/test și POM-urile admise.
+
+Metadatele Git, ieșirile generate din afara rădăcinilor proprii și lib/release/artifacts
+din rădăcină rămân excluse. Politica din source.json respinge inventarul Java gol,
+sintaxa invalidă, intrările legate, ieșirile refolosite și modificarea surselor capturate.
 
 <details>
 <summary>Construiește și apelează revizia portabilă</summary>

@@ -1321,8 +1321,6 @@ public class FrameworkArchitectureGovernanceTest {
     }
     private static void assertRegisteredDocumentationOwners() throws Exception {
         for (String qualified : List.of("com.atf.governance.documentation.api.DocumentationApiSettingsRules",
-                "com.atf.governance.documentation.markdown.MarkdownAnchorRules",
-                "com.atf.governance.documentation.markdown.MarkdownCodeSpans",
                 "com.atf.governance.documentation.diagram.DiagramLegendRules",
                 "com.atf.governance.documentation.feedback.FeedbackDocumentationRules",
                 "com.atf.governance.documentation.root.RootReadmeRules",
@@ -1333,7 +1331,7 @@ public class FrameworkArchitectureGovernanceTest {
                 String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
                 String owner = directory + name + ".java";
                 fixture.write(owner, "package " + namespace + "; public class " + name + " {}");
-                if (Set.of("MarkdownAnchorRules", "MarkdownCodeSpans", "DiagramLegendRules").contains(name)) {
+                if (name.equals("DiagramLegendRules")) {
                     assertFinding(FrameworkArchitectureRules.validate(fixture.root), "SHARED-GOVERNANCE");
                     fixture.write(owner, Files.readString(GovernanceFiles.root().resolve(owner)));
                 }
@@ -1345,6 +1343,17 @@ public class FrameworkArchitectureGovernanceTest {
                 assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
                 Files.delete(fixture.root.resolve(extra));
                 assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            }
+        }
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            String namespace = "com.atf.governance.documentation.markdown";
+            String directory = "atf-governance/src/main/java/" + namespace.replace('.', '/') + '/';
+            for (String facade : List.of("MarkdownAnchorRules", "MarkdownCodeSpans")) {
+                fixture.write(directory + facade + ".java", "package " + namespace + "; public class " + facade + " {}");
+                var findings = FrameworkArchitectureRules.validate(fixture.root);
+                assertFinding(findings, "PACKAGE-OWNER");
+                Assert.assertTrue(findings.stream().anyMatch(finding -> finding.contains(directory + facade + ".java")),
+                        GovernanceFiles.problems(findings));
             }
         }
     }

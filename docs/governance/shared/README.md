@@ -51,12 +51,17 @@ flowchart LR
 | Disciplina surselor | Proiecții lexicale cu Unicode; importuri duplicate și spații de nume | Responsabili SDK, familii de pachete și politica limbii engleze |
 | Modele de compilare | XML securizat și fapte Maven literale | Graful celor șapte module și domeniile dependențelor |
 | Rapoarte native | Scheme ale analizoarelor, contoare și reconcilierea completă a intrărilor | Rezolvarea surselor înghețate, bytecode așteptat și identități exacte ale testelor |
-| Documentație | Legături de referință, proză lizibilă, proiecții ale edițiilor și bugete pentru diagrame | Dicționare tehnologice/tematice, politica traducerii și povestea modulelor |
+| Markdown | Ancore, fragmente de cod, celule, secțiuni colapsabile și proiecții ale edițiilor | Teme tehnologice, contracte bilingve, limite de text și relațiile reale ale modulelor |
+| Feedback | Liniile vizibile ale politicii și celulele Markdown | Prioritate și calitate distincte, ciclul de viață și starea goală explicită |
+| Coeziunea directoarelor | Numărul de fișiere pentru grupurile admise | Directoare cu surse scrise manual, opt fișiere directe și zero excepții |
 | Dovezi | Observații imuabile și categorii explicite pentru intrări invalide | Captura copiei, invocarea producătorului și autoritatea recipisei originale |
 
-FrameworkArchitectureRules, TestMethodInventoryRules și adaptorul de revizie consumă fapte comune. API-urile JavaSourceScanner, pentru fragmente de cod și ancore sunt fațade de compatibilitate. Punctul de intrare QualityAudit păstrează orchestrarea și autoritatea surselor; nu fabrică rezultatele analizoarelor.
+FrameworkArchitectureRules, TestMethodInventoryRules și adaptorul de revizie consumă fapte comune.
+JavaSourceScanner păstrează contractul apelanților. Markdown folosește direct API-urile comune.
+QualityAudit deține invocarea și păstrează rezultatele originale ale analizoarelor.
 
-Routerele MarkdownDocumentationRules și GovernanceFiles păstrează orchestrarea locală și politica perimetrului. Proiecția Living HTML deține modelul semantic specific proiectului, cu douăsprezece principii și șase coloane; faptele HTML/Markdown comune nu certifică sensul de business.
+MarkdownDocumentationRules și GovernanceFiles dețin orchestrarea locală și perimetrul surselor.
+Proiecția Living HTML deține modelul semantic cu douăsprezece principii și șase coloane.
 
 <a id="java-targets-and-portability"></a>
 ## Ținte Java și portabilitate

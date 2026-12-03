@@ -1,6 +1,6 @@
 # atf-governance
 
-Guvernanța protejează granițele modulelor, disciplina surselor, selecția testelor și documentația. Regulile reutilizabile stau în main; verificările adnotate și controalele de respingere/reparare rulează din test.
+Guvernanța aplică biblioteca comună granițelor dintre module, disciplinei surselor, selecției testelor și documentației. Modulul deține regulile specifice ATF și rulează testele native din arborele de test.
 
 <a id="overview"></a>
 <a id="at-a-glance"></a>
@@ -70,10 +70,9 @@ leagă observații, contraexemple, corecții și cunoaștere revizuită.
 [Evaluatorul documentației API](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
 deține faptele configurației în spatele fațadei Markdown existente.
 
-[Proiecția ancorelor](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
-și [fragmentele de cod](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
-deleagă către o singură implementare comună lexicală și pentru ancore. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
-definește țintele suportate și controalele contextelor literale.
+[Regulile Markdown comune](../docs/governance/shared/README.md#reuse-and-local-responsibility)
+parsează ancore, fragmente de cod, celule de tabel și secțiuni colapsabile. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+definește țintele acceptate și verificările contextelor literale.
 
 <a id="ownership"></a>
 <a id="reusable-project-review"></a>
@@ -188,4 +187,7 @@ adaptor; vezi [proprietarii testelor](../docs/Module_Test_Ownership.md).
 
 Structura legendelor, limitele de cuvinte și verificările Living HTML folosesc aceeași proiecție comună a bullet-urilor. [Profilurile locale](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) păstrează modulele, rândurile prezentării și rutele suitelor; [politica legendelor](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) păstrează etichetele și limitele calibrate.
 
-Verificările păstrează cazurile negative și reparate; randarea reală și sensul relațiilor cer în continuare o revizie independentă.
+[Politica locală a directoarelor](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
+selectează directoarele cu surse scrise manual și aplică numărarea comună cu limita de opt.
+Politica locală de feedback definește cele două scoruri independente și stările ciclului de viață.
+Verificările native protejează fiecare regulă locală. Randarea și sensul relațiilor se verifică separat.

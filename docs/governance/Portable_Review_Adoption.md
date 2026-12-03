@@ -91,16 +91,13 @@ diagnostice structurate. Fiecare regulă revizuită păstrează semnalul, repara
 <a id="source-and-portability-limits"></a>
 ## Limitele surselor și ale portabilității
 
-Java este selectat sub un segment literal src, inclusiv structuri nestandard
-din această limită. Directoarele cu nume generate sunt excluse înainte de src;
-pachetele cu nume de ieșiri și resursele Markdown de sub src rămân vizibile.
-Metadatele Git sunt mereu excluse, iar lib/release/artifacts din rădăcină rămân
-în afara perimetrului.
+Inventarul comun admite rădăcini Maven literale main/test, inclusiv în afara src.
+Codul Java de sub un segment literal src rămâne inclus. Se exclud numele generate
+din afara rădăcinilor proprii, metadatele Git și lib/release/artifacts din rădăcină.
 
-CLI-ul capturează POM-ul rădăcină, dar nu calculează modelul Maven efectiv și nu
-rezolvă rădăcini arbitrare de surse în afara src. Verificați construcția țintei
-înaintea adoptării; asemenea rădăcini cer o decizie explicită de perimetru și
-verificări proprii. Dependențele nerezolvate sunt permise la parsarea doar a sintaxei.
+Captura include fiecare POM admis. Expresiile din profiluri, rădăcinile moștenite sau
+adăugate de pluginuri și setările Maven efective cer dovezi din buildul nativ.
+Parsarea sintactică permite dependențe nerezolvate.
 
 <details>
 <summary>Izolarea parserului de sintaxă</summary>
@@ -122,7 +119,7 @@ un prag instabil de test.
 
 | Cititor | Folosește | Limita dovezii |
 |---|---|---|
-| CLI portabil de surse | Octeții capturați Java/Markdown și POM-ul rădăcină | Fără rezolvarea dependențelor sau compilarea consumatorului |
+| CLI portabil de surse | Octeții capturați Java/Markdown și POM-urile admise | Sintaxa surselor și rădăcinile literale |
 | Evaluatorul comenzilor proiectului | Aliasuri de module, profiluri, suite și valori implicite declarate | Fără rezolvarea modelului Maven efectiv |
 | Calificare nativă | Validate offline pe reactoare controlate | Este stabilită doar limita de selecție numită |
 

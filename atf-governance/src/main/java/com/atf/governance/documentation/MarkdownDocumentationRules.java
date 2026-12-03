@@ -1,10 +1,11 @@
 package com.atf.governance.documentation;
 
+import atf.governance.markdown.MarkdownChecks;
+import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MarkdownCodeSpans;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.JavaSourceScanner;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
-import com.atf.governance.documentation.markdown.MarkdownAnchorRules;
-import com.atf.governance.documentation.markdown.MarkdownCodeSpans;
 import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 import com.atf.governance.documentation.root.RootReadmeRules;
 import com.atf.governance.documentation.execution.DocumentationExecutionRules;
@@ -40,6 +41,7 @@ public final class MarkdownDocumentationRules {
     public static final Pattern REFERENCE_DEFINITION = atf.governance.documentation.links.MarkdownLinkSyntax.DEFINITION;
     public static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
     private static final Pattern EDITORIAL_ARTIFACT = Pattern.compile("@@CODE_\\d+@@|ZXQ\\d+ZQ|\\u2581");
+    private static final Pattern PRESENTATIONAL_HTML = Pattern.compile("(?i)<(?:font|center|script|style)\\b|\\bstyle\\s*=");
     public static final Pattern TABLE_NUMBER = Pattern.compile("(?<![\\p{L}\\p{N}_])\\d+(?:[.,/-]\\d+)*(?:%)?");
     // A deterministic guard for known Romanian remnants, not a general language detector.
     private static final Pattern ROMANIAN_PROSE = Pattern.compile(
@@ -118,7 +120,7 @@ public final class MarkdownDocumentationRules {
             List<String> lines = Files.readAllLines(file);
             boolean english = !edition.equals("ro");
             List<String> visible = withoutFences(lines, root, file, violations, diagramDocuments, english);
-            List<String> proseLines = withoutInlineCode(visible);
+            List<String> proseLines = MarkdownCodeSpans.withoutInlineCode(visible);
             validateLinks(root, file, proseLines, violations);
             if (!GovernanceFiles.relative(root, file).startsWith("docs/feedback/")) {
                 violations.addAll(DocumentationExecutionRules.validate(root, file, lines, execution));
@@ -131,7 +133,7 @@ public final class MarkdownDocumentationRules {
                     violations.add(location(root, file, index) + "DOC-LANGUAGE known Romanian prose marker; maintain English documentation");
                 }
             }
-            validateReadmeStyle(root, file, proseLines, violations);
+            validateReadmeStyle(root, file, lines, proseLines, violations);
             validateTableReadability(root, file, visible, violations);
             validateMarkdownHeadings(root, file, proseLines, violations);
             String relative = GovernanceFiles.relative(root, file);
@@ -304,32 +306,20 @@ public final class MarkdownDocumentationRules {
                 .map(cell -> cell.replace("\\|", "|")).collect(Collectors.toList());
     }
 
-    private static void validateReadmeStyle(Path root, Path file, List<String> lines, List<String> violations) {
-        java.util.Deque<Boolean> details = new java.util.ArrayDeque<>();
-        for (int index = 0; index < lines.size(); index++) {
-            String line = lines.get(index);
-            if (EDITORIAL_ARTIFACT.matcher(line).find()) {
+    private static void validateReadmeStyle(Path root, Path file, List<String> lines, List<String> proseLines,
+                                            List<String> violations) {
+        var source = MarkdownSource.parse(String.join("\n", lines));
+        var findings = new ArrayList<>(MarkdownChecks.presentation(source, PRESENTATIONAL_HTML));
+        findings.addAll(MarkdownChecks.disclosures(source));
+        for (var finding : findings) {
+            String code = finding.code().equals("DOC-STYLE") ? "DOC-README-STYLE" : "DOC-README-DETAILS";
+            violations.add(location(root, file, finding.line() - 1) + code + " " + finding.observed() + ". " + finding.hint());
+        }
+        for (int index = 0; index < proseLines.size(); index++) {
+            if (EDITORIAL_ARTIFACT.matcher(proseLines.get(index)).find()) {
                 violations.add(location(root, file, index) + "DOC-EDITORIAL remove unresolved translation or drafting markers from visible prose");
             }
-            if (Pattern.compile("(?i)<(?:font|center|script|style)\\b|\\bstyle\\s*=").matcher(line).find()) {
-                violations.add(location(root, file, index) + "DOC-README-STYLE use semantic Markdown rather than presentation markup");
-            }
-            Matcher tags = Pattern.compile("(?i)<(/?)(details|summary)\\b[^>]*>").matcher(line);
-            while (tags.find()) {
-                boolean closing = tags.group(1).equals("/");
-                if (tags.group(2).equalsIgnoreCase("details")) {
-                    if (!closing) details.push(false);
-                    else if (details.isEmpty() || !details.pop()) {
-                        violations.add(location(root, file, index) + "DOC-README-DETAILS balance details and provide a summary");
-                    }
-                } else if (!closing) {
-                    if (details.isEmpty() || details.peek()) {
-                        violations.add(location(root, file, index) + "DOC-README-DETAILS summary belongs to one open details block");
-                    } else { details.pop(); details.push(true); }
-                }
-            }
         }
-        if (!details.isEmpty()) violations.add(GovernanceFiles.relative(root, file) + ":1 DOC-README-DETAILS close every details block");
     }
 
     private static void validateMarkdownHeadings(Path root, Path file, List<String> lines, List<String> violations) {
@@ -491,28 +481,33 @@ public final class MarkdownDocumentationRules {
         Set<String> baselineIds = new HashSet<>();
         for (int index = 0; index < lines.size(); index++) {
             String line = canonicalReadmeLine(lines.get(index).strip());
-            if (line.startsWith("|")) {
-                String[] baselineCells = line.split("\\|", -1);
-                if (baselineCells.length >= 3 && baselineCells[1].strip().equals("ID")
-                        && baselineCells[2].strip().equals("Impact / risk / urgency")) {
+            List<String> cells = line.startsWith("|") ? tableCells(line) : List.of();
+            if (!cells.isEmpty()) {
+                if (MarkdownCodeSpans.ranges(line).stream().anyMatch(span ->
+                        java.util.stream.IntStream.range(span.contentStart(), span.contentEnd())
+                                .anyMatch(column -> line.charAt(column) == '|' && !MarkdownCodeSpans.escaped(line, column)))) {
+                    violations.add(location(root, register, index) + "DOC-FEEDBACK-SCHEMA escape literal pipes in inline code to preserve the rendered table columns");
+                }
+                if (cells.size() >= 2 && cells.get(0).strip().equals("ID")
+                        && cells.get(1).strip().equals("Impact / risk / urgency")) {
                     baseline = true;
-                    if (baselineCells.length != 6
-                            || !baselineCells[3].strip().equals("Correctness / verification / clarity")
-                            || !baselineCells[4].strip().equals("Evidence scope")) {
+                    if (cells.size() != 4
+                            || !cells.get(2).strip().equals("Correctness / verification / clarity")
+                            || !cells.get(3).strip().equals("Evidence scope")) {
                         violations.add(location(root, register, index) + "DOC-FEEDBACK-SCHEMA baseline component table requires four declared columns");
                     }
                     continue;
                 }
                 if (baseline) {
-                    if (baselineCells.length > 1 && baselineCells[1].strip().matches("[-:]+")) continue;
+                    if (cells.get(0).strip().matches("[-:]+")) continue;
                     String component = "(?:[1-9][0-9]?|100)";
                     String triple = component + "\\s*/\\s*" + component + "\\s*/\\s*" + component;
-                    if (baselineCells.length != 6 || !FEEDBACK_ID.matcher(baselineCells[1].strip()).matches()
-                            || !baselineCells[2].strip().matches(triple)
-                            || !baselineCells[3].strip().matches(triple) || baselineCells[4].isBlank()) {
+                    if (cells.size() != 4 || !FEEDBACK_ID.matcher(cells.get(0).strip()).matches()
+                            || !cells.get(1).strip().matches(triple)
+                            || !cells.get(2).strip().matches(triple) || cells.get(3).isBlank()) {
                         violations.add(location(root, register, index) + "DOC-FEEDBACK-SCHEMA baseline component row requires an ID, two bounded numeric triples and evidence scope; keep verified summaries in their own table");
-                    } else if (!baselineIds.add(baselineCells[1].strip())) {
-                        violations.add(location(root, register, index) + "DOC-FEEDBACK duplicate baseline component ID " + baselineCells[1].strip());
+                    } else if (!baselineIds.add(cells.get(0).strip())) {
+                        violations.add(location(root, register, index) + "DOC-FEEDBACK duplicate baseline component ID " + cells.get(0).strip());
                     }
                     continue;
                 }
@@ -526,51 +521,50 @@ public final class MarkdownDocumentationRules {
             if (active && line.equals("<!-- feedback:empty -->")) emptyDeclarations++;
             if (active && line.matches("(?iu)^(?:latest closure|verified reviews|delivered quality|executed cases|source commit|ultima închidere|revizii verificate|calitate livrată|cazuri executate|commit sursă)\\s*:.*"))
                 violations.add(location(root, register, index) + "DOC-FEEDBACK-HYGIENE move completed review narratives to their durable owner or Git history; keep only actionable gaps in the active section");
-            if (!line.startsWith("|") || (!active && !verified)) continue;
-            String[] cells = line.split("\\|", -1);
-            if (cells.length < 3) continue;
-            if (!FEEDBACK_ID.matcher(cells[1].strip()).matches()) {
-                if (active && cells[1].strip().equals("ID")) {
+            if (cells.isEmpty() || (!active && !verified)) continue;
+            if (cells.size() == 1 && cells.getFirst().isBlank()) continue;
+            if (!FEEDBACK_ID.matcher(cells.get(0).strip()).matches()) {
+                if (active && cells.get(0).strip().equals("ID")) {
                     hasActiveHeader = true;
-                    List<String> headings = java.util.Arrays.stream(cells).map(String::strip)
+                    List<String> headings = cells.stream().map(String::strip)
                             .map(MarkdownDocumentationRules::canonicalReadmeLine).collect(Collectors.toList());
-                    if (!headings.equals(List.of("", "ID", "Finding", "Owner", "Priority (1-100)", "Quality (1-100)", "Status", "Closure evidence", ""))) {
+                    if (!headings.equals(List.of("ID", "Finding", "Owner", "Priority (1-100)", "Quality (1-100)", "Status", "Closure evidence"))) {
                         violations.add(location(root, register, index) + "DOC-FEEDBACK-SCHEMA active register requires separate Priority (1-100) and Quality (1-100) columns");
                     }
                 }
-                if (!cells[1].strip().equals("ID") && !cells[1].strip().matches("[-:]+")) {
-                    violations.add(location(root, register, index) + "DOC-FEEDBACK invalid item ID: " + cells[1].strip());
+                if (!cells.get(0).strip().equals("ID") && !cells.get(0).strip().matches("[-:]+")) {
+                    violations.add(location(root, register, index) + "DOC-FEEDBACK invalid item ID: " + cells.get(0).strip());
                 }
                 continue;
             }
             if (active) activeRows++;
-            String id = cells[1].strip();
+            String id = cells.get(0).strip();
             if (!seen.add(id)) violations.add(location(root, register, index) + "DOC-FEEDBACK duplicate ID " + id);
-            int expected = active ? 9 : 5;
-            if (cells.length != expected) {
+            int expected = active ? 7 : 3;
+            if (cells.size() != expected) {
                 violations.add(location(root, register, index) + "DOC-FEEDBACK invalid register columns for " + id);
                 continue;
             }
-            for (int cell = 2; cell < cells.length - 1; cell++) {
-                if (active && (cell == 4 || cell == 5)) continue;
-                if (cells[cell].isBlank() || cells[cell].strip().matches("(?i)(?:tbd|todo|pending|done|passed|verified)")) {
-                    if (!(active && cell == 6 && cells[cell].strip().equals("TODO"))) {
+            for (int cell = 1; cell < cells.size(); cell++) {
+                if (active && (cell == 3 || cell == 4)) continue;
+                if (cells.get(cell).isBlank() || cells.get(cell).strip().matches("(?i)(?:tbd|todo|pending|done|passed|verified)")) {
+                    if (!(active && cell == 5 && cells.get(cell).strip().equals("TODO"))) {
                         violations.add(location(root, register, index) + "DOC-FEEDBACK provide actionable owner/evidence fields for " + id);
                     }
                 }
             }
             if (active) {
-                if (!cells[4].strip().matches("(?:[1-9][0-9]?|100)")) {
+                if (!cells.get(3).strip().matches("(?:[1-9][0-9]?|100)")) {
                     violations.add(location(root, register, index) + "DOC-FEEDBACK-PRIORITY provide an integer from 1 to 100 for " + id);
                 }
-                if (!cells[5].strip().matches("(?:[1-9][0-9]?|100)")) {
+                if (!cells.get(4).strip().matches("(?:[1-9][0-9]?|100)")) {
                     violations.add(location(root, register, index) + "DOC-FEEDBACK-QUALITY provide an integer from 1 to 100 for " + id);
                 }
             }
-            if (active && !Set.of("TODO", "IN PROGRESS", "BLOCKED").contains(cells[6].strip())) {
+            if (active && !Set.of("TODO", "IN PROGRESS", "BLOCKED").contains(cells.get(5).strip())) {
                 violations.add(location(root, register, index) + "DOC-FEEDBACK active item has invalid status: " + id);
             }
-            if (verified && Pattern.compile("(?i)\\b(?:TODO|pending|unexecuted)\\b").matcher(cells[3]).find()) {
+            if (verified && Pattern.compile("(?i)\\b(?:TODO|pending|unexecuted)\\b").matcher(cells.get(2)).find()) {
                 violations.add(location(root, register, index) + "DOC-FEEDBACK verified item has pending closure evidence: " + id);
             }
         }
@@ -971,22 +965,6 @@ public final class MarkdownDocumentationRules {
                     .replace("local link points to missing target:", "missing target:");
             violations.add(finding.file().toString().replace('\\', '/') + ":" + finding.line() + ' ' + code + ' ' + observed);
         }
-    }
-
-    public static List<String> withoutInlineCode(List<String> lines) {
-        return MarkdownCodeSpans.withoutInlineCode(lines);
-    }
-
-    public static List<int[]> inlineCodeRanges(String source) {
-        return MarkdownCodeSpans.inlineCodeRanges(source);
-    }
-
-    private static boolean escaped(String source, int index) {
-        return MarkdownCodeSpans.escaped(source, index);
-    }
-
-    public static Set<String> anchors(List<String> lines) {
-        return MarkdownAnchorRules.anchors(lines);
     }
 
     private static String visibleProse(String line) {

@@ -14,16 +14,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static atf.governance.documentation.links.MarkdownAnchorIndex.anchors;
+import static atf.governance.markdown.MarkdownCodeSpans.withoutInlineCode;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.FENCE;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.LINK;
-import static com.atf.governance.documentation.MarkdownDocumentationRules.anchors;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.canonicalRootHeading;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.isTableRow;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.isTableSeparator;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.readmeEdition;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.tableCells;
 import static com.atf.governance.documentation.MarkdownDocumentationRules.withoutFences;
-import static com.atf.governance.documentation.MarkdownDocumentationRules.withoutInlineCode;
 
 /** Owns root README orientation and navigation; shared Markdown parsing remains in its facade. */
 public final class RootReadmeRules {

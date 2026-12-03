@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.documentation.links.MarkdownAnchorIndex;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 
@@ -97,7 +98,7 @@ public class FeedbackGovernanceTest {
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-HYGIENE");
             fixture.write(path, "# Module feedback\n\n<a id=\"m-012\"></a>\n## Retained owner\n\n[Stable policy](../governance/Code_And_Documentation_Policy.md) owns the contract.\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            Assert.assertTrue(MarkdownDocumentationRules.anchors(Files.readAllLines(fixture.root.resolve(path))).contains("m-012"));
+            Assert.assertTrue(MarkdownAnchorIndex.anchors(Files.readAllLines(fixture.root.resolve(path))).contains("m-012"));
         }
     }
 
@@ -111,6 +112,21 @@ public class FeedbackGovernanceTest {
             assertFinding(failures, "DOC-FEEDBACK duplicate ID");
             assertFinding(failures, "DOC-FEEDBACK active item has invalid status");
             assertFinding(failures, "DOC-FEEDBACK verified item has pending");
+        }
+        try (GovernanceFiles.Fixture fixture = documentation()) {
+            String path = "docs/feedback/README.md";
+            String original = Files.readString(fixture.root.resolve(path));
+            String scoreBoundary = "| atf-tests | 75 | 60 | TODO |";
+            String valid = original.replace(scoreBoundary, "| API \\| UI `A\\|B` | 75 | 60 | TODO |");
+            Assert.assertNotEquals(valid, original, "The fixture must exercise the active row.");
+            fixture.write(path, valid);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            fixture.write(path, valid.replace("API \\| UI", "API | UI"));
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-FEEDBACK invalid register columns for G-001");
+            fixture.write(path, valid.replace("A\\|B", "A|B"));
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-FEEDBACK-SCHEMA escape literal pipes in inline code");
+            fixture.write(path, valid);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
         try (GovernanceFiles.Fixture fixture = documentation()) {
             String path = "docs/feedback/README.md";

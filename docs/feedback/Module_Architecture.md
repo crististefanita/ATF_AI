@@ -22,8 +22,8 @@ separă deciziile țintei de verdictul reviziei surselor.
 - Calificați alt OS și comportamentul de compilare/execuție al țintei înaintea
   afirmațiilor largi de portabilitate. Calificarea CLI între niveluri Java, doar pe
   surse, nu dovedește dependențele, compatibilitatea reactorului sau comportamentul aplicației.
-- Rădăcinile Maven din afara src și randarea au nevoie de calificare separată;
-  inspecția sintaxei nu dovedește dependențele sau comportamentul aplicației.
+- Calificați separat intrările Maven efective și randarea. Includeți rădăcinile
+  moștenite sau adăugate de pluginuri și expresiile de profil la verificarea buildului țintă.
 - Închideți constatarea după calificarea acestor limite și adoptarea regulilor
   de către responsabilul țintei, fără slăbirea controalelor existente.
 
@@ -37,8 +37,9 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Limită deschisă: orchestrarea între documente specifică proiectului și contractul
-Living HTML păstrat împart încă fațada locală de politică. [Biblioteca de guvernanță](../governance/shared/README.md) deține parcurgerea comună, interpretarea Markdown și regulile reutilizabile.
+Limita rămasă: separați politica semantică Living HTML de orchestrarea locală
+între documente. [Biblioteca comună](../governance/shared/README.md) furnizează deja
+proiecția Markdown și verificările structurale.
 
 - Separă orchestrarea locală de politica Living HTML când există o justificare
   independentă, păstrând apelanții, codurile, observațiile și indiciile de reverificare.
@@ -51,6 +52,17 @@ Living HTML păstrat împart încă fațada locală de politică. [Biblioteca de
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
+
+<a id="m-020"></a>
+<a id="m-020-share-the-native-tap-reader"></a>
+## M-020: folosiți un cititor comun pentru TAP nativ
+
+[Runnerul de teste](../../tools/testing/run.mjs) poate accepta un jurnal cu cod zero
+care conține doar contoarele din sumar. Reproduceți cazul cu un succes raportat și zero rezultate TAP individuale.
+
+- Expuneți un cititor independent, cu diagnostice neutre, din biblioteca comună de unelte.
+- Dovediți respingerea jurnalului cu doar sumar și a contoarelor duplicate. Reconciliați fixture-urile TAP native și păstrați contractul adaptorului Atlas.
+- Delegați parsarea în ATF_AI și păstrați local selecția, cohortele și stările rulării.
 
 <details>
 <summary>Legături păstrate pentru deciziile modulare încheiate</summary>
