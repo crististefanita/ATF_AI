@@ -190,4 +190,5 @@ Structura legendelor, limitele de cuvinte și verificările Living HTML folosesc
 [Politica locală a directoarelor](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
 selectează directoarele cu surse scrise manual și aplică numărarea comună cu limita de opt.
 Politica locală de feedback definește cele două scoruri independente și stările ciclului de viață.
+
 Verificările native protejează fiecare regulă locală. Randarea și sensul relațiilor se verifică separat.
