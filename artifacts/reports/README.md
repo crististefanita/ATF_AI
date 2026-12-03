@@ -29,6 +29,7 @@ Extent -->|appears in| Reader["Local index"]
 The `extent` profile executes the existing reporting aggregate from
 an isolated copy, invoked at the root of a committed checkout. It writes the
 native reader to `artifacts/runs/<unique-id>/extent/report/ATFCoreAggregateExtentReport.html`.
+
 The `all` profile includes this same selection. Open the run's `README.md` for
 `run.json`, the gate results, original XML and logs, and the artifact hashes.
 

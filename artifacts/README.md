@@ -3,9 +3,10 @@
 ## Overview
 
 Each standalone execution writes its evidence to `runs/<unique-id>/`. Git tracks
-the selected local Extent report under `reports/local/`. The `reports/current/`
-directory retains earlier readers. Historical EN/RO reviews and Atlases remain
-under `ATF_EVIDENCE_ROOT`.
+the selected local Extent report under `reports/local/`.
+
+The `reports/current/` directory retains earlier readers. Historical EN/RO
+reviews and Atlases remain under `ATF_EVIDENCE_ROOT`.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -81,8 +82,10 @@ artifacts/
 ```
 
 Git tracks the guides and the local publication. The run bundles and earlier
-reader selection are ignored output. Each run has `README.md` and `run.json` at
-its root. Step directories preserve their kind, status, original logs and native XML.
+reader selection are ignored output.
+
+Each run has `README.md` and `run.json` at its root. Step directories preserve
+their kind, status, original logs and native XML.
 
 Native Extent report HTML belongs to extent/. Coverage and analyzer outputs
 retain their native kind and meaning. The receipt registers captured artifacts and their hashes.
