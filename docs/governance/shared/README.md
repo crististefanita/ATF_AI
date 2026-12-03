@@ -65,7 +65,7 @@ The Living HTML projection owns the twelve-principle, six-column semantic model.
 
 | Observation | Owner | Closure evidence |
 |---|---|---|
-| Reproducible defect in a portable rule, report reader or evidence admission | atf-j0 Governance Kit | Producer fixture, published version and consumer regression |
+| Reproducible defect in a portable rule, report reader or evidence admission | Governance Kit producer | Producer fixture, published version and consumer regression |
 | Project-specific threshold, TestNG selection or Extent evidence requirement | ATF_AI governance | Local policy and native invalid/repaired controls |
 | Confirmed source or test defect | Owning ATF_AI module | Targeted repair and fresh native result |
 
