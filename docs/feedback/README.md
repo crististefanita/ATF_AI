@@ -9,7 +9,6 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
-| M-019 | Qualify shared governance ownership and batched source analysis | Governance | 88 | 90 | TODO | [Native acceptance](Module_Architecture.md#m-019) |
 | M-018 | Reconcile the remaining local test inventory by proof boundary | Test owners | 65 | 85 | TODO | [Classification criteria](Module_Architecture.md#m-018) |
 | M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
