@@ -121,6 +121,7 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 |---|---|
 | Nivelurile și numărarea testelor locale | [Responsabilii testelor](../Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
 | Reconcilierea rezultatelor native TAP și Surefire | [Strategia de testare](../testing/Testing.md#native-test-evidence) |
+| Reverificarea verdictului Node salvat | [Cititorul comun și jurnalul original](../governance/shared/README.md) |
 | Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
