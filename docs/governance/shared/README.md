@@ -53,8 +53,9 @@ flowchart LR
 | Evidence | Immutable observations and explicit invalid-input categories | Checkout capture, producer invocation and original receipt authority |
 
 FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts.
-JavaSourceScanner preserves its caller contract. Markdown uses the shared APIs directly.
-QualityAudit owns invocation and preserves original analyzer outcomes.
+JavaSourceScanner preserves its caller contract.
+
+Markdown uses the shared APIs directly. QualityAudit owns invocation and preserves original analyzer outcomes.
 
 MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
 The Living HTML projection owns the twelve-principle, six-column semantic model.
