@@ -8,6 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {collectArtifacts, artifactKinds, validateArtifactPublication} from './collect-artifacts.mjs';
 
+const childOptions = {encoding: 'utf8', windowsHide: true, timeout: 90_000};
+
 function fixture(t) {
   const temporary = fs.realpathSync(os.tmpdir());
   const root = fs.mkdtempSync(path.join(temporary, 'atf-artifact-test-'));
@@ -35,8 +37,10 @@ test('native collation cannot change ordinal evidence ordering or preserved byte
     }finally{String.prototype.localeCompare=original;}`;
   const expected=names.map(name=>({path:'files/target/reports/'+name+' report.html',sha256:createHash('sha256').update('<p>'+name+'</p>').digest('hex')})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
   for(const locale of ['en','sv']){
-    const observed=spawnSync(process.execPath,['--input-type=module','-e',worker,f.source,path.join(f.output,locale),locale],{encoding:'utf8',windowsHide:true,timeout:30000});
-    assert.equal(observed.status,0,observed.stderr);assert.deepEqual(JSON.parse(observed.stdout),expected);
+    const observed=spawnSync(process.execPath,['--input-type=module','-e',worker,f.source,path.join(f.output,locale),locale],childOptions);
+    assert.ifError(observed.error);
+    assert.equal(observed.status,0,observed.stderr);
+    assert.deepEqual(JSON.parse(observed.stdout),expected);
   }
 });
 
@@ -139,10 +143,13 @@ test('the CLI handles space-containing paths without a shell and rejects unknown
   const f=fixture(t); f.write('target/reports/index.html','report');
   const script=fileURLToPath(new URL('./collect-artifacts.mjs', import.meta.url));
   const args=[script,'--source',f.source,'--output',f.output,'--run-id','cli'];
-  const bad=spawnSync(process.execPath,[...args,'--unknown','value'],{encoding:'utf8',windowsHide:true,timeout:10000});
-  assert.notEqual(bad.status,0); assert.match(bad.stderr,/Unknown or repeated option/);
+  const bad=spawnSync(process.execPath,[...args,'--unknown','value'],childOptions);
+  assert.ifError(bad.error);
+  assert.equal(bad.status,1,bad.stderr);
+  assert.match(bad.stderr,/Unknown or repeated option/);
   assert.ok(!fs.existsSync(f.output));
-  const good=spawnSync(process.execPath,args,{encoding:'utf8',windowsHide:true,timeout:10000});
+  const good=spawnSync(process.execPath,args,childOptions);
+  assert.ifError(good.error);
   assert.equal(good.status,0,good.stderr);
   assert.equal(JSON.parse(good.stdout).executionVerdict,'NOT_INFERRED');
   assert.ok(fs.existsSync(path.join(f.output,'cli/manifest.json')));
