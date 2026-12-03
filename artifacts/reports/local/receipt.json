@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_LOCAL_EXTENT",
+  "source": {
+    "runId": "20261203T055603243Z-all-p7ZqWL",
+    "profile": "all",
+    "status": "COMPLETE",
+    "revision": "e959485103bab4ce5d1f1e36312d3ef95cad31c0",
+    "edition": "en",
+    "ended": "2026-12-03T07:27:04.674Z",
+    "manifestSha256": "ff30fa6a7b93cba4f0367b3c4d48781dc5f967270b1624dc9be58c1d4238874e"
+  },
+  "step": {
+    "id": "extent",
+    "kind": "extent",
+    "status": "PASSED",
+    "counts": {
+      "total": 173,
+      "passed": 173,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeManifest": {
+      "path": "extent/native-aggregate/README.md",
+      "bytes": 1150,
+      "sha256": "7f0b89fc7976a1701c52c16fe1f31803ac732cc621949444a5d277a20e545980"
+    }
+  },
+  "files": [
+    {
+      "path": "report/ATFCoreAggregateExtentReport.html",
+      "source": "extent/report/ATFCoreAggregateExtentReport.html",
+      "bytes": 1228366,
+      "sha256": "dec34808cf343026d41cec17939f8a2d8ca8d51fe736689092880d0626b762f8"
+    }
+  ]
+}
