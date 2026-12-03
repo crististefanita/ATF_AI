@@ -30,6 +30,7 @@ Extent -->|apare în| Reader["Index local"]
 Profilul `extent` execută agregarea existentă a raportării într-o copie
 izolată, fiind invocat din rădăcina unui checkout cu sursa comisă. Scrie raportul
 nativ la `artifacts/runs/<unique-id>/extent/report/ATFCoreAggregateExtentReport.html`.
+
 Profilul `all` include aceeași selecție. Deschide `README.md` al rulării pentru
 `run.json`, rezultatele controalelor, XML-ul și logurile originale și hash-urile artefactelor.
 

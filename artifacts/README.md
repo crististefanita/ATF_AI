@@ -5,9 +5,10 @@
 ## Prezentare generală
 
 Fiecare execuție independentă scrie dovezile în `runs/<unique-id>/`. Git urmărește
-raportul Extent local selectat în `reports/local/`. Directorul `reports/current/`
-păstrează rapoartele anterioare. Reviziile istorice EN/RO și Atlasurile rămân
-sub `ATF_EVIDENCE_ROOT`.
+raportul Extent local selectat în `reports/local/`.
+
+Directorul `reports/current/` păstrează rapoartele anterioare. Reviziile istorice
+EN/RO și Atlasurile rămân sub `ATF_EVIDENCE_ROOT`.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -84,8 +85,10 @@ artifacts/
 ```
 
 Git urmărește ghidurile și publicarea locală. Pachetele rulărilor și selecția
-anterioară sunt rezultate ignorate. Fiecare rulare are `README.md` și `run.json`
-în rădăcină. Directoarele pașilor păstrează tipul, starea, logurile originale și XML-ul nativ.
+anterioară sunt rezultate ignorate.
+
+Fiecare rulare are `README.md` și `run.json` în rădăcină. Directoarele pașilor
+păstrează tipul, starea, logurile originale și XML-ul nativ.
 
 HTML-ul Extent nativ aparține directorului extent/. Rezultatele acoperirii și
 analizoarelor își păstrează tipul și sensul. Înregistrarea reține artefactele
