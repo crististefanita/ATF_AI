@@ -157,7 +157,7 @@ test('optional source-only unknown fields remain valid without fabricated execut
 });
 
 test('Node TAP individual outcomes cannot be replaced by an altered passing summary',()=>{
-  const f=fixture(),tap='TAP version 13\nnot ok 1 - rejected\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
+  const f=fixture(),tap='TAP version 13\nnot ok 1 - rejected\n1..1\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
   f.bundle.evidenceFiles[0]=text('execution.tap',tap);Object.assign(f.bundle.analysis.evidence[0],{path:'execution.tap',sha256:hash(tap),format:'NODE_TAP'});f.save();assert.throws(()=>validateAtlasBundle(f.bundle),error=>error.code==='ATLAS-EVIDENCE');
 });
 

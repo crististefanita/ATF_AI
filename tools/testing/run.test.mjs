@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
-import {collectEvidence, evidenceFiles, hasExtentView, surefireCounts, verifyRunBundle} from './evidence.mjs';
+import {collectEvidence, evidenceFiles, hasExtentView, verifyRunBundle} from './evidence.mjs';
 
 const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missing: [], classMismatches: [], readers: []};
 const success = {exitCode: 0};
@@ -26,7 +26,7 @@ test('native cases determine verdict even when the process exits successfully', 
   assert.equal(classifyStep(testStep, {exitCode: 0, timedOut: true}, native), 'INCOMPLETE');
 });
 
-test('coverage, audit and TAP each require their own native proof', () => {
+test('coverage and audit each require their own native proof', () => {
   const coverage = {command: 'mvn', kind: 'coverage', modules: ['atf-core']};
   assert.equal(classifyStep(coverage, success, native), 'INCOMPLETE');
   assert.equal(classifyStep(coverage, success, {...native, readers: ['atf-core/report/index.html']}), 'PASSED');
@@ -34,19 +34,73 @@ test('coverage, audit and TAP each require their own native proof', () => {
   assert.equal(classifyStep(quality, success, native, {status: 'RUNNING'}), 'INCOMPLETE');
   assert.equal(classifyStep(quality, success, native, {status: 'COMPLETE'}), 'ANALYZED');
   assert.equal(classifyStep(quality, {exitCode: 1}, native, {status: 'GOVERNANCE_FAILED'}), 'FAILED');
-  const governance = {command: 'node', kind: 'governance'};
-  const tap = '# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0';
-  assert.equal(classifyStep(governance, success, native, undefined, tap), 'PASSED');
-  assert.equal(classifyStep(governance, success, native, undefined, tap.replace('skipped 0', 'skipped 1')), 'INCOMPLETE');
-  assert.equal(classifyStep(governance, success, native, undefined, '# pass 1'), 'INCOMPLETE');
 });
 
-test('Surefire count reading rejects incomplete or impossible summaries', () => {
-  const xml = '<?xml version="1.0"?><testsuite tests="2" errors="0" skipped="0" failures="1"></testsuite>';
-  assert.deepEqual(surefireCounts(xml), {tests: 2, errors: 0, skipped: 0, failures: 1});
-  assert.throws(() => surefireCounts(xml.replace('</testsuite>', '')), /Invalid Surefire/);
-  assert.throws(() => surefireCounts(xml.replace('tests="2"', 'tests="0"')), /Inconsistent/);
-  assert.throws(() => surefireCounts(xml.replace(' tests="2"', '')), /no valid tests/);
+test('the governance verdict requires native TAP points and retains skipped, TODO and cancelled cases', async t => {
+  const target = await mkdtemp(path.join(os.tmpdir(), 'atf-node-evidence-'));
+  t.after(() => rm(target, {recursive: true, force: true}));
+  const step = {command: 'node', kind: 'governance'};
+  const nodeLog = path.join(target, 'tool.log');
+  const footer = '# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
+  const original = 'TAP version 13\nok 1 - observed\n1..1\n' + footer;
+  const collect = async text => {
+    await writeFile(nodeLog, text);
+    return collectEvidence({step, target, nodeLog});
+  };
+  const admitted = await collect(original);
+  assert.deepEqual(admitted.tap, {tests: 1, passed: 1, failed: 0, cancelled: 0, skipped: 0, todo: 0});
+  assert.equal(classifyStep(step, success, admitted), 'PASSED');
+  assert.equal(classifyStep(step, success, native), 'INCOMPLETE');
+  assert.equal(classifyStep(step, {exitCode: 0, timedOut: true}, admitted), 'INCOMPLETE');
+
+  for (const invalid of [footer, original.replace('1..1', '1..2'), original.replace('ok 1', 'not ok 1')]) {
+    await assert.rejects(collect(invalid), /NATIVE-TAP/);
+    assert.equal(await readFile(nodeLog, 'utf8'), invalid);
+  }
+  const failed = await collect(original.replace('ok 1', 'not ok 1').replace('# pass 1\n# fail 0', '# pass 0\n# fail 1'));
+  assert.equal(classifyStep(step, {exitCode: 1}, failed), 'FAILED');
+  assert.equal(classifyStep(step, success, failed), 'INCOMPLETE');
+
+  const pending = await collect('TAP version 13\nok 1 - observed\nok 2 - omitted # SKIP disabled\n'
+    + 'not ok 3 - pending # TODO future\nnot ok 4 - timed out\n  ---\n  failureType: \'testTimeoutFailure\'\n  ...\n'
+    + '1..4\n# tests 4\n# pass 1\n# fail 0\n# cancelled 1\n# skipped 1\n# todo 1\n');
+  assert.deepEqual(pending.tap, {tests: 4, passed: 1, failed: 0, cancelled: 1, skipped: 1, todo: 1});
+  assert.equal(classifyStep(step, success, pending), 'INCOMPLETE');
+  assert.equal(classifyStep(step, {exitCode: 1}, pending), 'INCOMPLETE');
+});
+
+test('the native Maven verdict preserves all original reports and refuses contradictory outcomes', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'atf-surefire-evidence-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const workspace = path.join(directory, 'source');
+  const target = path.join(directory, 'evidence');
+  const module = 'atf-core';
+  const from = path.join(workspace, module, 'target/surefire-reports');
+  await mkdir(from, {recursive: true});
+  const name = 'TEST-First.xml';
+  const second = 'TEST-Second.xml';
+  const fixture = '<testsuite tests="1" failures="1" errors="0" skipped="0"><testcase name="first" classname="example.SampleTest">'
+    + '<failure/></testcase></testsuite>';
+  const sibling = '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase name="second" classname="example.OtherTest"/></testsuite>';
+  const step = {...testStep, modules: [module]};
+  const broken = fixture.replace('failures="1"', 'failures="0"');
+  await writeFile(path.join(from, name), broken);
+  await writeFile(path.join(from, second), sibling);
+  const argumentsForEvidence = {step, workspace, target, moduleNames: []};
+  await assert.rejects(collectEvidence(argumentsForEvidence), /atf-core\/TEST-First\.xml.*NATIVE-SUREFIRE/);
+  const retained = path.join(target, 'native', module);
+  assert.equal(await readFile(path.join(retained, name), 'utf8'), broken);
+  assert.equal(await readFile(path.join(retained, second), 'utf8'), sibling);
+
+  await writeFile(path.join(from, name), fixture);
+  const observed = await collectEvidence(argumentsForEvidence);
+  assert.equal(classifyStep(step, success, observed), 'FAILED');
+  assert.equal(observed.results[0].failures, 1);
+  assert.equal(observed.results[0].tests, 2);
+  assert.equal(await readFile(path.join(retained, name), 'utf8'), fixture);
+
+  await writeFile(path.join(from, name), fixture.replace(' classname="example.SampleTest"', ''));
+  await assert.rejects(collectEvidence(argumentsForEvidence), /TestNG occurrence 1 requires its exact class name/);
 });
 
 test('Extent preserves the original reader, contained assets and reconciled producer manifest', async () => {
@@ -82,7 +136,9 @@ test('Extent preserves the original reader, contained assets and reconciled prod
 
     const upstream = path.join(workspace, 'atf-core/target/surefire-reports');
     await mkdir(upstream, {recursive: true});
-    await writeFile(path.join(upstream, 'TEST-upstream.xml'), '<testsuite tests="2" errors="0" skipped="0" failures="0"></testsuite>');
+    await writeFile(path.join(upstream, 'TEST-upstream.xml'), '<testsuite tests="2" errors="0" skipped="0" failures="0">'
+      + '<testcase name="source" classname="example.DependencyTest"/>'
+      + '<testcase name="source" classname="example.DependencyTest"/></testsuite>');
     args.step.modules = ['atf-core'];
     const result = await collectEvidence(args);
     assert.deepEqual(result.readers, ['report/' + reportFile]);

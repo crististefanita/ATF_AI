@@ -17,6 +17,10 @@ const governanceModule = 'atf-governance';
 const qualityClass = 'com.atf.governance.QualityAudit';
 const qualitySource = `${governanceModule}/src/main/java/${qualityClass.replaceAll('.', '/')}.java`;
 const libraryDescriptor = 'lib/library-provenance.json';
+const nativeEvidenceSources = [
+  'tools/testing/run.mjs', 'tools/testing/evidence.mjs', 'tools/evidence/native-test-reports.mjs',
+  'tools/governance/common-tools.mjs', libraryDescriptor,
+];
 const catalogSource = 'tools/testing/catalog.mjs';
 const standardTimeoutMinutes = 60;
 const qualityTimeoutMinutes = 130;
@@ -185,6 +189,9 @@ export async function resolvePlan(projectRoot, profile) {
     const { evidence, ...step } = candidate;
     const selected = structuredClone(step);
     const inputs = new Set(evidence);
+    if (step.command === 'node' || (step.command === 'mvn' && step.kind !== 'quality')) {
+      for (const relative of nativeEvidenceSources) inputs.add(relative);
+    }
     if (id === 'quality') {
       selected.args = ['-cp', await qualityClasspath(root), qualityClass];
       inputs.add(libraryDescriptor);

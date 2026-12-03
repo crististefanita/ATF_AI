@@ -87,17 +87,20 @@ function argsFor(step, environment) {
   return step.outputArgument ? [...step.args, '--config', qualityConfig] : [...step.args];
 }
 
-export function classifyStep(step, result, native, quality, log) {
-  if (result.timedOut || result.signal || result.exitCode === null) return 'INCOMPLETE';
+const interrupted = result => result.timedOut || result.signal || result.exitCode === null;
+
+export function classifyStep(step, result, native, quality) {
+  if (interrupted(result)) return 'INCOMPLETE';
   if (step.kind === 'quality') {
     if (!step.outputArgument) return result.exitCode === 0 ? 'PREPARED' : 'INCOMPLETE';
     if (result.exitCode === 1 && quality?.status === 'GOVERNANCE_FAILED') return 'FAILED';
     return result.exitCode === 0 && quality?.status === 'COMPLETE' ? 'ANALYZED' : 'INCOMPLETE';
   }
   if (step.command === 'node') {
-    if (result.exitCode !== 0) return /^# fail [1-9]\d*$/m.test(log) ? 'FAILED' : 'INCOMPLETE';
-    return /^# pass [1-9]\d*$/m.test(log) && /^# fail 0$/m.test(log) && /^# skipped 0$/m.test(log)
-      && /^# cancelled 0$/m.test(log) && /^# todo 0$/m.test(log) ? 'PASSED' : 'INCOMPLETE';
+    const tap = native.tap;
+    if (!tap) return 'INCOMPLETE';
+    if (result.exitCode !== 0) return tap.failed > 0 ? 'FAILED' : 'INCOMPLETE';
+    return tap.tests > 0 && tap.passed === tap.tests ? 'PASSED' : 'INCOMPLETE';
   }
   if (native.results.some(row => row.errors + row.failures > 0)) return 'FAILED';
   if (result.exitCode !== 0 || native.missing.length || native.classMismatches.length || native.cohortMismatches?.length
@@ -194,19 +197,19 @@ async function runStep({root, temporary, revision, output, step, record, environ
     record.args = argsFor(step, environment);
     record.executable = executable(step.command, environment);
     record.result = await spawnTool(step.command, record.args, workspace, environment, logfile, step.timeoutMinutes);
-    record.native = await collectEvidence({step, workspace, target, qualitySource, moduleNames});
+    const nodeLog = step.command === 'node' && !interrupted(record.result) ? logfile : undefined;
+    record.native = await collectEvidence({step, workspace, target, qualitySource, moduleNames, nodeLog});
     const quality = qualitySource && record.native.readers.length ? JSON.parse(await readFile(path.join(qualitySource, 'run.json'), 'utf8')) : null;
-    const log = step.command === 'node' ? await readFile(logfile, 'utf8') : '';
-    if (log) record.tap = log.match(/^# tests \d+$/m)?.[0].slice(2);
-    record.status = classifyStep(step, record.result, record.native, quality, log);
-    if (!successful.has(record.status)) {
-      record.hint = 'Check the original tool log and native evidence before retrying with a new run. '
-        + 'Owner: docs/testing/Testing.md#governed-test-runs';
-    }
+    if (record.native.tap) record.tap = 'tests ' + record.native.tap.tests;
+    record.status = classifyStep(step, record.result, record.native, quality);
   } catch (error) {
     record.status = 'INCOMPLETE';
     record.error = error.message;
   } finally {
+    if (!successful.has(record.status)) {
+      record.hint = 'Check the original tool log and native evidence before retrying with a new run. '
+        + 'Owner: docs/testing/Testing.md#governed-test-runs';
+    }
     record.files = await evidenceFiles(target);
     if (record.files.some(file => file.path === 'tool.log')) record.log = record.directory + '/tool.log';
   }

@@ -97,6 +97,13 @@ unic, cu README.md și run.json în rădăcină.
 înregistrarea și păstrarea rulărilor. Starea terminală a orchestrării descrie
 rularea, iar rezultatele native susțin afirmațiile limitate ale controalelor cu scop independent.
 
+<a id="native-test-evidence"></a>
+### Dovezi native ale testelor
+
+- Cititorul fixat reconciliază rezultatele individuale TAP din Node, planul și contoarele.
+- Contoarele Surefire trebuie să corespundă verdictelor individuale. Invocările TestNG repetate cu aceeași clasă și metodă se numără separat.
+- Dovezile native invalide marchează etapa afectată ca `INCOMPLETE`. Pachetul rulării păstrează fișierul TAP sau XML original.
+
 <a id="local-baseline"></a>
 ## Verificarea locală de bază
 

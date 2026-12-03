@@ -9,7 +9,6 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
-| M-020 | Reconciliază rezultatele native TAP și Surefire | Unelte de testare | 73 | 77 | TODO | [Reproducere și închidere](Module_Architecture.md#m-020) |
 | M-014 | Califică adoptarea J1 și limitele rămase de portabilitate | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 | M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
 
@@ -29,6 +28,7 @@ Respingerea răspunsurilor și clasificarea rapoartelor sunt verificate în ghid
 
 Responsabilitatea claselor și reconcilierea cu numărul de teste din rezultatele
 native urmează [decizia M-018](Module_Architecture.md#m-018).
+Reconcilierea rezultatelor native urmează [decizia M-020](Module_Architecture.md#m-020).
 
 <a id="recording-and-closing-feedback"></a>
 ## Înregistrarea și închiderea feedback-ului

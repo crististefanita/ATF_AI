@@ -82,6 +82,10 @@ test('focused profiles identify the expected classes and Node uses explicit test
   const node = steps.find(step => step.id === 'node');
   assert.deepEqual(node.args.slice(0, 2), ['--test', '--test-reporter=tap']);
   assert.ok(node.args.includes('tools/testing/catalog.test.mjs'));
+  for (const native of [node, steps.find(step => step.id === 'local')]) {
+    assert.ok(native.sources.some(source => source.path === 'tools/evidence/native-test-reports.mjs'));
+    assert.ok(native.sources.some(source => source.path === 'lib/library-provenance.json'));
+  }
   assert.ok(node.args.slice(2).every(argument => argument.endsWith('.test.mjs') && !argument.includes('*')));
 });
 
@@ -151,9 +155,9 @@ test('native case reconciliation partitions invocations without counting logged 
   const first = 'com.example.ValueContractTest', second = 'com.example.ModuleContractTest';
   const nested = second + '$ExpectedFailure';
   const writeOriginal = extra => writeFile(path.join(native, 'TEST-TestSuite.xml'),
-    '<testsuite tests="4" failures="0" errors="0" skipped="0">'
-    + '<testcase name="first(1)" classname="' + first + '"/>'
-    + '<testcase name="first(2)" classname="' + first + '"/>'
+    '<testsuite tests="' + (extra ? 5 : 4) + '" failures="0" errors="0" skipped="0">'
+    + '<testcase name="first" classname="' + first + '"/>'
+    + '<testcase name="first" classname="' + first + '"/>'
     + '<testcase name="expected fixture" classname="' + nested + '"/>'
     + '<testcase name="second" classname="' + second + '"><system-out><![CDATA['
     + '<testcase classname="com.example.LoggedOnly"/>]]></system-out></testcase>'
@@ -164,6 +168,7 @@ test('native case reconciliation partitions invocations without counting logged 
   const report = await collectEvidence({step, workspace, target, moduleNames: []});
   assert.deepEqual(report.cohorts, {unit: {classes: 1, tests: 2}, component: {classes: 1, tests: 2}, governance: {classes: 0, tests: 0}});
   assert.deepEqual(report.cohortMismatches, []);
+  assert.equal(report.results[0].invocationsByClass[first], 2);
   const receipt = JSON.parse(await readFile(path.join(target, 'cohorts.json'), 'utf8'));
   assert.deepEqual(receipt.totals, report.cohorts);
   assert.deepEqual(receipt.classes.find(row => row.className === nested),

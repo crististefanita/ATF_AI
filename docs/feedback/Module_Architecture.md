@@ -53,22 +53,14 @@ proiecția Markdown și verificările structurale.
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
+<details>
+<summary>Legături păstrate pentru deciziile modulare încheiate</summary>
+
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
 <a id="m-020-share-native-tap-and-surefire-readers"></a>
 <a id="m-020-folosiți-un-cititor-comun-pentru-tap-nativ"></a>
-## M-020: cititoare comune pentru TAP și Surefire native
-
-[Runnerul](../../tools/testing/run.mjs) poate accepta un jurnal TAP cu cod zero,
-un succes raportat și zero rezultate individuale. [Cititorul Surefire](../../tools/testing/evidence.mjs)
-poate accepta `failures="0"` lângă un `<failure/>` real când totalurile claselor coincid.
-
-- Trimite ambele cazuri către [feedback-ul Governance Kit din atf-j0](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md). Publică cititoare independente cu diagnostice neutre și păstrează adaptoarele de verificare existente.
-- Respinge jurnalele TAP cu doar sumar și contoarele duplicate. Reconciliază contoarele Surefire cu rezultatele reale și păstrează fiecare invocare repetată a unui furnizor de date TestNG.
-- Adoptă versiunea calificată în ATF_AI. Păstrează local selecția, cohortele și decizia despre starea rulării.
-
-<details>
-<summary>Legături păstrate pentru deciziile modulare încheiate</summary>
+<a id="m-020-cititoare-comune-pentru-tap-și-surefire-native"></a>
 
 <a id="m-018"></a>
 <a id="m-018-classify-the-remaining-local-test-inventory"></a>
@@ -128,6 +120,7 @@ poate accepta `failures="0"` lângă un `<failure/>` real când totalurile clase
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
 | Nivelurile și numărarea testelor locale | [Responsabilii testelor](../Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
+| Reconcilierea rezultatelor native TAP și Surefire | [Strategia de testare](../testing/Testing.md#native-test-evidence) |
 | Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
 | Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
