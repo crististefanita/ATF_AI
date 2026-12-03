@@ -9,7 +9,6 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
-| M-020 | Reconcile native TAP and Surefire outcomes | Test tooling | 73 | 77 | TODO | [Reproducer and closure](Module_Architecture.md#m-020) |
 | M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
 
@@ -29,6 +28,7 @@ Governed test execution and run retention are owned by the [testing strategy](..
 
 Class ownership and reconciliation against native test counts follow the
 [M-018 owner route](Module_Architecture.md#m-018).
+Native result reconciliation follows the [M-020 owner route](Module_Architecture.md#m-020).
 
 <a id="recording-and-closing-feedback"></a>
 ## Recording and closing feedback

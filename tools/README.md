@@ -8,6 +8,7 @@ Reusable Node algorithms come from the pinned Governance Kit tools ZIP. This dir
 |---|---|
 | [Profile](governance/governance-profile.mjs) | Existing subjects, validation owners, module names and desktop widths |
 | [Bridge](governance/common-tools.mjs) | Verify the loader pin before importing the common toolchain |
+| [Native test readers](evidence/native-test-reports.mjs) | Validate TAP and Surefire through the pinned toolkit |
 | [Provenance](../lib/library-provenance.json) | Immutable loader, archive and manifest identities |
 | Native component tests | Preserve original negative inputs, repaired controls and CLI contracts |
 

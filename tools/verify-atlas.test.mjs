@@ -141,7 +141,7 @@ test('the CLI supports space-containing paths without shell expansion', t => {
 });
 
 test('flat Node TAP evidence preserves failure and refuses counter-only claims', () => {
-  const body='TAP version 13\nok 1 - observed\nnot ok 2 - rejected\n# tests 2\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n';
+  const body='TAP version 13\nok 1 - observed\nnot ok 2 - rejected\n1..2\n# tests 2\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n';
   assert.deepEqual(nodeTestSummary(body),{tests:2,failures:1,errors:0,skipped:0,status:'FAILED'});
   assert.throws(()=>nodeTestSummary(body.replace('not ok 2 - rejected\n','')),/flat testcase outcomes/);
   assert.throws(()=>nodeTestSummary(body.replace('# fail 1','# fail 0')),/flat testcase outcomes/);

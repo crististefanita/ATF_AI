@@ -93,6 +93,12 @@ The [artifact contract](../../artifacts/README.md#governed-test-runs) owns run
 registration and retention. A terminal orchestration state describes the run, and
 native results establish the limited claims of each independently scoped gate.
 
+### Native test evidence
+
+- The pinned reader reconciles Node TAP test points, plan and counters.
+- Surefire counters must match testcase outcomes. Repeated TestNG invocations with the same class and method count separately.
+- Invalid native evidence makes the affected step `INCOMPLETE`. The run bundle retains the original TAP or XML.
+
 ## Local baseline
 
 The default reactor selects each library's owned local suite, independent

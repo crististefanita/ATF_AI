@@ -51,20 +51,14 @@ the Markdown projection and structural checks.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-020"></a>
-<a id="m-020-share-the-native-tap-reader"></a>
-## M-020: share native TAP and Surefire readers
-
-The [runner](../../tools/testing/run.mjs) can accept a zero-exit TAP log with one
-reported pass and zero test points. Its [Surefire reader](../../tools/testing/evidence.mjs)
-can also accept `failures="0"` beside an actual `<failure/>` when class totals match.
-
-- Route both cases to [atf-j0 Governance Kit feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md). Publish independent readers with neutral diagnostics and preserve the existing verification adapters.
-- Reject TAP footer-only and duplicate counters. Reconcile Surefire counters against actual outcomes and retain each repeated TestNG data-provider invocation.
-- Adopt the qualified release in ATF_AI. Retain the local selection, cohorts and decision about run status.
-
 <details>
 <summary>Retained routes for completed module decisions</summary>
+
+<a id="m-020"></a>
+<a id="m-020-share-the-native-tap-reader"></a>
+<a id="m-020-share-native-tap-and-surefire-readers"></a>
+<a id="m-020-folosiți-un-cititor-comun-pentru-tap-nativ"></a>
+<a id="m-020-cititoare-comune-pentru-tap-și-surefire-native"></a>
 
 <a id="m-018"></a>
 <a id="m-018-classify-the-remaining-local-test-inventory"></a>
@@ -124,6 +118,7 @@ can also accept `failures="0"` beside an actual `<failure/>` when class totals m
 | Decision area | Stable owner |
 |---|---|
 | Local test levels and native counts | [Test owners](../Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
+| Native TAP and Surefire reconciliation | [Testing strategy](../testing/Testing.md#native-test-evidence) |
 | Collection-validation proof | [API contract](../../atf-api/README.md#collection-validation) |
 | Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |

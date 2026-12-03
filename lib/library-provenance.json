@@ -628,24 +628,25 @@
     ],
     "tools": {
       "api": 1,
-      "version": "1.0.0-g2-t2",
+      "version": "1.0.0-g2-t3",
       "classifier": "tools",
-      "archive": "lib/atf-governance-kit-1.0.0-g2-t2-tools.zip",
-      "archiveSha256": "ae6093014696d0ca7d73659209fbc0ddb711d0f292d48f79b6179b89cd0f9d34",
-      "loader": "lib/atf-governance-kit-1.0.0-g2-t2-tools-loader.mjs",
+      "archive": "lib/atf-governance-kit-1.0.0-g2-t3-tools.zip",
+      "archiveSha256": "1f060cd6f7320c0aae938952dd476c4b294fd7f4e3a5d65dcc5cb12dd9941eb0",
+      "loader": "lib/atf-governance-kit-1.0.0-g2-t3-tools-loader.mjs",
       "loaderSha256": "adf1bb12f8a4eba253b05e4eb1897a411449c5143e8a3d315648f004fb79fc28",
-      "manifestSha256": "0aca8bea5fdfd75831eda3430e57ec33cea8b6497fa2f29f0532da46dcf8b7aa",
+      "manifestSha256": "92716bc5ca851431187311a83abf535be2e0e4657fb06a2c4496a5aa04a0e426",
       "nodeRequirement": ">=24.22.3 <25",
       "qualifiedRuntime": "v24.22.3",
       "sourceEnvelope": {
         "schema": 1,
-        "scope": "OPTIONAL_NODE_TOOLS_CURRENT_SOURCE; JAVA_R2_IMMUTABLE_HISTORICAL_RELEASE",
-        "version": "1.0.0-g2-t2",
-        "sourceInputsSha256": "5534d48c773edd98e098960cc347532e6a71c9693dd6fcdcb5b253e99c5e92ed",
+        "scope": "OPTIONAL_NODE_TOOLS_CURRENT_SOURCE; JAVA_BINARY_RELEASE_REFERENCE",
+        "version": "1.0.0-g2-t3",
+        "producerCommit": "8fcca9f93a383ef30fd310a4b3b6f78b3270c25c",
+        "sourceInputsSha256": "2c9bcaf7d42e9c6ce6ccd286eb8f84760fe6eaff06a756d0fe260040c78ebaf5",
         "sourceInputFiles": [
           {
             "path": "atf-governance-kit/toolkit/README.md",
-            "sha256": "66735072cd86c4cc4a656176b9e59a1e880f2cdfc9f73dd72eba46549cbb60c2"
+            "sha256": "31d60a1b250f67c81a53b7c07403df19929e00c52ad02a89da527e30a918b29f"
           },
           {
             "path": "atf-governance-kit/toolkit/bundle/atf-atlas/Report_Contract.md",
@@ -760,16 +761,24 @@
             "sha256": "e606f77f0e43fe5ead94d113890e1131a5163730b80bfd8f1f5f800e0cc5bb7f"
           },
           {
+            "path": "atf-governance-kit/toolkit/bundle/tools/evidence/native-test-reports.mjs",
+            "sha256": "d5db58e76843451bbe89bfba79bdd51d6d6cb86795eb2ec64e6cfb60a673f854"
+          },
+          {
             "path": "atf-governance-kit/toolkit/bundle/tools/publication/extent-publication.mjs",
             "sha256": "92763b132429d5545efdbeda390832c22f7d144214cd4777afa7ff6ca74dd2c9"
           },
           {
             "path": "atf-governance-kit/toolkit/bundle/tools/verify-atlas.mjs",
-            "sha256": "0c087cbcf65c4986b1fd91f86abe085205aca23f286d97e1d704b1b949190f01"
+            "sha256": "1e0602faaa589ff4df6460aeae5469d566b13c597b43340e775b9894eb391378"
           },
           {
             "path": "atf-governance-kit/toolkit/bundle/tools/verify-ui-e2e-audit.mjs",
             "sha256": "7964daf18ab8182109049dde8bd4f6b848eb8548175e8a7980e30fda4142e339"
+          },
+          {
+            "path": "atf-governance-kit/toolkit/native-test-reports.test.mjs",
+            "sha256": "62a68eba29100105be08b2185f4f4b2daa1c3dcd412d6a90034f54dc68eb4362"
           },
           {
             "path": "atf-governance-kit/toolkit/pack-toolkit.mjs",
@@ -777,27 +786,38 @@
           },
           {
             "path": "atf-governance-kit/toolkit/toolkit.test.mjs",
-            "sha256": "9f14107025ce38ebd0ddc6a12363f32f9858d52206ae29565e0c675d5f21c9a1"
+            "sha256": "35309a0c9e686d5709ae243d2fffdea522359d1877401b99e154e2cf332b7ecd"
           },
           {
             "path": "atf-governance-kit/toolkit/tools-loader.mjs",
             "sha256": "adf1bb12f8a4eba253b05e4eb1897a411449c5143e8a3d315648f004fb79fc28"
           }
         ],
+        "reviewedRomanianSource": {
+          "producerCommit": "89c5c45d9e8b97eaf2dbc2198af4a604ebea1d54",
+          "sourceInputsSha256": "d43d4c19a90cc60a7dcf4aa6aa04beb7a39056f953d1ede67a9d3a080f674876"
+        },
         "javaRelease": {
-          "coordinate": "atf.api:atf-governance-kit:1.0.0-g2",
-          "jarSha256": "46aac3806af4afc3f545a5951753aef1e9d363744456caabba82086d8209c882",
-          "pomSha256": "4a634a4b74bbc2949ad4aac21fc3a9687ec713321b4e4f90cf4e0459101615ba",
-          "historicalProducerSourceInputsSha256": "38d7005538cf4c00a1a025cb8e1f6d5695830d4176395544983ba1a350c5f9f2"
+          "coordinate": "atf.api:atf-governance-kit:1.0.0-g3",
+          "jarSha256": "b52ac8134cea9632827074d89143a5401fd4a371a17b555d5c579841a3b0aaa5",
+          "pomSha256": "c15985358cf4e60b6d2db710341f708d65689893cc459ff572d0ceb4d9bad2f4",
+          "historicalProducerSourceInputsSha256": "3def7666262fd8f75d290af213be032e8f4f9a8eeeeafb82f8e0305982cfd156"
         }
       },
       "qualification": {
-        "producerTests": 12,
+        "producerTests": 18,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "nativeSha256": "0c8cae76eacad355c1c2fb202efea9be95b0229446e03b81118cd908bcfc06ae",
-        "scope": "Actual tools component qualification; consumer replay is qualified separately."
+        "nativeSha256": "d56b2b735542201d8f8e6992f3b3be40c325bcedbc1db7bc722353bbcde72b09",
+        "romanian": {
+          "producerTests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "nativeSha256": "0338212e542a7c1f6d32c9918f7ec92cea92b5c2d1db8b68513f897fe970e5d8"
+        },
+        "scope": "Actual tools component qualification in both producer editions; consumer replay is qualified separately."
       }
     }
   },

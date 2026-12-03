@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {copyFile, lstat, mkdir, readFile, readdir, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {readNodeTap, readSurefireXml} from '../evidence/native-test-reports.mjs';
 import {summarizeCohorts} from './cohorts.mjs';
 
 const slash = value => value.split(path.sep).join('/');
@@ -29,36 +30,37 @@ async function mirror(source, destination, accept = () => true, parent = '') {
   }
 }
 
-export function surefireCounts(xml) {
-  const opening = xml.match(/^\s*(?:<\?xml[^?]*\?>\s*)?<testsuite\b([^>]*)>/);
-  if (!opening || !/<\/testsuite>\s*$/.test(xml)) throw new Error('Invalid Surefire suite XML');
-  const result = {};
-  for (const key of ['tests', 'failures', 'errors', 'skipped']) {
-    const number = opening[1].match(new RegExp('\\s' + key + '="(\\d+)"'));
-    if (!number || !Number.isSafeInteger(Number(number[1]))) throw new Error('Surefire suite has no valid ' + key + ' count');
-    result[key] = Number(number[1]);
-  }
-  if (result.failures + result.errors + result.skipped > result.tests) throw new Error('Inconsistent Surefire counts');
-  return result;
-}
-
 async function nativeResults(modules, workspace, target, step) {
-  const results = [];
+  const retained = new Map();
   for (const module of modules) {
     const from = path.join(workspace, module, 'target/surefire-reports');
-    const to = path.join(target, 'native', module);
     const reports = (await exists(from)) ? (await readdir(from)).filter(name => /^TEST-.+\.xml$/.test(name)).sort() : [];
     if (!reports.length) continue;
+    for (const name of reports) {
+      await mirror(path.join(from, name), path.join(target, 'native', module, name));
+    }
+    retained.set(module, reports);
+  }
+
+  const results = [];
+  for (const [module, reports] of retained) {
     const counts = {tests: 0, failures: 0, errors: 0, skipped: 0};
     const invocations = new Map();
     for (const name of reports) {
-      await mirror(path.join(from, name), path.join(to, name));
-      const xml = await readFile(path.join(to, name), 'utf8');
-      const suite = surefireCounts(xml);
+      const file = path.join(target, 'native', module, name);
+      const xml = await readFile(file, 'utf8');
+      let suite;
+      try {
+        suite = readSurefireXml(xml);
+      } catch (error) {
+        throw new Error(module + '/' + name + ' · ' + error.message, {cause: error});
+      }
       for (const key of Object.keys(counts)) counts[key] += suite[key];
-      const cases = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, '');
-      for (const [, name] of cases.matchAll(/<testcase\b[^>]*\sclassname="([^"]+)"/g)) {
-        invocations.set(name, (invocations.get(name) ?? 0) + 1);
+      for (const {className, occurrence} of suite.testcases) {
+        if (!className.trim() || className !== className.trim()) {
+          throw new Error(module + '/' + name + ' · TestNG occurrence ' + occurrence + ' requires its exact class name');
+        }
+        invocations.set(className, (invocations.get(className) ?? 0) + 1);
       }
     }
     const classes = [...invocations.keys()].sort();
@@ -158,10 +160,14 @@ async function collectCoverage(modules, workspace, target) {
   return readers;
 }
 
-export async function collectEvidence({step, workspace, target, qualitySource, moduleNames}) {
+export async function collectEvidence({step, workspace, target, qualitySource, moduleNames, nodeLog}) {
   const supported = step.command === 'mvn' && step.kind !== 'quality';
   const reportModules = step.classification ? [...new Set([...step.modules, ...Object.keys(step.classification)])] : (step.modules ?? moduleNames);
   const native = supported ? await nativeResults(reportModules, workspace, target, step) : {results: [], missing: [], classMismatches: []};
+  if (nodeLog) {
+    const {tests, passed, failed, cancelled, skipped, todo} = readNodeTap(await readFile(nodeLog, 'utf8'));
+    native.tap = {tests, passed, failed, cancelled, skipped, todo};
+  }
   if (step.classification) {
     const cohorts = summarizeCohorts(native.results, step.classification, step.fixtureOwners);
     native.cohorts = cohorts.totals;
