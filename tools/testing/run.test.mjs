@@ -186,16 +186,20 @@ test('bundle verification requires native points even when the file inventory ma
   await mkdir(directory);
   await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](governance/tool.log)');
   const footer = '# tests 1\n# pass 1\n# fail 0\n# skipped 0\n# todo 0\n# cancelled 0\n';
-  const register = async log => {
+  const register = async (log, native) => {
     await writeFile(path.join(directory, 'tool.log'), log);
     const step = {id: 'node', kind: 'governance', directory: 'governance', status: 'PASSED',
-      result: success, log: 'governance/tool.log', files: await evidenceFiles(directory)};
+      result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
     await writeFile(path.join(bundle, 'run.json'), JSON.stringify({
       schemaVersion: 1, id: path.basename(bundle), status: 'COMPLETE', steps: [step]
     }));
   };
   await register(footer);
   await assert.rejects(verifyRunBundle(bundle), /Node verdict differs from original TAP evidence/);
-  await register('TAP version 13\nok 1 - retained case\n1..1\n' + footer);
+  const original = 'TAP version 13\nok 1 - retained case\n1..1\n' + footer;
+  const counters = {tests: 1, passed: 1, failed: 0, skipped: 0, todo: 0, cancelled: 0};
+  await register(original, {tap: {...counters, passed: 2}});
+  await assert.rejects(verifyRunBundle(bundle), /Saved Node counters differ from original TAP evidence/);
+  await register(original, {tap: counters});
   assert.equal((await verifyRunBundle(bundle)).status, 'COMPLETE');
 });

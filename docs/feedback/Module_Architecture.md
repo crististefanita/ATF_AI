@@ -119,6 +119,7 @@ Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 |---|---|
 | Local test levels and native counts | [Test owners](../Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
 | Native TAP and Surefire reconciliation | [Testing strategy](../testing/Testing.md#native-test-evidence) |
+| Rechecking a saved Node verdict | [Shared reader and original log](../governance/shared/README.md) |
 | Collection-validation proof | [API contract](../../atf-api/README.md#collection-validation) |
 | Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |
