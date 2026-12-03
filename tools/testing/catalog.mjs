@@ -128,7 +128,8 @@ async function resolveNodeStep(root) {
   if (tests.length === 0) throw new Error('Node selection is empty. Restore test files under the maintained tool roots.');
   return {
     id: 'node', kind: 'governance', command: 'node', args: ['--test', '--test-reporter=tap', ...tests], modules: [],
-    timeoutMinutes: standardTimeoutMinutes, evidence: [catalogSource, testingStrategy, ...tests],
+    timeoutMinutes: standardTimeoutMinutes, evidence: [catalogSource, testingStrategy, 'tools/quality/rulesets.mjs',
+      'config/quality/checkstyle.xml', 'config/quality/pmd.xml', ...tests],
   };
 }
 

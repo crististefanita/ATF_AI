@@ -127,6 +127,7 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
 | Extragerea evaluatorilor documentației | [Responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
 | Execuția auditului nativ | [Ghidul auditului](../quality/Static_Analysis.md) |
+| Profilul Checkstyle și PMD | [Reguli comune și pachetul local](../quality/Static_Analysis.md#shared-quality-profile) |
 | Retenția feedback-ului | [Politica ciclului](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 Țintele de compatibilitate păstrează legăturile existente. Trimit la contractele

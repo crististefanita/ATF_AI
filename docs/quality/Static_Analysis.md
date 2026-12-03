@@ -301,3 +301,8 @@ DOC-API-CONFIG, în locul unei excepții de parsare necontrolate. Controalele p�
 resping în continuare valori implicite, limite de admitere și legături sursă greșite.
 [Harta responsabilităților](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
 leagă această cunoaștere de codul și testele menținute.
+
+<a id="shared-quality-profile"></a>
+## Profilul de reguli distribuit
+
+[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul PMD și Checkstyle din arhiva de instrumente J0. ATF_AI selectează pachetul `com.atf.governance`. Verificarea de componentă compară ambele fișiere folosite de Maven cu profilul publicat și identifică fișierul și primul rând care diferă. Rapoartele analizoarelor consemnează separat execuția regulilor.
