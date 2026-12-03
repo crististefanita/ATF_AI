@@ -69,7 +69,7 @@ node tools/collect-artifacts.mjs --check-layout artifacts
 
 </details>
 
-- Open `local/index.html` for the report and `local/receipt.json` for its provenance.
+- Open the [local index](local/index.html) for the report and `local/receipt.json` for its provenance.
 - The Extent HTML covers the dedicated reporting selection executed by the Extent step.
 - The full run bundle retains the native unit, component, governance, coverage and quality evidence.
 

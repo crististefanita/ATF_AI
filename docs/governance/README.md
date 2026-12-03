@@ -98,3 +98,5 @@ The [documentation standard](Documentation_Best_Practices.md) specifies the root
 
 [Portable review adoption](Portable_Review_Adoption.md) owns candidate triage
 and the evidence required before reusing a rule in another project.
+
+[Shared governance](shared/README.md) distinguishes reusable mechanisms, local acceptance and evidence authority.

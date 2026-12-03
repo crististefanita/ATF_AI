@@ -3,8 +3,9 @@
 ## Ownership and change scope
 
 Use the existing [module boundaries](../Architecture.md). Core contracts remain
-independent of browser and reporting implementations. Product fixtures and
-cross-module checks remain in atf-tests. Documentation-only areas have no POM,
+independent of browser and reporting implementations. Product fixtures remain in atf-tests. Each library owns its runtime contract
+checks; cross-module source and documentation policy belongs to atf-governance.
+Documentation-only areas have no POM,
 Java source, generated report or runtime provider.
 
 Strengthen existing tests and their useful fixtures before adding another
@@ -437,7 +438,7 @@ Libraries keep verification and private fixtures in src/test/java. atf-tests
 packages product helpers from main; governance packages reusable rules from main.
 
 Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. Inventories protect 617 existing methods and 121 class owners
+reviewed owner. Inventories protect 660 existing methods and 127 class owners
 across all modules. Deliberate moves require review of source, suite, inventory
 and digest together; relocation does not retire proof.
 
@@ -611,7 +612,8 @@ move an invariant with its negative and repaired controls, not by file length.
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Guide/feedback roles and captured review bytes | Completed-record rejection and inner payload corruption |
 
-Shared Markdown parsing and localized heading data remain in the facade.
+Shared Markdown parsing belongs to the pinned Governance Kit. The facade retains
+localized heading data, document routes and native diagnostics.
 
 - The root evaluator preserves the existing projection type and ordered findings.
 - Shared parsing supplies the example-presence fact; the root owner evaluates placement.
@@ -655,7 +657,8 @@ flowchart LR
 | Owned Maven gate | Local architecture, catalogs, editions and component contracts | Native test verdicts |
 | QualityAudit | Frozen local checkout and selected native analyzers | Original producer evidence |
 
-The portable CLI needs a complete JDK and only the governance JAR. It captures
+The portable CLI needs a full JDK 21, the governance module classes and the pinned
+Governance Kit/Core archives shown below. It captures
 Markdown, Java below a src segment and the root POM, including authored untracked
 files. Generated names are pruned before src; output-named packages and
 Markdown resources below src remain visible. Git metadata and root
@@ -668,7 +671,9 @@ malformed syntax, linked inputs, output reuse and observed source drift.
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am package -DskipTests
-java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
 ```
 
 For Unicode paths on Windows, keep the native argument ASCII and read path data
@@ -680,7 +685,9 @@ out=../project-review-002
 ```
 
 ```powershell
-java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
 ```
 
 Use a new external output with an existing parent. Paths are caller-supplied;

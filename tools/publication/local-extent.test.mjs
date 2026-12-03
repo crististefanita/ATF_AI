@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import test from 'node:test';
-import {publishLocalExtent, validateLocalExtent} from './local-extent.mjs';
+import {publishLocalExtent, validateExtentLayout, validateLocalExtent} from './local-extent.mjs';
 import {validateExtentPublication} from './extent-publication.mjs';
 
 const id = '20261203T010203456Z-all-abcdef';
@@ -74,10 +74,24 @@ test('one verified all run publishes unchanged native bytes and leaves current u
 });
 
 test('local layout integrates with source-only and legacy reader layouts', async t => {
-  const f = fixture(t);await f.publish();
-  assert.deepEqual(validateExtentPublication({artifactRoot:path.join(f.root,'artifacts')}), {status:'LOCAL_EXTENT', reports:1, assets:0});
+  const f = fixture(t);
+  const artifactRoot = path.join(f.root, 'artifacts');
+  const check = () => validateExtentLayout({artifactRoot, validateCurrent:validateExtentPublication});
+  assert.deepEqual(check(), {status:'SOURCE_ONLY', reports:0, assets:0});
+  await f.publish();
+  assert.deepEqual(check(), {status:'LOCAL_EXTENT', reports:1, assets:0});
+
+  f.write('artifacts/reports/current/ui/ExtentReport.html', html);
+  f.write('artifacts/reports/current/index.html', '<a href="ui/ExtentReport.html">Retained reader</a>');
+  assert.deepEqual(check(), {status:'EXTENT_ONLY', reports:2, assets:0});
+  assert.deepEqual(fs.readFileSync(path.join(artifactRoot, 'reports/current/ui/ExtentReport.html')), html);
+  f.write('artifacts/reports/current/index.html', '<a href="other.html">Wrong index</a>');
+  assert.throws(check, /index must visibly link/);
+  f.write('artifacts/reports/misplaced.xml', 'Foreign file');
+  assert.throws(check, /Unexpected publication entry reports\/misplaced.xml/);
+  fs.unlinkSync(path.join(artifactRoot, 'reports/misplaced.xml'));
   f.write('artifacts/reports/local/stale.xml','native');
-  assert.throws(f.check,/missing, unregistered or stale/);
+  assert.throws(check,/missing, unregistered or stale/);
 });
 
 test('publisher rejects stale source, incomplete runs and omitted all axes', async t => {

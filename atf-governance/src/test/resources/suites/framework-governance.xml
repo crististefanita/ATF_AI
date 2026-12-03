@@ -24,6 +24,7 @@
             <class name="com.atf.governance.ui.UiEngineAdapterActionContractTest"/>
             <class name="com.atf.governance.ui.UiEngineCapabilityContractTest"/>
             <class name="com.atf.governance.ui.UiEngineRegistryContractTest"/>
+            <class name="com.atf.governance.SharedGovernanceAdoptionTest"/>
         </classes>
     </test>
 </suite>

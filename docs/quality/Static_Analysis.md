@@ -92,7 +92,7 @@ target. The portable configuration uses project-relative locations.
 
 The standalone quality profile bootstraps and invokes the existing audit in an
 isolated execution. Start from the repository root of a committed checkout with
-the maintained Node.js 24+, JDK, Maven and Git environment.
+the maintained Node.js `>=24.22.3 <25`, full JDK 21, Maven and Git environment.
 
 <details>
 <summary>Inspect the trusted plan and run the maintained quality audit</summary>
@@ -116,7 +116,7 @@ readiness, and an analyzed tool result requires findings review.
 The native QualityAudit statuses below describe that producer, separately from
 the standalone run's terminal state and other profiles' gate results.
 
-Use the JDK-only [QualityAudit entry point](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java)
+Use the [QualityAudit entry point](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java)
 from a clean isolated checkout. The command runs pinned governance methods,
 then SpotBugs, PMD/CPD and Checkstyle sequentially. Ordinary verify retains the
 governance suite; selecting quality-audit alone does not execute the analyzers.
@@ -154,7 +154,9 @@ uses the local repository under the user's home. Arbitrary Maven flags are rejec
 
 ```powershell
 mvn -B -ntp "-DskipTests" -pl atf-governance -am package
-java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001
 ```
 
 For Unicode option values on Windows, use an ASCII-named configuration file
@@ -166,7 +168,9 @@ output=../quality-audit-001
 ```
 
 ```powershell
-java -cp atf-governance/target/classes com.atf.governance.QualityAudit --config ../quality-audit.properties
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.QualityAudit --config ../quality-audit.properties
 ```
 
 The Maven bootstrap reads path data explicitly as UTF-8. Its native JVM arguments

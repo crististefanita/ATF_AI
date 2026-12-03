@@ -4,6 +4,8 @@ Choose the proof boundary in [Testing](Testing.md) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 
+Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
+
 <a id="standalone-execution"></a>
 ## Standalone execution
 
@@ -12,7 +14,7 @@ checkout. It retrieves an approved profile from the local catalog, verifies
 trusted source anchors and hashes, then owns the isolated execution and evidence
 collection.
 
-Prepare Git, Node.js 24+, JDK and Maven, and use the
+Prepare Git, Node.js `>=24.22.3 <25`, a full JDK 21 and Maven, and use the
 prepared runtimes described below for browser execution. The runner accepts
 profile names and --plan, using fixed command arguments from the maintained catalog.
 The separate `--verify <run-id>` mode checks an existing run's registered targets and hashes.

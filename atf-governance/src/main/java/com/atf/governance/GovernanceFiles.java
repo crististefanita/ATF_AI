@@ -2,8 +2,6 @@ package com.atf.governance;
 
 import org.w3c.dom.Element;
 
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.FileVisitResult;
@@ -158,31 +156,19 @@ public final class GovernanceFiles {
     }
 
     public static Element pom(Path path) throws Exception {
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(path.toFile()).getDocumentElement();
+        return atf.governance.xml.XmlDocuments.parse(path, atf.governance.xml.XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
     }
 
     public static List<Element> children(Element parent, String name) {
-        List<Element> result = new ArrayList<>();
-        if (parent == null) return result;
-        for (org.w3c.dom.Node node = parent.getFirstChild(); node != null; node = node.getNextSibling()) {
-            if (node instanceof Element && name.equals(((Element) node).getTagName())) result.add((Element) node);
-        }
-        return result;
+        return atf.governance.xml.XmlDocuments.children(parent, name);
     }
 
     public static Element child(Element parent, String name) {
-        List<Element> values = children(parent, name);
-        return values.isEmpty() ? null : values.get(0);
+        return atf.governance.xml.XmlDocuments.child(parent, name);
     }
 
     public static String text(Element parent, String name, String fallback) {
-        Element value = child(parent, name);
-        return value == null ? fallback : value.getTextContent().strip();
+        return atf.governance.xml.XmlDocuments.text(parent, name, fallback);
     }
 
     public static String relative(Path root, Path file) {
@@ -330,7 +316,7 @@ public final class GovernanceFiles {
                 "Dependency declarations hide ownership, duplicate a dependency or violate the supported direction.",
                 "Correct the reported POM/profile at its owning module and preserve test-only consumer dependencies; inspect the cycle before moving code.",
                 structure + "#module-ownership", architecture);
-        help(result, "CORE-SDK SDK-OWNERSHIP IMPORT-OWNERSHIP SIMPLE-TYPE-OWNERSHIP",
+        help(result, "CORE-SDK SDK-OWNERSHIP IMPORT-OWNERSHIP SIMPLE-TYPE-OWNERSHIP SHARED-GOVERNANCE",
                 "A concrete SDK or source reference crosses its module boundary.",
                 "Move the vendor conversion/reference to its existing adapter or use the neutral Core contract; inspect the reported type and dependency together.",
                 structure + "#provider-composition", architecture);

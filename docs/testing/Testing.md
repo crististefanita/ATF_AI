@@ -5,6 +5,8 @@ Choose the behavior to protect, its owning module and the smallest check that ca
 observe it. This strategy explains the proof; the [command cookbook](Testing_Commands.md)
 owns execution recipes and the [test design guide](Test_Design_Best_Practices.md) owns test structure.
 
+Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
+
 ## Choose the proof boundary
 
 Select by observable behavior rather than class names or the size of a suite.

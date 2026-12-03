@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -121,6 +122,50 @@ export function validateLocalExtent({publicationRoot}) {
   if (!hasExtentView(fs.readFileSync(path.join(root, reader), 'utf8'))) fail('Native reader has no executed Extent test view');
   if (fs.readFileSync(ordinary(root, 'index.html'), 'utf8') !== indexHtml(receipt)) fail('Index differs from its single-run receipt');
   return {status: 'LOCAL_EXTENT', reports: 1, assets: expected.length - 1, runId: receipt.source.runId};
+}
+
+/** Compose the project receipt with the admitted shared checker for the retained lane. */
+export function validateExtentLayout({artifactRoot, validateCurrent}) {
+  const root = path.resolve(artifactRoot);
+  const reports = path.join(root, 'reports');
+  if (!fs.lstatSync(reports, {throwIfNoEntry:false})?.isDirectory()
+      || !fs.readdirSync(reports).includes('local')) return validateCurrent({artifactRoot});
+
+  const admitEntries = (directory, allowed) => {
+    for (const entry of fs.readdirSync(directory, {withFileTypes:true})) {
+      if (!allowed.includes(entry.name) || entry.isSymbolicLink()) {
+        fail('Unexpected publication entry ' + slash(path.relative(root, path.join(directory, entry.name))));
+      }
+    }
+  };
+  if (!fs.lstatSync(root).isDirectory()) fail('Artifacts must be an ordinary directory');
+  admitEntries(root, ['README.md', 'reports', 'runs']);
+  admitEntries(reports, ['README.md', 'current', 'local']);
+  const local = validateLocalExtent({publicationRoot:ordinary(root, 'reports/local', true)});
+  const readme = ordinary(root, 'README.md');
+  const reportGuide = ordinary(root, 'reports/README.md');
+  if (fs.existsSync(path.join(root, 'runs'))) ordinary(root, 'runs', true);
+  if (!fs.existsSync(path.join(reports, 'current'))) return {status:local.status, reports:local.reports, assets:local.assets};
+
+  // The pinned shared checker accepts only its own reports/current lane. Check a temporary,
+  // link-free view of that lane without editing or hiding entries in the actual artifact root.
+  const current = ordinary(root, 'reports/current', true);
+  const temporary = fs.realpathSync(os.tmpdir());
+  const view = fs.mkdtempSync(path.join(temporary, 'atf-extent-layout-'));
+  try {
+    fs.mkdirSync(path.join(view, 'reports'));
+    fs.copyFileSync(readme, path.join(view, 'README.md'));
+    fs.copyFileSync(reportGuide, path.join(view, 'reports/README.md'));
+    fs.cpSync(current, path.join(view, 'reports/current'), {recursive:true, filter:source => {
+      const entry = fs.lstatSync(source);
+      if (!entry.isDirectory() && !entry.isFile()) fail('Retained publication must contain ordinary entries');
+      return true;
+    }});
+    const retained = validateCurrent({artifactRoot:view});
+    return {...retained, reports:retained.reports + local.reports, assets:retained.assets + local.assets};
+  } finally {
+    if (path.dirname(view) === temporary) fs.rmSync(view, {recursive:true, force:true});
+  }
 }
 
 export async function publishLocalExtent({root, runId}) {

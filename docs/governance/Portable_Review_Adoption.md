@@ -130,7 +130,7 @@ command or acceptance of an application.
 
 ## Compiler and runtime boundary
 
-The portable CLI targets Java 11 class files and requires a full JDK. The
+The portable CLI targets Java 21 class files and requires a full JDK 21. Application modules retain their Java 11 target. The
 executing compiler determines accepted Java syntax; class-file compatibility
 does not make newer consumer syntax valid on an older compiler.
 

@@ -25,7 +25,8 @@ Seven modules separate reusable contracts, execution, reporting and verification
 
 | Technology | Role in ATF | Owner / scope |
 |---|---|---|
-| Java + Maven | Reusable libraries and a seven-module build | [Parent build](pom.xml) |
+| Java + Maven | JDK 21 build; application jars target Java 11 | [Parent build](pom.xml) |
+| Governance Kit | Shared source, documentation and evidence mechanisms | [Library contract](lib/README.md) · `compile` |
 | TestNG | Suites, lifecycle hooks, groups and assertions | [atf-core](atf-core/README.md) |
 | REST Assured | HTTP execution and JSON Schema response contracts | [atf-api](atf-api/README.md) |
 | Playwright | Browser automation through the shared UI contract | [atf-playwright](atf-playwright/README.md) |
@@ -110,7 +111,7 @@ flowchart LR
 <a id="start"></a>
 ## Build and verify
 
-Use JDK 17+ and Maven; output targets Java 11. Prepare an isolated validation copy with [Development](docs/Development.md), then run from its reactor root.
+Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/Development.md), then run from its reactor root.
 
 <details>
 <summary>Run the default, browser and aggregate selections</summary>

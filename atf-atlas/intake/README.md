@@ -180,8 +180,8 @@ area. Only declared root publication/history data is outside source governance;
 an artifacts directory nested inside source remains governed. The protocol relies
 on evidence-backed review; no universal semantic-analysis test is claimed.
 
-Before publication, run the optional Node 20+ maintenance checker from the ATF_AI
-reactor root. Git must be available when the selected source has Git metadata:
+Before publication, run the optional maintenance checker with Node.js
+`>=24.22.3 <25` from the ATF_AI reactor root. Git is required for a Git-backed source:
 
 ```powershell
 $targetRoot = (Resolve-Path -LiteralPath $env:ATLAS_SOURCE_ROOT -ErrorAction Stop).Path

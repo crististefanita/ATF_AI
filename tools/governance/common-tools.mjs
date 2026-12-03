@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {projectToolProfile} from './governance-profile.mjs';
+export {projectToolProfile};
+const root=fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'));
+const descriptor=JSON.parse(fs.readFileSync(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary.tools;
+if(!descriptor||descriptor.api!==1||typeof descriptor.loader!=='string'||!/^lib\/[^/]+-tools-loader\.mjs$/.test(descriptor.loader)||!/^[a-f0-9]{64}$/.test(descriptor.loaderSha256||''))throw new Error('GOV-TOOLS: explicit pinned loader descriptor required');
+const loader=path.join(root,...descriptor.loader.split('/'));
+if(fs.lstatSync(path.dirname(loader)).isSymbolicLink()||fs.lstatSync(loader).isSymbolicLink()||!fs.lstatSync(loader).isFile()||createHash('sha256').update(fs.readFileSync(loader)).digest('hex')!==descriptor.loaderSha256)throw new Error('GOV-TOOLS: pinned loader identity differs; restore the actual published artifact');
+const toolkit=await (await import(pathToFileURL(loader).href)).loadToolkit({projectRoot:root,descriptor,profile:{...projectToolProfile,knowledgeRoot:root}});
+export const loadCommonTools=entry=>toolkit.load(entry);
+export const verifyCommonFacade=(entry,facade)=>toolkit.verifyFacade(entry,facade);

@@ -35,12 +35,11 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-Pending boundary: file traversal, shared Markdown interpretation and cross-document
-orchestration remain in the facade. Extract by interpretation responsibility;
-file size alone does not justify moving untested complexity.
+Pending boundary: project-specific cross-document orchestration and the retained
+Living HTML contract still share the local policy facade. The [governance library](../governance/shared/README.md) owns common traversal, Markdown interpretation and reusable rules.
 
-- Extract the remaining shared traversal/interpretation and cross-document responsibilities, preserving callers,
-  diagnostic tokens, observed evidence and recheck hints.
+- Separate local orchestration from the Living HTML policy when independently
+  justified, preserving callers, diagnostic tokens, observations and recheck hints.
 - Keep fixture orchestration separate from the evaluator; preserve existing
   executable identities, negative cases and repaired controls. Include formatted
   prose and literal/comment counterexamples when changing interpretation rules.
@@ -125,5 +124,10 @@ contracts; they do not relabel a historical execution as current acceptance.
 <a id="m-015"></a>
 <a id="m-015-governed-story-directories-and-diagrams"></a>
 <a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
+
+<a id="m-019"></a>
+<a id="m-019--shared-governance-acceptance"></a>
+<a id="m-019--acceptanța-guvernanței-comune"></a>
+[Shared governance](../governance/shared/README.md) defines implementation ownership and native acceptance.
 
 </details>

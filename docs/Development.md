@@ -1,5 +1,7 @@
 # Isolated development and synchronization
 
+Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](governance/shared/README.md) requires Java 21 only in governance.
+
 ## Working roles
 
 | Location role | Purpose |
