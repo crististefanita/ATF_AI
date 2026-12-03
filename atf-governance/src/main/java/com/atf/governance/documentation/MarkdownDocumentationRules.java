@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MarkdownCodeSpans;
@@ -944,22 +945,21 @@ public final class MarkdownDocumentationRules {
     }
 
     private static void validateLinks(Path root, Path file, List<String> lines, List<String> violations) {
-        var shared = new ArrayList<atf.governance.documentation.DocumentationGovernanceSupport.Violation>();
+        var shared = new ArrayList<Violation>();
         atf.governance.documentation.links.DocumentationLocalLinks.validate(file, root, lines,
                 atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
-        for (var finding : shared) {
-            String code = finding.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK";
-            String observed = finding.finding().replace("local link points to missing HTML fragment:", "missing HTML fragment:")
-                    .replace("local link points to missing target:", "missing target:");
-            violations.add(finding.file().toString().replace('\\', '/') + ":" + finding.line() + ' ' + code + ' ' + observed);
-        }
+        addLinkFindings(shared, violations);
     }
 
     private static void validateTarget(Path root, Path file, int index, String target, List<String> violations) {
-        var shared = new ArrayList<atf.governance.documentation.DocumentationGovernanceSupport.Violation>();
+        var shared = new ArrayList<Violation>();
         atf.governance.documentation.links.DocumentationLocalLinks.validateTarget(file, root, index + 1, target,
                 atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
-        for (var finding : shared) {
+        addLinkFindings(shared, violations);
+    }
+
+    private static void addLinkFindings(List<Violation> findings, List<String> violations) {
+        for (var finding : findings) {
             String code = finding.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK";
             String observed = finding.finding().replace("local link points to missing HTML fragment:", "missing HTML fragment:")
                     .replace("local link points to missing target:", "missing target:");

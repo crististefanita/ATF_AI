@@ -59,6 +59,7 @@ JavaSourceScanner preserves its caller contract.
 Markdown uses the shared APIs directly. QualityAudit owns invocation and preserves original analyzer outcomes.
 
 MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
+One adapter retains the local diagnostic code and location for missing Markdown and HTML links.
 The Living HTML projection owns the twelve-principle, six-column semantic model.
 
 The [audit responsibility table](../../quality/Static_Analysis.md) traces a native report from the Maven invocation to a project verdict. The kit resolves source locations and compares declarations. The project selects the module inventory, TestNG annotation and mandatory methods.
