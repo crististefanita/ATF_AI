@@ -74,11 +74,20 @@ public class ProjectGovernanceTest {
     @Test
     public void discoveryIncludesAuthoredNonstandardSourcesAndPrunesGeneratedBoundaries() throws Exception {
         write("consumer/src/atf/custom/Local.java", "package atf.custom; class Local {}\n");
+        String consumerModel = "<project><build><sourceDirectory>code/main</sourceDirectory>"
+                + "<testSourceDirectory>verification/local</testSourceDirectory></build></project>";
+        write("consumer/pom.xml", consumerModel);
+        write("consumer/code/main/Example.java", "class Example {}\n");
+        write("consumer/verification/local/target/Contract.java", "package target; class Contract {}\n");
+        write("consumer/verification/unowned/NotSource.java", "not Java");
         for (String prefix : List.of("module/target", "node_modules", "release", "lib", "artifacts"))
             write(prefix + "/src/Bad.java", "not Java");
         Map<String, String> captured = ProjectReviewInputs.capture(root);
         Assert.assertTrue(captured.containsKey("consumer/src/atf/custom/Local.java"));
-        Assert.assertEquals(captured.keySet().stream().filter(name -> name.endsWith(".java")).count(), 2L);
+        Assert.assertEquals(captured.get("consumer/pom.xml"), consumerModel);
+        Assert.assertTrue(captured.containsKey("consumer/code/main/Example.java"));
+        Assert.assertTrue(captured.containsKey("consumer/verification/local/target/Contract.java"));
+        Assert.assertEquals(captured.keySet().stream().filter(name -> name.endsWith(".java")).count(), 4L);
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("review")), 0);
         String nested = "module/src/main/java/example/target/Nested.java";
         write(nested, "package example.target; class Nested {\n// pentru configurare\n}\n");
@@ -99,6 +108,11 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(Files.readString(malformed.resolve("review.json")).contains("PORT-SYNTAX"));
         write(nested, "package example.target; class Nested {}\n");
         write("module/src/test/resources/target/README.md", "# Resource contract\n\nAn authored resource retains its owner.\n");
+        write("consumer/pom.xml", consumerModel.replace("verification/local", "../foreign"));
+        Path escaped = allocation.resolve("escaped-source");
+        Assert.assertEquals(ProjectGovernance.run(root, escaped), 2);
+        Assert.assertTrue(Files.readString(escaped.resolve("review.json")).contains("GOV-SOURCE-ESCAPE"));
+        write("consumer/pom.xml", consumerModel);
         Assert.assertEquals(ProjectGovernance.run(root, allocation.resolve("named-repaired")), 0);
     }
 

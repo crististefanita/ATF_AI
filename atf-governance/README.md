@@ -1,6 +1,6 @@
 # atf-governance
 
-Governance protects module boundaries, source discipline, test selection and documentation. Reusable rules live in main; annotated checks and negative/repair controls execute from test.
+Governance applies the shared library to module boundaries, source discipline, test selection and documentation. This module owns ATF-specific rules and runs native tests from the test tree.
 
 <a id="overview"></a>
 <a id="at-a-glance"></a>
@@ -69,9 +69,8 @@ connects observations, counterexamples, corrections and reviewed knowledge.
 The [API documentation evaluator](src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java)
 owns configuration facts behind the existing Markdown facade.
 
-[Anchor projection](src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java)
-and [code spans](src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java)
-delegate to one shared lexical and anchor implementation. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+The [shared Markdown rules](../docs/governance/shared/README.md#reuse-and-local-responsibility)
+parse anchors, code spans, table cells and disclosures. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
 defines supported targets and literal-context controls.
 
 ## Reusable project review
@@ -181,4 +180,7 @@ see [test owners](../docs/Module_Test_Ownership.md).
 
 Diagram legend structure, word budgets and static Living HTML checks use the same common bullet projection. [Local presentation profiles](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) retain module names, overview rows and suite routes; [legend policy](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) retains calibrated labels and budgets.
 
-Source checks preserve existing negative and repaired fixtures; actual rendering and relationship meaning still need independent review.
+The [local directory policy](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
+selects authored directories and applies the shared count with a limit of eight.
+The local feedback policy defines the two independent scores and lifecycle states.
+Native controls protect each local rule; rendering and relationship meaning require separate review.

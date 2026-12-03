@@ -295,12 +295,6 @@ public final class FrameworkArchitectureRules {
                         "com.atf.governance.JavaTypeReferences", Set.of("atf.governance.jvm.JavaSourceParser",
                         "atf.governance.jvm.references.ScopedJavaReferences", "atf.governance.jvm.references.JdkExecutionFacts")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
-                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java"),
-                        "com.atf.governance.documentation.markdown.MarkdownAnchorRules", Set.of("atf.governance.documentation.links.MarkdownAnchorIndex")),
-                new atf.governance.ownership.LegacyImplementationRules.Facade(
-                        Path.of("atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java"),
-                        "com.atf.governance.documentation.markdown.MarkdownCodeSpans", Set.of("atf.governance.markdown.MarkdownCodeSpans")),
-                new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationEditionRules.java"),
                         "com.atf.governance.documentation.DocumentationEditionRules", Set.of("atf.governance.documentation.html.EditionFiles")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
@@ -713,8 +707,6 @@ public final class FrameworkArchitectureRules {
                 && source.file.getFileName().toString().equals("DirectoryLayoutRules.java");
         boolean apiDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.api")
                 && source.file.getFileName().toString().equals("DocumentationApiSettingsRules.java");
-        boolean markdownOwner = source.namespace.equals("com.atf.governance.documentation.markdown")
-                && Set.of("MarkdownAnchorRules.java", "MarkdownCodeSpans.java").contains(source.file.getFileName().toString());
         boolean diagramOwner = source.namespace.equals("com.atf.governance.documentation.diagram")
                 && source.file.getFileName().toString().equals("DiagramLegendRules.java");
         boolean feedbackOwner = source.namespace.equals("com.atf.governance.documentation.feedback")
@@ -724,7 +716,7 @@ public final class FrameworkArchitectureRules {
         boolean executionDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.execution")
                 && source.file.getFileName().toString().equals("DocumentationExecutionRules.java");
         if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance")
-                && !portableReview && !documentationOwner && !layoutOwner && !apiDocumentationOwner && !markdownOwner && !diagramOwner && !feedbackOwner && !rootDocumentationOwner && !executionDocumentationOwner)
+                && !portableReview && !documentationOwner && !layoutOwner && !apiDocumentationOwner && !diagramOwner && !feedbackOwner && !rootDocumentationOwner && !executionDocumentationOwner)
             violations.add(location + "PACKAGE-OWNER source governance helpers belong under com.atf.governance");
         for (String engine : List.of("playwright", "selenium")) {
             String implementation = "com.ui.engine." + engine;

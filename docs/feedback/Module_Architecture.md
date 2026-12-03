@@ -21,8 +21,8 @@ keeps target decisions separate from the source-review verdict.
 - Qualify another OS and target build/runtime behavior before broad portability
   claims. Source-only CLI qualification across Java language levels does not
   establish dependency resolution, reactor compatibility or application behavior.
-- Maven roots outside src and rendering need separate qualification; syntax
-  inspection does not establish dependencies or application behavior.
+- Qualify effective Maven inputs and rendering separately. Include inherited and
+  plugin-added roots and profile expressions in the target build verification.
 - Close this item after those boundaries and target-owner adoption qualify
   without weakening existing controls.
 
@@ -35,8 +35,9 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-Pending boundary: project-specific cross-document orchestration and the retained
-Living HTML contract still share the local policy facade. The [governance library](../governance/shared/README.md) owns common traversal, Markdown interpretation and reusable rules.
+Remaining boundary: separate the Living HTML semantic policy from local cross-document
+orchestration. The [shared library](../governance/shared/README.md) already supplies
+the Markdown projection and structural checks.
 
 - Separate local orchestration from the Living HTML policy when independently
   justified, preserving callers, diagnostic tokens, observations and recheck hints.
@@ -49,6 +50,16 @@ Living HTML contract still share the local policy facade. The [governance librar
   focused proof, with unchanged acceptance of the maintained documents.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
+
+<a id="m-020"></a>
+## M-020: share the native TAP reader
+
+The [test runner](../../tools/testing/run.mjs) can accept a zero-exit log containing
+only summary counters. Reproduce it with one reported pass and zero TAP test points.
+
+- Expose a standalone reader with neutral diagnostics in the shared tools library.
+- Prove rejection of footer-only input and duplicated counters. Reconcile native TAP fixtures and retain the existing Atlas adapter contract.
+- Delegate parsing in ATF_AI and retain local selection, cohorts and run statuses.
 
 <details>
 <summary>Retained routes for completed module decisions</summary>

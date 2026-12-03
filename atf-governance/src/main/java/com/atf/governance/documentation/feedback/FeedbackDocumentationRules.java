@@ -1,5 +1,6 @@
 package com.atf.governance.documentation.feedback;
 
+import atf.governance.markdown.MarkdownCodeSpans;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.MarkdownDocumentationRules;
 import org.w3c.dom.Element;
@@ -49,7 +50,7 @@ public final class FeedbackDocumentationRules {
             DocumentRole role = relative.startsWith("docs/feedback/") ? DocumentRole.PENDING_FEEDBACK : DocumentRole.PROJECT_GUIDE;
             List<String> visible = MarkdownDocumentationRules.withoutFences(Files.readAllLines(file), root, file,
                     new ArrayList<>(), new HashSet<>());
-            String prose = String.join("\n", MarkdownDocumentationRules.withoutInlineCode(visible))
+            String prose = String.join("\n", MarkdownCodeSpans.withoutInlineCode(visible))
                     .replaceAll("(?s)<!--.*?(?:-->|\\z)", "")
                     .replaceAll("<[^>]*>", "").replaceAll("\\[([^]]+)]\\([^)]+\\)", "$1");
             if (FOREIGN_PROJECT.matcher(prose).find() && (role == DocumentRole.PROJECT_GUIDE || SCORECARD.matcher(prose).find())) {

@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.documentation.links.MarkdownAnchorIndex;
 import com.atf.governance.GovernanceFiles;
 
 import org.testng.Assert;
@@ -37,7 +38,7 @@ public class DocumentationGovernanceTest {
             String[] route = owner.split("#", 2);
             Path target = root.resolve(route[0]).normalize();
             Assert.assertTrue(target.startsWith(root) && Files.isRegularFile(target), "Diagnostic owner must resolve: " + owner);
-            if (route.length == 2) Assert.assertTrue(MarkdownDocumentationRules.anchors(Files.readAllLines(target)).contains(route[1]),
+            if (route.length == 2) Assert.assertTrue(MarkdownAnchorIndex.anchors(Files.readAllLines(target)).contains(route[1]),
                     "Diagnostic owner fragment must resolve: " + owner);
         }
         for (String selection : selections) {

@@ -1,5 +1,7 @@
 package com.atf.governance.review;
 
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
@@ -10,6 +12,7 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,12 +73,18 @@ final class ProjectReviewInputs {
         return resolved;
     }
 
-    static Map<String, String> capture(Path root) throws IOException {
+    static Map<String, String> capture(Path root) throws Exception {
+        Set<String> modelExclusions = new HashSet<>(GENERATED);
+        modelExclusions.addAll(EXTERNAL);
+        var maven = SourceInventory.maven(root, modelExclusions, false);
+        Set<Path> poms = Set.copyOf(maven.poms());
+        List<Path> declaredRoots = maven.roots().stream().map(SourceRoot::directory)
+                .filter(directory -> !excludedBeforeSources(root.relativize(directory))).toList();
         Map<String, String> files = new TreeMap<>();
         Files.walkFileTree(root, new SimpleFileVisitor<Path>() {
             @Override
             public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes) {
-                boolean authoredSource = List.of(relative(root, directory).split("/")).contains("src");
+                boolean authoredSource = belowSources(root, directory, declaredRoots);
                 if (!directory.equals(root) && (directory.getFileName().toString().equals(".git")
                         || (!authoredSource && GENERATED.contains(directory.getFileName().toString()))
                         || directory.getParent().equals(root) && EXTERNAL.contains(directory.getFileName().toString())))
@@ -87,7 +96,12 @@ final class ProjectReviewInputs {
             public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
                 if (attributes.isSymbolicLink()) throw new IOException("PORT-SOURCE: replace linked inputs with ordinary source: " + relative(root, file));
                 String name = relative(root, file);
-                if (selected(name)) files.put(name, Files.readString(file, StandardCharsets.UTF_8));
+                if (poms.contains(file) || name.endsWith(".md")
+                        || name.endsWith(".java") && belowSources(root, file.getParent(), declaredRoots)) {
+                    if (!attributes.isRegularFile() || !file.toRealPath().equals(file))
+                        throw new IOException("PORT-SOURCE: select ordinary canonical source: " + name);
+                    files.put(name, Files.readString(file, StandardCharsets.UTF_8));
+                }
                 return FileVisitResult.CONTINUE;
             }
         });
@@ -97,9 +111,20 @@ final class ProjectReviewInputs {
         return files;
     }
 
-    private static boolean selected(String name) {
-        return name.equals("pom.xml") || name.endsWith(".md")
-                || name.endsWith(".java") && List.of(name.split("/")).contains("src");
+    private static boolean belowSources(Path root, Path directory, List<Path> declaredRoots) {
+        return declaredRoots.stream().anyMatch(directory::startsWith)
+                || List.of(relative(root, directory).split("/")).contains("src");
+    }
+
+    private static boolean excludedBeforeSources(Path relative) {
+        boolean underSrc = false;
+        if (EXTERNAL.contains(relative.getName(0).toString())) return true;
+        for (Path part : relative) {
+            String name = part.toString();
+            if (name.equals(".git") || !underSrc && GENERATED.contains(name)) return true;
+            underSrc |= name.equals("src");
+        }
+        return false;
     }
 
     static String relative(Path root, Path file) { return root.relativize(file).toString().replace('\\', '/'); }

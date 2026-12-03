@@ -274,12 +274,10 @@ language or `text` for literal output; `java compile` and `properties defaults`
 retain their executable meanings. Fenced examples may illustrate invalid
 Markdown without becoming document structure.
 
-The existing documentation governance applies disclosure balance, presentation
-markup and bounded editorial-artifact checks to all maintained Markdown, not
-only READMEs. Unresolved tokens such as `@@CODE_0@@`, `ZXQ005ZQ` and tokenizer
-word-boundary debris belong to repaired drafting input, not visible prose or
-diagram labels. Literal examples remain data. These finite patterns complement
-human editing; they cannot certify every spelling, language or semantic issue.
+Shared checks inspect presentation markup and disclosures in all maintained Markdown.
+Optional details start collapsed with one visible summary before the body.
+Literal examples in comments, inline code and fences remain data.
+The local editorial rule catches unresolved drafting tokens in prose and diagram labels.
 
 Every diagram has an adjacent explanation of arrows, responsibilities and
 omissions. Human review compares that explanation with code/POM ownership and
@@ -607,8 +605,7 @@ move an invariant with its negative and repaired controls, not by file length.
 | [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Declared Maven selections and source-backed defaults | Renamed/external coordinates, root binding and repaired selections |
 | [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Root orientation, module-map placement and navigation | Independent projection states, hidden/literal counterexamples and ordered facade diagnostics |
 | [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
-| [MarkdownAnchorRules](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownAnchorRules.java) | Visible heading and HTML targets | Comment/literal rejection and real-target repair |
-| [MarkdownCodeSpans](../../atf-governance/src/main/java/com/atf/governance/documentation/markdown/MarkdownCodeSpans.java) | Matching backtick runs and original offsets | Existing escaped and multiline span controls |
+| [Shared Markdown checks](shared/README.md#reuse-and-local-responsibility) | Anchors, code spans, table cells and disclosure structure | Hidden text, unmatched summaries and closed repairs |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Guide/feedback roles and captured review bytes | Completed-record rejection and inner payload corruption |
 
@@ -658,13 +655,12 @@ flowchart LR
 | QualityAudit | Frozen local checkout and selected native analyzers | Original producer evidence |
 
 The portable CLI needs a full JDK 21, the governance module classes and the pinned
-Governance Kit/Core archives shown below. It captures
-Markdown, Java below a src segment and the root POM, including authored untracked
-files. Generated names are pruned before src; output-named packages and
-Markdown resources below src remain visible. Git metadata and root
-lib/release/artifacts remain excluded, with the selection policy in source.json.
-It rejects missing roots, empty Java scope,
-malformed syntax, linked inputs, output reuse and observed source drift.
+Governance Kit/Core archives below. Its inventory includes authored Markdown,
+Java below a src segment or a literal Maven main/test root, and the admitted POMs.
+
+Git metadata, generated output outside authored roots and root lib/release/artifacts
+remain excluded. The policy recorded in source.json rejects an empty Java scope,
+invalid syntax, linked inputs, output reuse and observed source drift.
 
 <details>
 <summary>Build and invoke portable source review</summary>

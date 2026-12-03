@@ -83,15 +83,13 @@ diagnostics. Each reviewed rule retains reproducible signals, repair and recheck
 
 ## Source and portability limits
 
-Java is selected below a literal src path segment, including nonstandard layouts
-within that boundary. Generated-name directories are pruned before src;
-output-named packages and Markdown resources below src remain visible. Git
-metadata is always excluded, and root lib/release/artifacts remain outside scope.
+The shared inventory admits literal Maven main/test roots, including those outside src.
+Java below a literal src segment also stays in scope. Generated names outside
+authored roots, Git metadata and root lib/release/artifacts are excluded.
 
-The CLI captures the root POM but does not calculate Maven's effective model or
-resolve arbitrary source roots outside src. Check the target build before
-adoption; such roots need an explicit scope decision and their own verification.
-Unresolved dependencies are permitted during syntax-only parsing.
+The capture includes each admitted POM. Profile expressions, inherited or plugin-added
+roots and effective Maven settings need native build evidence. Syntax-only parsing
+permits unresolved dependencies.
 
 <details>
 <summary>Syntax parser isolation</summary>
@@ -112,7 +110,7 @@ qualify a change; elapsed time is an observation, never a flaky test threshold.
 
 | Reader | Uses | Proof boundary |
 |---|---|---|
-| Portable source CLI | Captured Java/Markdown and root POM bytes | No dependency or consumer build execution |
+| Portable source CLI | Captured Java/Markdown and admitted POM bytes | Source syntax and literal roots |
 | Owned command evaluator | Declared module aliases, profiles, suites and source defaults | No effective Maven model resolution |
 | Native qualification | Offline validate on controlled reactors | Only the named selection boundary is established |
 

@@ -47,12 +47,17 @@ flowchart LR
 | Source discipline | Unicode-aware lexical projections; duplicate imports and namespaces | SDK owners, package families and English policy |
 | Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
 | Native reports | Analyzer schemas, counters and complete input reconciliation | Frozen source resolver, expected bytecode and exact test identities |
-| Documentation | Reference links, readable prose, edition projections and diagram budgets | Technology/topic dictionaries, translation policy and module story |
+| Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
+| Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
+| Directory cohesion | File counts for the admitted groups | Authored directories, eight direct files and no exemptions |
 | Evidence | Immutable observations and explicit invalid-input categories | Checkout capture, producer invocation and original receipt authority |
 
-FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts. JavaSourceScanner, code-span and anchor APIs are compatibility facades. The QualityAudit entry point retains orchestration and source authority; it does not manufacture analyzer outcomes.
+FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts.
+JavaSourceScanner preserves its caller contract. Markdown uses the shared APIs directly.
+QualityAudit owns invocation and preserves original analyzer outcomes.
 
-The MarkdownDocumentationRules and GovernanceFiles routers retain local orchestration and perimeter policy. The Living HTML projection owns the project-specific twelve-principle, six-column semantic model; common HTML/Markdown facts do not certify its business meaning.
+MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
+The Living HTML projection owns the twelve-principle, six-column semantic model.
 
 ## Java targets and portability
 
