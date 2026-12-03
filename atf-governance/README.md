@@ -183,4 +183,5 @@ Diagram legend structure, word budgets and static Living HTML checks use the sam
 The [local directory policy](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
 selects authored directories and applies the shared count with a limit of eight.
 The local feedback policy defines the two independent scores and lifecycle states.
+
 Native controls protect each local rule; rendering and relationship meaning require separate review.
