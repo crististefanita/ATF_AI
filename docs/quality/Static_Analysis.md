@@ -239,10 +239,10 @@ păstrează de asemenea. Salvează rapoartele după fiecare producător încheia
 
 </details>
 
-<a id="governance-and-scoring"></a>
 Acoperirea execuției se măsoară separat, prin [JaCoCo](Test_Coverage.md).
 QualityAudit nu produce și nu interpretează rapoarte de acoperire.
 
+<a id="who-decides-a-finding"></a>
 ## Cine decide asupra unei constatări
 
 | Intrare | Biblioteca de guvernanță | Decizia ATF_AI |
@@ -254,6 +254,7 @@ QualityAudit nu produce și nu interpretează rapoarte de acoperire.
 
 Două module pot conține fiecare câte un `Card.java`. Auditul poate atribui o constatare unui modul numai dacă identifică fișierul prin calea admisă. O observație SpotBugs la nivel de clasă își păstrează precizia originală.
 
+<a id="governance-and-scoring"></a>
 ## Guvernanță și notare
 
 [Verificările profilului](../../atf-governance/src/test/java/com/atf/governance/StaticAnalysisGovernanceTest.java)
@@ -303,6 +304,7 @@ resping în continuare valori implicite, limite de admitere și legături sursă
 leagă această cunoaștere de codul și testele menținute.
 
 <a id="shared-quality-profile"></a>
+<a id="distributed-rule-profile"></a>
 ## Profilul de reguli distribuit
 
 [Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul PMD și Checkstyle din arhiva de instrumente J0. ATF_AI selectează pachetul `com.atf.governance`. Verificarea de componentă compară ambele fișiere folosite de Maven cu profilul publicat și identifică fișierul și primul rând care diferă. Rapoartele analizoarelor consemnează separat execuția regulilor.

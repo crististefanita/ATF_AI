@@ -66,6 +66,12 @@ MarkdownDocumentationRules și GovernanceFiles dețin orchestrarea locală și p
 Același adaptor păstrează codul local și poziția pentru o legătură lipsă din Markdown sau HTML.
 Proiecția Living HTML deține modelul semantic cu douăsprezece principii și șase coloane.
 
+[Tabelul responsabilităților auditului](../../quality/Static_Analysis.md) urmărește un raport nativ de la invocarea Maven până la verdictul proiectului. Biblioteca identifică fișierele sursă și compară declarațiile. Proiectul alege inventarul modulelor, adnotarea TestNG și metodele obligatorii.
+
+[Runnerul Node](../../../tools/testing/run.mjs) admite un jurnal TAP liniar când rezultatele individuale corespund planului și celor șase contoare. Rezultatele lipsă sau contoarele duplicate lasă rularea incompletă. [Cititorul comun](../../../tools/evidence/native-test-reports.mjs) furnizează dovezile, iar proiectul stabilește verdictul procesului.
+
+Totalurile Surefire trebuie să corespundă rezultatelor fiecărei invocări păstrate. Două rânduri de date cu același nume de metodă TestNG reprezintă două execuții.
+
 <a id="route-findings-to-their-owner"></a>
 ## Trimite constatările către responsabili
 
@@ -78,12 +84,6 @@ Proiecția Living HTML deține modelul semantic cu douăsprezece principii și �
 Folosește [feedback-ul producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) pentru mecanisme comune. Include versiunea publicată, cel mai mic caz reproductibil, rezultatul așteptat și reverificarea în proiectul consumator.
 
 <a id="java-targets-and-portability"></a>
-[Tabelul responsabilităților auditului](../../quality/Static_Analysis.md) urmărește un raport nativ de la invocarea Maven până la verdictul proiectului. Biblioteca identifică fișierele sursă și compară declarațiile. Proiectul alege inventarul modulelor, adnotarea TestNG și metodele obligatorii.
-
-[Runnerul Node](../../../tools/testing/run.mjs) admite un jurnal TAP liniar când rezultatele individuale corespund planului și celor șase contoare. Rezultatele lipsă sau contoarele duplicate lasă rularea incompletă. [Cititorul comun](../../../tools/evidence/native-test-reports.mjs) furnizează dovezile, iar proiectul stabilește verdictul procesului.
-
-Totalurile Surefire trebuie să corespundă rezultatelor fiecărei invocări păstrate. Două rânduri de date cu același nume de metodă TestNG reprezintă două execuții.
-
 ## Ținte Java și portabilitate
 
 Modulele aplicației continuă să țintească Java 11. Numai atf-governance țintește Java 21 pentru a consuma biblioteca comună și API-urile sintactice JDK. Rularea guvernanței necesită așadar un JDK Java 21 complet; niciun adaptor de producție nu moștenește dependența de guvernanță.
