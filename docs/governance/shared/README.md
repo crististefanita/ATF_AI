@@ -57,8 +57,9 @@ flowchart LR
 | Dovezi | Observații imuabile și categorii explicite pentru intrări invalide | Captura copiei, invocarea producătorului și autoritatea recipisei originale |
 
 FrameworkArchitectureRules, TestMethodInventoryRules și adaptorul de revizie consumă fapte comune.
-JavaSourceScanner păstrează contractul apelanților. Markdown folosește direct API-urile comune.
-QualityAudit deține invocarea și păstrează rezultatele originale ale analizoarelor.
+JavaSourceScanner păstrează contractul apelanților.
+
+Markdown folosește direct API-urile comune. QualityAudit deține invocarea și păstrează rezultatele originale ale analizoarelor.
 
 MarkdownDocumentationRules și GovernanceFiles dețin orchestrarea locală și perimetrul surselor.
 Proiecția Living HTML deține modelul semantic cu douăsprezece principii și șase coloane.
