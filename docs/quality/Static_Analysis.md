@@ -307,4 +307,7 @@ leagă această cunoaștere de codul și testele menținute.
 <a id="distributed-rule-profile"></a>
 ## Profilul de reguli distribuit
 
-[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul PMD și Checkstyle din arhiva de instrumente J0. ATF_AI selectează pachetul `com.atf.governance`. Verificarea de componentă compară ambele fișiere folosite de Maven cu profilul publicat și identifică fișierul și primul rând care diferă. Rapoartele analizoarelor consemnează separat execuția regulilor.
+[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul PMD și Checkstyle din arhiva J0. ATF_AI selectează pachetul `com.atf.governance`.
+
+- **Configurație.** Testul de componentă compară ambele fișiere folosite de Maven cu profilul publicat și indică fișierul și primul rând care diferă.
+- **Execuție.** Rapoartele native păstrează rezultatele reale ale analizoarelor pentru sursele verificate.
