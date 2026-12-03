@@ -125,6 +125,7 @@ Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 | API client and validation | [API contract](../../atf-api/README.md) |
 | Documentation evaluator extraction | [Rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
 | Native audit execution | [Audit guide](../quality/Static_Analysis.md) |
+| Checkstyle and PMD profile | [Shared rules and local package](../quality/Static_Analysis.md#shared-quality-profile) |
 | Feedback retention | [Lifecycle policy](../governance/Code_And_Documentation_Policy.md#feedback-assessment) |
 
 These compatibility targets preserve incoming links. They route to maintained

@@ -63,3 +63,12 @@ test('all maintained tool facades export actual shared bindings and reject a cop
   await assert.rejects(()=>verifyCommonFacade(entry,copied),/GOV-TOOLS-DELEGATION/);
   assert.equal((await verifyCommonFacade(entry,engine)).status,'ADMITTED');
 });
+
+test('the released quality profile reproduces the project rules and detects a different PMD package', async () => {
+  const {checkQualityProfile} = await import('../quality/rulesets.mjs');
+  const directory = path.join(root, 'config', 'quality');
+  const expectedPackage = 'com.atf.governance';
+  assert.deepEqual(checkQualityProfile(directory, expectedPackage), []);
+  assert.deepEqual(checkQualityProfile(directory, 'example.quality').map(item => item.file), ['pmd.xml']);
+  assert.deepEqual(checkQualityProfile(directory, expectedPackage), []);
+});

@@ -291,3 +291,8 @@ finding rather than escaping as a parser exception. The preserved API settings
 controls still reject wrong defaults, admission bounds and source links.
 The [owner map](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
 connects that knowledge to maintained code and tests.
+
+<a id="shared-quality-profile"></a>
+## Distributed rule profile
+
+The [project adapter](../../tools/quality/rulesets.mjs) loads the PMD and Checkstyle profile from the J0 tools archive. ATF_AI selects the `com.atf.governance` package. The component check compares both files consumed by Maven with the published profile and identifies the file and first differing line. The analyzer reports separately record execution of the rules.
