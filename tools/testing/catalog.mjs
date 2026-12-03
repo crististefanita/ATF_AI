@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, readdir, realpath } from 'node:fs/promises';
+import { readFile, readdir, realpath, lstat } from 'node:fs/promises';
 import path from 'node:path';
 
 const modules = [
@@ -15,6 +15,7 @@ const commandCookbook = 'docs/testing/Testing_Commands.md';
 const governanceModule = 'atf-governance';
 const qualityClass = 'com.atf.governance.QualityAudit';
 const qualitySource = `${governanceModule}/src/main/java/${qualityClass.replaceAll('.', '/')}.java`;
+const libraryDescriptor = 'lib/library-provenance.json';
 const catalogSource = 'tools/testing/catalog.mjs';
 const standardTimeoutMinutes = 60;
 const qualityTimeoutMinutes = 130;
@@ -145,6 +146,25 @@ async function readEvidence(root, relative) {
   return { path: relative, sha256: sourceDigest(bytes) };
 }
 
+async function qualityClasspath(root) {
+  const record=JSON.parse(await readFile(path.join(root,libraryDescriptor),'utf8')).governanceLibrary;
+  if(!record||!Array.isArray(record.dependencies)||!record.dependencies.length)
+    throw new Error('QUALITY-CLASSPATH: declare the pinned governance library and its dependencies.');
+  const artifacts=[record,...record.dependencies],names=new Set();
+  const paths=await Promise.all(artifacts.map(async artifact=>{
+    const relative=artifact.jar;
+    if(typeof relative!=='string'||!/^lib\/[^/]+\.jar$/.test(relative)||names.has(relative)||!/^[a-f0-9]{64}$/.test(artifact.jarSha256||''))
+      throw new Error('QUALITY-CLASSPATH: use unique pinned library JAR paths and SHA-256 values.');
+    names.add(relative);
+    const file=path.join(root,relative),actual=await realpath(file);
+    if(!within(root,actual)||(await lstat(file)).isSymbolicLink()||!(await lstat(file)).isFile()
+        ||createHash('sha256').update(await readFile(file)).digest('hex')!==artifact.jarSha256)
+      throw new Error('QUALITY-CLASSPATH: restore the published dependency bytes: '+relative);
+    return relative;
+  }));
+  return [`${governanceModule}/target/classes`,...paths].join(path.delimiter);
+}
+
 export async function resolvePlan(projectRoot, profile) {
   if (!testingProfiles.includes(profile)) {
     throw new Error(`Unknown testing profile ${JSON.stringify(profile)}. Choose ${testingProfiles.join(', ')}.`);
@@ -157,8 +177,10 @@ export async function resolvePlan(projectRoot, profile) {
   };
   const resolved = await Promise.all(profiles[profile].map(async id => {
     const { evidence, ...step } = id === 'node' ? await resolveNodeStep(root) : steps[id];
-    const citations = await Promise.all([...new Set(evidence)].map(resolveSource));
-    return { ...structuredClone(step), sources: citations };
+    const selected=structuredClone(step);
+    if(id==='quality')selected.args=['-cp',await qualityClasspath(root),qualityClass];
+    const citations = await Promise.all([...new Set([...evidence,...(id==='quality'?[libraryDescriptor]:[])])].map(resolveSource));
+    return { ...selected, sources: citations };
   }));
   return { profile, steps: resolved };
 }

@@ -5,6 +5,8 @@ Alege limitele dovezii în [Testare](Testing.md) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 
+Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
+
 <a id="standalone-execution"></a>
 ## Execuție independentă
 
@@ -13,7 +15,7 @@ Acesta regăsește un profil aprobat în catalogul local, verifică ancorele de 
 de încredere și hash-urile, apoi gestionează execuția izolată și colectarea
 dovezilor.
 
-Pregătește Git, Node.js 24+, JDK și Maven și folosește mediile
+Pregătește Git, Node.js `>=24.22.3 <25`, un JDK 21 complet și Maven și folosește mediile
 pregătite mai jos pentru execuția în browser. Lansatorul acceptă nume de profil
 și --plan, folosind argumente fixe ale comenzilor din catalogul menținut.
 Modul separat `--verify <run-id>` verifică țintele și hash-urile înregistrate ale unei rulări existente.

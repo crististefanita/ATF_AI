@@ -26,7 +26,8 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 
 | Tehnologie | Rol în ATF | Responsabil / utilizare |
 |---|---|---|
-| Java + Maven | Biblioteci reutilizabile și compilare în șapte module | [Proiect părinte](pom.xml) |
+| Java + Maven | Compilare cu JDK 21; bibliotecile aplicației țintesc Java 11 | [Proiect părinte](pom.xml) |
+| Governance Kit | Mecanisme comune pentru surse, documentație și dovezi | [Contractul bibliotecii](lib/README.md) · `compile` |
 | TestNG | Suite, hook-uri de ciclu de viață, grupuri și aserțiuni | [atf-core](atf-core/README.md) |
 | REST Assured | Execuție HTTP și contracte JSON Schema ale răspunsului | [atf-api](atf-api/README.md) |
 | Playwright | Automatizare în browser prin contractul UI comun | [atf-playwright](atf-playwright/README.md) |
@@ -115,7 +116,7 @@ flowchart LR
 <a id="build-and-verify"></a>
 ## Construiește și verifică
 
-Folosește JDK 17+ și Maven; rezultatul țintește Java 11. Pregătește o copie izolată de validare conform [Dezvoltării](docs/Development.md), apoi rulează din rădăcina reactorului.
+Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/Development.md), apoi rulează din rădăcina reactorului.
 
 <details>
 <summary>Rulează selecțiile implicite, browser și agregare</summary>

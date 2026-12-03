@@ -21,11 +21,11 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 | Ce criterii de acceptanță sunt încă deschise? | [Feedback și TODO-uri](feedback/README.md) |
 | Cum se păstrează rapoartele și se descrie alt proiect? | [Artefacte](../artifacts/README.md) și [protocolul Atlas reutilizabil](../atf-atlas/intake/README.md) |
 
-<a id="module-owners"></a>
 Pentru linii și ramuri executate de teste, folosiți [acoperirea Java](quality/Test_Coverage.md).
 Dovezile de acoperire guvernate se înregistrează în `artifacts/runs/<unique-id>/`,
 iar dovezile istorice își păstrează arhiva originală. Strategia stabilește semnificația verificării.
 
+<a id="module-owners"></a>
 ## Responsabilii modulelor
 
 | Modul | Document responsabil |

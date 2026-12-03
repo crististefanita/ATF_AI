@@ -103,3 +103,5 @@ Vezi [responsabilitatea testelor și migrarea pachetelor](../Module_Test_Ownersh
 
 [Adoptarea reviziei portabile](Portable_Review_Adoption.md) deține trierea
 candidaților și dovezile necesare unei reguli reutilizate în alt proiect.
+
+[Guvernanța comună](shared/README.md) separă mecanismele reutilizabile, acceptanța locală și autoritatea dovezilor.

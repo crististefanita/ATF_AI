@@ -1,3 +1,7 @@
+lib/*.jar -text
+lib/*.pom -text
+lib/*.zip -text
+lib/*-tools-loader.mjs -text
 # Keep release bundles and generated Extent HTML out of GitHub language statistics.
 release/** -linguist-detectable
 artifacts/reports/current/**/*.html -linguist-detectable

@@ -5,9 +5,9 @@
 ## Responsabilitate și domeniul schimbării
 
 Folosește [limitele modulelor](../Architecture.md) existente. Contractele Core
-rămân independente de implementările browserelor și raportării. Cazurile de
-produs și verificările între module rămân în atf-tests. Zonele exclusiv de
-documentație nu au POM, sursă Java, raport generat sau furnizor runtime.
+rămân independente de implementările browserelor și raportării. Cazurile de produs rămân în atf-tests. Fiecare bibliotecă deține verificările
+contractului său de execuție; politica transversală pentru surse și documentație
+aparține atf-governance. Zonele exclusiv de documentație nu au POM, sursă Java, raport generat sau furnizor runtime.
 
 Întărește testele existente și cazurile lor utile înaintea adăugării unei noi
 suprafețe de execuție. Nu restaura fațade istorice de skills, cataloage de rutare,
@@ -381,7 +381,6 @@ diferite și urmează [grila feedback-ului](../feedback/README.md); numărul
 testelor trecute nu stabilește singur acoperirea sau calitatea zonei.
 
 <a id="selective-adoption-from-the-archive-and-j0"></a>
-<a id="selective-adoption-from-the-archive-and-j0"></a>
 <a id="adopting-reviewed-rules"></a>
 ## Adoptarea regulilor revizuite
 
@@ -476,7 +475,7 @@ Bibliotecile păstrează verificările și fixture-urile private în src/test/ja
 atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
 
 Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
-revizuit. Inventarele protejează 617 de metode existente și 121 proprietari de
+revizuit. Inventarele protejează 660 de metode existente și 127 proprietari de
 clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
 inventarului și digestului; o mutare nu retrage dovada.
 
@@ -655,7 +654,8 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri ale ghidurilor/feedback-ului și revizii capturate | Respingerea încheierilor și coruperea conținutului |
 
-Parsarea Markdown comună și etichetele localizate ale titlurilor rămân în fațadă.
+Parsarea Markdown comună aparține bibliotecii fixate Governance Kit. Fațada păstrează
+etichetele localizate, rutele documentelor și diagnosticele native.
 
 - Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
 - Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.
@@ -699,7 +699,8 @@ flowchart LR
 | Poarta Maven locală | Arhitectură locală, cataloage, ediții și contracte de componentă | Verdicte native de test |
 | QualityAudit | Checkout local înghețat și analizatoare native selectate | Dovezi originale ale producătorilor |
 
-CLI-ul portabil cere un JDK complet și doar JAR-ul de guvernanță. Capturează
+CLI-ul portabil cere un JDK 21 complet, clasele modulului de guvernanță și arhivele
+Governance Kit/Core fixate în rețeta de mai jos. Capturează
 Markdown, Java sub un segment src și POM-ul rădăcină, inclusiv fișierele create
 încă neurmărite de Git. Numele generate sunt excluse înainte de src; pachetele
 cu nume de ieșiri și resursele Markdown de sub src rămân vizibile. Metadatele Git
@@ -712,7 +713,9 @@ Java absente, sintaxă invalidă, intrări legate, ieșiri refolosite și deriv�
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am package -DskipTests
-java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
 ```
 
 Pentru căi Unicode pe Windows, păstrați argumentul nativ ASCII și citiți căile
@@ -724,7 +727,9 @@ out=../project-review-002
 ```
 
 ```powershell
-java -cp atf-governance/target/atf-governance-1.0.0.jar com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
 ```
 
 Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de

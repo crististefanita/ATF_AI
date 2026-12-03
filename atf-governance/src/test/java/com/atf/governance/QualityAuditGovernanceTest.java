@@ -183,7 +183,18 @@ public class QualityAuditGovernanceTest {
     @Test
     public void bootstrapIdentityBelongsToTheBuiltCheckout() throws Exception {
         Map<String, String> actual = QualityAudit.runnerClasses(GovernanceFiles.root());
-        Assert.assertEquals(actual.size(), 7);
+        Set<String> expected = new java.util.LinkedHashSet<>();
+        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs",
+                "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules"))
+            expected.add("com/atf/governance/" + name + ".class");
+        var properties = GovernanceFiles.child(GovernanceFiles.pom(GovernanceFiles.root().resolve("pom.xml")), "properties");
+        String kitVersion = GovernanceFiles.text(properties, "atf.governancekit.version", "");
+        String coreVersion = GovernanceFiles.text(properties, "atf.governance.core.version", "");
+        Assert.assertFalse(kitVersion.isBlank());
+        Assert.assertFalse(coreVersion.isBlank());
+        for (String artifact : List.of("atf-governance-kit-" + kitVersion, "atf-core-" + coreVersion))
+            for (String extension : List.of(".jar", ".pom")) expected.add("lib/" + artifact + extension);
+        Assert.assertEquals(actual.keySet(), expected, "Retain all seven checkout classes and both exact published archive/POM pairs");
         Assert.assertTrue(actual.values().stream().allMatch(hash -> hash.matches("[a-f0-9]{64}")));
         Files.createDirectories(fixture.project.resolve("atf-governance/target/classes"));
         reject("QUALITY-RUNNER", () -> QualityAudit.runnerClasses(fixture.project));

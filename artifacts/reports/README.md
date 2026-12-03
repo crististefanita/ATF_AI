@@ -160,7 +160,6 @@ scopul. Verificarea integrității păstrează rezultatele originale ale testelo
 
 <a id="report-archives"></a>
 <a id="extent-reports-and-evidence"></a>
-<a id="overview"></a>
 <a id="extent-readers"></a>
 <a id="reading-evidence"></a>
 

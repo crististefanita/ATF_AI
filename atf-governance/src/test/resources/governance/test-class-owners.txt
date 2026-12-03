@@ -125,3 +125,4 @@ atf-tests|com.ui.tests.component.InvoiceEvidenceContractTest
 atf-tests|com.ui.tests.component.InvoiceSelectorContractTest
 atf-tests|com.ui.tests.component.RegistrationSubmissionContractTest
 atf-tests|com.ui.tests.component.RegistrationValidationContractTest
+atf-governance|com.atf.governance.SharedGovernanceAdoptionTest

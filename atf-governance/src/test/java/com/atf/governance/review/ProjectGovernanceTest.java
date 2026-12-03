@@ -250,13 +250,17 @@ public class ProjectGovernanceTest {
     public void nativeEntryUsesOnlyTheRuleClassesAndDistinguishesAdmissionFromReview() throws Exception {
         assertCleanupRetainsAnUnreleasedChild();
         Path classes = Path.of(ProjectGovernance.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        String classpath = java.util.stream.Stream.of(classes,
+                atf.governance.LibraryIdentity.loaded(atf.governance.jvm.JavaSourceContext.class).location(),
+                atf.governance.LibraryIdentity.loaded(atf.core.files.AtfJavaSourceReferences.class).location())
+                .map(Path::toString).collect(java.util.stream.Collectors.joining(java.io.File.pathSeparator));
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         Path java = Path.of(System.getProperty("java.home"), "bin", executable);
         Path log = allocation.resolve("native.txt");
         Path out = allocation.resolve("native evidence Ω");
         Files.writeString(allocation.resolve("portable.properties"), "root=" + root.toString().replace('\\', '/')
                 + "\nout=" + out.toString().replace('\\', '/') + "\n");
-        Process child = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
+        Process child = new ProcessBuilder(java.toString(), "-cp", classpath, ProjectGovernance.class.getName(),
                 "--config", "portable.properties").directory(allocation.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         children.add(child);
         Assert.assertTrue(child.waitFor(45, TimeUnit.SECONDS), "The owned source-review child must finish within 45 seconds.");
@@ -264,7 +268,7 @@ public class ProjectGovernanceTest {
         Assert.assertTrue(Files.readString(out.resolve("review.json")).contains("NO_CANDIDATES"));
         Files.writeString(allocation.resolve("invalid.properties"), "root=" + root.resolve("missing").toString().replace('\\', '/')
                 + "\nout=" + allocation.resolve("missing-out").toString().replace('\\', '/') + "\n");
-        Process invalid = new ProcessBuilder(java.toString(), "-cp", classes.toString(), ProjectGovernance.class.getName(),
+        Process invalid = new ProcessBuilder(java.toString(), "-cp", classpath, ProjectGovernance.class.getName(),
                 "--config", "invalid.properties").directory(allocation.toFile())
                 .redirectErrorStream(true).redirectOutput(allocation.resolve("invalid.txt").toFile()).start();
         children.add(invalid);

@@ -7,7 +7,6 @@ import com.atf.governance.GovernanceFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -69,7 +68,7 @@ final class DocumentationTechnologyRules {
         if (!lines.subList(opening + 1, closing).stream().filter(line -> !line.isBlank()).findFirst().orElse("").strip().equals(summary)
                 || lines.subList(opening + 1, closing).stream().filter(line -> line.contains("<summary")).count() != 1)
             findings.add(location + "use one bold localized summary naming runtime, reporting and verification");
-        String[][] technologies = {
+        var technologies = new ArrayList<String[]>(List.of(new String[][] {
                 {"Java + Maven", "pom.xml", "", ""},
                 {"TestNG", "atf-core/README.md", "", ""},
                 {"REST Assured", "atf-api/README.md", "", ""},
@@ -86,7 +85,8 @@ final class DocumentationTechnologyRules {
                 {"SLF4J", "atf-core/README.md", "", ""},
                 {"Markdown + Mermaid", "docs/README.md", "", ""},
                 {"Node.js", "atf-governance/tools/readme-rendering.mjs", "tools/verify-atlas.mjs", "maintenance"}
-        };
+        }));
+        if (usesSharedGovernance(root)) technologies.add(new String[] {"Governance Kit", "lib/README.md", "", "compile"});
         java.util.Map<String, List<String>> rows = new java.util.LinkedHashMap<>();
         int headers = 0;
         for (int index = opening + 1; index < closing; index++) {
@@ -108,7 +108,7 @@ final class DocumentationTechnologyRules {
             if (rows.putIfAbsent(cells.get(0), cells) != null) findings.add(location + "duplicate technology " + cells.get(0));
         }
         if (headers != 1) findings.add(location + "retain one three-column technology table header");
-        Set<String> expected = Arrays.stream(technologies).map(row -> row[0]).collect(Collectors.toSet());
+        Set<String> expected = technologies.stream().map(row -> row[0]).collect(Collectors.toSet());
         for (String name : rows.keySet()) if (!expected.contains(name)) findings.add(location + "review unowned technology " + name);
         for (String[] technology : technologies) {
             List<String> row = rows.get(technology[0]);
@@ -128,7 +128,7 @@ final class DocumentationTechnologyRules {
                 findings.add(location + technology[0] + " must retain scope " + technology[3]);
             }
         }
-        String[][] declarations = {
+        var declarations = new ArrayList<String[]>(List.of(new String[][] {
                 {"atf-core", "org.testng", "testng", "compile"},
                 {"atf-api", "io.rest-assured", "rest-assured", "compile"},
                 {"atf-api", "io.rest-assured", "json-schema-validator", "compile"},
@@ -143,7 +143,8 @@ final class DocumentationTechnologyRules {
                 {"atf-core", "org.mockito", "mockito-core", "test"},
                 {"atf-governance", "com.tngtech.archunit", "archunit", "test"},
                 {"atf-core", "org.projectlombok", "lombok", "provided"}
-        };
+        }));
+        if (usesSharedGovernance(root)) declarations.add(new String[] {"atf-governance", "atf.api", "atf-governance-kit", "compile"});
         java.util.Map<String, String> active = new java.util.LinkedHashMap<>();
         for (String module : GovernanceFiles.MODULES) {
             Path pom = root.resolve(module + "/pom.xml");
@@ -173,6 +174,14 @@ final class DocumentationTechnologyRules {
         return findings;
     }
 
+    private static boolean usesSharedGovernance(Path root) throws Exception {
+        Path file = root.resolve("atf-governance/pom.xml");
+        if (!Files.isRegularFile(file)) return false;
+        return GovernanceFiles.children(GovernanceFiles.child(GovernanceFiles.pom(file), "dependencies"), "dependency").stream()
+                .anyMatch(item -> "atf.api".equals(GovernanceFiles.text(item, "groupId", ""))
+                        && "atf-governance-kit".equals(GovernanceFiles.text(item, "artifactId", "")));
+    }
+
     static List<String> validateModuleTechnologies(Path root) throws Exception {
         List<String> findings = new ArrayList<>();
         Map<String, String> labels = Map.ofEntries(
@@ -186,6 +195,7 @@ final class DocumentationTechnologyRules {
                 Map.entry("org.apache.commons:commons-lang3", "Apache Commons Lang"),
                 Map.entry("org.mockito:mockito-core", "Mockito"), Map.entry("io.rest-assured:rest-assured", "REST Assured"),
                 Map.entry("com.tngtech.archunit:archunit", "ArchUnit"),
+                Map.entry("atf.api:atf-governance-kit", "Governance Kit"),
                 Map.entry("io.rest-assured:json-schema-validator", "JSON Schema validator"),
                 Map.entry("com.google.code.gson:gson", "Gson"), Map.entry("com.microsoft.playwright:playwright", "Playwright"),
                 Map.entry("org.seleniumhq.selenium:selenium-java", "Selenium Java"),

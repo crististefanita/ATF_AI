@@ -37,12 +37,13 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Limită deschisă: parcurgerea fișierelor, interpretarea Markdown comună și orchestrarea
-între documente rămân în fațadă. Extrage după responsabilitatea de interpretare;
-dimensiunea fișierului nu justifică mutarea complexității netestate.
+Limită deschisă: orchestrarea între documente specifică proiectului și contractul
+Living HTML păstrat împart încă fațada locală de politică. Parcurgerea comună,
+interpretarea Markdown și evaluatorii reutilizabili aparțin acum candidatului
+bibliotecii comune; [M-019](#m-019) urmărește calificarea sa nativă.
 
-- Extrage responsabilitățile comune rămase de parcurgere, interpretare și coordonare între documente, păstrând apelanții,
-  codurile diagnosticelor, dovezile observate și indiciile de reverificare.
+- Separă orchestrarea locală de politica Living HTML când există o justificare
+  independentă, păstrând apelanții, codurile, observațiile și indiciile de reverificare.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
   executabile, cazurile negative și controalele reparate existente. Include proză
   formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
@@ -143,3 +144,11 @@ Sursa dovezilor: [rulările guvernate](../testing/Testing.md#governed-test-runs)
 <a id="m-015-poveste-directoare-și-diagrame-guvernate"></a>
 
 </details>
+
+<a id="m-019"></a>
+<a id="m-019--shared-governance-acceptance"></a>
+## M-019 — Acceptanța guvernanței comune
+
+Calificați biblioteca comună fixată prin toate cazurile păstrate pentru surse, arhitectură, documentație și rapoarte de calitate. Păstrați identitățile TestNG și țintele Java 11 ale aplicației; solicitați Java 21 numai în guvernanță. Confirmați o singură sarcină de compilare pentru fiecare lot admis de analiză, fapte imuabile și respingerea/remedierea motoarelor copiate și redenumite.
+
+Analiza rapoartelor native trebuie să păstreze eșecurile de procesare, totalurile exacte ale cazurilor, responsabilitatea surselor înghețate și inventarele complete main/test. [Contractul comun](../governance/shared/README.md) deține granița mecanism/politică. Închideți această acțiune numai după calificare nativă reală și revizia ambelor ediții.

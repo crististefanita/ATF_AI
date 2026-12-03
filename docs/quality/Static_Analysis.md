@@ -99,7 +99,7 @@ modulelor stau în target. Configurația portabilă folosește locații relative
 
 Profilul independent quality compilează inițial și invocă auditul existent
 într-o execuție izolată. Pornește din rădăcina unui checkout cu sursa comisă, în
-mediul menținut cu Node.js 24+, JDK, Maven și Git.
+mediul menținut cu Node.js `>=24.22.3 <25`, JDK 21 complet, Maven și Git.
 
 <details>
 <summary>Inspectează planul de încredere și rulează auditul de calitate menținut</summary>
@@ -124,7 +124,7 @@ Stările QualityAudit native de mai jos descriu acel producător, separat de sta
 terminală a rulării independente și rezultatele controalelor celorlalte profiluri.
 
 Folosește [punctul de intrare QualityAudit](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java),
-bazat pe JDK, dintr-o copie izolată și curată. Comanda rulează metodele fixate de
+dintr-o copie izolată și curată. Comanda rulează metodele fixate de
 guvernanță, apoi SpotBugs, PMD/CPD și Checkstyle, secvențial. Verify păstrează suita
 de guvernanță; selectarea profilului quality-audit singur nu execută analizoarele.
 
@@ -161,7 +161,9 @@ depozitul local din directorul utilizatorului. Argumentele Maven arbitrare sunt 
 
 ```powershell
 mvn -B -ntp "-DskipTests" -pl atf-governance -am package
-java -cp atf-governance/target/classes com.atf.governance.QualityAudit --output ../quality-audit-001
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.QualityAudit --output ../quality-audit-001
 ```
 
 Pentru valori Unicode pe Windows, folosește un fișier de configurare cu nume
@@ -173,7 +175,9 @@ output=../quality-audit-001
 ```
 
 ```powershell
-java -cp atf-governance/target/classes com.atf.governance.QualityAudit --config ../quality-audit.properties
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.QualityAudit --config ../quality-audit.properties
 ```
 
 Bootstrap-ul Maven citește explicit căile ca UTF-8. Argumentele native ale JVM-ului
