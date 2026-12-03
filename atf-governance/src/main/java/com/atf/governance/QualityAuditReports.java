@@ -14,11 +14,11 @@ final class QualityAuditReports {
     private QualityAuditReports() { }
 
     static Map<String, Object> analyzer(String tool, String module, Path nativeFile, QualityAuditInputs source) throws Exception {
-        Set<String> sources = javaSources(source, module);
-        var profile = new atf.governance.reports.NativeAnalyzerReports.Profile(sources,
+        Set<String> enrolled = javaSources(source, module);
+        var profile = new atf.governance.reports.NativeAnalyzerReports.Profile(enrolled,
                 Set.of(source.root.resolve(module + "/target/classes").toString(), source.root.resolve(module + "/target/test-classes").toString()),
-                source.files, 100, (file, type) -> source.source(module, file, type),
-                sources.stream().collect(Collectors.toMap(file -> file,
+                source.files, 100, source.locations(module),
+                enrolled.stream().collect(Collectors.toMap(file -> file,
                         file -> file.contains("/src/test/") ? "test" : "main")));
         try {
             var result = new java.util.LinkedHashMap<>(atf.governance.reports.NativeAnalyzerReports.read(tool, nativeFile, profile));
@@ -40,7 +40,7 @@ final class QualityAuditReports {
         } catch (atf.governance.reports.NativeXmlReports.InvalidReport invalid) { throw localFailure(invalid); }
     }
 
-    private static java.io.IOException localFailure(atf.governance.reports.NativeXmlReports.InvalidReport invalid) {
+    static java.io.IOException localFailure(atf.governance.reports.NativeXmlReports.InvalidReport invalid) {
         return new java.io.IOException(invalid.getMessage().replace("REPORT-", "QUALITY-")
                 + ". Repair hint: Restore the original native report, source binding and reviewed inventory. Owner: docs/quality/Static_Analysis.md.", invalid);
     }

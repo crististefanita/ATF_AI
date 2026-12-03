@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.maven.MavenAuditBootstrap;
 import atf.governance.evidence.CanonicalFiles;
 import org.w3c.dom.Element;
 import java.nio.channels.FileChannel;
@@ -255,9 +256,13 @@ public final class QualityAudit {
         Path loaded = Path.of(QualityAudit.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
         QualityAuditInputs.require(classes.equals(loaded), "QUALITY-RUNNER", "Launch the runner from this checkout's freshly built atf-governance/target/classes.");
         Map<String, String> result = new LinkedHashMap<>();
-        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs", "QualityAuditReports", "QualityAuditMaven", "StaticAnalysisRules")) {
+        for (String name : List.of("QualityAudit", "QualityAudit$Executor", "QualityAudit$UniqueProperties", "QualityAuditInputs", "QualityAuditReports", "StaticAnalysisRules")) {
             String relative = "com/atf/governance/" + name + ".class";
             result.put(relative, CanonicalFiles.digest(classes.resolve(relative)));
+        }
+        try (var bytes = MavenAuditBootstrap.class.getResourceAsStream("MavenAuditBootstrap.class")) {
+            QualityAuditInputs.require(bytes != null, "QUALITY-RUNNER", "Restore the bootstrap class from the pinned Governance Kit.");
+            result.put(MavenAuditBootstrap.class.getName().replace('.', '/') + ".class", atf.governance.publication.PublishedLibrary.sha256(bytes.readAllBytes()));
         }
         result.putAll(libraryBindings(root));
         return result;
@@ -270,7 +275,9 @@ public final class QualityAudit {
             String version = dependencyVersion(root, module, "atf-governance-kit");
             var result = new LinkedHashMap<String, String>();
             verifyLibrary(root, "atf-governance-kit", version, result, atf.governance.reports.NativeAnalyzerReports.class,
-                    atf.governance.reports.NativeTestReports.class, atf.governance.reports.NativeXmlReports.class,
+                    atf.governance.reports.NativeTestReports.class, atf.governance.reports.NativeTestDocument.class,
+                    atf.governance.reports.NativeAnalyzerDocument.class, atf.governance.reports.NativeSourceLocations.class,
+                    atf.governance.jvm.tests.ReviewedTestMethods.class, MavenAuditBootstrap.class, atf.governance.reports.NativeXmlReports.class,
                     atf.governance.xml.XmlDocuments.class);
             Element kit = GovernanceFiles.pom(root.resolve("lib/atf-governance-kit-" + version + ".pom"));
             String coreVersion = dependencyVersion(root, kit, "atf-core");
@@ -314,35 +321,11 @@ public final class QualityAudit {
 
     private static int maven(Path root, Path phase, Path home, Path repository, List<String> goals) throws Exception {
         Map<String, String> bootstrap = runnerClasses(root);
-        List<Path> boot;
-        try (Stream<Path> files = Files.list(home.resolve("boot"))) {
-            boot = files.filter(file -> file.getFileName().toString().matches("plexus-classworlds-[0-9.]+\\.jar")).collect(Collectors.toList());
-        }
-        QualityAuditInputs.require(boot.size() == 1, "QUALITY-MAVEN", "Use one complete Maven installation with its Classworlds boot JAR.");
-        Files.createDirectories(root.resolve("target/quality-audit-temp"));
         List<String> arguments = new ArrayList<>(List.of("-B", "-ntp", "--show-version", "-f", root.resolve("pom.xml").toString(), "-Dmaven.repo.local=" + repository));
         arguments.addAll(goals);
-        java.util.Properties values = new java.util.Properties();
-        values.setProperty("maven.home", home.toString());
-        values.setProperty("classworlds.conf", home.resolve("bin/m2.conf").toString());
-        values.setProperty("maven.multiModuleProjectDirectory", root.toString());
-        values.setProperty("java.io.tmpdir", root.resolve("target/quality-audit-temp").toString());
-        values.setProperty("boot.jar", boot.get(0).toString());
-        values.setProperty("argument.count", Integer.toString(arguments.size()));
-        for (int index = 0; index < arguments.size(); index++) {
-            values.setProperty("argument." + index, arguments.get(index));
-        }
         Path properties = phase.resolve("maven.properties");
-        try (java.io.Writer writer = Files.newBufferedWriter(properties, StandardCharsets.UTF_8)) {
-            values.store(writer, "Owned Maven inputs; read explicitly as UTF-8");
-        }
-        Path bootstrapClass = phase.resolve("bootstrap/com/atf/governance/QualityAuditMaven.class");
-        Files.createDirectories(bootstrapClass.getParent());
-        try (java.io.InputStream bytes = QualityAuditMaven.class.getResourceAsStream("QualityAuditMaven.class")) {
-            QualityAuditInputs.require(bytes != null, "QUALITY-RUNNER", "Build the owned Maven bootstrap class before execution.");
-            Files.copy(bytes, bootstrapClass);
-        }
-        List<String> vmArguments = List.of("-Xmx512m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", "bootstrap", "com.atf.governance.QualityAuditMaven", "maven.properties");
+        Path boot = MavenAuditBootstrap.prepare(home, root, root.resolve("target/quality-audit-temp"), phase, arguments);
+        List<String> vmArguments = List.of("-Xmx512m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", "bootstrap", MavenAuditBootstrap.class.getName(), "maven.properties");
         List<String> encoded = new ArrayList<>();
         for (String item : vmArguments) {
             encoded.add(argument(item));
@@ -351,7 +334,7 @@ public final class QualityAudit {
         Files.writeString(file, String.join("\n", encoded) + '\n', StandardCharsets.UTF_8);
         Path java = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java");
         QualityAuditInputs.write(phase.resolve("invocation.json"), QualityAuditInputs.row("java", java.toString(), "arguments", arguments,
-                "argumentFileSha256", CanonicalFiles.digest(file), "mavenBootJarSha256", CanonicalFiles.digest(boot.get(0)),
+                "argumentFileSha256", CanonicalFiles.digest(file), "mavenBootJarSha256", CanonicalFiles.digest(boot),
                 "bootstrapClasses", bootstrap, "propertiesSha256", CanonicalFiles.digest(properties), "vmArguments", vmArguments,
                 "workingDirectory", phase.toString(), "timeoutSeconds", PHASE_TIMEOUT_SECONDS));
         ProcessBuilder builder = new ProcessBuilder(java.toString(), "@arguments.txt").directory(phase.toFile()).redirectErrorStream(true).redirectOutput(phase.resolve("maven.log").toFile());

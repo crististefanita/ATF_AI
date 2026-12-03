@@ -2,12 +2,6 @@ package com.atf.governance;
 
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.sources.SourceInventory;
-import com.sun.source.tree.ClassTree;
-import com.sun.source.tree.CompilationUnitTree;
-import com.sun.source.tree.MethodTree;
-import com.sun.source.tree.Tree;
-
-import javax.lang.model.element.Modifier;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -109,15 +103,11 @@ final class TestMethodInventoryRules {
     }
 
     static List<String> compare(List<String> expected, Set<String> current) {
-        Set<String> pinned = new TreeSet<>(expected);
-        Set<String> removed = new TreeSet<>(pinned);
-        removed.removeAll(current);
-        Set<String> unregistered = new TreeSet<>(current);
-        unregistered.removeAll(pinned);
+        var difference = atf.governance.jvm.tests.ReviewedTestMethods.compare(expected, current);
         List<String> findings = new ArrayList<>();
-        for (String method : removed) findings.add("TEST-METHOD-REMOVED " + method
+        for (String method : difference.removed()) findings.add("TEST-METHOD-REMOVED " + method
                 + " is absent from executable test source; confirm an intentional proof retirement and update the reviewed inventory");
-        for (String method : unregistered) findings.add("TEST-METHOD-UNREGISTERED " + method
+        for (String method : difference.unregistered()) findings.add("TEST-METHOD-UNREGISTERED " + method
                 + " needs an explicit baseline review; update the inventory only after reviewing the changed test contract");
         return findings;
     }
@@ -133,32 +123,9 @@ final class TestMethodInventoryRules {
         }
         Set<String> methods = new TreeSet<>();
         try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
+            var selection = new atf.governance.jvm.tests.ReviewedTestMethods.Selection("org.testng.annotations.Test", true);
             for (var selected : context.sources()) {
-                CompilationUnitTree unit = selected.facts().tree();
-                boolean imported = unit.getImports().stream().anyMatch(value -> !value.isStatic()
-                        && Set.of("org.testng.annotations.Test", "org.testng.annotations.*")
-                        .contains(value.getQualifiedIdentifier().toString()));
-                for (Tree declaration : unit.getTypeDecls()) {
-                    if (!(declaration instanceof ClassTree)) continue;
-                    ClassTree type = (ClassTree) declaration;
-                    if (type.getModifiers().getFlags().contains(Modifier.ABSTRACT)) continue;
-                    boolean shadowed = unit.getTypeDecls().stream().anyMatch(TestMethodInventoryRules::declaresTestType)
-                            || type.getMembers().stream().anyMatch(TestMethodInventoryRules::declaresTestType);
-                    boolean classTest = testAnnotation(type.getModifiers(), imported && !shadowed);
-                    for (Tree member : type.getMembers()) {
-                        if (!(member instanceof MethodTree)) continue;
-                        MethodTree method = (MethodTree) member;
-                        if (method.getReturnType() == null) continue;
-                        boolean methodTest = testAnnotation(method.getModifiers(), imported && !shadowed);
-                        boolean publicClassTest = classTest && method.getModifiers().getFlags().contains(Modifier.PUBLIC);
-                        if (!methodTest && !publicClassTest) continue;
-                        String className = unit.getPackageName() == null ? type.getSimpleName().toString()
-                                : unit.getPackageName() + "." + type.getSimpleName();
-                        String parameters = method.getParameters().stream().map(parameter -> parameter.getType().toString())
-                                .collect(Collectors.joining(","));
-                        methods.add(className + "#" + method.getName() + "(" + parameters + ")");
-                    }
-                }
+                methods.addAll(atf.governance.jvm.tests.ReviewedTestMethods.declared(selected.facts().tree(), selection));
             }
         } catch (atf.governance.jvm.JavaSourceContext.AnalysisException invalid) {
             for (var problem : invalid.problems()) violations.add("TEST-METHOD-SOURCE " + problem.file() + ':' + problem.line() + ": " + problem.message());
@@ -171,14 +138,5 @@ final class TestMethodInventoryRules {
         byte[] canonical = Files.readString(path, StandardCharsets.UTF_8).replace("\r\n", "\n")
                 .getBytes(StandardCharsets.UTF_8);
         return PublishedLibrary.sha256(canonical);
-    }
-
-    private static boolean testAnnotation(com.sun.source.tree.ModifiersTree modifiers, boolean imported) {
-        return modifiers.getAnnotations().stream().anyMatch(value -> value.getAnnotationType().toString().equals("org.testng.annotations.Test")
-                || imported && value.getAnnotationType().toString().equals("Test"));
-    }
-
-    private static boolean declaresTestType(Tree declaration) {
-        return declaration instanceof ClassTree && ((ClassTree) declaration).getSimpleName().contentEquals("Test");
     }
 }

@@ -47,7 +47,7 @@ flowchart LR
 | Source discipline | Unicode-aware lexical projections; duplicate imports and namespaces | SDK owners, package families and English policy |
 | Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
 | Test inventory | Canonical Java file admission and published SHA-256 | Seven TestNG roots, method identity and reviewed baseline |
-| Native reports | Analyzer schemas, counters and complete input reconciliation | Frozen source resolver, expected bytecode and exact test identities |
+| Native reports | Analyzer schemas, counters and source attribution | Frozen inventory, expected bytecode and exact test identities |
 | Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
 | Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
 | Directory cohesion | File counts for the admitted groups | Authored directories, eight direct files and no exemptions |
@@ -60,6 +60,12 @@ Markdown uses the shared APIs directly. QualityAudit owns invocation and preserv
 
 MarkdownDocumentationRules and GovernanceFiles own local orchestration and the authored perimeter.
 The Living HTML projection owns the twelve-principle, six-column semantic model.
+
+The [audit responsibility table](../../quality/Static_Analysis.md) traces a native report from the Maven invocation to a project verdict. The kit resolves source locations and compares declarations. The project selects the module inventory, TestNG annotation and mandatory methods.
+
+The [Node runner](../../../tools/testing/run.mjs) admits a flat TAP stream when its individual test points agree with the plan and all six outcome counters. Missing points or repeated counters leave the run incomplete. The [shared reader](../../../tools/evidence/native-test-reports.mjs) supplies the evidence and the project assigns the process verdict.
+
+Surefire suite totals must agree with the outcomes of each retained invocation. Two data rows with the same TestNG method name still count as two executions.
 
 ## Route findings to their owner
 

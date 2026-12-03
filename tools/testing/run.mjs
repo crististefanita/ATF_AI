@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolvePlan, sourceDigest} from './catalog.mjs';
-import {collectEvidence, evidenceFiles, verifyRunBundle} from './evidence.mjs';
+import {collectEvidence, evidenceFiles, nodeStepStatus, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
 const qualityConfig = 'atf-governance/target/atf-test-quality.properties';
@@ -96,12 +96,7 @@ export function classifyStep(step, result, native, quality) {
     if (result.exitCode === 1 && quality?.status === 'GOVERNANCE_FAILED') return 'FAILED';
     return result.exitCode === 0 && quality?.status === 'COMPLETE' ? 'ANALYZED' : 'INCOMPLETE';
   }
-  if (step.command === 'node') {
-    const tap = native.tap;
-    if (!tap) return 'INCOMPLETE';
-    if (result.exitCode !== 0) return tap.failed > 0 ? 'FAILED' : 'INCOMPLETE';
-    return tap.tests > 0 && tap.passed === tap.tests ? 'PASSED' : 'INCOMPLETE';
-  }
+  if (step.command === 'node') return nodeStepStatus(result, native.tap);
   if (native.results.some(row => row.errors + row.failures > 0)) return 'FAILED';
   if (result.exitCode !== 0 || native.missing.length || native.classMismatches.length || native.cohortMismatches?.length
     || !native.results.some(row => row.tests > 0)

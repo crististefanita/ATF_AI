@@ -178,3 +178,24 @@ test('run verification accepts failed evidence and detects later damage', async 
     await rm(bundle, {recursive: true, force: true});
   }
 });
+
+test('bundle verification requires native points even when the file inventory matches', async t => {
+  const bundle = await mkdtemp(path.join(os.tmpdir(), 'atf-node-run-proof-'));
+  t.after(() => rm(bundle, {recursive: true, force: true}));
+  const directory = path.join(bundle, 'governance');
+  await mkdir(directory);
+  await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](governance/tool.log)');
+  const footer = '# tests 1\n# pass 1\n# fail 0\n# skipped 0\n# todo 0\n# cancelled 0\n';
+  const register = async log => {
+    await writeFile(path.join(directory, 'tool.log'), log);
+    const step = {id: 'node', kind: 'governance', directory: 'governance', status: 'PASSED',
+      result: success, log: 'governance/tool.log', files: await evidenceFiles(directory)};
+    await writeFile(path.join(bundle, 'run.json'), JSON.stringify({
+      schemaVersion: 1, id: path.basename(bundle), status: 'COMPLETE', steps: [step]
+    }));
+  };
+  await register(footer);
+  await assert.rejects(verifyRunBundle(bundle), /Node verdict differs from original TAP evidence/);
+  await register('TAP version 13\nok 1 - retained case\n1..1\n' + footer);
+  assert.equal((await verifyRunBundle(bundle)).status, 'COMPLETE');
+});

@@ -71,21 +71,17 @@ final class QualityAuditInputs {
     }
 
     String source(String module, String nativePath, String className) throws Exception {
-        String normalized = nativePath.replace('\\', '/');
-        String prefix = root.toString().replace('\\', '/') + '/';
-        if (normalized.startsWith(prefix)) {
-            normalized = normalized.substring(prefix.length());
+        try { return locations(module).resolve(nativePath, className); }
+        catch (atf.governance.reports.NativeXmlReports.InvalidReport invalid) {
+            throw QualityAuditReports.localFailure(invalid);
         }
-        final String suffix = normalized;
-        List<String> candidates = files.keySet().stream().filter(file -> file.startsWith(module + "/src/")
-                && file.endsWith(".java") && !suffix.isBlank() && (file.equals(suffix) || file.endsWith('/' + suffix)))
+    }
+
+    atf.governance.reports.NativeSourceLocations locations(String module) throws IOException {
+        List<String> paths = files.keySet().stream().filter(file -> file.startsWith(module + "/src/") && file.endsWith(".java"))
                 .collect(Collectors.toList());
-        if (candidates.size() != 1 && !className.isBlank()) {
-            String type = className.split("\\$")[0].replace('.', '/') + ".java";
-            candidates = files.keySet().stream().filter(file -> file.startsWith(module + "/src/") && file.endsWith('/' + type)).collect(Collectors.toList());
-        }
-        require(candidates.size() == 1, "QUALITY-SOURCE-LOCATION", "Resolve the native location to exactly one frozen main/test source: " + module + '/' + nativePath);
-        return candidates.get(0);
+        require(!paths.isEmpty(), "QUALITY-SOURCE-LOCATION", "Supply the frozen Java sources for " + module);
+        return new atf.governance.reports.NativeSourceLocations(root, paths);
     }
 
     static Path reserveOutput(Path root, Path requested) throws Exception {
