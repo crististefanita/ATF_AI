@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată secvența analizei.
 - Fiecare concluzie factuală trimite la o sursă observată sau la un rezultat de execuție păstrat.

@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: mecanisme și decizii ale proiectului</summary>
+<summary><strong>Legendă: mecanisme și decizii ale proiectului</strong></summary>
 
 - Faptele din surse descriu sintaxa fără rezolvarea dependențelor aplicației.
 - Politica locală alege modulele, sistemele de testare și responsabilii acceptați.
@@ -34,7 +34,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe: implementare și contracte păstrate</summary>
+<summary><strong>Referințe: implementare și contracte păstrate</strong></summary>
 
 - [Granița modulului](../../../atf-governance/README.md#module-boundary) deține punctul de intrare pentru verificare.
 - [Regulile arhitecturii](../../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) păstrează deciziile proiectului.

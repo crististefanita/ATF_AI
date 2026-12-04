@@ -15,7 +15,7 @@ ghidurile responsabililor păstrează contractele detaliate, iar feedback-ul des
 | Cum fac fixture-urile, acțiunile și validările testele ușor de citit? | [Proiectarea testelor](testing/Test_Design_Best_Practices.md) |
 | Cum rulez și interpretez auditul gratuit al calității codului? | [Analiză statică](quality/Static_Analysis.md) |
 | Ce verificări existente demonstrează comportamentul modificat? | [Testare](testing/Testing.md) și [harta de acoperire Atlas](../atf-atlas/Coverage_Map.md) |
-| Unde trebuie să stea modificările, copiile de validare, cache-urile și dovezile? | [Dezvoltare](Development.md) |
+| Unde trebuie să stea modificările, copiile de validare, cache-urile și dovezile? | [Dezvoltare](testing/Development.md) |
 | Cum se revizuiesc codul, testele, README-urile și diagramele? | [Politicile de guvernanță](governance/README.md) |
 | Cum funcționează ciclul UI/API, pașii și contractele de raportare? | Arhitectura vie în [Markdown](Living_Architecture_UI_API_doc_v1_0.md) și [HTML](Living_Architecture_UI_API_doc_v1_0.html) |
 | Ce criterii de acceptanță sunt încă deschise? | [Feedback și TODO-uri](feedback/README.md) |
@@ -53,4 +53,4 @@ limitele originale ale execuției.
 - [Atlasul](../atf-atlas/README.md) separat leagă capabilitățile de sursele și testele existente și de limitele dovezilor.
 - Trimite către acești responsabili în loc să copiezi contractele într-un alt ghid.
 
-Vezi [responsabilitatea testelor și migrarea pachetelor](Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
+Vezi [responsabilitatea testelor și migrarea pachetelor](testing/Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.

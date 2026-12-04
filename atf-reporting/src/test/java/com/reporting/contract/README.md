@@ -32,7 +32,7 @@ comportamentul observabil, fără a dubla tokenurile implementării.
 Rulează dintr-o copie izolată a reactorului:
 
 <details>
-<summary>Rulează comenzile: Execuție</summary>
+<summary><strong>Rulează comenzile: Execuție</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" test

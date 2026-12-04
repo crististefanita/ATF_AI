@@ -23,7 +23,7 @@ Reporting implementează contractul neutru ReportingBackend din Core și traduce
 | ExtentReports | Publicare HTML, pași și atașamente | `compile` |
 | [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
 | [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
 | Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
 
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
@@ -44,7 +44,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: selecție, responsabilitate și rezultate</summary>
+<summary><strong>Legendă: selecție, responsabilitate și rezultate</strong></summary>
 
 - Săgețile arată evenimentele TestNG și pașii neutri Core ajungând la implementarea Extent.
 - Modulul deține publicarea, sesiunile, atașamentele și finalizarea.
@@ -96,11 +96,11 @@ recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Co
 
 <a id="verification-packages"></a>
 <details>
-<summary>Pachete de verificare și fixture-uri private</summary>
+<summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
 Componentele și helperele raportării folosesc com.reporting.contract; testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă nu poate conține teste executabile.
 
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 </details>
 
@@ -110,7 +110,7 @@ Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verificat
 Dintr-o copie izolată a reactorului:
 
 <details>
-<summary>Rulează comenzile: Verificare</summary>
+<summary><strong>Rulează comenzile: Verificare</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
@@ -125,4 +125,4 @@ ciclul de viață și prezentarea. [Testare](../docs/testing/Testing.md) define�
 agregate și acceptanța artefactelor în browsere reale. Inspectează rapoartele și
 atașamentele emise, împreună cu rezultatul testelor.
 
-Testele de backend și fixture-urile private aparțin acestui modul. Raportul Extent aggregate reprezintă selecția locală reporting; celelalte module își păstrează rezultatele native separate. Vezi [responsabilitatea testelor](../docs/Module_Test_Ownership.md).
+Testele de backend și fixture-urile private aparțin acestui modul. Raportul Extent aggregate reprezintă selecția locală reporting; celelalte module își păstrează rezultatele native separate. Vezi [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md).

@@ -1,7 +1,7 @@
 <a id="isolated-development-and-synchronization"></a>
 # Dezvoltare izolată și sincronizare
 
-Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](governance/shared/README.md) necesită Java 21 numai în guvernanță.
+Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
 
 <a id="working-roles"></a>
 ## Rolurile locațiilor
@@ -17,7 +17,7 @@ Nu compila în checkout-ul de dezvoltare sau live. Copiază punctul de control d
 al sursei într-un director separat de validare și rulează Maven acolo. Folosește
 o copie nouă de validare sau o locație unică a dovezilor pentru fiecare rulare de acceptanță.
 
-Pentru profilurile guvernate, apelează [orchestratorul](testing/Testing.md#governed-test-runs)
+Pentru profilurile guvernate, apelează [orchestratorul](Testing.md#governed-test-runs)
 din checkout-ul curat. El pregătește copii temporare și păstrează rezultatele
 indexate în directorul ignorat artifacts/runs al apelantului.
 
@@ -40,7 +40,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Verifică dacă rădăcina de lucru rezolvată este în afara ambelor checkout-uri de surse
 înainte de a crea directoare. Alege un subdirector unic al validation pentru fiecare
-instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](testing/Testing.md).
+instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](Testing.md).
 Aceste variabile pregătesc shell-ul, fără să configureze framework-ul. În feedback,
 `${ATF_WORK_ROOT}/...` desemnează o cale sub această rădăcină externă rezolvată;
 este o notație portabilă de proveniență, nu o cale PowerShell literală.
@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată succesiunea punctelor de control.
 - Revenirea punctată necesită corecție sau reconciliere și validare repetată; sincronizarea urmează revizuirii sursei și confirmării unei stări live compatibile.
@@ -68,18 +68,18 @@ flowchart LR
 
 1. Inspectează bazele Git și modificările în așteptare din dezvoltare și live.
    Consemnează lacuna observată și un criteriu de acceptanță verificabil în
-   [feedback](feedback/README.md).
+   [feedback](../feedback/README.md).
 2. Modifică numai checkout-ul de dezvoltare. Păstrează schimbările bibliotecilor în
    modulul responsabil, iar suportul produsului în atf-tests.
 3. Pregătește un instantaneu separat cu întreaga stare dorită a sursei. Păstrează
    proveniența, inclusiv commit-ul de bază și orice diferență neînregistrată folosită
    pentru validare.
 4. Rulează verificările native afectate, suita locală/de guvernanță și acceptanța
-   de browser/raportare potrivită. [Ghidul comenzilor](testing/Testing_Commands.md) deține rețetele de execuție.
+   de browser/raportare potrivită. [Ghidul comenzilor](Testing_Commands.md) deține rețetele de execuție.
 5. Păstrează observațiile eșuate și inspectează artefactele. Revizuiește diferențele
    de sursă și documentație, apoi înregistrează punctul de control verificat pe main.
 6. Reconciliază și validează ediția română a documentației față de punctul main ales,
-   folosind [fluxul edițiilor](governance/Readme_Editions.md#synchronization-and-review).
+   folosind [fluxul edițiilor](../governance/Readme_Editions.md#synchronization-and-review).
    Reverifică ambele ramuri sursă, referințele remote și live pentru schimbări concurente.
    Publică punctele verificate main și main_RO prin push-uri normale fast-forward.
    Oprește publicarea la divergență și reconciliază fără a elimina altă schimbare.
@@ -96,7 +96,7 @@ Păstrează separat rolurile rezultatelor:
 - La selecția explicită a responsabilului, publică un set minim de dovezi selectate,
   un cititor Extent auditat al UI-ului păstrat pentru fiecare motor și un HTML Atlas
   pentru fiecare proiect în arborii ignorați artifacts/reports/current și
-  ${ATF_EVIDENCE_ROOT}/atlas/current din live. Respectă [contractul publicării artefactelor](../artifacts/README.md);
+  ${ATF_EVIDENCE_ROOT}/atlas/current din live. Respectă [contractul publicării artefactelor](../../artifacts/README.md);
   aceste copii rămân date locale, separate de sincronizarea Git și execuția compilării.
 - Păstrează dosarele rulărilor guvernate în directorul ignorat artifacts/runs al apelantului.
   Păstrează în istoricul extern punctele de control selectate pentru retenție îndelungată.
@@ -111,11 +111,11 @@ nu suprascrie dovezi anterioare și nu folosi `reset --hard` sau `git clean` pen
 ## Schimbări ale modulelor și documentației
 
 Actualizează README-ul unui modul când se schimbă contractul public, dependențele,
-resursele sau verificarea. Păstrează concisă [prezentarea principală](../README.md).
+resursele sau verificarea. Păstrează concisă [prezentarea principală](../../README.md).
 Regulile proiectului aparțin acestor ghiduri responsabile; main nu conține `AGENTS.md`
 sau un strat activ de instrucțiuni pentru agenți/skill-uri.
-[Arhitectura](Architecture.md) definește limitele dintre module; README-urile pachetelor
-explică responsabilitățile locale ale implementării. [Politica de revizuire](governance/Code_And_Documentation_Policy.md)
+[Arhitectura](../Architecture.md) definește limitele dintre module; README-urile pachetelor
+explică responsabilitățile locale ale implementării. [Politica de revizuire](../governance/Code_And_Documentation_Policy.md)
 canonică definește lista de verificare; ghidurile modulelor descriu numai aplicarea ei concretă.
 
 Guvernanța din atf-governance verifică responsabilitățile modulelor, limitele surselor și
@@ -132,4 +132,4 @@ Consemnează punctul sursei, comanda exactă și artefactele externe păstrate.
 
 Păstrează dovezile istorice la limitele lor originale. Mută regulile durabile în
 documentul responsabil și menține vizibilă activitatea deschisă în
-[registrul de feedback](feedback/README.md).
+[registrul de feedback](../feedback/README.md).

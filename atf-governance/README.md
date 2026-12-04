@@ -26,7 +26,7 @@ Guvernanța aplică biblioteca comună granițelor dintre module, disciplinei su
 | [Playwright adapter](../atf-playwright/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
 | [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
 | [Reporting backend](../atf-reporting/README.md) | Verificări ale integrării opționale Extent | `test` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
 
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
 
@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: inspecție și controale independente</summary>
+<summary><strong>Legendă: inspecție și controale independente</strong></summary>
 
 - Săgețile arată inspecția și invocarea regulilor.
 - O constatare identifică regula observată, proprietarul și reverificarea.
@@ -71,7 +71,7 @@ leagă observații, contraexemple, corecții și cunoaștere revizuită.
 deține faptele configurației în spatele fațadei Markdown existente.
 
 [Regulile Markdown comune](../docs/governance/shared/README.md#reuse-and-local-responsibility)
-parsează ancore, fragmente de cod, celule de tabel și secțiuni colapsabile. [Contractul fragmentelor](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+parsează ancore, fragmente de cod, celule de tabel și secțiuni colapsabile. [Contractul fragmentelor](../docs/governance/guides/Documentation_Best_Practices.md#fragment-truth)
 definește țintele acceptate și verificările contextelor literale.
 
 <a id="ownership"></a>
@@ -84,7 +84,7 @@ Păstrează intrările exacte și recomandări cu indicii, fără a executa codu
 [Contractul portabil](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
 deține comenzile colapsate, perimetrul, ieșirile și limitele dovezii.
 
-[Adoptarea](../docs/governance/Portable_Review_Adoption.md) deține trierea
+[Adoptarea](../docs/governance/guides/Portable_Review_Adoption.md) deține trierea
 față de regulile acceptate ale țintei, înainte de adoptarea ca poartă locală.
 
 | Responsabil | Contract |
@@ -109,13 +109,13 @@ runtime pentru consumatorii JAR-ului cu reguli.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Pachete de verificare și fixture-uri private</summary>
+<summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
 Cei patru responsabili ai reviziei portabile formează familia înregistrată explicit com.atf.governance.review. Controlul de creștere/substituție respinge helperii nerevizuiți.
 
 Regulile și controalele private folosesc com.atf.governance. Verificările limitelor sursei UI stau în subgrupul ui: inspectează arhitectura, fără a deține comportamentul browser-ului. Aceeași familie de reguli guvernează namespace-urile de test ale tuturor modulelor.
 
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 </details>
 
@@ -123,7 +123,7 @@ Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verificat
 ## Execuție
 
 <details>
-<summary>Rulează verificarea proprie sau întregul reactor</summary>
+<summary><strong>Rulează verificarea proprie sau întregul reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -137,8 +137,8 @@ Testele bibliotecilor rulează la proprietar înaintea guvernanței. Profilele b
 dovada sa și nu înlocuiește validarea completă a reactorului.
 
 Folosește [politica](../docs/governance/Code_And_Documentation_Policy.md),
-[responsabilitatea modulelor](../docs/Module_Test_Ownership.md) și
-[fluxul de diagnostic](../docs/governance/Failure_Diagnostics.md) pentru a inspecta
+[responsabilitatea modulelor](../docs/testing/Module_Test_Ownership.md) și
+[fluxul de diagnostic](../docs/governance/guides/Failure_Diagnostics.md) pentru a inspecta
 un eșec. Păstrează rezultatele originale, verifică repararea și explică limita dovezii.
 
 <a id="rendered-documentation-review"></a>
@@ -150,7 +150,7 @@ matricea EN/RO de lățimi desktop. Aceste unelte opționale cer Node.js `>=24.2
 conform descriptorului uneltelor. Node nu este o dependență Maven de execuție.
 
 <details>
-<summary>Rulează controalele componentei de randare</summary>
+<summary><strong>Rulează controalele componentei de randare</strong></summary>
 
 ```powershell
 node --test atf-governance/tools/readme-rendering.test.mjs
@@ -176,7 +176,7 @@ Capturile istorice rămân legate de reviziile lor, cu [limitele politicii](../d
 
 Comparațiile structurale dintre adaptoarele instalate și descoperirea registrului
 sunt verificate aici. Acțiunile neutre aparțin Core, iar browser-ul real fiecărui
-adaptor; vezi [proprietarii testelor](../docs/Module_Test_Ownership.md).
+adaptor; vezi [proprietarii testelor](../docs/testing/Module_Test_Ownership.md).
 
 <a id="shared-implementation-and-local-acceptance"></a>
 ## Implementare comună și acceptanță locală

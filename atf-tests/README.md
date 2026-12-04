@@ -26,7 +26,7 @@ aparțin [guvernanței](../atf-governance/README.md).
 | [Selenium adapter](../atf-selenium/README.md) | Compoziția furnizorilor și verificarea browserului | `test` |
 | [Reporting backend](../atf-reporting/README.md) | Verificări ale integrării opționale Extent | `test` |
 | Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
 | Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
 
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: responsabilitate și limita execuției</summary>
+<summary><strong>Legendă: responsabilitate și limita execuției</strong></summary>
 
 - Săgețile pleacă din verificări către colaboratorii folosiți.
 - Componentele și scenariile aplicației folosesc helperele de produs; selectorii protejează paginile aplicației.
@@ -64,14 +64,14 @@ flowchart LR
 | [Suport API](src/main/java/com/api/support) | Endpoint-uri, modele, fabrici și pași ai produsului |
 | [Suport UI](src/main/java/com/ui/support) | Pagini, fluxuri, dovezi și aserțiuni ale produsului |
 | [Resurse main](src/main/resources/tests) | Date JSON și scheme ale produsului |
-| [Teste adnotate](../docs/Module_Test_Ownership.md#responsibilities) | Verificări existente ale aplicației |
+| [Teste adnotate](../docs/testing/Module_Test_Ownership.md#responsibilities) | Verificări existente ale aplicației |
 | [Selecții](src/test/resources/suites) | Componente ale produsului, selectori browser și subset UI |
 
 Helperele se împachetează din main; clasele TestNG adnotate rulează din test.
 Core/API sunt dependențe de compilare. Adaptoarele browser/raportare, Mockito și
 JAR-ul de test Core sunt dependențe de test și nu intră în JAR-ul helperelor produsului.
 
-Vezi [responsabilitatea testelor](../docs/Module_Test_Ownership.md) pentru harta completă.
+Vezi [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md) pentru harta completă.
 
 <a id="package-map"></a>
 ## Harta pachetelor
@@ -88,7 +88,7 @@ Pachetele descriu responsabilitatea aplicației, nu faza de compilare a modululu
 | com.ui.tests | Suport partajat pentru testele aplicației | Scenarii UI existente |
 | com.ui.tests.component | Niciuna | Verificări de componentă ale produsului cu intrări locale |
 
-[Regula subiectului aplicației](../docs/Module_Test_Ownership.md#application-test-subjects)
+[Regula subiectului aplicației](../docs/testing/Module_Test_Ownership.md#application-test-subjects)
 respinge testele care folosesc numai tipuri ale framework-ului.
 [Selectorii facturilor](src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java)
 folosesc paginile produsului și rămân aici, cu ambii furnizori pe classpath.
@@ -106,7 +106,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: scenariu și responsabilitatea validării</summary>
+<summary><strong>Legendă: scenariu și responsabilitatea validării</strong></summary>
 
 - Săgețile arată intenția scenariului, execuția, starea observată și validarea deținută.
 - Helperele validării produsului rămân în main; cazurile adnotate și dublurile private ale motorului rămân în test.
@@ -119,7 +119,7 @@ Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsul
 ## Execuție
 
 <details>
-<summary>Rulează selecțiile existente dintr-o copie izolată a reactorului</summary>
+<summary><strong>Rulează selecțiile existente dintr-o copie izolată a reactorului</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-tests -am test

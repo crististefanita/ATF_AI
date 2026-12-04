@@ -44,7 +44,7 @@ separată, în afara exemplelor. Înseamnă că nu există lucru acceptat deschi
 nu certifică absența defectelor și nu închide un principiu living PARTIAL.
 
 <details>
-<summary>Legături compatibile pentru secțiunile vechi de feedback</summary>
+<summary><strong>Legături compatibile pentru secțiunile vechi de feedback</strong></summary>
 
 <a id="assessment-rubric-and-evidence-locations"></a>
 <a id="criterii-de-evaluare-și-locațiile-dovezilor"></a>

@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezilor</summary>
+<summary><strong>Legendă: relații și limita dovezilor</strong></summary>
 
 - Săgețile arată intrările revizuirii și verificările acceptanței.
 - O regulă istorică de stil informează contractul curent; nu certifică sursa de astăzi și nu înlocuiește inspecția documentului generat.
@@ -29,7 +29,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe și domeniul revizuirii</summary>
+<summary><strong>Referințe și domeniul revizuirii</strong></summary>
 
 [Înregistrările de cunoștințe](../knowledge/atlas-contracts.json) păstrează
 digesturile Git fixate și extrasele. [Cazurile de componentă](diagrams/diagram-layout.test.mjs)
@@ -94,7 +94,7 @@ Măsoară dimensiunile randate; lățimea paginii nu dovedește lățimea hărț
 lățirea paginii exterioare nu repară un desen plafonat.
 
 <details>
-<summary>Comandă pentru componentele vizate</summary>
+<summary><strong>Comandă pentru componentele vizate</strong></summary>
 
 ```powershell
 node --test tools/atlas/reader/atlas-reading.test.mjs tools/atlas/calibration/atlas-fit.test.mjs tools/atlas/reader/atlas-reader-graphs.test.mjs tools/atlas/calibration/atlas-calibration.test.mjs tools/atlas/calibration/atlas-trace.test.mjs

@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: execuție măsurată și sens revizuit</summary>
+<summary><strong>Legendă: execuție măsurată și sens revizuit</strong></summary>
 
 - Săgețile descriu un singur reper de sursă și o selecție Java.
 - JaCoCo înregistrează execuția. Revizuiește aserțiunile pentru a stabili ce protejează testul.
@@ -73,7 +73,7 @@ profil Maven. Fiecare rulează o singură dată cu JaCoCo selecția Java implici
 completă. Invocă lansatorul dintr-un checkout cu sursa comisă pentru a compila izolat.
 
 <details>
-<summary>Planifică și rulează selecția menținută de acoperire</summary>
+<summary><strong>Planifică și rulează selecția menținută de acoperire</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs coverage --plan

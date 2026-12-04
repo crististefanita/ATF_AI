@@ -97,8 +97,8 @@ public final class MarkdownDocumentationRules {
         DocumentationExecutionRules.Inventory execution = DocumentationExecutionRules.inventory(root);
         Set<Path> diagramDocuments = new HashSet<>();
         List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/Architecture.md",
-                "docs/testing/Testing.md", "docs/testing/Testing_Commands.md", "docs/Development.md", "docs/feedback/README.md",
-                "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/Failure_Diagnostics.md",
+                "docs/testing/Testing.md", "docs/testing/Testing_Commands.md", "docs/testing/Development.md", "docs/feedback/README.md",
+                "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/guides/Failure_Diagnostics.md",
                 "atf-atlas/README.md", "atf-atlas/Coverage_Map.md", LIVING + ".md", LIVING + ".html"));
         for (String module : GovernanceFiles.MODULES) required.add(module + "/README.md");
         required.addAll(ARTIFACT_GUIDES);

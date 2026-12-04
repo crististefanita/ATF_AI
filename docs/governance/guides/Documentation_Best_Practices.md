@@ -10,7 +10,7 @@ intră în validare; validatorul deține comparația și verdictul. Verificați 
 
 Explicați scopul, limita consumatorului, rolurile modulelor și calea de execuție
 înaintea detaliilor de implementare. Păstrați catalogul tehnologiilor colapsat.
-Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de feedback](../feedback/README.md).
+Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de feedback](../../feedback/README.md).
 
 | Întrebarea cititorului | Formă preferată |
 |---|---|
@@ -33,7 +33,7 @@ detaliile omise în legenda închisă imediat următoare. Poziția nodului nu co
 - Inspectați randarea la lățimile desktop declarate. Sintaxa sursei nu demonstrează lizibilitatea sau adevărul de business.
 
 <details>
-<summary>Stil Mermaid compact și exemplu complet</summary>
+<summary><strong>Stil Mermaid compact și exemplu complet</strong></summary>
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: intenție, responsabilitate și dovadă</summary>
+<summary><strong>Legendă: intenție, responsabilitate și dovadă</strong></summary>
 
 - Săgețile selectează o responsabilitate delimitată și păstrează rezultatul observat.
 - Acesta este un model de mentenanță; comportamentul aplicației cere testele selectate.
@@ -111,7 +111,7 @@ identic dintr-un comentariu sau exemplu literal. Evaluatorul suportă titluri AT
 | Comentariu HTML sau exemplu delimitat | Nu creează țintă | Controale pentru interacțiunea comentariu/bloc |
 | Cod în linie sau etichetă cu escapare | Nu creează țintă HTML explicită | Respingerea literalului și reparare cu țintă reală |
 
-[Contractul sursă](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+[Contractul sursă](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
 verifică mulțimea exactă, ruta nerezolvată și repararea reală. Comentariile nu pot
 consuma sufixele titlurilor sau schimba starea parserului apelului următor.
 Pozițiile fragmentelor de cod și fațada publică Markdown păstrează contractul existent.

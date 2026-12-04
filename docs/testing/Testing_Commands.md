@@ -42,7 +42,7 @@ execuției. Planul și manifestul consemnează limita fiecărei etape.
 | all | Suitele Java implicite cu JaCoCo, Node, calitate și Extent | Dovezile locale menținute într-un singur pachet |
 
 <details>
-<summary>Inspectează un plan de încredere și execută un profil menținut</summary>
+<summary><strong>Inspectează un plan de încredere și execută un profil menținut</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs local --plan
@@ -84,7 +84,7 @@ rezultatele fiecărui furnizor.
 ## Locația și domeniul rulării
 
 Rulează fiecare comandă Maven manuală de mai jos din rădăcina reactorului unei copii
-temporare de validare, conform [Dezvoltare](../Development.md). Nu compila în
+temporare de validare, conform [Dezvoltare](Development.md). Nu compila în
 checkout-ul de dezvoltare sau live. Păstrează cache-urile Maven/browser și dovezile
 comenzilor manuale în afara acestor checkout-uri sursă. Lansatorul independent
 înregistrează propriul pachet indexat în artifacts/runs.
@@ -93,7 +93,7 @@ comenzilor manuale în afara acestor checkout-uri sursă. Lansatorul independent
 ## Baza locală
 
 <details>
-<summary>Rulează selecția implicită locală și de guvernanță</summary>
+<summary><strong>Rulează selecția implicită locală și de guvernanță</strong></summary>
 
 ```powershell
 mvn -B -ntp test
@@ -118,7 +118,7 @@ Selectează proprietarul real cu -pl și include dependențele sale cu -am.
 Căile suitelor sunt relative la proprietar; fiecare modul are proprietatea sa de selecție:
 
 <details>
-<summary>Rulează un subset UI/API existent sau o selecție de contracte numite</summary>
+<summary><strong>Rulează un subset UI/API existent sau o selecție de contracte numite</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -161,7 +161,7 @@ responsabilul focalizat. Schimbarea amprentei singură nu revizuiește și nu ap
 schimbarea testului.
 
 <details>
-<summary>Revizuiește și verifică inventarul existent de metode TestNG</summary>
+<summary><strong>Revizuiește și verifică inventarul existent de metode TestNG</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=FrameworkArchitectureGovernanceTest" test
@@ -175,7 +175,7 @@ pornește browsere. Păstrează eroarea originală și observă independent star
 curățării. Rulează și selecția locală completă înaintea închiderii feedback-ului.
 
 <details>
-<summary>Verifică contractele existente de ciclu de viață UI, configurație și curățare a adaptoarelor</summary>
+<summary><strong>Verifică contractele existente de ciclu de viață UI, configurație și curățare a adaptoarelor</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=BaseTestUIContractTest,UiEngineRuntimeOptionsContractTest,WaitUtilsContractTest" test
@@ -188,7 +188,7 @@ mvn -B -ntp -pl atf-playwright,atf-selenium -am test
 ## Pregătirea și verificarea browserelor
 
 Folosește variabilele portabile pentru rădăcina de lucru/cache din
-[Dezvoltare](../Development.md#working-roles), apoi intră în rădăcina reactorului copiei
+[Dezvoltare](Development.md#working-roles), apoi intră în rădăcina reactorului copiei
 de validare. Separă obținerea browserelor de dovezile de acceptanță.
 
 <a id="playwright-runtime"></a>
@@ -199,7 +199,7 @@ SDK-ul folosește propriul mediu Node inclus. Pregătește artefactele Maven loc
 înainte de invocarea CLI-ului adaptorului:
 
 <details>
-<summary>Pregătește mediul de browser Playwright fixat</summary>
+<summary><strong>Pregătește mediul de browser Playwright fixat</strong></summary>
 
 ```powershell
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $workRoot 'cache/playwright'
@@ -240,7 +240,7 @@ Configurația lui trebuie să respecte versiunile fixate; un se-config.toml conf
 poate suprascrie setările de mediu, conform [configurației Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/#configuration).
 
 <details>
-<summary>Pregătește Selenium Manager și rulează clasa existentă de paritate locatori/rețea</summary>
+<summary><strong>Pregătește Selenium Manager și rulează clasa existentă de paritate locatori/rețea</strong></summary>
 
 ```powershell
 $seleniumCache = Join-Path $workRoot 'cache/selenium'
@@ -274,7 +274,7 @@ După pregătirea dependențelor Maven și a ambelor medii de browser, păstreaz
 mediu și argumentul cache-ului alternativ pentru acceptanța offline:
 
 <details>
-<summary>Rulează selecția completă de browser cu cache-uri offline pregătite</summary>
+<summary><strong>Rulează selecția completă de browser cu cache-uri offline pregătite</strong></summary>
 
 ```powershell
 $env:SE_OFFLINE = 'true'
@@ -302,7 +302,7 @@ consemnate în feedback.
 Contractele Extent menținute și publicarea agregată sunt explicite:
 
 <details>
-<summary>Rulează verificările Extent și acceptanța raportării agregate</summary>
+<summary><strong>Rulează verificările Extent și acceptanța raportării agregate</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
@@ -327,7 +327,7 @@ curentă. Comanda verifică dovezile Extent înregistrate și scrie sub
 păstrate în `artifacts/reports/current/` au propriul flux de publicare.
 
 <details>
-<summary>Publică raportul validat dintr-o singură rulare locală completă</summary>
+<summary><strong>Publică raportul validat dintr-o singură rulare locală completă</strong></summary>
 
 ```powershell
 $runId = 'replace-with-complete-all-run-id'
@@ -372,7 +372,7 @@ nu schimbă comenzile admin și nu șterg acești clienți. Închiderea browseru
 închide sesiunile; nu curăță datele aplicației.
 
 <details>
-<summary>Rulează aceleași metode UI de produs păstrate prin fiecare furnizor de browser</summary>
+<summary><strong>Rulează aceleași metode UI de produs păstrate prin fiecare furnizor de browser</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-tests -am "-Dtest=RegistrationTests,AccountAuthenticatedAreaTests,ProfileContactAddressMemoryTests" "-Dsurefire.failIfNoSpecifiedTests=false" "-Dui.engine=playwright" "-Dbase.url=https://practicesoftwaretesting.com" "-Dreporting.engine=extent" "-Dreports.timestamp.enabled=false" "-Dui.screenshots.enabled=true" "-Dui.screenshots.on.failure.only=false" "-Dui.screenshots.capture.final.state=true" test
@@ -395,7 +395,7 @@ definește cititorul fiecărui motor și limitele dovezii. Consistența auditulu
 stabilește execuția unui test, curățarea datelor aplicației sau acoperire exhaustivă.
 
 <details>
-<summary>Rulează controalele de mentenanță ale auditului UI păstrat</summary>
+<summary><strong>Rulează controalele de mentenanță ale auditului UI păstrat</strong></summary>
 
 ```powershell
 node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
@@ -408,7 +408,7 @@ cititor nativ deja publicat fără lansarea browserelor sau schimbarea dovezilor
 setează ATF_UI_AUDIT_ROOT la directorul extern păstrat cu cele patru fișiere ale motorului:
 
 <details>
-<summary>Reverifică un cititor UI nativ deja publicat fără lansarea browserului</summary>
+<summary><strong>Reverifică un cititor UI nativ deja publicat fără lansarea browserului</strong></summary>
 
 ```powershell
 $auditRoot = $env:ATF_UI_AUDIT_ROOT
@@ -434,7 +434,7 @@ verdictul testelor. [Ghidul de acoperire](../quality/Test_Coverage.md) explică
 numitorii, cohortele și limitele interpretării.
 
 <details>
-<summary>Măsoară testele locale existente într-o copie de validare</summary>
+<summary><strong>Măsoară testele locale existente într-o copie de validare</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pcoverage-audit -pl atf-api -am clean verify
@@ -463,7 +463,7 @@ sau un fișier existent selectat prin ATF_CONFIG_FILE, rezolvă calea o singură
 la rădăcina reactorului înainte ca Maven să intre în module:
 
 <details>
-<summary>Rezolvă configurația explicită a consumatorului înainte ca Maven să intre în module</summary>
+<summary><strong>Rezolvă configurația explicită a consumatorului înainte ca Maven să intre în module</strong></summary>
 
 ```powershell
 $projectRoot = (Get-Location).Path
@@ -515,4 +515,4 @@ Consemnează în feedback punctul sursei, comanda exactă, suita selectată, num
 nou executate, cazurile omise și verificările neexecutate. Un raport copiat sau un
 director redenumit nu reprezintă o rulare nouă.
 
-Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](../Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.
+Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.

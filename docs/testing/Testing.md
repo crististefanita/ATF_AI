@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: de la schimbare la o afirmație observabilă</summary>
+<summary><strong>Legendă: de la schimbare la o afirmație observabilă</strong></summary>
 
 - Săgețile arată ordinea reviziei, nu dependențe de execuție.
 - Rezultatul așteptat provine din contract; observația provine din execuție.
@@ -42,7 +42,7 @@ flowchart LR
 | Scenariu de aplicație | Un flux existent al aplicației vizate | Oracol business independent în mediul configurat | Se aplică doar scenariului și contextului executate |
 
 Suitele XML TestNG existente selectează execuția. Aceste limite descriu ce pot
-dovedi rezultatele lor; [responsabilitatea modulelor](../Module_Test_Ownership.md) identifică responsabilul testului.
+dovedi rezultatele lor; [responsabilitatea modulelor](Module_Test_Ownership.md) identifică responsabilul testului.
 
 <a id="test-design-contracts"></a>
 <a id="three-lanes-explicit-proof"></a>
@@ -61,7 +61,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: căi de execuție și furnizori alternativi</summary>
+<summary><strong>Legendă: căi de execuție și furnizori alternativi</strong></summary>
 
 - Săgețile continue arată execuția sau delegarea; ramurile furnizorilor sunt alternative.
 - API deține bugetele cererilor, reîncercările și aserțiunile asupra răspunsurilor.
@@ -195,8 +195,8 @@ pentru verificările selectate ale integrării și raportului.
 |---|---|
 | Pregătiți browsere, configurați o rulare sau selectați comenzi | [Ghidul comenzilor](Testing_Commands.md) |
 | Structurați fixture-uri, servicii, fluxuri și validări | [Proiectarea lizibilă a testelor](Test_Design_Best_Practices.md) |
-| Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](../Module_Test_Ownership.md) |
-| Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](../Development.md) |
+| Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](Module_Test_Ownership.md) |
+| Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](Development.md) |
 
 Invocă punctul de intrare independent din checkout-ul cu sursa comisă și rulează
 rețetele native manuale din rădăcina reactorului unei copii de validare. Păstrează

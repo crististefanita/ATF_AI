@@ -9,7 +9,7 @@ helperele produsului, componentele și scenariile existente. Guvernanța deține
 inspecția reactorului și comparațiile dintre adaptoarele instalate.
 
 Modulul aplicației folosește numai familiile com.api și com.ui în main și test.
-[Harta pachetelor](../atf-tests/README.md#package-map) separă suportul produsului
+[Harta pachetelor](../../atf-tests/README.md#package-map) separă suportul produsului
 de verificările lui. Suitele native încarcă numai adaptorul propriu; registrul
 complet și comparațiile dintre furnizori sunt verificate în guvernanță.
 
@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: responsabilitatea verificării și dovada</summary>
+<summary><strong>Legendă: responsabilitatea verificării și dovada</strong></summary>
 
 - Săgețile arată responsabilitatea verificării.
 - Rezultatele locale unei biblioteci protejează contractele declarate; componentele produsului și verificările dintre furnizori au subiecte distincte.
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: classpath pentru execuție și verificare</summary>
+<summary><strong>Legendă: classpath pentru execuție și verificare</strong></summary>
 
 - Săgeata continuă de execuție reprezintă o dependență normală de bibliotecă.
 - Săgeata punctată există numai la verificare.
@@ -89,7 +89,7 @@ din rădăcină rulează o singură dată selecțiile locale și păstrează rez
 Profilul aggregate aparține acum modulului reporting. Raportul său Extent acoperă
 selecția locală a modulului reporting. Nu reprezintă întregul reactor; rapoartele
 Surefire originale rămân dovada celorlalți proprietari. Vezi
-[rețetele de execuție](testing/Testing_Commands.md) pentru selecțiile exacte.
+[rețetele de execuție](Testing_Commands.md) pentru selecțiile exacte.
 
 <a id="verification-package-map"></a>
 ## Harta pachetelor de verificare
@@ -100,16 +100,16 @@ Verificările private urmează familia bibliotecii. Testele furnizorilor pot ră
 
 | Proprietar | Pachete de verificare privată | Sursă reprezentativă |
 |---|---|---|
-| atf-core | com.support, com.ui neutru, com.reporting | [Contractul configurării](../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
-| atf-api | com.api.contract | [Contractul execuției API](../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
-| atf-playwright | com.ui.engine.playwright | [Contractul furnizorului](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
-| atf-selenium | com.ui.engine.selenium | [Contractul motorului intern](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
-| atf-reporting | com.reporting.contract; com.reporting nativ | [Contractul publicării](../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
-| atf-governance | com.atf.governance și subgrupul ui | [Regula limitei UI](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
-| atf-tests | com.api.tests și com.ui.tests | [Harta pachetelor aplicației](../atf-tests/README.md#package-map) |
+| atf-core | com.support, com.ui neutru, com.reporting | [Contractul configurării](../../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
+| atf-api | com.api.contract | [Contractul execuției API](../../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
+| atf-playwright | com.ui.engine.playwright | [Contractul furnizorului](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
+| atf-selenium | com.ui.engine.selenium | [Contractul motorului intern](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
+| atf-reporting | com.reporting.contract; com.reporting nativ | [Contractul publicării](../../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
+| atf-governance | com.atf.governance și subgrupul ui | [Regula limitei UI](../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
+| atf-tests | com.api.tests și com.ui.tests | [Harta pachetelor aplicației](../../atf-tests/README.md#package-map) |
 
 Raportarea are o singură excepție precisă:
-[UiReportSubject](../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java),
+[UiReportSubject](../../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java),
 exclusiv metadate, reprezintă ciclul UI pentru componentele raportării. Nu conține
 teste executabile. Excepția nu permite alte clase UI sau metode adnotate în raportare.
 Fixture-urile private Core rămân în clasificatorul său de test; consumatorii runtime
@@ -136,11 +136,11 @@ Referința este un criteriu structural necesar; revizuiește și sensul aserțiu
 
 | Subiect | Proprietar | Verificare existentă |
 |---|---|---|
-| Acțiuni și audit neutru | Core | [Acțiuni](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
-| Locatori și răspunsuri Selenium | Selenium | [Browser](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
-| Locatori și răspunsuri Playwright | Playwright | [Browser](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
-| Compatibilitate și descoperire | Guvernanță | [Registru](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
-| Selectori ai paginilor produsului | atf-tests | [Facturi](../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
+| Acțiuni și audit neutru | Core | [Acțiuni](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Locatori și răspunsuri Selenium | Selenium | [Browser](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
+| Locatori și răspunsuri Playwright | Playwright | [Browser](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
+| Compatibilitate și descoperire | Guvernanță | [Registru](../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
+| Selectori ai paginilor produsului | atf-tests | [Facturi](../../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
 
 Metodele API lifecycle folosesc GoRest și tipurile produsului; rămân în atf-tests.
 Cele 11 invocări browser existente sunt repartizate 5 Selenium, 4 Playwright și
@@ -200,4 +200,4 @@ Reconstruiește părintele, Core și API dintr-un singur checkpoint validat;
 compară conținutul rezolvat de consumator cu pachetele acceptate. Împachetarea
 cu skipTests pregătește producătorul, fără să reprezinte altă execuție de teste.
 
-Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](testing/Test_Design_Best_Practices.md#application-validation-layer).
+Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](Test_Design_Best_Practices.md#application-validation-layer).

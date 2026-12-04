@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — implementare, politică și limite</summary>
+<summary><strong>Legendă — implementare, politică și limite</strong></summary>
 
 - Loader-ul validează fiecare fișier arhivat și extras înaintea importării unui punct de intrare aprobat.
 - Proiectul păstrează subiecții sursei și autoritatea dovezilor; mecanismele comune nu pot inventa acceptanța.
@@ -37,7 +37,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — responsabili întreținuți</summary>
+<summary><strong>Referințe — responsabili întreținuți</strong></summary>
 
 [Guvernanță](../atf-governance/README.md), [strategia de testare](../docs/testing/Testing.md), [profil](governance/governance-profile.mjs) și [puntea loader-ului](governance/common-tools.mjs).
 
@@ -55,7 +55,7 @@ Un loader schimbat, o arhivă lipsă, un membru extern, un fișier cache suplime
 Revizia opțională tools este fixată separat de biblioteca Java neschimbată. Verificările native de adoptare compară legăturile exportate efectiv de fiecare fațadă întreținută cu modulul comun încărcat, inclusiv refuzul unei funcții copiate și controlul reparat. Acoperă exporturile declarate; echivalența JavaScript arbitrară și efectele CLI fără legătură rămân în afara verificării.
 
 <details>
-<summary>Comenzi — verificări existente de componentă</summary>
+<summary><strong>Comenzi — verificări existente de componentă</strong></summary>
 
 ```powershell
 node --test tools/governance/common-tools.test.mjs tools/testing/catalog.test.mjs tools/testing/run.test.mjs

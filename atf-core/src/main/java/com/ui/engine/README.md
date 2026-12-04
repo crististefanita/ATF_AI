@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată apelurile Core.
 - Cele punctate identifică implementările furnizorilor descoperite prin ServiceLoader; nu sunt dependențe ale modulului Core.

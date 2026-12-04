@@ -3,7 +3,7 @@
 
 Revizia portabilă ajută responsabilul să decidă ce reguli de sursă se potrivesc
 proiectului. Păstrează candidați și indicii de reparare; testele menținute ale
-țintei dețin în continuare acceptanța. [Invocarea și codurile de ieșire](Code_And_Documentation_Policy.md#portable-project-review)
+țintei dețin în continuare acceptanța. [Invocarea și codurile de ieșire](../Code_And_Documentation_Policy.md#portable-project-review)
 definesc limita executabilă.
 
 <a id="from-observation-to-an-owned-rule"></a>
@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: deciziile de adoptare</summary>
+<summary><strong>Legendă: deciziile de adoptare</strong></summary>
 
 - Săgețile descriu procesul de revizie.
 - Responsabilul clasifică observațiile și dovedește regula locală propusă prin cazuri pozitive, negative și reparate.
@@ -63,7 +63,7 @@ Opt fișiere pot conține zece declarații. O excepție revizuită exact poate p
 Niciuna dintre situații nu autorizează mărirea limitelor acestui framework.
 
 <details>
-<summary>Înregistrează o decizie auditabilă</summary>
+<summary><strong>Înregistrează o decizie auditabilă</strong></summary>
 
 | Dovadă | Ce se înregistrează |
 |---|---|
@@ -100,10 +100,10 @@ adăugate de pluginuri și setările Maven efective cer dovezi din buildul nativ
 Parsarea sintactică permite dependențe nerezolvate.
 
 <details>
-<summary>Izolarea parserului de sintaxă</summary>
+<summary><strong>Izolarea parserului de sintaxă</strong></summary>
 
-Atât [inspecția tipurilor](../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java),
-cât și [revizia portabilă Java](../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
+Atât [inspecția tipurilor](../../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java),
+cât și [revizia portabilă Java](../../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
 golesc căile de căutare a claselor, surselor și procesoarelor de adnotări ale
 apelantului. Parsează intrările explicite fără a moșteni căutarea dependențelor apelantului.
 
@@ -115,7 +115,7 @@ un prag instabil de test.
 </details>
 
 <details>
-<summary>Fapte de compilare declarate și calificare nativă</summary>
+<summary><strong>Fapte de compilare declarate și calificare nativă</strong></summary>
 
 | Cititor | Folosește | Limita dovezii |
 |---|---|---|
@@ -160,5 +160,5 @@ candidați nu este număr de defecte sau clasament al proiectelor. Altă distrib
 JDK pe același OS reduce un risc; alt OS și alt nivel al limbajului Java cer
 calificări independente.
 
-Folosiți [responsabilul feedback-ului](../feedback/Module_Architecture.md#m-014)
-pentru adoptarea rămasă și [ghidul modulului](../../atf-governance/README.md) pentru responsabilitățile regulilor.
+Folosiți [responsabilul feedback-ului](../../feedback/Module_Architecture.md#m-014)
+pentru adoptarea rămasă și [ghidul modulului](../../../atf-governance/README.md) pentru responsabilitățile regulilor.

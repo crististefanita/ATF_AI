@@ -33,7 +33,7 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | Playwright | Automatizare în browser prin contractul UI comun | [atf-playwright](atf-playwright/README.md) |
 | Selenium WebDriver | Implementare alternativă a contractului UI în browser | [atf-selenium](atf-selenium/README.md) |
 | ExtentReports | Rapoarte HTML și dovezi ale execuției | [atf-reporting](atf-reporting/README.md) · opțional |
-| Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/Module_Test_Ownership.md) · `test` |
+| Mockito | Mock-uri pentru verificări izolate de componente | [Verificări pe module](docs/testing/Module_Test_Ownership.md) · `test` |
 | ArchUnit | Limitele dependențelor compilate | [Guvernanță](atf-governance/README.md) · `test` |
 | SpotBugs + PMD/CPD + Checkstyle | Descoperire locală opțională și auditabilă a calității codului | [Analiză statică](docs/quality/Static_Analysis.md) · compilare |
 | JaCoCo | Acoperire opțională a liniilor și ramurilor pentru testele selectate | [Acoperire](docs/quality/Test_Coverage.md) · [Profil](pom.xml) · compilare |
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată dependențe de compilare selectate.
 - Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
@@ -95,7 +95,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată calea contractului ales.
 - Cele punctate arată raportarea opțională a ciclului de viață TestNG.
@@ -116,10 +116,10 @@ flowchart LR
 <a id="build-and-verify"></a>
 ## Construiește și verifică
 
-Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/Development.md), apoi rulează din rădăcina reactorului.
+Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/testing/Development.md), apoi rulează din rădăcina reactorului.
 
 <details>
-<summary>Rulează selecțiile implicite, browser și agregare</summary>
+<summary><strong>Rulează selecțiile implicite, browser și agregare</strong></summary>
 
 ```powershell
 mvn -B -ntp test
@@ -145,7 +145,7 @@ Selecția implicită rulează verificări native ale modulelor și regresiile ex
 Înlocuiește vechiul `com.ai:test-framework` cu `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` pentru REST, adaptorul de browser necesar și opțional `com.ai:atf-reporting:1.0.0`. Fluxurile API nu au nevoie de browser sau modul de raportare. `atf-tests` conține verificările depozitului și fixture-urile produsului; nu este un API runtime pentru consumatori.
 
 
-Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com.atf. Vezi [migrarea și responsabilitatea testelor](docs/Module_Test_Ownership.md) pentru importuri, proprietari și limitele JAR-urilor.
+Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com.atf. Vezi [migrarea și responsabilitatea testelor](docs/testing/Module_Test_Ownership.md) pentru importuri, proprietari și limitele JAR-urilor.
 
 <a id="maintenance-and-feedback"></a>
 ## Mentenanță și feedback
@@ -165,7 +165,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: ciclul de mentenanță</summary>
+<summary><strong>Legendă: ciclul de mentenanță</strong></summary>
 
 - Elementul de feedback descrie o lipsă concretă; implementarea și POM-urile stabilesc responsabilitatea.
 - Cea mai mică verificare relevantă de componentă sau guvernanță validează corecția.
@@ -177,8 +177,8 @@ flowchart LR
 | Întrebare de revizie | Ghid responsabil |
 |---|---|
 | Ce este în așteptare și cum se închide? | [Feedback și criterii observabile](docs/feedback/README.md) |
-| Cărui modul îi aparține un test? | [Responsabilitatea testelor](docs/Module_Test_Ownership.md) · [Proiectarea testelor](docs/testing/Test_Design_Best_Practices.md) |
-| Ce protejează codul și documentația? | [Politica de guvernanță](docs/governance/Code_And_Documentation_Policy.md) · [Indicații pentru eșecuri](docs/governance/Failure_Diagnostics.md) |
+| Cărui modul îi aparține un test? | [Responsabilitatea testelor](docs/testing/Module_Test_Ownership.md) · [Proiectarea testelor](docs/testing/Test_Design_Best_Practices.md) |
+| Ce protejează codul și documentația? | [Politica de guvernanță](docs/governance/Code_And_Documentation_Policy.md) · [Indicații pentru eșecuri](docs/governance/guides/Failure_Diagnostics.md) |
 | Cum se revizuiesc observațiile analizoarelor? | [Analiză statică auditabilă](docs/quality/Static_Analysis.md) |
 
 
@@ -191,8 +191,8 @@ flowchart LR
 | Înțelegerea limitelor modulelor și furnizorilor | [Arhitectură](docs/Architecture.md) |
 | Selectarea verificărilor și interpretarea dovezilor | [Testare](docs/testing/Testing.md) |
 | Configurarea unui browser pentru consumator | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
-| Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/Failure_Diagnostics.md) |
+| Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/guides/Failure_Diagnostics.md) |
 | Înțelegerea contractelor detaliate de ciclu de viață UI/API | Arhitectura vie în [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |
 | Trasarea capabilităților sau păstrarea rapoartelor | [Harta de acoperire Atlas](atf-atlas/Coverage_Map.md) · [Artefacte](artifacts/README.md) |
-| Scrie un README sau o diagramă | [Bune practici pentru documentație](docs/governance/Documentation_Best_Practices.md) |
+| Scrie un README sau o diagramă | [Bune practici pentru documentație](docs/governance/guides/Documentation_Best_Practices.md) |
 | Consultarea hărții complete a documentației | [Indexul documentației](docs/README.md) |

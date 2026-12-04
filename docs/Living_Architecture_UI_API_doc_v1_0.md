@@ -49,7 +49,7 @@ Nu duplicăm aceste cataloage aici. `BaseTestAPI` sare pregătirea pentru scrier
 când tokenul lipsește; un SKIP nu dovedește acceptanța aplicației.
 
 <details>
-<summary>Valori implicite selectate, verificate față de configurația împachetată</summary>
+<summary><strong>Valori implicite selectate, verificate față de configurația împachetată</strong></summary>
 
 Fișierul complet și responsabilii opțiunilor tipizate definesc contractul.
 Aceste valori literale sunt un eșantion verificat în sursă, nu dovezi de execuție.
@@ -84,7 +84,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: apeluri UI și responsabilitatea verdictului</summary>
+<summary><strong>Legendă: apeluri UI și responsabilitatea verdictului</strong></summary>
 
 - Săgețile arată delegarea și trecerea observației către validare, nu dependențele Maven.
 - UIEngine reprezintă furnizorul Playwright sau Selenium; paginile și regulile aplicației rămân la consumator.
@@ -124,7 +124,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: răspuns HTTP și acceptanța aplicației</summary>
+<summary><strong>Legendă: răspuns HTTP și acceptanța aplicației</strong></summary>
 
 - Săgețile urmăresc coordonarea și răspunsul observat; execuția HTTP grupează ApiActions și ApiClient.
 - Serviciile și modelele aplicației aparțin consumatorului; atf-api rămâne reutilizabil fără un browser.
@@ -175,7 +175,7 @@ creează conturi fără ștergere. Reorganizarea documentației nu închide acea
 ### Cele douăsprezece principii și verificările lor
 
 <details>
-<summary>Matricea principiilor: implementare, verificare și limita dovezii</summary>
+<summary><strong>Matricea principiilor: implementare, verificare și limita dovezii</strong></summary>
 
 | ID | Intenție păstrată | Implementare | Verificări existente | Stare | Limitele dovezii |
 |---|---|---|---|---|---|
@@ -213,7 +213,7 @@ interzicerea tuturor așteptărilor native sunt înlocuite de contractele actual
 de mai sus. Istoricul original rămâne în Git.
 
 <details>
-<summary>Compatibilitate cu țintele istorice ale documentului</summary>
+<summary><strong>Compatibilitate cu țintele istorice ale documentului</strong></summary>
 
 <a id="approach"></a>
 <a id="ownership-map"></a>

@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue sunt dependențe între biblioteci.
 - Cele punctate reprezintă trasabilitatea documentației sau utilizarea în teste;
@@ -106,7 +106,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile descriu revizuirea și asamblarea dovezilor.
 - Sunt separate de diagrama dependențelor de execuție de mai sus.
@@ -142,7 +142,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată întrebările despre dovezi la redactare, nu ramuri de execuție inventate.
 - [Contractul cazurilor](Report_Contract.md#behavior-cases-and-negative-observations) deține câmpurile.
@@ -155,10 +155,10 @@ flowchart LR
 <a id="verification"></a>
 ## Verificare
 
-Rulează dintr-o copie izolată a reactorului, conform ghidului [Dezvoltare](../docs/Development.md):
+Rulează dintr-o copie izolată a reactorului, conform ghidului [Dezvoltare](../docs/testing/Development.md):
 
 <details>
-<summary>Rulează comenzile: Verificare</summary>
+<summary><strong>Rulează comenzile: Verificare</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

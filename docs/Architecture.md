@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată dependențe de compilare selectate.
 - Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
@@ -88,7 +88,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată apeluri sau publicări direcționate; cea punctată întoarce o stare observată.
 - Secvența arată limitele responsabilităților, fără să enumere fiecare apel TestNG.
@@ -147,4 +147,4 @@ Execuția obișnuită nu necesită rapoarte istorice sau fișiere de calibrare.
 artefactelor. [Feedback-ul](feedback/README.md) consemnează verificările incomplete
 și corecțiile susținute de dovezi.
 
-Vezi [responsabilitatea testelor și migrarea pachetelor](Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
+Vezi [responsabilitatea testelor și migrarea pachetelor](testing/Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.

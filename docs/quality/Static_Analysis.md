@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: execuție, dovezi și revizuire</summary>
+<summary><strong>Legendă: execuție, dovezi și revizuire</strong></summary>
 
 - Săgețile descriu un singur reper de sursă.
 - Procesul reușit al analizorului confirmă execuția; constatările cer revizuire.
@@ -102,7 +102,7 @@ Profilul independent quality compilează inițial și invocă auditul existent
 mediul menținut cu Node.js `>=24.22.3 <25`, JDK 21 complet, Maven și Git.
 
 <details>
-<summary>Inspectează planul de încredere și rulează auditul de calitate menținut</summary>
+<summary><strong>Inspectează planul de încredere și rulează auditul de calitate menținut</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs quality --plan
@@ -152,7 +152,7 @@ SpotBugs trebuie să includă ambele ieșiri compilate. PMD nu enumeră fișiere
 constatări; scopul său se bazează pe configurația validată și producătorul încheiat.
 
 <details>
-<summary>Compilează și rulează auditul menținut</summary>
+<summary><strong>Compilează și rulează auditul menținut</strong></summary>
 
 Cerințe: mediul JDK/Maven menținut, Git și MAVEN_HOME sau opțiunea explicită
 --maven-home. Alege un director nou de dovezi în afara copiei surselor.
@@ -195,7 +195,7 @@ Comanda nu creează automat o copie ASCII după eșecul unei lansări Unicode.
 </details>
 
 <details>
-<summary>Structura și interpretarea dovezilor</summary>
+<summary><strong>Structura și interpretarea dovezilor</strong></summary>
 
 ```text
 quality-audit-001/
@@ -222,7 +222,7 @@ nativ păstrează stilul propriu, separat de rapoartele Extent ale testelor.
 
 <a id="run-analysis"></a>
 <details>
-<summary>Rulează separat instrumentele din rădăcina reactorului izolat</summary>
+<summary><strong>Rulează separat instrumentele din rădăcina reactorului izolat</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pquality-audit "-DskipTests" package spotbugs:spotbugs
@@ -307,7 +307,7 @@ leagă această cunoaștere de codul și testele menținute.
 <a id="distributed-rule-profile"></a>
 ## Profilul de reguli distribuit
 
-[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul PMD și Checkstyle din arhiva J0. ATF_AI selectează pachetul `com.atf.governance`.
+[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul comun PMD și Checkstyle. [Responsabilul arhivei](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md) întreține regulile comune. ATF_AI selectează pachetul `com.atf.governance`.
 
 - **Configurație.** Testul de componentă compară ambele fișiere folosite de Maven cu profilul publicat și indică fișierul și primul rând care diferă.
 - **Execuție.** Rapoartele native păstrează rezultatele reale ale analizoarelor pentru sursele verificate.

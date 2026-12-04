@@ -7,7 +7,7 @@ pot începe cu [prezentarea ATF_AI](../../README.md); reviziile și dovezile
 aparțin [artefactelor](../quality/Review_Evidence.md).
 
 <details>
-<summary>Contract tehnic pentru întreținerea edițiilor</summary>
+<summary><strong>Contract tehnic pentru întreținerea edițiilor</strong></summary>
 
 ## Responsabilitate și domeniu
 
@@ -51,7 +51,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva observată la responsabil.
 - Verificările urmează revizuirii textelor complete.
@@ -85,7 +85,7 @@ secțiunilor, digestul sursei și rândurile principiilor. Sursa din afara docum
 Din rădăcina unui reactor temporar, selectează un instantaneu pereche existent:
 
 <details>
-<summary>Verifică edițiile complete pereche ale documentației</summary>
+<summary><strong>Verifică edițiile complete pereche ale documentației</strong></summary>
 
 ```powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
@@ -153,7 +153,7 @@ niciodată perechea completă. Recuperarea Atlas întreținută este lexicală
 deterministă; nu oferă un serviciu de traducere sau garanție lingvistică semantică.
 
 <details>
-<summary>Recuperează contextul politicii pentru revizuirea bilingvă a documentației</summary>
+<summary><strong>Recuperează contextul politicii pentru revizuirea bilingvă a documentației</strong></summary>
 
 ```powershell
 node tools/atlas/publication/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"

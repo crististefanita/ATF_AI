@@ -16,12 +16,12 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Întrebare | Responsabil canonic |
 |---|---|
 | Cum se revizuiesc codul, testele existente și documentația? | [Politica pentru cod și documentație](Code_And_Documentation_Policy.md) |
-| Cum înțeleg un eșec și verific remedierea lui? | [Diagnosticarea eșecurilor și controale negative exacte](Failure_Diagnostics.md) |
+| Cum înțeleg un eșec și verific remedierea lui? | [Diagnosticarea eșecurilor și controale negative exacte](guides/Failure_Diagnostics.md) |
 | Cum se păstrează echivalența documentelor în engleză și română? | [Edițiile documentației](Readme_Editions.md) |
 | Ce modul gestionează contractul modificat? | [Arhitectură](../Architecture.md) și ghidul de modul indicat |
 | Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../testing/Testing.md) |
 | Ce rămâne nerezolvat și ce ar închide constatarea? | [Feedback](../feedback/README.md) |
-| Unde se fac validarea și sincronizarea? | [Dezvoltare](../Development.md) |
+| Unde se fac validarea și sincronizarea? | [Dezvoltare](../testing/Development.md) |
 | Ce practici pentru cod și teste au verificări executabile? | [Politica importurilor, responsabilităților și regresiilor stabile](Code_And_Documentation_Policy.md) |
 | Cum sunt separate rapoartele generate de sursele menținute? | [Artefacte](../../artifacts/README.md) și [arhiva rapoartelor](../../artifacts/reports/README.md) |
 
@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Fluxul leagă o afirmație factuală de responsabilul și dovada sa.
 - O verificare eșuată revine la sursa sau documentul responsabil; nu autorizează slăbirea verificării.
@@ -81,7 +81,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile disting verificările automate de revizuirea semantică și vizuală.
 - Ambele trasee contribuie cu dovezi; niciunul nu certifică singur o traducere sau întregul comportament de execuție.
@@ -95,13 +95,15 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 - README-urile modulelor/pachetelor dețin contractele și verificările locale.
 - Limita pentru celulele de tabel semnalează proza densă; nu înlocuiește revizuirea la lățimea randată.
 - Codul literal rămâne în engleză în ambele ediții, iar observațiile istorice își păstrează sursa și selecția capturate.
-- [Ghidul eșecurilor](Failure_Diagnostics.md) explică locația emisă, regula, indicația de remediere, responsabilul și comanda de reverificare.
+- [Ghidul eșecurilor](guides/Failure_Diagnostics.md) explică locația emisă, regula, indicația de remediere, responsabilul și comanda de reverificare.
 
-Vezi [responsabilitatea testelor și migrarea pachetelor](../Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
+Vezi [responsabilitatea testelor și migrarea pachetelor](../testing/Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
 
-[Standardul documentației](Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
+[Standardul documentației](guides/Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
 
-[Adoptarea reviziei portabile](Portable_Review_Adoption.md) deține trierea
+[Adoptarea reviziei portabile](guides/Portable_Review_Adoption.md) deține trierea
 candidaților și dovezile necesare unei reguli reutilizate în alt proiect.
 
 [Guvernanța comună](shared/README.md) separă mecanismele reutilizabile, acceptanța locală și autoritatea dovezilor.
+
+[Registrul modificărilor testelor](ATF_Test_Changes_Baseline.md) · [Ghidurile de guvernanță](guides/README.md).

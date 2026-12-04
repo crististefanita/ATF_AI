@@ -187,7 +187,7 @@ public final class GovernanceFiles {
             if (help == null) {
                 message.append("   Failure meaning: Unclassified finding; no rule-specific cause is inferred.\n")
                         .append("   Repair hint: Inspect the emitting validator and preserve its evidence before choosing a correction.\n")
-                        .append("   Owner: docs/governance/Failure_Diagnostics.md#unknown-findings\n");
+                        .append("   Owner: docs/governance/guides/Failure_Diagnostics.md#unknown-findings\n");
             } else {
                 message.append("   Failure meaning: ").append(help.meaning).append('\n')
                         .append("   Repair hint: ").append(help.repair).append('\n')
@@ -359,11 +359,11 @@ public final class GovernanceFiles {
         help(result, "PACKAGE-NAMING",
                 "An owned Java package still contains an ai or core segment.",
                 "Rename the exact segment and move its source path together; update imports, reflective names, service descriptors and the owned suite. Preserve historical captured subjects and recompile consumers.",
-                "docs/Module_Test_Ownership.md#java-package-migration", architecture);
+                "docs/testing/Module_Test_Ownership.md#java-package-migration", architecture);
         help(result, "TEST-CLASS-OWNER",
                 "An existing executable test moved away from its reviewed module or its owner declaration is missing or changed.",
                 "Inspect the exact class and intended library/application boundary. Restore its reviewed owner and suite, or review the deliberate move and owner inventory/digest together; never repin to hide a missing test.",
-                "docs/Module_Test_Ownership.md#responsibilities", architecture);
+                "docs/testing/Module_Test_Ownership.md#responsibilities", architecture);
         help(result, "TEST-INVOCATION-CLEANUP TEST-LIFECYCLE-READABILITY",
                 "The scoped action contract loses per-invocation fixture release or repeats cleanup inside its test bodies.",
                 "Own the audit fixture with BeforeMethod and AfterMethod(alwaysRun=true), and keep a real close call in teardown. AfterTest runs at the XML test scope and does not replace invocation cleanup. Keep test bodies focused on input, action and validation; resource mechanics and necessary try/finally remain in owned fixture helpers. Recheck the negative and repaired source plus actual fixture failure/idempotence cases.",
@@ -371,7 +371,7 @@ public final class GovernanceFiles {
         help(result, "APPLICATION-TEST-SUBJECT",
                 "An annotated application test uses only framework types and has no resolved application-owned subject.",
                 "Move neutral behavior to Core, one-provider browser contracts to that adapter and installed-provider/source comparisons to governance. Keep real product models, pages, services and their tests in atf-tests. Unused imports, examples or a renamed package do not establish ownership; do not add a dummy product reference to silence the guard. Review the actual assertions, update owned suites and preserve the invocation mapping before rechecking the repaired case.",
-                "docs/Module_Test_Ownership.md#application-test-subjects", architecture);
+                "docs/testing/Module_Test_Ownership.md#application-test-subjects", architecture);
         help(result, "APPLICATION-VALIDATION-LAYER",
                 "An application test mixes scenario orchestration with low-level acceptance assertions.",
                 "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.user.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
@@ -383,7 +383,7 @@ public final class GovernanceFiles {
         help(result, "VERIFICATION-NAMESPACE",
                 "A private check or fixture is grouped outside its owning library's package family.",
                 "Use com.api for API; com.support, neutral com.ui and com.reporting for Core; the exact engine provider namespace for browser adapters; com.reporting for reporting; and com.atf.governance for governance. Keep package-private provider checks collocated. Only the exact metadata-only UiReportSubject may represent UI from reporting. Update imports, suite/reflection identities, reviewed inventories and current source links together; preserve captured history.",
-                "docs/Module_Test_Ownership.md#verification-package-map", architecture);
+                "docs/testing/Module_Test_Ownership.md#verification-package-map", architecture);
         help(result, "DOC-API-CONFIG",
                 "The API settings guide disagrees with declared keys, classpath defaults, admitted values or source ownership.",
                 "Inspect ApiConfigKeys, API WaitUtils and Core framework.properties together. Restore exactly one four-column row per supported key, with its live default, admission relation and linked source owner. Recheck invalid/repair component cases and both document editions.",
@@ -391,11 +391,11 @@ public final class GovernanceFiles {
         help(result, "TEST-DEPENDENCY-SCOPE",
                 "Mockito would enter a production compilation or consumer classpath.",
                 "Keep mocks and private fixtures in the owning module's test tree and declare Mockito with test scope. Recompile the module and inspect the actual consumer dependencies and production JAR.",
-                "docs/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
+                "docs/testing/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
         help(result, "MODULE-PARENT MODULE-VERSION DEPENDENCY-VERSION",
                 "A module or internal artifact can resolve outside the coherent reactor checkpoint.",
                 "Use the reactor's com.ai:atf-parent and inherit its version. Align internal dependencies and dependencyManagement in every profile, including the Core tests classifier; rebuild Core/API together and recheck the actual consumer packages.",
-                "docs/Module_Test_Ownership.md#coherent-artifact-versions", architecture);
+                "docs/testing/Module_Test_Ownership.md#coherent-artifact-versions", architecture);
         help(result, "API-DEPENDENCY",
                 "A reusable API runtime dependency would pull browser, HTML backend or mock classes into a foreign consumer.",
                 "Inspect the owning POM and every profile. Keep browser/reporting integration in its test owner, use test scope for verification-only dependencies, and recheck the actual foreign consumer classpath.",
@@ -403,7 +403,7 @@ public final class GovernanceFiles {
         help(result, "TEST-SUPPORT-DEPENDENCY",
                 "Shared verification classes are duplicated or use an unsupported classifier, artifact type or runtime scope.",
                 "Declare the Core tests classifier once per dependency context, with type test-jar and test scope. Keep the standard Core artifact as the production dependency; inspect packaged JARs and rerun the owned suites.",
-                "docs/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
+                "docs/testing/Module_Test_Ownership.md#source-and-artifact-boundaries", architecture);
         help(result, "DOC-MISSING DOC-MODULE DOC-OWNER DOC-AGENT-CONTROL DOC-ATLAS-BOUNDARY",
                 "A maintained documentation owner is missing or contains material outside its declared purpose.",
                 "Restore the reported owner guide and required structure; keep Atlas documentation-only and project rules in the canonical owner documentation.",
@@ -415,7 +415,7 @@ public final class GovernanceFiles {
         help(result, "DOC-MERMAID DOC-DIAGRAM DOC-DIAGRAM-LEGEND DOC-README-ARCHITECTURE",
                 "Markdown structure or a diagram no longer explains the owned contract in its supported form.",
                 "Repair the reported fence/section/disclosure, diagram declaration or adjacent legend, then render the affected diagram and preserve its actual responsibilities.",
-                "docs/governance/Failure_Diagnostics.md#documentation-and-rendering", documentation);
+                "docs/governance/guides/Failure_Diagnostics.md#documentation-and-rendering", documentation);
         help(result, "DOC-TABLE-LONG-CELL DOC-TABLE-SHAPE",
                 "A normative Markdown table cell is too dense for scanning or a row no longer matches its declared columns.",
                 "Keep explanatory cells within 140 visible characters and 22 words, move detail into nearby prose or a linked owner, and recheck the rendered table; align every row with its header.",

@@ -28,7 +28,7 @@ Profilul aggregate selectează suita din [atf-reporting](../../../../../../pom.x
 atf-reporting/target/atf-core-aggregate-report.
 
 <details>
-<summary>Comanda de publicare agregată</summary>
+<summary><strong>Comanda de publicare agregată</strong></summary>
 
 ```powershell
 mvn -B -ntp -Paggregate test

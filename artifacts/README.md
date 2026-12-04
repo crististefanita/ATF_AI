@@ -19,7 +19,7 @@ Bundle -->|publică raportul Extent selectat| Reader["Indexul raportului local"]
 ```
 
 <details>
-<summary>Legendă: păstrare și selecție</summary>
+<summary><strong>Legendă: păstrare și selecție</strong></summary>
 
 - Pachetul rulării leagă selecția aprobată și rezultatele native de revizia sursei.
 - Indexul local trimite la raportul Extent selectat și la înregistrarea publicării.
@@ -106,7 +106,7 @@ terminală. Un raport absent, un test omis ori un producător eșuat nu oferă d
 ## Verificare
 
 <details>
-<summary>Verificați structura și controalele negative ale publicării</summary>
+<summary><strong>Verificați structura și controalele negative ale publicării</strong></summary>
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
@@ -119,7 +119,7 @@ Controlul structurii verifică înregistrarea publicării, HTML-ul Extent, legă
 din index și resursele locale necesare. Datele native rămân în pachetul rulării.
 
 <details>
-<summary>Verifică identificatorii de fișier și hash-urile înregistrate ale unei rulări</summary>
+<summary><strong>Verifică identificatorii de fișier și hash-urile înregistrate ale unei rulări</strong></summary>
 
 Înlocuiește recorded-run-id cu numele directorului rulării capturate.
 

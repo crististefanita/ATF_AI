@@ -5,7 +5,7 @@ Un test explică intrarea, acțiunea și criteriul de acceptare. Fixture-ul gest
 contextul; serviciile și fluxurile exprimă operațiile produsului; validările
 explică rezultatul observat. Folosește numai straturile necesare subiectului.
 [Strategia de testare](Testing.md) alege nivelul de dovadă, iar
-[responsabilitatea modulelor](../Module_Test_Ownership.md) alege proprietarul.
+[responsabilitatea modulelor](Module_Test_Ownership.md) alege proprietarul.
 
 <a id="purpose-before-mechanics"></a>
 ## Scopul înaintea mecanicii
@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: responsabilitate și dovadă</summary>
+<summary><strong>Legendă: responsabilitate și dovadă</strong></summary>
 
 - Săgețile arată ordinea verificării.
 - Acțiunea poate fi un apel direct, o operație de serviciu sau un flux; rezultatul observat rămâne separat de valoarea așteptată.
@@ -114,7 +114,7 @@ Respinge importuri de decor, lipsa cleanup-ului, AfterTest în rol per invocare
 și rezultatele native; nu certifică singure sensul unui test.
 
 <details>
-<summary>Rulează verificările existente relevante</summary>
+<summary><strong>Rulează verificările existente relevante</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am "-Dtest=UiEngineActionContractTest,UiActionAuditFixtureTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

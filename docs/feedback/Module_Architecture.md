@@ -1,7 +1,7 @@
 # Feedback pentru arhitectura modulară
 
 Aici rămâne doar lucrul deschis pentru module. Responsabilitățile stabile sunt în
-[harta modulelor](../Module_Test_Ownership.md), [responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
+[harta modulelor](../testing/Module_Test_Ownership.md), [responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
 și [ghidul auditului](../quality/Static_Analysis.md). Reviziile originale încheiate rămân în Git.
 
 <a id="m-014"></a>
@@ -14,7 +14,7 @@ Calitate inițială 86 (corectitudine 90 / verificare 85 / claritate 82).
 
 Constatările portabile păstrează metrici explicite și identități structurate ale
 surselor. Calibrarea J1 distinge stilul și coeziunea aprobate de recomandările
-rămase de prezentare. [Contractul de adoptare](../governance/Portable_Review_Adoption.md)
+rămase de prezentare. [Contractul de adoptare](../governance/guides/Portable_Review_Adoption.md)
 separă deciziile țintei de verdictul reviziei surselor.
 
 - Decideți recomandările J1 de prezentare rămase față de politica aprobată;
@@ -54,7 +54,7 @@ proiecția Markdown și verificările structurale.
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
-<summary>Legături păstrate pentru deciziile modulare încheiate</summary>
+<summary><strong>Legături păstrate pentru deciziile modulare încheiate</strong></summary>
 
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
@@ -119,11 +119,11 @@ Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
-| Nivelurile și numărarea testelor locale | [Responsabilii testelor](../Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
+| Nivelurile și numărarea testelor locale | [Responsabilii testelor](../testing/Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
 | Reconcilierea rezultatelor native TAP și Surefire | [Strategia de testare](../testing/Testing.md#native-test-evidence) |
 | Reverificarea verdictului Node salvat | [Cititorul comun și jurnalul original](../governance/shared/README.md) |
 | Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
-| Limitele modulelor și aplicației | [Harta responsabilităților](../Module_Test_Ownership.md) |
+| Limitele modulelor și aplicației | [Harta responsabilităților](../testing/Module_Test_Ownership.md) |
 | Clientul API și validarea | [Contractul API](../../atf-api/README.md) |
 | Extragerea evaluatorilor documentației | [Responsabilii regulilor](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
 | Execuția auditului nativ | [Ghidul auditului](../quality/Static_Analysis.md) |

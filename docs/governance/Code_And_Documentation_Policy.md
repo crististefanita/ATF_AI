@@ -42,7 +42,7 @@ regulile suportate; un control de sursă verde nu stabilește fiecare punct din 
 Cerința GOV-DIAG-001: constatările de guvernanță suportate TREBUIE să păstreze
 dovada observată și să ofere sensul eșecului, indiciul de reparare, responsabilul
 canonic și o selecție întreținută de reverificare. Urmează
-[diagnosticele eșecurilor](Failure_Diagnostics.md) și separă dovada brută de
+[diagnosticele eșecurilor](guides/Failure_Diagnostics.md) și separă dovada brută de
 cauzele sugerate. Cazurile negative potrivesc tokenul regulii emise și detaliul
 cerut; un prefix înrudit sau un cod menționat în conținut nu stabilește eșecul
 așteptat. Constatările necunoscute rămân neclasificate.
@@ -140,7 +140,7 @@ enumerate explicit în suitele locale și agregate. Dintr-o copie izolată a
 reactorului:
 
 <details>
-<summary>Rulează comenzile pentru sursă și comentarii în engleză</summary>
+<summary><strong>Rulează comenzile pentru sursă și comentarii în engleză</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -337,7 +337,7 @@ o regulă doar pentru obținerea unui raport verde.
 Căile și legăturile urmărite ale proiectului sunt relative la documentul
 responsabil sau rădăcina reactorului. Locațiile externe folosesc o suprascriere
 explicită furnizată de apelant sau un substituent declarat precum
-`${ATF_WORK_ROOT}/runs/...`, conform [Dezvoltării](../Development.md#working-roles).
+`${ATF_WORK_ROOT}/runs/...`, conform [Dezvoltării](../testing/Development.md#working-roles).
 Nu publica în sursă, configurație sau documentație un disc al stației de lucru,
 o partajare de rețea, URI de fișier local sau o rădăcină fixă a unui cont numit.
 Intrările dinamice ale directorului utilizatorului și intrările runtime explicite
@@ -482,13 +482,13 @@ iar căile corespund declarațiilor. Actualizează importurile, reflecția, serv
 Fixture-urile Core partajate se consumă numai cu clasificatorul tests, tipul test-jar
 și scopul test. Mockito rămâne în scop test și nu poate intra în sursele de producție.
 Datele și schemele produsului aparțin atf-tests/src/main/resources.
-Vezi [responsabilitatea testelor](../Module_Test_Ownership.md) pentru limitele complete.
+Vezi [responsabilitatea testelor](../testing/Module_Test_Ownership.md) pentru limitele complete.
 
 Cerința GOV-MODULE-002: părinții modulelor, versiunile explicite ale modulelor și
 versiunile artefactelor interne trebuie aliniate checkpoint-ului declarat al reactorului.
 Inspectează dependențele directe și gestionate în toate profilurile, inclusiv
 clasificatorii de test partajați; corectează dependențele Core de test duplicate.
-Vezi [coerența artefactelor](../Module_Test_Ownership.md#coherent-artifact-versions).
+Vezi [coerența artefactelor](../testing/Module_Test_Ownership.md#coherent-artifact-versions).
 
 Cerința API-REUSE-001: construirea cererilor păstrează URI-ul global REST Assured
 al consumatorului și fixează ținta configurată actuală pentru fiecare cerere.
@@ -513,7 +513,7 @@ bibliotecilor folosesc familiile proprii, cu limite exacte ale segmentelor.
 Componentele interne ale furnizorilor rămân colocate când accesul în pachet este
 intenționat. Singura excepție UI a raportării este UiReportSubject exact, exclusiv
 metadate; metodele adnotate sau alte clase sunt respinse. Vezi
-[pachetele de verificare](../Module_Test_Ownership.md#verification-package-map).
+[pachetele de verificare](../testing/Module_Test_Ownership.md#verification-package-map).
 
 Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
 tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
@@ -557,8 +557,8 @@ confunda dependențele tranzitive, gestionate sau din profiluri inactive cu decl
   rolurilor și lizibilitatea diagramelor cer în continuare revizuire umană.
 
 Vezi [ghidul API](../../atf-api/README.md#module-technologies),
-[proprietarii testelor](../Module_Test_Ownership.md) și
-[diagnosticele cu indicii](Failure_Diagnostics.md).
+[proprietarii testelor](../testing/Module_Test_Ownership.md) și
+[diagnosticele cu indicii](guides/Failure_Diagnostics.md).
 
 <a id="module-diagram-rendering"></a>
 <a id="module-diagrams-and-rendering-review"></a>
@@ -609,7 +609,7 @@ Fixture-urile dețin resursele pe invocare; validările dețin oracolul. Contrac
 acțiunilor folosește BeforeMethod și AfterMethod(alwaysRun=true), cu închidere
 reală. Guvernanța respinge AfterTest în acest rol și cleanup duplicat în corpul
 acestui contract. Folosește [ghidul de proiectare](../testing/Test_Design_Best_Practices.md)
-și [regula subiectului aplicației](../Module_Test_Ownership.md#application-test-subjects).
+și [regula subiectului aplicației](../testing/Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
@@ -680,7 +680,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: limita reviziei surselor</summary>
+<summary><strong>Legendă: limita reviziei surselor</strong></summary>
 
 - Săgețile arată capturarea și inspecția surselor.
 - Copia păstrează octeții UTF-8 originali.
@@ -703,7 +703,7 @@ din rădăcină rămân excluse. Politica din source.json respinge inventarul Ja
 sintaxa invalidă, intrările legate, ieșirile refolosite și modificarea surselor capturate.
 
 <details>
-<summary>Construiește și apelează revizia portabilă</summary>
+<summary><strong>Construiește și apelează revizia portabilă</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am package -DskipTests
@@ -750,7 +750,7 @@ rezoluția simbolurilor sau procesoare de adnotări. Analizatoarele native, leg�
 tehnologiile, sensul traducerii și geometria randată cer verificări proprii
 calificate. Nu copiați mecanic convențiile exacte ale altui proiect.
 
-[Contractul de adoptare](Portable_Review_Adoption.md) separă invarianții,
+[Contractul de adoptare](guides/Portable_Review_Adoption.md) separă invarianții,
 preferințele editoriale și deciziile responsabilului, legate de surse exacte.
 
 <a id="feedback-assessment"></a>
@@ -780,7 +780,7 @@ Păstrați intrările și observațiile cu dovezile; nu renotați istoricul vech
 Cerința DOC-ROOT-001: README-ul principal trebuie să lege scopul, rolurile modulelor,
 execuția, configurația, verificarea și dovezile, cu acces direct și vizibil la
 [feedback](../feedback/README.md). Comenzile detaliate rămân colapsate;
-[standardul documentației](Documentation_Best_Practices.md) deține prezentarea.
+[standardul documentației](guides/Documentation_Best_Practices.md) deține prezentarea.
 
 <a id="directory-file-budget"></a>
 ## Bugetul fișierelor pe director

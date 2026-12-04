@@ -23,7 +23,7 @@ API oferă execuție HTTP reutilizabilă, reîncercări limitate, sondare și as
 | JSON Schema validator | Aserțiuni asupra schemei răspunsului | `compile` |
 | Gson | Serializarea și parsarea JSON | `compile` |
 | Lombok | Generarea accesorilor și jurnalizării la compilare | `provided` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
 | Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
 
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
@@ -44,7 +44,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: dependențe și limita reutilizării</summary>
+<summary><strong>Legendă: dependențe și limita reutilizării</strong></summary>
 
 - Săgețile continue arată utilizarea bibliotecilor.
 - API deține execuția HTTP și contractele răspunsurilor;
@@ -77,7 +77,7 @@ Asigură artefactele calificate pentru părinte, Core și API în depozitul Mave
 Alege separat `atf-reporting` când este necesară raportarea HTML.
 
 <details>
-<summary>Coordonatele dependenței</summary>
+<summary><strong>Coordonatele dependenței</strong></summary>
 
 ```xml
 <dependency>
@@ -139,7 +139,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: observație, programare și acceptanță</summary>
+<summary><strong>Legendă: observație, programare și acceptanță</strong></summary>
 
 - Săgețile arată o invocare de polling.
 - Helper-ul returnează ultima observație la expirarea bugetului; validatorul decide acceptanța.
@@ -148,7 +148,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Valori implicite din classpath și setări admise</summary>
+<summary><strong>Valori implicite din classpath și setări admise</strong></summary>
 
 | Setare | Implicit | Admitere | Proprietar |
 |---|---:|---|---|
@@ -202,7 +202,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: condiții independente și verdict</summary>
+<summary><strong>Legendă: condiții independente și verdict</strong></summary>
 
 - Săgețile arată responsabilitățile dovezii; fiecare compoziție păstrează propria ordine verificată.
 - Corpul trebuie să fie un tablou JSON înaintea verificării dimensiunii; null, obiectele și scalarii nu sunt colecții goale.
@@ -238,11 +238,11 @@ relevant și închide pasul de raportare.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Pachete de verificare și fixture-uri private</summary>
+<summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
 Contractele locale existente stau sub com.api.contract, în afara JAR-ului de producție. Helperele și scenariile produsului rămân în atf-tests. Un framework extern consumă artefactele Core/API normale, fără clasificatorul de test Core.
 
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 </details>
 
@@ -252,7 +252,7 @@ Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verificat
 [Subsetul API existent](src/test/resources/suites/framework-api.xml) și contractele API locale implicite rulează în acest modul. Scenariile API ale aplicației rămân în atf-tests; [atf-governance](../atf-governance/README.md) verifică responsabilitatea surselor.
 
 <details>
-<summary>Rulează împachetarea modulului și verificările API locale existente</summary>
+<summary><strong>Rulează împachetarea modulului și verificările API locale existente</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-api -am -DskipTests package
@@ -264,4 +264,4 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 Contractele locale nu stabilesc autorizarea API la distanță sau scrierea în aplicație.
 Vezi [Testare](../docs/testing/Testing.md) pentru selecție și limitele dovezilor.
 
-Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/Module_Test_Ownership.md#java-package-migration). Construiește Core/API din același checkpoint validat; vezi [coerența artefactelor](../docs/Module_Test_Ownership.md#coherent-artifact-versions).
+Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/testing/Module_Test_Ownership.md#java-package-migration). Construiește Core/API din același checkpoint validat; vezi [coerența artefactelor](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).

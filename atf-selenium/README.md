@@ -21,7 +21,7 @@ Adaptorul Selenium implementează contractele UI din Core cu WebDriver și deți
 | [Core](../atf-core/README.md) | Contracte neutre, configurare și ciclu de viață | `compile` |
 | Selenium Java | Implementarea WebDriver și a sesiunii Chrome | `compile` |
 | Gson | JSON pentru dovezile de rețea | `compile` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Helpere private partajate pentru verificare | `test` |
 | Mockito | Înlocuirea izolată a colaboratorilor în testele proprii | `test` |
 
 `compile` oferă API-uri de compilare și execuție; `runtime` adaugă implementarea la execuție. `provided` este suport de compilare, iar `test` rămâne în verificarea privată a modulului. [POM-ul modulului](pom.xml) deține declarațiile directe și versiunile moștenite; dependențele tranzitive nu sunt duplicate în tabel.
@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: selecție și responsabilitatea sesiunii</summary>
+<summary><strong>Legendă: selecție și responsabilitatea sesiunii</strong></summary>
 
 - Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire.
 - Furnizorul creează motorul Selenium, iar UIActions îl folosește prin contractul neutru.
@@ -83,7 +83,7 @@ Adaugă `com.ai:atf-reporting:1.0.0` când sunt necesare dovezi publicate în ra
 Configurează consumatorul înainte de pornirea TestNG:
 
 <details>
-<summary>Configurația completă și exemplul de consumator</summary>
+<summary><strong>Configurația completă și exemplul de consumator</strong></summary>
 
 ```properties example
 ui.engine=selenium
@@ -143,11 +143,11 @@ folosește și închide același driver deținut. Compatibilitatea browser/drive
 
 <a id="verification-packages"></a>
 <details>
-<summary>Pachete de verificare și fixture-uri private</summary>
+<summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
 Contractele furnizorului, observațiilor, rețelei și motorului intern folosesc com.ui.engine.selenium și subpachetele sale. Rămân teste private; comparațiile între furnizori aparțin guvernanței.
 
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 </details>
 
@@ -157,7 +157,7 @@ Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verificat
 Dintr-o copie izolată a reactorului:
 
 <details>
-<summary>Rulează comenzile: Verificare</summary>
+<summary><strong>Rulează comenzile: Verificare</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-selenium -am test

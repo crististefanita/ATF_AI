@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: compoziție și granița dependențelor</summary>
+<summary><strong>Legendă: compoziție și granița dependențelor</strong></summary>
 
 - Săgețile continue arată configurarea și ciclul de viață care folosește motorul UI neutru și evenimentele de raportare.
 - Săgețile punctate arată implementări externe ale contractelor Core;
@@ -127,7 +127,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Validarea precedă alocarea.
 - Ramura de eșec eliberează numai resursele dobândite și păstrează cauza inițială, cu eșecurile distincte de curățare suprimate.
@@ -161,11 +161,11 @@ Backend-ul este selectat la inițializarea clasei; modificarea classpath-ului nu
 
 <a id="verification-packages"></a>
 <details>
-<summary>Pachete de verificare și fixture-uri private</summary>
+<summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
 Verificarea neutră urmează com.support, com.ui și com.reporting. Clasificatorul Core păstrează fixture-urile private; implementările browser/Extent nu intră în producție.
 
-Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
+Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
 </details>
 
@@ -175,7 +175,7 @@ Vezi [harta pachetelor de verificare](../docs/Module_Test_Ownership.md#verificat
 Dintr-o copie izolată a reactorului:
 
 <details>
-<summary>Rulează comenzile: Verificare</summary>
+<summary><strong>Rulează comenzile: Verificare</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test
@@ -188,7 +188,7 @@ Prima comandă rulează selecția completă a Core; a doua focalizează regresii
 Core existente. [Testare](../docs/testing/Testing.md) descrie verificările complete locale,
 de browser și de raportare.
 
-Testele și fixture-urile comune aparțin rădăcinii test a Core. Clasificatorul tests este partajat numai în scop test; [responsabilitatea testelor](../docs/Module_Test_Ownership.md) explică selecțiile și limitele artefactelor.
+Testele și fixture-urile comune aparțin rădăcinii test a Core. Clasificatorul tests este partajat numai în scop test; [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md) explică selecțiile și limitele artefactelor.
 
 [Contractul acțiunilor](src/test/java/com/ui/contract/UiEngineActionContractTest.java)
 folosește fixture-uri pe invocare și [validări separate](src/test/java/com/ui/contract/support/UiActionAuditAssertions.java).

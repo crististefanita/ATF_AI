@@ -10,7 +10,7 @@ canonic și selecția întreținută de reverificare. Indiciile descriu corecți
 plauzibile; nu stabilesc cauza și nu autorizează slăbirea unui contract.
 
 Formatatorul comun aparține
-[GovernanceFiles](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java).
+[GovernanceFiles](../../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java).
 Controalele de arhitectură, documentație și sursă engleză își păstrează
 validatorii existenți și codurile constatărilor. Mesajele și comentariile
 rămân în engleză în ambele ediții. Acesta este suport de test existent, fără serviciu runtime sau modul de reguli.
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată o corecție bazată pe dovada observată.
 - O reverificare eșuată revine la investigare; o remediere sugerată devine verificată numai prin inspecție și execuție.
@@ -51,7 +51,7 @@ rămân la acel nivel. O listă goală înseamnă că nu s-au furnizat constată
 nu că fiecare control a rulat.
 
 O constatare reală IMPORT-WILDCARD își păstrează calea Java și tokenul regulii,
-explică importurile explicite, leagă [responsabilul importurilor](Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
+explică importurile explicite, leagă [responsabilul importurilor](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
 și selectează FrameworkArchitectureGovernanceTest. DOC-LINK selectează
 guvernanța documentației; ENG-COMMENT selectează JavaSourceScannerTest.
 Dovada originală este independentă de aceste câmpuri explicative.
@@ -61,18 +61,18 @@ Dovada originală este independentă de aceste câmpuri explicative.
 
 | Familia constatării | Contract canonic | Corecție constructivă |
 |---|---|---|
-| Reactor, coordonate, dependențe și cicluri | [Responsabilitatea modulelor](../Architecture.md#module-ownership) | Reconciliază POM-ul/profilul raportat și graful existent |
-| SDK, referință sursă și furnizori | [Compunerea furnizorilor](../Architecture.md#provider-composition) | Păstrează implementările concrete în adaptoarele lor existente |
-| Importuri și structură pachet/sursă | [Politica de cod](Code_And_Documentation_Policy.md) | Numește dependențele explicit; elimină responsabilitatea duplicată/ascunsă |
-| Așteptări, consolă, întrerupere și căi | [Execuție și căi](Code_And_Documentation_Policy.md#visibility-and-execution) | Folosește responsabilii stabiliți și rădăcini furnizate de apelant |
-| Legarea suitelor și inventarul | [Calitatea testelor existente](Code_And_Documentation_Policy.md#existing-test-quality) | Restaurează regresia existentă afectată și selecția suportată |
+| Reactor, coordonate, dependențe și cicluri | [Responsabilitatea modulelor](../../Architecture.md#module-ownership) | Reconciliază POM-ul/profilul raportat și graful existent |
+| SDK, referință sursă și furnizori | [Compunerea furnizorilor](../../Architecture.md#provider-composition) | Păstrează implementările concrete în adaptoarele lor existente |
+| Importuri și structură pachet/sursă | [Politica de cod](../Code_And_Documentation_Policy.md) | Numește dependențele explicit; elimină responsabilitatea duplicată/ascunsă |
+| Așteptări, consolă, întrerupere și căi | [Execuție și căi](../Code_And_Documentation_Policy.md#visibility-and-execution) | Folosește responsabilii stabiliți și rădăcini furnizate de apelant |
+| Legarea suitelor și inventarul | [Calitatea testelor existente](../Code_And_Documentation_Policy.md#existing-test-quality) | Restaurează regresia existentă afectată și selecția suportată |
 | Structură Markdown, rută sau diagramă | [Documentație și randare](#documentation-and-rendering) | Repară ținta reală, sintaxa sau legenda explicativă |
-| Exemple, comenzi și valori implicite | [Testare](../testing/Testing.md) | Aliniază exemplele la API-urile publice și declarațiile reale |
-| Edițiile documentației | [Contractul edițiilor](Readme_Editions.md) | Păstrează codul, legăturile, ancorele, comenzile, topologia și identitatea sursei din afara documentației |
-| Cod inline sau date numerice traduse | [Datele protejate ale documentației](Readme_Editions.md#existing-executable-checks) | Compară codul sau rândul numeric raportat cu sursa canonică; păstrează revizia semantică |
-| Perechea arhitecturii vii | [Sursa esențială](../Living_Architecture_UI_API_doc_v1_0.md) | Sincronizează HTML/Markdown, digestul sursei și navigarea |
-| Starea și ciclul feedback-ului | [Grila feedback-ului](../feedback/README.md) | Păstrează evaluările inițiale și închide numai criteriile dovedite |
-| Sursă/proză engleză și excepții de date | [Cerința engleză](Code_And_Documentation_Policy.md#english-source-and-comments) | Traduce textul propriu și păstrează exacte datele externe revizuite |
+| Exemple, comenzi și valori implicite | [Testare](../../testing/Testing.md) | Aliniază exemplele la API-urile publice și declarațiile reale |
+| Edițiile documentației | [Contractul edițiilor](../Readme_Editions.md) | Păstrează codul, legăturile, ancorele, comenzile, topologia și identitatea sursei din afara documentației |
+| Cod inline sau date numerice traduse | [Datele protejate ale documentației](../Readme_Editions.md#existing-executable-checks) | Compară codul sau rândul numeric raportat cu sursa canonică; păstrează revizia semantică |
+| Perechea arhitecturii vii | [Sursa esențială](../../Living_Architecture_UI_API_doc_v1_0.md) | Sincronizează HTML/Markdown, digestul sursei și navigarea |
+| Starea și ciclul feedback-ului | [Grila feedback-ului](../../feedback/README.md) | Păstrează evaluările inițiale și închide numai criteriile dovedite |
+| Sursă/proză engleză și excepții de date | [Cerința engleză](../Code_And_Documentation_Policy.md#english-source-and-comments) | Traduce textul propriu și păstrează exacte datele externe revizuite |
 
 Nu elimina aserțiuni, nu omite controale, nu activa o selecție explicită de
 produs, nu adăuga o rută fictivă și nu lărgi o excepție doar pentru a reduce
@@ -103,7 +103,7 @@ de diagramă. Randează diagramele schimbate și inspectează etichetele, săge�
 Păstrează harta rădăcină aprobată, exceptând o corecție delimitată cerută de o nepotrivire observată.
 
 Pentru traducerea documentației folosește intrarea explicită a perechii din
-[edițiile README](Readme_Editions.md#synchronization-and-review). Verificarea
+[edițiile README](../Readme_Editions.md#synchronization-and-review). Verificarea
 locală a ediției nu stabilește singură identitatea între ramuri.
 
 DOC-TITLE, DOC-HEADING, DOC-FENCE-LANGUAGE și DOC-EDITORIAL se aplică fiecărui
@@ -133,7 +133,7 @@ stiva/cauza; formatatorul nu transformă orice excepție într-un rezultat clasi
 Dintr-o copie izolată a reactorului, rulează responsabilii existenți:
 
 <details>
-<summary>Rulează comenzile de verificare și feedback</summary>
+<summary><strong>Rulează comenzile de verificare și feedback</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,JavaSourceScannerTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -145,8 +145,8 @@ Aceste controale verifică contractele suportate de sursă/documentație și
 controalele de diagnostic. Rezultatele regresiilor runtime rămân dovezi
 separate. Înregistrează selecția exactă, eșecul original, cauza investigată,
 corecția, reverificarea reușită și limita dovezii în
-[feedback](../feedback/README.md). Păstrează rapoartele originale prin
-[arhiva rapoartelor](../../artifacts/reports/README.md).
+[feedback](../../feedback/README.md). Păstrează rapoartele originale prin
+[arhiva rapoartelor](../../../artifacts/reports/README.md).
 
 Constatările de lizibilitate explică dacă trebuie separată o decizie,
 comparate alternativele într-un tabel, folosite puncte paralele sau desenat
@@ -154,5 +154,5 @@ un flux real cu legendă. Eșecurile blocurilor de comenzi cer details închis
 implicit, sumar descriptiv și precondiții vizibile. Constatările de traducere
 disting semnalul lingvistic suportat, proza sursă neschimbată, deriva tehnică
 și revizuirea completă învechită; urmează
-[revizuirea întregului document](Readme_Editions.md#whole-document-review)
+[revizuirea întregului document](../Readme_Editions.md#whole-document-review)
 înaintea reînnoirii hash-urilor pereche. Un hash corectat singur nu este o reparare semantică.

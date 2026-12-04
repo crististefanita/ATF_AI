@@ -77,7 +77,7 @@ public class FrameworkArchitectureGovernanceTest {
         Assert.assertTrue(report.contains("Observed: " + observation));
         Assert.assertTrue(report.contains("Observed: unstructured producer diagnostic"));
         Assert.assertTrue(report.contains("Failure meaning: Unclassified finding"));
-        Assert.assertTrue(report.contains("Owner: docs/governance/Failure_Diagnostics.md#unknown-findings"));
+        Assert.assertTrue(report.contains("Owner: docs/governance/guides/Failure_Diagnostics.md#unknown-findings"));
         Assert.assertFalse(report.contains("Name the used Java types"), "A code mentioned in payload is not the failed rule.");
         Assert.assertFalse(report.contains("-Dtest="), "Unknown producer ownership must not be guessed.");
         Assert.assertFalse(GovernanceFiles.hasDiagnosticHelp(observation));
@@ -723,7 +723,7 @@ public class FrameworkArchitectureGovernanceTest {
                 List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
                 assertFinding(findings, "APPLICATION-TEST-SUBJECT");
                 String report = GovernanceFiles.problems(findings);
-                Assert.assertTrue(report.contains("Owner: docs/Module_Test_Ownership.md#application-test-subjects"));
+                Assert.assertTrue(report.contains("Owner: docs/testing/Module_Test_Ownership.md#application-test-subjects"));
                 Assert.assertTrue(report.contains("do not add a dummy product reference"));
                 fixture.write(path, "package com.ui.tests.component; import com.ui.support.model.Invoice; "
                         + "public class SubjectTest { @org.testng.annotations.Test public void check() { new Invoice(); } }\n");
@@ -812,7 +812,7 @@ public class FrameworkArchitectureGovernanceTest {
             List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
             assertFinding(findings, "DEPENDENCY-VERSION");
             String report = GovernanceFiles.problems(findings);
-            Assert.assertTrue(report.contains("Repair hint:") && report.contains("docs/Module_Test_Ownership.md"),
+            Assert.assertTrue(report.contains("Repair hint:") && report.contains("docs/testing/Module_Test_Ownership.md"),
                     "Version drift must identify the coherent artifact checkpoint and its repair owner.");
             for (String version : List.of("1.0.0", "${project.version}", "${pom.version}")) {
                 fixture.write("atf-api/pom.xml", original.replace(core, core.replace("1.0.0", version)));
