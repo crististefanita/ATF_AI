@@ -5,7 +5,7 @@ A test explains its input, action and acceptance criterion. The fixture owns
 context; services and flows express product operations; validations explain the
 observed result. Use only the layers the subject needs.
 [Testing strategy](Testing.md) selects the proof boundary;
-[module ownership](../Module_Test_Ownership.md) selects its owner.
+[module ownership](Module_Test_Ownership.md) selects its owner.
 
 <a id="purpose-before-mechanics"></a>
 ## Purpose before mechanics
@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: responsibility and evidence</summary>
+<summary><strong>Legend: responsibility and evidence</strong></summary>
 
 - Arrows show verification order.
 - Action may be a direct call, a service operation or a flow; the observed result stays separate from its expected value.
@@ -114,7 +114,7 @@ repaired and checked again. These structural rules complement assertion review
 and native outcomes; they do not independently certify test meaning.
 
 <details>
-<summary>Run the relevant existing checks</summary>
+<summary><strong>Run the relevant existing checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am "-Dtest=UiEngineActionContractTest,UiActionAuditFixtureTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

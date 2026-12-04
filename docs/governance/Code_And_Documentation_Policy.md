@@ -38,7 +38,7 @@ rules; a green source guard does not establish every item in this checklist.
 
 Requirement GOV-DIAG-001: supported governance findings MUST preserve observed
 evidence and provide failure meaning, repair hint, canonical owner and a maintained
-recheck selection. Follow [failure diagnostics](Failure_Diagnostics.md) and keep
+recheck selection. Follow [failure diagnostics](guides/Failure_Diagnostics.md) and keep
 raw evidence separate from suggested causes. Negative fixtures match the emitted
 rule token and requested detail; a related prefix or code mentioned in payload
 does not establish the expected failure. Unknown findings remain unclassified.
@@ -131,7 +131,7 @@ and compilable consumer examples. The owners are listed explicitly in the local
 and aggregate TestNG suites. From an isolated reactor copy:
 
 <details>
-<summary>Run English source and comments commands</summary>
+<summary><strong>Run English source and comments commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -313,7 +313,7 @@ defect and recheck; do not loosen a rule simply to obtain a green report.
 Tracked project paths and links are relative to their owning document or the
 reactor root. External locations use an explicit caller-supplied override or a
 declared placeholder such as `${ATF_WORK_ROOT}/runs/...`, as defined in
-[Development](../Development.md#working-roles). Do not publish a workstation drive,
+[Development](../testing/Development.md#working-roles). Do not publish a workstation drive,
 network share, local-file URI or fixed named account root in source, configuration
 or documentation. Dynamic home-directory inputs and explicit runtime inputs may
 resolve to absolute paths on the caller's machine; derive those values from the
@@ -447,12 +447,12 @@ selections together, then recompile consumers.
 Shared Core fixtures require classifier tests, type test-jar and test scope.
 Mockito remains test-scoped and cannot enter production source. Product data
 and schemas belong to atf-tests/src/main/resources.
-See [test ownership](../Module_Test_Ownership.md) for the complete boundaries.
+See [test ownership](../testing/Module_Test_Ownership.md) for the complete boundaries.
 
 Requirement GOV-MODULE-002: module parents, explicit module versions and internal
 artifact versions must align with the declared reactor checkpoint. Inspect direct
 and managed dependencies in all profiles, including shared test classifiers;
-duplicate Core test dependencies require correction. See [artifact coherence](../Module_Test_Ownership.md#coherent-artifact-versions).
+duplicate Core test dependencies require correction. See [artifact coherence](../testing/Module_Test_Ownership.md#coherent-artifact-versions).
 
 Requirement API-REUSE-001: request construction must preserve the consumer's
 global REST Assured base URI and bind the current configured target to each
@@ -476,7 +476,7 @@ Requirement GOV-VERIFICATION-PACKAGES-001: private library tests and fixtures us
 their owned package families, with exact segment boundaries. Provider internals
 stay collocated when package access is intentional. Reporting's sole UI exception
 is the exact metadata-only UiReportSubject; an annotated method or another class
-is rejected. See [verification packages](../Module_Test_Ownership.md#verification-package-map).
+is rejected. See [verification packages](../testing/Module_Test_Ownership.md#verification-package-map).
 
 Requirement DOC-TECHNOLOGY-001: after the map, in the same section, keep one
 three-column technology table in a disclosure closed by default. The bold summary
@@ -519,8 +519,8 @@ managed or inactive-profile dependencies with direct declarations.
   still require human review.
 
 See the [API guide](../../atf-api/README.md#module-technologies),
-[test owners](../Module_Test_Ownership.md) and
-[diagnostic hints](Failure_Diagnostics.md).
+[test owners](../testing/Module_Test_Ownership.md) and
+[diagnostic hints](guides/Failure_Diagnostics.md).
 
 <a id="module-diagram-rendering"></a>
 ## Module diagrams and rendering review
@@ -569,7 +569,7 @@ own invocation resources; validations own the oracle. The action contract uses
 BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
 Governance rejects AfterTest for this role and duplicated cleanup in this
 contract body. Use the [test design guide](../testing/Test_Design_Best_Practices.md) and
-[application-subject rule](../Module_Test_Ownership.md#application-test-subjects).
+[application-subject rule](../testing/Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
@@ -640,7 +640,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: source review boundary</summary>
+<summary><strong>Legend: source review boundary</strong></summary>
 
 - Arrows show source capture and inspection.
 - The snapshot retains original UTF-8 bytes.
@@ -663,7 +663,7 @@ remain excluded. The policy recorded in source.json rejects an empty Java scope,
 invalid syntax, linked inputs, output reuse and observed source drift.
 
 <details>
-<summary>Build and invoke portable source review</summary>
+<summary><strong>Build and invoke portable source review</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am package -DskipTests
@@ -710,7 +710,7 @@ symbol resolution or annotation processing. Native analyzers, link truth,
 technology selection, translated meaning and rendered geometry need their own
 qualified checks. Do not copy a foreign project's exact conventions blindly.
 
-The [adoption contract](Portable_Review_Adoption.md) separates invariants,
+The [adoption contract](guides/Portable_Review_Adoption.md) separates invariants,
 editorial preferences and owner decisions bound to exact source.
 
 <a id="feedback-assessment"></a>
@@ -739,7 +739,7 @@ Record the inputs and observations with the evidence; do not rescore old history
 Requirement DOC-ROOT-001: the root README MUST connect purpose, module roles,
 execution, configuration, verification and evidence, with a visible direct
 [feedback route](../feedback/README.md). Detailed commands remain collapsed;
-the [documentation standard](Documentation_Best_Practices.md) owns presentation.
+the [documentation standard](guides/Documentation_Best_Practices.md) owns presentation.
 
 <a id="directory-file-budget"></a>
 ## Directory file budget

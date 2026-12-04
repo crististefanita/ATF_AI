@@ -41,7 +41,7 @@ the limit of each step.
 | all | Default Java suites with JaCoCo, Node, quality and Extent | Maintained local proof in one run bundle |
 
 <details>
-<summary>Inspect a trusted plan and execute a maintained profile</summary>
+<summary><strong>Inspect a trusted plan and execute a maintained profile</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs local --plan
@@ -80,7 +80,7 @@ acceptance use their explicit workflows. The browser profile is explicit and pre
 ## Run location and scope
 
 Run every manual Maven command below from the reactor root of a disposable validation
-copy, following [Development](../Development.md). Do not build in the development
+copy, following [Development](Development.md). Do not build in the development
 or live checkout. Keep Maven/browser caches and the evidence from manual commands
 outside those source checkouts. The standalone runner records its own indexed
 bundle under artifacts/runs.
@@ -88,7 +88,7 @@ bundle under artifacts/runs.
 ## Local baseline
 
 <details>
-<summary>Run the default local and governance selection</summary>
+<summary><strong>Run the default local and governance selection</strong></summary>
 
 ```powershell
 mvn -B -ntp test
@@ -112,7 +112,7 @@ Select the actual owner with -pl and include its dependencies with -am.
 Suite paths are relative to that owner; each module has its own suite property:
 
 <details>
-<summary>Run an existing UI/API subset or named contract selection</summary>
+<summary><strong>Run an existing UI/API subset or named contract selection</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -154,7 +154,7 @@ SHA-256 printed by the second command below, then rerun the focused owner. A
 digest change alone does not review or approve the test change.
 
 <details>
-<summary>Review and recheck the existing TestNG method inventory</summary>
+<summary><strong>Review and recheck the existing TestNG method inventory</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=FrameworkArchitectureGovernanceTest" test
@@ -168,7 +168,7 @@ It retains the original failure and observes independent cleanup state. Run the
 complete local selection as well before closing feedback.
 
 <details>
-<summary>Recheck existing UI lifecycle, configuration and adapter rollback contracts</summary>
+<summary><strong>Recheck existing UI lifecycle, configuration and adapter rollback contracts</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=BaseTestUIContractTest,UiEngineRuntimeOptionsContractTest,WaitUtilsContractTest" test
@@ -180,7 +180,7 @@ mvn -B -ntp -pl atf-playwright,atf-selenium -am test
 ## Browser preparation and checks
 
 Use the portable work-root/cache variables from
-[Development](../Development.md#working-roles), then enter the validation copy's
+[Development](Development.md#working-roles), then enter the validation copy's
 reactor root. Keep browser acquisition separate from acceptance evidence.
 
 ### Playwright runtime
@@ -190,7 +190,7 @@ The SDK uses its bundled Node runtime. Prepare local Maven artifacts before
 invoking the adapter's CLI:
 
 <details>
-<summary>Prepare the pinned Playwright browser runtime</summary>
+<summary><strong>Prepare the pinned Playwright browser runtime</strong></summary>
 
 ```powershell
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $workRoot 'cache/playwright'
@@ -230,7 +230,7 @@ must agree with these pins; a conflicting se-config.toml can override environmen
 settings, as described in [Selenium Manager configuration](https://www.selenium.dev/documentation/selenium_manager/#configuration).
 
 <details>
-<summary>Prepare Selenium Manager and run the existing locator/network parity class</summary>
+<summary><strong>Prepare Selenium Manager and run the existing locator/network parity class</strong></summary>
 
 ```powershell
 $seleniumCache = Join-Path $workRoot 'cache/selenium'
@@ -263,7 +263,7 @@ After Maven dependencies and both browser runtimes are prepared, retain the same
 environment and fallback-cache argument for offline acceptance:
 
 <details>
-<summary>Run the complete browser selection with prepared offline caches</summary>
+<summary><strong>Run the complete browser selection with prepared offline caches</strong></summary>
 
 ```powershell
 $env:SE_OFFLINE = 'true'
@@ -290,7 +290,7 @@ requires a fresh matrix check and browser run, with results recorded in feedback
 The maintained Extent contracts and aggregate publication are explicit:
 
 <details>
-<summary>Run Extent checks and aggregate reporting acceptance</summary>
+<summary><strong>Run Extent checks and aggregate reporting acceptance</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" "-Dreporting.engine=extent" test
@@ -314,7 +314,7 @@ index and receipt under `artifacts/reports/local/`. The retained reports under
 `artifacts/reports/current/` have their own publication workflow.
 
 <details>
-<summary>Publish the validated reader from one complete local run</summary>
+<summary><strong>Publish the validated reader from one complete local run</strong></summary>
 
 ```powershell
 $runId = 'replace-with-complete-all-run-id'
@@ -357,7 +357,7 @@ create invoices or change admin orders, and they do not delete their customers.
 Browser teardown closes sessions; it is not application-data cleanup.
 
 <details>
-<summary>Run the same retained product UI methods through each browser provider</summary>
+<summary><strong>Run the same retained product UI methods through each browser provider</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-tests -am "-Dtest=RegistrationTests,AccountAuthenticatedAreaTests,ProfileContactAddressMemoryTests" "-Dsurefire.failIfNoSpecifiedTests=false" "-Dui.engine=playwright" "-Dbase.url=https://practicesoftwaretesting.com" "-Dreporting.engine=extent" "-Dreports.timestamp.enabled=false" "-Dui.screenshots.enabled=true" "-Dui.screenshots.on.failure.only=false" "-Dui.screenshots.capture.final.state=true" test
@@ -380,7 +380,7 @@ defines the per-engine reader and proof boundary. Audit consistency does not
 establish a test execution, application-data cleanup or exhaustive coverage.
 
 <details>
-<summary>Run the retained UI audit maintenance controls</summary>
+<summary><strong>Run the retained UI audit maintenance controls</strong></summary>
 
 ```powershell
 node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
@@ -393,7 +393,7 @@ published native reader without launching browsers or changing its evidence,
 set ATF_UI_AUDIT_ROOT to its preserved external four-file engine directory:
 
 <details>
-<summary>Recheck one already-published native UI reader without launching a browser</summary>
+<summary><strong>Recheck one already-published native UI reader without launching a browser</strong></summary>
 
 ```powershell
 $auditRoot = $env:ATF_UI_AUDIT_ROOT
@@ -418,7 +418,7 @@ test verdicts. The [coverage guide](../quality/Test_Coverage.md) explains
 denominators, cohorts and interpretation limits.
 
 <details>
-<summary>Measure existing local tests in a validation copy</summary>
+<summary><strong>Measure existing local tests in a validation copy</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pcoverage-audit -pl atf-api -am clean verify
@@ -446,7 +446,7 @@ or an existing file selected through ATF_CONFIG_FILE, resolve the path once at
 the reactor root before Maven enters individual modules:
 
 <details>
-<summary>Resolve an explicit consumer configuration before Maven enters modules</summary>
+<summary><strong>Resolve an explicit consumer configuration before Maven enters modules</strong></summary>
 
 ```powershell
 $projectRoot = (Get-Location).Path
@@ -497,4 +497,4 @@ artifact paths in feedback. Distinguish historical baseline evidence, newly
 executed checks, skipped cases and unexecuted checks. A copied report or a
 renamed directory is not a new run.
 
-Current owners and the fixture classifier are explained in [test ownership](../Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.
+Current owners and the fixture classifier are explained in [test ownership](Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.

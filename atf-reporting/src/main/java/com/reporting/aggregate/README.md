@@ -24,7 +24,7 @@ The aggregate profile selects the suite in [atf-reporting](../../../../../../pom
 atf-reporting/target/atf-core-aggregate-report.
 
 <details>
-<summary>Aggregate publication command</summary>
+<summary><strong>Aggregate publication command</strong></summary>
 
 ```powershell
 mvn -B -ntp -Paggregate test

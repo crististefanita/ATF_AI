@@ -46,7 +46,7 @@ Those catalogs are not duplicated here. `BaseTestAPI` skips write-oriented
 readiness when the token is absent; a SKIP is not application acceptance.
 
 <details>
-<summary>Selected defaults checked against the packaged configuration</summary>
+<summary><strong>Selected defaults checked against the packaged configuration</strong></summary>
 
 The complete file and typed option owners define the configuration contract.
 These literals are a source-checked orientation sample, not execution evidence.
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: UI calls and verdict ownership</summary>
+<summary><strong>Legend: UI calls and verdict ownership</strong></summary>
 
 - Arrows show delegation and the observation reaching validation, not Maven dependencies.
 - UIEngine represents the Playwright or Selenium provider; application pages and rules stay with the consumer.
@@ -119,7 +119,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: HTTP response and application acceptance</summary>
+<summary><strong>Legend: HTTP response and application acceptance</strong></summary>
 
 - Arrows follow orchestration and the observed response; HTTP execution groups ApiActions and ApiClient.
 - Product services and models belong to the consumer; atf-api stays reusable without a browser.
@@ -167,7 +167,7 @@ accounts without deletion. Documentation reorganization does not close that limi
 ### The twelve principles and their checks
 
 <details>
-<summary>Principle matrix: implementation, verification and proof boundary</summary>
+<summary><strong>Principle matrix: implementation, verification and proof boundary</strong></summary>
 
 | ID | Retained intent | Implementation | Existing checks | State | Proof boundary |
 |---|---|---|---|---|---|
@@ -203,7 +203,7 @@ Old rules requiring a single step depth, a mandatory backend and no native
 waiting are superseded by the current contracts above. The original history remains in Git.
 
 <details>
-<summary>Compatibility with historical document targets</summary>
+<summary><strong>Compatibility with historical document targets</strong></summary>
 
 <a id="approach"></a>
 <a id="ownership-map"></a>

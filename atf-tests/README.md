@@ -26,7 +26,7 @@ with their owners; structural adapter comparisons belong to
 | [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
 | [Reporting backend](../atf-reporting/README.md) | Optional Extent integration checks | `test` |
 | Lombok | Compile-time generated accessors and logging | `provided` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 | Mockito | Isolated collaborator substitution in owned tests | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: responsibility and execution boundary</summary>
+<summary><strong>Legend: responsibility and execution boundary</strong></summary>
 
 - Arrows run from checks to the collaborators they use.
 - Application components and journeys use product helpers; selector checks protect application pages.
@@ -63,14 +63,14 @@ flowchart LR
 | [API support](src/main/java/com/api/support) | Product endpoints, models, factories and steps |
 | [UI support](src/main/java/com/ui/support) | Product pages, workflows, evidence and assertions |
 | [Main resources](src/main/resources/tests) | Product JSON data and schema fixtures |
-| [Annotated tests](../docs/Module_Test_Ownership.md#responsibilities) | Existing application checks |
+| [Annotated tests](../docs/testing/Module_Test_Ownership.md#responsibilities) | Existing application checks |
 | [Selections](src/test/resources/suites) | Product components, browser selectors and UI subset |
 
 Helpers are packaged from main; annotated TestNG classes execute from test.
 Core/API are compile dependencies. Browser/reporting adapters, Mockito and the
 shared Core test JAR are test dependencies and do not enter the product helper JAR.
 
-See [module test ownership](../docs/Module_Test_Ownership.md) for the complete map.
+See [module test ownership](../docs/testing/Module_Test_Ownership.md) for the complete map.
 
 ## Package map
 
@@ -86,7 +86,7 @@ The packages describe application responsibility, not the module's build phase.
 | com.ui.tests | Shared application-test support | Existing UI journeys |
 | com.ui.tests.component | None | Product component checks with local inputs |
 
-The [application-subject rule](../docs/Module_Test_Ownership.md#application-test-subjects)
+The [application-subject rule](../docs/testing/Module_Test_Ownership.md#application-test-subjects)
 rejects tests that use only framework types.
 [Invoice selectors](src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java)
 use product pages and stay here, with both providers on the classpath.
@@ -104,7 +104,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: scenario and validation ownership</summary>
+<summary><strong>Legend: scenario and validation ownership</strong></summary>
 
 - Arrows show scenario intent, execution, observed state and owned validation.
 - Product validation helpers stay in main; annotated cases and private engine doubles stay in test.
@@ -116,7 +116,7 @@ API cases call UserValidation; UI cases use product and contract validators. Val
 ## Execution
 
 <details>
-<summary>Run the existing owned selections from an isolated reactor</summary>
+<summary><strong>Run the existing owned selections from an isolated reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-tests -am test

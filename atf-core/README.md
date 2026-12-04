@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: composition and dependency boundary</summary>
+<summary><strong>Legend: composition and dependency boundary</strong></summary>
 
 - Solid arrows show configuration and the lifecycle using a neutral UI engine and reporting events.
 - Dotted arrows show external implementations of Core contracts;
@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Validation precedes allocation.
 - The failure branch releases only acquired resources and preserves the original cause, with distinct cleanup failures suppressed.
@@ -155,11 +155,11 @@ is selected during class initialization; classpath changes do not hot-replace it
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 Neutral verification follows com.support, com.ui and com.reporting. The Core tests classifier retains private fixtures; no browser or Extent implementation moves into production.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
@@ -168,7 +168,7 @@ See the [verification package map](../docs/Module_Test_Ownership.md#verification
 From an isolated reactor copy:
 
 <details>
-<summary>Run Verification commands</summary>
+<summary><strong>Run Verification commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test
@@ -181,7 +181,7 @@ The first command runs the complete owned Core selection; the second focuses
 on existing Core regressions. [Testing](../docs/testing/Testing.md) owns complete local, browser and
 reporting acceptance.
 
-Core contracts and shared fixtures belong to its test tree. The tests classifier is shared only in test scope; [test ownership](../docs/Module_Test_Ownership.md) explains selections and artifact boundaries.
+Core contracts and shared fixtures belong to its test tree. The tests classifier is shared only in test scope; [test ownership](../docs/testing/Module_Test_Ownership.md) explains selections and artifact boundaries.
 
 The [action contract](src/test/java/com/ui/contract/UiEngineActionContractTest.java)
 uses invocation-owned fixtures and [separate assertions](src/test/java/com/ui/contract/support/UiActionAuditAssertions.java).

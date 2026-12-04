@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show selected compile dependencies.
 - Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
@@ -85,7 +85,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show directed calls or publication; the dotted arrow returns an observed state.
 - The sequence maps responsibility boundaries, not every TestNG callback.
@@ -141,4 +141,4 @@ Ordinary execution requires no historical report or calibration file.
 artifact inspection. [Feedback](feedback/README.md) records incomplete checks
 and evidence-backed corrections.
 
-See [test ownership and package migration](Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
+See [test ownership and package migration](testing/Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.

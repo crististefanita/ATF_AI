@@ -21,7 +21,7 @@ The Selenium adapter implements Core UI contracts with WebDriver and owns Chrome
 | [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
 | Selenium Java | WebDriver and Chrome session implementation | `compile` |
 | Gson | JSON for network evidence | `compile` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 | Mockito | Isolated collaborator substitution in owned tests | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: selection and session ownership</summary>
+<summary><strong>Legend: selection and session ownership</strong></summary>
 
 - Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery.
 - The provider creates the Selenium engine; UIActions uses it through the neutral contract.
@@ -80,7 +80,7 @@ Add `com.ai:atf-reporting:1.0.0` when published report evidence is required.
 Configure the consumer before TestNG starts:
 
 <details>
-<summary>Complete configuration and consumer example</summary>
+<summary><strong>Complete configuration and consumer example</strong></summary>
 
 ```properties example
 ui.engine=selenium
@@ -139,11 +139,11 @@ retains its separate native acceptance boundary.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 Provider, observation, network and internal-engine contracts all use com.ui.engine.selenium and its subpackages. They remain private tests; cross-provider comparisons belong to governance.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
@@ -152,7 +152,7 @@ See the [verification package map](../docs/Module_Test_Ownership.md#verification
 From an isolated reactor copy:
 
 <details>
-<summary>Run Verification commands</summary>
+<summary><strong>Run Verification commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-selenium -am test

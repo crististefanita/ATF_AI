@@ -23,7 +23,7 @@ API provides reusable HTTP execution, bounded retries, polling and response asse
 | JSON Schema validator | Response schema assertions | `compile` |
 | Gson | JSON serialization and parsing | `compile` |
 | Lombok | Compile-time generated accessors and logging | `provided` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 | Mockito | Isolated collaborator substitution in owned tests | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
@@ -44,7 +44,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: dependencies and reusable boundary</summary>
+<summary><strong>Legend: dependencies and reusable boundary</strong></summary>
 
 - Solid arrows show library use.
 - API owns HTTP execution and response contracts;
@@ -75,7 +75,7 @@ Make the qualified parent, Core and API artifacts available in the consumer Mave
 Choose `atf-reporting` separately when HTML reporting is required.
 
 <details>
-<summary>Dependency coordinates</summary>
+<summary><strong>Dependency coordinates</strong></summary>
 
 ```xml
 <dependency>
@@ -135,7 +135,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: observation, scheduling and acceptance</summary>
+<summary><strong>Legend: observation, scheduling and acceptance</strong></summary>
 
 - Arrows show one polling invocation.
 - The helper returns the last observation when its budget expires; the validator decides acceptance.
@@ -144,7 +144,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Classpath defaults and admitted settings</summary>
+<summary><strong>Classpath defaults and admitted settings</strong></summary>
 
 | Setting | Default | Admission | Owner |
 |---|---:|---|---|
@@ -197,7 +197,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: independent conditions and verdict</summary>
+<summary><strong>Legend: independent conditions and verdict</strong></summary>
 
 - Arrows show proof responsibilities; each composition retains its own verified order.
 - The body must be a JSON array before size checks; null, objects and scalars are not empty collections.
@@ -233,11 +233,11 @@ assertion at the relevant validation step and closes the reporting scope.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 Existing local contracts live under com.api.contract, outside the production JAR. Product helpers and journeys stay in atf-tests. A foreign framework consumes the normal Core/API artifacts without the Core tests classifier.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
@@ -246,7 +246,7 @@ See the [verification package map](../docs/Module_Test_Ownership.md#verification
 The [existing API subset](src/test/resources/suites/framework-api.xml) and default local API contracts execute in this module. Application-specific API journeys remain in atf-tests. Source ownership is checked by [atf-governance](../atf-governance/README.md).
 
 <details>
-<summary>Run module packaging and existing local API checks</summary>
+<summary><strong>Run module packaging and existing local API checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-api -am -DskipTests package
@@ -258,4 +258,4 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 These local contracts do not establish remote API authorization or application writes.
 See [Testing](../docs/testing/Testing.md) for selection and evidence boundaries.
 
-Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/Module_Test_Ownership.md#java-package-migration). Build Core/API from the same qualified checkpoint; see [artifact coherence](../docs/Module_Test_Ownership.md#coherent-artifact-versions).
+Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/testing/Module_Test_Ownership.md#java-package-migration). Build Core/API from the same qualified checkpoint; see [artifact coherence](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).

@@ -28,7 +28,7 @@ behavior rather than duplicate implementation tokens.
 Run from an isolated reactor copy:
 
 <details>
-<summary>Run Execution commands</summary>
+<summary><strong>Run Execution commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suites/framework-reporting.xml" test

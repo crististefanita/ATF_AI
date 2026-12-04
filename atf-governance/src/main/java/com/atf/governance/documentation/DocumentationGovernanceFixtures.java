@@ -52,13 +52,13 @@ public final class DocumentationGovernanceFixtures {
                 + "<a id=\"start\"></a>\n## Build and verify\n\nRun current checks in the documented staging copy.\n\n"
                 + "<a id=\"consumer-migration\"></a>\n## Configure and migrate\n\nUse the declared module coordinates.\n\n"
                 + "## Read by task\n\n[Governance](docs/governance/README.md)\n\n"
-                + "[Failure hints](docs/governance/Failure_Diagnostics.md)\n\n"
+                + "[Failure hints](docs/governance/guides/Failure_Diagnostics.md)\n\n"
                 + "[Coverage](atf-atlas/Coverage_Map.md)\n\n[Artifacts](artifacts/README.md)\n\n"
                 + "[Documentation index](docs/README.md)\n\n[Feedback](docs/feedback/README.md)\n");
         fixture.write("docs/Architecture.md", "# Architecture\n\n## Runtime\n\n" + diagram());
         fixture.write("docs/testing/Testing.md", "# Testing\n\nRun the maintained suites in staging.\n");
         fixture.write("docs/testing/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
-        fixture.write("docs/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
+        fixture.write("docs/testing/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
         String modules = GovernanceFiles.MODULES.stream().map(module -> "<module>" + module + "</module>")
                 .collect(java.util.stream.Collectors.joining());
         fixture.write("pom.xml", "<project><groupId>com.ai</groupId><artifactId>atf-parent</artifactId><version>1.0.0</version>"
@@ -90,7 +90,7 @@ public final class DocumentationGovernanceFixtures {
         fixture.write("docs/governance/README.md", "# Governance\n\n[Policy](Code_And_Documentation_Policy.md)\n");
         fixture.write("docs/governance/Code_And_Documentation_Policy.md", "# Code and documentation policy\n\nAuthored identifiers, comments and messages MUST be written in English.\n");
         fixture.write("docs/governance/Readme_Editions.md", "# Documentation editions\n\nEnglish and Romanian documentation editions use the same project routes.\n");
-        fixture.write("docs/governance/Failure_Diagnostics.md", "# Governance failure diagnostics\n\nPreserve observed findings, owned repair hints and verification.\n");
+        fixture.write("docs/governance/guides/Failure_Diagnostics.md", "# Governance failure diagnostics\n\nPreserve observed findings, owned repair hints and verification.\n");
         fixture.write("atf-atlas/Coverage_Map.md", "# Coverage map\n\n[Contracts](../atf-core/README.md)\n");
         for (String module : java.util.stream.Stream.concat(GovernanceFiles.MODULES.stream(), java.util.stream.Stream.of("atf-atlas"))
                 .collect(java.util.stream.Collectors.toList())) {

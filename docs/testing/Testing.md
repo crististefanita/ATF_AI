@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: from a change to an observable claim</summary>
+<summary><strong>Legend: from a change to an observable claim</strong></summary>
 
 - Arrows show the review sequence, not runtime dependencies.
 - The expected result comes from the contract; the observation comes from execution.
@@ -40,7 +40,7 @@ flowchart LR
 | Application journey | An existing target workflow | Independent business oracle on the configured deployment | Applies only to the executed scenario and context |
 
 The existing TestNG XML suites select execution. These boundaries describe what
-their results can establish; [module ownership](../Module_Test_Ownership.md) identifies the test owner.
+their results can establish; [module ownership](Module_Test_Ownership.md) identifies the test owner.
 
 <a id="test-design-contracts"></a>
 ## Three lanes, explicit proof
@@ -58,7 +58,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: execution paths and provider alternatives</summary>
+<summary><strong>Legend: execution paths and provider alternatives</strong></summary>
 
 - Solid arrows mean execution or delegation; the provider branches are alternatives.
 - API owns request budgets, retries and response assertions.
@@ -183,8 +183,8 @@ for the selected integration and reader checks.
 |---|---|
 | Prepare browsers, configure a run or select commands | [Command cookbook](Testing_Commands.md) |
 | Structure fixtures, services, flows and validations | [Readable test design](Test_Design_Best_Practices.md) |
-| Locate source, tests and shared helpers | [Module ownership](../Module_Test_Ownership.md) |
-| Prepare an isolated validation copy and retain evidence | [Development](../Development.md) |
+| Locate source, tests and shared helpers | [Module ownership](Module_Test_Ownership.md) |
+| Prepare an isolated validation copy and retain evidence | [Development](Development.md) |
 
 Invoke the standalone entry point from the committed checkout and run manual native
 recipes from the reactor root of a validation copy. Keep builds and caches in

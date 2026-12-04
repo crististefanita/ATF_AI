@@ -20,7 +20,7 @@ The Playwright adapter implements Core UI contracts with Playwright. Consumers k
 |---|---|---|
 | [Core](../atf-core/README.md) | Neutral contracts, configuration and lifecycle | `compile` |
 | Playwright | Browser sessions, actions and observations | `compile` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 | Mockito | Isolated collaborator substitution in owned tests | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: selection and session ownership</summary>
+<summary><strong>Legend: selection and session ownership</strong></summary>
 
 - Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery.
 - The provider creates the Playwright engine; UIActions uses it through the neutral contract.
@@ -79,7 +79,7 @@ Configure the consumer before TestNG starts, using its configuration file or
 equivalent JVM properties:
 
 <details>
-<summary>Complete configuration and consumer example</summary>
+<summary><strong>Complete configuration and consumer example</strong></summary>
 
 ```properties example
 ui.engine=playwright
@@ -140,11 +140,11 @@ retains its separate native-browser proof boundary.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 Provider contracts stay under com.ui.engine.playwright beside their implementation namespace. Their current package access is deliberate; test fixtures do not widen the public runtime API.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
@@ -153,7 +153,7 @@ See the [verification package map](../docs/Module_Test_Ownership.md#verification
 From an isolated reactor copy:
 
 <details>
-<summary>Run Verification commands</summary>
+<summary><strong>Run Verification commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test

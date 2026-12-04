@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show review inputs and acceptance gates.
 - An archived style rule informs the current contract; it does not certify today's source or replace inspection of the generated document.
@@ -27,7 +27,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References and review scope</summary>
+<summary><strong>References and review scope</strong></summary>
 
 The [knowledge records](../knowledge/atlas-contracts.json) preserve pinned Git
 digests and excerpts. The [component cases](diagrams/diagram-layout.test.mjs)
@@ -89,7 +89,7 @@ Measure the actual rendered bounds; a wide outer page does not prove a wide map.
 width; stretching the surrounding page does not repair a capped diagram.
 
 <details>
-<summary>Focused component command</summary>
+<summary><strong>Focused component command</strong></summary>
 
 ```powershell
 node --test tools/atlas/reader/atlas-reading.test.mjs tools/atlas/calibration/atlas-fit.test.mjs tools/atlas/reader/atlas-reader-graphs.test.mjs tools/atlas/calibration/atlas-calibration.test.mjs tools/atlas/calibration/atlas-trace.test.mjs

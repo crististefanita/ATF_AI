@@ -5,7 +5,7 @@ with the [ATF_AI overview](../../README.md); reviews and evidence belong to
 [artifacts](../quality/Review_Evidence.md).
 
 <details>
-<summary>Technical contract for edition maintenance</summary>
+<summary><strong>Technical contract for edition maintenance</strong></summary>
 
 ## Ownership and scope
 
@@ -48,7 +48,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show delivery order; the dashed arrow returns observed drift to its owner.
 - Checks follow full-text review.
@@ -81,7 +81,7 @@ principle rows. Non-document source must remain identical between editions.
 From a disposable reactor root, select an existing peer snapshot:
 
 <details>
-<summary>Check the complete paired documentation editions</summary>
+<summary><strong>Check the complete paired documentation editions</strong></summary>
 
 ```powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
@@ -145,7 +145,7 @@ full pair. The maintained Atlas retrieval is deterministic lexical retrieval;
 it supplies no translation service or semantic language guarantee.
 
 <details>
-<summary>Retrieve policy context for a bilingual documentation review</summary>
+<summary><strong>Retrieve policy context for a bilingual documentation review</strong></summary>
 
 ```powershell
 node tools/atlas/publication/atlas-report.mjs retrieve --query "English documentation governance evidence complete source review"

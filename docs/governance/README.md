@@ -13,12 +13,12 @@ The seven-module reactor gives [API](../../atf-api/README.md) and [governance](.
 | Question | Canonical owner |
 |---|---|
 | How should code, existing tests and documentation be reviewed? | [Code and documentation policy](Code_And_Documentation_Policy.md) |
-| How do I understand a failure and verify its correction? | [Failure diagnostics and exact negative controls](Failure_Diagnostics.md) |
+| How do I understand a failure and verify its correction? | [Failure diagnostics and exact negative controls](guides/Failure_Diagnostics.md) |
 | How are English and Romanian documents kept equivalent? | [Documentation editions](Readme_Editions.md) |
 | Which module owns the changed contract? | [Architecture](../Architecture.md) and its linked module guide |
 | Which existing tests protect it? | [Atlas coverage map](../../atf-atlas/Coverage_Map.md) and [Testing](../testing/Testing.md) |
 | What remains unresolved, and what would close it? | [Feedback](../feedback/README.md) |
-| Where do validation and synchronization happen? | [Development](../Development.md) |
+| Where do validation and synchronization happen? | [Development](../testing/Development.md) |
 | Which code and test practices are executable rules? | [Imports, ownership and stable regression policy](Code_And_Documentation_Policy.md) |
 | How are generated reports separated from maintained sources? | [Artifacts](../../artifacts/README.md) and [report archive](../../artifacts/reports/README.md) |
 
@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - The flow connects a factual claim to its owner and proof.
 - A failed check returns to the responsible source or document; it does not authorize weakening the check.
@@ -76,7 +76,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows separate automated checks from semantic and visual review.
 - Both paths contribute evidence; neither path alone certifies a translation or complete runtime behavior.
@@ -90,13 +90,15 @@ The supported style checks apply to all maintained Markdown.
 - Module and package READMEs own their specific contracts and local verification.
 - Table-cell limits flag dense prose for restructuring; they do not replace review at the rendered width.
 - Literal code stays English in both editions, and historical observations retain their captured source and selection.
-- The [failure guide](Failure_Diagnostics.md) explains the emitted location, rule, repair hint, owner and recheck command.
+- The [failure guide](guides/Failure_Diagnostics.md) explains the emitted location, rule, repair hint, owner and recheck command.
 
-See [test ownership and package migration](../Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
+See [test ownership and package migration](../testing/Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
 
-The [documentation standard](Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.
+The [documentation standard](guides/Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.
 
-[Portable review adoption](Portable_Review_Adoption.md) owns candidate triage
+[Portable review adoption](guides/Portable_Review_Adoption.md) owns candidate triage
 and the evidence required before reusing a rule in another project.
 
 [Shared governance](shared/README.md) distinguishes reusable mechanisms, local acceptance and evidence authority.
+
+[Test change register](ATF_Test_Changes_Baseline.md) · [Governance guides](guides/README.md).

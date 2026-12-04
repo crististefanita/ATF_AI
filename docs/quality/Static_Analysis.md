@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: execution, evidence and review</summary>
+<summary><strong>Legend: execution, evidence and review</strong></summary>
 
 - Arrows describe one source checkpoint.
 - A successful analyzer process establishes execution; findings still need review.
@@ -95,7 +95,7 @@ isolated execution. Start from the repository root of a committed checkout with
 the maintained Node.js `>=24.22.3 <25`, full JDK 21, Maven and Git environment.
 
 <details>
-<summary>Inspect the trusted plan and run the maintained quality audit</summary>
+<summary><strong>Inspect the trusted plan and run the maintained quality audit</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs quality --plan
@@ -145,7 +145,7 @@ SpotBugs must include both compiled outputs. PMD does not enumerate clean files,
 so its scope relies on the validated configuration and completed producer.
 
 <details>
-<summary>Build and run the maintained audit</summary>
+<summary><strong>Build and run the maintained audit</strong></summary>
 
 Requirements: the maintained JDK/Maven environment, Git and MAVEN_HOME, or the
 explicit --maven-home option. Choose a new output directory outside the checkout.
@@ -188,7 +188,7 @@ The runner does not create an ASCII fallback after a Unicode launch failure.
 </details>
 
 <details>
-<summary>Evidence layout and interpretation</summary>
+<summary><strong>Evidence layout and interpretation</strong></summary>
 
 ```text
 quality-audit-001/
@@ -215,7 +215,7 @@ readers retain their own styling; they are separate from Extent test reports.
 
 <a id="run-analysis"></a>
 <details>
-<summary>Run each tool from an isolated reactor root</summary>
+<summary><strong>Run each tool from an isolated reactor root</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pquality-audit "-DskipTests" package spotbugs:spotbugs
@@ -295,7 +295,7 @@ connects that knowledge to maintained code and tests.
 <a id="shared-quality-profile"></a>
 ## Distributed rule profile
 
-The [project adapter](../../tools/quality/rulesets.mjs) loads the PMD and Checkstyle profile from the J0 archive. ATF_AI selects the `com.atf.governance` package.
+The [project adapter](../../tools/quality/rulesets.mjs) loads the shared PMD and Checkstyle profile. The [archive owner](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) maintains the common rules. ATF_AI selects the `com.atf.governance` package.
 
 - **Configuration.** The component test compares both files consumed by Maven with the published profile and identifies the file and first differing line.
 - **Execution.** Native reports retain the actual analyzer results for the reviewed source.

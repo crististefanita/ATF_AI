@@ -17,7 +17,7 @@ Bundle -->|publishes selected Extent| Reader["Local report index"]
 ```
 
 <details>
-<summary>Legend: preservation and selection</summary>
+<summary><strong>Legend: preservation and selection</strong></summary>
 
 - The run bundle ties the approved selection and native results to a source revision.
 - The local index links the selected Extent reader and its publication receipt.
@@ -101,7 +101,7 @@ An absent report, skipped check or failed producer supplies no passing evidence.
 ## Verification
 
 <details>
-<summary>Check publication layout and negative controls</summary>
+<summary><strong>Check publication layout and negative controls</strong></summary>
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
@@ -114,7 +114,7 @@ The layout checker verifies the publication receipt, Extent markup, index links
 and required local assets. Native data stays in its own run bundle.
 
 <details>
-<summary>Verify the registered paths and hashes of an existing run</summary>
+<summary><strong>Verify the registered paths and hashes of an existing run</strong></summary>
 
 Replace recorded-run-id with the directory name of the captured run.
 

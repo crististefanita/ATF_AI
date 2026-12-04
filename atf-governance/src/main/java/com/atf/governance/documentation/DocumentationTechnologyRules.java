@@ -75,7 +75,7 @@ final class DocumentationTechnologyRules {
                 {"Playwright", "atf-playwright/README.md", "", ""},
                 {"Selenium WebDriver", "atf-selenium/README.md", "", ""},
                 {"ExtentReports", "atf-reporting/README.md", "", "optional"},
-                {"Mockito", "docs/Module_Test_Ownership.md", "", "test"},
+                {"Mockito", "docs/testing/Module_Test_Ownership.md", "", "test"},
                 {"ArchUnit", "atf-governance/README.md", "", "test"},
                 {"SpotBugs + PMD/CPD + Checkstyle", "docs/quality/Static_Analysis.md", "", "discovery"},
                 {"JaCoCo", "docs/quality/Test_Coverage.md", "pom.xml", "discovery"},
@@ -285,7 +285,7 @@ final class DocumentationTechnologyRules {
                     if (!cells.get(0).contains("](../" + artifact + "/README.md)"))
                         findings.add(location + label + " needs its actual module owner route");
                 } else if (label.equals("Core fixtures")
-                        && !cells.get(0).contains("](../docs/Module_Test_Ownership.md)")) {
+                        && !cells.get(0).contains("](../docs/testing/Module_Test_Ownership.md)")) {
                     findings.add(location + "Core fixtures need the private verification owner route");
                 }
             }

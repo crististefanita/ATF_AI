@@ -23,7 +23,7 @@ Reporting implements Core’s neutral ReportingBackend contract and translates T
 | ExtentReports | HTML publication, steps and attachments | `compile` |
 | [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
 | [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 | Mockito | Isolated collaborator substitution in owned tests | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
@@ -44,7 +44,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: selection, ownership and outcomes</summary>
+<summary><strong>Legend: selection, ownership and outcomes</strong></summary>
 
 - Arrows show TestNG lifecycle and neutral Core step events reaching the Extent backend.
 - This module owns publication, sessions, attachments and finalization.
@@ -92,11 +92,11 @@ and [existing screenshot contracts](src/test/java/com/reporting/contract/screens
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 Report components and helpers use com.reporting.contract; the native backend test stays collocated in com.reporting. One metadata-only UI subject represents UI lifecycle in report fixtures. That exact exception cannot contain executable tests.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
@@ -105,7 +105,7 @@ See the [verification package map](../docs/Module_Test_Ownership.md#verification
 From an isolated reactor copy:
 
 <details>
-<summary>Run Verification commands</summary>
+<summary><strong>Run Verification commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
@@ -120,4 +120,4 @@ lifecycle and presentation behavior. [Testing](../docs/testing/Testing.md) also 
 aggregate and real-browser artifact acceptance. Inspect the emitted
 reports and attachments as well as the test result.
 
-Backend checks and private report fixtures belong to this module. The aggregate Extent reader represents the reporting local selection; other modules retain separate native results. See [test ownership](../docs/Module_Test_Ownership.md).
+Backend checks and private report fixtures belong to this module. The aggregate Extent reader represents the reporting local selection; other modules retain separate native results. See [test ownership](../docs/testing/Module_Test_Ownership.md).

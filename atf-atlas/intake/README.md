@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show the analysis sequence.
 - Every factual conclusion routes to observed source or a preserved execution result.

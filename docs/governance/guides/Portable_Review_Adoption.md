@@ -2,7 +2,7 @@
 
 Portable review helps an owner decide which source rules fit a project. It
 retains candidates and repair hints; the target's maintained tests still own
-acceptance. [Invocation and exits](Code_And_Documentation_Policy.md#portable-project-review)
+acceptance. [Invocation and exits](../Code_And_Documentation_Policy.md#portable-project-review)
 define the executable boundary.
 
 ## From observation to an owned rule
@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: adoption decisions</summary>
+<summary><strong>Legend: adoption decisions</strong></summary>
 
 - Arrows describe the review process.
 - The owner classifies candidates and proves the proposed local rule with positive, negative and repaired cases.
@@ -59,7 +59,7 @@ permit nine files; retain its named identities and growth/substitution controls.
 Neither situation authorizes increasing this framework's own limits.
 
 <details>
-<summary>Record an auditable decision</summary>
+<summary><strong>Record an auditable decision</strong></summary>
 
 | Evidence | Record |
 |---|---|
@@ -92,10 +92,10 @@ roots and effective Maven settings need native build evidence. Syntax-only parsi
 permits unresolved dependencies.
 
 <details>
-<summary>Syntax parser isolation</summary>
+<summary><strong>Syntax parser isolation</strong></summary>
 
-Both [type inspection](../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java)
-and [portable Java review](../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
+Both [type inspection](../../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java)
+and [portable Java review](../../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
 clear caller class, source and annotation-processor search paths. They parse
 explicit inputs without inheriting the caller's dependency search.
 
@@ -106,7 +106,7 @@ qualify a change; elapsed time is an observation, never a flaky test threshold.
 </details>
 
 <details>
-<summary>Declared build facts and native qualification</summary>
+<summary><strong>Declared build facts and native qualification</strong></summary>
 
 | Reader | Uses | Proof boundary |
 |---|---|---|
@@ -149,5 +149,5 @@ A candidate count is neither a defect count nor a project ranking. Another
 JDK distribution on the same OS narrows one risk; another OS and a different
 Java language level need independent qualification.
 
-Use the [feedback owner](../feedback/Module_Architecture.md#m-014) for remaining
-adoption work and the [module guide](../../atf-governance/README.md) for rule ownership.
+Use the [feedback owner](../../feedback/Module_Architecture.md#m-014) for remaining
+adoption work and the [module guide](../../../atf-governance/README.md) for rule ownership.

@@ -13,7 +13,7 @@ owner guides keep the detailed contract, and feedback keeps reproducible gaps.
 | How do fixtures, actions and validations make tests readable? | [Test design](testing/Test_Design_Best_Practices.md) |
 | How do I run and interpret the free code-quality audit? | [Static analysis](quality/Static_Analysis.md) |
 | Which existing checks establish the behavior I changed? | [Testing](testing/Testing.md) and [Atlas coverage map](../atf-atlas/Coverage_Map.md) |
-| Where should edits, validation copies, caches and evidence live? | [Development](Development.md) |
+| Where should edits, validation copies, caches and evidence live? | [Development](testing/Development.md) |
 | How should code, tests, READMEs and diagrams be reviewed? | [Governance policies](governance/README.md) |
 | How do UI/API lifecycle, steps and reporting contracts work? | Living architecture in [Markdown](Living_Architecture_UI_API_doc_v1_0.md) and [HTML](Living_Architecture_UI_API_doc_v1_0.html) |
 | Which acceptance criteria remain open? | [Feedback and TODOs](feedback/README.md) |
@@ -49,4 +49,4 @@ The [code and documentation policy](governance/Code_And_Documentation_Policy.md)
 - The separate [Atlas](../atf-atlas/README.md) connects capabilities to existing source/tests and their proof limits.
 - Link to these owners rather than copying their contracts into another guide.
 
-See [test ownership and package migration](Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
+See [test ownership and package migration](testing/Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.

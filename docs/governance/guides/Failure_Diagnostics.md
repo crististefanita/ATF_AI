@@ -8,7 +8,7 @@ maintained recheck selection. Hints describe plausible corrections; they do not
 establish the root cause or authorize weakening a contract.
 
 The shared formatter belongs to
-[GovernanceFiles](../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java).
+[GovernanceFiles](../../../atf-governance/src/main/java/com/atf/governance/GovernanceFiles.java).
 Architecture, documentation and English-source checks retain their existing
 validators and finding codes. Messages and comments remain English in both
 editions. This is existing test support, with no runtime service or rule module.
@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show a correction based on observed evidence.
 - A failed recheck returns to investigation; a suggested repair becomes verified only through inspection and execution.
@@ -47,7 +47,7 @@ producer; file/suite findings remain at that scope. An empty list means no
 findings were supplied, not that every guard ran.
 
 An actual IMPORT-WILDCARD finding retains its Java path and rule token, explains
-explicit imports, links the [import owner](Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
+explicit imports, links the [import owner](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
 and selects FrameworkArchitectureGovernanceTest. DOC-LINK selects documentation
 governance; ENG-COMMENT selects JavaSourceScannerTest. The original evidence is
 independent of these explanatory fields.
@@ -56,18 +56,18 @@ independent of these explanatory fields.
 
 | Finding family | Canonical contract | Constructive correction |
 |---|---|---|
-| Reactor, coordinates, dependencies and cycles | [Module ownership](../Architecture.md#module-ownership) | Reconcile the reported POM/profile and existing graph |
-| SDK, source reference and providers | [Provider composition](../Architecture.md#provider-composition) | Keep concrete implementations in their existing adapters |
-| Imports and package/source layout | [Code policy](Code_And_Documentation_Policy.md) | Name dependencies explicitly; remove duplicate/shadow ownership |
-| Waits, console, interruption and paths | [Execution and paths](Code_And_Documentation_Policy.md#visibility-and-execution) | Use established owners and caller-supplied roots |
-| Suite wiring and inventory | [Existing-test quality](Code_And_Documentation_Policy.md#existing-test-quality) | Restore the affected existing regression and supported selection |
+| Reactor, coordinates, dependencies and cycles | [Module ownership](../../Architecture.md#module-ownership) | Reconcile the reported POM/profile and existing graph |
+| SDK, source reference and providers | [Provider composition](../../Architecture.md#provider-composition) | Keep concrete implementations in their existing adapters |
+| Imports and package/source layout | [Code policy](../Code_And_Documentation_Policy.md) | Name dependencies explicitly; remove duplicate/shadow ownership |
+| Waits, console, interruption and paths | [Execution and paths](../Code_And_Documentation_Policy.md#visibility-and-execution) | Use established owners and caller-supplied roots |
+| Suite wiring and inventory | [Existing-test quality](../Code_And_Documentation_Policy.md#existing-test-quality) | Restore the affected existing regression and supported selection |
 | Markdown structure, route or diagram | [Documentation and rendering](#documentation-and-rendering) | Repair the real target, syntax or explanatory legend |
-| Examples, commands and defaults | [Testing](../testing/Testing.md) | Align examples with actual public APIs and declarations |
-| Documentation editions | [Edition contract](Readme_Editions.md) | Preserve code, links, anchors, commands, topology and identical non-document source |
-| Inline code or numeric translation facts | [Protected documentation facts](Readme_Editions.md#existing-executable-checks) | Compare the reported code span or numeric row with its canonical source; retain semantic review |
-| Living architecture pair | [Essential source](../Living_Architecture_UI_API_doc_v1_0.md) | Synchronize HTML/Markdown, source digest and navigation |
-| Feedback state and lifecycle | [Feedback rubric](../feedback/README.md) | Retain baseline assessments and close only proven criteria |
-| English source/prose and data exceptions | [English requirement](Code_And_Documentation_Policy.md#english-source-and-comments) | Translate authored text and keep reviewed external data exact |
+| Examples, commands and defaults | [Testing](../../testing/Testing.md) | Align examples with actual public APIs and declarations |
+| Documentation editions | [Edition contract](../Readme_Editions.md) | Preserve code, links, anchors, commands, topology and identical non-document source |
+| Inline code or numeric translation facts | [Protected documentation facts](../Readme_Editions.md#existing-executable-checks) | Compare the reported code span or numeric row with its canonical source; retain semantic review |
+| Living architecture pair | [Essential source](../../Living_Architecture_UI_API_doc_v1_0.md) | Synchronize HTML/Markdown, source digest and navigation |
+| Feedback state and lifecycle | [Feedback rubric](../../feedback/README.md) | Retain baseline assessments and close only proven criteria |
+| English source/prose and data exceptions | [English requirement](../Code_And_Documentation_Policy.md#english-source-and-comments) | Translate authored text and keep reviewed external data exact |
 
 Do not remove assertions, skip a gate, enable an opt-in product selection, add a
 dummy route or expand an exemption just to silence a failure. If the rule is
@@ -96,7 +96,7 @@ does not render Mermaid or certify appearance. Preserve an approved root map
 unless an observed mismatch requires a scoped correction.
 
 For documentation translations use the explicit peer input in
-[README editions](Readme_Editions.md#synchronization-and-review). A local edition
+[README editions](../Readme_Editions.md#synchronization-and-review). A local edition
 check alone does not establish cross-branch identity.
 
 DOC-TITLE, DOC-HEADING, DOC-FENCE-LANGUAGE and DOC-EDITORIAL apply to every
@@ -125,7 +125,7 @@ formatter does not convert every exception into a classified result.
 From an isolated reactor copy, run the existing owners:
 
 <details>
-<summary>Run Verification and feedback commands</summary>
+<summary><strong>Run Verification and feedback commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,JavaSourceScannerTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -136,13 +136,13 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,D
 These guards verify supported source/documentation contracts and diagnostic
 controls. Runtime regression outcomes remain separate evidence. Record the exact
 selection, original failure, investigated cause, correction, successful recheck
-and proof limit in [feedback](../feedback/README.md). Preserve original reports
-through the [report archive](../../artifacts/reports/README.md).
+and proof limit in [feedback](../../feedback/README.md). Preserve original reports
+through the [report archive](../../../artifacts/reports/README.md).
 
 Readability findings explain whether to split a decision, compare alternatives in
 a table, use parallel bullets or draw a real flow with a legend. Command
 disclosure failures require closed details, a descriptive summary and visible
 prerequisites. Translation findings distinguish a supported language signal,
 unchanged source prose, technical drift and stale full-text review; follow the
-[whole-document review](Readme_Editions.md#whole-document-review) before renewing
+[whole-document review](../Readme_Editions.md#whole-document-review) before renewing
 the paired hashes. A corrected hash alone is not a semantic repair.

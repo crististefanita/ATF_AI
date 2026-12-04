@@ -1,7 +1,7 @@
 # Modular architecture feedback
 
 Only pending module work belongs here. Stable responsibilities live in
-[module ownership](../Module_Test_Ownership.md), [documentation rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
+[module ownership](../testing/Module_Test_Ownership.md), [documentation rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners)
 and the [audit guide](../quality/Static_Analysis.md). Original completed reviews remain in Git.
 
 <a id="m-014"></a>
@@ -13,7 +13,7 @@ Baseline quality 86 (correctness 90 / verification 85 / clarity 82).
 
 Portable findings retain explicit metrics and structured source identities.
 J1 calibration distinguishes its owned style and cohesion baselines from pending
-presentation recommendations. The [adoption contract](../governance/Portable_Review_Adoption.md)
+presentation recommendations. The [adoption contract](../governance/guides/Portable_Review_Adoption.md)
 keeps target decisions separate from the source-review verdict.
 
 - Resolve the remaining J1 presentation recommendations against its approved
@@ -52,7 +52,7 @@ the Markdown projection and structural checks.
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
-<summary>Retained routes for completed module decisions</summary>
+<summary><strong>Retained routes for completed module decisions</strong></summary>
 
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
@@ -117,11 +117,11 @@ Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 | Decision area | Stable owner |
 |---|---|
-| Local test levels and native counts | [Test owners](../Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
+| Local test levels and native counts | [Test owners](../testing/Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
 | Native TAP and Surefire reconciliation | [Testing strategy](../testing/Testing.md#native-test-evidence) |
 | Rechecking a saved Node verdict | [Shared reader and original log](../governance/shared/README.md) |
 | Collection-validation proof | [API contract](../../atf-api/README.md#collection-validation) |
-| Module and application boundaries | [Ownership map](../Module_Test_Ownership.md) |
+| Module and application boundaries | [Ownership map](../testing/Module_Test_Ownership.md) |
 | API client and validation | [API contract](../../atf-api/README.md) |
 | Documentation evaluator extraction | [Rule owners](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners) |
 | Native audit execution | [Audit guide](../quality/Static_Analysis.md) |

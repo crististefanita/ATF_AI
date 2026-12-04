@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: mechanisms and project decisions</summary>
+<summary><strong>Legend: mechanisms and project decisions</strong></summary>
 
 - Source facts describe syntax without resolving application dependencies.
 - Local policy chooses the accepted modules, runners and owners.
@@ -31,7 +31,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References: implementation and retained contracts</summary>
+<summary><strong>References: implementation and retained contracts</strong></summary>
 
 - [Module boundary](../../../atf-governance/README.md#module-boundary) owns the verification entry point.
 - [Architecture rules](../../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) retain project decisions.

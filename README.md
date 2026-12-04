@@ -32,7 +32,7 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | Playwright | Browser automation through the shared UI contract | [atf-playwright](atf-playwright/README.md) |
 | Selenium WebDriver | Alternative browser implementation of the UI contract | [atf-selenium](atf-selenium/README.md) |
 | ExtentReports | HTML reports and execution evidence | [atf-reporting](atf-reporting/README.md) · optional |
-| Mockito | Mocks for isolated component checks | [Module checks](docs/Module_Test_Ownership.md) · `test` |
+| Mockito | Mocks for isolated component checks | [Module checks](docs/testing/Module_Test_Ownership.md) · `test` |
 | ArchUnit | Compiled dependency boundaries | [Governance](atf-governance/README.md) · `test` |
 | SpotBugs + PMD/CPD + Checkstyle | Optional auditable code-quality discovery | [Static analysis](docs/quality/Static_Analysis.md) · build |
 | JaCoCo | Optional line and branch coverage of selected tests | [Coverage](docs/quality/Test_Coverage.md) · [Profile](pom.xml) · build |
@@ -68,7 +68,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show selected compile dependencies.
 - Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
@@ -92,7 +92,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show the active contract path.
 - Dotted arrows show optional TestNG lifecycle reporting.
@@ -111,10 +111,10 @@ flowchart LR
 <a id="start"></a>
 ## Build and verify
 
-Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/Development.md), then run from its reactor root.
+Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/testing/Development.md), then run from its reactor root.
 
 <details>
-<summary>Run the default, browser and aggregate selections</summary>
+<summary><strong>Run the default, browser and aggregate selections</strong></summary>
 
 ```powershell
 mvn -B -ntp test
@@ -139,7 +139,7 @@ Default runs native module checks and existing framework/governance regressions.
 Replace historical `com.ai:test-framework` with `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` for REST, any required browser adapter and optional `com.ai:atf-reporting:1.0.0`. API flows need no browser or reporting module. `atf-tests` holds repository checks and product fixtures; it is not a consumer runtime API.
 
 
-Java packages now use com.api, com.ui, com.reporting, com.support and com.atf. See [migration and test ownership](docs/Module_Test_Ownership.md) for imports, owners and JAR boundaries.
+Java packages now use com.api, com.ui, com.reporting, com.support and com.atf. See [migration and test ownership](docs/testing/Module_Test_Ownership.md) for imports, owners and JAR boundaries.
 
 <a id="maintenance-and-feedback"></a>
 ## Maintenance and feedback
@@ -159,7 +159,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: the maintenance loop</summary>
+<summary><strong>Legend: the maintenance loop</strong></summary>
 
 - The feedback item records a concrete gap; the implementation and POMs establish ownership.
 - The smallest relevant component or governance check qualifies the repair.
@@ -171,8 +171,8 @@ flowchart LR
 | Review question | Maintained owner |
 |---|---|
 | What is pending, and what closes it? | [Feedback and observable criteria](docs/feedback/README.md) |
-| Which test belongs in which module? | [Test ownership](docs/Module_Test_Ownership.md) · [Test design](docs/testing/Test_Design_Best_Practices.md) |
-| What protects code and documentation? | [Governance policy](docs/governance/Code_And_Documentation_Policy.md) · [Failure hints](docs/governance/Failure_Diagnostics.md) |
+| Which test belongs in which module? | [Test ownership](docs/testing/Module_Test_Ownership.md) · [Test design](docs/testing/Test_Design_Best_Practices.md) |
+| What protects code and documentation? | [Governance policy](docs/governance/Code_And_Documentation_Policy.md) · [Failure hints](docs/governance/guides/Failure_Diagnostics.md) |
 | How are analyzer findings reviewed? | [Auditable static analysis](docs/quality/Static_Analysis.md) |
 
 
@@ -184,8 +184,8 @@ flowchart LR
 | Understand module and provider boundaries | [Architecture](docs/Architecture.md) |
 | Select checks and interpret their proof | [Testing](docs/testing/Testing.md) |
 | Configure a consumer browser | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
-| Review a code, test or documentation change | [Governance](docs/governance/README.md) · [Failure hints](docs/governance/Failure_Diagnostics.md) |
+| Review a code, test or documentation change | [Governance](docs/governance/README.md) · [Failure hints](docs/governance/guides/Failure_Diagnostics.md) |
 | Understand detailed UI/API lifecycle contracts | Living architecture in [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |
 | Trace capabilities or preserve reports | [Atlas coverage map](atf-atlas/Coverage_Map.md) · [Artifacts](artifacts/README.md) |
-| Write a README or diagram | [Documentation best practices](docs/governance/Documentation_Best_Practices.md) |
+| Write a README or diagram | [Documentation best practices](docs/governance/guides/Documentation_Best_Practices.md) |
 | Browse the complete documentation map | [Documentation index](docs/README.md) |

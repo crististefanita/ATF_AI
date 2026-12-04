@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — implementation, policy and limits</summary>
+<summary><strong>Legend — implementation, policy and limits</strong></summary>
 
 - The loader validates every archived and extracted file before importing an approved entry point.
 - The project retains source subjects and evidence authority; shared mechanisms cannot invent acceptance.
@@ -34,7 +34,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — maintained owners</summary>
+<summary><strong>References — maintained owners</strong></summary>
 
 [Governance](../atf-governance/README.md), [testing strategy](../docs/testing/Testing.md), [profile](governance/governance-profile.mjs) and [loader bridge](governance/common-tools.mjs).
 
@@ -51,7 +51,7 @@ An altered loader, missing archive, escaping member, extra cache file or empty r
 The optional tools revision is pinned separately from the unchanged Java library. Native adoption checks compare every maintained facade's actual exported bindings with the loaded shared module, including a copied-function refusal and repaired control. They cover declared exports; arbitrary JavaScript equivalence and unrelated CLI effects remain outside that check.
 
 <details>
-<summary>Commands — existing component checks</summary>
+<summary><strong>Commands — existing component checks</strong></summary>
 
 ```powershell
 node --test tools/governance/common-tools.test.mjs tools/testing/catalog.test.mjs tools/testing/run.test.mjs

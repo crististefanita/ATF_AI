@@ -26,7 +26,7 @@ Governance applies the shared library to module boundaries, source discipline, t
 | [Playwright adapter](../atf-playwright/README.md) | Provider composition and browser verification | `test` |
 | [Selenium adapter](../atf-selenium/README.md) | Provider composition and browser verification | `test` |
 | [Reporting backend](../atf-reporting/README.md) | Optional Extent integration checks | `test` |
-| [Core fixtures](../docs/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
+| [Core fixtures](../docs/testing/Module_Test_Ownership.md) | Shared private verification helpers | `test` |
 
 `compile` supplies compilation and runtime APIs; `runtime` adds the execution binding. `provided` is compiler support; `test` stays in private module verification. The [module POM](pom.xml) owns direct declarations and inherited versions; transitive dependencies are not duplicated here.
 
@@ -46,7 +46,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: inspection and independent controls</summary>
+<summary><strong>Legend: inspection and independent controls</strong></summary>
 
 - Arrows show inspection and rule invocation.
 - A finding identifies the observed rule, owner and recheck.
@@ -70,7 +70,7 @@ The [API documentation evaluator](src/main/java/com/atf/governance/documentation
 owns configuration facts behind the existing Markdown facade.
 
 The [shared Markdown rules](../docs/governance/shared/README.md#reuse-and-local-responsibility)
-parse anchors, code spans, table cells and disclosures. The [fragment contract](../docs/governance/Documentation_Best_Practices.md#fragment-truth)
+parse anchors, code spans, table cells and disclosures. The [fragment contract](../docs/governance/guides/Documentation_Best_Practices.md#fragment-truth)
 defines supported targets and literal-context controls.
 
 ## Reusable project review
@@ -81,7 +81,7 @@ It retains exact inputs and candidates with hints without executing target code.
 The [portable contract](../docs/governance/Code_And_Documentation_Policy.md#portable-project-review)
 owns collapsed commands, scope, exits and proof limits.
 
-[Adoption](../docs/governance/Portable_Review_Adoption.md) owns triage against
+[Adoption](../docs/governance/guides/Portable_Review_Adoption.md) owns triage against
 the target's accepted rules before promotion into a local gate.
 
 | Owner | Contract |
@@ -106,20 +106,20 @@ of consumers of this rule JAR.
 
 <a id="verification-packages"></a>
 <details>
-<summary>Verification packages and private fixtures</summary>
+<summary><strong>Verification packages and private fixtures</strong></summary>
 
 The four portable source-review owners form the explicitly registered com.atf.governance.review family. Its growth/substitution control rejects unreviewed helper files.
 
 Rules and private controls use com.atf.governance. UI source-boundary checks live in its ui subgroup: they inspect architecture rather than own browser behavior. The same rule family governs every module test namespace.
 
-See the [verification package map](../docs/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
+See the [verification package map](../docs/testing/Module_Test_Ownership.md#verification-package-map) for owner rules, exact exceptions and migration obligations.
 
 </details>
 
 ## Execution
 
 <details>
-<summary>Run the owned gate or complete reactor</summary>
+<summary><strong>Run the owned gate or complete reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
@@ -133,8 +133,8 @@ and aggregate profiles retain independent selections. A focused result supplies
 its own evidence and does not replace complete reactor qualification.
 
 Use the [policy](../docs/governance/Code_And_Documentation_Policy.md),
-[module ownership](../docs/Module_Test_Ownership.md) and
-[diagnostic workflow](../docs/governance/Failure_Diagnostics.md) to inspect a failure.
+[module ownership](../docs/testing/Module_Test_Ownership.md) and
+[diagnostic workflow](../docs/governance/guides/Failure_Diagnostics.md) to inspect a failure.
 Preserve original outcomes, verify the repair and keep its proof boundary explicit.
 
 ## Rendered documentation review
@@ -145,7 +145,7 @@ desktop-width matrix. These optional tools require Node.js `>=24.22.3 <25`,
 as pinned by the tools descriptor. Node is not a Maven runtime dependency.
 
 <details>
-<summary>Run rendering component controls</summary>
+<summary><strong>Run rendering component controls</strong></summary>
 
 ```powershell
 node --test atf-governance/tools/readme-rendering.test.mjs
@@ -170,7 +170,7 @@ bound to their revisions, with the [policy limits](../docs/governance/Code_And_D
 
 Installed-adapter comparisons and registry discovery are verified here.
 Neutral actions belong to Core and real-browser contracts to each adapter;
-see [test owners](../docs/Module_Test_Ownership.md).
+see [test owners](../docs/testing/Module_Test_Ownership.md).
 
 ## Shared implementation and local acceptance
 

@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows are library dependencies.
 - Dotted arrows represent documentation traceability or test use;
@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows describe review and evidence assembly.
 - They are separate from the runtime dependency diagram above.
@@ -134,7 +134,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show authoring evidence questions, not invented runtime branches.
 - The [case contract](Report_Contract.md#behavior-cases-and-negative-observations) owns the fields.
@@ -146,10 +146,10 @@ flowchart LR
 
 ## Verification
 
-Run from an isolated reactor copy, following [Development](../docs/Development.md):
+Run from an isolated reactor copy, following [Development](../docs/testing/Development.md):
 
 <details>
-<summary>Run Verification commands</summary>
+<summary><strong>Run Verification commands</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show Core calls.
 - Dotted arrows identify provider implementations discovered through ServiceLoader; they are not Core module dependencies.

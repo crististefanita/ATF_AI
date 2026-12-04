@@ -8,7 +8,7 @@ meaning against the code before styling and rendering.
 
 Explain the purpose, consumer boundary, module roles and execution path before
 implementation detail. Keep the technology catalog collapsed. Make verification,
-configuration, evidence and the [feedback register](../feedback/README.md) easy to find.
+configuration, evidence and the [feedback register](../../feedback/README.md) easy to find.
 
 | Reader question | Preferred form |
 |---|---|
@@ -30,7 +30,7 @@ detail in the immediately adjacent closed legend. Node position alone is not a c
 - Inspect the rendered diagram at the declared desktop widths. Source syntax cannot prove readability or business truth.
 
 <details>
-<summary>Compact Mermaid baseline and a complete example</summary>
+<summary><strong>Compact Mermaid baseline and a complete example</strong></summary>
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: intent, ownership and evidence</summary>
+<summary><strong>Legend: intent, ownership and evidence</strong></summary>
 
 - The arrows select a bounded responsibility and retain its observed result.
 - This is a maintenance model; actual application behavior needs its selected tests.
@@ -103,7 +103,7 @@ headings and explicit anchor/heading IDs; it is a bounded repository parser.
 | HTML comment or fenced example | Create no target | Comment/fence interaction controls |
 | Inline code or escaped tag | Create no explicit HTML target | Literal rejection and real-target repair |
 
-The [source contract](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+The [source contract](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
 checks the exact anchor set, unresolved route and actual repair. Comments cannot
 consume heading suffixes or change the next call's parser state.
 Code-span offsets and the public Markdown facade retain their existing contract.

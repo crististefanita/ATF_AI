@@ -7,7 +7,7 @@ helpers, existing journeys and checks of product-page selectors. Governance owns
 installed-provider comparisons and complete-reactor inspection.
 
 The application module uses only com.api and com.ui package families under com,
-in both main and test. Its [package map](../atf-tests/README.md#package-map)
+in both main and test. Its [package map](../../atf-tests/README.md#package-map)
 distinguishes product checks, existing live journeys and product selector checks.
 Installed-provider checks retain both adapters in governance, even when their
 imports reference only Core interfaces. Provider-native suites load one adapter.
@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: test responsibility and proof</summary>
+<summary><strong>Legend: test responsibility and proof</strong></summary>
 
 - Arrows show verification responsibility.
 - Library-local results protect their declared contracts; product components and product selector checks have separate subjects.
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: runtime and verification classpaths</summary>
+<summary><strong>Legend: runtime and verification classpaths</strong></summary>
 
 - The solid runtime arrow represents a normal library dependency.
 - The dotted arrow exists only during verification.
@@ -85,7 +85,7 @@ the owned local selections once and retains separate per-module results.
 The aggregate profile now belongs to reporting. Its Extent reader covers the
 reporting module's local selection. It does not represent the complete reactor;
 the reactor's original Surefire reports remain the evidence for other owners.
-See the [command cookbook](testing/Testing_Commands.md) for exact selections.
+See the [command cookbook](Testing_Commands.md) for exact selections.
 
 ## Verification package map
 
@@ -95,16 +95,16 @@ implementation package to observe package-private behavior without widening APIs
 
 | Owner | Private verification packages | Representative source |
 |---|---|---|
-| atf-core | com.support, neutral com.ui, com.reporting | [Configuration contract](../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
-| atf-api | com.api.contract | [API execution contract](../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
-| atf-playwright | com.ui.engine.playwright | [Provider contract](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
-| atf-selenium | com.ui.engine.selenium | [Internal engine contract](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
-| atf-reporting | com.reporting.contract; native com.reporting | [Publication contract](../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
-| atf-governance | com.atf.governance and its ui subgroup | [UI boundary rule](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
-| atf-tests | com.api.tests and com.ui.tests | [Application package map](../atf-tests/README.md#package-map) |
+| atf-core | com.support, neutral com.ui, com.reporting | [Configuration contract](../../atf-core/src/test/java/com/support/config/ConfigManagerFileContractTest.java) |
+| atf-api | com.api.contract | [API execution contract](../../atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java) |
+| atf-playwright | com.ui.engine.playwright | [Provider contract](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightProviderTest.java) |
+| atf-selenium | com.ui.engine.selenium | [Internal engine contract](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumEngineInternalContractTest.java) |
+| atf-reporting | com.reporting.contract; native com.reporting | [Publication contract](../../atf-reporting/src/test/java/com/reporting/contract/regression/RuntimeAuditPublisherCoordinatorContractTest.java) |
+| atf-governance | com.atf.governance and its ui subgroup | [UI boundary rule](../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineBoundaryContractTest.java) |
+| atf-tests | com.api.tests and com.ui.tests | [Application package map](../../atf-tests/README.md#package-map) |
 
 Reporting has one precise exception: the metadata-only
-[UiReportSubject](../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java)
+[UiReportSubject](../../atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java)
 represents a UI lifecycle for report components. It contains no executable test.
 The exception does not permit other UI classes or annotated methods in reporting.
 Core's private fixtures remain in its test classifier; runtime consumers do not
@@ -131,11 +131,11 @@ necessary evidence; review the actual assertion meaning as well.
 
 | Subject | Owner | Existing check |
 |---|---|---|
-| Neutral actions and audit | Core | [Actions](../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
-| Selenium locators and responses | Selenium | [Browser](../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
-| Playwright locators and responses | Playwright | [Browser](../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
-| Compatibility and discovery | Governance | [Registry](../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
-| Product-page selectors | atf-tests | [Invoices](../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
+| Neutral actions and audit | Core | [Actions](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Selenium locators and responses | Selenium | [Browser](../../atf-selenium/src/test/java/com/ui/engine/selenium/SeleniumBrowserContractTest.java) |
+| Playwright locators and responses | Playwright | [Browser](../../atf-playwright/src/test/java/com/ui/engine/playwright/PlaywrightBrowserContractTest.java) |
+| Compatibility and discovery | Governance | [Registry](../../atf-governance/src/test/java/com/atf/governance/ui/UiEngineRegistryContractTest.java) |
+| Product-page selectors | atf-tests | [Invoices](../../atf-tests/src/test/java/com/ui/tests/component/InvoiceSelectorContractTest.java) |
 
 API lifecycle methods use GoRest and product types, so they stay in atf-tests.
 The 11 existing browser invocations split into 5 Selenium, 4 Playwright and
@@ -193,4 +193,4 @@ Rebuild the parent, Core and API from one qualified checkpoint; compare the
 consumer's resolved payload with those accepted packages. Packaging with
 skipTests is producer preparation, not another test execution.
 
-The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](testing/Test_Design_Best_Practices.md#application-validation-layer).
+The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](Test_Design_Best_Practices.md#application-validation-layer).

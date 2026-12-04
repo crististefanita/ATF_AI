@@ -44,7 +44,7 @@ empty-state declaration outside fences. It means no accepted item is pending;
 it does not certify defect-free code or complete a PARTIAL living principle.
 
 <details>
-<summary>Compatibility routes for earlier feedback sections</summary>
+<summary><strong>Compatibility routes for earlier feedback sections</strong></summary>
 
 <a id="assessment-rubric-and-evidence-locations"></a>
 <a id="criterii-de-evaluare-și-locațiile-dovezilor"></a>

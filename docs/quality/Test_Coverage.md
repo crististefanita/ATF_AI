@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: measured execution and reviewed meaning</summary>
+<summary><strong>Legend: measured execution and reviewed meaning</strong></summary>
 
 - Arrows describe one source checkpoint and one Java selection.
 - JaCoCo records execution. Review the assertions to establish what a test protects.
@@ -68,7 +68,7 @@ same Maven profile. Each runs the full default Java selection once with JaCoCo.
 Invoke the runner from a committed checkout for an isolated build.
 
 <details>
-<summary>Plan and run the maintained coverage selection</summary>
+<summary><strong>Plan and run the maintained coverage selection</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs coverage --plan
