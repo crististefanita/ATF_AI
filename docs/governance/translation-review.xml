@@ -41,14 +41,14 @@
   <document path="docs/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="515135404e30bfa522a9e5df50e0fb5c723a68cba2b6eb6f66dc01bde14525f7" ro-sha256="076422be2e34bfb387ae57fc3e12c1320e62995f58733bd28cd7b4d31da62d38"/>
   <document path="docs/testing/Testing.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="68ca74141c7614fc58cc76828923ed55fc17a62cfc81469b43de4ac68c93a0a3" ro-sha256="a5d20ab579374db71f9afa8b953e06ebc8090d0764a0a8a8ce31edca494c579d"/>
   <document path="docs/feedback/Module_Architecture.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="b35c20216cb1282fca3137b8e6299d527a8cec88db67005e839a0b18b093739c"
-    ro-sha256="f72b7ffa108958e0d99e85d66c462f5b4c0ac46585194c6ade59d1d2ee868c1d"/>
+    en-sha256="894205d7da29fef96d7e8c5f11b44d36027f1d8775ba725f6154849ca2eeb2dc"
+    ro-sha256="6329d5fe5cb90ae78040980f07d41bd58836f063e74c1dafaf37c71ecaa3988b"/>
   <document path="docs/feedback/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="fd560e4f54d2e19331042448450d7eeec6274bd590782913475c60336f75df74"
     ro-sha256="91ad603a15706f1c92513490cc1c3f6aa21cb2e47be5b17d03091bec4431c1bf"/>
   <document path="docs/governance/Code_And_Documentation_Policy.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="e7e19a119ae64bdeada83d9852d486c9b24ece03cec81d9f1886987be901619b"
-    ro-sha256="84507df7e8fa2ff79f89ee2d577af71004b0e73da32caa91b8431c4fbca0a7e5"/>
+    en-sha256="dcca323f1e15da87af5e76194141ddd2cfd3992065eb59afcd64a6abfce649d5"
+    ro-sha256="f981f1d9b583e7340a100edd092da51eb476bbcbc6b4d4be32f3e7b13e01066a"/>
   <document path="docs/governance/guides/practices/Documentation_Best_Practices.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="a651377ad46c58183910b921427b81cca7b0154a776c9ccf0a503b2d655f1d79"
     ro-sha256="118a7ec4f11515f235792d1d9733c76a3af54e4fa65e5bdde5c44419a3ebad71"/>
