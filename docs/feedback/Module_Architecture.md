@@ -46,6 +46,7 @@ the Markdown projection and structural checks.
 - Qualify source ownership, directory budgets and EN/RO guidance together.
   Do not raise limits or introduce a generic rule router to accommodate a move.
 - Evaluate an opt-in summary emphasis check from shared Markdown facts. Cover a plain title, an emphasized repair and inert markup in examples before adopting it.
+- Qualify shared child-process cleanup with a hanging native command, a surviving descendant check and retained stdout. Keep each command and timeout in its owner.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 

@@ -17,7 +17,9 @@ import javax.lang.model.element.Modifier;
 /** ATF_AI selects TestNG classes and methods from the shared lexical projection. */
 final class TestNgSourceProjection {
     private static final String TEST_NG = "org.testng.annotations.Test";
-    private static final Set<String> FRAMEWORK_NAMES = Set.of(TEST_NG, "org.junit.Test", "org.junit.jupiter.api.Test");
+    static final String BEFORE_METHOD = "org.testng.annotations.BeforeMethod";
+    static final String AFTER_METHOD = "org.testng.annotations.AfterMethod";
+    private static final Set<String> FRAMEWORK_NAMES = Set.of(TEST_NG, BEFORE_METHOD, AFTER_METHOD, "org.junit.Test", "org.junit.jupiter.api.Test");
 
     private TestNgSourceProjection() { }
 
@@ -42,6 +44,12 @@ final class TestNgSourceProjection {
                 .filter(type -> type.topLevel() && type.kind() == Tree.Kind.CLASS && type.concrete())
                 .map(type -> new TestClass(type, methodsByOwner.getOrDefault(type, List.of())))
                 .filter(TestClass::selected)
+                .toList();
+    }
+
+    static List<MethodDeclaration> lifecycleMethods(JavaSourceFacts facts) {
+        return ReviewedTestMethods.project(facts, FRAMEWORK_NAMES).methods().stream()
+                .filter(method -> method.owner().topLevel())
                 .toList();
     }
 

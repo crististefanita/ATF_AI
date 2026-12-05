@@ -70,6 +70,24 @@ testChanges:
     proof: mvn -B -pl atf-governance test
     paths:
       - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+  - id: AI-TESTNG-LIFECYCLE-LOADER
+    status: ACTIVE
+    base: e18ca71f5b0042f2ba271b8127b1845b06a9092f
+    expires: 2027-01-04
+    reason: Prove qualified TestNG lifecycle hooks, the owned teardown body and pinned native loader selection.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+  - id: AI-TESTNG-LIFECYCLE-LOADER-RO
+    status: ACTIVE
+    base: 3a74b8f7c78cf244b55147dd05f9a4beb462fadf
+    expires: 2027-01-04
+    reason: Prove qualified TestNG lifecycle hooks, the owned teardown body and pinned native loader selection.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
 ```
 
 </details>
