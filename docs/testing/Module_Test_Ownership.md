@@ -44,6 +44,16 @@ flowchart LR
 
 </details>
 
+<a id="evidence-by-selection"></a>
+## Evidence by selection
+
+| Selection | Where to run it | What to inspect |
+|---|---|---|
+| Unit or component | [Local profile](Testing.md#standalone-selection-and-receipts) or the owning native suite | The case and verdict in the original Surefire XML. Inspect Extent when the selected suite publishes a reporting contract. |
+| Browser integration | [Browser commands](execution/Testing_Commands.md#selective-checks) for the owning adapter or product module | Native results and any report emitted by that selection. Match its browser evidence to the same case. |
+| Deployed journey | [Application acceptance](Testing.md#application-acceptance) with an explicit target | The selected case, target and native verdict. Inspect the journey evidence if published. |
+| Bilingual governance | [Paired qualification](../governance/Readme_Editions.md#paired-edition-qualification) | Both commit IDs, the class inventory and the original XML in the qualification receipt. |
+
 ## Source and artifact boundaries
 
 Runtime modules keep production code in main and private verification code in

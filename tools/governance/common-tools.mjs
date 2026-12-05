@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {projectToolProfile} from './governance-profile.mjs';
 export {projectToolProfile};
 const root=fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'));
-const descriptor=JSON.parse(fs.readFileSync(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary.tools;
+const descriptor=JSON.parse(fs.readFileSync(path.join(root,'config/atf-documentation-tools.json'),'utf8'));
 if(!descriptor||descriptor.api!==1||typeof descriptor.loader!=='string'||!/^lib\/[^/]+-tools-loader\.mjs$/.test(descriptor.loader)||!/^[a-f0-9]{64}$/.test(descriptor.loaderSha256||''))throw new Error('GOV-TOOLS: explicit pinned loader descriptor required');
 const loader=path.join(root,...descriptor.loader.split('/'));
 if(fs.lstatSync(path.dirname(loader)).isSymbolicLink()||fs.lstatSync(loader).isSymbolicLink()||!fs.lstatSync(loader).isFile()||createHash('sha256').update(fs.readFileSync(loader)).digest('hex')!==descriptor.loaderSha256)throw new Error('GOV-TOOLS: pinned loader identity differs; restore the actual published artifact');

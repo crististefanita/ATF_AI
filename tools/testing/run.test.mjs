@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
+import {collectEditionResult, editionArguments} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, hasExtentView, verifyRunBundle} from './evidence.mjs';
 
 const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missing: [], classMismatches: [], readers: []};
@@ -202,4 +203,31 @@ test('bundle verification requires native points even when the file inventory ma
   await assert.rejects(verifyRunBundle(bundle), /Saved Node counters differ from original TAP evidence/);
   await register(original, {tap: counters});
   assert.equal((await verifyRunBundle(bundle)).status, 'COMPLETE');
+});
+
+
+test('paired qualification accepts two explicit revisions and the offline mode only', () => {
+  assert.deepEqual(editionArguments(['origin/main', 'origin/main_RO']), {revisions: ['origin/main', 'origin/main_RO'], offline: false});
+  assert.equal(editionArguments(['abc', 'def', '--offline']).offline, true);
+  for (const invalid of [[], ['main'], ['main', 'main_RO', '--plan'], ['main', 'main_RO', '--offline', '--extra']]) {
+    assert.throws(() => editionArguments(invalid), /qualify-editions/);
+  }
+});
+
+test('paired qualification retains original XML and rejects incomplete class execution', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'atf-edition-evidence-'));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const reports = path.join(root, 'atf-governance', 'target', 'surefire-reports');
+  await mkdir(reports, {recursive: true});
+  const native = '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="com.atf.One" name="smoke"/></testsuite>';
+  await writeFile(path.join(reports, 'TEST-com.atf.One.xml'), native);
+  await assert.rejects(collectEditionResult(root, path.join(root, 'missing'), ['com.atf.One']), {code: 'ENOENT'});
+  const raw = '<testng-results total="1" passed="1" failed="0" skipped="0"/>';
+  await writeFile(path.join(reports, 'testng-results.xml'), raw);
+  const evidence = path.join(root, 'result');
+  const incomplete = await collectEditionResult(root, evidence, ['com.atf.One', 'com.atf.Two']);
+  assert.equal(classifyStep(incomplete.step, success, incomplete.native), 'INCOMPLETE');
+  const complete = await collectEditionResult(root, evidence, ['com.atf.One']);
+  assert.equal(classifyStep(complete.step, success, complete.native), 'PASSED');
+  assert.equal(await readFile(path.join(evidence, 'testng-results.xml'), 'utf8'), raw);
 });

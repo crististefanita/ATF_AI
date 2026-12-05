@@ -106,6 +106,8 @@ journeys. A successful compile or a skipped suite is not execution evidence.
 This Maven recipe selects Java suites. The standalone local profile also runs
 the approved Node checks and registers their separate evidence.
 
+For release qualification with both documentation editions, use the [paired command](../../governance/Readme_Editions.md#paired-edition-qualification). Its receipt binds each native suite to its commit and peer.
+
 ## Selective checks
 
 Select the actual owner with -pl and include its dependencies with -am.

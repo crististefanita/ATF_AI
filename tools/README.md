@@ -8,8 +8,9 @@ Reusable Node algorithms come from the pinned Governance Kit tools ZIP. This dir
 |---|---|
 | [Profile](governance/governance-profile.mjs) | Existing subjects, validation owners, module names and desktop widths |
 | [Bridge](governance/common-tools.mjs) | Verify the loader pin before importing the common toolchain |
+| [Paired qualification](../docs/governance/Readme_Editions.md#paired-edition-qualification) | TestNG reactor preparation, peer selection and source-bound evidence |
 | [Native test readers](evidence/native-test-reports.mjs) | Validate TAP and Surefire through the pinned toolkit |
-| [Provenance](../lib/library-provenance.json) | Immutable loader, archive and manifest identities |
+| [Node tools publication](../config/atf-documentation-tools.json) | Pinned loader, archive and manifest identities |
 | Native component tests | Preserve original negative inputs, repaired controls and CLI contracts |
 
 ## Execution and authority

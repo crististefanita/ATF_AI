@@ -40,6 +40,7 @@ the Markdown projection and structural checks.
 - Keep fixture orchestration separate from the evaluator; preserve existing
   executable identities, negative cases and repaired controls. Include formatted
   prose and literal/comment counterexamples when changing interpretation rules.
+- Compare the paired runner's checkout and native evidence handling with a second consumer before proposing a shared tool. Keep edition policy and TestNG selection local.
 - Qualify source ownership, directory budgets and EN/RO guidance together.
   Do not raise limits or introduce a generic rule router to accommodate a move.
 - Close after each retained responsibility has a named owner and independent

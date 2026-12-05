@@ -68,6 +68,22 @@ flowchart LR
 5. Validate disposable snapshots with an explicit peer. Record source commits,
    selection, actual outcomes and external evidence before synchronizing.
 
+<a id="paired-edition-qualification"></a>
+## Qualify both editions
+
+Use current local tracking refs or pass two commit IDs for release qualification.
+The runner pins both commits and their Git bases before it prepares either reactor.
+
+```powershell
+node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
+```
+
+The temporary checkout for each edition receives the other edition as its explicit peer. After reactor preparation,
+one unfiltered TestNG suite runs per commit. The runner requires all declared classes, matching invocation totals and zero failures or skips.
+
+Open the printed directory and read `qualification.json`. Each edition has its Maven log, original TestNG XML and native Surefire XML.
+Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
+
 ## Existing executable checks
 
 The explicit documentation-test owners protect links, structure, examples,

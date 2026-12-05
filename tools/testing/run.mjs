@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolvePlan, sourceDigest} from './catalog.mjs';
+import {qualifyEditions} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, nodeStepStatus, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
@@ -281,6 +282,9 @@ async function execute(root, plan) {
 
 async function main(args) {
   const [profile, mode] = args;
+  if (profile === 'qualify-editions') {
+    return qualifyEditions(projectRoot, args.slice(1), {git, isolate, spawnTool, toolchain, classifyStep});
+  }
   if (profile === '--verify') {
     if (args.length !== 2 || !/^\d{8}T\d{9}Z-[a-z]+-[a-z0-9]{6}$/i.test(mode)) throw new Error('Supply a generated run ID to --verify');
     const runs = path.join(projectRoot, 'artifacts/runs');

@@ -22,7 +22,7 @@ const nativeEvidenceSources = [
   'tools/governance/common-tools.mjs', libraryDescriptor,
 ];
 const catalogSource = 'tools/testing/catalog.mjs';
-const standardTimeoutMinutes = 60;
+export const standardTimeoutMinutes = 60;
 const qualityTimeoutMinutes = 130;
 const suite = (module, selection) => `${module}/src/test/resources/suites/framework-${selection}.xml`;
 const localSuite = module => suite(module, module === governanceModule ? 'governance' : 'local');

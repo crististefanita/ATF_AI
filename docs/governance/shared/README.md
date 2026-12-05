@@ -95,6 +95,8 @@ Module ownership and the reviewed method inventory remain local oracles. Retire 
 
 A syntax pass does not prove type resolution, runtime behavior, business correctness or visual quality. Documentation examples keep their real Java 11 compilation check; source parsing does not replace that authority.
 
+The [paired qualification](../Readme_Editions.md#paired-edition-qualification) reuses the native report reader. The TestNG reactor, edition inputs and publication verdict belong to this project.
+
 ## Loaded publication boundary
 
 The audit CLI verifies the loaded analyzer, native-test, XML-report and XML-reader classes against the frozen checkout’s pinned binary pairs before launching Maven. A substituted cached archive fails this admission; restoring the exact publication repairs it. Source-set labels are explicit audit profile data, so arbitrary layouts do not inherit application folder assumptions.
