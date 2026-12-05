@@ -149,6 +149,9 @@ nodurile comportamentale sunt accesibile de la intrare și pot ajunge la un rezu
 Parcursurile ciclice finite acceptate rămân valide. Hărțile dependențelor păstrează
 semantica separată a modulelor neconectate.
 
+<a id="negative-evidence-and-counterexamples"></a>
+### Dovezi negative și contraexemple
+
 Domeniul negativ consemnează cazurile revizuite sau o lacună explicită a căutării,
 susținută de sursă. Nu cere inventarea testelor de aplicație. Criteriile NOT_FOUND
 folosesc afirmații UNKNOWN cu dovezi revizuite ale căutării. Tipul cazului este
@@ -162,12 +165,18 @@ separate de înțelegerea proiectului. O interogare fără potriviri lexicale p�
 politica obligatorie; clasarea sa nu poate stabili corectitudinea sursei sau
 completitudinea semantică.
 
+<a id="current-presentation-and-source-review"></a>
+### Prezentarea curentă și revizia sursei
+
 Înregistrarea recuperată KB-STYLE oferă contextul designului arhivat. Aplică
 [contractul curent de prezentare](Report_Contract.md#reader-presentation-and-render-review)
 și controalele de componentă/randare înaintea publicării. Un extras recuperat
 despre stil nu înlocuiește cerințele actuale și nu demonstrează lizibilitatea
 vizuală. Publicarea nouă folosește versiunea 5, cu proiecție business și audit adiacent; regulile păstrate ale versiunii 3
 pentru cazuri și accesibilitate continuă să se aplice.
+
+<a id="canonical-json-input"></a>
+### Intrări JSON canonice
 
 ID-urile cunoștințelor și valorile SHA-256 arhivate sunt șiruri JSON. Tablourile sau obiectele convertibile la text potrivit trebuie respinse înaintea clasării sau construirii dovezii; duplicatele sunt verificate pe șiruri validate. Aceasta este guvernanța tipurilor de intrare, separată de verificarea octeților arhivați reali și revizuirea semantică a sursei.
 
@@ -176,6 +185,9 @@ HTML trebuie să aibă nume de membri unice în fiecare obiect, inclusiv după d
 escapărilor. Membrii repetați sunt respinși chiar dacă valorile lor sunt identice;
 obiecte independente pot reutiliza aceeași cheie. Șirurile și valorile JSON valide
 rămân neschimbate. Diagnosticul păstrează regula, responsabilul, indicația și reverificarea.
+
+<a id="what-retrieval-must-keep"></a>
+### Ce trebuie să păstreze regăsirea
 
 Politica obligatorie KB-BUSINESS-READER păstrează publicul business, auditul adiacent
 și numerotarea ierarhică în orice regăsire, inclusiv când întrebarea nu are legătură

@@ -156,16 +156,16 @@ modulelor și verificările responsabilității SDK-urilor furnizorilor se aplic
 
 Cerința ENG-001: `authored identifiers, comments/Javadoc and framework/test messages MUST be written in English.`
 
-Documentația engleză este canonică pe main. Ediția documentației main_RO traduce
+- **Contractul edițiilor** — Documentația engleză este canonică pe main. Ediția documentației main_RO traduce
 toată proza întreținută a documentației și etichetele explicative ale diagramelor,
 conform [contractului edițiilor README](Readme_Editions.md). Excepția explicită
 nu schimbă cerința ca sursa și comentariile să fie în engleză.
 
-Păstrează conținuturile externe, numele proprii și cazurile intenționate de
+- **Date externe** — Păstrează conținuturile externe, numele proprii și cazurile intenționate de
 localizare/testare negativă drept date; nu traduce tacit un contract extern
 pentru a satisface o verificare lingvistică.
 
-Guvernanța surselor inspectează separat codul, comentariile și literalii după
+- **Domeniul scanării** — Guvernanța surselor inspectează separat codul, comentariile și literalii după
 traducerea Unicode Java. Respinge markerii românești cunoscuți din identificatori,
 comentarii și mesaje proprii. Vocabularul finit completează revizia umană; nu
 detectează universal limba. Fișierele exacte de politică lingvistică au responsabilitate
@@ -175,7 +175,7 @@ proprii în alte limbi. Excepțiile nefolosite eșuează; producția nu poate pr
 scutiri generale pentru date de test. Cazurile externe noi necesită revizia explicită
 a responsabilului.
 
-Responsabilul executabil este
+- **Rulează verificările la responsabil** — Responsabilul executabil este
 [JavaSourceScannerTest](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
 inclusiv inspecția depozitului și cazurile de comentarii/nume/mesaje cu eșec intenționat.
 Responsabilii testelor de documentație protejează și cerința obligatorie,
@@ -259,120 +259,46 @@ responsabil existent în locul întreținerii unor reguli paralele.
 <a id="reader-orientation-and-diagrams"></a>
 ### Orientarea cititorului și diagrame
 
+Începe fiecare ghid cu rezultatul, responsabilul și următoarea decizie a cititorului. Arată cum se verifică rezultatul și unde sunt explicațiile detaliate.
+
+| Ce caută cititorul | Lasă la vedere | Trimite detaliile la |
+|---|---|---|
+| Înțelegerea framework-ului | Scopul, alcătuirea și execuția API/UI | [Arhitectură](../architecture/Architecture.md) |
+| Alegerea unui modul | O responsabilitate și o legătură per modul | Contractul public și exemplele din README-ul modulului |
+| Revizuirea unei afirmații | Dovada observabilă și domeniul ei | [Strategia de testare](../testing/Testing.md) |
+| Accesul la cealaltă ediție | Aceeași ordine de lectură a proiectului | [Ghidul edițiilor](Readme_Editions.md) |
+
+- **Legături între ediții** — Păstrează numele ramurilor traduse și URL-urile în ghidul edițiilor, inclusiv legăturile din comentarii și exemple codificate.
+
+- **DOC-ROOT-OVERVIEW-001** — După o introducere de 8–60 de cuvinte despre scop și responsabilitate, păstrează Pe scurt (At a glance în engleză) ca primul H2 vizibil. Păstrează ancora `at-a-glance` și un singur tabel vizibil cu două coloane, cu rolurile și legăturile celor șapte module Maven. Comentariile, exemplele și copiile pliate nu țin locul hărții.
+- **DOC-TECHNOLOGY-001** — După hartă, în aceeași secțiune, păstrează un singur tabel tehnologic cu trei coloane, pliat implicit. Folosește titlul cu aldine „Tehnologii — execuție, raportare și verificare” sau echivalentul englezesc. Numește rolul real și responsabilul fiecărei tehnologii. Marchează raportarea opțională, mock-urile folosite în teste și suportul de compilare cu scopul `provided`.
+- **Sursa catalogului** — Verifică declarațiile Maven directe și active. Versiunile exacte rămân la responsabilii buildului. Node.js verifică randarea documentației și rulează uneltele de mentenanță Atlas în afara execuției Java.
+- **Continuarea poveștii proiectului** — Pune harta dependențelor la [Designul într-o singură imagine](../../README.md#the-design-in-one-view) și harta API/UI la [Cum rulează o verificare](../../README.md#how-a-check-runs). Explică o singură dată contractele, furnizorii, raportarea și verificarea. Pune exemplele compilabile Playwright și Selenium în ghidurile adaptoarelor, lângă configurația fiecăruia.
+
+| Regulă | Ce păstrezi | Față de ce verifici |
+|---|---|---|
+| `DOC-PRESENT-001` | O întrebare per hartă. Numește rolurile reale și etichetează relațiile. | Sursa, POM-ul sau lanțul de apeluri |
+| `DOC-PRESENT-002` | O legendă descriptivă, pliată, imediat după fiecare bloc Mermaid. | Săgețile și responsabilitățile din hartă |
+| `DOC-PRESENT-003` | Cel puțin două puncte directe în legendă, cu câte 3–45 de cuvinte vizibile. | Sensul săgeților, responsabilitatea și limitele |
+| `DOC-POLICY-FLOW` | Hărți de politică vizibile în secțiunile lor, cu un bloc separat și pliat de referințe. | Decizia și întoarcerea la responsabil sau limita reviziei portabile |
+| `DOC-TABLE-001` | Celulele de proză normativă au maximum 140 de caractere vizibile și 22 de cuvinte. | Echilibrul coloanelor și împachetarea la 900 și 1440 px CSS |
+| `DOC-REVIEW-001` | Exact un H1, fără salturi descendente între niveluri și cu limbaj la fiecare bloc de cod. | Ierarhia titlurilor și exemplele executabile |
+
+- **Direcția fluxului** — Păstrează diagramele de flux și direcțiile explicite ale subgrafurilor compacte, în `LR`. Diagramele de secvență, stare și clase își păstrează direcția semantică. Un flux vertical propus cere o cerință revizuită, cu responsabil, motiv și criteriu de acceptanță.
+- **Exemple din proiect** — Vezi [prezentarea proiectului](../../README.md#at-a-glance) și [catalogul tehnologic](../../README.md#technology-stack).
+- **Context vizibil** — Spune înaintea diagramei ce explică și ce precondiții are. Scurtează etichetele sau separă întrebarea când figura cere mai mult loc.
+- **Legende** — Indentează doar continuările. Listele imbricate, enumerările de termeni, paragrafele și punctele ascunse în comentarii sau blocuri de cod nu se numără. Păstrează și în versiunea Living HTML legendele pliate și cu puncte.
+- **Tabele** — Compară informații de același tip. Separă întrebările diferite și mută explicațiile lungi în proză sau în ghidul responsabil. Păstrează distincte Prioritatea și Calitatea. Tabelele de referință care chiar au nevoie de lățime pot derula local. Tabelele istorice de feedback își păstrează forma originală.
+- **Marcaj** — Folosește Markdown semantic și un singur sumar cu aldine la începutul fiecărei secțiuni pliate. Fonturile și CSS-ul aparțin rendererului. Folosește `text` pentru ieșiri literale. Păstrează sensul executabil pentru `java compile` și `properties defaults`. Comentariile și exemplele dintre delimitatori rămân date. Marcajele de lucru rămase în proză ori etichete sunt semnalate.
+- **Randare și lectură** — La ambele lățimi, verifică tăieturile, împachetarea, proporțiile și poziția legendei. Compară săgețile cu sursa curentă în ambele limbi. Ghidurile scurte de pachet se pot baza pe liste sau tabele. Păstrează geometria unui flux corect dacă direcția explică relația.
+- **Controale Living** — Verifică LD-02/LD-03/LD-04 față de responsabilitatea UIActions, așteptările specifice furnizorilor și limitele verdictului WaitUtils. Contraexemplele schimbă aceste roluri între ele. Confirmă condițiile, negațiile și numele responsabililor.
+
+<details>
+<summary><strong>Formularea normativă a regulii privind edițiile</strong></summary>
+
 `DOC-ROOT-FOCUS-001: The root README routes project decisions to owner guides; keep translated branch names and URLs in the edition guide, including references in comments and encoded examples.`
 
-README-ul principal explică scopul proiectului, compoziția și deciziile cititorului.
-Păstrează numele și rutele ramurii traduse în [ghidul edițiilor](Readme_Editions.md),
-inclusiv referințele plasate în comentarii, exemple sau linkuri codificate.
-Aceeași structură a paginii principale se aplică ambelor ediții întreținute.
-
-Primul ecran trebuie să răspundă ce face zona, cine o deține, ce rezultat
-produce, cum se verifică și unde trebuie să continue cititorul. Folosește un
-tabel scurt întrebare–responsabil când există mai multe intrări utile.
-Rădăcina explică alcătuirea; ghidurile modulelor și pachetelor explică propriile contracte.
-
-README-ul rădăcină este harta de orientare a framework-ului: explică separarea
-dintre contracte, furnizori, raportare și verificare; rezumă cele șapte module
-Maven; arată traseele verificărilor API/UI; apoi trimite cititorul la ghidul
-responsabil. Rezumatul modulelor are două coloane. Exemplele compilabile pentru
-consumatori Playwright/Selenium stau în README-urile adaptoarelor, lângă
-configurația și inițializarea furnizorului.
-Plasează harta dependențelor sub secțiunea despre design și diagrama execuției
-API/UI sub secțiunea despre rularea verificării; guvernanța confirmă ambele poziții.
-
-Cerința DOC-ROOT-OVERVIEW-001: după introducerea concisă a proiectului, primul
-H2 vizibil este At a glance (Pe scurt în română). Păstrează în acea secțiune
-o singură hartă vizibilă cu două coloane pentru cele șapte module legate și
-responsabilitățile lor. Urmează tabelul tehnologiilor colapsat, apoi hărțile
-existente de design și execuție. Comentariile, exemplele și copiile colapsate nu
-înlocuiesc prezentarea; contractele detaliate ale modulelor rămân în ghidurile proprii.
-
-Păstrează explicația scopului și a responsabilităților în 8–60 de cuvinte,
-înaintea hărții, și ancora stabilă `at-a-glance`.
-
-Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
-tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
-este „Tehnologii — execuție, raportare și verificare”; ediția EN folosește
-titlul echivalent. Fiecare rând numește rolul și responsabilul real. Raportarea
-opțională, mock-urile doar pentru teste și suportul de compilare provided rămân explicite.
-
-Verifică declarațiile Maven directe și active, nu exemplele gestionate sau
-inactive; Node.js verifică randarea documentației și susține unelte autonome de mentenanță Atlas, fără rol în execuția Java.
-Versiunile exacte rămân în fișierele responsabile de compilare. Diagrama de
-arhitectură urmează în secțiunea proprie; nu repeta inventarul modulelor.
-Indiciile de reparare identifică regula, responsabilul și reverificarea.
-Revizuirea sensului și a randării completează guvernanța structurală, în ambele
-limbi. Vezi [orientarea](../../README.md#at-a-glance) și
-[tehnologiile](../../README.md#technology-stack).
-
-Cerința DOC-PRESENT-001: folosește o diagramă pentru o întrebare: dependență,
-flux de execuție sau ciclu de viață. Fluxurile întreținute, inclusiv direcțiile explicite ale subgrafurilor, folosesc citire compactă
-`LR`; diagramele de secvență, stare și clase își păstrează direcția semantică.
-Simplifică etichetele sau separă întrebarea înainte de lărgirea diagramei. O hartă
-verticală propusă necesită cerință cu responsabil, motiv și criteriu de acceptanță revizuit.
-
-Cerința DOC-PRESENT-002: imediat după fiecare bloc Mermaid, pune un singur
-`<details>` echilibrat, fără atribut open. Sumarul descriptiv Legendă introduce
-explicația săgeților, responsabilităților, ramurilor și omisiunilor. Păstrează
-scopul și precondițiile esențiale vizibile înaintea diagramei. Exemplele literale
-și diagramele comentate sunt date; o legendă nevidă nu dovedește că explicația
-corespunde sursei. Inspectează randarea reală.
-Diagramele explică POM-ul sau implementarea; nu înlocuiesc aceste surse.
-
-Cerința DOC-POLICY-FLOW: păstrează fiecare diagramă vizibilă în secțiunea sa,
-cu o legendă pliată și referințe de sursă pliate separat. Graful reviziei arată
-decizia pe baza dovezii și întoarcerea la responsabil.
-
-Cerința DOC-PRESENT-003: scrie fiecare legendă de diagramă întreținută în cel puțin
-două buleturi neordonate, fiecare cu 3–45 de cuvinte vizibile. Explică sensul
-săgeților și responsabilitatea sau limitele reale; indentează continuările.
-Paragrafele de proză, listele de etichete, listele imbricate și buleturile ascunse
-în comentarii sau blocuri literale nu satisfac regula. Păstrează secțiunea
-descriptivă colapsată. Controlul de componentă verifică forma delimitată;
-revizuirea sursei și randării verifică sensul. Versiunea Living HTML statică
-păstrează aceeași prezentare prin buleturi colapsate.
-
-Folosește titluri Markdown semantice, tabele minimale, blocuri de cod tipizate
-și etichete concise. Pune detaliile secundare în ghidul responsabil sau
-într-un bloc `<details>` numit. Păstrează stilizarea rendererului în afara
-Markdown-ului, fără fonturi locale sau CSS încorporat.
-
-Cerința DOC-TABLE-001: fiecare celulă de proză dintr-un tabel Markdown normativ întreținut
-TREBUIE să aibă cel mult 140 de caractere vizibile și 22 de cuvinte. Folosește
-tabelele pentru corespondențe și comparații scurte; mută explicațiile în proza
-alăturată sau într-un responsabil legat și separă tabelele care răspund la
-întrebări diferite. Limita este un semnal determinist de revizuire, nu o
-garanție de randare sau lizibilitate. Inspectează tabelul modificat la lățimea
-sa randată reală. Păstrează distincte câmpuri precum Prioritate și Calitate,
-chiar dacă formatul compact cere formulări mai atente.
-
-Tabelele feedback-ului istoric își păstrează forma dovezii capturate; indexul
-activ rămâne guvernat. Ghidurile scurte de pachet pot folosi liste sau tabele,
-fără cotă artificială de diagrame. Limitele tabelelor nu stabilesc echilibrul
-coloanelor: inspectează împărțirea textului, tăierea și proporțiile la 1440 și
-900 CSS px într-un browser desktop; păstrează tabelele de referință legitim late
-într-o zonă cu derulare locală.
-
-Cerința DOC-REVIEW-001: fiecare document Markdown întreținut TREBUIE să aibă
-un H1, să înceapă ierarhia titlurilor de la H1 și să coboare cel mult un nivel
-odată. Revenirea la un nivel anterior este validă. Fiecare bloc de cod deschis
-declară limba sau `text` pentru rezultat literal; `java compile` și
-`properties defaults` își păstrează sensul executabil. Exemplele în blocuri
-pot ilustra Markdown invalid fără a deveni structura documentului.
-
-Verificările comune inspectează marcajele de prezentare și secțiunile colapsabile în tot Markdown-ul menținut.
-Detaliile opționale se deschid la cerere și au un singur sumar vizibil înaintea conținutului.
-Scrie cu aldine titlul din fiecare element summary.
-Exemplele literale din comentarii, cod inline și blocuri delimitate rămân date.
-Regula editorială locală detectează marcajele de redactare rămase în proză și etichetele diagramelor.
-
-Fiecare diagramă are o explicație adiacentă a săgeților, responsabilităților
-și omisiunilor. Revizuirea umană compară explicația cu responsabilitatea
-codului/POM-ului și randarea reală. Păstrează o diagramă corectă și aprobată
-în locul schimbării geometriei sale doar pentru un stil vizual preferat.
-
-Controalele living LD-02/LD-03/LD-04 păstrează responsabilitatea UIActions, distincția așteptărilor Selenium/Playwright și limitele verdictului WaitUtils. Contraexemplele
-schimbă aceste roluri între rânduri. Numele sunt semnale limitate de consistență; revizuiește condițiile și negațiile față de sursă.
+</details>
 
 <a id="apply-the-documentation-review-in-practice"></a>
 ### Aplică revizuirea documentației în practică
@@ -401,7 +327,7 @@ o regulă doar pentru obținerea unui raport verde.
 <a id="portable-paths-and-executable-facts"></a>
 ### Căi portabile și date executabile
 
-Căile și legăturile urmărite ale proiectului sunt relative la documentul
+- **Căi portabile** — Căile și legăturile urmărite ale proiectului sunt relative la documentul
 responsabil sau rădăcina reactorului. Locațiile externe folosesc o suprascriere
 explicită furnizată de apelant sau un substituent declarat precum
 `${ATF_WORK_ROOT}/runs/...`, conform [Dezvoltării](../testing/execution/Development.md#working-roles).
@@ -411,12 +337,12 @@ Intrările dinamice ale directorului utilizatorului și intrările runtime expli
 pot fi rezolvate la căi absolute pe calculatorul apelantului; derivă valorile
 din rădăcina reactorului curent sau o suprascriere numită înaintea transmiterii către procesele derivate.
 
-Coordonatele, căile, comenzile, profilurile, valorile implicite și intrările
+- **Afirmații susținute de sursă** — Coordonatele, căile, comenzile, profilurile, valorile implicite și intrările
 publice documentate trebuie să corespundă POM-ului, resurselor și surselor
 descrise. Întreține proză în engleză și diagrame ale căror săgeți explică
 responsabilități reale. Exemplele literale sunt exemple, nu dovadă că există un comportament.
 
-Exemplele Maven executabile folosesc selecții care se rezolvă față de POM-ul/
+- **Tipuri de exemple executabile** — Exemplele Maven executabile folosesc selecții care se rezolvă față de POM-ul/
 reactorul real. Blocurile de configurare marcate explicit `properties defaults`
 descriu valori implicite verificate ale sursei; exemplele de suprascriere nu
 pretind valori implicite. Exemplele publice complete ale consumatorilor,
@@ -428,20 +354,43 @@ obișnuite parțiale/literale nu sunt executate ca teste.
 <a id="contracts-gaps-and-execution-evidence"></a>
 ### Contracte, lacune și dovezi de execuție
 
-Păstrează notele revizuirii și dovezile de execuție în afara documentației
-stabile responsabile. Închiderea feedback-ului trebuie să identifice
-reproducerea, responsabilul, rezultatul așteptat și dovada observabilă.
-Păstrează revizia sursă și domeniul exact al rulării. Mutarea sursei, copierea
-reușită, compilarea sau o suită locală verde nu demonstrează un scenariu de
-aplicație controlat. Rezultatele istorice trebuie să-și păstreze domeniul
-original. Promovează comportamentul reutilizabil în ghidul responsabil și
-leagă înregistrarea închiderii, fără a copia în README un sumar de livrare
-datat. Păstrează rulările eșuate când explică reproducerea sau limita unui succes ulterior.
+Folosește captura originală dacă susține afirmația în domeniul reviziei curente. Păstrează revizia sursei și selecția exactă a rulării.
 
-Evaluările feedback-ului declară criteriul, domeniul afectat și referința
-susținătoare de sursă/dovadă. Prioritatea și calitatea evaluează întrebări
-diferite și urmează [grila feedback-ului](../feedback/README.md); numărul
-testelor trecute nu stabilește singur acoperirea sau calitatea zonei.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Checkpoint["Revizia sursei"] -->|fixează| Capture["Rulare observată"]
+    Capture -->|susține| Scope{"Se potrivește?"}
+    Scope -->|da| Retain["Dovadă păstrată"]
+    Scope -->|nu| Gap["Lacună activă"]
+```
+
+<details>
+<summary><strong>Legendă — când se aplică dovada</strong></summary>
+
+- Revizia și selecția rulării fixează ce s-a observat și unde.
+- Revizia compară afirmația cu observația. O nepotrivire lasă o lacună activă.
+- Dovada păstrată își menține domeniul chiar dacă o verificare ulterioară trece.
+
+</details>
+
+<details>
+<summary><strong>Referințe — responsabilii dovezilor</strong></summary>
+
+- [Dovezi de revizie](../quality/Review_Evidence.md)
+- [Strategia de testare](../testing/Testing.md)
+- [Ciclul feedback-ului](../feedback/README.md#recording-and-closing-feedback)
+
+</details>
+
+| Decizie | Ce păstrezi la responsabil |
+|---|---|
+| Închizi feedback-ul | Reproducerea, responsabilul, rezultatul așteptat și dovada observabilă |
+| Publici o regulă stabilă | Comportamentul reutilizabil în ghid, legat de înregistrarea închiderii |
+| Păstrezi o rulare | Domeniul și revizia efective, inclusiv eșecurile care explică o limită ulterioară |
+| Evaluezi calitatea | Criteriul, domeniul și sursa. Aplică separat prioritatea și calitatea, după [grilă](../feedback/README.md). |
+
+O mutare, o copiere reușită, o compilare sau o suită locală își demonstrează doar propriul domeniu. Acceptanța controlată a aplicației are nevoie de observația ei. Numărul de teste trecute nu stabilește singur acoperirea sau calitatea. Păstrează notele și dovezile datate în zona de evidențe.
 
 <a id="selective-adoption-from-the-archive-and-j0"></a>
 <a id="adopting-reviewed-rules"></a>
@@ -466,6 +415,9 @@ pentru căile de execuție și secvența reviziei. Păstrează o întrebare per 
 și o legendă adiacentă care explică ramurile, sensul săgeților și responsabilitățile
 omise. Cerința explicită pentru strategie nu schimbă diagramele aprobate ale altor
 responsabili; o hartă arhitecturală grupată poate avea altă direcție semantică.
+
+<a id="compare-the-three-test-paths"></a>
+### Compară cele trei direcții de testare
 
 Cerința DOC-STRATEGY-002: sub ancora stabilă test-design-contracts, compară API,
 Playwright și Selenium exact o dată într-un tabel cu patru coloane: direcție,
@@ -499,6 +451,9 @@ pe conținut, nu pe cote de diagrame/tabele/puncte. O diagramă explică relați
 reale; legenda sa precizează sensul săgeților, responsabilitatea și omisiunile.
 Nu ascunde o precondiție într-un bloc pliabil doar pentru scurtarea paginii.
 
+<a id="readability-checks-and-their-limits"></a>
+### Verificările de lizibilitate și limitele lor
+
 Controlul de sursă măsoară blocurile logice de proză dincolo de împărțirea
 fizică pe linii. Orientarea README-urilor și Testing.md permite cel mult
 3 propoziții și 100 de cuvinte vizibile per paragraf. Referințele operaționale
@@ -506,11 +461,16 @@ detaliate folosesc limita de paragraf de 100 de cuvinte; toată proza inspectat�
 folosește limita de 45 de cuvinte per propoziție. Acestea sunt declanșatoare
 ale revizuirii, nu note de lizibilitate sau dovezi că textul mai scurt este corect.
 
+**DOC-PROSE-RUN** — Limitează la 180 de cuvinte secvențele de proză vizibilă. Liniile goale și ancorele invizibile nu întrerup o secvență. Fă următoarea decizie ușor de găsit printr-un subtitlu relevant, o listă, un tabel comparativ sau o diagramă etichetată. Pliază justificările secundare și păstrează la vedere precondițiile și limitele dovezii.
+
 Listele, tabelele, codul literal și conținutul pliabil au roluri distincte
 de lectură. Proza înregistrărilor istorice își păstrează forma de dovadă;
 feedback/README rămâne ghid operațional. Datele sursei, legăturile, codul
 și traducerea lor rămân supuse celorlalte controale. Revizuiește manual proza
 din blocurile pliabile ca parte a revizuirii întregului document.
+
+<a id="execution-recipes-and-retained-scope"></a>
+### Rețetele de execuție și domeniul păstrat
 
 Cerința DOC-RUN-001: blocurile shell Maven executabile din documentația
 întreținută TREBUIE să fie în details echilibrat, fără niciun atribut open.
@@ -522,6 +482,9 @@ invocări Maven/wrapper, nu un cuvânt-cheie din proză.
 
 Reconcilierea feedback-ului urmează [responsabilul ciclului de viață](../feedback/README.md#recording-and-closing-feedback): un registru activ gol cere o declarație explicită,
 iar domeniul închis, extern sau retras își păstrează limitele reale ale dovezii. Un exemplu delimitat nu poate declara lista goală.
+
+<a id="inventory-and-reader-boundaries"></a>
+### Limitele inventarului și ale cititorului
 
 Inventarele sursei exclud directoarele generate înaintea inspectării descendenților. Aceeași politică păstrează numele de rezultate sub rădăcinile surselor/resurselor
 deținute. Rezolvă rădăcina canonică o singură dată per scanare, păstrează limita sa și califică rădăcini relative, cu spații și Unicode. Observațiile directoarelor verifică
@@ -554,6 +517,9 @@ Fixture-urile Core partajate se consumă numai cu clasificatorul tests, tipul te
 Datele și schemele produsului aparțin atf-tests/src/main/resources.
 Vezi [responsabilitatea testelor](../testing/Module_Test_Ownership.md) pentru limitele complete.
 
+<a id="artifact-versions-and-consumer-isolation"></a>
+### Versiunile artefactelor și izolarea consumatorilor
+
 Cerința GOV-MODULE-002: părinții modulelor, versiunile explicite ale modulelor și
 versiunile artefactelor interne trebuie aliniate checkpoint-ului declarat al reactorului.
 Inspectează dependențele directe și gestionate în toate profilurile, inclusiv
@@ -565,6 +531,9 @@ al consumatorului și fixează ținta configurată actuală pentru fiecare cerer
 Controalele existente de componentă verifică o configurare schimbată/goală și
 specificații păstrate; diagnosticele de pregătire rămân independente de produs.
 Celelalte valori comune păstrează [limita documentată a consumatorului](../../atf-api/README.md#request-target-isolation).
+
+<a id="application-sources-and-verification-packages"></a>
+### Sursele aplicației și pachetele de verificare
 
 Cerința GOV-APP-PACKAGES-001: sursele Java atf-tests folosesc numai com.api sau com.ui.
 Componentele produsului și scenariile opționale rămân distincte de integrarea

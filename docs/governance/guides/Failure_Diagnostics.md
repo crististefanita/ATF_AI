@@ -106,6 +106,11 @@ Pentru traducerea documentației folosește intrarea explicită a perechii din
 [edițiile README](../Readme_Editions.md#synchronization-and-review). Verificarea
 locală a ediției nu stabilește singură identitatea între ramuri.
 
+<a id="separate-markup-from-rendering-findings"></a>
+### Separă constatările de marcaj și de randare
+
+**DOC-PROSE-RUN** indică prima linie și numărul de cuvinte al unui pasaj vizibil lung. Identifică următoarea decizie a cititorului. Folosește un subtitlu relevant, o listă sau un tabel și păstrează la vedere precondițiile și domeniul.
+
 DOC-TITLE, DOC-HEADING, DOC-FENCE-LANGUAGE și DOC-EDITORIAL se aplică fiecărui
 Markdown întreținut. Corectează primul titlu, nivel de ierarhie, bloc sau token
 editorial realmente incorect înaintea interpretării constatărilor ulterioare.
