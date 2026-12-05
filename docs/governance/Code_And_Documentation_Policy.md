@@ -629,12 +629,13 @@ move an invariant with its negative and repaired controls, not by file length.
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Feedback roles and review bytes | Closed items and corrupt proof |
 | [Framework architecture rules](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) | Module and layer boundaries, native suite selection and shared governance adoption | [Framework architecture tests](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) |
-| [Living Architecture](../Living_Architecture_UI_API_doc_v1_0.md) · [HTML companion](../Living_Architecture_UI_API_doc_v1_0.html) | Canonical principles, ownership references and the HTML projection of the same source | [Living principle tests](../../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java) |
+| [Living principle rules](../../atf-governance/src/main/java/com/atf/governance/documentation/LivingPrincipleRules.java) | Retained Markdown principles and their implementation and test routes | [Living principle tests](../../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java) |
+| [Living HTML rules](../../atf-governance/src/main/java/com/atf/governance/documentation/LivingHtmlRules.java) | Source digest, edition language, section order, navigation and projected principle rows | [Publication tests](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java) |
 
 Shared Markdown parsing belongs to the pinned Governance Kit. The facade retains
 localized heading data, document routes and native diagnostics.
 
-Use the shared projection to read source facts. Apply project architecture rules to the framework boundary. Verify Living Markdown and HTML through their paired source and rendering contract.
+The Markdown entry point composes independent Living checks. J0 supplies the Markdown facts and link target validation. Local evaluators retain the framework’s source binding, vocabulary and diagnostic codes.
 
 - The root evaluator preserves the existing projection type and ordered findings.
 - Shared parsing supplies the example-presence fact; the root owner evaluates placement.

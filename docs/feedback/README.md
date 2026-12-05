@@ -10,7 +10,7 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 | M-014 | Qualify portable review on another OS and resolve effective build inputs | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
-| M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
+| M-016 | Qualify optional documentation rule reuse | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
 
 The register tracks framework governance, stability and documentation gaps.
 Each pending item has an owner and observable closure criteria.
@@ -88,6 +88,33 @@ testChanges:
     paths:
       - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Active review · Living evaluator ownership</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-LIVING-EVALUATORS-EN
+    status: ACTIVE
+    base: 51243542f11b0c37353cb9ce84566ecbdcc596f8
+    expires: 2027-01-03
+    reason: Preserve independent Living Markdown and HTML diagnostics through the maintained facade.
+    proof: mvn -o -B -ntp -pl atf-governance -am -Dtest=LivingPrinciplesGovernanceTest,DocumentationPublicationGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+  - id: AI-LIVING-EVALUATORS-RO
+    status: ACTIVE
+    base: be2bf6308218c133e50950653e6fa8135663b198
+    expires: 2027-01-03
+    reason: Preserve independent Living Markdown and HTML diagnostics through the maintained facade.
+    proof: mvn -o -B -ntp -pl atf-governance -am -Dtest=LivingPrinciplesGovernanceTest,DocumentationPublicationGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
 ```
 
 </details>

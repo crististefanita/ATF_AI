@@ -25,32 +25,19 @@ The [adoption contract](../governance/guides/Portable_Review_Adoption.md) keeps 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-016"></a>
-## M-016: separate the remaining documentation rule responsibilities
+<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
+<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
+<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
+<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
+## M-016: qualify optional documentation rule reuse
 
 Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
-Remaining boundary: separate the Living HTML semantic policy from local cross-document
-orchestration. The [shared library](../governance/shared/README.md) already supplies
-the Markdown projection and structural checks.
-
-- Separate local orchestration from the Living HTML policy when independently
-  justified, preserving callers, diagnostic tokens, observations and recheck hints.
-- Keep fixture orchestration separate from the evaluator; preserve existing
-  executable identities, negative cases and repaired controls. Include formatted
-  prose and literal/comment counterexamples when changing interpretation rules.
-- Compare the paired runner's checkout and native evidence handling with a second consumer before proposing a shared tool. Keep edition policy and TestNG selection local.
-- Isolate the local checks that still combine the [framework and Living Architecture responsibilities](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners).
-- Show independent rejection and repair for a wrong owner link and a mismatched edition. Preserve the existing platform evidence.
-- Qualify source ownership, directory budgets and EN/RO guidance together.
-  Do not raise limits or introduce a generic rule router to accommodate a move.
-- Evaluate an opt-in summary emphasis check from shared Markdown facts. Cover a plain title, an emphasized repair and inert markup in examples before adopting it.
+- Compare checkout preparation and native evidence handling with a second consumer before sharing the paired runner.
+- Evaluate optional summary emphasis through shared Markdown facts. Qualify a plain summary, an emphasized repair and inert example markup.
 - Qualify shared child-process cleanup with a hanging native command, a surviving descendant check and retained stdout. Keep each command and timeout in its owner.
-- Close after each retained responsibility has a named owner and independent
-  focused proof, with unchanged acceptance of the maintained documents.
-
-Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
 <summary><strong>Retained routes for completed module decisions</strong></summary>
