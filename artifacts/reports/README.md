@@ -15,7 +15,7 @@ Extent -->|appears in| Reader["Local index"]
 ```
 
 <details>
-<summary>Legend: readers and original evidence</summary>
+<summary><strong>Legend: readers and original evidence</strong></summary>
 
 - The run preserves the native results for every executed gate.
 - The local index links the Extent report for the dedicated reporting selection.
@@ -34,7 +34,7 @@ The `all` profile includes this same selection. Open the run's `README.md` for
 `run.json`, the gate results, original XML and logs, and the artifact hashes.
 
 <details>
-<summary>Plan and execute the existing Extent reporting selection</summary>
+<summary><strong>Plan and execute the existing Extent reporting selection</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs extent --plan
@@ -57,7 +57,7 @@ The publisher checks the run receipt and copies the original Extent reader and
 required assets into `local/report/`. Git tracks the local publication.
 
 <details>
-<summary>Verify the run and publish the reporting selection</summary>
+<summary><strong>Verify the run and publish the reporting selection</strong></summary>
 
 Replace `recorded-run-id` with the run directory name under `artifacts/runs/`.
 
@@ -112,7 +112,7 @@ Standalone executions already register their selected evidence in a unique run
 bundle and preserve that receipt with its original native files.
 
 <details>
-<summary>Collect original evidence into external history</summary>
+<summary><strong>Collect original evidence into external history</strong></summary>
 
 ```powershell
 $sourceRoot = (Get-Location).Path
@@ -146,7 +146,7 @@ audit JSON in their original layout; project selection preserves the HTML bytes.
 ## Verification
 
 <details>
-<summary>Check collection and publication without E2E execution</summary>
+<summary><strong>Check collection and publication without E2E execution</strong></summary>
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
@@ -161,7 +161,7 @@ readers with valid assets. The run bundle or original archive retains XML, JSON,
 TAP and other native evidence. The `current/` readers retain their earlier scope.
 
 <details>
-<summary>Verify a captured standalone run's indexed files</summary>
+<summary><strong>Verify a captured standalone run's indexed files</strong></summary>
 
 Replace recorded-run-id with the captured directory name under artifacts/runs.
 
@@ -176,7 +176,7 @@ and original analyzer/coverage data keep their scope. Integrity verification
 preserves the original test outcomes.
 
 <details>
-<summary>Earlier reporting routes</summary>
+<summary><strong>Earlier reporting routes</strong></summary>
 
 <a id="report-archives"></a>
 <a id="extent-readers"></a>

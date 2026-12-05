@@ -17,6 +17,8 @@ configuration, evidence and the [feedback register](../../../feedback/README.md)
 | How is the claim verified? | Test selection, observable result and proof limit |
 | What changes next? | Visible feedback route and observable closure criteria |
 
+Write each collapsible title as a bold HTML summary and keep the first decision visible.
+
 ## Diagrams describe real relationships
 
 Requirement DOC-GRAPH-001: every flowchart relationship MUST have a meaningful

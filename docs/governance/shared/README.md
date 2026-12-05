@@ -10,6 +10,7 @@ The pinned Governance Kit owns portable inspection mechanisms. This reactor owns
 | Project acceptance | Native TestNG checks and negative/repair fixtures |
 | Source truth | Explicit inventory, immutable text and one AST batch per analysis |
 | Evidence authority | Original producer, frozen checkout and reviewed source identities |
+| Evidence digests | Governance Kit measures bytes. ATF_AI selects the documents, archives and canonical text. |
 
 ## From source to an owned finding
 

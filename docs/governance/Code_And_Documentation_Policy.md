@@ -1,5 +1,16 @@
 # Code and documentation policy
 
+## At a glance
+
+Use this policy to identify the rule and its owner. Follow the owner guide for examples and complete commands.
+
+| Review task | Start here |
+|---|---|
+| Change code or a test | [Owner checklist](#review-a-change-at-its-owner) and [test quality](#existing-test-quality) |
+| Write or revise a guide | [Documentation and evidence](#documentation-and-evidence) and [reader-oriented guides](#reader-oriented-guides) |
+| Verify a policy finding | [Rule owners](#documentation-rule-owners) and [failure diagnostics](guides/Failure_Diagnostics.md) |
+| Qualify both editions or close feedback | [Paired edition verification](Readme_Editions.md#paired-edition-qualification) and [feedback assessment](#feedback-assessment) |
+
 ## Ownership and change scope
 
 Use the existing [module boundaries](../architecture/Architecture.md). Core contracts remain
@@ -155,9 +166,11 @@ unreviewed exception.
 
 ### Reporting scope
 
-Extent is the maintained reporting backend. Runtime reporting.engine accepts extent; aggregate publication accepts extent or an explicit disabled setting. Retired Allure dependencies, providers, active suites and execution recipes must not return through an implicit default.
+Extent is the maintained reporting backend. Runtime reporting.engine accepts extent; aggregate publication accepts extent or an explicit disabled setting. Retired Allure
+dependencies, providers, active suites and execution recipes must not return through an implicit default.
 
-The dependency/source guards and existing command contracts reject retired integration and unsupported engine values. Generic artifact collectors may preserve historical or external producer formats; that does not reactivate a framework backend. Historical receipts retain their original source, counts and verdicts.
+The dependency/source guards and existing command contracts reject retired integration and unsupported engine values. Generic artifact collectors may preserve historical or
+external producer formats; that does not reactivate a framework backend. Historical receipts retain their original source, counts and verdicts.
 
 ## Maintainability and exceptions
 
@@ -227,6 +240,20 @@ the overview; keep detailed module contracts at their own guides.
 Keep the purpose and ownership introduction within 8–60 words before the map,
 with the stable `at-a-glance` target.
 
+Requirement DOC-TECHNOLOGY-001: after the map, in the same section, keep one
+three-column technology table in a disclosure closed by default. The bold summary
+is “Technology stack — runtime, reporting and verification”; RO uses the
+equivalent translated summary. Each row names its real role and owner. Optional
+reporting, test-only mocks and provided compiler support remain explicit.
+
+Check active direct Maven declarations, not managed or inactive examples;
+Node.js verifies documentation rendering and owns standalone Atlas maintenance tools, with no Java runtime role. Exact
+versions remain in the build owners. The architecture diagram follows in its
+own section; do not repeat the module inventory. Repair hints identify the rule,
+owner and recheck. Meaning and rendering review complement structural governance
+in both languages. See [orientation](../../README.md#at-a-glance) and the
+[technology stack](../../README.md#technology-stack).
+
 Requirement DOC-PRESENT-001: use one diagram for one question: dependency,
 runtime flow or lifecycle order. Maintained flowcharts, including explicit subgraph directions, use compact `LR` reading;
 sequence, state and class diagrams retain their semantic direction. Simplify
@@ -276,6 +303,7 @@ Markdown without becoming document structure.
 
 Shared checks inspect presentation markup and disclosures in all maintained Markdown.
 Optional details start collapsed with one visible summary before the body.
+Use a bold title inside each summary.
 Literal examples in comments, inline code and fences remain data.
 The local editorial rule catches unresolved drafting tokens in prose and diagram labels.
 
@@ -284,7 +312,8 @@ omissions. Human review compares that explanation with code/POM ownership and
 actual rendering. Preserve a correct, approved diagram rather than changing
 its geometry merely to satisfy a preferred visual style.
 
-The living LD-02/LD-03/LD-04 controls retain UIActions interaction ownership, the Selenium/Playwright wait distinction and WaitUtils verdict limits. Counterexamples swap those roles between rows. Owner names are bounded consistency signals; review the conditions and negations against source.
+The living LD-02/LD-03/LD-04 controls retain UIActions interaction ownership, the Selenium/Playwright wait distinction and WaitUtils verdict limits. Counterexamples swap those
+roles between rows. Owner names are bounded consistency signals; review the conditions and negations against source.
 
 ### Apply the documentation review in practice
 
@@ -419,9 +448,12 @@ diagnostic rechecks remain directly readable. Literal text/code fixtures are
 not runnable shell recipes. The guard inspects real tags outside fences/comments
 and recognizes Maven/wrapper invocations, not a keyword in prose.
 
-Feedback reconciliation follows the [lifecycle owner](../feedback/README.md#recording-and-closing-feedback): an empty active register needs an explicit declaration, while closed, external and withdrawn scope retain their actual proof boundaries. A fenced example cannot declare the backlog empty.
+Feedback reconciliation follows the [lifecycle owner](../feedback/README.md#recording-and-closing-feedback): an empty active register needs an explicit declaration, while
+closed, external and withdrawn scope retain their actual proof boundaries. A fenced example cannot declare the backlog empty.
 
-Source inventories prune excluded generated directories before inspecting descendants. The same ownership policy must retain output-like names under owned source/resource roots. Resolve the canonical root once per scan, preserve its escape boundary and qualify relative, spaced and Unicode roots. Directory observations test traversal scope without scheduler-dependent timing thresholds.
+Source inventories prune excluded generated directories before inspecting descendants. The same ownership policy must retain output-like names under owned source/resource
+roots. Resolve the canonical root once per scan, preserve its escape boundary and qualify relative, spaced and Unicode roots. Directory observations test traversal scope
+without scheduler-dependent timing thresholds.
 
 The current Atlas reader follows the [audience boundary](../../atf-atlas/Report_Contract.md#reader-and-audit-responsibilities):
 numbered business explanations, cases and limits in HTML; technical construction
@@ -436,8 +468,8 @@ Libraries keep verification and private fixtures in src/test/java. atf-tests
 packages product helpers from main; governance packages reusable rules from main.
 
 Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. Inventories protect 660 existing methods and 127 class owners
-across all modules. Deliberate moves require review of source, suite, inventory
+reviewed owner. The [method inventory](../../atf-governance/src/test/resources/governance/test-method-inventory.txt)
+and [class owners](../../atf-governance/src/test/resources/governance/test-class-owners.txt) define the current scope. Deliberate moves require review of source, suite, inventory
 and digest together; relocation does not retire proof.
 
 Requirement GOV-PACKAGE-001: owned Java packages omit exact ai/core segments,
@@ -477,20 +509,6 @@ their owned package families, with exact segment boundaries. Provider internals
 stay collocated when package access is intentional. Reporting's sole UI exception
 is the exact metadata-only UiReportSubject; an annotated method or another class
 is rejected. See [verification packages](../testing/Module_Test_Ownership.md#verification-package-map).
-
-Requirement DOC-TECHNOLOGY-001: after the map, in the same section, keep one
-three-column technology table in a disclosure closed by default. The bold summary
-is “Technology stack — runtime, reporting and verification”; RO uses the
-equivalent translated summary. Each row names its real role and owner. Optional
-reporting, test-only mocks and provided compiler support remain explicit.
-
-Check active direct Maven declarations, not managed or inactive examples;
-Node.js verifies documentation rendering and owns standalone Atlas maintenance tools, with no Java runtime role. Exact
-versions remain in the build owners. The architecture diagram follows in its
-own section; do not repeat the module inventory. Repair hints identify the rule,
-owner and recheck. Meaning and rendering review complement structural governance
-in both languages. See [orientation](../../README.md#at-a-glance) and the
-[technology stack](../../README.md#technology-stack).
 
 <a id="module-technology-and-boundary-guides"></a>
 ## Module technology and boundary guides
@@ -575,7 +593,9 @@ contract body. Use the [test design guide](guides/practices/Test_Design_Best_Pra
 <a id="application-validation"></a>
 ## Application validation
 
-Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](guides/practices/Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
+Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real
+counterexamples and original failure identity. The [validation design contract](guides/practices/Test_Design_Best_Practices.md#application-validation-layer) owns source
+placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
 
 <a id="document-roles"></a>
 ## Document roles
@@ -602,12 +622,12 @@ move an invariant with its negative and repaired controls, not by file length.
 | DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
-| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Declared Maven selections and source-backed defaults | Renamed/external coordinates, root binding and repaired selections |
-| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Root orientation, module-map placement and navigation | Independent projection states, hidden/literal counterexamples and ordered facade diagnostics |
-| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API settings, packaged defaults and source links | Wrong values, malformed defaults and repaired controls |
+| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Maven selections and defaults | Wrong inputs and repaired selections |
+| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Root orientation and navigation | Hidden or literal substitutes and repair |
+| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | API defaults and source | Invalid values and repair |
 | [Shared Markdown checks](shared/README.md#reuse-and-local-responsibility) | Anchors, code spans, table cells and disclosure structure | Hidden text, unmatched summaries and closed repairs |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Shared Markdown/HTML legend limits and summaries | Independent boundaries and repaired disclosure controls |
-| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Guide/feedback roles and captured review bytes | Completed-record rejection and inner payload corruption |
+| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Feedback roles and review bytes | Closed items and corrupt proof |
 
 Shared Markdown parsing belongs to the pinned Governance Kit. The facade retains
 localized heading data, document routes and native diagnostics.
@@ -654,53 +674,7 @@ flowchart LR
 | Owned Maven gate | Local architecture, catalogs, editions and component contracts | Native test verdicts |
 | QualityAudit | Frozen local checkout and selected native analyzers | Original producer evidence |
 
-The portable CLI needs a full JDK 21, the governance module classes and the pinned
-Governance Kit/Core archives below. Its inventory includes authored Markdown,
-Java below a src segment or a literal Maven main/test root, and the admitted POMs.
-
-Git metadata, generated output outside authored roots and root lib/release/artifacts
-remain excluded. The policy recorded in source.json rejects an empty Java scope,
-invalid syntax, linked inputs, output reuse and observed source drift.
-
-<details>
-<summary><strong>Build and invoke portable source review</strong></summary>
-
-```powershell
-mvn -B -ntp -pl atf-governance -am package -DskipTests
-$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
-$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
-```
-
-For Unicode paths on Windows, keep the native argument ASCII and read path data
-from UTF-8 Properties. Declare exactly root and out, without duplicate keys.
-
-```properties
-root=../other-project
-out=../project-review-002
-```
-
-```powershell
-$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
-$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
-```
-
-Use a new external output with an existing parent. Paths are caller-supplied;
-the project need not live in this workspace. The ordinary gate remains required
-for publishing this module; skipTests above only prepares the optional reader.
-
-| Exit | Meaning | Next decision |
-|---|---|---|
-| 0 | No candidates in the declared rules | Review scope and remaining proof limits |
-| 1 | Inspection completed with candidates | Triage source, baseline and owner |
-| 2 | Inspection incomplete or inputs rejected | Preserve the refusal and repair inputs |
-
-Retain source.json, review.json, captured source, producer JAR hash and executing
-JDK identity. The report's owner route refers to this producer contract, not an
-invented document inside the inspected project.
-
-</details>
+Use the [portable execution guide](guides/Portable_Review_Adoption.md#portable-review-execution) for inputs, invocation, exit codes and retained evidence.
 
 The eight-type directory/source-set threshold is a review
 trigger, not a defect count or automatic quality score. Type identities expose

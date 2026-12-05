@@ -43,6 +43,7 @@ the Markdown projection and structural checks.
 - Compare the paired runner's checkout and native evidence handling with a second consumer before proposing a shared tool. Keep edition policy and TestNG selection local.
 - Qualify source ownership, directory budgets and EN/RO guidance together.
   Do not raise limits or introduce a generic rule router to accommodate a move.
+- Evaluate an opt-in summary emphasis check from shared Markdown facts. Cover a plain title, an emphasized repair and inert markup in examples before adopting it.
 - Close after each retained responsibility has a named owner and independent
   focused proof, with unchanged acceptance of the maintained documents.
 

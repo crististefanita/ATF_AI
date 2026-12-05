@@ -1,18 +1,25 @@
 # Complete Atlas report contract
 
+## Find the right section
+
+| Task | Contract |
+|---|---|
+| Read or share the offline HTML | [Reader and audit responsibilities](#reader-and-audit-responsibilities) |
+| Author a current report | [Source profiles](#current-source-bound-authoring-profiles) and [authoring loop](#governed-authoring-loop) |
+| Review the reading experience | [Numbered structure](#numbered-reading-structure) and [local presentation proof](#business-reference-opening-and-local-proof) |
+| Verify a published report | [Artifact audit](#artifact-audit-and-calibration) and [semantic review](#semantic-review-and-compact-identity) |
+| Verify an archived renderer | [Historical contract](#historical-contract-and-retained-provenance) |
+
 ## Reader and audit responsibilities
 
-New publication uses renderVersion 5. The deliverable is one offline business
-understanding HTML for one selected project. Explain purpose, value, capabilities,
-meaningful behavior, operating relationships, confidence and limits before implementation.
-The reader is useful without its construction records.
+New publications use renderVersion 5 and deliver one offline HTML for one project.
+Explain purpose, value, capabilities, behavior, operating relationships, confidence and limits before implementation.
 
 `ATLAS-READER-001: Publish business understanding in one numbered offline HTML; preserve source, commands, file verification, raw JSON and execution evidence in a separate adjacent audit, never hidden in the reader.`
 
-The publisher preserves the complete technical bundle as atlas-audit.json beside
-analysis.json. delivery/ contains only atlas.html. A copied reader remains readable;
-full verification requires the original adjacent audit and canonical renderer.
-Do not remove technical evidence, reconstruct a passing result or overwrite history.
+The publisher writes only atlas.html to delivery/ and keeps the complete atlas-audit.json beside analysis.json.
+The copied HTML remains readable. Full verification requires the original audit and canonical renderer.
+Preserve the original technical evidence, outcome and publishing history.
 
 | Audience | Content | Boundary |
 |---|---|---|
@@ -24,10 +31,9 @@ Do not remove technical evidence, reconstruct a passing result or overwrite hist
 
 `ATLAS-READER-002: Use stable ordered section numbers mirrored in navigation, hierarchical child numbers, valid local anchors and adjacent diagram legends; keep concise explanations, meaningful cases and balanced tables.`
 
-The fixed root sequence is 01 purpose/value, 02 capabilities, 03 behavior/cases,
-04 operating model, 05 confidence/scope and 06 limits/questions. Child headings
-follow their parent, such as 03.01 and 03.01.01. Numbers supplement descriptive
-titles; they never replace meaning or create a decorative section quota.
+The fixed sequence is 01 purpose/value, 02 capabilities, 03 behavior/cases, 04 operating model,
+05 confidence/scope and 06 limits/questions. Child headings use their parent prefix, as in 03.01 and 03.01.01.
+Use descriptive titles and number only sections that carry meaning.
 
 - Use native disclosure with the overview open and other sections initially closed.
 - Keep navigation local and all styling inline; the dedicated canonical CSS remains owned separately.
@@ -252,7 +258,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: authoring and acceptance responsibilities</summary>
+<summary><strong>Legend: authoring and acceptance responsibilities</strong></summary>
 
 - Arrows describe the authoring review sequence, not automatic language-model execution.
 - A failed component, provenance or layout gate preserves the original evidence and returns to its owner for repair.
@@ -267,7 +273,7 @@ proof coverage. A failed run stays failed, a missing oracle stays missing and
 source-only observations never become executed through presentation.
 
 <details>
-<summary>Technical authoring fields and audit layout</summary>
+<summary><strong>Technical authoring fields and audit layout</strong></summary>
 
 The executable schema is in the [reader validator](../tools/atlas/reader/atlas-reader.mjs); the [component fixture](../tools/atlas/reader/atlas-reader.test.mjs) shows a generic project. Keep technical fields in the analysis, not in reader prose.
 
@@ -314,7 +320,7 @@ retain specific failures and actual repairs; the [graph controls](../tools/atlas
 protect finite horizontal layout, cycles and original relationships.
 
 <details>
-<summary>Technical audit sequence and proof limits</summary>
+<summary><strong>Technical audit sequence and proof limits</strong></summary>
 
 1. Retrieve mandatory audience and calibration policy before authoring.
 2. Verify the captured source and complete audit against the actual live project.
@@ -367,7 +373,7 @@ Language remains semantic metadata; review date appears with confidence. Actual
 rendering verifies these bounds at 1440 and 900 CSS px.
 
 <details>
-<summary>Semantic qualification owners and verification</summary>
+<summary><strong>Semantic qualification owners and verification</strong></summary>
 
 - The [semantic component](../tools/atlas/analysis/atlas-semantics.mjs) and [controls](../tools/atlas/analysis/atlas-semantics.test.mjs) check promotions and actual repairs.
 - [Execution binding](../tools/atlas/publication/atlas-execution.mjs) preserves original testcase identities for facet oracles too.
@@ -473,7 +479,7 @@ execution order. Cycles and long relationships receive separate routes.
 The reading model remains distinct from architecture and branched behavior.
 
 <details>
-<summary>Component and rendered verification</summary>
+<summary><strong>Component and rendered verification</strong></summary>
 
 - The [graph component](../tools/atlas/reader/atlas-reader-graphs.mjs) retains identities, direction and labels, including cycles.
 - [Controls](../tools/atlas/reader/atlas-reader-graphs.test.mjs) refuse template-only nodes and generic relationships; long text is preserved or explicitly refused.
@@ -491,7 +497,7 @@ new publication by the reader/audit split above. Historical HTML is immutable;
 validation uses the policy and stylesheet captured for that historical reader.
 
 <details>
-<summary>Historical renderers 1–4: technical reader and embedded audit</summary>
+<summary><strong>Historical renderers 1–4: technical reader and embedded audit</strong></summary>
 
 
 Canonical retrieval excerpts appear as inline technical literals. Keep their
@@ -515,7 +521,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows describe publication review, not application behavior.
 - The original source and execution identities remain unchanged by a presentation refresh.

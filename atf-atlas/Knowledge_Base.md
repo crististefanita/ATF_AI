@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show knowledge use and validation.
 - Retrieval is policy context, never execution evidence.
@@ -107,7 +107,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: relationships and proof boundary</summary>
+<summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Arrows show successive review gates, not runtime calls.
 - A failure keeps its observed evidence and bounded repair route.

@@ -2,7 +2,7 @@
 
 Portable review helps an owner decide which source rules fit a project. It
 retains candidates and repair hints; the target's maintained tests still own
-acceptance. [Invocation and exits](../Code_And_Documentation_Policy.md#portable-project-review)
+acceptance. [Invocation and exits](#portable-review-execution)
 define the executable boundary.
 
 ## From observation to an owned rule
@@ -151,3 +151,48 @@ Java language level need independent qualification.
 
 Use the [feedback owner](../../feedback/Module_Architecture.md#m-014) for remaining
 adoption work and the [module guide](../../../atf-governance/README.md) for rule ownership.
+
+<a id="portable-review-execution"></a>
+## Run the portable source review
+
+Run from the reactor root with JDK 21, governance classes and the pinned Governance Kit and Core archives. Source admission rejects an empty Java inventory, links, output reuse and observed source drift.
+
+<details>
+<summary><strong>Build and invoke portable source review</strong></summary>
+
+```powershell
+mvn -B -ntp -pl atf-governance -am package -DskipTests
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+```
+
+For Unicode paths on Windows, keep the native argument ASCII and read path data
+from UTF-8 Properties. Declare exactly root and out, without duplicate keys.
+
+```properties
+root=../other-project
+out=../project-review-002
+```
+
+```powershell
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+```
+
+Use a new external output with an existing parent. Paths are caller-supplied;
+the project need not live in this workspace. The ordinary gate remains required
+for publishing this module; skipTests above only prepares the optional reader.
+
+| Exit | Meaning | Next decision |
+|---|---|---|
+| 0 | No candidates in the declared rules | Review scope and remaining proof limits |
+| 1 | Inspection completed with candidates | Triage source, baseline and owner |
+| 2 | Inspection incomplete or inputs rejected | Preserve the refusal and repair inputs |
+
+Retain source.json, review.json, captured source, producer JAR hash and executing
+JDK identity. The report's owner route refers to this producer contract, not an
+invented document inside the inspected project.
+
+</details>
