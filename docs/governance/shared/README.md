@@ -95,3 +95,13 @@ A syntax pass does not prove type resolution, runtime behavior, business correct
 ## Loaded publication boundary
 
 The audit CLI verifies the loaded analyzer, native-test, XML-report and XML-reader classes against the frozen checkout’s pinned binary pairs before launching Maven. A substituted cached archive fails this admission; restoring the exact publication repairs it. Source-set labels are explicit audit profile data, so arbitrary layouts do not inherit application folder assumptions.
+
+## Producer proof and consumer acceptance
+
+| Contract | Verified owner |
+|---|---|
+| Java namespace projection and aligned lexical regions | Qualified producer lexical suite and pinned Core c6 tests |
+| Full, collapsed, shortcut and image references; literal examples | Qualified producer Markdown link suite |
+| English authored code, approved data exceptions and maintained local links | Local source and documentation acceptance |
+
+The local admission test binds the qualified producer sources and reports to the loaded publication. The local documentation tests retain invalid and repaired owner routes.

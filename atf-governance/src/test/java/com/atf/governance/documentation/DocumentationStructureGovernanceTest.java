@@ -361,35 +361,6 @@ public class DocumentationStructureGovernanceTest {
         }
     }
 
-    @DataProvider(name = "referenceLinks")
-    public Object[][] referenceLinks() {
-        return new Object[][] {
-                {"[Guide][g]\n\n[g]: docs/Missing.md\n"},
-                {"[Guide][]\n\n[Guide]: docs/Missing.md\n"},
-                {"[Guide]\n\n[Guide]: docs/Missing.md\n"},
-                {"![Diagram][d]\n\n[d]: docs/Missing.svg\n"}
-        };
-    }
-
-    @Test(dataProvider = "referenceLinks")
-    public void validatorRejectsBrokenFullCollapsedShortcutAndImageReferenceLinks(String reference) throws Exception {
-        try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "README.md", "\n" + reference);
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-LINK");
-        }
-    }
-
-    @Test
-    public void validatorAcceptsReferenceLinksAndIgnoresLinksInsideCodeSpans() throws Exception {
-        try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "README.md", "\n[Guide][g]\n[Architecture][]\n[g]\n![Diagram][d]\n"
-                    + "\n[g]: docs/architecture/Architecture.md#runtime\n[Architecture]: docs/architecture/Architecture.md\n[d]: docs/architecture/Architecture.md\n"
-                    + "\n`[Guide](missing.md)`\n``[Guide](missing.md) and `[g]: missing.md` ``\n"
-                    + "\n`[g]: missing.md`\n``[literal][absent]``\n");
-            assertValid(MarkdownDocumentationRules.validate(fixture.root));
-        }
-    }
-
     @Test
     public void validatorRejectsUndefinedExplicitReferencesAndFencedDiagramExamples() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {

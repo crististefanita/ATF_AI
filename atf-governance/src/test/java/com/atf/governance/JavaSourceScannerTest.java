@@ -148,43 +148,6 @@ public class JavaSourceScannerTest {
         }
     }
 
-    @DataProvider(name = "references")
-    public Object[][] references() {
-        String escape = "\\";
-        return new Object[][] {
-                {"import com.backend.Widget;", true},
-                {"import static com.backend.Widget.VALUE;", true},
-                {"import com.backend.*;", true},
-                {"package com.backend.internal;", true},
-                {"class Sample { com.backend.Widget value; }", true},
-                {"class Sample { com /* boundary */ . backend . Widget value; }", true},
-                {"import " + escape + "u0063om.backend.Widget;", true},
-                {"// apparent comment " + escape + "u000aimport com.backend.Widget;", true},
-                {"// import com.backend.Widget;", false},
-                {"/* com.backend.Widget */ class Sample {}", false},
-                {"class Sample { String key = \"com.backend.enabled\"; }", false},
-                {"import com.backendish.Widget;", false},
-                {"import other.com.backend.Widget;", false},
-                {"String sample = \"escaped \\\" com.backend.Widget\";", false},
-                {"String sample = \"\"\"\ncom.backend.Widget\n\"\"\";", false}
-        };
-    }
-
-    @Test(dataProvider = "references")
-    public void distinguishesExecutableReferencesFromExamples(String source, boolean expected) {
-        Assert.assertEquals(JavaSourceScanner.containsNamespace(source, "com.backend"), expected, source);
-    }
-
-    @Test
-    public void masksLiteralContentWhileKeepingSourceLineNumbers() {
-        String source = "// hidden\nclass Sample { char quote = '\\''; String text = \"/* hidden */\"; }\n";
-        String code = JavaSourceScanner.codeOnly(source);
-        Assert.assertEquals(code.length(), source.length());
-        Assert.assertEquals(code.chars().filter(value -> value == '\n').count(), 2L);
-        Assert.assertFalse(code.contains("hidden"));
-        Assert.assertTrue(code.contains("class Sample"));
-    }
-
     @Test
     public void invalidUnicodeAndInvalidNamespaceFailExplicitly() {
         Assert.expectThrows(IllegalArgumentException.class, () -> JavaSourceScanner.codeOnly("\\" + "u00XX"));
