@@ -289,8 +289,9 @@ public final class GovernanceFiles {
                 "Move executable Maven recipes to Testing_Commands.md and link their purpose from the strategy. Keep boundary selection, observable oracles and proof limits visible; a literal example or comment is not an executable recipe. Recheck the rejected recipe and repaired source.",
                 policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
         help(result, "DOC-OWNER-LOCATION",
+                "An execution or practices guide still uses a retired documentation path.",
                 "Keep one document at its maintained owner. Move work and commands to docs/testing/execution or practices to docs/governance/guides/practices, then repair incoming links.",
-                "docs/README.md", documentation);
+                "docs/README.md", "DocumentationStructureGovernanceTest");
         help(result, "DOC-STRATEGY-LOCATION",
                 "The canonical testing strategy is missing, remains only at the legacy route or has a duplicate root copy.",
                 "Restore the strategy at docs/testing/Testing.md and remove the legacy docs/Testing.md copy after reconciling content and links. Keep execution recipes in Testing_Commands.md and test design in Test_Design_Best_Practices.md. Recheck missing, legacy-only and duplicate owners.",
