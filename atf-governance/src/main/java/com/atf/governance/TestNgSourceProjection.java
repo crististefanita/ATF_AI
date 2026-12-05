@@ -8,6 +8,7 @@ import atf.governance.jvm.tests.ReviewedTestMethods.MethodDeclaration;
 import atf.governance.jvm.tests.ReviewedTestMethods.TypeDeclaration;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.Tree;
+import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,6 +36,14 @@ final class TestNgSourceProjection {
             }
         }
         return Set.copyOf(names);
+    }
+
+    static Set<Path> annotatedPaths(JavaSourceContext context) {
+        Set<String> vocabulary = vocabulary(context);
+        return context.sources().stream()
+                .filter(source -> ReviewedTestMethods.project(source.facts(), vocabulary).annotations().stream().anyMatch(TestNgSourceProjection::testNg))
+                .map(JavaSourceContext.Source::path)
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     static List<TestClass> selectedClasses(JavaSourceFacts facts, Set<String> vocabulary) {

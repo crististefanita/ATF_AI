@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-TESTNG-SOURCE-OWNERSHIP
+    status: ACTIVE
+    base: e78453116fc01d88f492c2f329d4c47630627cd0
+    expires: 2027-01-04
+    reason: Prove source ownership with TestNG homonyms, qualified controls and exact admission for the published Living evaluators.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+  - id: AI-TESTNG-SOURCE-OWNERSHIP-RO
+    status: ACTIVE
+    base: 974e30268694f03b79a1e4cf3494787efad41ae2
+    expires: 2027-01-04
+    reason: Prove source ownership with TestNG homonyms, qualified controls and exact admission for the published Living evaluators.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
 ```
 
 </details>

@@ -780,6 +780,34 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write(path, "package com.ui.tests.component; public class SubjectTest { "
                     + "@org.testng.annotations.Test public void check() { new com.ui.support.model.Invoice(); } }\n");
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            assertApplicationAnnotationOwnership(fixture, path);
+        }
+    }
+
+    private static void assertApplicationAnnotationOwnership(GovernanceFiles.Fixture fixture, String path) throws Exception {
+        String scenario = "package com.ui.tests.component; %s import org.testng.annotations.*; "
+                + "class SubjectTest { %s @%s public void check() { org.testng.Assert.assertTrue(true); } }";
+        String samePackage = "atf-tests/src/main/java/com/ui/tests/component/Test.java";
+        fixture.write(samePackage, "package com.ui.tests.component; public @interface Test {}");
+        for (String homonym : List.of(scenario.formatted("", "", "Test"),
+                scenario.formatted("import foreign.Test;", "", "Test"),
+                scenario.formatted("", "@interface Test {}", "Test"))) {
+            fixture.write(path, homonym);
+            List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
+            assertFinding(findings, "TESTS-HELPER");
+            Assert.assertTrue(findings.stream().noneMatch(finding -> finding.contains(": APPLICATION-TEST-SUBJECT")));
+            assertValid(FrameworkArchitectureRules.validateApplicationValidationLayers(fixture.root));
+        }
+
+        Files.delete(fixture.root.resolve(samePackage));
+        for (String actual : List.of(scenario.formatted("", "@interface Test {}", "org.testng.annotations.Test(enabled=false)"),
+                "package com.ui.tests.component; import org.testng.annotations.Test; "
+                        + "@Test class SubjectTest { public void check() { org.testng.Assert.assertTrue(true); } }")) {
+            fixture.write(path, actual);
+            List<String> findings = FrameworkArchitectureRules.validate(fixture.root);
+            assertFinding(findings, "APPLICATION-TEST-SUBJECT");
+            assertFinding(findings, "APPLICATION-VALIDATION-LAYER");
+            Assert.assertTrue(findings.stream().noneMatch(finding -> finding.contains(": TESTS-HELPER")));
         }
     }
 
@@ -1107,7 +1135,9 @@ public class FrameworkArchitectureGovernanceTest {
         }
         try (GovernanceFiles.Fixture fixture = reactor()) {
             String metadata = "atf-reporting/src/test/java/com/ui/tests/reporting/UiReportSubject.java";
-            fixture.write(metadata, "package com.ui.tests.reporting; public class UiReportSubject {}");
+            String fixtureSubject = "package com.ui.tests.reporting; import org.testng.annotations.*; "
+                    + "public class UiReportSubject { @interface Test {} @Test public void metadata() {} }";
+            fixture.write(metadata, fixtureSubject);
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
             fixture.write(metadata, "package com.ui.tests.reporting; public class UiReportSubject { "
                     + "@org.testng.annotations.Test public void misplaced() {} }");
@@ -1133,6 +1163,15 @@ public class FrameworkArchitectureGovernanceTest {
             fixture.write("atf-tests/src/test/java/com/atf/Helper.java", "package com.atf; class Helper {}");
             assertFinding(FrameworkArchitectureRules.validate(fixture.root), "TESTS-HELPER");
         }
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            String path = "atf-api/src/main/java/com/api/AnnotationOwner.java";
+            String resource = "package com.api; import org.testng.annotations.Test; "
+                    + "class AnnotationOwner { @interface Test {} %s }";
+            fixture.write(path, resource.formatted("@Test void metadata() {}"));
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write(path, resource.formatted("static class Nested { @org.testng.annotations.Test void misplaced() {} }"));
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "TESTS-ANNOTATION");
+        }
     }
 
     @Test
@@ -1157,6 +1196,15 @@ public class FrameworkArchitectureGovernanceTest {
             List<String> failures = FrameworkArchitectureRules.validate(fixture.root);
             assertFinding(failures, "PACKAGE-OWNER");
             assertFinding(failures, "ROOT-SOURCES");
+        }
+        try (GovernanceFiles.Fixture fixture = reactor()) {
+            String directory = "atf-governance/src/main/java/com/atf/governance/documentation/";
+            for (String owner : List.of("DocumentationLinkDiagnostics", "LivingHtmlRules", "LivingPrincipleRules")) {
+                fixture.write(directory + owner + ".java", "package com.atf.governance.documentation; final class " + owner + " {}");
+            }
+            assertValid(FrameworkArchitectureRules.validate(fixture.root));
+            fixture.write(directory + "Unreviewed.java", "package com.atf.governance.documentation; final class Unreviewed {}");
+            assertFinding(FrameworkArchitectureRules.validate(fixture.root), "PACKAGE-OWNER");
         }
     }
 

@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.jvm.tests.ReviewedTestMethods.AnnotationUse;
 import atf.governance.jvm.tests.ReviewedTestMethods.MethodDeclaration;
@@ -297,7 +298,6 @@ public final class FrameworkArchitectureRules {
 
     public static List<String> validate(Path root) throws Exception {
         List<String> violations = new ArrayList<>();
-        validatePackages(root, violations);
         Element parent = GovernanceFiles.pom(root.resolve("pom.xml"));
         String reactorVersion = GovernanceFiles.text(parent, "version", "");
         validateManagedVersions(parent, "pom.xml", reactorVersion, violations);
@@ -338,14 +338,10 @@ public final class FrameworkArchitectureRules {
         }
         for (var cycle : atf.governance.graph.DirectedGraphs.cycles(graph))
             violations.add("pom.xml: DEPENDENCY-CYCLE " + cycle.subList(0, cycle.size() - 1) + " -> " + cycle.get(cycle.size() - 1));
-        Map<String, Source> sources = inventory(root, violations);
-        for (Source source : sources.values()) validateSource(root, source, sources, violations);
-        violations.addAll(validateApplicationTestSubjects(root, sources));
-        violations.addAll(validateApplicationValidationLayers(root));
+        validateSourceOwnership(root, violations);
         Path actionContract = root.resolve("atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java");
         if (Files.isRegularFile(actionContract)) for (String finding : JavaTypeReferences.actionLifecycleProblems(Files.readString(actionContract)))
             violations.add(GovernanceFiles.relative(root, actionContract) + ": " + finding);
-        validateServices(root, sources, violations);
         violations.addAll(validateSharedGovernance(root));
         return violations.stream().distinct().collect(Collectors.toList());
     }
@@ -503,83 +499,105 @@ public final class FrameworkArchitectureRules {
         }
     }
 
-    private static Map<String, Source> inventory(Path root, List<String> violations) throws Exception {
+    private static List<Path> ownedSourcePaths(Path root) throws Exception {
+        List<Path> paths = new ArrayList<>();
+        for (String module : GovernanceFiles.MODULES) {
+            for (String tree : List.of("main", "test")) {
+                paths.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/" + tree + "/java"), ".java"));
+            }
+        }
+        return paths;
+    }
+
+    private static void validateSourceOwnership(Path root, List<String> violations) throws Exception {
+        List<Path> paths = ownedSourcePaths(root);
+        if (paths.isEmpty()) {
+            validateServices(root, Map.of(), violations);
+            return;
+        }
+        try (var context = JavaSourceContext.analyze(root, paths)) {
+            Set<Path> annotated = TestNgSourceProjection.annotatedPaths(context);
+            validatePackages(context, annotated, violations);
+            Map<String, Source> sources = inventory(context, annotated, violations);
+            for (Source source : sources.values()) validateSource(root, source, sources, violations);
+            var applicationTests = applicationTestSources(context, annotated);
+            violations.addAll(validateApplicationTestSubjects(root, sources, applicationTests));
+            violations.addAll(validateApplicationValidationLayers(root, applicationTests));
+            validateServices(root, sources, violations);
+        }
+    }
+
+    private static Map<String, Source> inventory(JavaSourceContext context, Set<Path> annotated, List<String> violations) {
         Map<String, Source> sources = new LinkedHashMap<>();
-        List<Path> productionSources = new ArrayList<>();
-        for (String module : GovernanceFiles.MODULES)
-            productionSources.addAll(GovernanceFiles.files(root.resolve(module).resolve("src/main/java"), ".java"));
-        if (productionSources.isEmpty()) return sources;
-        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, productionSources)) {
-            for (String module : GovernanceFiles.MODULES) {
-                Path sourceRoot = root.resolve(module).resolve("src/main/java");
-                List<Path> files = GovernanceFiles.files(sourceRoot, ".java");
-                for (Path file : files) if (ownsTestAnnotation(Files.readString(file)))
-                    violations.add(GovernanceFiles.relative(root, file) + ": TESTS-ANNOTATION move annotated TestNG classes and fixtures to src/test/java");
-                if (Set.of("atf-tests", "atf-governance").contains(module)) {
-                    for (Path file : GovernanceFiles.files(root.resolve(module).resolve("src/test/java"), ".java")) {
-                        if (!ownsTestAnnotation(Files.readString(file)))
-                            violations.add(GovernanceFiles.relative(root, file) + ": TESTS-HELPER move non-executable helpers to src/main/java");
-                    }
-                }
-                for (Path file : files) {
-                    if (file.getFileName().toString().equals("package-info.java") || file.getFileName().toString().equals("module-info.java")) continue;
-                    String code = context.source(file).facts().codeOnly();
-                    Matcher packageName = PACKAGE.matcher(code);
-                    if (!packageName.find()) {
-                        violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE missing named package");
-                        continue;
-                    }
-                    String namespace = packageName.group(1).replaceAll("\\s", "");
-                    String simpleName = file.getFileName().toString().replaceFirst("\\.java$", "");
-                    String name = namespace + '.' + simpleName;
-                    Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
-                    if (!sourceRoot.relativize(file).equals(expected)) {
-                        violations.add(GovernanceFiles.relative(root, file) + ": PACKAGE-PATH expected " + expected);
-                    }
-                    Source previous = sources.putIfAbsent(name, new Source(module, file, namespace, code, context.source(file).facts()));
-                    if (previous != null) violations.add(GovernanceFiles.relative(root, file) + ": DUPLICATE-TYPE " + name + " also in " + previous.module);
-                    boolean productSupport = namespace.startsWith("com.ui.support") || namespace.startsWith("com.api.support");
-                    if (!Set.of("atf-tests", "atf-governance").contains(module) && ((productSupport && !(module.equals("atf-core") && COMPATIBILITY_SUPPORT.contains(name)))
-                            || namespace.equals("com.atf") || namespace.startsWith("com.atf.")
-                            || namespace.startsWith("com.ui.tests") || namespace.startsWith("com.api.tests"))) {
-                        violations.add(GovernanceFiles.relative(root, file) + ": TEST-PRODUCT-LEAK move product helpers to atf-tests/src/main/java and annotated tests to src/test/java");
-                    }
-                }
+        for (var selected : context.sources()) {
+            Path file = selected.path();
+            String location = selected.relativePath().toString().replace('\\', '/');
+            String module = selected.relativePath().getName(0).toString();
+            Path sourceRoot = context.root().resolve(module).resolve("src/main/java");
+            if (!file.startsWith(sourceRoot)) {
+                if (Set.of("atf-tests", "atf-governance").contains(module) && !annotated.contains(file))
+                    violations.add(location + ": TESTS-HELPER move non-executable helpers to src/main/java");
+                continue;
+            }
+            if (annotated.contains(file))
+                violations.add(location + ": TESTS-ANNOTATION move annotated TestNG classes and fixtures to src/test/java");
+            if (file.getFileName().toString().equals("package-info.java") || file.getFileName().toString().equals("module-info.java")) continue;
+            String code = selected.facts().codeOnly();
+            Matcher packageName = PACKAGE.matcher(code);
+            if (!packageName.find()) {
+                violations.add(location + ": PACKAGE missing named package");
+                continue;
+            }
+            String namespace = packageName.group(1).replaceAll("\\s", "");
+            String simpleName = file.getFileName().toString().replaceFirst("\\.java$", "");
+            String name = namespace + '.' + simpleName;
+            Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
+            if (!sourceRoot.relativize(file).equals(expected)) {
+                violations.add(location + ": PACKAGE-PATH expected " + expected);
+            }
+            Source previous = sources.putIfAbsent(name, new Source(module, file, namespace, code, selected.facts()));
+            if (previous != null) violations.add(location + ": DUPLICATE-TYPE " + name + " also in " + previous.module);
+            boolean productSupport = namespace.startsWith("com.ui.support") || namespace.startsWith("com.api.support");
+            if (!Set.of("atf-tests", "atf-governance").contains(module) && ((productSupport && !(module.equals("atf-core") && COMPATIBILITY_SUPPORT.contains(name)))
+                    || namespace.equals("com.atf") || namespace.startsWith("com.atf.")
+                    || namespace.startsWith("com.ui.tests") || namespace.startsWith("com.api.tests"))) {
+                violations.add(location + ": TEST-PRODUCT-LEAK move product helpers to atf-tests/src/main/java and annotated tests to src/test/java");
             }
         }
         return sources;
     }
 
     /** Package declarations and paths stay aligned in production, helpers and executable tests. */
-    private static void validatePackages(Path root, List<String> violations) throws Exception {
-        for (String module : GovernanceFiles.MODULES) {
-            for (String tree : List.of("main", "test")) {
-                Path sourceRoot = root.resolve(module).resolve("src/" + tree + "/java");
-                for (Path file : GovernanceFiles.files(sourceRoot, ".java")) {
-                    if (file.getFileName().toString().equals("module-info.java")) continue;
-                    Matcher declaration = PACKAGE.matcher(JavaSourceScanner.codeOnly(Files.readString(file)));
-                    String location = GovernanceFiles.relative(root, file) + ": ";
-                    if (!declaration.find()) {
-                        violations.add(location + "PACKAGE missing named package");
-                        continue;
-                    }
-                    String namespace = declaration.group(1).replaceAll("\\s", "");
-                    if (module.equals("atf-tests") && !namespace.matches("com\\.(?:api|ui)(?:\\..*)?"))
-                        violations.add(location + "TESTS-NAMESPACE application sources belong only to com.api or com.ui; move library checks to their owner");
-                    if (tree.equals("test") && !module.equals("atf-tests")
-                            && !verificationNamespace(module, namespace, file, Files.readString(file)))
-                        violations.add(location + "VERIFICATION-NAMESPACE private checks and fixtures must use their library's owned package family");
-                    if (java.util.Arrays.stream(namespace.split("\\.")).anyMatch(part -> Set.of("ai", "core").contains(part)))
-                        violations.add(location + "PACKAGE-NAMING remove ai/core package segments; use the owned API, UI, reporting, support or verification namespace");
-                    Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
-                    if (!sourceRoot.relativize(file).equals(expected))
-                        violations.add(location + "PACKAGE-PATH expected " + expected);
-                }
+    private static void validatePackages(JavaSourceContext context, Set<Path> annotated, List<String> violations) {
+        for (var selected : context.sources()) {
+            Path file = selected.path();
+            String module = selected.relativePath().getName(0).toString();
+            if (file.getFileName().toString().equals("module-info.java")) continue;
+            Matcher declaration = PACKAGE.matcher(selected.facts().codeOnly());
+            String location = GovernanceFiles.relative(context.root(), file) + ": ";
+            if (!declaration.find()) {
+                violations.add(location + "PACKAGE missing named package");
+                continue;
             }
+            String namespace = declaration.group(1).replaceAll("\\s", "");
+            if (module.equals("atf-tests") && !namespace.matches("com\\.(?:api|ui)(?:\\..*)?"))
+                violations.add(location + "TESTS-NAMESPACE application sources belong only to com.api or com.ui; move library checks to their owner");
+            Path moduleRoot = context.root().resolve(module);
+            Path testRoot = moduleRoot.resolve("src/test/java");
+            boolean testSource = file.startsWith(testRoot);
+            if (testSource && !module.equals("atf-tests")
+                    && !verificationNamespace(module, namespace, file, annotated.contains(file)))
+                violations.add(location + "VERIFICATION-NAMESPACE private checks and fixtures must use their library's owned package family");
+            if (java.util.Arrays.stream(namespace.split("\\.")).anyMatch(part -> Set.of("ai", "core").contains(part)))
+                violations.add(location + "PACKAGE-NAMING remove ai/core package segments; use the owned API, UI, reporting, support or verification namespace");
+            Path expected = Path.of(namespace.replace('.', '/')).resolve(file.getFileName());
+            Path sourceRoot = testSource ? testRoot : moduleRoot.resolve("src/main/java");
+            if (!sourceRoot.relativize(file).equals(expected))
+                violations.add(location + "PACKAGE-PATH expected " + expected);
         }
     }
 
-    private static boolean verificationNamespace(String module, String namespace, Path file, String source) {
+    private static boolean verificationNamespace(String module, String namespace, Path file, boolean annotated) {
         switch (module) {
             case "atf-api": return inPackage(namespace, "com.api");
             case "atf-core": return (inPackage(namespace, "com.support") || inPackage(namespace, "com.reporting")
@@ -589,7 +607,7 @@ public final class FrameworkArchitectureRules {
             case "atf-selenium": return inPackage(namespace, "com.ui.engine.selenium");
             case "atf-reporting": return inPackage(namespace, "com.reporting")
                     || namespace.equals("com.ui.tests.reporting") && file.getFileName().toString().equals("UiReportSubject.java")
-                    && !ownsTestAnnotation(source);
+                    && !annotated;
             case "atf-governance": return inPackage(namespace, "com.atf.governance");
             default: return false;
         }
@@ -599,60 +617,61 @@ public final class FrameworkArchitectureRules {
         return namespace.equals(family) || namespace.startsWith(family + '.');
     }
 
+    private static List<JavaSourceContext.Source> applicationTestSources(JavaSourceContext context, Set<Path> annotated) {
+        Path testRoot = context.root().resolve("atf-tests/src/test/java");
+        return context.sources().stream()
+                .filter(source -> source.path().startsWith(testRoot) && annotated.contains(source.path()))
+                .toList();
+    }
+
     /** A product-owned type is necessary evidence of application intent, not proof of assertion meaning. */
-    private static List<String> validateApplicationTestSubjects(Path root, Map<String, Source> sources) throws Exception {
+    private static List<String> validateApplicationTestSubjects(Path root, Map<String, Source> sources, List<JavaSourceContext.Source> applicationTests) {
         List<String> findings = new ArrayList<>();
         List<Map.Entry<String, Source>> subjects = sources.entrySet().stream()
                 .filter(entry -> entry.getValue().module.equals("atf-tests")).collect(Collectors.toList());
-        List<Path> testSources = GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java");
-        if (testSources.isEmpty()) return findings;
-        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, testSources)) {
-            for (var selected : context.sources()) {
-                Path file = selected.path();
-                String raw = selected.text();
-                if (!ownsTestAnnotation(raw)) continue;
-                String code = JavaSourceScanner.codeOnly(raw);
-                Matcher namespace = PACKAGE.matcher(code);
-                if (!namespace.find()) continue;
-                String ownPackage = namespace.group(1).replaceAll("\\s", "");
-                String body = IMPORT.matcher(code).replaceAll("");
-                Set<String> usedTypes = JavaTypeReferences.simpleTypes(selected.facts().tree());
-                boolean applicationSubject = false;
-                for (Map.Entry<String, Source> subject : subjects) {
-                    String qualified = subject.getKey(), simple = qualified.substring(qualified.lastIndexOf('.') + 1);
-                    boolean imported = Pattern.compile("\\bimport\\s+" + Pattern.quote(qualified) + "\\s*;").matcher(code).find()
-                            || Pattern.compile("\\bimport\\s+" + Pattern.quote(subject.getValue().namespace) + "\\.\\*\\s*;").matcher(code).find();
-                    boolean resolvedSimple = usedTypes.contains(simple) && !hasDifferentExplicitImport(code, simple, qualified)
-                            && (ownPackage.equals(subject.getValue().namespace) || imported);
-                    boolean qualifiedUse = Pattern.compile("(?<![\\w$.])" + Pattern.quote(qualified) + "(?![\\w$])").matcher(body).find();
-                    if (resolvedSimple || qualifiedUse) { applicationSubject = true; break; }
-                }
-                if (!applicationSubject) findings.add(GovernanceFiles.relative(root, file)
-                        + ": APPLICATION-TEST-SUBJECT no used application-owned main type; move framework-only contracts to Core, their adapter or governance");
+        for (var selected : applicationTests) {
+            Path file = selected.path();
+            String code = selected.facts().codeOnly();
+            Matcher namespace = PACKAGE.matcher(code);
+            if (!namespace.find()) continue;
+            String ownPackage = namespace.group(1).replaceAll("\\s", "");
+            String body = IMPORT.matcher(code).replaceAll("");
+            Set<String> usedTypes = JavaTypeReferences.simpleTypes(selected.facts().tree());
+            boolean applicationSubject = false;
+            for (Map.Entry<String, Source> subject : subjects) {
+                String qualified = subject.getKey(), simple = qualified.substring(qualified.lastIndexOf('.') + 1);
+                boolean imported = Pattern.compile("\\bimport\\s+" + Pattern.quote(qualified) + "\\s*;").matcher(code).find()
+                        || Pattern.compile("\\bimport\\s+" + Pattern.quote(subject.getValue().namespace) + "\\.\\*\\s*;").matcher(code).find();
+                boolean resolvedSimple = usedTypes.contains(simple) && !hasDifferentExplicitImport(code, simple, qualified)
+                        && (ownPackage.equals(subject.getValue().namespace) || imported);
+                boolean qualifiedUse = Pattern.compile("(?<![\\w$.])" + Pattern.quote(qualified) + "(?![\\w$])").matcher(body).find();
+                if (resolvedSimple || qualifiedUse) { applicationSubject = true; break; }
             }
+            if (!applicationSubject) findings.add(GovernanceFiles.relative(root, file)
+                    + ": APPLICATION-TEST-SUBJECT no used application-owned main type; move framework-only contracts to Core, their adapter or governance");
         }
         return findings;
     }
 
-    private static boolean ownsTestAnnotation(String source) {
-        String code = JavaSourceScanner.codeOnly(source);
-        return Pattern.compile("@org\\.testng\\.annotations\\.Test\\b").matcher(code).find()
-                || Pattern.compile("import\\s+org\\.testng\\.annotations\\.(?:Test|\\*)\\s*;").matcher(code).find()
-                && Pattern.compile("@Test\\b").matcher(code).find();
-    }
-
     /** Scenarios call named product validations; low-level oracles remain in their owned helpers. */
     public static List<String> validateApplicationValidationLayers(Path root) throws Exception {
+        List<Path> paths = ownedSourcePaths(root);
+        if (paths.isEmpty()) return List.of();
+        try (var context = JavaSourceContext.analyze(root, paths)) {
+            return validateApplicationValidationLayers(root, applicationTestSources(context, TestNgSourceProjection.annotatedPaths(context)));
+        }
+    }
+
+    private static List<String> validateApplicationValidationLayers(Path root, List<JavaSourceContext.Source> applicationTests) {
         List<String> findings = new ArrayList<>();
         List<String> assertionOwners = List.of("org.testng.Assert", "org.testng.asserts.Assertion",
                 "org.testng.asserts.SoftAssert", "org.hamcrest.MatcherAssert",
                 "com.api.validation.ResponseValidator", "com.api.validation.SchemaValidator");
         Pattern directOracle = Pattern.compile("\\b(?:(?:Assert|MatcherAssert)\\s*\\.\\s*(?:assert\\w*|expectThrows|fail)"
                 + "|(?:ResponseValidator|SchemaValidator)\\s*\\.|assert\\s)");
-        for (Path file : GovernanceFiles.files(root.resolve("atf-tests/src/test/java"), ".java")) {
-            String raw = Files.readString(file);
-            if (!ownsTestAnnotation(raw)) continue;
-            String code = JavaSourceScanner.codeOnly(raw);
+        for (var test : applicationTests) {
+            Path file = test.path();
+            String code = test.facts().codeOnly();
             String owner = assertionOwners.stream().filter(type -> JavaSourceScanner.containsCodeNamespace(code, type))
                     .findFirst().orElse("");
             Matcher oracle = directOracle.matcher(code);

@@ -15,6 +15,8 @@ The pinned Governance Kit owns portable inspection mechanisms. This reactor owns
 The TestNG suite guard and reviewed method inventory share `ReviewedTestMethods.project`. The kit resolves annotation identity from source and the declared vocabulary.
 ATF_AI selects concrete top-level classes, keeps reviewed manual exceptions, and enforces literal flags for its maintained tests.
 
+Source ownership uses the same projection over one admitted source snapshot. ATF_AI owns placement, helpers, the reporting metadata fixture, application subjects and validations.
+
 The fixture lifecycle guard shares the annotation projection. ATF_AI requires literal `alwaysRun` and checks that the annotated teardown closes the fixture.
 
 Native documentation probes verify the loader path and SHA-256 from the [tool descriptor](../../../config/atf-documentation-tools.json). The published CLI checks project references and matrix witnesses.
