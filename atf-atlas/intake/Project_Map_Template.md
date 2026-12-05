@@ -232,11 +232,17 @@ negative cases may share a terminal when their source-supported observations
 differ. Do not classify a case from an assertion keyword or relabel source review
 as execution.
 
+<a id="witness-the-actual-path"></a>
+### Witness the actual path
+
 The entry may be any actual behavior node kind; actor/intent are separate flow
 fields, so do not invent an intent node for an actual state/action entry.
 Supported behavior self-loops need a finite case witness, an outcome escape and
 a clear rendered corridor. Dependency self-loops remain invalid. A bounded
 single-OUTCOME entry remains valid with an explicit searched oracle gap.
+
+<a id="keep-the-oracle-independent"></a>
+### Keep the oracle independent
 
 Selected oracle source ranges must not overlap any implementation range in the
 same file; changing a range by one line does not establish independence.

@@ -216,6 +216,9 @@ source-bound references.
 Actual transformed type, geometry and original proof
 are inspected together. Wide ideas require meaningful subviews or prose.
 
+<a id="review-what-the-reader-learns"></a>
+### Review what the reader learns
+
 The concise reader starts with a project brief and short source-bound questions.
 Responsibility and behavior tables support comparison; cases and individual
 score rationale open on request. Exactly shared boundaries appear once, while

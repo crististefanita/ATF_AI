@@ -79,6 +79,9 @@ current declaration rather than inventing facts to satisfy the schema.
 | Captured worktree | Actual revision, complete inventory and exact clean or dirty status | Dirty conclusions belong to the captured working copy |
 | Source origin | Local implementation or a selected consumed contract | A selected package does not become producer source |
 
+<a id="comparison-and-diagram-choices"></a>
+### Comparison and diagram choices
+
 `ATLAS-COMPARISON-001: SOURCE_BOUND_COMPARISONS_V1 binds every represented case to its actual oracle subject, independent expected criterion, supported comparison relation and failureMeaning; describe compared state without inventing runtime actuals or treating an unrelated failure as the intended refusal.`
 
 Record `observedSubject`, `expectedCriterion`, `relation` and `failureMeaning`
@@ -89,6 +92,9 @@ failure identity, membership is not order, and a boolean callback flag is not an
 exact invocation count. Keep a missing oracle explicit instead of fabricating
 an expected-versus-actual result.
 
+<a id="when-a-diagram-earns-its-place"></a>
+### When a diagram earns its place
+
 `ATLAS-DIAGRAM-002: SOURCE_GRAPH_V2 renders a diagram only when it contains at least three meaningful nodes and two distinct real directed relationships; use TEXT_ONLY with a substantive diagramReason for a compact idea, never pad nodes or invent dependencies.`
 
 Apply this requirement to rendered behavior, architecture and operating-model
@@ -97,6 +103,9 @@ explanation uses `TEXT_ONLY`. Explain why prose is clearer; the choice does not
 remove the underlying cases, owner mapping or source limits. All displayed
 graphs retain readable complete labels, actual direction and adjacent closed
 legends under the existing visual contract.
+
+<a id="what-source-was-captured"></a>
+### What source was captured
 
 `ATLAS-CAPTURE-001: GIT_WORKTREE_V1 captures the actual Git revision and complete indexed source with exact canonical porcelain status; retain leading status spaces, distinguish CLEAN from DIRTY and explain dirty-source limits in business language without presenting unpublished changes as a clean committed release.`
 
@@ -107,6 +116,9 @@ identities. The reader explains that conclusions belong to unpublished local
 changes; exact paths, status payloads and commands stay in the adjacent audit.
 No Git metadata means the current profile is unavailable, not an invented clean
 capture; historical source-only inputs retain their declared limits.
+
+<a id="what-the-project-owns"></a>
+### What the project owns
 
 `ATLAS-ORIGIN-001: SOURCE_ORIGINS_V1 distinguishes LOCAL_SOURCE units from CONSUMED_ARTIFACT boundaries; each selected consumed coordinate owns an indexed raw JAR/POM pair and a reviewed POM declaration, while absent producer implementation and native oracles remain explicit limits.`
 
@@ -127,6 +139,9 @@ The retained authoring literals describe captured V1/V2/V3 declarations. Current
 `CONCISE_READING_V1`. Earlier verification preserves its original scope;
 historical readers are never rewritten or given a new presentation grade.
 
+<a id="guide-answers-and-proof"></a>
+### Guide answers and proof
+
 `ATLAS-READING-001: Fresh CURRENT_UNDERSTANDING_V4 requires CONCISE_READING_V1: a short source-bound reader guide, comparative responsibility and behavior tables, cases and individual score rationale closed on request, and meaningful use of native desktop width; favor understanding and calm presentation over repeated proof prose.`
 
 `ATLAS-READING-PROOF-001: A concise guide binds each answer to every selected existing flow and its independent oracle or disclosed gap; deduplicate only exactly identical boundaries, preserve distinct limits and original case situations, expectations and verdicts, and keep complete construction detail in the adjacent audit.`
@@ -135,6 +150,9 @@ Declare `reader.readingProfile` and two to five `reader.guide` entries. Each
 entry has `question`, `answer`, `limits`, `flowIds`, `claimIds` and
 `oracleClaimIds`. Keep questions within 16 words, answers within 40 and limits
 within 30. These bounds support editing; only source review establishes meaning.
+
+<a id="remove-repetition-while-retaining-distinct-limits"></a>
+### Remove repetition while retaining distinct limits
 
 `ATLAS-CLARITY-001: Remove exact repeated business sentences from the summary, value statements and guide answers; preserve distinct claims and proof boundaries, group capability-review detail in one initially closed disclosure, and feature only the most useful existing scores for the reader's purpose.`
 
@@ -146,17 +164,26 @@ UNKNOWN does not mean PARTIAL; a reviewed scope is not exhaustive coverage.
 Exact sentence detection supports editing, while similar meanings still require
 a reviewer. Standard labels and original proof text remain attributable.
 
+<a id="first-view-and-disclosure"></a>
+### First view and disclosure
+
 Use the [reading component](governance/README.md) for progressive disclosure.
 The short project brief precedes the open main map in a separate full-width band;
 comparative tables use the available page. Native review includes 1920 px as
 well as 1440/900. Measure the real first view before any interaction. Reuse a
 shared boundary once only when its exact original text matches every row.
 
+<a id="open-map-and-page-layout"></a>
+### Open map and page layout
+
 `ATLAS-PRIMARY-BAND-001: The open primary map owns an independent full-width content band, with a short brief above it and support below; measure both its panel and actual SVG canvas, reject sidebars and fixed narrow caps, and preserve uniform readable type, borders and every source relationship.`
 
 `ATLAS-READER-NOISE-001: Fresh concise readers contain no generic footer, redundant score instruction or unowned narrative outside dedicated sections; keep confidence and remaining limits in their existing owned sections, without repeating global offline or scope labels.`
 
 `ATLAS-DIAGRAM-WIDTH-001: Every current concise diagram uses the full width available in its own panel; measure both figure and actual SVG canvas, reject artificial width caps and overflow, and scale route geometry without stretching text or border weight.`
+
+<a id="frame-and-desktop-widths"></a>
+### Frame and desktop widths
 
 The centered reading frame retains small dark side gutters; the primary
 canvas fills its available inner width. Responsive route geometry
@@ -167,15 +194,27 @@ Use 90% of the viewport, capped at 1680 px. Decorative gutters do not justify
 narrowing a diagram inside its own panel. Inspect all six sections at
 900/1440/1920 px through normal navigation and with details expanded.
 
+<a id="reading-width-and-review-scope"></a>
+### Reading width and review scope
+
 `ATLAS-READER-FRAME-001: Center the current reader at 90% viewport width with a maximum of 1680 CSS pixels and symmetric solid dark gutters; every diagram still fills its own inner panel, without clipping, horizontal scrolling or scaled-down type.`
 
 `ATLAS-CONFIDENCE-001: Present review scope and its unproven boundary as short source-owned table answers, at most 40 words each; keep the exact date and clean-source provenance in one initially closed Review basis, retain dirty-source warnings and failed checks visibly, and inspect all six sections through native navigation.`
 
+<a id="trace-business-decisions-to-source"></a>
+### Trace business decisions to source
+
 `ATLAS-BUSINESS-TRACE-001: Explain selected business decisions through concrete declarations in their actual flow-owned source fragments and every original case of each selected flow; retain original verdicts and limits, refuse invented symbols or borrowed evidence, and keep implementation detail in a closed architecture trace rather than replacing business graph objects with classes.`
+
+<a id="keep-connector-labels-attributable"></a>
+### Keep connector labels attributable
 
 `ATLAS-FOREIGN-LABEL-ROUTE-001: Measure actual connector paths against other relationship-label rectangles and refuse ambiguous crossings; use separate source-owned branch ports where needed, preserve every endpoint and label, and never treat a readable halo as sufficient proof of relationship ownership.`
 
 `ATLAS-LABEL-SURFACE-001: Keep connector labels readable with an opaque panel-colored halo painted before their original text fill, measured at 3–6 native CSS pixels; preserve every original edge, uniform type and local legend, and do not treat paint or geometry checks as proof of semantic correctness.`
+
+<a id="link-the-construction-proof"></a>
+### Link the construction proof
 
 `ATLAS-CONSTRUCTION-001: A separate derived Extent construction report may link from the closed review basis through its governed project-relative path; bind its reader and report digests to the original passing Node, native-render and publisher-control receipts, and state that this is derived construction evidence rather than a fresh MCP or application execution.`
 
@@ -190,9 +229,15 @@ The construction Extent report is separate from the single understanding HTML.
 `../../../reports/current/atlas-construction/ExtentReport.html` is permitted.
 Publication requires the exact reader and original proof; archived MCP remains calibration.
 
+<a id="fit-diagrams-and-give-them-local-support"></a>
+### Fit diagrams and give them local support
+
 `ATLAS-DIAGRAM-FIT-001: Fresh CURRENT_UNDERSTANDING_V3 requires BUSINESS_REFERENCE_V2; every diagram and table fits without horizontal scrolling, clipping or reduced text, with actual transformed SVG type of at least 13 CSS px at the qualified desktop widths; split a wide idea into meaningful source-bound subviews or prose and retain its complete audit.`
 
 `ATLAS-DIAGRAM-SUPPORT-001: Every current diagram has exactly two initially closed local disclosures, a source-specific bulleted legend and references with owned subjects, original proof and remaining limits; compare their actual rendered content with the original source-bound projection, never accept empty shells or generic legend filler.`
+
+<a id="native-diagram-review"></a>
+### Native diagram review
 
 The [diagram governance module](governance/README.md) adapts archived visual
 scale, legend and maturity contracts. Supporting views use a shared canvas and
@@ -201,6 +246,9 @@ Native checks measure text after SVG transforms, local overflow, initial
 disclosures and source-specific references. A multiline text box cannot hide
 a tiny font. The current no-scroll rule is a deliberate project decision;
 archive citations retain their actual historical requirements.
+
+<a id="connect-visible-objects-to-owned-proof"></a>
+### Connect visible objects to owned proof
 
 `ATLAS-REFERENCE-001: Keep one source-bound primary business map open in the initial reader, with supporting maps, local legends, object proof and score rationale closed; explain the actual project objects rather than runtime module topology or authoring metadata.`
 
@@ -221,6 +269,9 @@ REVIEWED across the selected facets. A passing unrelated check cannot promote
 that state. The focus identifies the owned result; dashed objects preserve a
 limit rather than request a future E2E feature.
 
+<a id="retain-the-basis-for-each-score"></a>
+### Retain the basis for each score
+
 `ATLAS-SCORE-VIEW-001: Visible score cards must reopen to their original scoped authored axes, separate project and Atlas groups, expose goal-question-measure rationale and forty-thirty-thirty inputs, and respect a reasoned ceiling; passing checks never manufacture a score or application acceptance.`
 
 `analysis.assessment` retains the original EVIDENCE_BOUND_REVIEW axes, source
@@ -229,6 +280,9 @@ featured axis references, goals, questions, measures, limits and ceilings.
 Every axis remains represented; a featured subset cannot erase a weak or partial
 review. Scores of 95 or above require original execution evidence and an explicit
 remaining limit. No automatic Overall is added.
+
+<a id="render-the-map-and-exercise-real-refusals"></a>
+### Render the map and exercise real refusals
 
 `ATLAS-REFERENCE-STYLE-001: Reuse canonical calm node, edge and legend primitives; rich primary maps use context, operation and outcome bands, complete readable relationship labels and honest maturity cues, verified against actual native geometry and initial disclosure state.`
 
@@ -985,6 +1039,9 @@ Do not copy obsolete class names or require decorative graph complexity.
 Keep explicit maturity text, subtle outlines, uniform type, local legends and
 references. Native checks reject traffic-light node fills, invisible connectors,
 unpainted arrowheads and label centers displaced by over two CSS pixels.
+
+<a id="inspect-the-derived-extent-report"></a>
+### Inspect the derived Extent report
 
 `ATLAS-CONSTRUCTION-002`: Inspect the exact standalone Extent reader, each expected refusal and its dashboard; preserve visible wrapped hints, owner, runnable recheck and attribution to original recorded evidence.
 

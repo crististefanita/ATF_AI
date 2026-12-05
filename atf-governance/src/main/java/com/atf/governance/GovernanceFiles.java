@@ -272,6 +272,10 @@ public final class GovernanceFiles {
                 "Visible orientation prose combines too many decisions or observations in one reading unit.",
                 "Separate decisions into short paragraphs; use bullets for parallel checks, a table for alternatives, or a diagram with an adjacent legend for a real flow. Preserve prerequisites and proof limits; changing line wrapping does not repair density.",
                 policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-PROSE-RUN",
+                "Consecutive visible paragraphs bury the next reader decision.",
+                "Group the reported passage by purpose. Add a meaningful subheading, short comparison table, decision list or labelled diagram. Keep prerequisites and proof limits visible; extra blank lines or comments do not fix the finding.",
+                policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
         help(result, "DOC-COMMAND-DISCLOSURE",
                 "A runnable Maven example is exposed or its disclosure opens by default without useful orientation.",
                 "Keep essential strategy visible and place the shell command in balanced details without an open attribute. Give its summary the actual selection or purpose; retain prerequisites and expected proof outside it.",

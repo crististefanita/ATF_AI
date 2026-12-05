@@ -101,10 +101,16 @@ node --test tools/atlas/reader/atlas-reading.test.mjs tools/atlas/calibration/at
 `CONFIDENCE_REVIEW` compares source-owned answers and provenance, requiring one
 closed review-basis disclosure. Inspect all six sections and every diagram separately.
 
+<a id="verify-the-source-trace"></a>
+### Verify the source trace
+
 `BUSINESS_SOURCE_TRACE` compares the decision, concrete declarations, case kinds,
 original verdict and remaining limit with source. The [trace component](evidence/trace.mjs)
 and [independent cases](evidence/trace.test.mjs) refuse invented methods, comment/string
 lookalikes and evidence borrowed from unrelated flows.
+
+<a id="check-labels-and-arrowheads"></a>
+### Check labels and arrowheads
 
 `DIAGRAM_LABEL_SURFACE` requires native measurements of the opaque label halo;
 retain all relationships and readable type. `CONSTRUCTION_LINK` preserves the
@@ -118,6 +124,9 @@ ownership. Preserve all original endpoints and text.
 arrowhead. [Native style checks](diagrams/diagram-style.mjs) adapt archived principles to
 current primitives; a wrapper class is not a visual observation.
 
+<a id="keep-questions-and-construction-proof"></a>
+### Keep questions and construction proof
+
 [Source-question checks](evidence/questions.mjs) retain every open question and its
 original evidence requirement. A bounded source answer must cite the same
 facet's implementation and independent oracle; it cannot promote acceptance.
@@ -128,6 +137,9 @@ complete refusal details and visible original source/reader attribution.
 missing proof, hidden arrows, displaced labels and clipped hints independently.
 
 Question detail headings are derived from actual dispositions. Native facet comparison includes the heading as well as every original question and answer; changing a source limit into an acceptance claim fails the existing scope guards.
+
+<a id="verify-routing-and-diagram-density"></a>
+### Verify routing and diagram density
 
 [Connector routing](diagrams/diagram-routing.mjs) rounds actual orthogonal vertices with bounded corners. [Independent cases](diagrams/diagram-routing.test.mjs) cover short and reversed routes, repeated vertices, translation, preserved ports and invalid coordinates. Native spacing and arrow checks remain necessary.
 

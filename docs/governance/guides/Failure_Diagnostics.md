@@ -99,6 +99,11 @@ For documentation translations use the explicit peer input in
 [README editions](../Readme_Editions.md#synchronization-and-review). A local edition
 check alone does not establish cross-branch identity.
 
+<a id="separate-markup-from-rendering-findings"></a>
+### Separate markup from rendering findings
+
+**DOC-PROSE-RUN** reports the first line and word count of a long visible passage. Find the reader's next decision. Use a purposeful subheading, list or table while keeping prerequisites and scope visible.
+
 DOC-TITLE, DOC-HEADING, DOC-FENCE-LANGUAGE and DOC-EDITORIAL apply to every
 maintained Markdown document. Correct the first actual title, hierarchy, fence
 or drafting token before interpreting later findings. Literal examples may
