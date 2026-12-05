@@ -56,18 +56,18 @@ necesită în continuare o revizie reală a randării.
 
 </details>
 
-<a id="eight-direct-files-per-documentation-or-test-directory"></a>
 Păstrează strategia, rețetele și proiectarea testelor împreună în docs/testing,
 cu un responsabil pentru fiecare decizie a cititorului. Revizuiește Living
 Markdown și HTML împreună față de codul actual, păstrând cele douăsprezece
 principii și limita explicită a curățării.
 
-## Opt fișiere directe pe director de documentație sau teste
+<a id="eight-direct-files-per-documentation-or-test-directory"></a>
+<a id="directory-budgets-for-documentation-and-tests"></a>
+## Limite pentru directoarele de documentație și teste
 
-Cerința GOV-DIR-001: fiecare director cu Markdown menținut și fiecare director
-de teste trebuie să conțină cel mult opt fișiere directe de sursă. Numărați împreună
-README-urile, helper-ele, fixture-urile, resursele și testele scripturilor.
-Subdirectoarele au buget propriu; descendenții nu se adună la numărul părintelui.
+GOV-DIR-001 limitează fiecare grup din docs/ al proiectului sau al unui modul la opt intrări imediate. Numără o dată indexul README.md și fiecare subgrup direct. Fiecare grup de documente are nevoie de propriul index.
+
+Celelalte directoare cu Markdown menținut sau cu teste păstrează limita de opt fișiere, inclusiv helperele, fixture-urile, resursele și testele de script.
 
 | Limită | Calificare |
 |---|---|
@@ -76,11 +76,10 @@ Subdirectoarele au buget propriu; descendenții nu se adună la numărul părint
 | Directoarele cu teste de componentă Node | Include uneltele Atlas relocate structural |
 | Rezultate generate și rapoarte curente păstrate | Excluse prin inventarul existent al surselor menținute |
 
-Grupați după o responsabilitate reală. Actualizați împreună pachetele,
-importurile, suitele, legăturile și inventarul revizuit al metodelor; păstrați
-toate metodele de test existente. Nu reuniți clase fără legătură într-un fișier
-pentru a ascunde o problemă de coeziune. Revizia portabilă a numărului de tipuri
-Java rămâne o analiză consultativă distinctă.
+Grupează după responsabilitate. Actualizează împreună pachetele, importurile, suitele, legăturile și inventarul revizuit al metodelor.
+Un fixture local poate fi retras prin revizie explicită când testul publicat al producătorului acoperă același oracol, iar acceptanța locală acoperă integrarea.
+
+Revizia portabilă a numărului de tipuri Java rămâne o analiză consultativă separată.
 
 <a id="enforcement-and-review"></a>
 ## Verificare automată și revizie

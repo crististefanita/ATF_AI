@@ -152,20 +152,24 @@ de exemplu `mvn -B -ntp -pl atf-core -am test`. Selecția nu rulează regresiile
 <a id="test-method-inventory"></a>
 ## Inventarul metodelor de test
 
-Controlul sursei compară identitățile metodelor TestNG executabile cu o bază
-ordonată și revizuită. Dacă adăugarea, redenumirea sau retragerea intenționată a
-unui test schimbă inventarul, inspectează fiecare semnătură raportată și dovada
-sa înainte de actualizarea listei. Actualizează constanta amprentei din
-`TestMethodInventoryRules` cu SHA-256 afișat de a doua comandă, apoi reexecută
-responsabilul focalizat. Schimbarea amprentei singură nu revizuiește și nu aprobă
-schimbarea testului.
+Controlul sursei compară identitățile metodelor TestNG executabile cu o bază revizuită și ordonată. Dacă adăugarea, redenumirea sau retragerea intenționată a unui test schimbă inventarul,
+inspectează fiecare semnătură semnalată și dovada asociată înainte de a actualiza lista.
+Folosește SHA-256 canonic din rețeta de mai jos pentru fixarea valorii în `TestMethodInventoryRules`, apoi rulează din nou verificarea responsabilă.
+Păstrează împreună revizia modificării testelor și actualizarea inventarului.
 
 <details>
 <summary><strong>Revizuiește și verifică inventarul existent de metode TestNG</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=FrameworkArchitectureGovernanceTest" test
-(Get-FileHash -LiteralPath atf-governance/src/test/resources/governance/test-method-inventory.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+$inventoryPath = 'atf-governance/src/test/resources/governance/test-method-inventory.txt'
+$canonicalText = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $inventoryPath)).Replace("`r`n", "`n")
+$inventoryStream = [System.IO.MemoryStream]::new([System.Text.Encoding]::UTF8.GetBytes($canonicalText))
+try {
+    (Get-FileHash -InputStream $inventoryStream -Algorithm SHA256).Hash.ToLowerInvariant()
+} finally {
+    $inventoryStream.Dispose()
+}
 ```
 
 </details>

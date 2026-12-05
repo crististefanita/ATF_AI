@@ -32,6 +32,35 @@ import static com.atf.governance.documentation.DocumentationGovernanceFixtures.h
  * Protects the project README as a concise orientation map and keeps owner routes and tables readable.
  */
 public class DocumentationRootGovernanceTest {
+
+    @Test
+    public void activeReferencesRequireVerifiedLocalProvenance() throws Exception {
+        checkDocumentationTool("project-documents", "atf_ai", "crististefanita");
+    }
+
+    @Test
+    public void testLevelMatrixMatchesNativeWitnesses() throws Exception {
+        checkDocumentationTool("test-matrix");
+    }
+
+    private void checkDocumentationTool(String command, String... options) throws Exception {
+        var root = GovernanceFiles.root();
+        var receipt = Files.createTempFile("atf-documentation-", ".json");
+        var arguments = new ArrayList<>(java.util.List.of("node",
+                root.resolve("lib/atf-governance-kit-1.0.0-g2-t6-tools-loader.mjs").toString(), command, root.toString()));
+        arguments.addAll(java.util.List.of(options));
+        var process = new ProcessBuilder(arguments)
+                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
+        try {
+            if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
+                throw new AssertionError("Native documentation rule timed out: " + command);
+            }
+            if (process.exitValue() != 0) throw new AssertionError(Files.readString(receipt));
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
+            Files.deleteIfExists(receipt);
+        }
+    }
     @Test
     public void projectStoryRequiresVisibleFeedbackNavigationAndRejectsHiddenOrLiteralSubstitutes() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {

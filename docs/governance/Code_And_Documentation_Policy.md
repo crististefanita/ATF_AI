@@ -785,11 +785,11 @@ execuția, configurația, verificarea și dovezile, cu acces direct și vizibil 
 <a id="directory-file-budget"></a>
 ## Bugetul fișierelor pe director
 
-GOV-DIR-001 aplică limita de opt fișiere directe directoarelor cu Markdown
-menținut, arborilor de teste ai modulelor și directoarelor cu teste de script.
-Helperele, resursele și README-urile se numără. Păstrați excluderile inventarului
-existent pentru rezultatele generate. Separați după responsabilitate și validați
-împreună pachetele, suitele, legăturile și edițiile EN/RO.
+GOV-DIR-001 limitează fiecare grup de documente al proiectului sau al unui modul la opt intrări imediate, inclusiv README.md și subgrupurile. Fiecare grup de documente are un index.
+
+Pentru celelalte dosare cu Markdown menținut, arborii de teste ai modulelor și dosarele cu teste de script, limita rămâne de opt fișiere. Se numără helperele, resursele și fișierele README. Rezultatele generate rămân în afara inventarului.
+
+Grupează după responsabilitate și califică împreună pachetele, suitele, legăturile și edițiile EN/RO.
 
 DOC-GRAPH-001 cere și o etichetă semantică pe fiecare săgeată de flux și stilul
 compact documentat. Păstrați controale negative și

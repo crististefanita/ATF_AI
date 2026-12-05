@@ -9,11 +9,54 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
-| M-014 | Califică adoptarea J1 și limitele rămase de portabilitate | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
+| M-014 | Califică revizia portabilă pe alt sistem și rezolvă intrările efective ale compilării | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
 | M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
 
 Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
 Fiecare element deschis are un responsabil și criterii observabile de închidere.
+
+<details>
+<summary><strong>Revizie activă pentru admiterea comună TestNG</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-SHARED-TEST-GOVERNANCE
+    status: ACTIVE
+    base: 90c0c6c1322ce2927929aed604e02b09dd74d839
+    expires: 2027-01-04
+    reason: Bind native admission, localized matrix labels, documentation groups and retirement of producer-qualified fixtures.
+    proof: mvn -B -pl atf-governance -am "-Dtest=TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/TestChangeGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-class-owners.txt
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+      - atf-governance/src/test/resources/suites/framework-governance.xml
+      - config/atf-documentation-tools.json
+      - config/atf-native-test-matrix.json
+      - config/test-change-paths.txt
+  - id: AI-SHARED-TEST-GOVERNANCE-RO
+    status: ACTIVE
+    base: e1608158387a14bb18400cd4c4e4f1210e711e89
+    expires: 2027-01-04
+    reason: Bind native admission, localized matrix labels, documentation groups and retirement of producer-qualified fixtures.
+    proof: mvn -B -pl atf-governance -am "-Dtest=TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/TestChangeGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-class-owners.txt
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+      - atf-governance/src/test/resources/suites/framework-governance.xml
+      - config/atf-documentation-tools.json
+      - config/atf-native-test-matrix.json
+      - config/test-change-paths.txt
+```
+
+</details>
 
 <a id="verified-corrections"></a>
 ## Corecții verificate

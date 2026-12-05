@@ -25,6 +25,7 @@ esențială Living HTML. Rapoartele istorice generate își păstrează limba ș
 | Topologie Mermaid și directive de randare | Canonice | Aceleași noduri, muchii și geometrie; etichete explicative traduse |
 | Living HTML | Proiecție legată de sursa engleză | Proiecție legată de sursa română, cu același CSS dedicat și aceleași rute responsabile |
 | Runtime, teste, POM-uri, configurație, înregistrări de cunoaștere și utilitare | Canonice | Sursă identică |
+| config/atf-native-test-matrix.json | Etichetele matricei în engleză | Etichete în română cu aceleași selecții native |
 | docs/governance/readme-edition.properties | language=en | language=ro |
 | docs/governance/translation-review.xml | Declarație comună de revizuire EN/RO | Declarație identică, cu ambele digesturi ale documentelor |
 

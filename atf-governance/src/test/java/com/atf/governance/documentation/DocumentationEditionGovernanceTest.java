@@ -42,6 +42,28 @@ public class DocumentationEditionGovernanceTest {
     }
 
     @Test
+    public void nativeMatrixCanOnlyVaryByTheDeclaredPresentationLanguage() throws Exception {
+        try (GovernanceFiles.Fixture en = new GovernanceFiles.Fixture(); GovernanceFiles.Fixture ro = new GovernanceFiles.Fixture()) {
+            en.write("docs/governance/readme-edition.properties", "language=en\n");
+            ro.write("docs/governance/readme-edition.properties", "language=ro\n");
+            String path = "config/atf-native-test-matrix.json";
+            String original = """
+                    {"language":"en","modules":{"atf-core":{"unit":"example.Witness#expected"}}}
+                    """;
+            String translated = original.replace("\"en\"", "\"ro\"");
+            en.write(path, original);
+            ro.write(path, translated);
+            assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
+            ro.write(path, original);
+            assertFinding(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root), "DOC-EDITION-CONTENT");
+            ro.write(path, translated.replace("#expected", "#different"));
+            assertFinding(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root), "DOC-EDITION-CONTENT");
+            ro.write(path, translated);
+            assertValid(MarkdownDocumentationRules.validateReadmeParity(en.root, ro.root));
+        }
+    }
+
+    @Test
     public void anEnglishTestingDocumentAndAnUntranslatedInteriorBlockHaveOwnedFailuresAndRealRepairs() throws Exception {
         try (GovernanceFiles.Fixture en = new GovernanceFiles.Fixture(); GovernanceFiles.Fixture ro = new GovernanceFiles.Fixture()) {
             en.write("docs/governance/readme-edition.properties", "language=en\n");

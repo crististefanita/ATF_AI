@@ -252,6 +252,10 @@ public final class GovernanceFiles {
                 "An authored documentation or verification directory exceeds eight direct files, including helpers and READMEs.",
                 "Group by an actual responsibility, update imports, suites and relative links, and preserve the executable inventory. Count files, not nested types or descendant directories; generated output is outside the source inventory.",
                 policy + "#directory-file-budget", "DirectoryLayoutGovernanceTest");
+        help(result, "DOC-DIRECTORY-SIZE DOC-DIRECTORY-INDEX",
+                "An owned documentation group exceeds eight entries or has no navigation index.",
+                "Group documents by responsibility. Count the README and every immediate child group, and route readers through the index.",
+                policy + "#directory-file-budget", "DirectoryLayoutGovernanceTest");
         help(result, "DOC-README-FEEDBACK",
                 "The root project story has no visible direct feedback route.",
                 "Link the maintained feedback index in the visible maintenance section. Keep its change-to-evidence loop and route details to their current owners.",

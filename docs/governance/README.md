@@ -23,7 +23,7 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../testing/Testing.md) |
 | Ce rămâne nerezolvat și ce ar închide constatarea? | [Feedback](../feedback/README.md) |
 | Unde se fac validarea și sincronizarea? | [Dezvoltare](../testing/execution/Development.md) |
-| Ce practici pentru cod și teste au verificări executabile? | [Politica importurilor, responsabilităților și regresiilor stabile](Code_And_Documentation_Policy.md) |
+| Ce reguli provin din bibliotecă și ce verificări sunt locale? | [Guvernanță comună](shared/README.md) și [registrul modificărilor testelor](ATF_Test_Changes_Baseline.md) |
 | Cum sunt separate rapoartele generate de sursele menținute? | [Artefacte](../../artifacts/README.md) și [arhiva rapoartelor](../../artifacts/reports/README.md) |
 
 ```mermaid

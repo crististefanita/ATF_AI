@@ -52,9 +52,10 @@ flowchart LR
 | Modele de compilare | XML securizat și fapte Maven literale | Graful celor șapte module și domeniile dependențelor |
 | Inventarul testelor | Admiterea canonică a fișierelor Java și SHA-256 publicat | Șapte rădăcini TestNG, identitatea metodelor și baza revizuită |
 | Rapoarte native | Schemele analizoarelor, contoarele și identificarea sursei | Inventarul înghețat, clasele compilate așteptate și identitățile exacte ale testelor |
+| Modificarea testelor | Admitere Git și recipise native legate de sursă | [Căi exacte și controale TestNG](../ATF_Test_Changes_Baseline.md) |
 | Markdown | Ancore, fragmente de cod, celule, secțiuni colapsabile și proiecții ale edițiilor | Teme tehnologice, contracte bilingve, limite de text și relațiile reale ale modulelor |
 | Feedback | Liniile vizibile ale politicii și celulele Markdown | Prioritate și calitate distincte, ciclul de viață și starea goală explicită |
-| Coeziunea directoarelor | Numărul de fișiere pentru grupurile admise | Directoare cu surse scrise manual, opt fișiere directe și zero excepții |
+| Coeziunea directoarelor | Numărarea elementelor grupurilor declarate | Opt intrări în grupurile de documente și opt fișiere în directoarele de verificare |
 | Dovezi | Hash-uri calculate incremental și căi obligatorii canonice | Copie înghețată, politică fără legături, scopul producătorului și recipise originale |
 
 FrameworkArchitectureRules, TestMethodInventoryRules și adaptorul de revizie consumă fapte comune.
@@ -95,7 +96,10 @@ Modulele aplicației continuă să țintească Java 11. Numai atf-governance ți
 <a id="qualification-boundary"></a>
 ## Limita calificării
 
-Cazurile native păstrate contestă sintaxa greșită, referințele false la spații de nume, exemplele literale, inventarele incomplete ale rapoartelor, totalurile incoerente și remedierile reale. Responsabilitatea modulelor și bazele istorice ale metodelor rămân oracole locale.
+Producătorul deține instantaneele parserului, proiecțiile lexicale și formele de referință Markdown. Fixture-urile locale verifică publicația încărcată, profilul TestNG, rutele surselor,
+dirijarea diagnosticelor și integritatea dovezilor native.
+
+Responsabilitatea modulelor și inventarul revizuit al metodelor rămân oracole locale. Retrage un fixture local doar când producătorul acoperă același comportament, iar verificarea de acceptanță ATF_AI exercită integrarea activă.
 
 Acceptarea sintaxei nu dovedește rezolvarea tipurilor, comportamentul la execuție, corectitudinea de business sau calitatea vizuală. Exemplele documentației păstrează verificarea reală de compilare Java 11; analiza sintactică nu înlocuiește acea autoritate.
 

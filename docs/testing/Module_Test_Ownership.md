@@ -13,15 +13,20 @@ Modulul aplicației folosește numai familiile com.api și com.ui în main și t
 de verificările lui. Suitele native încarcă numai adaptorul propriu; registrul
 complet și comparațiile dintre furnizori sunt verificate în guvernanță.
 
-| Proprietar | Verificări și helpere existente |
-|---|---|
-| atf-core | Configurare, contracte comune UI/suport și fixture-uri de test partajate |
-| atf-api | Execuția cererilor, ciclul de viață API și contractele locale ale răspunsului |
-| atf-playwright | Contractele native ale furnizorului Playwright |
-| atf-selenium | Contractele native ale furnizorului Selenium și ale motorului intern |
-| atf-reporting | Componente de raportare, fixture-uri de eșec, randare în browser și helpere de agregare |
-| atf-governance | Arhitectură, documentație, disciplina surselor și controale negative |
-| atf-tests | Helpere API/UI ale produsului, teste existente ale aplicației și verificări ale selectorilor produsului |
+<a id="detailed-module--test-level-matrix"></a>
+## Matrice detaliată modul × nivel de test
+
+✅ marchează un caz executabil declarat în [profilul local](../../config/atf-native-test-matrix.json). Marcajul descrie selecția. Rezultatele rulărilor se păstrează în recipisele native.
+
+| Modul Maven | Unitar | Componentă | Integrare | E2E | Limită principală de verificare |
+|---|---|---|---|---|---|
+| [`atf-core`](../../atf-core/pom.xml) | ✅ | ✅ | — | — | Registrul furnizorilor și ciclul de viață independent de randare. |
+| [`atf-api`](../../atf-api/pom.xml) | — | ✅ | — | — | Contracte de transport și execuție locală prin suita API nativă. |
+| [`atf-playwright`](../../atf-playwright/pom.xml) | — | ✅ | ✅ | — | Contractele furnizorului și trafic real în browser pe pagini locale. |
+| [`atf-selenium`](../../atf-selenium/pom.xml) | — | ✅ | ✅ | — | Contractele furnizorului și trafic real în browser pe pagini locale. |
+| [`atf-reporting`](../../atf-reporting/pom.xml) | — | ✅ | ✅ | — | Ajustarea Extent și auditul execuției față de inventarul nativ TestNG. |
+| [`atf-governance`](../../atf-governance/pom.xml) | — | ✅ | — | — | Limitele surselor și decizii de guvernanță verificate independent. |
+| [`atf-tests`](../../atf-tests/pom.xml) | — | ✅ | ✅ | ✅ | Contracte ale produsului, selectori în browser pe pagini locale și înregistrare explicită în aplicația publicată. |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%

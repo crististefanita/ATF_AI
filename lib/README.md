@@ -9,9 +9,9 @@ Acest director conține intrări imuabile pentru guvernanță. Framework-ul păs
 
 | Publicație | Responsabilitate | Mediu de execuție |
 | --- | --- | --- |
-| Governance Kit `1.0.0-g12` | Verificări pentru surse, documentație, dovezi și publicații | Java 21 |
+| Governance Kit `1.0.0-g12` | Surse, documentație, admitere Git și dovezi native | Java 21 |
 | Core neutru `1.0.0-c6` | Fapte lexicale folosite de Governance Kit | Java 21 |
-| Instrumente de guvernanță `1.0.0-g2-t4` | Motoare Node reutilizabile și resurse de execuție verificate | Node.js `>=24.22.3 <25` |
+| Instrumente de guvernanță `1.0.0-g2-t6` | Motoare Node reutilizabile și resurse de execuție verificate | Node.js `>=24.22.3 <25` |
 
 Modulele aplicației continuă să țintească Java 11. Numai `atf-governance` folosește Java 21. Core-ul neutru `atf.api:atf-core` și modulul aplicației `com.ai:atf-core` sunt dependențe distincte.
 
@@ -25,5 +25,7 @@ Modulele aplicației continuă să țintească Java 11. Numai `atf-governance` f
 
 <a id="ownership"></a>
 ## Responsabilități
+
+[Controalele locale ale modificărilor testelor](../docs/governance/ATF_Test_Changes_Baseline.md) folosesc poarta publicată cu selecțiile TestNG ale proiectului.
 
 Consultă [guvernanța comună](../docs/governance/shared/README.md) pentru responsabilitatea regulilor, controale negative și indicații de remediere. [Harta reutilizării](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) a producătorului descrie mecanismele comune. Politicile specifice proiectului rămân documentate în acest repository.
