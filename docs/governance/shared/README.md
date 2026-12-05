@@ -17,6 +17,8 @@ Biblioteca fixată Governance Kit deține mecanismele portabile de inspecție. A
 Controlul suitelor TestNG și inventarul metodelor revizuite folosesc `ReviewedTestMethods.project`. Biblioteca rezolvă identitatea adnotărilor din sursă și din vocabularul declarat.
 ATF_AI selectează clasele concrete de nivel superior, păstrează excepțiile manuale revizuite și impune valori literale pentru opțiunile testelor menținute.
 
+Responsabilitatea se verifică prin aceeași proiecție, pe un singur lot de surse admise. ATF_AI păstrează regulile locale pentru amplasare, clasele de suport, fixture-ul de metadate, tipurile aplicației și validări.
+
 Controlul fixture-ului folosește aceeași proiecție a adnotărilor. ATF_AI cere `alwaysRun` literal și verifică închiderea fixture-ului în metoda de teardown adnotată.
 
 Probele native de documentație verifică ruta și amprenta SHA-256 a loaderului din [descriptorul uneltelor](../../../config/atf-documentation-tools.json). CLI-ul publicat verifică referințele și martorii matricei.
