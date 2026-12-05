@@ -16,7 +16,7 @@ const git=(cwd,...args)=>{
 };
 
 test('the pinned standalone loader survives a real autocrlf checkout with the maintained consumer attributes',t=>{
-  const descriptor=JSON.parse(fs.readFileSync(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary.tools;
+  const descriptor=JSON.parse(fs.readFileSync(path.join(root,'config/atf-documentation-tools.json'),'utf8'));
   assert.match(descriptor.loader,/^lib\/[^/]+-tools-loader\.mjs$/);
   const original=fs.readFileSync(path.join(root,descriptor.loader));
   assert.equal(sha(original),descriptor.loaderSha256);
@@ -41,7 +41,7 @@ test('the pinned standalone loader survives a real autocrlf checkout with the ma
 });
 
 test('all maintained tool facades export actual shared bindings and reject a copied local engine through repair',async()=>{
-  const descriptor=JSON.parse(fs.readFileSync(path.join(root,'lib/library-provenance.json'),'utf8')).governanceLibrary.tools;
+  const descriptor=JSON.parse(fs.readFileSync(path.join(root,'config/atf-documentation-tools.json'),'utf8'));
   const archiveModule=await import(pathToFileURL(path.join(root,descriptor.loader)).href);
   const members=archiveModule.readToolkitArchive(fs.readFileSync(path.join(root,descriptor.archive)));
   const manifest=JSON.parse(members.get('manifest.json').toString('utf8'));

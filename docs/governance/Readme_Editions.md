@@ -71,6 +71,23 @@ flowchart LR
 5. Validează instantanee temporare cu o pereche explicită. Înregistrează
    commiturile sursă, selecția, rezultatele reale și dovezile externe înaintea sincronizării.
 
+<a id="paired-edition-qualification"></a>
+<a id="qualify-both-editions"></a>
+## Calificarea ambelor ediții
+
+Folosește referințele locale actualizate sau indică două commituri pentru calificarea versiunii.
+Runnerul fixează ambele commituri și bazele Git înainte de pregătirea reactoarelor.
+
+```powershell
+node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
+```
+
+Fiecare ediție primește explicit cealaltă copie temporară pentru comparație. După pregătirea reactorului,
+rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate, totaluri egale și zero eșecuri sau omisiuni.
+
+Deschide directorul afișat și consultă `qualification.json`. Fiecare ediție are jurnalul Maven, XML-ul original TestNG și XML-urile native Surefire.
+Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
+
 <a id="existing-executable-checks"></a>
 ## Verificările executabile existente
 

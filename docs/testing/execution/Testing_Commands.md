@@ -111,6 +111,8 @@ O compilare reușită sau o suită omisă nu reprezintă dovezi de execuție.
 Această rețetă Maven selectează suite Java. Profilul independent local rulează
 și verificările Node aprobate, înregistrând separat dovezile lor.
 
+Pentru calificarea cu ambele ediții ale documentației, folosește [comanda pentru pereche](../../governance/Readme_Editions.md#paired-edition-qualification). Recipisa leagă fiecare suită nativă de commit și de ediția pereche.
+
 <a id="selective-checks"></a>
 ## Verificări selective
 

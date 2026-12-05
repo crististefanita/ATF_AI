@@ -45,6 +45,16 @@ flowchart LR
 
 </details>
 
+<a id="evidence-by-selection"></a>
+## Dovezi pentru fiecare selecție
+
+| Selecție | Unde o rulezi | Ce inspectezi |
+|---|---|---|
+| Unitar sau componentă | [Profilul local](Testing.md#standalone-selection-and-receipts) sau suita nativă a modulului | Cazul și verdictul din XML-ul Surefire original. Inspectează Extent dacă suita publică raportul. |
+| Integrare în browser | [Comenzile pentru browser](execution/Testing_Commands.md#selective-checks) ale modulului | Rezultatele native și dovezile din browser asociate aceluiași caz. |
+| Parcurs în aplicația publicată | [Acceptanța aplicației](Testing.md#application-acceptance) cu o țintă explicită | Cazul, ținta și verdictul nativ. Consultă dovezile parcursului dacă au fost publicate. |
+| Guvernanță bilingvă | [Calificarea perechii](../governance/Readme_Editions.md#paired-edition-qualification) | Cele două commituri, inventarul claselor și XML-ul original din recipisa de calificare. |
+
 <a id="source-and-artifact-boundaries"></a>
 ## Limitele surselor și artefactelor
 

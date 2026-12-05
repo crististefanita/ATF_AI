@@ -10,8 +10,9 @@ Algoritmii Node reutilizabili provin din arhiva tools ZIP fixată a Governance K
 |---|---|
 | [Profil](governance/governance-profile.mjs) | Subiecți existenți, responsabilii validărilor, module și lățimi desktop |
 | [Punte](governance/common-tools.mjs) | Verifică identitatea loader-ului înaintea importării instrumentelor comune |
+| [Calificarea perechii](../docs/governance/Readme_Editions.md#paired-edition-qualification) | Pregătirea reactorului TestNG, ediția pereche și dovezile legate de sursă |
 | [Cititoare pentru rezultate native](evidence/native-test-reports.mjs) | Validează TAP și Surefire prin biblioteca fixată |
-| [Proveniență](../lib/library-provenance.json) | Identități imuabile pentru loader, arhivă și manifest |
+| [Publicarea uneltelor Node](../config/atf-documentation-tools.json) | Identitățile fixate ale încărcătorului, arhivei și manifestului |
 | Testele native de componentă | Păstrează intrările negative originale, reparările și contractele CLI |
 
 <a id="execution-and-authority"></a>

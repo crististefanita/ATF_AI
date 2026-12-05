@@ -35,7 +35,13 @@ function fixture(t) {
       bytes = Buffer.from(bytes);write('artifacts/runs/' + id + '/' + directory + '/' + relative, bytes);
       step.files.push({path:relative, bytes:bytes.length, sha256:sha(bytes)});
     };
-    add('tool.log', 'Original log\n');step.log = directory + '/tool.log';index.push('[Log](' + step.log + ')');
+    const log = stepId === 'node' ? 'TAP version 13\nok 1 - governance contract\n1..1\n'
+      + '# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n' : 'Original log\n';
+    if (stepId === 'node') {
+      step.result = {exitCode:0};
+      step.native.tap = {tests:1, passed:1, failed:0, cancelled:0, skipped:0, todo:0};
+    }
+    add('tool.log', log);step.log = directory + '/tool.log';index.push('[Log](' + step.log + ')');
     if (stepId === 'coverage') {
       const cohorts = {unit:{classes:1, tests:1}, component:{classes:1, tests:1}, governance:{classes:1, tests:1}};
       add('cohorts.json', JSON.stringify({totals:cohorts}));

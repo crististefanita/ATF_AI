@@ -103,6 +103,8 @@ Responsabilitatea modulelor și inventarul revizuit al metodelor rămân oracole
 
 Acceptarea sintaxei nu dovedește rezolvarea tipurilor, comportamentul la execuție, corectitudinea de business sau calitatea vizuală. Exemplele documentației păstrează verificarea reală de compilare Java 11; analiza sintactică nu înlocuiește acea autoritate.
 
+[Calificarea perechii](../Readme_Editions.md#paired-edition-qualification) reutilizează cititorul de rapoarte native. Reactorul TestNG, edițiile selectate și verdictul publicării aparțin proiectului.
+
 <a id="loaded-publication-boundary"></a>
 ## Limita publicării încărcate
 

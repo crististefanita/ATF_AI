@@ -42,6 +42,7 @@ proiecția Markdown și verificările structurale.
 - Separă orchestrarea datelor de test de evaluator; păstrează identitățile
   executabile, cazurile negative și controalele reparate existente. Include proză
   formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
+- Compară pregătirea copiilor și colectarea dovezilor native cu un al doilea consumator înainte de a propune o unealtă comună. Politica edițiilor și selecția TestNG rămân locale.
 - Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
   EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
