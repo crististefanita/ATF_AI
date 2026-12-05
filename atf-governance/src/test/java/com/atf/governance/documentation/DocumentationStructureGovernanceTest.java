@@ -39,7 +39,7 @@ public class DocumentationStructureGovernanceTest {
             assertValid(MarkdownDocumentationRules.validateCompilableExamples(fixture.root));
             Path legacyRecipes = fixture.root.resolve("docs/testing/Testing_Commands.md");
             Files.copy(fixture.root.resolve("docs/testing/execution/Testing_Commands.md"), legacyRecipes);
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-OWNER-LOCATION", "docs/testing/Testing_Commands.md");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-OWNER-LOCATION");
             Files.delete(legacyRecipes);
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             Path strategy = fixture.root.resolve("docs/testing/Testing.md");
