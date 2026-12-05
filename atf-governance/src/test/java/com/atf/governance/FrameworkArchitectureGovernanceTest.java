@@ -800,6 +800,33 @@ public class FrameworkArchitectureGovernanceTest {
         Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(
                 valid.replace("act(); validate();", "try { act(); } finally { fixture.close(); } validate();")).stream()
                 .anyMatch(finding -> finding.startsWith("TEST-LIFECYCLE-READABILITY")));
+        assertHookIdentity(valid);
+    }
+
+    private static void assertHookIdentity(String valid) {
+        String imports = "import org.testng.annotations.*; ";
+        Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(imports + valid.replace("@org.testng.annotations.", "@")).isEmpty());
+        for (String hook : List.of("BeforeMethod", "AfterMethod")) {
+            String actual = "@org.testng.annotations." + hook;
+            String shortName = valid.replace(actual, "@" + hook);
+            String nested = shortName.replace("class ActionContract {",
+                    "class ActionContract { @interface " + hook + " { boolean alwaysRun() default true; } ");
+            for (String spoofed : List.of(imports + nested, "import fixtures." + hook + "; " + imports + shortName)) {
+                Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(spoofed).stream()
+                        .anyMatch(finding -> finding.startsWith("TEST-INVOCATION-CLEANUP")), hook);
+            }
+            Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(imports + nested.replace("@" + hook + "(", actual + "(")).isEmpty(), hook);
+        }
+
+        String overloaded = valid.replace("void release(){ fixture.close(); }",
+                "void release(){ act(); } void release(int other){ fixture.close(); }");
+        Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(overloaded).stream()
+                .anyMatch(finding -> finding.startsWith("TEST-INVOCATION-CLEANUP")), "Cleanup must be in the annotated overload.");
+
+        String unrelated = valid.replace("class ActionContract {", "class ActionContract { @interface Test {} ")
+                .replace("@org.testng.annotations.Test void check(){ act(); validate(); }",
+                        "@Test void check(){ try { act(); } finally { fixture.close(); } }");
+        Assert.assertTrue(JavaTypeReferences.actionLifecycleProblems(unrelated).isEmpty(), "A homonymous test annotation has no TestNG lifecycle policy.");
     }
 
     @Test

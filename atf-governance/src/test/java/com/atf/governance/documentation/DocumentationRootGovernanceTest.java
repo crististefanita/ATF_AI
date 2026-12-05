@@ -1,5 +1,7 @@
 package com.atf.governance.documentation;
 
+import atf.core.json.JsonDocuments;
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
 import com.atf.governance.documentation.root.RootReadmeRules;
@@ -8,6 +10,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -32,9 +35,11 @@ import static com.atf.governance.documentation.DocumentationGovernanceFixtures.h
  * Protects the project README as a concise orientation map and keeps owner routes and tables readable.
  */
 public class DocumentationRootGovernanceTest {
+    private static final String TOOLKIT_DESCRIPTOR = "config/atf-documentation-tools.json";
 
     @Test
     public void activeReferencesRequireVerifiedLocalProvenance() throws Exception {
+        assertDescriptorLoaderSelection();
         checkDocumentationTool("project-documents", "atf_ai", "crististefanita");
     }
 
@@ -43,24 +48,69 @@ public class DocumentationRootGovernanceTest {
         checkDocumentationTool("test-matrix");
     }
 
+    private static void assertDescriptorLoaderSelection() throws Exception {
+        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
+            String relative = "lib/atf-governance-kit-next-tools-loader.mjs";
+            String source = "export {};\n";
+            fixture.write(relative, source);
+            Path loader = fixture.root.toRealPath().resolve(relative);
+            String seal = CanonicalFiles.digest(loader);
+            String descriptor = """
+                    {"api":1,"loader":"%s","loaderSha256":"%s"}
+                    """.formatted(relative, seal);
+            fixture.write(TOOLKIT_DESCRIPTOR, descriptor);
+            Assert.assertEquals(verifiedDocumentationLoader(fixture.root), loader);
+
+            fixture.write(relative, "export const changed = true;\n");
+            IOException mismatch = Assert.expectThrows(IOException.class, () -> verifiedDocumentationLoader(fixture.root));
+            Assert.assertTrue(mismatch.getMessage().contains("loader identity differs"));
+            fixture.write(relative, source);
+            Assert.assertEquals(verifiedDocumentationLoader(fixture.root), loader);
+
+            fixture.write(TOOLKIT_DESCRIPTOR, descriptor.replace(relative, "lib/../" + relative));
+            IOException escape = Assert.expectThrows(IOException.class, () -> verifiedDocumentationLoader(fixture.root));
+            Assert.assertTrue(escape.getMessage().contains("pinned loader descriptor"));
+        }
+    }
+
+    private static Path verifiedDocumentationLoader(Path root) throws IOException {
+        Path descriptor = CanonicalFiles.resolve(root, TOOLKIT_DESCRIPTOR);
+        if (!descriptor.toRealPath().equals(descriptor)) throw new IOException("GOV-TOOLS: restore the ordinary loader descriptor");
+        var config = JsonDocuments.read(Files.readString(descriptor));
+        var api = config.path("api");
+        var loaderEntry = config.path("loader");
+        var hashEntry = config.path("loaderSha256");
+        if (!api.isInt() || api.intValue() != 1 || !loaderEntry.isTextual() || !loaderEntry.textValue().matches("lib/[^/]+-tools-loader\\.mjs")
+                || !hashEntry.isTextual() || !hashEntry.textValue().matches("[a-f0-9]{64}")) {
+            throw new IOException("GOV-TOOLS: explicit pinned loader descriptor required");
+        }
+        Path loader = CanonicalFiles.resolve(root, loaderEntry.textValue());
+        if (!loader.toRealPath().equals(loader) || !CanonicalFiles.digest(loader).equals(hashEntry.textValue())) {
+            throw new IOException("GOV-TOOLS: pinned loader identity differs; restore the actual published artifact");
+        }
+        return loader;
+    }
+
     private void checkDocumentationTool(String command, String... options) throws Exception {
-        var root = GovernanceFiles.root();
+        Path root = GovernanceFiles.root();
+        Path loader = verifiedDocumentationLoader(root);
+        var arguments = new ArrayList<>(List.of("node", loader.toString(), command, root.toString()));
+        arguments.addAll(List.of(options));
         var receipt = Files.createTempFile("atf-documentation-", ".json");
-        var arguments = new ArrayList<>(java.util.List.of("node",
-                root.resolve("lib/atf-governance-kit-1.0.0-g2-t6-tools-loader.mjs").toString(), command, root.toString()));
-        arguments.addAll(java.util.List.of(options));
-        var process = new ProcessBuilder(arguments)
-                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
+        Process process = null;
         try {
+            process = new ProcessBuilder(arguments)
+                    .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
             if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
                 throw new AssertionError("Native documentation rule timed out: " + command);
             }
             if (process.exitValue() != 0) throw new AssertionError(Files.readString(receipt));
         } finally {
-            if (process.isAlive()) process.destroyForcibly();
+            if (process != null && process.isAlive()) process.destroyForcibly();
             Files.deleteIfExists(receipt);
         }
     }
+
     @Test
     public void projectStoryRequiresVisibleFeedbackNavigationAndRejectsHiddenOrLiteralSubstitutes() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {

@@ -48,6 +48,7 @@ proiecția Markdown și verificările structurale.
 - Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
   EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
 - Evaluează un control opțional pentru aldine în sumar, bazat pe datele Markdown comune. Acoperă un titlu simplu, remedierea cu aldine și marcajul inert din exemple.
+- Califică oprirea comună a proceselor copil cu o comandă nativă blocată, verificarea descendenților și păstrarea ieșirii. Păstrează fiecare comandă și limită la responsabilul ei.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 

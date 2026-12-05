@@ -1,6 +1,8 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.jvm.tests.ReviewedTestMethods.AnnotationUse;
+import atf.governance.jvm.tests.ReviewedTestMethods.MethodDeclaration;
 import com.sun.source.tree.AssignmentTree;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.ExpressionTree;
@@ -824,13 +826,19 @@ public final class FrameworkArchitectureRules {
     static List<String> actionLifecycleProblems(String source) {
         List<String> problems = new ArrayList<>();
         boolean before = false, after = false;
-        for (Tree declaration : atf.governance.jvm.JavaSourceFacts.parse(source).tree().getTypeDecls()) {
-            if (!(declaration instanceof ClassTree)) continue;
-            for (Tree member : ((ClassTree) declaration).getMembers()) {
-                if (!(member instanceof MethodTree)) continue;
-                MethodTree method = (MethodTree) member;
-                if (alwaysRun(method, "BeforeMethod")) before = true;
-                if (alwaysRun(method, "AfterMethod")) {
+        var facts = JavaSourceFacts.parse(source);
+        var methods = TestNgSourceProjection.lifecycleMethods(facts).stream()
+                .collect(Collectors.toMap(MethodDeclaration::identity, method -> method));
+        for (Tree declaration : facts.tree().getTypeDecls()) {
+            if (!(declaration instanceof ClassTree type)) continue;
+            String owner = facts.packageName().isEmpty() ? type.getSimpleName().toString() : facts.packageName() + '.' + type.getSimpleName();
+            for (Tree member : type.getMembers()) {
+                if (!(member instanceof MethodTree method) || method.getReturnType() == null) continue;
+                String parameters = method.getParameters().stream().map(parameter -> parameter.getType().toString()).collect(Collectors.joining(","));
+                var projected = methods.get(owner + '#' + method.getName() + '(' + parameters + ')');
+                if (projected == null) continue;
+                if (alwaysRun(projected, TestNgSourceProjection.BEFORE_METHOD)) before = true;
+                if (alwaysRun(projected, TestNgSourceProjection.AFTER_METHOD)) {
                     boolean[] releases = {false};
                     new TreeScanner<Void, Void>() {
                         @Override public Void visitMethodInvocation(MethodInvocationTree call, Void unused) {
@@ -841,9 +849,7 @@ public final class FrameworkArchitectureRules {
                     }.scan(method.getBody(), null);
                     after |= releases[0];
                 }
-                boolean test = method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
-                        annotation.getAnnotationType().toString().equals("Test")
-                                || annotation.getAnnotationType().toString().equals("org.testng.annotations.Test"));
+                boolean test = projected.annotations().stream().anyMatch(TestNgSourceProjection::testNg);
                 if (test) new TreeScanner<Void, Void>() {
                     @Override public Void visitTry(TryTree block, Void unused) {
                         if (block.getFinallyBlock() != null) problems.add("TEST-LIFECYCLE-READABILITY "
@@ -857,16 +863,14 @@ public final class FrameworkArchitectureRules {
         return problems;
     }
 
-    private static boolean alwaysRun(MethodTree method, String name) {
-        return method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
-                (annotation.getAnnotationType().toString().equals(name)
-                        || annotation.getAnnotationType().toString().equals("org.testng.annotations." + name))
-                && annotation.getArguments().stream().anyMatch(argument -> argument instanceof AssignmentTree
-                        && ((AssignmentTree) argument).getVariable().toString().equals("alwaysRun")
-                        && unwrap(((AssignmentTree) argument).getExpression()) instanceof LiteralTree
-                        && Boolean.TRUE.equals(((LiteralTree) unwrap(((AssignmentTree) argument).getExpression())).getValue())));
+    private static boolean alwaysRun(MethodDeclaration method, String hook) {
+        return method.annotations().stream().filter(annotation -> annotation.matches(hook))
+                .flatMap(annotation -> annotation.arguments().stream())
+                .anyMatch(argument -> argument instanceof AssignmentTree assignment
+                        && assignment.getVariable().toString().equals("alwaysRun")
+                        && unwrap(assignment.getExpression()) instanceof LiteralTree literal
+                        && Boolean.TRUE.equals(literal.getValue()));
     }
-
 
     private static Tree unwrap(Tree tree) {
         while (tree instanceof ParenthesizedTree) tree = ((ParenthesizedTree) tree).getExpression();
