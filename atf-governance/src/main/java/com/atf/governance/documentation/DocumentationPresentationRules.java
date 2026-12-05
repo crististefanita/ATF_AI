@@ -19,6 +19,17 @@ public final class DocumentationPresentationRules {
 
     static final String POLICY = "docs/governance/Code_And_Documentation_Policy.md";
     static final String EDITION_GUIDE = "docs/governance/Readme_Editions.md";
+    static final String ARCHITECTURE = "docs/architecture/Architecture.md";
+    private static final String STRATEGY = "docs/testing/Testing.md";
+    private static final String POLICY_GUIDES = "docs/governance/guides/";
+    private static final Set<String> POLICY_ROUTE_NAMES = Set.of(
+            "Source_And_Test_Contracts.md", "Documentation_Contracts.md", "Documentation_Verification.md");
+    private static final Set<String> READER_GUIDES = Set.of(POLICY, STRATEGY, ARCHITECTURE);
+    private static final Set<String> PROOF_EDGES = Set.of("Change->Owner", "Owner->Check", "Check->Result", "Result->Proof");
+    private static final Set<String> LANE_EDGES = Set.of(
+            "Test->Request", "Test->Actions", "Actions->Port", "PW->Port", "SE->Port");
+    private static final Set<String> COMPILE_EDGES = Set.of(
+            "API->Core", "PW->Core", "SE->Core", "Reporting->Core", "Tests->API", "Tests->Core");
     private static final Set<String> REVIEW_EDGES = Set.of(
             "Owner->Proof", "Proof->Review", "Review->Contract", "Review->Gap", "Gap->Owner");
     private static final Set<String> PORTABLE_EDGES = Set.of("Input->Snapshot", "Snapshot->Rules", "Rules->Review");
@@ -41,10 +52,18 @@ public final class DocumentationPresentationRules {
         var findings = new ArrayList<>(DiagramLegendRules.findings(relative, DiagramPresentationRules.inspect(lines, profile)));
         var source = MarkdownSource.parse(String.join("\n", lines));
         if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
-        if (projectContracts && relative.equals(EDITION_GUIDE)) inspectEditionSectionVisibility(source, findings);
+        if (projectContracts && relative.equals(EDITION_GUIDE))
+            inspectSectionVisibility(relative, source, "DOC-EDITION-DISCLOSURE", findings);
+        boolean readerGuide = projectContracts && (READER_GUIDES.contains(relative)
+                || POLICY_ROUTE_NAMES.stream().anyMatch(name -> relative.equals(POLICY_GUIDES + name)));
+        if (readerGuide) {
+            inspectSectionVisibility(relative, source, "DOC-GUIDE-DISCLOSURE", findings);
+            inspectGuideMaps(relative, source, findings);
+        }
         for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid")) {
             findings.addAll(DiagramStyleRules.validate(relative, block.start(), List.of(block.body().split("\\R", -1))));
-            if (readerReadme) findings.addAll(DiagramLegendRules.readmeBudget(relative, source, nextText(source, block.end())));
+            if (readerReadme || readerGuide) findings.addAll(DiagramLegendRules.conciseBudget(relative, source,
+                    nextText(source, block.end()), readerReadme ? "DOC-README-LEGEND-BRIEF" : "DOC-GUIDE-LEGEND-BRIEF"));
         }
         if (module) {
             String first = "";
@@ -59,34 +78,65 @@ public final class DocumentationPresentationRules {
         return findings;
     }
 
-    private static void inspectEditionSectionVisibility(MarkdownSource source, List<String> findings) {
+    private static void inspectSectionVisibility(String relative, MarkdownSource source, String diagnostic, List<String> findings) {
         for (var line : source.lines()) {
             String heading = line.text().strip();
             if (line.depth() > 0 && heading.startsWith("## ")) {
-                findings.add(EDITION_GUIDE + ':' + line.number() + " DOC-EDITION-DISCLOSURE main section hidden in details: "
+                findings.add(relative + ':' + line.number() + ' ' + diagnostic + " main section hidden in details: "
                         + heading.substring(3) + "; expose the section and collapse its commands or legend individually");
             }
         }
     }
 
+    private static void inspectGuideMaps(String relative, MarkdownSource source, List<String> findings) {
+        if (relative.equals(STRATEGY)) {
+            inspectSection(relative, source, "choose-the-proof-boundary", PROOF_EDGES, Set.of(), findings);
+            inspectSection(relative, source, "test-design-contracts", LANE_EDGES, Set.of(), findings);
+        }
+        if (relative.equals(ARCHITECTURE)) {
+            inspectSection(relative, source, "module-ownership", COMPILE_EDGES, Set.of(), findings);
+            inspectSection(relative, source, "provider-composition", Set.of(), Set.of(), findings);
+        }
+        if (relative.equals(POLICY)) inspectPolicyRoutes(source, findings);
+    }
+
+    private static void inspectPolicyRoutes(MarkdownSource source, List<String> findings) {
+        var visibleHeadings = source.lines().stream()
+                .filter(line -> line.depth() == 0 && line.text().strip().startsWith("## ")).toList();
+        if (visibleHeadings.size() >= 2) {
+            var routes = source.lines().subList(visibleHeadings.get(0).number(), visibleHeadings.get(1).number() - 1).stream()
+                    .filter(line -> line.depth() == 0)
+                    .map(MarkdownSource.Line::text).map(MarkdownSource::maskInlineCode)
+                    .flatMap(line -> MarkdownLinkSyntax.INLINE.matcher(line).results())
+                    .map(link -> link.group(1).strip()).collect(Collectors.toSet());
+            if (POLICY_ROUTE_NAMES.stream().allMatch(name -> routes.contains("guides/" + name))) return;
+        }
+        findings.add(POLICY + ":1 DOC-POLICY-ROUTES keep visible links to the source, writing and verification guides in the opening section");
+    }
+
     private static List<String> validatePolicyFlow(MarkdownSource source) {
         List<String> findings = new ArrayList<>();
-        inspectSection(source, "owned-change-flow",
+        inspectSection(POLICY, source, "owned-change-flow",
                 REVIEW_EDGES, Set.of("../architecture/Architecture.md", "../testing/Testing.md", "../feedback/README.md"), findings);
-        inspectSection(source, "portable-project-review",
+        inspectSection(POLICY, source, "portable-project-review",
                 PORTABLE_EDGES, Set.of("guides/Portable_Review_Adoption.md#portable-review-execution",
                         "../../atf-governance/README.md", "../quality/Static_Analysis.md"), findings);
         return findings;
     }
 
-    private static void inspectSection(MarkdownSource source, String sectionAnchor, Set<String> requiredEdges,
+    private static void inspectSection(String relative, MarkdownSource source, String sectionAnchor, Set<String> requiredEdges,
                                        Set<String> requiredRoutes, List<String> findings) {
+        String diagnostic = relative.equals(POLICY) ? "DOC-POLICY-FLOW" : "DOC-GUIDE-FLOW";
+        String prefix = relative + ':';
+        String rule = " " + diagnostic + " ";
         String anchor = "<a id=\"" + sectionAnchor + "\"></a>";
         int marker = source.lines().stream().filter(line -> line.depth() == 0 && line.text().strip().equals(anchor))
                 .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
-        int start = marker < 0 ? -1 : nextText(source, marker);
+        int start = source.lines().stream().filter(line -> marker >= 0 && line.number() > marker
+                && !line.text().isBlank() && !line.text().strip().matches("<a id=\"[^\"]+\"></a>"))
+                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
         if (start < 0 || !source.lines().get(start - 1).text().strip().startsWith("## ")) {
-            findings.add(POLICY + ":1 DOC-POLICY-FLOW restore the visible owning section at #" + sectionAnchor);
+            findings.add(prefix + "1" + rule + "restore the visible owning section at #" + sectionAnchor);
             return;
         }
         int end = source.lines().stream().filter(line -> line.depth() == 0 && line.number() > start
@@ -96,18 +146,24 @@ public final class DocumentationPresentationRules {
                 && block.closed() && block.language().equals("mermaid")
                 && source.lines().get(block.start() - 1).depth() == 0).toList();
         if (diagrams.size() != 1) {
-            findings.add(POLICY + ":" + start + " DOC-POLICY-FLOW keep exactly one visible Mermaid diagram in this section");
+            findings.add(prefix + start + rule + "keep exactly one visible Mermaid diagram at #" + sectionAnchor);
             return;
         }
         var diagram = diagrams.get(0);
+        if (requiredEdges.isEmpty()) {
+            if (!Pattern.compile("(?m)^\\s*sequenceDiagram\\s*$").matcher(diagram.body()).find()) {
+                findings.add(prefix + diagram.start() + rule + "use the UI lifecycle sequence at #" + sectionAnchor);
+            }
+            return;
+        }
         var graph = MermaidGraph.parse(diagram.body());
         var edges = graph.edges().stream().map(edge -> edge.from() + "->" + edge.to()).collect(Collectors.toSet());
         if (!"LR".equals(graph.direction()) || !edges.equals(requiredEdges) || graph.edges().size() != requiredEdges.size()) {
-            findings.add(POLICY + ":" + diagram.start() + " DOC-POLICY-FLOW restore the required review relationships: "
+            findings.add(prefix + diagram.start() + rule + "restore the required relationships at #" + sectionAnchor + ": "
                     + requiredEdges.stream().sorted().toList());
         }
-        if (!hasLocalReferences(source, diagram.end(), end, requiredRoutes)) {
-            findings.add(POLICY + ":" + diagram.end() + " DOC-POLICY-FLOW place a separate closed References disclosure"
+        if (!requiredRoutes.isEmpty() && !hasLocalReferences(source, diagram.end(), end, requiredRoutes)) {
+            findings.add(prefix + diagram.end() + rule + "place a separate closed References disclosure"
                     + " directly after the legend with owner links: " + requiredRoutes.stream().sorted().toList());
         }
     }

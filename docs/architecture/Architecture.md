@@ -1,30 +1,28 @@
 # Framework architecture
 
+Find the module that owns the change, then follow either the API or UI execution path. The parent POM builds seven modules at a shared version.
+
+<a id="module-ownership"></a>
 ## Module ownership
 
-The [parent POM](../../pom.xml) coordinates seven modules with one version. Core owns shared configuration, UI contracts and neutral reporting. API, browser and reporting libraries depend on Core. The verification modules separate reusable helpers from annotated TestNG classes.
+Compile dependencies point from the consumer to the library named in its POM. Core owns shared configuration, the UI contract and reporting interfaces.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["atf-api"] -->|uses| Core["atf-core"]
-    PW["atf-playwright"] -->|implements| Core
-    SE["atf-selenium"] -->|implements| Core
+    PW["atf-playwright"] -->|uses UI SPI| Core
+    SE["atf-selenium"] -->|uses UI SPI| Core
     Reporting["atf-reporting"] -->|uses| Core
     Tests["atf-tests"] -->|uses| API
     Tests -->|uses| Core
-    Tests -. test .-> PW
-    Tests -. test .-> SE
-    Tests -. test .-> Reporting
-    Governance["atf-governance"] -. inspects .-> Core
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — compile dependencies</strong></summary>
 
-- Solid arrows show selected compile dependencies.
-- Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
-- Core exposes no REST Assured, Playwright, Selenium or Extent SDK types.
+- Each arrow names a direct compile dependency inside the reactor.
+- The test table covers private verification wiring. Governance uses the shared kit outside this reactor.
 
 </details>
 
@@ -38,42 +36,54 @@ flowchart LR
 | [atf-governance](../../atf-governance/README.md) | Rules/helpers in main; annotated governance tests and reviewed method inventory in test |
 | [atf-tests](../../atf-tests/README.md) | Main: product helpers; test: application and cross-provider checks |
 
-Packages now omit ai/core segments. Public simple names remain; fully qualified
-names change. Module ownership, scopes and imports together define the boundary.
+<details>
+<summary><strong>Test-only dependencies</strong></summary>
 
+| Owner | Reactor dependencies for verification |
+|---|---|
+| atf-tests | Playwright, Selenium and Reporting |
+| atf-governance | Core, API, Playwright, Selenium and Reporting |
+| atf-reporting | Playwright and Selenium |
+| Core fixture JAR | API, Playwright, Selenium, Reporting, Governance and Tests |
+
+The table shows direct test dependencies. Core fixtures use classifier `tests` and type `test-jar`.
+
+</details>
+
+See [module test ownership](../testing/Module_Test_Ownership.md) for private fixtures and package migration.
+
+<a id="provider-composition"></a>
 ## Provider composition
 
-A UI test calls Core through [UIActions](../../atf-core/src/main/java/com/ui/support/actions/UIActions.java). Core keeps a thread-owned [UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java). The [registry](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selects the installed [provider](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java) using `ui.engine` and Java ServiceLoader.
-
-The example follows a single read. The browser observation travels through the selected adapter and Core before the test asserts it.
+TestNG setup delegates from BaseTestUI to DriverManager. The registry selects one provider through Java ServiceLoader using `ui.engine`. A read goes through UIActions to that thread’s engine.
 
 ```mermaid
-%%{init: {"sequence":{"width":104,"height":52,"actorMargin":26,"messageMargin":16,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
+%%{init: {"sequence":{"width":104,"height":46,"actorMargin":22,"messageMargin":15,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
-    participant Test as Test
+    participant Test as TestNG / test
     participant Core as Core
     participant Registry as UI registry
     participant Adapter as UI adapter
     participant Browser as Browser
-    Test->>Core: Set up UI
+    Test->>Core: Start UI setup
     Core->>Registry: Select engine
-    Registry->>Adapter: Create engine
-    Adapter->>Browser: Acquire session
+    Registry->>Adapter: Create session
+    Adapter->>Browser: Open browser
     Test->>Core: Read text
-    Core->>Adapter: Request text
-    Adapter->>Browser: Read element
+    Core->>Adapter: Read element
+    Adapter->>Browser: Read page
     Browser-->>Adapter: Page text
-    Adapter-->>Core: Text
-    Core-->>Test: Observed value
-    Core->>Adapter: Quit engine
+    Adapter-->>Core: Observed value
+    Core-->>Test: Return value
+    Core->>Adapter: Release session
+    Adapter->>Browser: Close browser
 ```
 
 <details>
-<summary><strong>Legend — setup, read and teardown</strong></summary>
+<summary><strong>Legend — browser session and observation</strong></summary>
 
-- Solid arrows are calls. Dotted arrows return the observed text through the same boundaries.
-- The adapter lane groups its provider and engine. Browser SDK types stay inside that module.
-- Core's lifecycle owns engine cleanup. The consumer test owns the assertion.
+- Solid arrows are calls. Dotted arrows carry the observed text back to the test.
+- Core owns setup and cleanup. The selected adapter owns browser resources; the test owns its assertion.
 
 </details>
 
@@ -84,20 +94,21 @@ sequenceDiagram
 - [Thread-owned engine](../../atf-core/src/main/java/com/ui/runtime/DriverManager.java)
 - [Text observation](../../atf-core/src/main/java/com/ui/support/actions/UiReadActions.java)
 
+- [Provider selection](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java)
+
 </details>
 
 API-only checks use the [request executor](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) in atf-api. Browser session ownership belongs to the UI path. Both routes can use the neutral [reporting contract](#reporting-and-evidence).
 
-## Configuration and resources
+<a id="configuration-and-resources"></a>
+## Configuration and source ownership
 
-[ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java)
-loads the Core classpath defaults or an explicitly selected file. JVM properties
-override individual settings. Consumers should resolve packaged resources from
-the classpath; source locations are for development governance.
-
-Production sources belong to each library's src/main tree. Both verification modules package helpers from src/main/java and keep annotated classes in src/test/java. Product fixture data and schemas belong to atf-tests/src/main/resources; suite XML and the governance method inventory remain test resources. Source-reading
-governance resolves the reactor root and owning module rather than assuming
-that the process working directory contains a single src tree.
+| Area | Owner | Rule |
+|---|---|---|
+| Runtime configuration | [ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java) | Classpath defaults or an explicit file; JVM overrides win per setting |
+| Product fixtures and schemas | atf-tests | Packaged under `src/main/resources` |
+| Native test inputs | Owning verification module | Suite XML and method inventory remain test resources |
+| Source governance | Reactor root and owning module | Resolve paths from that source tree |
 
 ## Observable product evidence
 

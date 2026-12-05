@@ -296,6 +296,10 @@ public final class GovernanceFiles {
                 "A policy section lost its visible review flow, decision path or local source references.",
                 "Restore the horizontal graph in its owning section, including the decision and feedback loop. Keep the adjacent legend and source links in separate closed disclosures.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-GUIDE-DISCLOSURE DOC-GUIDE-FLOW DOC-GUIDE-LEGEND-BRIEF DOC-POLICY-ROUTES",
+                "A decision, source relationship or supporting route is difficult to find in the owning guide.",
+                "Restore the open section and diagram. Check arrow roles against code and POMs. Keep 2–4 short legend bullets and route detailed rules to the topical owners.",
+                "docs/governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams", documentation);
         help(result, "DOC-README-LEGEND-BRIEF",
                 "A root or module README legend exceeds its reading budget.",
                 "Keep two to four direct bullets, each with three to twenty-five visible words. Explain relationships and proof limits; link detailed source ownership from its guide.",

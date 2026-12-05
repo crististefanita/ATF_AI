@@ -1,71 +1,64 @@
 <a id="framework-testing"></a>
 # Testing strategy
 
-Choose the behavior to protect, its owning module and the smallest check that can
-observe it. This strategy explains the proof; the [command cookbook](execution/Testing_Commands.md)
-owns execution recipes and the [test design guide](../governance/guides/practices/Test_Design_Best_Practices.md) owns test structure.
+Choose the evidence that matches the claim. Start with the narrowest observable behavior, then add browser or application proof when the claim crosses that boundary.
+
+[Commands](execution/Testing_Commands.md) select execution. [Test design](../governance/guides/practices/Test_Design_Best_Practices.md) explains fixtures, actions and independent assertions.
 
 Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
 
+<a id="choose-the-proof-boundary"></a>
 ## Choose the proof boundary
 
-Select by observable behavior rather than class names or the size of a suite.
+Read from risk to claim. Compare the observed result with the expected behavior at the selected boundary.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Change["Behavior"] -->|belongs to| Owner["Module"]
-    Owner -->|selects| Check["Smallest check"]
-    Check -->|observes| Result["Actual result"]
-    Result -->|supports| Proof["Claim"]
+    Change["Case"] -->|assign| Owner
+    Owner["Owner"] -->|select| Check
+    Check["Check"] -->|observe| Result
+    Result["Result"] -->|support| Proof["Proof"]
 ```
 
 <details>
-<summary><strong>Legend: from a change to an observable claim</strong></summary>
+<summary><strong>Legend — selecting evidence</strong></summary>
 
-- Arrows show the review sequence, not runtime dependencies.
-- The expected result comes from the contract; the observation comes from execution.
-- The claim remains limited to the executed check and context.
-- Add browser or deployment proof when the claimed behavior depends on that boundary.
-- Negative cases verify the intended rejection and original cause; an arbitrary exception is insufficient.
+- The arrows follow the review. The owning module selects what can observe the behavior.
+- A negative case proves the intended rejection. The claim covers the executed check and context.
 
 </details>
 
 | Proof boundary | Choose it for | Required observation | Limit |
 |---|---|---|---|
-| Unit | A policy, parser or validator | Expected value or exact rejection | No browser or application acceptance |
-| Component | A module contract with controlled collaborators | Public result, call order and resource ownership | Collaborators do not prove an external system |
-| Integration | Real collaboration between components | Actual exchanged state and failure propagation | Building dependencies alone proves no collaboration |
-| Browser | Adapter interactions and page behavior | Actual page state, response and cleanup | Local pages do not establish deployment acceptance |
-| Application journey | An existing target workflow | Independent business oracle on the configured deployment | Applies only to the executed scenario and context |
+| Unit | A policy, parser or validator | Expected value or exact rejection | Direct behavior only |
+| Component | Module behavior with controlled collaborators | Public result, call order or resource ownership | Collaborators stand in for external systems |
+| Integration | Real interaction between components | Exchanged state and failure propagation | The components actually connected |
+| Browser | Adapter interaction and page behavior | Page state, response and cleanup | Local pages prove local behavior |
+| Application journey | An existing target workflow | Independent business oracle on the configured deployment | The executed scenario and context |
 
-The existing TestNG XML suites select execution. These boundaries describe what
-their results can establish; [module ownership](Module_Test_Ownership.md) identifies the test owner.
+TestNG XML selects classes. [Module test ownership](Module_Test_Ownership.md) identifies the test owner and shared fixtures.
 
 <a id="test-design-contracts"></a>
 ## Three lanes, explicit proof
 
-API and UI share configuration and reporting. API executes requests through its
-own executor; UI delegates through the common UIEngine contract to one provider.
+API has its own request executor. UI calls share an engine contract and use the configured Playwright or Selenium provider.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["API check"] -->|executes| Request["Request executor"]
-    UI["UI check"] -->|calls| Actions["UIActions"]
+    Test["Test"] -->|API request| Request["Request executor"]
+    Test -->|UI action| Actions["UIActions"]
     Actions -->|delegates| Port["UIEngine"]
     PW["Playwright"] -->|implements| Port
     SE["Selenium"] -->|implements| Port
 ```
 
 <details>
-<summary><strong>Legend: execution paths and provider alternatives</strong></summary>
+<summary><strong>Legend — API and UI paths</strong></summary>
 
-- Read each arrow by its verb. API executes through its own executor. Playwright and Selenium implement the same UI contract.
-- The [UI registry](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selects the configured provider.
-- API owns request budgets, retries and response assertions.
-- Each UI adapter owns browser acquisition, interaction and release; one provider's result does not validate the other.
-- Configuration and reporting support both paths; [Architecture](../architecture/Architecture.md) owns their dependency map.
+- API requests go straight to the executor. UI actions delegate to the common engine.
+- The registry selects one adapter. Its evidence applies to that provider and session.
 
 </details>
 
