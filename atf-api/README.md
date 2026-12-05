@@ -38,19 +38,16 @@ Coordinates: `com.ai:atf-api:1.0.0`. The [parent](../pom.xml) sets the Java 11 t
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Consumer["Consumer API checks"] -->|invokes| API["atf-api"]
-    API -->|executes| HTTP["REST Assured"]
+    Consumer["API checks"] -->|calls| API["atf-api"]
+    API -->|uses| HTTP["REST Assured"]
     API -->|uses| Core["Core contracts"]
 ```
 
 <details>
-<summary><strong>Legend: dependencies and reusable boundary</strong></summary>
+<summary><strong>Legend — reusable API boundary</strong></summary>
 
-- Solid arrows show library use.
-- API owns HTTP execution and response contracts;
-- Core supplies configuration and neutral reporting.
-- Browser adapters and Extent are independent choices.
-- Product endpoints and business fixtures belong to the consumer.
+- The library executes HTTP through REST Assured and uses Core configuration and reporting.
+- Consumers supply endpoints, authorization and business expectations.
 
 </details>
 
@@ -126,20 +123,18 @@ the remaining monotonic budget; it cannot extend a wait by the full poll interva
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Admit["Inputs"] -->|calls| Observe["Response"]
-    Observe -->|compares| Match{"Match?"}
-    Match -->|yes| Result["Observation"]
+    Observe["Read response"] -->|compares| Match{"Match?"}
+    Match -->|yes| Result["Last response"]
     Match -->|no| Budget{"Time left?"}
     Budget -->|no| Result
-    Budget -->|capped sleep| Observe
+    Budget -->|capped pause| Observe
 ```
 
 <details>
-<summary><strong>Legend: observation, scheduling and acceptance</strong></summary>
+<summary><strong>Legend — polling and acceptance</strong></summary>
 
-- Arrows show one polling invocation.
-- The helper returns the last observation when its budget expires; the validator decides acceptance.
-- A callback can block, so its network/process deadline remains the consumer's responsibility.
+- Polling returns the last observation on a match or budget expiry.
+- The validator decides acceptance. The caller configures deadlines for blocking operations.
 
 </details>
 
@@ -189,20 +184,19 @@ composes pagination and filtering checks; the consumer owns the schema and expec
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Response["Response"] -->|applies| Contract["Contract"]
-    Contract -->|compares| Body["Body + headers"]
-    Contract -->|checks| Schema["Schema"]
-    Body -->|supports| Verdict["Verdict"]
-    Schema -->|supports| Verdict
+    Response["Response"] -->|feeds| Check["Validator"]
+    Check -->|compares| Body["Body and headers"]
+    Check -->|checks| Schema["Schema"]
+    Body -->|informs| Verdict["Verdict"]
+    Schema -->|informs| Verdict
 ```
 
 <details>
-<summary><strong>Legend: independent conditions and verdict</strong></summary>
+<summary><strong>Legend — collection proof</strong></summary>
 
-- Arrows show proof responsibilities; each composition retains its own verified order.
-- The body must be a JSON array before size checks; null, objects and scalars are not empty collections.
-- Comparisons use caller-declared bounds, headers and values; the schema separately defines admitted fields and types.
-- Reporting retains the diagnostic, original failure and cause; every opened step closes after acceptance or rejection.
+- Comparisons use caller expectations. Schema checks separately enforce field and type requirements.
+- The validator checks array shape before collection size. Each composed contract keeps its verified order.
+- The report keeps the original failure cause and closes every opened step.
 
 </details>
 

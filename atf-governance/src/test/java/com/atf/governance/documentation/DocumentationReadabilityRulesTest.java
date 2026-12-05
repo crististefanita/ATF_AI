@@ -29,6 +29,28 @@ public class DocumentationReadabilityRulesTest {
         assertModuleDiagramControls();
         assertUnbrokenProseControls();
         assertEditionGuideDisclosures();
+        assertReadmeLegendBudget();
+    }
+
+    private static void assertReadmeLegendBudget() {
+        String graph = "# Framework\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\n"
+                + "A[\"Consumer\"] -->|uses| B[\"Provider\"]\n```\n\n";
+        String start = "<details>\n<summary><strong>Legend — ownership</strong></summary>\n\n";
+        String first = "- " + "word ".repeat(20) + "\n  " + "word ".repeat(4) + "word\n";
+        String rest = "- The consumer owns assertions.\n- The provider owns its session.\n- Results retain their scope.\n";
+        String end = "\n</details>\n";
+        String repaired = graph + start + first + rest + end;
+        Assert.assertTrue(DocumentationPresentationRules.validate("README.md", repaired.lines().toList()).isEmpty());
+
+        for (String invalid : List.of(
+                graph + start + first + rest + "- Another visible point.\n" + end,
+                repaired.replace("\n  word", "\n  word word"))) {
+            Assert.assertNotEquals(invalid, repaired, "Each change must exceed a real README legend limit.");
+            var findings = DocumentationPresentationRules.validate("README.md", invalid.lines().toList());
+            assertFinding(findings, "DOC-README-LEGEND-BRIEF", "observed");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("#module-diagram-rendering"));
+            Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", invalid.lines().toList()).isEmpty());
+        }
     }
 
     private static void assertEditionGuideDisclosures() {

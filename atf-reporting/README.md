@@ -38,17 +38,16 @@ Coordinates: `com.ai:atf-reporting:1.0.0`. The [parent](../pom.xml) sets the Jav
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Events["TestNG events"] -->|records| Backend["Reporting backend"]
-    Steps["Core steps"] -->|records| Backend
-    Backend -->|publishes| Extent["Extent HTML"]
+    Events["TestNG events"] -->|forwards| Backend["Reporting backend"]
+    Steps["Core steps"] -->|forwards| Backend
+    Backend -->|writes| Extent["Extent HTML"]
 ```
 
 <details>
-<summary><strong>Legend: selection, ownership and outcomes</strong></summary>
+<summary><strong>Legend — reporting inputs and output</strong></summary>
 
-- Arrows show TestNG lifecycle and neutral Core step events reaching the Extent backend.
-- This module owns publication, sessions, attachments and finalization.
-- Aggregate acceptance produces a separate Extent reader from executed case records.
+- TestNG events and neutral Core steps reach the Extent backend through their own routes.
+- The report preserves the selected execution and attachments. Consumer assertions own the verdict.
 
 </details>
 
@@ -105,7 +104,7 @@ See the [verification package map](../docs/testing/Module_Test_Ownership.md#veri
 From an isolated reactor copy:
 
 <details>
-<summary><strong>Run Verification commands</strong></summary>
+<summary><strong>Run the reporting and aggregate checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test

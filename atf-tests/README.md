@@ -41,17 +41,16 @@ Coordinates: `com.ai:atf-tests:1.0.0`. The [parent](../pom.xml) sets the Java 11
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Local["Application components"] -->|verifies| Product["Product helpers"]
-    Journeys["Existing journeys"] -->|exercises| Product
-    Selectors["Invoice selectors"] -->|locates| Pages["Product pages"]
+    Local["Local components"] -->|exercise| Product["Product helpers"]
+    Journeys["Existing journeys"] -->|use| Product
+    Product -->|calls| Framework["API and UI"]
 ```
 
 <details>
-<summary><strong>Legend: responsibility and execution boundary</strong></summary>
+<summary><strong>Legend — application test ownership</strong></summary>
 
-- Arrows run from checks to the collaborators they use.
-- Application components and journeys use product helpers; selector checks protect application pages.
-- Local inputs qualify components, while application journeys require their deployment and identities and remain explicitly selected.
+- Local checks and explicitly selected journeys share application helpers.
+- Product helpers call the API and UI framework. Each journey needs its own deployment and identities.
 
 </details>
 
@@ -98,16 +97,16 @@ use product pages and stay here, with both providers on the classpath.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Test intent"] -->|invokes| Act["Action / service"]
-    Act -->|observes| Observe["Observation"]
-    Observe -->|checks| Validate["Validation"]
+    Test["Scenario"] -->|calls| Act["Action or service"]
+    Act -->|returns| Observe["Actual result"]
+    Observe -->|feeds| Validate["Validator"]
 ```
 
 <details>
-<summary><strong>Legend: scenario and validation ownership</strong></summary>
+<summary><strong>Legend — scenario and verdict</strong></summary>
 
-- Arrows show scenario intent, execution, observed state and owned validation.
-- Product validation helpers stay in main; annotated cases and private engine doubles stay in test.
+- The observed result feeds the validator. The test owns its expected outcome.
+- Product validators live with product helpers. Annotated checks and engine doubles live in test sources.
 
 </details>
 

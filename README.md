@@ -1,8 +1,6 @@
 # ATF — UI and API test automation
 
-ATF is a modular Java framework for REST API and browser test automation. The consumer owns test intent, application data and expected outcomes; reusable libraries supply execution, lifecycle and optional Extent reporting.
-
-Playwright and Selenium implement the same UI contract. REST Assured has a separate API path. Module tests and executable governance protect these boundaries and keep documentation aligned.
+ATF is a modular Java framework for REST API and browser tests. Tests own the case and expected result. The framework executes requests or browser actions and can publish Extent evidence.
 
 <a id="at-a-glance"></a>
 ## At a glance
@@ -56,26 +54,22 @@ Core supplies configuration, UI contracts and neutral reporting interfaces. API 
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["atf-api"] -->|uses| Core["atf-core"]
-    PW["atf-playwright"] -->|implements| Core
-    SE["atf-selenium"] -->|implements| Core
+    PW["atf-playwright"] -->|uses UI SPI| Core
+    SE["atf-selenium"] -->|uses UI SPI| Core
     Reporting["atf-reporting"] -->|uses| Core
     Tests["atf-tests"] -->|uses| API
-    Tests -->|uses| Core
-    Tests -. test .-> PW
-    Tests -. test .-> SE
-    Tests -. test .-> Reporting
     Governance["atf-governance"] -. inspects .-> Core
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — module dependencies</strong></summary>
 
-- Solid arrows show selected compile dependencies.
-- Dotted arrows marked test show verification dependencies; the governance arrow represents source inspection.
-- Core exposes no REST Assured, Playwright, Selenium or Extent SDK types.
-- [Atlas](atf-atlas/README.md) remains documentation-only, outside the reactor.
+- Solid arrows show selected compile dependencies. The dotted arrow shows source inspection.
+- Core owns the neutral contracts. Each implementation module owns its SDK types.
 
 </details>
+
+Follow [module ownership](docs/architecture/Architecture.md#module-ownership) for the full dependency map. [Atlas](atf-atlas/README.md) documents the project outside the Maven reactor.
 
 ## How a check runs
 
@@ -85,20 +79,17 @@ A test supplies inputs and an expected outcome. The API client or selected brows
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Runner["TestNG"] -->|selects| Test["Consumer test"]
-    Test -->|chooses| Route["API or UI"]
-    Route -->|executes| Api["API runtime"]
-    Route -->|delegates| Ui["UI provider"]
-    Runner -. lifecycle .-> Reporting["Report backend"]
+    Test -->|executes| Api["API runtime"]
+    Test -->|delegates| Ui["UI provider"]
+    Api -->|returns| Result["Actual result"]
+    Ui -->|returns| Result
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — execution and evidence</strong></summary>
 
-- Solid arrows show the active contract path.
-- Dotted arrows show optional TestNG lifecycle reporting.
-- The API path has no browser session; the UI provider is selected before setup.
-- Product pages and assertions stay with the consumer.
-- [Architecture](docs/architecture/Architecture.md) explains the contracts in depth.
+- Browser sessions belong to the UI path. The consumer compares the returned observation with its expectation.
+- Optional reporting receives TestNG events and retains evidence for the selected checks.
 
 </details>
 
@@ -153,18 +144,17 @@ observation, corrected result and remaining limits.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Feedback["Observed gap"] -->|inspect| Source["Live owner"]
-    Source -->|repair| Change["Bounded change"]
+    Source -->|repair| Change["Scoped repair"]
     Change -->|verify| Evidence["Native evidence"]
     Evidence -->|update| Feedback
 ```
 
 <details>
-<summary><strong>Legend: the maintenance loop</strong></summary>
+<summary><strong>Legend — the maintenance loop</strong></summary>
 
-- The feedback item records a concrete gap; the implementation and POMs establish ownership.
-- The smallest relevant component or governance check qualifies the repair.
-- Native results and generated-report inspection support distinct claims; a source check cannot certify browser behavior.
-- Stable decisions move into their owner guide; completed items leave the active ToDo table.
+- Feedback names the gap. Source and POMs identify its owner.
+- Match the check to the claim. Native test results and rendered reports support distinct claims.
+- Retain the evidence. Put the settled contract in its owner guide and close the active item.
 
 </details>
 

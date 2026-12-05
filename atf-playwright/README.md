@@ -35,18 +35,17 @@ Coordinates: `com.ai:atf-playwright:1.0.0`. The [parent](../pom.xml) sets the Ja
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Lifecycle["Core UI lifecycle"] -. discovery .-> Provider["Provider"]
-    Provider -->|provides| Engine["Engine"]
-    Actions["Neutral UIActions"] -->|delegates| Engine
+    Registry["Core registry"] -->|selects| Provider["PlaywrightProvider"]
+    Provider -->|creates| Engine["PlaywrightEngine"]
+    Actions["UIActions"] -->|calls| Engine
     Engine -->|owns| Session["Browser session"]
 ```
 
 <details>
-<summary><strong>Legend: selection and session ownership</strong></summary>
+<summary><strong>Legend — provider and session</strong></summary>
 
-- Core lifecycle uses UIEngineFactory and the registry for ServiceLoader selection; the dotted arrow summarizes that discovery.
-- The provider creates the Playwright engine; UIActions uses it through the neutral contract.
-- The engine owns its session; SDK types stay in the adapter.
+- The Core registry selects an installed provider. The provider creates its engine.
+- UIActions calls the engine through the neutral contract. The adapter owns the browser session.
 
 </details>
 
@@ -153,7 +152,7 @@ See the [verification package map](../docs/testing/Module_Test_Ownership.md#veri
 From an isolated reactor copy:
 
 <details>
-<summary><strong>Run Verification commands</strong></summary>
+<summary><strong>Run the Playwright module checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test

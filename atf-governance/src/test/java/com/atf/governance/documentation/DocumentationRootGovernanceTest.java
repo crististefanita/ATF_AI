@@ -350,6 +350,12 @@ public class DocumentationRootGovernanceTest {
             fixture.write("README.md", original.replaceFirst(Pattern.quote(diagram()), ""));
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-README-DIAGRAM");
 
+            String collapsedDiagram = "<details>\n<summary><strong>Design map</strong></summary>\n\n"
+                    + diagram() + "\n</details>\n";
+            fixture.write("README.md", original.replaceFirst(Pattern.quote(diagram()),
+                    java.util.regex.Matcher.quoteReplacement(collapsedDiagram)));
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-README-DIAGRAM");
+
             fixture.write("README.md", original + "\n```java compile\npublic class RootExample {}\n```\n");
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-README-EXAMPLE-PLACEMENT");
 

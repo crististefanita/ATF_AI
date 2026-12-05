@@ -1,5 +1,6 @@
 package com.atf.governance.documentation.root;
 
+import atf.governance.markdown.MarkdownSource;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.MarkdownDocumentationRules;
 
@@ -188,7 +189,7 @@ public final class RootReadmeRules {
         Set<String> diagramSections = rootDiagramSections(source);
         for (String required : List.of("the-design-in-one-view", "how-a-check-runs")) {
             if (!diagramSections.contains(required)) {
-                violations.add(location(root, file, 0) + "DOC-README-DIAGRAM keep the module dependency map under the design section and the API/UI execution flow under the check-run section");
+                violations.add(location(root, file, 0) + "DOC-README-DIAGRAM keep the module dependency map and API/UI execution flow visible in their own sections");
             }
         }
         return violations;
@@ -221,26 +222,18 @@ public final class RootReadmeRules {
     }
 
     private static Set<String> rootDiagramSections(List<String> source) {
+        var document = MarkdownSource.parse(String.join("\n", source));
+        var diagramStarts = document.blocks().stream()
+                .filter(block -> block.closed() && block.language().equals("mermaid"))
+                .map(MarkdownSource.Block::start).collect(Collectors.toSet());
         Set<String> found = new HashSet<>();
         String section = "";
-        String fence = null;
         Pattern levelTwo = Pattern.compile("^ {0,3}##\\s+(.+?)\\s*#*\\s*$");
-        for (String line : source) {
-            Matcher marker = FENCE.matcher(line);
-            if (fence == null) {
-                Matcher heading = levelTwo.matcher(canonicalRootHeading(line));
-                if (heading.matches()) section = headingSlug(heading.group(1));
-                if (marker.matches()) {
-                    if (marker.group(2).strip().equals("mermaid")
-                            && Set.of("the-design-in-one-view", "how-a-check-runs").contains(section)) {
-                        found.add(section);
-                    }
-                    fence = marker.group(1);
-                }
-            } else if (marker.matches() && marker.group(1).charAt(0) == fence.charAt(0)
-                    && marker.group(1).length() >= fence.length() && marker.group(2).isBlank()) {
-                fence = null;
-            }
+        for (var line : document.lines()) {
+            if (line.depth() != 0) continue;
+            Matcher heading = levelTwo.matcher(canonicalRootHeading(line.text()));
+            if (heading.matches()) section = headingSlug(heading.group(1));
+            if (diagramStarts.contains(line.number())) found.add(section);
         }
         return found;
     }

@@ -573,6 +573,10 @@ arrow meaning; a size budget cannot justify invented relationships.
 See the [Core map](../../atf-core/README.md#module-boundary) and
 [verification strategy](../testing/Testing.md).
 
+Keep the root dependency map and execution flow visible in their own sections. Keep legends collapsed as individual disclosures.
+
+**DOC-README-LEGEND-BRIEF** — In the root and module READMEs, write two to four direct bullets per legend. Each has 3–25 visible words. Use the space for arrow meaning, ownership and proof limits. Link implementation details from the owner guide.
+
 Requirement DOC-RENDER-IDENTITY-002: current acceptance requires schema 2 for inputs
 and capture. Bind each view to Markdown/HTML SHA-256, the source actually loaded
 into the DOM and pinned renderer identity; bind the capture to the exact inputs.

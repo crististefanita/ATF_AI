@@ -40,17 +40,16 @@ Coordinates: `com.ai:atf-governance:1.0.0`. The [parent](../pom.xml) keeps appli
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Owned source trees"] -->|inspects| Rules["Rules and boundaries"]
-    Rules -->|explains| Finding["Finding + repair hint"]
-    Cases["Negative controls"] -->|challenges| Rules
+    Cases["Negative controls"] -->|exercise| Rules["Governance rules"]
+    Rules -->|inspect| Source["Owned sources"]
+    Rules -->|report| Finding["Finding and hint"]
 ```
 
 <details>
-<summary><strong>Legend: inspection and independent controls</strong></summary>
+<summary><strong>Legend — inspection and repair</strong></summary>
 
-- Arrows show inspection and rule invocation.
-- A finding identifies the observed rule, owner and recheck.
-- Tests retain the violation and the real repair; inspection does not establish remote application behavior.
+- Rules inspect selected source. Findings point to the owner, suggested repair and recheck.
+- Negative controls reject a specific defect and accept its repair.
 
 </details>
 
