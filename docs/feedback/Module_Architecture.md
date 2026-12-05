@@ -41,7 +41,8 @@ the Markdown projection and structural checks.
   executable identities, negative cases and repaired controls. Include formatted
   prose and literal/comment counterexamples when changing interpretation rules.
 - Compare the paired runner's checkout and native evidence handling with a second consumer before proposing a shared tool. Keep edition policy and TestNG selection local.
-- Treat the framework architecture checks and Markdown policy as separate consumers of canonical source facts. Keep TestNG selection local and use the Living Architecture owner for paired Markdown and HTML semantics. Prove a wrong owner route and a mismatched edition independently, then restore both without changing platform evidence.
+- Use the same canonical source facts for framework architecture and Markdown checks. Keep paired Markdown and HTML semantics with Living Architecture.
+- Show independent rejection and repair for a wrong owner link and a mismatched edition. Preserve the existing platform evidence.
 - Qualify source ownership, directory budgets and EN/RO guidance together.
   Do not raise limits or introduce a generic rule router to accommodate a move.
 - Evaluate an opt-in summary emphasis check from shared Markdown facts. Cover a plain title, an emphasized repair and inert markup in examples before adopting it.
