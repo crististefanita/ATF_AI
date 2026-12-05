@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- The flow connects the parent POM, module ownership, test selection and evidence. Governance inspects the source and declarations for that flow.
+- Follow the parent POM to the module and its selected test. The test records the evidence.
+- Governance checks source ownership and declarations. The executed selection bounds the verdict.
 
 </details>
 
