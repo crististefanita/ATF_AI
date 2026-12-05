@@ -56,8 +56,8 @@ independent of these explanatory fields.
 
 | Finding family | Canonical contract | Constructive correction |
 |---|---|---|
-| Reactor, coordinates, dependencies and cycles | [Module ownership](../../Architecture.md#module-ownership) | Reconcile the reported POM/profile and existing graph |
-| SDK, source reference and providers | [Provider composition](../../Architecture.md#provider-composition) | Keep concrete implementations in their existing adapters |
+| Reactor, coordinates, dependencies and cycles | [Module ownership](../../architecture/Architecture.md#module-ownership) | Reconcile the reported POM/profile and existing graph |
+| SDK, source reference and providers | [Provider composition](../../architecture/Architecture.md#provider-composition) | Keep concrete implementations in their existing adapters |
 | Imports and package/source layout | [Code policy](../Code_And_Documentation_Policy.md) | Name dependencies explicitly; remove duplicate/shadow ownership |
 | Waits, console, interruption and paths | [Execution and paths](../Code_And_Documentation_Policy.md#visibility-and-execution) | Use established owners and caller-supplied roots |
 | Suite wiring and inventory | [Existing-test quality](../Code_And_Documentation_Policy.md#existing-test-quality) | Restore the affected existing regression and supported selection |

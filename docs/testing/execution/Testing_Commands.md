@@ -1,10 +1,10 @@
 # Framework testing command cookbook
 
-Choose the proof boundary in [Testing](../testing/Testing.md) before selecting a recipe.
+Choose the proof boundary in [Testing](../Testing.md) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 
-Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
+Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../../governance/shared/README.md) requires Java 21 only in governance.
 
 <a id="standalone-execution"></a>
 ## Standalone execution
@@ -56,7 +56,7 @@ node tools/testing/run.mjs browser
 </details>
 
 The `unit` and `component` commands select every class at that level in the
-[reviewed inventory](../testing/Testing.md#local-test-classification) by its fully qualified
+[reviewed inventory](../Testing.md#local-test-classification) by its fully qualified
 name. Browser fixtures and application journeys use separate entry points.
 
 The `all` plan runs `coverage`, `node`, `quality-bootstrap`, `quality` and
@@ -97,8 +97,8 @@ mvn -B -ntp test
 </details>
 
 The root command runs each library-owned local suite, the
-[application/integration local suite](../../atf-tests/src/test/resources/suites/framework-local.xml)
-and the independent [governance suite](../../atf-governance/src/test/resources/suites/framework-governance.xml). Local regressions use fixtures and doubles
+[application/integration local suite](../../../atf-tests/src/test/resources/suites/framework-local.xml)
+and the independent [governance suite](../../../atf-governance/src/test/resources/suites/framework-governance.xml). Local regressions use fixtures and doubles
 for configuration, API execution, UI delegation and reporting. They exclude
 browser-dependent cases, intentional failure fixtures and live application
 journeys. A successful compile or a skipped suite is not execution evidence.
@@ -125,9 +125,9 @@ mvn -B -ntp -pl atf-tests -am "-Dtest=InvoiceEvidenceContractTest,RegistrationSu
 
 The class-filter flag lets upstream modules continue when the requested class
 exists only in an owning module. Check that every requested class actually ran.
-Use the [API](../../atf-api/src/test/resources/suites/framework-api.xml),
-[UI](../../atf-tests/src/test/resources/suites/framework-ui.xml) or
-[reporting](../../atf-reporting/src/test/resources/suites/framework-reporting.xml) suite
+Use the [API](../../../atf-api/src/test/resources/suites/framework-api.xml),
+[UI](../../../atf-tests/src/test/resources/suites/framework-ui.xml) or
+[reporting](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml) suite
 for a maintained subset. These subsets do not replace the complete default
 governance run.
 
@@ -135,7 +135,7 @@ The API subset selects BaseTestAPIContractTest and
 ApiCoreExecutionArchitectureContractTest. It checks framework setup, write
 readiness, retry budgets, call ordering and failure propagation with local
 fixtures and doubles. It does not call the GoRest service. The existing
-[PositiveUserTests](../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 contains two opt-in GoRest write journeys; both require auth.token. An empty
 token causes the shared setup to skip them, which is not passing API application
 acceptance. Record these two execution scopes separately.
@@ -206,7 +206,7 @@ The Playwright skip flag affects bootstrap downloads, not browser actions.
 
 ### Selenium pinned Manager route
 
-Use the versions selected by the [parent POM](../../pom.xml) and browser contract:
+Use the versions selected by the [parent POM](../../../pom.xml) and browser contract:
 
 | Component | Selected version |
 |---|---|
@@ -274,10 +274,10 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 SE_OFFLINE controls Selenium Manager network access; Maven's `-o` controls Maven
 artifact resolution. Enable them only after the required assets are cached.
-The browser profile selects the existing [reporting browser suite](../../atf-reporting/src/test/resources/suites/framework-browser.xml)
-and [Selenium suite](../../atf-selenium/src/test/resources/suites/framework-browser.xml),
-[Playwright suite](../../atf-playwright/src/test/resources/suites/framework-browser.xml) and
-[application selector suite](../../atf-tests/src/test/resources/suites/framework-browser.xml).
+The browser profile selects the existing [reporting browser suite](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
+and [Selenium suite](../../../atf-selenium/src/test/resources/suites/framework-browser.xml),
+[Playwright suite](../../../atf-playwright/src/test/resources/suites/framework-browser.xml) and
+[application selector suite](../../../atf-tests/src/test/resources/suites/framework-browser.xml).
 Other owners retain their local selections in the reactor run.
 The suite uses local pages to cover engine parity, screenshots, window/zoom
 behavior and reporting interactions.
@@ -299,9 +299,9 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-The [reporting suite](../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+The [reporting suite](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 checks Extent integration. The
-[aggregate suite](../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
+[aggregate suite](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
 collects executed cases and publishes Extent evidence.
 Inspect the generated artifacts as well as the TestNG outcome: verify counts,
 statuses, timing, attachments and declared output paths.
@@ -333,7 +333,7 @@ upstream no-match flag shown above.
 These journeys can create users, orders or invoices. A missing credential,
 unavailable service or unexecuted journey does not establish application
 acceptance. The active acceptance gaps remain in
-[feedback](../feedback/README.md).
+[feedback](../../feedback/README.md).
 
 <a id="existing-product-e2e-audit"></a>
 ## Retained product UI audit
@@ -345,9 +345,9 @@ Neither maintained framework suite silently opts into the public application.
 
 | Existing owner | Methods | Observed contract |
 |---|---:|---|
-| [RegistrationTests](../../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
-| [AccountAuthenticatedAreaTests](../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
-| [ProfileContactAddressMemoryTests](../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
+| [RegistrationTests](../../../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Successful registration and required-field, email, duplicate, password and phone rejection |
+| [AccountAuthenticatedAreaTests](../../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
+| [ProfileContactAddressMemoryTests](../../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
 
 Use a separate disposable validation copy and output history for each command.
 Prepare browser binaries using the sections above. The explicit URL below is
@@ -373,9 +373,9 @@ the separate validation step must state expected/actual observations before
 business PASS. Preserve FAIL and SKIP outcomes and distinguish missing or
 unreached validation from a successful negative scenario.
 
-The [living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
+The [living principles](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 define the source responsibilities. The
-[report publication contract](../../artifacts/reports/README.md#retained-ui-report-publication)
+[report publication contract](../../../artifacts/reports/README.md#retained-ui-report-publication)
 defines the per-engine reader and proof boundary. Audit consistency does not
 establish a test execution, application-data cleanup or exhaustive coverage.
 
@@ -414,7 +414,7 @@ consistency result retains the original native PASS, FAIL and SKIP outcomes.
 ## Java execution coverage
 
 The optional coverage-audit profile measures main-code execution separately from
-test verdicts. The [coverage guide](../quality/Test_Coverage.md) explains
+test verdicts. The [coverage guide](../../quality/Test_Coverage.md) explains
 denominators, cohorts and interpretation limits.
 
 <details>
@@ -436,7 +436,7 @@ These commands do not enable E2E selections; do not combine them with live profi
 
 ## Explicit configuration
 
-[ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java)
+[ConfigManager](../../../atf-core/src/main/java/com/support/config/ConfigManager.java)
 loads the classpath framework.properties resource by default. An explicit file
 replaces that resource; it must provide the settings needed by the selected
 consumer. Individual JVM properties still take precedence.
@@ -467,7 +467,7 @@ avoids relying on each forked test process having the same working directory.
 
 ## Output and evidence
 
-The [artifact archive](../../artifacts/reports/README.md) owns report classification,
+The [artifact archive](../../../artifacts/reports/README.md) owns report classification,
 copy integrity and the explicit maintenance-tool checks. Run its Node selection
 when changing the collector; Java governance checks do not execute that CLI.
 
@@ -497,4 +497,4 @@ artifact paths in feedback. Distinguish historical baseline evidence, newly
 executed checks, skipped cases and unexecuted checks. A copied report or a
 renamed directory is not a new run.
 
-Current owners and the fixture classifier are explained in [test ownership](../testing/Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.
+Current owners and the fixture classifier are explained in [test ownership](../Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.

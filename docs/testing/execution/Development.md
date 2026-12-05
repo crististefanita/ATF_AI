@@ -1,6 +1,6 @@
 # Isolated development and synchronization
 
-Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
+Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../../governance/shared/README.md) requires Java 21 only in governance.
 
 ## Working roles
 
@@ -15,7 +15,7 @@ Do not build in the development or live checkout. Copy the intended source
 checkpoint into a separate validation directory and run Maven there. Use a
 fresh validation copy or unique evidence location for each acceptance run.
 
-For governed profiles, invoke the [test runner](../testing/Testing.md#governed-test-runs)
+For governed profiles, invoke the [test runner](../Testing.md#governed-test-runs)
 from the clean checkout. It prepares disposable copies and keeps the indexed
 results under the caller’s ignored artifacts/runs directory.
 
@@ -38,7 +38,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Check that the resolved work root is outside both source checkouts before
 creating directories. Choose a unique child of validation for each snapshot;
-enter that snapshot's reactor root before running [Testing](../testing/Testing.md) commands.
+enter that snapshot's reactor root before running [Testing](../Testing.md) commands.
 These variables are shell setup, not framework configuration. In feedback,
 `${ATF_WORK_ROOT}/...` denotes a path below this resolved external root; it is
 portable provenance notation, not a literal PowerShell path.
@@ -65,7 +65,7 @@ flowchart LR
 
 1. Inspect the development and live Git bases and pending changes. Record the
    observed gap and a checkable acceptance criterion in
-   [feedback](../feedback/README.md).
+   [feedback](../../feedback/README.md).
 2. Edit only the development checkout. Keep library changes in their owning
    module and product support in atf-tests.
 3. Prepare a separate snapshot containing the complete intended source state.
@@ -76,7 +76,7 @@ flowchart LR
 5. Preserve failed observations and inspect artifacts. Review the source and
    documentation diff, then commit the verified checkpoint on main.
 6. Reconcile and validate the Romanian documentation edition against the chosen main
-   checkpoint using the [edition workflow](../governance/Readme_Editions.md#synchronization-and-review).
+   checkpoint using the [edition workflow](../../governance/Readme_Editions.md#synchronization-and-review).
    Recheck both source branches, remote refs and live for concurrent changes.
    Publish the verified main and main_RO checkpoints with normal fast-forward
    pushes. Stop on drift and reconcile without discarding another change.
@@ -93,7 +93,7 @@ Keep each output role separate:
 - At the owner's explicit selection, publish a minimal selected proof set,
   one audited retained-UI Extent reader per engine and one Atlas HTML per project
   into live's ignored artifacts/reports/current and ${ATF_EVIDENCE_ROOT}/atlas/current trees.
-  Follow the [artifact publication contract](../../artifacts/README.md); these copies
+  Follow the [artifact publication contract](../../../artifacts/README.md); these copies
   remain local data, separate from Git synchronization and build execution.
 - Keep governed run bundles under the caller’s ignored artifacts/runs directory.
   Preserve selected checkpoints in external history when they require long-term retention.
@@ -107,12 +107,12 @@ overwrite previous evidence, use `reset --hard` or use `git clean` for synchroni
 ## Module and documentation changes
 
 Update a module's README when its public contract, dependencies, resources or
-verification changes. Keep the [root overview](../../README.md) concise.
+verification changes. Keep the [root overview](../../../README.md) concise.
 Project rules belong in these owner guides; main does not carry `AGENTS.md`
 or an active agent/skill instruction layer.
-[Architecture](../Architecture.md) owns cross-module boundaries; package READMEs
+[Architecture](../../architecture/Architecture.md) owns cross-module boundaries; package READMEs
 explain local implementation responsibilities. The canonical
-[review policy](../governance/Code_And_Documentation_Policy.md) owns the checklist;
+[review policy](../../governance/Code_And_Documentation_Policy.md) owns the checklist;
 module guides describe only its concrete application.
 
 Governance in atf-governance checks module ownership, source boundaries and maintained
@@ -128,4 +128,4 @@ source checkpoint, exact command and preserved external artifacts.
 
 Keep historical evidence at its original scope. Move durable rules into the
 owning document and keep active work visible in the
-[feedback register](../feedback/README.md).
+[feedback register](../../feedback/README.md).

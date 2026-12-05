@@ -17,7 +17,7 @@ This documentation area owns the [complete report contract](Report_Contract.md),
 - Optional maintenance tools verify and publish the reviewed analysis.
 - They do not execute product tests or provide Java runtime services.
 - Generated HTML belongs in the selected artifact root.
-- The Maven reactor remains the seven modules described in [Architecture](../docs/Architecture.md).
+- The Maven reactor remains the seven modules described in [Architecture](../docs/architecture/Architecture.md).
 
 ## Ownership
 
@@ -146,7 +146,7 @@ flowchart LR
 
 ## Verification
 
-Run from an isolated reactor copy, following [Development](../docs/execution/Development.md):
+Run from an isolated reactor copy, following [Development](../docs/testing/execution/Development.md):
 
 <details>
 <summary><strong>Run Verification commands</strong></summary>

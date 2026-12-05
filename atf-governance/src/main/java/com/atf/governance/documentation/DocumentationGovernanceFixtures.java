@@ -48,23 +48,23 @@ public final class DocumentationGovernanceFixtures {
                 + "\n## How to choose a consumer route\n\n"
                 + "[Playwright](atf-playwright/README.md#consumer-example)\n\n"
                 + "[Selenium](atf-selenium/README.md#consumer-example)\n\n"
-                + "[Architecture](docs/Architecture.md)\n\n[Testing](docs/testing/Testing.md)\n\n"
+                + "[Architecture](docs/architecture/Architecture.md)\n\n[Testing](docs/testing/Testing.md)\n\n"
                 + "<a id=\"start\"></a>\n## Build and verify\n\nRun current checks in the documented staging copy.\n\n"
                 + "<a id=\"consumer-migration\"></a>\n## Configure and migrate\n\nUse the declared module coordinates.\n\n"
                 + "## Read by task\n\n[Governance](docs/governance/README.md)\n\n"
                 + "[Failure hints](docs/governance/guides/Failure_Diagnostics.md)\n\n"
                 + "[Coverage](atf-atlas/Coverage_Map.md)\n\n[Artifacts](artifacts/README.md)\n\n"
                 + "[Documentation index](docs/README.md)\n\n[Feedback](docs/feedback/README.md)\n");
-        fixture.write("docs/Architecture.md", "# Architecture\n\n## Runtime\n\n" + diagram());
+        fixture.write("docs/architecture/Architecture.md", "# Architecture\n\n## Runtime\n\n" + diagram());
         fixture.write("docs/testing/Testing.md", "# Testing\n\nRun the maintained suites in staging.\n");
-        fixture.write("docs/execution/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
-        fixture.write("docs/execution/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
+        fixture.write("docs/testing/execution/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
+        fixture.write("docs/testing/execution/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
         fixture.write("docs/architecture/README.md", "# Owned guide\n");
-        fixture.write("docs/execution/README.md", "# Owned guide\n");
-        fixture.write("docs/practices/README.md", "# Owned guide\n");
+        fixture.write("docs/testing/execution/README.md", "# Owned guide\n");
+        fixture.write("docs/governance/guides/practices/README.md", "# Owned guide\n");
         fixture.write("docs/testing/README.md", "# Owned guide\n");
-        fixture.write("docs/practices/Test_Design_Best_Practices.md", "# Owned guide\n");
-        fixture.write("docs/practices/Documentation_Best_Practices.md", "# Owned guide\n");
+        fixture.write("docs/governance/guides/practices/Test_Design_Best_Practices.md", "# Owned guide\n");
+        fixture.write("docs/governance/guides/practices/Documentation_Best_Practices.md", "# Owned guide\n");
         String modules = GovernanceFiles.MODULES.stream().map(module -> "<module>" + module + "</module>")
                 .collect(java.util.stream.Collectors.joining());
         fixture.write("pom.xml", "<project><groupId>com.ai</groupId><artifactId>atf-parent</artifactId><version>1.0.0</version>"

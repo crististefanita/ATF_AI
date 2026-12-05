@@ -168,7 +168,7 @@ public final class RootReadmeRules {
             violations.add(location(root, file, 0) + "DOC-README-FEEDBACK keep a visible direct link to docs/feedback/README.md in the project maintenance story; comments, examples and collapsed details are not the entry route");
         }
         for (String route : List.of("atf-playwright/README.md#consumer-example",
-                "atf-selenium/README.md#consumer-example", "docs/Architecture.md", "docs/testing/Testing.md")) {
+                "atf-selenium/README.md#consumer-example", "docs/architecture/Architecture.md", "docs/testing/Testing.md")) {
             if (!document.contains(route)) {
                 violations.add(location(root, file, 0) + "DOC-README-ROUTE route detailed provider examples and verification to their owner guides; missing " + route);
             }

@@ -84,7 +84,7 @@ hashes. Within `artifacts/runs/<unique-id>/`, read the cohort record at
 Native Extent report HTML retains the extent/ kind. Validate the cohort,
 denominator and measurement completeness from their scoped gate and native outputs.
 
-Run the [collapsed coverage recipes](../execution/Testing_Commands.md#coverage-audit)
+Run the [collapsed coverage recipes](../testing/execution/Testing_Commands.md#coverage-audit)
 manually from an isolated validation copy when reproducing the native producer.
 The profile writes per-module data to
 target/coverage/jacoco.exec and HTML/XML/CSV to target/coverage/report.

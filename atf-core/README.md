@@ -81,7 +81,7 @@ Core has no dependency on another ATF module.
 - Public Core signatures remain independent of vendor SDK types.
 - The neutral [TestListener](src/main/java/com/reporting/listener/TestListener.java) compatibility facade forwards lifecycle events to the selected backend.
 
-See [Architecture](../docs/Architecture.md) for provider composition and the
+See [Architecture](../docs/architecture/Architecture.md) for provider composition and the
 runtime sequence.
 
 ## Configuration

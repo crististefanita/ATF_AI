@@ -10,8 +10,8 @@ Choose a guide by the decision you need to make. The parent POM owns module and 
 |---|---|
 | Understand modules, providers and UI/API contracts | [Architecture](architecture/README.md) |
 | Choose the smallest test and interpret its evidence | [Testing](testing/README.md) |
-| Run a supported selection or synchronize a verified change | [Execution](execution/README.md) |
-| Design a readable test or review a document | [Engineering practices](practices/README.md) |
+| Run a supported selection or synchronize a verified change | [Execution](testing/execution/README.md) |
+| Design a readable test or review a document | [Engineering practices](governance/guides/practices/README.md) |
 | Review a rule, edition or protected test change | [Governance](governance/README.md) |
 | Inspect quality evidence and retained Extent reports | [Quality](quality/README.md) · [Artifacts](../artifacts/README.md) |
 | Find unresolved work and its closure criterion | [Feedback](feedback/README.md) |
@@ -37,14 +37,14 @@ flowchart LR
 <details>
 <summary><strong>References — source of truth</strong></summary>
 
-[Parent POM](../pom.xml) · [Module ownership](Architecture.md#module-ownership) · [Test ownership](testing/Module_Test_Ownership.md).
+[Parent POM](../pom.xml) · [Module ownership](architecture/Architecture.md#module-ownership) · [Test ownership](testing/Module_Test_Ownership.md).
 
 </details>
 
 <a id="module-owners"></a>
 ## Module owners
 
-The [framework overview](../README.md) maps the reactor. [Architecture](Architecture.md#module-ownership) explains its dependencies. The [test ownership guide](testing/Module_Test_Ownership.md) identifies each native suite and its proof boundary.
+The [framework overview](../README.md) maps the reactor. [Architecture](architecture/Architecture.md#module-ownership) explains its dependencies. The [test ownership guide](testing/Module_Test_Ownership.md) identifies each native suite and its proof boundary.
 
 <a id="documentation-boundaries"></a>
 ## Documentation boundaries

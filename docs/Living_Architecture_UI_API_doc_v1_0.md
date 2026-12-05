@@ -11,14 +11,14 @@ Markdown is canonical, identified in HTML by its SHA-256 digest.
 Seven Maven modules separate shared contracts, REST execution, the two UI adapters,
 reporting, governance and application checks. Public packages follow responsibilities:
 `com.support`, `com.ui`, `com.api`, `com.reporting` and `com.atf.governance`.
-[Architecture](Architecture.md) owns the dependency map.
+[Architecture](architecture/Architecture.md) owns the dependency map.
 
 | Reader question | Owner guide |
 |---|---|
-| Which library can I reuse? | [Modules and boundaries](Architecture.md) |
+| Which library can I reuse? | [Modules and boundaries](architecture/Architecture.md) |
 | What does a test selection prove? | [Testing strategy](testing/Testing.md) |
-| Where are commands and browser preparation? | [Execution recipes](execution/Testing_Commands.md) |
-| How do flows and validations stay separate? | [Test design](practices/Test_Design_Best_Practices.md) |
+| Where are commands and browser preparation? | [Execution recipes](testing/execution/Testing_Commands.md) |
+| How do flows and validations stay separate? | [Test design](governance/guides/practices/Test_Design_Best_Practices.md) |
 | Who preserves reports and results? | [Report publication](../artifacts/reports/README.md) |
 | Which obligations remain open? | [Feedback](feedback/README.md) and the principle matrix below |
 

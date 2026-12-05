@@ -98,7 +98,7 @@ flowchart LR
 - Dotted arrows show optional TestNG lifecycle reporting.
 - The API path has no browser session; the UI provider is selected before setup.
 - Product pages and assertions stay with the consumer.
-- [Architecture](docs/Architecture.md) explains the contracts in depth.
+- [Architecture](docs/architecture/Architecture.md) explains the contracts in depth.
 
 </details>
 
@@ -111,7 +111,7 @@ flowchart LR
 <a id="start"></a>
 ## Build and verify
 
-Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/execution/Development.md), then run from its reactor root.
+Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/testing/execution/Development.md), then run from its reactor root.
 
 <details>
 <summary><strong>Run the default, browser and aggregate selections</strong></summary>
@@ -171,7 +171,7 @@ flowchart LR
 | Review question | Maintained owner |
 |---|---|
 | What is pending, and what closes it? | [Feedback and observable criteria](docs/feedback/README.md) |
-| Which test belongs in which module? | [Test ownership](docs/testing/Module_Test_Ownership.md) · [Test design](docs/practices/Test_Design_Best_Practices.md) |
+| Which test belongs in which module? | [Test ownership](docs/testing/Module_Test_Ownership.md) · [Test design](docs/governance/guides/practices/Test_Design_Best_Practices.md) |
 | What protects code and documentation? | [Governance policy](docs/governance/Code_And_Documentation_Policy.md) · [Failure hints](docs/governance/guides/Failure_Diagnostics.md) |
 | How are analyzer findings reviewed? | [Auditable static analysis](docs/quality/Static_Analysis.md) |
 
@@ -181,11 +181,11 @@ flowchart LR
 
 | Need | Continue with |
 |---|---|
-| Understand module and provider boundaries | [Architecture](docs/Architecture.md) |
+| Understand module and provider boundaries | [Architecture](docs/architecture/Architecture.md) |
 | Select checks and interpret their proof | [Testing](docs/testing/Testing.md) |
 | Configure a consumer browser | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
 | Review a code, test or documentation change | [Governance](docs/governance/README.md) · [Failure hints](docs/governance/guides/Failure_Diagnostics.md) |
 | Understand detailed UI/API lifecycle contracts | Living architecture in [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |
 | Trace capabilities or preserve reports | [Atlas coverage map](atf-atlas/Coverage_Map.md) · [Artifacts](artifacts/README.md) |
-| Write a README or diagram | [Documentation best practices](docs/practices/Documentation_Best_Practices.md) |
+| Write a README or diagram | [Documentation best practices](docs/governance/guides/practices/Documentation_Best_Practices.md) |
 | Browse the complete documentation map | [Documentation index](docs/README.md) |

@@ -4,8 +4,8 @@
 A test explains its input, action and acceptance criterion. The fixture owns
 context; services and flows express product operations; validations explain the
 observed result. Use only the layers the subject needs.
-[Testing strategy](../testing/Testing.md) selects the proof boundary;
-[module ownership](../testing/Module_Test_Ownership.md) selects its owner.
+[Testing strategy](../../../testing/Testing.md) selects the proof boundary;
+[module ownership](../../../testing/Module_Test_Ownership.md) selects its owner.
 
 <a id="purpose-before-mechanics"></a>
 ## Purpose before mechanics
@@ -36,12 +36,12 @@ flowchart LR
 
 | Layer | Responsibility | Project example |
 |---|---|---|
-| Test | Intent, data and visible oracle | [Action contract](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
-| Fixture / data | Context, collaborators and release | [Audit fixture](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
-| Service / actions | Application operations | [Registration service](../../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
-| Flow / component | Compose steps that belong together | [Profile flow](../../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
-| Page | Localize and describe interactions | [Account page](../../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
-| Validation | Expected/observed and useful diagnostics | [Audit assertions](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
+| Test | Intent, data and visible oracle | [Action contract](../../../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Fixture / data | Context, collaborators and release | [Audit fixture](../../../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
+| Service / actions | Application operations | [Registration service](../../../../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
+| Flow / component | Compose steps that belong together | [Profile flow](../../../../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
+| Page | Localize and describe interactions | [Account page](../../../../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
+| Validation | Expected/observed and useful diagnostics | [Audit assertions](../../../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
 
 Pages retain locators and operations; tests or validations own the business
 verdict. This separation follows [Selenium page-object guidance](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
@@ -56,7 +56,7 @@ Use `@BeforeMethod` for each invocation context and
 `@AfterTest` covers the XML `<test>` block rather than one invocation. See
 [TestNG annotation semantics](https://testng.org/annotations.html).
 
-This excerpt comes from the [executable contract](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java):
+This excerpt comes from the [executable contract](../../../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java):
 
 ```java
 @BeforeMethod(alwaysRun = true)
@@ -136,11 +136,11 @@ conditions, failure identity and negative examples when extracting them.
 
 | Responsibility | Maintained owner |
 |---|---|
-| API product acceptance | [UserValidation](../../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
-| Registration audit oracles | [RegistrationContractValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
-| Submission data and copy invariants | [RegistrationSubmissionValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
-| Invoice evidence and exact selectors | [Evidence](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectors](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
-| Temporary subject audit | [ValidationAudit](../../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
+| API product acceptance | [UserValidation](../../../../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
+| Registration audit oracles | [RegistrationContractValidation](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
+| Submission data and copy invariants | [RegistrationSubmissionValidation](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
+| Invoice evidence and exact selectors | [Evidence](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectors](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
+| Temporary subject audit | [ValidationAudit](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
 
 The product validator is the subject of a component contract. Its contract
 validator independently checks observations, polling bounds, cause identity and
@@ -190,7 +190,7 @@ negative IDs remain accepted at that boundary. The positive-identity validator
 also requires a value greater than zero. Missing data must produce an assertion
 explaining the observation, rather than a dereference exception.
 
-The existing [identity contract](../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
+The existing [identity contract](../../../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
 exercises assigned, absent, zero and negative IDs with in-memory responses.
 It also verifies the original response, body and schema acceptance boundaries.
 These are component checks, not evidence of live API acceptance.
@@ -203,7 +203,7 @@ whitespace; comments and string examples remain outside this rule.
 Keep private artificial collaborators beside the contract when they require
 test-only dependencies. Introduce a service or flow for real operations or
 composition; use a validator for the independent expected/observed comparison.
-The [static-analysis process](../quality/Static_Analysis.md) supplies size and
+The [static-analysis process](../../../quality/Static_Analysis.md) supplies size and
 duplication candidates for review, without treating line counts as correctness.
 
 <a id="additional-e2e-decision"></a>
@@ -218,11 +218,11 @@ with a required-field failure. They verify the original cause, no later field
 writes and zero submissions, without a browser. That proves local stop behavior;
 the existing journeys remain responsible for real registration and profile state.
 
-Keep the gap and proof plan in [feedback](../feedback/README.md).
+Keep the gap and proof plan in [feedback](../../../feedback/README.md).
 Add a journey after reviewing the gap and controlled environment, then update
 the executable inventory, owning suite and EN/RO guidance together.
 
-[Local API collection validation](../../atf-api/README.md#collection-validation)
+[Local API collection validation](../../../../atf-api/README.md#collection-validation)
 illustrates this model: the test names the condition, the fixture builds the
 response and the observer checks diagnostics, order and step closure. A negative
 case repairs its input or expectation and then proves acceptance. Compare declared

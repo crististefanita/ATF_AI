@@ -2,8 +2,8 @@
 # Testing strategy
 
 Choose the behavior to protect, its owning module and the smallest check that can
-observe it. This strategy explains the proof; the [command cookbook](../execution/Testing_Commands.md)
-owns execution recipes and the [test design guide](../practices/Test_Design_Best_Practices.md) owns test structure.
+observe it. This strategy explains the proof; the [command cookbook](execution/Testing_Commands.md)
+owns execution recipes and the [test design guide](../governance/guides/practices/Test_Design_Best_Practices.md) owns test structure.
 
 Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../governance/shared/README.md) requires Java 21 only in governance.
 
@@ -63,7 +63,7 @@ flowchart LR
 - Solid arrows mean execution or delegation; the provider branches are alternatives.
 - API owns request budgets, retries and response assertions.
 - Each UI adapter owns browser acquisition, interaction and release; one provider's result does not validate the other.
-- Configuration and reporting support both paths; [Architecture](../Architecture.md) owns their dependency map.
+- Configuration and reporting support both paths; [Architecture](../architecture/Architecture.md) owns their dependency map.
 
 </details>
 
@@ -77,7 +77,7 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Standalone selection and receipts
 
-Use the [standalone entry point](../execution/Testing_Commands.md#standalone-execution) from
+Use the [standalone entry point](execution/Testing_Commands.md#standalone-execution) from
 the repository root of a committed checkout. Its trusted local catalog maps a
 profile to fixed commands and hashed source anchors. Plan retrieval prints the
 selection, and execution owns isolation and produces an ignored, uniquely identified
@@ -132,7 +132,7 @@ Plan retrieval stops if the inventory and the default suites disagree.
   to the owning component class. Each nested fixture needs an explicit inventory registration.
 
 Start with the changed owner's checks, then run the relevant complete selection.
-Keep focused outcomes distinct from full qualification; [recipes](../execution/Testing_Commands.md#selective-checks)
+Keep focused outcomes distinct from full qualification; [recipes](execution/Testing_Commands.md#selective-checks)
 and the [inventory policy](../governance/Code_And_Documentation_Policy.md#existing-test-quality) define their operational boundaries.
 
 ## Coverage supports review
@@ -147,8 +147,8 @@ counter into a ToDo.
 ## Application acceptance
 
 Existing application journeys run only with explicit target configuration.
-The [journey recipes](../execution/Testing_Commands.md#application-journeys) own prerequisites;
-the [retained UI selection](../execution/Testing_Commands.md#retained-product-ui-audit) owns the existing scenario inventory.
+The [journey recipes](execution/Testing_Commands.md#application-journeys) own prerequisites;
+the [retained UI selection](execution/Testing_Commands.md#retained-product-ui-audit) owns the existing scenario inventory.
 
 | Lane | Preconditions | Acceptance oracle |
 |---|---|---|
@@ -169,22 +169,22 @@ expected/actual comparison; a negative case passes when its intended rejection i
 - The reporting aggregate covers its owned component selection; other modules retain their own Surefire results.
 - A report describes the executed scope; controlled presentation inputs do not establish application behavior.
 
-The [local publication recipe](../execution/Testing_Commands.md#publish-the-local-extent-reader)
+The [local publication recipe](execution/Testing_Commands.md#publish-the-local-extent-reader)
 curates the reporting aggregate from one `all` run with status `COMPLETE`. Its
 tracked reader lives under `artifacts/reports/local/`.
 
 The [report contract](../../artifacts/reports/README.md#retained-ui-report-publication)
-owns publication and retention. Use the [reporting recipes](../execution/Testing_Commands.md#reporting-acceptance)
+owns publication and retention. Use the [reporting recipes](execution/Testing_Commands.md#reporting-acceptance)
 for the selected integration and reader checks.
 
 ## Read the right detail
 
 | Decision | Owner guide |
 |---|---|
-| Prepare browsers, configure a run or select commands | [Command cookbook](../execution/Testing_Commands.md) |
-| Structure fixtures, services, flows and validations | [Readable test design](../practices/Test_Design_Best_Practices.md) |
+| Prepare browsers, configure a run or select commands | [Command cookbook](execution/Testing_Commands.md) |
+| Structure fixtures, services, flows and validations | [Readable test design](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Locate source, tests and shared helpers | [Module ownership](Module_Test_Ownership.md) |
-| Prepare an isolated validation copy and retain evidence | [Development](../execution/Development.md) |
+| Prepare an isolated validation copy and retain evidence | [Development](execution/Development.md) |
 
 Invoke the standalone entry point from the committed checkout and run manual native
 recipes from the reactor root of a validation copy. Keep builds and caches in
