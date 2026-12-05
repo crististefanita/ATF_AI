@@ -38,21 +38,19 @@ Coordonate: `com.ai:atf-core:1.0.0`. [Părintele](../pom.xml) stabilește ținta
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Adapter["Adaptor de browser"] -. implementează .-> UI
-    Consumer["Teste consumatoare"] -->|configurează| Config["Configurare"]
-    Consumer -->|extinde| Lifecycle["Ciclu de viață UI"]
-    Lifecycle -->|deleagă| UI["Motor UI neutru"]
-    Lifecycle -->|înregistrează| Reports["Contracte de raportare"]
-    Backend["Implementare opțională"] -. implementează .-> Reports
+    Consumer["Cod de test"] -->|folosește| Actions["UIActions"]
+    Actions -->|apelează| Engine["UIEngine"]
+    Adapter["Adaptor browser"] -. implementează .-> Engine
+    Consumer -->|scrie prin| Reports["ReportLogger"]
+    Reports -->|deleagă| Spi["ReportingBackend"]
+    Backend["Backend opțional"] -. implementează .-> Spi
 ```
 
 <details>
-<summary><strong>Legendă: compoziție și granița dependențelor</strong></summary>
+<summary><strong>Legendă — contractele Core</strong></summary>
 
-- Săgețile continue arată configurarea și ciclul de viață care folosește motorul UI neutru și evenimentele de raportare.
-- Săgețile punctate arată implementări externe ale contractelor Core;
-- Core nu depinde de niciuna.
-- Execuția API aparține [atf-api](../atf-api/README.md).
+- Core oferă API-uri neutre pentru acțiuni și raportare. Implementările furnizează comportamentul specific SDK-urilor.
+- Săgețile punctate arată implementările. Sesiunea browserului și raportarea au responsabili diferiți.
 
 </details>
 
@@ -119,19 +117,18 @@ Limita pentru booleeni acoperă headless, detaliile consolei, metadatele runtime
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Config["Validează opțiunile"] -->|obține| Acquire["Deschide sesiunea"]
-    Acquire -->|acceptă| Ready["Folosește sesiunea"]
-    Acquire -->|eșec| Rollback["Eliberează resursele"]
-    Ready -->|eliberează| Close["Închide și curăță"]
+    Config["Opțiuni validate"] -->|permite| Acquire["Deschide sesiunea"]
+    Acquire -->|succes| Ready["Sesiune activă"]
+    Acquire -->|eșec| Rollback["Eliberează"]
+    Ready -->|curățare| Close["Închide"]
     Rollback -->|păstrează| Cause["Cauza inițială"]
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — curățarea sesiunii</strong></summary>
 
-- Validarea precedă alocarea.
-- Ramura de eșec eliberează numai resursele dobândite și păstrează cauza inițială, cu eșecurile distincte de curățare suprimate.
-- Închiderea normală eliberează sesiunea și curăță starea interacțiunilor chiar dacă motorul aruncă o excepție.
+- Opțiunile sunt validate înaintea deschiderii. Adaptoarele eliberează resursele deja obținute dacă pregătirea eșuează.
+- Core curăță motorul firului la închidere. Cauza inițială a eșecului rămâne disponibilă pentru diagnostic.
 
 </details>
 
@@ -175,7 +172,7 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 Dintr-o copie izolată a reactorului:
 
 <details>
-<summary><strong>Rulează comenzile: Verificare</strong></summary>
+<summary><strong>Rulează verificările contractelor Core</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test

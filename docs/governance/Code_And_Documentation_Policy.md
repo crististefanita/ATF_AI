@@ -607,6 +607,10 @@ din cod decid sensul săgeților; limita de dimensiune nu justifică relații in
 Vezi [harta Core](../../atf-core/README.md#module-boundary) și
 [strategia de verificare](../testing/Testing.md).
 
+Păstrează vizibile harta dependențelor și fluxul de execuție din README-ul principal. Pliază fiecare legendă separat.
+
+**DOC-README-LEGEND-BRIEF** — În README-ul principal și în ghidurile modulelor, scrie două până la patru puncte directe per legendă. Fiecare are 3–25 de cuvinte vizibile. Explică sensul săgeților, responsabilitatea și limitele dovezii. Trimite detaliile de implementare la ghidul responsabil.
+
 Cerința DOC-RENDER-IDENTITY-002: acceptanța curentă cere schema 2 pentru manifest
 și captură. Leagă fiecare vedere de SHA-256 al fișierelor Markdown/HTML, de sursa
 încărcată efectiv în DOM și de rendererul fixat; leagă captura de manifestul exact.

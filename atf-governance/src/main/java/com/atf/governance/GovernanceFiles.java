@@ -296,6 +296,10 @@ public final class GovernanceFiles {
                 "A policy section lost its visible review flow, decision path or local source references.",
                 "Restore the horizontal graph in its owning section, including the decision and feedback loop. Keep the adjacent legend and source links in separate closed disclosures.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-README-LEGEND-BRIEF",
+                "A root or module README legend exceeds its reading budget.",
+                "Keep two to four direct bullets, each with three to twenty-five visible words. Explain relationships and proof limits; link detailed source ownership from its guide.",
+                policy + "#module-diagram-rendering", "DocumentationReadabilityRulesTest");
         help(result, "DOC-DIAGRAM-LEGEND-BULLETS",
                 "A diagram legend uses dense prose, a token list or literal examples instead of a scannable explanation.",
                 "Keep the adjacent legend closed. Write at least two unordered bullets of 3–45 visible words each: explain arrows and the actual owner or proof limit. Preserve meaning, links and both editions; wrapped continuation lines are allowed. Review the rendered explanation against its diagram and source; item counts cannot certify meaning.",

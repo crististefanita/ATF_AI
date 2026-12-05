@@ -41,17 +41,16 @@ Coordonate: `com.ai:atf-tests:1.0.0`. [Părintele](../pom.xml) stabilește țint
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Local["Componente aplicație"] -->|verifică| Product["Helpere de produs"]
-    Journeys["Scenarii existente"] -->|exersează| Product
-    Selectors["Selectori facturi"] -->|localizează| Pages["Pagini produs"]
+    Local["Componente locale"] -->|exersează| Product["Helpere de produs"]
+    Journeys["Scenarii existente"] -->|folosesc| Product
+    Product -->|apelează| Framework["API și UI"]
 ```
 
 <details>
-<summary><strong>Legendă: responsabilitate și limita execuției</strong></summary>
+<summary><strong>Legendă — responsabilitatea testelor</strong></summary>
 
-- Săgețile pleacă din verificări către colaboratorii folosiți.
-- Componentele și scenariile aplicației folosesc helperele de produs; selectorii protejează paginile aplicației.
-- Intrările locale verifică componentele, iar scenariile aplicației cer mediul și identitățile proprii și rămân selecții explicite.
+- Verificările locale și scenariile selectate explicit folosesc aceleași helpere de produs.
+- Helperele de produs apelează framework-ul API și UI. Fiecare scenariu necesită mediul și identitățile proprii.
 
 </details>
 
@@ -100,16 +99,16 @@ folosesc paginile produsului și rămân aici, cu ambii furnizori pe classpath.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Test["Intenția testului"] -->|apelează| Act["Acțiuni / serviciu"]
-    Act -->|observă| Observe["Observație"]
-    Observe -->|verifică| Validate["Validare"]
+    Test["Scenariu"] -->|apelează| Act["Acțiune sau serviciu"]
+    Act -->|întoarce| Observe["Rezultat observat"]
+    Observe -->|furnizează| Validate["Validator"]
 ```
 
 <details>
-<summary><strong>Legendă: scenariu și responsabilitatea validării</strong></summary>
+<summary><strong>Legendă — scenariu și verdict</strong></summary>
 
-- Săgețile arată intenția scenariului, execuția, starea observată și validarea deținută.
-- Helperele validării produsului rămân în main; cazurile adnotate și dublurile private ale motorului rămân în test.
+- Rezultatul observat intră în validator. Testul deține rezultatul așteptat.
+- Validatoarele de produs stau lângă helpere. Verificările adnotate și dublurile motorului stau în sursele de test.
 
 </details>
 

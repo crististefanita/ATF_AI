@@ -41,17 +41,16 @@ Numai guvernanța țintește Java 21; modulele aplicației păstrează Java 11.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Surse proprii"] -->|inspectează| Rules["Reguli și granițe"]
-    Rules -->|explică| Finding["Constatare + indiciu"]
-    Cases["Controale negative"] -->|probează| Rules
+    Cases["Controale negative"] -->|probează| Rules["Reguli guvernanță"]
+    Rules -->|inspectează| Source["Surse proprii"]
+    Rules -->|raportează| Finding["Constatare și indiciu"]
 ```
 
 <details>
-<summary><strong>Legendă: inspecție și controale independente</strong></summary>
+<summary><strong>Legendă — inspecție și remediere</strong></summary>
 
-- Săgețile arată inspecția și invocarea regulilor.
-- O constatare identifică regula observată, proprietarul și reverificarea.
-- Testele păstrează încălcarea și repararea reală; inspecția nu stabilește comportamentul unei aplicații la distanță.
+- Regulile inspectează sursele selectate. Constatările indică responsabilul, remedierea și reverificarea.
+- Controalele negative resping un defect precis și acceptă remedierea lui.
 
 </details>
 

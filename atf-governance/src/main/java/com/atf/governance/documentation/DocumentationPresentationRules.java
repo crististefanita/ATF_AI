@@ -35,14 +35,17 @@ public final class DocumentationPresentationRules {
 
     private static List<String> validate(String relative, List<String> lines, boolean projectContracts) {
         boolean module = projectContracts && GovernanceFiles.MODULES.stream().anyMatch(owner -> relative.equals(owner + "/README.md"));
+        boolean readerReadme = module || projectContracts && relative.equals("README.md");
         String anchor = module && !relative.equals("atf-tests/README.md") ? "<a id=\"verification-packages\"></a>" : null;
         var profile = new DiagramPresentationRules.Profile(Set.of("LR"), module, anchor, 4, 8, 2, 24, DiagramLegendRules.PROFILE);
         var findings = new ArrayList<>(DiagramLegendRules.findings(relative, DiagramPresentationRules.inspect(lines, profile)));
         var source = MarkdownSource.parse(String.join("\n", lines));
         if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
         if (projectContracts && relative.equals(EDITION_GUIDE)) inspectEditionSectionVisibility(source, findings);
-        for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid"))
+        for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid")) {
             findings.addAll(DiagramStyleRules.validate(relative, block.start(), List.of(block.body().split("\\R", -1))));
+            if (readerReadme) findings.addAll(DiagramLegendRules.readmeBudget(relative, source, nextText(source, block.end())));
+        }
         if (module) {
             String first = "";
             for (var line : source.lines()) if (line.depth() == 0 && line.text().strip().startsWith("## ")) { first = line.text().strip(); break; }

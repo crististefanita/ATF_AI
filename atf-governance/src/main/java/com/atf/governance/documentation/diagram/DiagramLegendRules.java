@@ -3,6 +3,7 @@ package com.atf.governance.documentation.diagram;
 import atf.governance.documentation.diagram.LegendBodyRules;
 import atf.governance.documentation.diagram.WordLegendRules;
 import atf.governance.markdown.MarkdownChecks;
+import atf.governance.markdown.MarkdownSource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -12,6 +13,8 @@ public final class DiagramLegendRules {
     public static final int MIN_BULLETS = 2;
     public static final int MIN_WORDS_PER_BULLET = 3;
     public static final int MAX_WORDS_PER_BULLET = 45;
+    private static final int README_MAX_BULLETS = 4;
+    private static final int README_MAX_WORDS = 25;
     public static final WordLegendRules.Profile PROFILE = new WordLegendRules.Profile(Pattern.compile("(?iu)^legend"),
             10, MIN_BULLETS, MIN_WORDS_PER_BULLET, MAX_WORDS_PER_BULLET,
             new LegendBodyRules.Profile(true, false, true, true));
@@ -23,6 +26,31 @@ public final class DiagramLegendRules {
 
     public static List<String> validateMarkdown(String relative, List<String> lines, int start) {
         return findings(relative, WordLegendRules.markdown(lines, start, PROFILE));
+    }
+
+    public static List<String> readmeBudget(String relative, MarkdownSource source, int firstLine) {
+        var legend = source.disclosures().stream()
+                .filter(item -> item.start() == firstLine && item.closed() && !item.open())
+                .findFirst().orElse(null);
+        if (legend == null) return List.of();
+
+        var body = LegendBodyRules.parse(String.join("\n", legend.body()), PROFILE.bullets());
+        if (body.prose()) return List.of();
+
+        int bullets = body.items().size();
+        int longest = body.items().stream().mapToInt(DiagramLegendRules::visibleWords).max().orElse(0);
+        if (bullets <= README_MAX_BULLETS && longest <= README_MAX_WORDS) return List.of();
+
+        return List.of(relative + ':' + firstLine + " DOC-README-LEGEND-BRIEF observed " + bullets
+                + " bullets and " + longest + " words in the longest item; keep 2–" + README_MAX_BULLETS
+                + " direct bullets of 3–" + README_MAX_WORDS
+                + " visible words. Explain arrow meaning, ownership and limits; link implementation detail from the owner guide.");
+    }
+
+    private static int visibleWords(String item) {
+        String text = item.replaceAll("\\[([^]]+)]\\([^)]*\\)", "$1")
+                .replaceAll("<[^>]*>", "").replaceAll("[*_`]+", "").strip();
+        return text.isEmpty() ? 0 : text.split("\\s+").length;
     }
 
     public static List<String> findings(String relative, List<MarkdownChecks.Check> checks) {

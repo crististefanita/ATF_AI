@@ -1,9 +1,7 @@
 <a id="atf--ui-and-api-test-automation"></a>
 # ATF — automatizarea testelor UI și API
 
-ATF este un framework Java modular pentru automatizarea testelor REST API și de browser. Consumatorul deține intenția testului, datele aplicației și rezultatul așteptat; bibliotecile furnizează execuția reutilizabilă, ciclul de viață și raportarea Extent opțională.
-
-Playwright și Selenium implementează același contract UI. REST Assured are o cale API independentă de browser. Testele modulelor și guvernanța executabilă protejează aceste granițe și coerența documentației.
+ATF este un framework Java modular pentru teste REST API și de browser. Testele definesc cazul și rezultatul așteptat. Framework-ul execută cereri sau acțiuni în browser și poate publica dovezi Extent.
 
 <a id="at-a-glance"></a>
 ## Pe scurt
@@ -58,26 +56,22 @@ Core oferă configurarea, contractele UI și interfețele neutre de raportare. E
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["atf-api"] -->|folosește| Core["atf-core"]
-    PW["atf-playwright"] -->|implementează| Core
-    SE["atf-selenium"] -->|implementează| Core
+    PW["atf-playwright"] -->|folosește SPI| Core
+    SE["atf-selenium"] -->|folosește SPI| Core
     Reporting["atf-reporting"] -->|folosește| Core
     Tests["atf-tests"] -->|folosește| API
-    Tests -->|folosește| Core
-    Tests -. test .-> PW
-    Tests -. test .-> SE
-    Tests -. test .-> Reporting
     Governance["atf-governance"] -. inspectează .-> Core
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — dependențele modulelor</strong></summary>
 
-- Săgețile continue arată dependențe de compilare selectate.
-- Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
-- Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
-- [Atlas](atf-atlas/README.md) rămâne exclusiv documentație, în afara reactorului.
+- Săgețile continue arată dependențe de compilare selectate. Săgeata punctată arată inspecția sursei.
+- Core deține contractele neutre. Fiecare modul de implementare deține tipurile SDK proprii.
 
 </details>
+
+Consultă [responsabilitățile modulelor](docs/architecture/Architecture.md#module-ownership) pentru harta completă. [Atlas](atf-atlas/README.md) documentează proiectul în afara reactorului Maven.
 
 <a id="how-a-check-runs"></a>
 ## Cum rulează o verificare
@@ -88,20 +82,17 @@ Un test furnizează date de intrare și un rezultat așteptat. Clientul API sau 
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Runner["TestNG"] -->|selectează| Test["Test consumator"]
-    Test -->|alege| Route["API sau UI"]
-    Route -->|execută| Api["Execuție API"]
-    Route -->|deleagă| Ui["Furnizor UI"]
-    Runner -. ciclu de viață .-> Reporting["Backend raportare"]
+    Test -->|execută| Api["Execuție API"]
+    Test -->|deleagă| Ui["Furnizor UI"]
+    Api -->|întoarce| Result["Rezultat observat"]
+    Ui -->|întoarce| Result
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — execuție și dovezi</strong></summary>
 
-- Săgețile continue arată calea contractului ales.
-- Cele punctate arată raportarea opțională a ciclului de viață TestNG.
-- Calea API nu pornește un browser; furnizorul UI se alege înainte de inițializare.
-- Paginile și aserțiunile produsului aparțin consumatorului.
-- [Arhitectura](docs/architecture/Architecture.md) explică detaliile contractelor.
+- Sesiunile de browser aparțin traseului UI. Consumatorul compară observația returnată cu rezultatul așteptat.
+- Raportarea opțională primește evenimentele TestNG și păstrează dovezile verificărilor selectate.
 
 </details>
 
@@ -158,19 +149,18 @@ observației eșuate, a rezultatului corectat și a limitelor rămase.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Feedback["Lipsă observată"] -->|inspectează| Source["Responsabil actual"]
-    Source -->|corectează| Change["Schimbare delimitată"]
+    Feedback["Lipsă observată"] -->|inspectează| Source["Responsabil"]
+    Source -->|corectează| Change["Corecție delimitată"]
     Change -->|verifică| Evidence["Dovezi native"]
     Evidence -->|actualizează| Feedback
 ```
 
 <details>
-<summary><strong>Legendă: ciclul de mentenanță</strong></summary>
+<summary><strong>Legendă — ciclul de mentenanță</strong></summary>
 
-- Elementul de feedback descrie o lipsă concretă; implementarea și POM-urile stabilesc responsabilitatea.
-- Cea mai mică verificare relevantă de componentă sau guvernanță validează corecția.
-- Rezultatele native și inspectarea rapoartelor generate susțin afirmații distincte; o verificare de sursă nu certifică comportamentul browserului.
-- Deciziile stabile trec în ghidul responsabil; elementele încheiate ies din tabelul ToDo activ.
+- Feedback-ul descrie lipsa. Sursa și POM-urile identifică responsabilul.
+- Alege verificarea potrivită afirmației. Rezultatele native și rapoartele randate susțin afirmații distincte.
+- Păstrează dovezile. Documentează contractul la responsabil și închide punctul activ.
 
 </details>
 

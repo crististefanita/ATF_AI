@@ -104,6 +104,24 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-README-DIAGRAMS-EN
+    status: ACTIVE
+    base: 4e79763fe7d2c4c7df3fd131e2192418ade96675
+    expires: 2027-01-05
+    reason: Reject collapsed root maps and long README legends while qualifying both documentation editions.
+    proof: mvn -B -ntp -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+  - id: AI-README-DIAGRAMS-RO
+    status: ACTIVE
+    base: b85b22c9b9bf8312298864b54012a0d8c67e4e33
+    expires: 2027-01-05
+    reason: Reject collapsed root maps and long README legends while qualifying both documentation editions.
+    proof: mvn -B -ntp -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
   - id: AI-TESTNG-SOURCE-OWNERSHIP
     status: ACTIVE
     base: e78453116fc01d88f492c2f329d4c47630627cd0

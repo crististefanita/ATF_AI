@@ -39,18 +39,15 @@ Coordonate: `com.ai:atf-api:1.0.0`. [Părintele](../pom.xml) stabilește ținta 
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Consumer["Verificări API"] -->|apelează| API["atf-api"]
-    API -->|execută| HTTP["REST Assured"]
+    API -->|folosește| HTTP["REST Assured"]
     API -->|folosește| Core["Contracte Core"]
 ```
 
 <details>
-<summary><strong>Legendă: dependențe și limita reutilizării</strong></summary>
+<summary><strong>Legendă — limita reutilizării API</strong></summary>
 
-- Săgețile continue arată utilizarea bibliotecilor.
-- API deține execuția HTTP și contractele răspunsurilor;
-- Core oferă configurarea și raportarea neutră.
-- Adaptoarele de browser și Extent sunt opțiuni independente.
-- Endpoint-urile și datele de produs aparțin consumatorului.
+- Biblioteca execută HTTP prin REST Assured și folosește configurația și raportarea Core.
+- Consumatorii definesc destinațiile, autorizarea și rezultatele așteptate.
 
 </details>
 
@@ -130,20 +127,18 @@ Somnul folosește bugetul monoton rămas; nu prelungește așteptarea cu interva
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Admit["Intrări"] -->|apelează| Observe["Răspuns"]
-    Observe -->|compară| Match{"Potrivire?"}
-    Match -->|da| Result["Observație"]
+    Observe["Citește răspunsul"] -->|compară| Match{"Corespunde?"}
+    Match -->|da| Result["Ultimul răspuns"]
     Match -->|nu| Budget{"Timp rămas?"}
     Budget -->|nu| Result
     Budget -->|pauză limitată| Observe
 ```
 
 <details>
-<summary><strong>Legendă: observație, programare și acceptanță</strong></summary>
+<summary><strong>Legendă — interogare și acceptanță</strong></summary>
 
-- Săgețile arată o invocare de polling.
-- Helper-ul returnează ultima observație la expirarea bugetului; validatorul decide acceptanța.
-- Un callback poate bloca, deci consumatorul limitează separat cererea de rețea sau procesul.
+- Interogarea repetată întoarce ultima observație la potrivire sau epuizarea bugetului.
+- Validatorul decide acceptanța. Apelantul configurează termenele operațiilor blocante.
 
 </details>
 
@@ -194,20 +189,19 @@ compune verificările pentru paginare și filtrare; consumatorul deține schema 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Response["Răspuns"] -->|aplică| Contract["Contract"]
-    Contract -->|compară| Body["Corp + antete"]
-    Contract -->|verifică| Schema["Schemă"]
-    Body -->|susține| Verdict["Verdict"]
-    Schema -->|susține| Verdict
+    Response["Răspuns"] -->|furnizează| Check["Validator"]
+    Check -->|compară| Body["Corp și antete"]
+    Check -->|verifică| Schema["Schemă"]
+    Body -->|contribuie| Verdict["Verdict"]
+    Schema -->|contribuie| Verdict
 ```
 
 <details>
-<summary><strong>Legendă: condiții independente și verdict</strong></summary>
+<summary><strong>Legendă — dovada pentru colecții</strong></summary>
 
-- Săgețile arată responsabilitățile dovezii; fiecare compoziție păstrează propria ordine verificată.
-- Corpul trebuie să fie un tablou JSON înaintea verificării dimensiunii; null, obiectele și scalarii nu sunt colecții goale.
-- Comparațiile folosesc limitele, antetele și valorile declarate de apelant; schema stabilește separat câmpurile și tipurile admise.
-- Raportarea păstrează diagnosticul, eroarea originală și cauza; fiecare pas deschis se închide după acceptare sau respingere.
+- Comparațiile folosesc așteptările apelantului. Schema verifică separat cerințele pentru câmpuri și tipuri.
+- Validatorul verifică forma de tablou înaintea dimensiunii. Fiecare contract compus își păstrează ordinea verificată.
+- Raportul păstrează cauza eșecului și închide fiecare pas deschis.
 
 </details>
 

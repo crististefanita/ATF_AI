@@ -35,18 +35,17 @@ Coordonate: `com.ai:atf-playwright:1.0.0`. [Părintele](../pom.xml) stabilește 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Lifecycle["Ciclu de viață Core UI"] -. descoperire .-> Provider["Furnizor"]
-    Provider -->|furnizează| Engine["Motor"]
-    Actions["UIActions neutre"] -->|deleagă| Engine
-    Engine -->|deține| Session["Sesiune de browser"]
+    Registry["Registru Core"] -->|selectează| Provider["PlaywrightProvider"]
+    Provider -->|creează| Engine["PlaywrightEngine"]
+    Actions["UIActions"] -->|apelează| Engine
+    Engine -->|deține| Session["Sesiune browser"]
 ```
 
 <details>
-<summary><strong>Legendă: selecție și responsabilitatea sesiunii</strong></summary>
+<summary><strong>Legendă — furnizor și sesiune</strong></summary>
 
-- Ciclul de viață Core folosește UIEngineFactory și registrul pentru selecția prin ServiceLoader; săgeata punctată comprimă această descoperire.
-- Furnizorul creează motorul Playwright, iar UIActions îl folosește prin contractul neutru.
-- Motorul deține sesiunea; tipurile SDK rămân în adaptor.
+- Registrul Core selectează un furnizor instalat. Furnizorul creează motorul propriu.
+- UIActions apelează motorul prin contractul neutru. Adaptorul deține sesiunea de browser.
 
 </details>
 
@@ -158,7 +157,7 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 Dintr-o copie izolată a reactorului:
 
 <details>
-<summary><strong>Rulează comenzile: Verificare</strong></summary>
+<summary><strong>Rulează verificările modulului Playwright</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
