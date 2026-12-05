@@ -227,6 +227,9 @@ scroll orizontal; fiecare graf are două secțiuni locale închise pentru legend
 Textul transformat, geometria și dovada originală
 sunt inspectate împreună. Ideile ample cer subvederi cu sens sau proză.
 
+<a id="review-what-the-reader-learns"></a>
+### Revizuiește ce află cititorul
+
 Cititorul concis începe cu un rezumat și întrebări scurte legate de sursă.
 Tabelele de responsabilități și comportamente sprijină comparația; cazurile și
 justificările individuale ale notelor se deschid la cerere. Limitele comune

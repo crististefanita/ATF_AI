@@ -241,12 +241,18 @@ pozitive și negative pot avea aceeași stare finală când observațiile susți
 sursă diferă. Nu clasifica un caz dintr-un cuvânt al aserțiunii și nu reeticheta
 revizuirea sursei ca execuție.
 
+<a id="witness-the-actual-path"></a>
+### Dovedește traseul efectiv
+
 Intrarea poate avea orice tip real de nod comportamental; actor/intent sunt câmpuri
 separate ale fluxului, deci nu inventa un nod de intenție pentru o intrare reală de
 stare/acțiune. Buclele comportamentale către sine acceptate cer un martor finit,
 o ieșire spre rezultat și un traseu randat clar. Buclele dependențelor către sine
 rămân invalide. O intrare delimitată cu un singur OUTCOME rămâne validă cu o lacună
 explicită a criteriului căutat.
+
+<a id="keep-the-oracle-independent"></a>
+### Păstrează criteriul independent
 
 Intervalele selectate ale sursei criteriului nu se pot suprapune niciunui interval
 al implementării din același fișier; schimbarea unei limite cu o linie nu stabilește

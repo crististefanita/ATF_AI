@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.markdown.MarkdownSource;
 import com.atf.governance.GovernanceFiles;
 
 import java.nio.file.Path;
@@ -17,6 +18,13 @@ public final class DocumentationReadabilityRules {
     private static final int MAX_ORIENTATION_SENTENCES = 3;
     private static final int MAX_PARAGRAPH_WORDS = 100;
     private static final int MAX_SENTENCE_WORDS = 45;
+    private static final int MAX_UNBROKEN_WORDS = 180;
+    private static final Pattern READING_BOUNDARY = Pattern.compile(
+            "^(?:#{1,6}(?:\\s|$)|>|(?:[-*_]\\s*){3,}$)");
+    private static final Pattern TABLE_SEPARATOR = Pattern.compile(":?-{3,}:?");
+    private static final Pattern LIST_ITEM = Pattern.compile("^(?:[-*+]\\s|\\d+[.)]\\s)");
+    private static final Pattern LINK_LABEL = Pattern.compile("!?\\[([^]]+)]\\((?:[^()]|\\([^()]*\\))*\\)");
+    private static final Pattern VISIBLE_WORD = Pattern.compile("[\\p{L}\\p{N}]+(?:[-.'’][\\p{L}\\p{N}]+)*");
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)",
             Pattern.CASE_INSENSITIVE);
@@ -95,9 +103,67 @@ public final class DocumentationReadabilityRules {
         String relative = GovernanceFiles.relative(root, file);
         boolean inspectProse = !relative.startsWith("docs/feedback/") || relative.equals("docs/feedback/README.md");
         boolean orientation = relative.equals(GovernanceFiles.TESTING_STRATEGY) || file.getFileName().toString().equalsIgnoreCase("README.md");
-        return atf.governance.documentation.readability.ReadabilityRules.inspect(originalLines, PROFILE, inspectProse, orientation).stream()
+        List<String> findings = atf.governance.documentation.readability.ReadabilityRules.inspect(
+                originalLines, PROFILE, inspectProse, orientation).stream()
                 .map(check -> relative + ':' + check.line() + ' ' + check.code() + ' ' + check.observed() + "; " + check.hint())
-                .collect(Collectors.toList());
+                .collect(Collectors.toCollection(ArrayList::new));
+        if (inspectProse) inspectUnbrokenProse(relative, MarkdownSource.parse(String.join("\n", originalLines)), findings);
+        return findings;
+    }
+
+    private static void inspectUnbrokenProse(String relative, MarkdownSource source, List<String> findings) {
+        var closedDisclosures = source.disclosures().stream()
+                .filter(disclosure -> disclosure.closed() && !disclosure.open())
+                .collect(Collectors.toMap(MarkdownSource.Disclosure::start, MarkdownSource.Disclosure::end, Math::max));
+        var tables = source.tables().stream().filter(DocumentationReadabilityRules::hasTableHeader)
+                .collect(Collectors.toMap(MarkdownSource.Table::start, MarkdownSource.Table::end));
+        var fences = source.blocks().stream().map(MarkdownSource.Block::start).collect(Collectors.toSet());
+        int paragraphStart = 0;
+        int wordCount = 0;
+        int skipThrough = 0;
+        boolean listContinuation = false;
+        for (var line : source.lines()) {
+            if (line.number() <= skipThrough) continue;
+
+            String content = line.text().strip();
+            boolean listItem = LIST_ITEM.matcher(content).find();
+            boolean boundary = listItem || READING_BOUNDARY.matcher(content).find()
+                    || tables.containsKey(line.number())
+                    || fences.contains(line.number())
+                    || content.matches("(?i)</?(?:details|summary)\\b.*");
+            if (boundary) {
+                addUnbrokenFinding(relative, paragraphStart, wordCount, findings);
+                paragraphStart = 0;
+                wordCount = 0;
+                listContinuation = listItem;
+                skipThrough = Math.max(closedDisclosures.getOrDefault(line.number(), 0),
+                        tables.getOrDefault(line.number(), 0));
+            } else if (content.isEmpty()) {
+                listContinuation = false;
+            } else if (!listContinuation && !line.text().startsWith("    ")) {
+                String labels = LINK_LABEL.matcher(content).replaceAll("$1")
+                        .replaceAll("https?://[^\\s<>]+|<[^>]*>", " ");
+                int words = (int) VISIBLE_WORD.matcher(labels).results().count();
+                if (words == 0) continue;
+                if (paragraphStart == 0) paragraphStart = line.number();
+                wordCount += words;
+            }
+        }
+        addUnbrokenFinding(relative, paragraphStart, wordCount, findings);
+    }
+
+    private static boolean hasTableHeader(MarkdownSource.Table table) {
+        if (table.rows().size() < 2) return false;
+        List<String> header = table.rows().get(0);
+        List<String> separator = table.rows().get(1);
+        return !header.isEmpty() && header.size() == separator.size()
+                && separator.stream().allMatch(cell -> TABLE_SEPARATOR.matcher(cell.strip()).matches());
+    }
+
+    private static void addUnbrokenFinding(String relative, int start, int words, List<String> findings) {
+        if (words > MAX_UNBROKEN_WORDS) findings.add(relative + ':' + start + " DOC-PROSE-RUN observed "
+                + words + " visible words without a reading break; limit " + MAX_UNBROKEN_WORDS
+                + "; use a meaningful subheading, comparison table, decision list or labelled diagram. Keep prerequisites and proof limits visible.");
     }
 
     public static boolean hasOpenAttribute(String attributes) {

@@ -106,10 +106,16 @@ node --test tools/atlas/reader/atlas-reading.test.mjs tools/atlas/calibration/at
 compară răspunsurile și proveniența cu sursa; cere un singur detaliu colapsat
 pentru baza revizuirii. Inspectează separat cele șase secțiuni și toate diagramele.
 
+<a id="verify-the-source-trace"></a>
+### Verifică legătura cu sursa
+
 `BUSINESS_SOURCE_TRACE` compară decizia, declarațiile concrete, tipurile cazurilor,
 verdictul original și limita cu sursa. [Componenta de corelare](evidence/trace.mjs) și
 [cazurile independente](evidence/trace.test.mjs) refuză metode inventate, comentarii sau
 șiruri confundate cu declarații și dovezi împrumutate din alte fluxuri.
+
+<a id="check-labels-and-arrowheads"></a>
+### Verifică etichetele și vârfurile săgeților
 
 `DIAGRAM_LABEL_SURFACE` cere măsurători native ale conturului opac al etichetelor;
 păstrează toate relațiile și textul lizibil. `CONSTRUCTION_LINK` păstrează legătura
@@ -123,6 +129,9 @@ apartenența corectă a etichetei. Păstrează toate capetele și textele origin
 vârful pictat al săgeții. [Verificările stilului nativ](diagrams/diagram-style.mjs) adaptează principiile arhivate la
 primitivele actuale; o clasă pe container nu reprezintă o observație vizuală.
 
+<a id="keep-questions-and-construction-proof"></a>
+### Păstrează întrebările și dovada construcției
+
 [Verificările întrebărilor din sursă](evidence/questions.mjs) păstrează fiecare întrebare deschisă și
 cerința sa originală de dovezi. Răspunsul delimitat trebuie să citeze implementarea și
 verificarea independentă ale aceleiași fațete; nu poate promova acceptanța.
@@ -133,6 +142,9 @@ detaliile complete ale refuzului și atribuirea vizibilă către sursa și citit
 independent lipsa dovezilor, săgețile ascunse, etichetele deplasate și hint-urile tăiate.
 
 Titlurile detaliilor despre întrebări sunt derivate din clasificările efective. Comparația nativă a fațetelor include titlul, fiecare întrebare originală și răspunsul; transformarea unei limite a sursei într-o afirmație de acceptanță este refuzată de verificările existente ale domeniului.
+
+<a id="verify-routing-and-diagram-density"></a>
+### Verifică traseele și densitatea diagramelor
 
 [Rutarea conectorilor](diagrams/diagram-routing.mjs) rotunjește vârfurile ortogonale reale cu limite pentru colțuri. [Cazurile independente](diagrams/diagram-routing.test.mjs) acoperă trasee scurte și inversate, vârfuri repetate, translația, porturile păstrate și coordonatele invalide. Verificările native ale distanțelor și săgeților rămân necesare.
 

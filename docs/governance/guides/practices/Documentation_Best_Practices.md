@@ -21,6 +21,8 @@ Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de f
 
 Scrie cu aldine fiecare titlu colapsabil și păstrează prima decizie la vedere.
 
+Folosește [regula pentru proza vizibilă](../../Code_And_Documentation_Policy.md#readability-checks-and-their-limits) pentru a găsi pasajele lungi. Alege forma după acțiunea cititorului. Un subtitlu introduce o decizie, o listă arată verificări independente, iar un tabel compară informații de același tip.
+
 <a id="diagrams-describe-real-relationships"></a>
 ## Diagramele descriu relații reale
 
