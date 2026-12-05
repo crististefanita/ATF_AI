@@ -123,9 +123,11 @@ final class TestMethodInventoryRules {
         }
         Set<String> methods = new TreeSet<>();
         try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
-            var selection = new atf.governance.jvm.tests.ReviewedTestMethods.Selection("org.testng.annotations.Test", true);
+            Set<String> vocabulary = TestNgSourceProjection.vocabulary(context);
             for (var selected : context.sources()) {
-                methods.addAll(atf.governance.jvm.tests.ReviewedTestMethods.declared(selected.facts().tree(), selection));
+                for (var type : TestNgSourceProjection.selectedClasses(selected.facts(), vocabulary)) {
+                    for (var method : type.executableMethods()) methods.add(method.identity());
+                }
             }
         } catch (atf.governance.jvm.JavaSourceContext.AnalysisException invalid) {
             for (var problem : invalid.problems()) violations.add("TEST-METHOD-SOURCE " + problem.file() + ':' + problem.line() + ": " + problem.message());

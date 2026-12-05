@@ -14,6 +14,9 @@ Biblioteca fixată Governance Kit deține mecanismele portabile de inspecție. A
 | Autoritatea dovezilor | Producător original, copie înghețată și identități revizuite ale surselor |
 | Amprentele dovezilor | Governance Kit măsoară octeții. ATF_AI alege documentele, arhivele și textul canonic. |
 
+Controlul suitelor TestNG și inventarul metodelor revizuite folosesc `ReviewedTestMethods.project`. Biblioteca rezolvă identitatea adnotărilor din sursă și din vocabularul declarat.
+ATF_AI selectează clasele concrete de nivel superior, păstrează excepțiile manuale revizuite și impune valori literale pentru opțiunile testelor menținute.
+
 <a id="from-source-to-an-owned-finding"></a>
 ## De la sursă la o constatare cu responsabil
 

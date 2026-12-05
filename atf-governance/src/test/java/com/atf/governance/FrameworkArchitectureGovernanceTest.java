@@ -555,7 +555,55 @@ public class FrameworkArchitectureGovernanceTest {
                             + "@Test(enabled = false) public void unrelatedAnnotation(){} "
                             + "@org.testng.annotations.Test public void runs(){} }");
             assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
+            assertTestNgAnnotationIdentity(fixture);
         }
+    }
+
+    private static void assertTestNgAnnotationIdentity(GovernanceFiles.Fixture fixture) throws Exception {
+        String directory = "atf-tests/src/test/java/com/ui/tests/fixture/";
+        String path = directory + "SuiteProbeTest.java";
+        String owner = "com.ui.tests.fixture.SuiteProbeTest";
+        fixture.write(directory + "other/Test.java", """
+                package com.ui.tests.fixture.other;
+                public @interface Test { boolean enabled() default true; }
+                """);
+        String prefix = "package com.ui.tests.fixture; ";
+        String other = "com.ui.tests.fixture.other.";
+        String shortAnnotation = "public class SuiteProbeTest { @Test(enabled = false) public void runs() {} }";
+        for (String imports : List.of("import org.testng.annotations.Test; import " + other + "Test; ",
+                "import org.testng.annotations.*; import " + other + "*; ",
+                "import org.testng.annotations.*; import " + other + "Test; ")) {
+            fixture.write(path, prefix + imports + shortAnnotation);
+            List<String> findings = FrameworkArchitectureRules.validateSuites(fixture.root);
+            assertFinding(findings, "SUITE-CLASS no concrete top-level TestNG test: " + owner);
+            Assert.assertTrue(findings.stream().noneMatch(finding -> finding.contains("SUITE-DISABLED")),
+                    GovernanceFiles.problems(findings));
+            assertIndexedTest(fixture, owner + "#runs()", false);
+        }
+
+        String qualified = prefix + "import org.testng.annotations.*; import " + other + "*; " + """
+                public class SuiteProbeTest {
+                    static final boolean ACTIVE = true;
+                    @org.testng.annotations.Test(enabled = ACTIVE) public void runs() {}
+                }
+                """;
+        fixture.write(path, qualified);
+        assertFinding(FrameworkArchitectureRules.validateSuites(fixture.root), "SUITE-DISABLED " + owner + "#runs");
+        assertIndexedTest(fixture, owner + "#runs()", true);
+        fixture.write(path, qualified.replace("enabled = ACTIVE", "enabled = (true)"));
+        assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
+
+        fixture.write(path, prefix + "import org.testng.annotations.Test; import " + other + "*; "
+                + shortAnnotation.replace("enabled = false", "enabled = true"));
+        assertValid(FrameworkArchitectureRules.validateSuites(fixture.root));
+        assertIndexedTest(fixture, owner + "#runs()", true);
+    }
+
+    private static void assertIndexedTest(GovernanceFiles.Fixture fixture, String method, boolean expected) throws Exception {
+        List<String> findings = new java.util.ArrayList<>();
+        Set<String> methods = TestMethodInventoryRules.inventory(fixture.root.resolve("atf-tests/src/test/java"), findings);
+        assertValid(findings);
+        Assert.assertEquals(methods.contains(method), expected, "Suite discovery and the reviewed method inventory agree for " + method);
     }
 
     @Test

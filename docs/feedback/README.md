@@ -54,6 +54,22 @@ testChanges:
       - config/atf-documentation-tools.json
       - config/atf-native-test-matrix.json
       - config/test-change-paths.txt
+  - id: AI-TESTNG-PROJECTION
+    status: ACTIVE
+    base: aa97f90fff9dda472b62112ea4a6140cf60f9dcc
+    expires: 2027-01-04
+    reason: Prove TestNG identity under conflicting imports and retain the local enabled rule and method inventory.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+  - id: AI-TESTNG-PROJECTION-RO
+    status: ACTIVE
+    base: 6348ea6ae8bd64461fa57bfe144d4bcf65105542
+    expires: 2027-01-04
+    reason: Prove TestNG identity under conflicting imports and retain the local enabled rule and method inventory.
+    proof: mvn -B -pl atf-governance test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
 ```
 
 </details>
