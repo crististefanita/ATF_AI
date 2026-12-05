@@ -61,8 +61,8 @@ Dovada originală este independentă de aceste câmpuri explicative.
 
 | Familia constatării | Contract canonic | Corecție constructivă |
 |---|---|---|
-| Reactor, coordonate, dependențe și cicluri | [Responsabilitatea modulelor](../../Architecture.md#module-ownership) | Reconciliază POM-ul/profilul raportat și graful existent |
-| SDK, referință sursă și furnizori | [Compunerea furnizorilor](../../Architecture.md#provider-composition) | Păstrează implementările concrete în adaptoarele lor existente |
+| Reactor, coordonate, dependențe și cicluri | [Responsabilitatea modulelor](../../architecture/Architecture.md#module-ownership) | Reconciliază POM-ul/profilul raportat și graful existent |
+| SDK, referință sursă și furnizori | [Compunerea furnizorilor](../../architecture/Architecture.md#provider-composition) | Păstrează implementările concrete în adaptoarele lor existente |
 | Importuri și structură pachet/sursă | [Politica de cod](../Code_And_Documentation_Policy.md) | Numește dependențele explicit; elimină responsabilitatea duplicată/ascunsă |
 | Așteptări, consolă, întrerupere și căi | [Execuție și căi](../Code_And_Documentation_Policy.md#visibility-and-execution) | Folosește responsabilii stabiliți și rădăcini furnizate de apelant |
 | Legarea suitelor și inventarul | [Calitatea testelor existente](../Code_And_Documentation_Policy.md#existing-test-quality) | Restaurează regresia existentă afectată și selecția suportată |

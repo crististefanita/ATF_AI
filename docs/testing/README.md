@@ -6,8 +6,8 @@
 |---|---|
 | Ce comportament trebuie să observe verificarea? | [Strategia de testare](Testing.md) |
 | Care sunt modulul, fixture-ul și suita responsabile? | [Responsabilitatea modulelor și testelor](Module_Test_Ownership.md) |
-| Cum rulez verificarea selectată? | [Rețete de execuție](../execution/Testing_Commands.md) |
-| Cum proiectez un oracol independent? | [Proiectarea testelor](../practices/Test_Design_Best_Practices.md) |
+| Cum rulez verificarea selectată? | [Rețete de execuție](execution/Testing_Commands.md) |
+| Cum proiectez un oracol independent? | [Proiectarea testelor](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Unde citesc și păstrez rezultatul? | [Artefacte](../../artifacts/README.md) |
 
 O suită selectează teste. Rezultatele originale și aserțiunile observate stabilesc domeniul executat.

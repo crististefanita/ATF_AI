@@ -12,7 +12,7 @@ const reportingReactor = ['atf-core', 'atf-playwright', 'atf-selenium', 'atf-rep
 const governanceReactor = modules.filter(module => module !== 'atf-tests');
 const nodeRoots = ['tools', 'atf-governance/tools', 'atf-atlas/governance'];
 const testingStrategy = 'docs/testing/Testing.md';
-const commandCookbook = 'docs/execution/Testing_Commands.md';
+const commandCookbook = 'docs/testing/execution/Testing_Commands.md';
 const governanceModule = 'atf-governance';
 const qualityClass = 'com.atf.governance.QualityAudit';
 const qualitySource = `${governanceModule}/src/main/java/${qualityClass.replaceAll('.', '/')}.java`;

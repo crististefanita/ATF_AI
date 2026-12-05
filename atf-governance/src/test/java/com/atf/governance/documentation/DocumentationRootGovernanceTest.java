@@ -98,7 +98,7 @@ public class DocumentationRootGovernanceTest {
             Assert.assertTrue(report.contains("Repair hint: Correct the source-relative destination"));
             Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#portable-paths-and-executable-facts"));
             fixture.write("README.md", Files.readString(fixture.root.resolve("README.md"))
-                    .replace("docs/Unavailable.md", "docs/Architecture.md"));
+                    .replace("docs/Unavailable.md", "docs/architecture/Architecture.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             assertApiSettingsControls(fixture);
         }

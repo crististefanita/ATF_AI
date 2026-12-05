@@ -94,7 +94,7 @@ HTML-ul Extent nativ aparține directorului extent/. Rezultatele acoperirii și
 analizoarelor își păstrează tipul și sensul. Înregistrarea reține artefactele
 capturate și hash-urile lor.
 
-Rulează [comanda independentă](../docs/execution/Testing_Commands.md#standalone-execution)
+Rulează [comanda independentă](../docs/testing/execution/Testing_Commands.md#standalone-execution)
 dintr-un checkout cu sursa comisă. Catalogul leagă profilurile aprobate de ancore
 de sursă de încredere, hash-uri și argumente fixe ale comenzilor. Planul descrie selecția aprobată.
 

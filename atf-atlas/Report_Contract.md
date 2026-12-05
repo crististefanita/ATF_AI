@@ -750,7 +750,7 @@ Eșecurile păstrează ID stabil al regulii, dovezi observate, sens, indiciu de 
 responsabil canonic și comandă de reverificare. Eșecurile necunoscute rămân neclasificate.
 Indiciile sunt investigații, nu dovezi că o cauză propusă este stabilită. Folosește
 o copie izolată a reactorului pentru guvernanța Java existentă, conform
-[Dezvoltare](../docs/execution/Development.md). Randează rapoarte vechi și noi în Chromium desktop
+[Dezvoltare](../docs/testing/execution/Development.md). Randează rapoarte vechi și noi în Chromium desktop
 real și inspectează diagramele, plierea, depășirile, navigarea și resursele offline.
 Păstrează observațiile eșuate și rerulările reușite în zona selectată a artefactelor.
 

@@ -1,11 +1,11 @@
 <a id="framework-testing-command-cookbook"></a>
 # Colecția comenzilor de testare a framework-ului
 
-Alege limitele dovezii în [Testare](../testing/Testing.md) înaintea unei rețete.
+Alege limitele dovezii în [Testare](../Testing.md) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 
-Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
+Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../../governance/shared/README.md) necesită Java 21 numai în guvernanță.
 
 <a id="standalone-execution"></a>
 ## Execuție independentă
@@ -57,7 +57,7 @@ node tools/testing/run.mjs browser
 </details>
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
-la nivelul respectiv din [inventarul revizuit](../testing/Testing.md#local-test-classification).
+la nivelul respectiv din [inventarul revizuit](../Testing.md#local-test-classification).
 Testele pe pagini locale în browser și scenariile aplicației au puncte de intrare separate.
 
 Planul `all` rulează `coverage`, `node`, `quality-bootstrap`, `quality` și
@@ -102,8 +102,8 @@ mvn -B -ntp test
 </details>
 
 Comanda din rădăcină rulează suitele locale ale bibliotecilor,
-[suita locală a aplicației/integrării](../../atf-tests/src/test/resources/suites/framework-local.xml)
-și [suita independentă de guvernanță](../../atf-governance/src/test/resources/suites/framework-governance.xml). Regresiile locale folosesc fixture-uri și dubluri
+[suita locală a aplicației/integrării](../../../atf-tests/src/test/resources/suites/framework-local.xml)
+și [suita independentă de guvernanță](../../../atf-governance/src/test/resources/suites/framework-governance.xml). Regresiile locale folosesc fixture-uri și dubluri
 pentru configurație, execuție API, delegare UI și raportare. Exclud cazurile dependente
 de browser, fixture-urile cu eșec intenționat și scenariile live de aplicație.
 O compilare reușită sau o suită omisă nu reprezintă dovezi de execuție.
@@ -131,16 +131,16 @@ mvn -B -ntp -pl atf-tests -am "-Dtest=InvoiceEvidenceContractTest,RegistrationSu
 
 Opțiunea filtrului de clasă permite modulelor din amonte să continue când clasa
 cerută există numai într-un modul proprietar. Verifică dacă fiecare clasă cerută
-s-a executat. Folosește suita [API](../../atf-api/src/test/resources/suites/framework-api.xml),
-[UI](../../atf-tests/src/test/resources/suites/framework-ui.xml) sau
-[raportare](../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+s-a executat. Folosește suita [API](../../../atf-api/src/test/resources/suites/framework-api.xml),
+[UI](../../../atf-tests/src/test/resources/suites/framework-ui.xml) sau
+[raportare](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 pentru un subset menținut. Subseturile nu înlocuiesc rularea completă implicită de guvernanță.
 
 Subsetul API selectează BaseTestAPIContractTest și
 ApiCoreExecutionArchitectureContractTest. Verifică inițializarea framework-ului,
 pregătirea scrierii, bugetele reîncercărilor, ordinea apelurilor și propagarea eșecului
 cu fixture-uri și dubluri locale. Nu apelează serviciul GoRest. Clasa existentă
-[PositiveUserTests](../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
+[PositiveUserTests](../../../atf-tests/src/test/java/com/api/tests/PositiveUserTests.java)
 conține două scenarii opționale de scriere GoRest; ambele necesită auth.token.
 Un token gol determină omiterea lor în inițializarea comună, ceea ce nu reprezintă
 acceptanță API a aplicației trecută. Consemnează separat aceste două domenii de execuție.
@@ -216,7 +216,7 @@ Opțiunea de omitere Playwright afectează descărcările inițiale, nu acțiuni
 <a id="selenium-pinned-manager-route"></a>
 ### Calea Selenium Manager cu versiuni fixate
 
-Folosește versiunile selectate de [POM-ul părinte](../../pom.xml) și contractul browserului:
+Folosește versiunile selectate de [POM-ul părinte](../../../pom.xml) și contractul browserului:
 
 | Componentă | Versiune selectată |
 |---|---|
@@ -285,10 +285,10 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 SE_OFFLINE controlează accesul la rețea al Selenium Manager; `-o` Maven controlează
 rezolvarea artefactelor Maven. Activează-le numai după punerea în cache a resurselor
-necesare. Profilul browser selectează [suita browser reporting](../../atf-reporting/src/test/resources/suites/framework-browser.xml)
-și [suita Selenium](../../atf-selenium/src/test/resources/suites/framework-browser.xml),
-[suita Playwright](../../atf-playwright/src/test/resources/suites/framework-browser.xml) și
-[suita selectorilor aplicației](../../atf-tests/src/test/resources/suites/framework-browser.xml).
+necesare. Profilul browser selectează [suita browser reporting](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
+și [suita Selenium](../../../atf-selenium/src/test/resources/suites/framework-browser.xml),
+[suita Playwright](../../../atf-playwright/src/test/resources/suites/framework-browser.xml) și
+[suita selectorilor aplicației](../../../atf-tests/src/test/resources/suites/framework-browser.xml).
 Ceilalți proprietari păstrează selecțiile locale în reactor. Suita folosește pagini locale pentru paritatea motoarelor, capturi,
 comportamentul ferestrei/zoomului și interacțiunile raportării.
 
@@ -311,9 +311,9 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-[Suita raportării](../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+[Suita raportării](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
 verifică integrarea Extent.
-[Suita agregată](../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
+[Suita agregată](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
 colectează cazuri executate și publică dovezi Extent. Inspectează
 artefactele generate împreună cu rezultatul TestNG: verifică numărătorile, stările,
 temporizarea, atașamentele și căile declarate ale rezultatelor.
@@ -347,7 +347,7 @@ de permitere a modulelor fără potrivire din amonte arătată mai sus.
 Aceste scenarii pot crea utilizatori, comenzi sau facturi. O acreditare absentă,
 un serviciu indisponibil sau un scenariu neexecutat nu stabilesc acceptanța
 aplicației. Lacunele active de acceptanță rămân în
-[feedback](../feedback/README.md).
+[feedback](../../feedback/README.md).
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -360,9 +360,9 @@ browser. Nicio suită menținută de framework nu selectează tacit aplicația p
 
 | Responsabil existent | Metode | Contract observat |
 |---|---:|---|
-| [RegistrationTests](../../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Înregistrare reușită și respingerea câmpurilor obligatorii, emailului, duplicatelor, parolei și telefonului |
-| [AccountAuthenticatedAreaTests](../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigare autentificată în cont, profil, favorite, facturi și mesaje |
-| [ProfileContactAddressMemoryTests](../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate de contact și adresă rămân observabile în profil |
+| [RegistrationTests](../../../atf-tests/src/test/java/com/ui/tests/RegistrationTests.java) | 6 | Înregistrare reușită și respingerea câmpurilor obligatorii, emailului, duplicatelor, parolei și telefonului |
+| [AccountAuthenticatedAreaTests](../../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigare autentificată în cont, profil, favorite, facturi și mesaje |
+| [ProfileContactAddressMemoryTests](../../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate de contact și adresă rămân observabile în profil |
 
 Folosește o copie temporară de validare și un istoric separat pentru fiecare
 comandă. Pregătește binarele browserelor conform secțiunilor de mai sus. URL-ul
@@ -388,9 +388,9 @@ acțiunii; pasul separat al validării trebuie să declare observații așteptat
 înainte de PASS de afaceri. Păstrează FAIL și SKIP și distinge validarea absentă sau
 neatinsă de un scenariu negativ reușit.
 
-[Principiile vii](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
+[Principiile vii](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
 definesc responsabilitățile sursei.
-[Contractul publicării rapoartelor](../../artifacts/reports/README.md#retained-ui-report-publication)
+[Contractul publicării rapoartelor](../../../artifacts/reports/README.md#retained-ui-report-publication)
 definește cititorul fiecărui motor și limitele dovezii. Consistența auditului nu
 stabilește execuția unui test, curățarea datelor aplicației sau acoperire exhaustivă.
 
@@ -430,7 +430,7 @@ Un rezultat de consistență PASSED păstrează rezultatele native originale PAS
 ## Acoperirea codului Java
 
 Profilul opțional coverage-audit măsoară execuția codului principal, separat de
-verdictul testelor. [Ghidul de acoperire](../quality/Test_Coverage.md) explică
+verdictul testelor. [Ghidul de acoperire](../../quality/Test_Coverage.md) explică
 numitorii, cohortele și limitele interpretării.
 
 <details>
@@ -453,7 +453,7 @@ Comenzile nu activează selecțiile E2E; nu le combinați cu profiluri live.
 <a id="explicit-configuration"></a>
 ## Configurație explicită
 
-[ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java)
+[ConfigManager](../../../atf-core/src/main/java/com/support/config/ConfigManager.java)
 încarcă implicit resursa framework.properties din classpath. Un fișier explicit
 înlocuiește acea resursă; trebuie să ofere setările consumatorului selectat.
 Proprietățile JVM individuale au în continuare prioritate.
@@ -485,7 +485,7 @@ presupunerea că fiecare proces separat de test are același director curent.
 <a id="output-and-evidence"></a>
 ## Rezultate și dovezi
 
-[Arhiva artefactelor](../../artifacts/reports/README.md) definește clasificarea rapoartelor,
+[Arhiva artefactelor](../../../artifacts/reports/README.md) definește clasificarea rapoartelor,
 integritatea copiilor și verificările explicite ale instrumentelor de mentenanță.
 Rulează selecția sa Node când schimbi colectorul; guvernanța Java nu execută acel CLI.
 
@@ -515,4 +515,4 @@ Consemnează în feedback punctul sursei, comanda exactă, suita selectată, num
 nou executate, cazurile omise și verificările neexecutate. Un raport copiat sau un
 director redenumit nu reprezintă o rulare nouă.
 
-Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](../testing/Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.
+Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](../Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.

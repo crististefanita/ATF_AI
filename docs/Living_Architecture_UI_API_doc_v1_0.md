@@ -13,14 +13,14 @@ Markdown este sursa canonică, identificată în HTML prin amprenta SHA-256.
 Șapte module Maven separă contractele comune, execuția REST, cele două adaptoare
 UI, raportarea, guvernanța și testele aplicației. Pachetele publice urmează
 responsabilitățile: `com.support`, `com.ui`, `com.api`, `com.reporting` și
-`com.atf.governance`. [Arhitectura](Architecture.md) deține harta dependențelor.
+`com.atf.governance`. [Arhitectura](architecture/Architecture.md) deține harta dependențelor.
 
 | Întrebarea cititorului | Ghid responsabil |
 |---|---|
-| Ce bibliotecă pot reutiliza? | [Module și limite](Architecture.md) |
+| Ce bibliotecă pot reutiliza? | [Module și limite](architecture/Architecture.md) |
 | Ce dovedește o selecție de teste? | [Strategia de testare](testing/Testing.md) |
-| Unde găsesc comenzile și pregătirea browserului? | [Rețete de execuție](execution/Testing_Commands.md) |
-| Cum separ fluxurile de validări? | [Proiectarea testelor](practices/Test_Design_Best_Practices.md) |
+| Unde găsesc comenzile și pregătirea browserului? | [Rețete de execuție](testing/execution/Testing_Commands.md) |
+| Cum separ fluxurile de validări? | [Proiectarea testelor](governance/guides/practices/Test_Design_Best_Practices.md) |
 | Cine păstrează rapoartele și rezultatele? | [Publicarea rapoartelor](../artifacts/reports/README.md) |
 | Ce obligații rămân neînchise? | [Feedback](feedback/README.md) și matricea de principii de mai jos |
 

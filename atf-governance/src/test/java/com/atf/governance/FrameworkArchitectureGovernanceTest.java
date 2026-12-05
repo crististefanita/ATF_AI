@@ -62,7 +62,7 @@ public class FrameworkArchitectureGovernanceTest {
         Assert.assertEquals(report.split(Pattern.quote("-Dtest=FrameworkArchitectureGovernanceTest"), -1).length - 1, 1);
         Assert.assertEquals(report.split(Pattern.quote("-Dtest=DocumentationGovernanceTest"), -1).length - 1, 1);
         Assert.assertTrue(report.contains("Failure meaning: A concrete SDK"));
-        Assert.assertTrue(report.contains("Owner: docs/Architecture.md#provider-composition"));
+        Assert.assertTrue(report.contains("Owner: docs/architecture/Architecture.md#provider-composition"));
         Assert.assertTrue(report.contains("Confirm the deletion was intentional"));
         Assert.assertTrue(report.contains("Owner: docs/governance/Code_And_Documentation_Policy.md#existing-test-quality"));
         Assert.assertTrue(report.contains("Repair hint: Correct the source-relative destination"));

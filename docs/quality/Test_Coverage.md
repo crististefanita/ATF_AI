@@ -90,7 +90,7 @@ evidența cohortelor la `coverage/cohorts.json` și raportul JaCoCo la
 HTML-ul Extent nativ își păstrează tipul extent/. Validează cohorta, numitorul și
 completitudinea măsurării din controlul cu scop propriu și rezultatele native.
 
-Rulați [rețetele colapsate de acoperire](../execution/Testing_Commands.md#coverage-audit)
+Rulați [rețetele colapsate de acoperire](../testing/execution/Testing_Commands.md#coverage-audit)
 manual dintr-o copie izolată de validare când reproduceți producătorul nativ.
 Profilul scrie date per modul în
 target/coverage/jacoco.exec și HTML/XML/CSV în target/coverage/report.

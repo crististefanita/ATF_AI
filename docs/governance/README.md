@@ -18,10 +18,10 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Cum se revizuiesc codul, testele existente și documentația? | [Politica pentru cod și documentație](Code_And_Documentation_Policy.md) |
 | Cum înțeleg un eșec și verific remedierea lui? | [Diagnosticarea eșecurilor și controale negative exacte](guides/Failure_Diagnostics.md) |
 | Cum se păstrează echivalența documentelor în engleză și română? | [Edițiile documentației](Readme_Editions.md) |
-| Ce modul gestionează contractul modificat? | [Arhitectură](../Architecture.md) și ghidul de modul indicat |
+| Ce modul gestionează contractul modificat? | [Arhitectură](../architecture/Architecture.md) și ghidul de modul indicat |
 | Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../testing/Testing.md) |
 | Ce rămâne nerezolvat și ce ar închide constatarea? | [Feedback](../feedback/README.md) |
-| Unde se fac validarea și sincronizarea? | [Dezvoltare](../execution/Development.md) |
+| Unde se fac validarea și sincronizarea? | [Dezvoltare](../testing/execution/Development.md) |
 | Ce practici pentru cod și teste au verificări executabile? | [Politica importurilor, responsabilităților și regresiilor stabile](Code_And_Documentation_Policy.md) |
 | Cum sunt separate rapoartele generate de sursele menținute? | [Artefacte](../../artifacts/README.md) și [arhiva rapoartelor](../../artifacts/reports/README.md) |
 
@@ -99,7 +99,7 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 
 Vezi [responsabilitatea testelor și migrarea pachetelor](../testing/Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
 
-[Standardul documentației](../practices/Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
+[Standardul documentației](guides/practices/Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
 
 [Adoptarea reviziei portabile](guides/Portable_Review_Adoption.md) deține trierea
 candidaților și dovezile necesare unei reguli reutilizate în alt proiect.

@@ -96,15 +96,15 @@ public final class MarkdownDocumentationRules {
         for (String legacy : List.of("docs/testing/Development.md", "docs/testing/Testing_Commands.md",
                 "docs/testing/Test_Design_Best_Practices.md", "docs/governance/guides/Documentation_Best_Practices.md")) {
             if (Files.exists(root.resolve(legacy))) violations.add(legacy
-                    + ":1 DOC-OWNER-LOCATION move the guide to docs/execution or docs/practices and follow its index");
+                    + ":1 DOC-OWNER-LOCATION move the guide to docs/testing/execution or docs/governance/guides/practices and follow its index");
         }
         String edition = readmeEdition(root, violations);
         DocumentationExecutionRules.Inventory execution = DocumentationExecutionRules.inventory(root);
         Set<Path> diagramDocuments = new HashSet<>();
-        List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/Architecture.md",
-                "docs/architecture/README.md", "docs/execution/README.md", "docs/practices/README.md", "docs/testing/README.md",
-                "docs/practices/Test_Design_Best_Practices.md", "docs/practices/Documentation_Best_Practices.md",
-                "docs/testing/Testing.md", "docs/execution/Testing_Commands.md", "docs/execution/Development.md", "docs/feedback/README.md",
+        List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/architecture/Architecture.md",
+                "docs/architecture/README.md", "docs/testing/execution/README.md", "docs/governance/guides/practices/README.md", "docs/testing/README.md",
+                "docs/governance/guides/practices/Test_Design_Best_Practices.md", "docs/governance/guides/practices/Documentation_Best_Practices.md",
+                "docs/testing/Testing.md", "docs/testing/execution/Testing_Commands.md", "docs/testing/execution/Development.md", "docs/feedback/README.md",
                 "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/guides/Failure_Diagnostics.md",
                 "atf-atlas/README.md", "atf-atlas/Coverage_Map.md", LIVING + ".md", LIVING + ".html"));
         for (String module : GovernanceFiles.MODULES) required.add(module + "/README.md");
@@ -166,7 +166,7 @@ public final class MarkdownDocumentationRules {
                     }
                 }
             }
-            if ((relative.equals("README.md") || relative.equals("docs/Architecture.md"))
+            if ((relative.equals("README.md") || relative.equals("docs/architecture/Architecture.md"))
                     && !diagramDocuments.contains(file)) {
                 violations.add(relative + ":1 DOC-DIAGRAM include a maintained module or runtime diagram");
             }

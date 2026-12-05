@@ -3,8 +3,8 @@
 # Strategia de testare
 
 Alegeți comportamentul protejat, modulul responsabil și cea mai mică verificare
-care îl poate observa. Strategia explică dovada; [ghidul comenzilor](../execution/Testing_Commands.md)
-deține rețetele de execuție, iar [ghidul de proiectare](../practices/Test_Design_Best_Practices.md) deține structura testelor.
+care îl poate observa. Strategia explică dovada; [ghidul comenzilor](execution/Testing_Commands.md)
+deține rețetele de execuție, iar [ghidul de proiectare](../governance/guides/practices/Test_Design_Best_Practices.md) deține structura testelor.
 
 Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
 
@@ -66,7 +66,7 @@ flowchart LR
 - Săgețile continue arată execuția sau delegarea; ramurile furnizorilor sunt alternative.
 - API deține bugetele cererilor, reîncercările și aserțiunile asupra răspunsurilor.
 - Fiecare adaptor UI deține achiziția, interacțiunea și eliberarea browserului; rezultatul unui furnizor nu îl validează pe celălalt.
-- Configurația și raportarea susțin ambele căi; [Arhitectura](../Architecture.md) deține harta dependențelor.
+- Configurația și raportarea susțin ambele căi; [Arhitectura](../architecture/Architecture.md) deține harta dependențelor.
 
 </details>
 
@@ -81,7 +81,7 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Selecție independentă și înregistrări ale rulărilor
 
-Folosește [punctul de intrare independent](../execution/Testing_Commands.md#standalone-execution)
+Folosește [punctul de intrare independent](execution/Testing_Commands.md#standalone-execution)
 din rădăcina unui checkout cu sursa comisă. Catalogul local de încredere leagă
 profilul de comenzi fixe și ancore de sursă cu hash. Regăsirea planului afișează
 selecția, iar execuția gestionează izolarea și produce un pachet ignorat, identificat
@@ -141,7 +141,7 @@ Inventarul consemnează modulul responsabil, numele complet al clasei și motivu
 
 Începeți cu verificările responsabilului schimbat, apoi rulați selecția completă
 relevantă. Separați rezultatele focalizate de calificarea completă;
-[rețetele](../execution/Testing_Commands.md#selective-checks) și [politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc limitele operaționale.
+[rețetele](execution/Testing_Commands.md#selective-checks) și [politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc limitele operaționale.
 
 <a id="coverage-supports-review"></a>
 ## Acoperirea susține revizia
@@ -157,8 +157,8 @@ un contor într-un ToDo.
 ## Acceptanța aplicației
 
 Scenariile existente ale aplicației rulează doar cu configurarea explicită a mediului.
-[Rețetele scenariilor](../execution/Testing_Commands.md#application-journeys) dețin condițiile prealabile;
-[selecția UI păstrată](../execution/Testing_Commands.md#retained-product-ui-audit) deține inventarul scenariilor existente.
+[Rețetele scenariilor](execution/Testing_Commands.md#application-journeys) dețin condițiile prealabile;
+[selecția UI păstrată](execution/Testing_Commands.md#retained-product-ui-audit) deține inventarul scenariilor existente.
 
 | Direcție | Condiții prealabile | Oracol de acceptanță |
 |---|---|---|
@@ -180,12 +180,12 @@ independentă așteptat/observat; un caz negativ trece când respingerea intenț
 - Agregatul raportării acoperă selecția proprie de componente; celelalte module își păstrează rezultatele Surefire.
 - Raportul descrie domeniul executat; intrările controlate pentru prezentare nu dovedesc comportamentul aplicației.
 
-[Rețeta de publicare locală](../execution/Testing_Commands.md#publish-the-local-extent-reader)
+[Rețeta de publicare locală](execution/Testing_Commands.md#publish-the-local-extent-reader)
 publică agregatul raportării dintr-o singură rulare `all` cu starea `COMPLETE`.
 Raportul versionat se află în `artifacts/reports/local/`.
 
 [Contractul rapoartelor](../../artifacts/reports/README.md#retained-ui-report-publication)
-deține publicarea și păstrarea. Folosiți [rețetele raportării](../execution/Testing_Commands.md#reporting-acceptance)
+deține publicarea și păstrarea. Folosiți [rețetele raportării](execution/Testing_Commands.md#reporting-acceptance)
 pentru verificările selectate ale integrării și raportului.
 
 <a id="read-the-right-detail"></a>
@@ -193,10 +193,10 @@ pentru verificările selectate ale integrării și raportului.
 
 | Decizie | Ghid responsabil |
 |---|---|
-| Pregătiți browsere, configurați o rulare sau selectați comenzi | [Ghidul comenzilor](../execution/Testing_Commands.md) |
-| Structurați fixture-uri, servicii, fluxuri și validări | [Proiectarea lizibilă a testelor](../practices/Test_Design_Best_Practices.md) |
+| Pregătiți browsere, configurați o rulare sau selectați comenzi | [Ghidul comenzilor](execution/Testing_Commands.md) |
+| Structurați fixture-uri, servicii, fluxuri și validări | [Proiectarea lizibilă a testelor](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](Module_Test_Ownership.md) |
-| Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](../execution/Development.md) |
+| Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](execution/Development.md) |
 
 Invocă punctul de intrare independent din checkout-ul cu sursa comisă și rulează
 rețetele native manuale din rădăcina reactorului unei copii de validare. Păstrează

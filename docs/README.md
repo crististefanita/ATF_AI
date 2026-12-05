@@ -10,8 +10,8 @@ Alege ghidul după decizia pe care trebuie să o iei. POM-ul părinte declară m
 |---|---|
 | Înțelege modulele, furnizorii și contractele UI/API | [Arhitectură](architecture/README.md) |
 | Alege testul minim și interpretează dovada | [Testare](testing/README.md) |
-| Rulează o selecție sau sincronizează o schimbare verificată | [Execuție](execution/README.md) |
-| Proiectează un test lizibil sau revizuiește un document | [Practici de inginerie](practices/README.md) |
+| Rulează o selecție sau sincronizează o schimbare verificată | [Execuție](testing/execution/README.md) |
+| Proiectează un test lizibil sau revizuiește un document | [Practici de inginerie](governance/guides/practices/README.md) |
 | Revizuiește o regulă, o ediție sau o schimbare protejată | [Guvernanță](governance/README.md) |
 | Consultă dovezile de calitate și rapoartele Extent păstrate | [Calitate](quality/README.md) · [Artefacte](../artifacts/README.md) |
 | Găsește lucrările deschise și criteriile de închidere | [Feedback](feedback/README.md) |
@@ -37,14 +37,14 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse de adevăr</strong></summary>
 
-[POM părinte](../pom.xml) · [Responsabilii modulelor](Architecture.md#module-ownership) · [Responsabilii testelor](testing/Module_Test_Ownership.md).
+[POM părinte](../pom.xml) · [Responsabilii modulelor](architecture/Architecture.md#module-ownership) · [Responsabilii testelor](testing/Module_Test_Ownership.md).
 
 </details>
 
 <a id="module-owners"></a>
 ## Responsabilii modulelor
 
-[Prezentarea frameworkului](../README.md) descrie reactorul. [Arhitectura](Architecture.md#module-ownership) explică dependențele. [Ghidul responsabilității testelor](testing/Module_Test_Ownership.md) identifică suitele native și limitele dovezilor.
+[Prezentarea frameworkului](../README.md) descrie reactorul. [Arhitectura](architecture/Architecture.md#module-ownership) explică dependențele. [Ghidul responsabilității testelor](testing/Module_Test_Ownership.md) identifică suitele native și limitele dovezilor.
 
 <a id="documentation-boundaries"></a>
 ## Limitele documentației

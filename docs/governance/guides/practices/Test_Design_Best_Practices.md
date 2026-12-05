@@ -4,8 +4,8 @@
 Un test explică intrarea, acțiunea și criteriul de acceptare. Fixture-ul gestionează
 contextul; serviciile și fluxurile exprimă operațiile produsului; validările
 explică rezultatul observat. Folosește numai straturile necesare subiectului.
-[Strategia de testare](../testing/Testing.md) alege nivelul de dovadă, iar
-[responsabilitatea modulelor](../testing/Module_Test_Ownership.md) alege proprietarul.
+[Strategia de testare](../../../testing/Testing.md) alege nivelul de dovadă, iar
+[responsabilitatea modulelor](../../../testing/Module_Test_Ownership.md) alege proprietarul.
 
 <a id="purpose-before-mechanics"></a>
 ## Scopul înaintea mecanicii
@@ -36,12 +36,12 @@ flowchart LR
 
 | Strat | Responsabilitate | Exemplu din proiect |
 |---|---|---|
-| Test | Scop, date și oracol vizibil | [Contractul acțiunilor](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
-| Fixture / date | Context, colaboratori și eliberare | [Fixture de audit](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
-| Serviciu / acțiuni | Operații ale aplicației | [Serviciu de înregistrare](../../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
-| Flux / componentă | Compune pași care au sens împreună | [Fluxul profilului](../../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
-| Pagină | Localizează și descrie interacțiuni | [Pagina contului](../../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
-| Validare | Așteptat/observat și diagnostic util | [Validări ale auditului](../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
+| Test | Scop, date și oracol vizibil | [Contractul acțiunilor](../../../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java) |
+| Fixture / date | Context, colaboratori și eliberare | [Fixture de audit](../../../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditFixture.java) |
+| Serviciu / acțiuni | Operații ale aplicației | [Serviciu de înregistrare](../../../../atf-tests/src/main/java/com/ui/support/service/RegistrationService.java) |
+| Flux / componentă | Compune pași care au sens împreună | [Fluxul profilului](../../../../atf-tests/src/main/java/com/ui/support/component/ProfileAccountComponent.java) |
+| Pagină | Localizează și descrie interacțiuni | [Pagina contului](../../../../atf-tests/src/main/java/com/ui/support/pages/AccountPage.java) |
+| Validare | Așteptat/observat și diagnostic util | [Validări ale auditului](../../../../atf-core/src/test/java/com/ui/contract/support/UiActionAuditAssertions.java) |
 
 Paginile păstrează locatori și operații; testele sau validările dețin verdictul
 de business. Această separare urmează [recomandările Selenium pentru pagini](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
@@ -56,7 +56,7 @@ Folosește `@BeforeMethod` pentru contextul fiecărei invocări și
 `@AfterTest` acoperă blocul XML `<test>`, nu o singură invocare. Vezi
 [semantica TestNG](https://testng.org/annotations.html).
 
-Exemplul este extras din [contractul executabil](../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java):
+Exemplul este extras din [contractul executabil](../../../../atf-core/src/test/java/com/ui/contract/UiEngineActionContractTest.java):
 
 ```java
 @BeforeMethod(alwaysRun = true)
@@ -136,11 +136,11 @@ eșecului și contraexemplele când extragi aceste verificări.
 
 | Responsabilitate | Proprietar menținut |
 |---|---|
-| Acceptanța produsului API | [UserValidation](../../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
-| Oracolele auditului înregistrării | [RegistrationContractValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
-| Datele trimise și invariantele copiilor | [RegistrationSubmissionValidation](../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
-| Dovezile facturilor și selectorii exacți | [Dovezi](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectori](../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
-| Auditul temporar al subiectului | [ValidationAudit](../../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
+| Acceptanța produsului API | [UserValidation](../../../../atf-tests/src/main/java/com/api/support/user/validation/UserValidation.java) |
+| Oracolele auditului înregistrării | [RegistrationContractValidation](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationContractValidation.java) |
+| Datele trimise și invariantele copiilor | [RegistrationSubmissionValidation](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/RegistrationSubmissionValidation.java) |
+| Dovezile facturilor și selectorii exacți | [Dovezi](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceContractValidation.java), [selectori](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/InvoiceSelectorValidation.java) |
+| Auditul temporar al subiectului | [ValidationAudit](../../../../atf-tests/src/main/java/com/ui/support/validation/contract/ValidationAudit.java) |
 
 Validatorul produsului este subiectul unui contract de componentă. Validatorul
 contractului verifică independent observații, limitele polling-ului, identitatea
@@ -190,7 +190,7 @@ negative rămân acceptate la această limită. Validatorul identității poziti
 și o valoare mai mare decât zero. Datele absente trebuie să producă o aserțiune
 care explică observația, în locul unei excepții de dereferențiere.
 
-[Contractul existent de identitate](../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
+[Contractul existent de identitate](../../../../atf-tests/src/test/java/com/api/tests/component/UserValidationContractTest.java)
 verifică ID-uri atribuite, absente, zero și negative cu răspunsuri în memorie.
 Verifică și limitele originale de acceptanță pentru răspuns, conținut și schemă.
 Acestea sunt verificări de componentă, nu dovezi ale acceptanței API reale.
@@ -203,7 +203,7 @@ comentariile și exemplele din șiruri rămân în afara regulii.
 Păstrează colaboratorii artificiali privați lângă contract când cer dependențe
 specifice testării. Introdu un serviciu sau flux pentru operații reale ori
 compoziție; folosește un validator pentru comparația independentă așteptat/observat.
-[Procesul de analiză statică](../quality/Static_Analysis.md) furnizează candidați
+[Procesul de analiză statică](../../../quality/Static_Analysis.md) furnizează candidați
 de revizie pentru dimensiune și duplicare, fără a trata numărul de linii drept corectitudine.
 
 <a id="additional-e2e-decision"></a>
@@ -219,11 +219,11 @@ cu un eșec al unui câmp obligatoriu. Verifică aceeași cauză, absența scrie
 ulterioare și zero trimiteri, fără browser. Aceasta dovedește oprirea locală;
 traseele existente rămân responsabile pentru înregistrarea și profilul reale.
 
-Păstrează lipsa și planul dovezii în [feedback](../feedback/README.md).
+Păstrează lipsa și planul dovezii în [feedback](../../../feedback/README.md).
 Adaugă un traseu după revizia lipsei și a mediului controlat, apoi actualizează
 împreună inventarul executabil, suita responsabilă și ghidurile EN/RO.
 
-[Validarea locală a colecțiilor API](../../atf-api/README.md#collection-validation)
+[Validarea locală a colecțiilor API](../../../../atf-api/README.md#collection-validation)
 exemplifică acest model: testul numește condiția, fixture-ul construiește răspunsul,
 iar observatorul verifică diagnosticul, ordinea și închiderea pașilor. Cazul
 negativ repară intrarea sau așteptarea și dovedește apoi acceptarea. Comparați

@@ -83,7 +83,7 @@ Core nu depinde de alt modul ATF.
 - Semnăturile publice Core rămân independente de tipurile SDK-urilor furnizorilor.
 - Fațada neutră de compatibilitate [TestListener](src/main/java/com/reporting/listener/TestListener.java) transmite evenimentele de ciclu de viață către implementarea selectată.
 
-Consultă [Arhitectură](../docs/Architecture.md) pentru compoziția furnizorilor și
+Consultă [Arhitectură](../docs/architecture/Architecture.md) pentru compoziția furnizorilor și
 secvența de execuție.
 
 <a id="configuration"></a>

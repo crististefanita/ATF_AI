@@ -4,7 +4,7 @@
 <a id="ownership-and-change-scope"></a>
 ## Responsabilitate și domeniul schimbării
 
-Folosește [limitele modulelor](../Architecture.md) existente. Contractele Core
+Folosește [limitele modulelor](../architecture/Architecture.md) existente. Contractele Core
 rămân independente de implementările browserelor și raportării. Cazurile de produs rămân în atf-tests. Fiecare bibliotecă deține verificările
 contractului său de execuție; politica transversală pentru surse și documentație
 aparține atf-governance. Zonele exclusiv de documentație nu au POM, sursă Java, raport generat sau furnizor runtime.
@@ -337,7 +337,7 @@ o regulă doar pentru obținerea unui raport verde.
 Căile și legăturile urmărite ale proiectului sunt relative la documentul
 responsabil sau rădăcina reactorului. Locațiile externe folosesc o suprascriere
 explicită furnizată de apelant sau un substituent declarat precum
-`${ATF_WORK_ROOT}/runs/...`, conform [Dezvoltării](../execution/Development.md#working-roles).
+`${ATF_WORK_ROOT}/runs/...`, conform [Dezvoltării](../testing/execution/Development.md#working-roles).
 Nu publica în sursă, configurație sau documentație un disc al stației de lucru,
 o partajare de rețea, URI de fișier local sau o rădăcină fixă a unui cont numit.
 Intrările dinamice ale directorului utilizatorului și intrările runtime explicite
@@ -392,7 +392,7 @@ de implementare sau execuție. Strategia canonică se află la docs/testing/Test
 singurul responsabil al strategiei, fără duplicat la docs/Testing.md. Directorul testing
 grupează strategia, rețetele și proiectarea testelor. Testing.md deține selecția
 verificărilor și limitele dovezilor;
-[ghidul de comenzi](../execution/Testing_Commands.md) legat deține rețetele reproductibile.
+[ghidul de comenzi](../testing/execution/Testing_Commands.md) legat deține rețetele reproductibile.
 
 Cerința DOC-STRATEGY-001: Testing.md folosește diagrame compacte `flowchart LR`
 pentru căile de execuție și secvența reviziei. Păstrează o întrebare per diagramă
@@ -608,14 +608,14 @@ Cerința TEST-DESIGN-001: testele descriu intrarea, acțiunea și verdictul.
 Fixture-urile dețin resursele pe invocare; validările dețin oracolul. Contractul
 acțiunilor folosește BeforeMethod și AfterMethod(alwaysRun=true), cu închidere
 reală. Guvernanța respinge AfterTest în acest rol și cleanup duplicat în corpul
-acestui contract. Folosește [ghidul de proiectare](../practices/Test_Design_Best_Practices.md)
+acestui contract. Folosește [ghidul de proiectare](guides/practices/Test_Design_Best_Practices.md)
 și [regula subiectului aplicației](../testing/Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
 ## Validarea aplicației
 
-Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](../practices/Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
+Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](guides/practices/Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
 
 <a id="document-roles"></a>
 ## Rolurile documentelor
@@ -780,7 +780,7 @@ Păstrați intrările și observațiile cu dovezile; nu renotați istoricul vech
 Cerința DOC-ROOT-001: README-ul principal trebuie să lege scopul, rolurile modulelor,
 execuția, configurația, verificarea și dovezile, cu acces direct și vizibil la
 [feedback](../feedback/README.md). Comenzile detaliate rămân colapsate;
-[standardul documentației](../practices/Documentation_Best_Practices.md) deține prezentarea.
+[standardul documentației](guides/practices/Documentation_Best_Practices.md) deține prezentarea.
 
 <a id="directory-file-budget"></a>
 ## Bugetul fișierelor pe director

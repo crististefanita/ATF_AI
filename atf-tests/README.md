@@ -113,7 +113,7 @@ flowchart LR
 
 </details>
 
-Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsului și contractelor. ValidationAudit înregistrează dovada subiectului și restituie reporterul invocării. Vezi [ghidul proiectării testelor](../docs/practices/Test_Design_Best_Practices.md#application-validation-layer) pentru proprietari și ciclul de viață.
+Cazurile API apelează UserValidation; cazurile UI folosesc validatorii produsului și contractelor. ValidationAudit înregistrează dovada subiectului și restituie reporterul invocării. Vezi [ghidul proiectării testelor](../docs/governance/guides/practices/Test_Design_Best_Practices.md#application-validation-layer) pentru proprietari și ciclul de viață.
 
 <a id="execution"></a>
 ## Execuție

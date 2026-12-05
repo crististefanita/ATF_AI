@@ -247,7 +247,7 @@ public final class GovernanceFiles {
                 "The captured review archive differs from its manifest or loses a declared original payload.",
                 "Restore the original ZIP and declared per-entry digests; preserve source revision, language and source path. Do not edit or translate captured review bytes to satisfy a current guide. Recheck container and payload identities independently; preserved narratives do not certify their historical test assertions.",
                 "docs/quality/Review_Evidence.md#verification", "FeedbackGovernanceTest");
-        String structure = "docs/Architecture.md";
+        String structure = "docs/architecture/Architecture.md";
         help(result, "DIRECTORY-FILE-LIMIT",
                 "An authored documentation or verification directory exceeds eight direct files, including helpers and READMEs.",
                 "Group by an actual responsibility, update imports, suites and relative links, and preserve the executable inventory. Count files, not nested types or descendant directories; generated output is outside the source inventory.",
@@ -289,7 +289,7 @@ public final class GovernanceFiles {
                 "Move executable Maven recipes to Testing_Commands.md and link their purpose from the strategy. Keep boundary selection, observable oracles and proof limits visible; a literal example or comment is not an executable recipe. Recheck the rejected recipe and repaired source.",
                 policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
         help(result, "DOC-OWNER-LOCATION",
-                "Keep one document at its maintained owner. Move work and commands to docs/execution or practices to docs/practices, then repair incoming links.",
+                "Keep one document at its maintained owner. Move work and commands to docs/testing/execution or practices to docs/governance/guides/practices, then repair incoming links.",
                 "docs/README.md", documentation);
         help(result, "DOC-STRATEGY-LOCATION",
                 "The canonical testing strategy is missing, remains only at the legacy route or has a duplicate root copy.",
@@ -370,7 +370,7 @@ public final class GovernanceFiles {
         help(result, "TEST-INVOCATION-CLEANUP TEST-LIFECYCLE-READABILITY",
                 "The scoped action contract loses per-invocation fixture release or repeats cleanup inside its test bodies.",
                 "Own the audit fixture with BeforeMethod and AfterMethod(alwaysRun=true), and keep a real close call in teardown. AfterTest runs at the XML test scope and does not replace invocation cleanup. Keep test bodies focused on input, action and validation; resource mechanics and necessary try/finally remain in owned fixture helpers. Recheck the negative and repaired source plus actual fixture failure/idempotence cases.",
-                "docs/practices/Test_Design_Best_Practices.md#invocation-lifecycle", architecture);
+                "docs/governance/guides/practices/Test_Design_Best_Practices.md#invocation-lifecycle", architecture);
         help(result, "APPLICATION-TEST-SUBJECT",
                 "An annotated application test uses only framework types and has no resolved application-owned subject.",
                 "Move neutral behavior to Core, one-provider browser contracts to that adapter and installed-provider/source comparisons to governance. Keep real product models, pages, services and their tests in atf-tests. Unused imports, examples or a renamed package do not establish ownership; do not add a dummy product reference to silence the guard. Review the actual assertions, update owned suites and preserve the invocation mapping before rechecking the repaired case.",
@@ -378,7 +378,7 @@ public final class GovernanceFiles {
         help(result, "APPLICATION-VALIDATION-LAYER",
                 "An application test mixes scenario orchestration with low-level acceptance assertions.",
                 "Move the exact expected/observed, schema, HTTP status and rejection oracles into com.api.support.user.validation or com.ui.support.validation helpers in atf-tests/main. Keep the original conditions, cause identity, budgets and negative examples; do not replace assertions with an empty wrapper or catch-and-ignore. Tests call named validations. Temporary audit bindings must return before result listeners run. Recheck the counterexample and repaired source, then rerun the affected native cases.",
-                "docs/practices/Test_Design_Best_Practices.md#application-validation-layer", architecture);
+                "docs/governance/guides/practices/Test_Design_Best_Practices.md#application-validation-layer", architecture);
         help(result, "TESTS-NAMESPACE",
                 "The application module has a third package family or contains a misplaced framework check.",
                 "Keep application sources below com.api or com.ui. Place annotated cases under tests, business helpers under support and justified provider integration under ui.tests.integration. Move library-only checks to their module; review exact identity/owner migrations and preserve historical evidence.",

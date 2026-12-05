@@ -71,7 +71,7 @@ leagă observații, contraexemple, corecții și cunoaștere revizuită.
 deține faptele configurației în spatele fațadei Markdown existente.
 
 [Regulile Markdown comune](../docs/governance/shared/README.md#reuse-and-local-responsibility)
-parsează ancore, fragmente de cod, celule de tabel și secțiuni colapsabile. [Contractul fragmentelor](../docs/practices/Documentation_Best_Practices.md#fragment-truth)
+parsează ancore, fragmente de cod, celule de tabel și secțiuni colapsabile. [Contractul fragmentelor](../docs/governance/guides/practices/Documentation_Best_Practices.md#fragment-truth)
 definește țintele acceptate și verificările contextelor literale.
 
 <a id="ownership"></a>

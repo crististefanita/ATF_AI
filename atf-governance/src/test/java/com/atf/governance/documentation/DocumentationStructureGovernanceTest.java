@@ -38,7 +38,7 @@ public class DocumentationStructureGovernanceTest {
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             assertValid(MarkdownDocumentationRules.validateCompilableExamples(fixture.root));
             Path legacyRecipes = fixture.root.resolve("docs/testing/Testing_Commands.md");
-            Files.copy(fixture.root.resolve("docs/execution/Testing_Commands.md"), legacyRecipes);
+            Files.copy(fixture.root.resolve("docs/testing/execution/Testing_Commands.md"), legacyRecipes);
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-OWNER-LOCATION", "docs/testing/Testing_Commands.md");
             Files.delete(legacyRecipes);
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
@@ -139,7 +139,7 @@ public class DocumentationStructureGovernanceTest {
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-ANCHOR");
             romanian.write(path, original.replace("-->", "-.->"));
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-PARITY");
-            romanian.write(path, original.replace("docs/Architecture.md", "docs/testing/Testing.md"));
+            romanian.write(path, original.replace("docs/architecture/Architecture.md", "docs/testing/Testing.md"));
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-PARITY");
             String provider = "atf-playwright/README.md";
             romanian.write(provider, Files.readString(romanian.root.resolve(provider))
@@ -272,7 +272,7 @@ public class DocumentationStructureGovernanceTest {
     @Test
     public void validatorRejectsMissingLinkTargetsAndMissingFragments() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "README.md", "\n[Missing](docs/Missing.md)\n[Missing fragment](docs/Architecture.md#absent)\n");
+            append(fixture, "README.md", "\n[Missing](docs/Missing.md)\n[Missing fragment](docs/architecture/Architecture.md#absent)\n");
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(failures, "DOC-LINK");
             assertFinding(failures, "DOC-ANCHOR");
@@ -287,10 +287,10 @@ public class DocumentationStructureGovernanceTest {
                 Set.of("module-boundary", "module-boundary-1", "module-boundary-1-1", "module-boundary-2"),
                 "Custom anchors do not consume GitHub heading counters; real heading collisions still receive unique suffixes.");
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            append(fixture, "docs/Architecture.md", "\n## Details\n\n## Details\n\n<a id=\"stable-contract\"></a>\n");
+            append(fixture, "docs/architecture/Architecture.md", "\n## Details\n\n## Details\n\n<a id=\"stable-contract\"></a>\n");
             fixture.write("docs/Space guide.md", "# Space guide\n\n## Runtime\n");
-            append(fixture, "README.md", "\n[Repeated](docs/Architecture.md#details-1)\n"
-                    + "[Explicit](docs/Architecture.md#stable-contract)\n[Encoded](docs/Space%20guide.md#runtime)\n");
+            append(fixture, "README.md", "\n[Repeated](docs/architecture/Architecture.md#details-1)\n"
+                    + "[Explicit](docs/architecture/Architecture.md#stable-contract)\n[Encoded](docs/Space%20guide.md#runtime)\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
     }
@@ -340,7 +340,7 @@ public class DocumentationStructureGovernanceTest {
     @Test
     public void validatorRejectsOpenFencesEmptyDiagramsAndMissingArchitectureDiagrams() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
-            fixture.write("docs/Architecture.md", "# Architecture\n\nRuntime contracts.\n");
+            fixture.write("docs/architecture/Architecture.md", "# Architecture\n\nRuntime contracts.\n");
             append(fixture, "README.md", "\n```mermaid\nflowchart LR\n```\n\n~~~java\nclass Unclosed {}\n");
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(failures, "DOC-FENCE");
@@ -383,7 +383,7 @@ public class DocumentationStructureGovernanceTest {
     public void validatorAcceptsReferenceLinksAndIgnoresLinksInsideCodeSpans() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "README.md", "\n[Guide][g]\n[Architecture][]\n[g]\n![Diagram][d]\n"
-                    + "\n[g]: docs/Architecture.md#runtime\n[Architecture]: docs/Architecture.md\n[d]: docs/Architecture.md\n"
+                    + "\n[g]: docs/architecture/Architecture.md#runtime\n[Architecture]: docs/architecture/Architecture.md\n[d]: docs/architecture/Architecture.md\n"
                     + "\n`[Guide](missing.md)`\n``[Guide](missing.md) and `[g]: missing.md` ``\n"
                     + "\n`[g]: missing.md`\n``[literal][absent]``\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
@@ -394,7 +394,7 @@ public class DocumentationStructureGovernanceTest {
     public void validatorRejectsUndefinedExplicitReferencesAndFencedDiagramExamples() throws Exception {
         try (GovernanceFiles.Fixture fixture = documentation()) {
             append(fixture, "README.md", "\n[Guide][absent]\n");
-            fixture.write("docs/Architecture.md", "# Architecture\n\n## Runtime\n\n````markdown\n```mermaid\nflowchart LR\nA --> B\n```\n````\n");
+            fixture.write("docs/architecture/Architecture.md", "# Architecture\n\n## Runtime\n\n````markdown\n```mermaid\nflowchart LR\nA --> B\n```\n````\n");
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(failures, "DOC-LINK");
             assertFinding(failures, "DOC-DIAGRAM");

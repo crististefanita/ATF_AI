@@ -89,7 +89,7 @@ din rădăcină rulează o singură dată selecțiile locale și păstrează rez
 Profilul aggregate aparține acum modulului reporting. Raportul său Extent acoperă
 selecția locală a modulului reporting. Nu reprezintă întregul reactor; rapoartele
 Surefire originale rămân dovada celorlalți proprietari. Vezi
-[rețetele de execuție](../execution/Testing_Commands.md) pentru selecțiile exacte.
+[rețetele de execuție](execution/Testing_Commands.md) pentru selecțiile exacte.
 
 <a id="verification-package-map"></a>
 ## Harta pachetelor de verificare
@@ -200,4 +200,4 @@ Reconstruiește părintele, Core și API dintr-un singur checkpoint validat;
 compară conținutul rezolvat de consumator cu pachetele acceptate. Împachetarea
 cu skipTests pregătește producătorul, fără să reprezinte altă execuție de teste.
 
-Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](../practices/Test_Design_Best_Practices.md#application-validation-layer).
+Reperul stratului de validare păstrează metodele anterioare și adaugă patru contraexemple API locale și o metodă de guvernanță. Validatorii produsului și oracolele contractelor aparțin helperelor din main; cazurile adnotate păstrează orchestrarea și dublurile private. Vezi [limitele validării](../governance/guides/practices/Test_Design_Best_Practices.md#application-validation-layer).
