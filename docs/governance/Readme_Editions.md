@@ -4,9 +4,6 @@ The following contract is for edition maintainers. Project readers can start
 with the [ATF_AI overview](../../README.md); reviews and evidence belong to
 [artifacts](../quality/Review_Evidence.md).
 
-<details>
-<summary><strong>Technical contract for edition maintenance</strong></summary>
-
 ## Ownership and scope
 
 The main branch owns the English framework and documentation. The main_RO branch
@@ -74,9 +71,14 @@ flowchart LR
 Use current local tracking refs or pass two commit IDs for release qualification.
 The runner pins both commits and their Git bases before it prepares either reactor.
 
+<details>
+<summary><strong>Run paired edition qualification</strong></summary>
+
 ```powershell
 node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 ```
+
+</details>
 
 The temporary checkout for each edition receives the other edition as its explicit peer. After reactor preparation,
 one unfiltered TestNG suite runs per commit. The runner requires all declared classes, matching invocation totals and zero failures or skips.
@@ -189,5 +191,3 @@ Its required dimensions are language, meaning, conditions, facts, links, diagram
 and disclosures. Missing, duplicate, foreign, partial or stale entries fail.
 The declared reviewer remains responsible for semantic quality that deterministic
 checks cannot establish. A passing pair check has exactly those stated limits.
-
-</details>
