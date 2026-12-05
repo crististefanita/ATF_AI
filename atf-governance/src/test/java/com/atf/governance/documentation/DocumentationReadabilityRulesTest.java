@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import atf.governance.markdown.MarkdownSource;
 import com.atf.governance.GovernanceFiles;
 
 import org.testng.Assert;
@@ -130,7 +131,8 @@ public class DocumentationReadabilityRulesTest {
     }
 
     @Test
-    public void diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints() {
+    public void diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints() throws Exception {
+        assertPolicyReviewGraphControls();
         String graph = "# Guide\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA -->|uses| B\n```\n\n";
         String legend = "<details>\n<summary>Legend: ownership</summary>\n\n- Arrows show delegation.\n- Vendor details stay with the provider.\n\n</details>\n";
         for (String broken : List.of("", "Unrelated text.\n\n" + legend,
@@ -149,6 +151,34 @@ public class DocumentationReadabilityRulesTest {
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of((graph + legend).split("\\n", -1))).isEmpty());
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md",
                 List.of((graph + legend.replace("<details>", "<details data-note=\"the word open is data\">")).split("\\n", -1))).isEmpty());
+    }
+
+    private static void assertPolicyReviewGraphControls() throws Exception {
+        String policy = Files.readString(GovernanceFiles.root().resolve(DocumentationPresentationRules.POLICY)).replace("\r\n", "\n");
+        List<String> lines = policy.lines().toList();
+        var graph = MarkdownSource.parse(policy).blocks().stream()
+                .filter(block -> block.language().equals("mermaid")).findFirst().orElseThrow();
+        String mermaid = String.join("\n", lines.subList(graph.start() - 1, graph.end()));
+        String hidden = "<details>\n<summary><strong>Secondary material</strong></summary>\n\n"
+                + mermaid + "\n\n</details>";
+        String missingLoop = mermaid.lines().filter(line -> !line.strip().startsWith("Gap -->"))
+                .collect(java.util.stream.Collectors.joining("\n"));
+        var references = MarkdownSource.parse(policy).disclosures().stream()
+                .filter(block -> block.start() > graph.end()).skip(1).findFirst().orElseThrow();
+        String referenceBlock = String.join("\n", lines.subList(references.start() - 1, references.end()));
+        String openReferences = referenceBlock.replaceFirst("<details>", "<details open>");
+        String twoNodes = mermaid.lines().limit(4).collect(java.util.stream.Collectors.joining("\n")) + "\n```";
+        Assert.assertEquals(DocumentationPresentationRules.validate(DocumentationPresentationRules.POLICY, lines), List.of());
+        for (String invalid : List.of(policy.replace(mermaid, hidden), policy.replace(mermaid, missingLoop),
+                policy.replace(mermaid, twoNodes), policy.replace(mermaid, "<!--\n" + mermaid + "\n-->"),
+                policy.replaceFirst("(?m)^- \\[.*]\\(\\.\\./architecture/Architecture\\.md\\)$", "<!-- $0 -->"),
+                policy.replace(referenceBlock, openReferences))) {
+            Assert.assertNotEquals(invalid, policy, "Each control must mutate the maintained policy.");
+            var findings = DocumentationPresentationRules.validate(DocumentationPresentationRules.POLICY, invalid.lines().toList());
+            assertFinding(findings, "DOC-POLICY-FLOW", "DOC-POLICY-FLOW");
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("separate closed disclosures"));
+        }
+        Assert.assertEquals(DocumentationPresentationRules.validate(DocumentationPresentationRules.POLICY, lines), List.of());
     }
 
     private static void assertSchematicLegendControls(String graph, String legend) {

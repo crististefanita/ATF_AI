@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<translation-review version="1" method="source-grounded-full-text" reviewer="Codex collaborative source-grounded review" retrieval-sha256="2d53c8d83a9eac424596be8b80ce5659a42e8681c3395d096b653d8762af321c">
+<translation-review version="1" method="source-grounded-full-text" reviewer="Codex collaborative source-grounded review" retrieval-sha256="fd66fe5da88aad857da07ee1cf91db080b9390b32b9a3e33656712e44298bbb1">
   <document path="README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="6e16da851e199758f0099dd58fa3f3ba534bcdd1aaccb338baf27563ed19e705" ro-sha256="7b2179935eb99979d2fb57e9599a35523c3eb133603a4f6165ae60402285c394"/>
   <document path="artifacts/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="20ff5e7f051991243d9f77cec369ca12c1128c25ff9613603def3e7c47ae7260" ro-sha256="0b665972e64ac9aba95223d274713f3b0259378c144f25eeb60644dfceeee676"/>
   <document path="atf-atlas/intake/Project_Map_Template.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="6823ed43b77cef5f0ab425d24959c3234bfa01a48bba74bed854345c9e88c13a" ro-sha256="ca107ef6f6e2cf01f77fe3a24386a3ea56c668337305b6752e4087ff6a0c1e26"/>
@@ -44,11 +44,11 @@
     en-sha256="22a1e5fd955d6944c2abb049d279c8f5631b6cfe1ff6ee4d97602ab28a65a531"
     ro-sha256="8af1be25b6b37a254b12d83f4c0f096e888f8a32e5bc3df91f9c2a8cb6286673"/>
   <document path="docs/feedback/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="530c1a3ccfb68ac8bb6b60c1cb46981a6413ec5c7aecabf5d41eba40794de7ab"
-    ro-sha256="4d5341c259972cefd8797cc1a1e24636ff9020c74c4f29d70f19326e7b859953"/>
+    en-sha256="90b4d32ab47702b4056266edceffe93aff769007c14ea25d2876bbcf5a9b7020"
+    ro-sha256="d7b4db58fe5596c27a73be9a0fddf37f23486eb3d3c481fadfa2f452cfdf040b"/>
   <document path="docs/governance/Code_And_Documentation_Policy.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="27f9609481e76b85176659c24aab94c45336b4d5d09f4cabcf589124c80c53c4"
-    ro-sha256="c9c70616d2217b22a8f4cd9148c157c37a28da36eae215f726482285d362cd67"/>
+    en-sha256="f41018e6494e2fc658896dd00be7309dfb70e60dcdbf4f8431de212447b4ab8e"
+    ro-sha256="98d4a46422ed49b903df52ff99f29f5546f310593d2bf77c710194d3c1943116"/>
   <document path="docs/governance/guides/practices/Documentation_Best_Practices.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="a651377ad46c58183910b921427b81cca7b0154a776c9ccf0a503b2d655f1d79"
     ro-sha256="118a7ec4f11515f235792d1d9733c76a3af54e4fa65e5bdde5c44419a3ebad71"/>

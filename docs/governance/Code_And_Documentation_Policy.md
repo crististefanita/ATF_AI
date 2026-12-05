@@ -2,7 +2,8 @@
 
 ## At a glance
 
-Use this policy to identify the rule and its owner. Follow the owner guide for examples and complete commands.
+Find the rule, the evidence it requires and the person who owns the decision.
+Use the owner guides for examples and complete commands.
 
 | Review task | Start here |
 |---|---|
@@ -23,11 +24,42 @@ Strengthen existing tests and their useful fixtures before adding another
 execution surface. Do not restore historical skill facades, routing catalogs,
 MCP/Atlas Java validators or generated-test infrastructure through policy work.
 
+<a id="owned-change-flow"></a>
 ## Review a change at its owner
 
-Use this checklist for the affected contract rather than copying it into each
-module README. Review the implementation, POM, existing tests and owner guide
-together before interpreting an old TODO or run report.
+Review the change at its source. Use the smallest selection that can observe
+the affected behavior, then decide whether the evidence is sufficient to update
+the owner guide or keep a gap open.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Owner["Owner"] -->|selects| Proof["Scoped check"]
+    Proof -->|produces| Review{"Proof enough?"}
+    Review -->|yes| Contract["Owner guide"]
+    Review -->|no| Gap["Active gap"]
+    Gap -->|revisits| Owner
+```
+
+<details>
+<summary><strong>Legend — decisions and feedback</strong></summary>
+
+- Labelled arrows show review handoffs. The owner selects the check and interprets its evidence.
+- Sufficient evidence updates the owner guide. An unmet criterion becomes active feedback and returns to the owner.
+- Source checks protect structure. The reviewer confirms behavior, translated meaning and readability within the inspected scope.
+
+</details>
+
+<details>
+<summary><strong>References — source, verification and feedback</strong></summary>
+
+- [Module boundaries](../architecture/Architecture.md)
+- [Testing strategy](../testing/Testing.md)
+- [Active feedback](../feedback/README.md)
+
+</details>
+
+Check the affected contract before interpreting a previous run or TODO.
 
 - [ ] The change has one clear module/document owner and preserves the dependency
   direction; vendor conversions remain in their adapter.
@@ -267,6 +299,10 @@ Keep essential purpose and preconditions visible before the diagram. Literal
 examples and commented diagrams are data; a mere nonempty legend is not proof
 that its explanation matches the source. Inspect the actual rendering.
 Diagrams explain the POM or implementation; they do not replace either source.
+
+Requirement DOC-POLICY-FLOW: keep each policy diagram visible in its owning
+section, with a closed legend and separate closed source references. The change
+review graph must show the evidence decision and the return to the owner.
 
 Requirement DOC-PRESENT-003: write every maintained diagram legend as at least
 two unordered bullets, each with 3–45 visible words. Explain arrow meaning and
@@ -635,7 +671,7 @@ move an invariant with its negative and repaired controls, not by file length.
 Shared Markdown parsing belongs to the pinned Governance Kit. The facade retains
 localized heading data, document routes and native diagnostics.
 
-The Markdown entry point composes independent Living checks. J0 supplies the Markdown facts and link target validation. Local evaluators retain the framework’s source binding, vocabulary and diagnostic codes.
+The Markdown entry point composes independent Living checks. The pinned Governance Kit supplies Markdown facts and link target validation. Local evaluators retain the framework’s source binding, vocabulary and diagnostic codes.
 
 - The root evaluator preserves the existing projection type and ordered findings.
 - Shared parsing supplies the example-presence fact; the root owner evaluates placement.
@@ -665,11 +701,20 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend: source review boundary</strong></summary>
+<summary><strong>Legend — source review boundary</strong></summary>
 
 - Arrows show source capture and inspection.
 - The snapshot retains original UTF-8 bytes.
 - A candidate asks for review against the project's approved baseline; it does not establish a defect, application acceptance or observed rendering.
+
+</details>
+
+<details>
+<summary><strong>References — scope and execution</strong></summary>
+
+- [Portable review execution](guides/Portable_Review_Adoption.md#portable-review-execution)
+- [Governance module](../../atf-governance/README.md)
+- [Static analysis](../quality/Static_Analysis.md)
 
 </details>
 

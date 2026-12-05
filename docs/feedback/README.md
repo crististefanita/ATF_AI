@@ -88,6 +88,22 @@ testChanges:
     paths:
       - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+  - id: AI-POLICY-REVIEW-FLOW
+    status: ACTIVE
+    base: 558eb841740b66b5f59a4b3dce5c8d8242e93a70
+    expires: 2027-01-04
+    reason: Qualify the policy decision graph, adjacent owner references and refusal controls.
+    proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-POLICY-REVIEW-FLOW-RO
+    status: ACTIVE
+    base: b836e856b46eb2a4b2db6f4ae38c3fdef9ba772e
+    expires: 2027-01-04
+    reason: Qualify the policy decision graph, adjacent owner references and refusal controls.
+    proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
 ```
 
 </details>

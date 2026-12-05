@@ -678,7 +678,9 @@ public final class FrameworkArchitectureRules {
         boolean documentationOwner = source.namespace.equals("com.atf.governance.documentation")
                 && Set.of("DocumentationEditionRules.java", "DocumentationGovernanceFixtures.java", "DocumentationPresentationRules.java",
                 "DocumentationReadabilityRules.java", "DocumentationTechnologyRules.java", "DocumentationTranslationRules.java",
-                "MarkdownDocumentationRules.java", "DiagramStyleRules.java").contains(source.file.getFileName().toString());
+                "MarkdownDocumentationRules.java", "DiagramStyleRules.java",
+                "DocumentationLinkDiagnostics.java", "LivingHtmlRules.java", "LivingPrincipleRules.java")
+                .contains(source.file.getFileName().toString());
         boolean layoutOwner = source.namespace.equals("com.atf.governance.layout")
                 && source.file.getFileName().toString().equals("DirectoryLayoutRules.java");
         boolean apiDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.api")
