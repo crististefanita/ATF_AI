@@ -37,7 +37,6 @@ Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
 - Compare checkout preparation and native evidence handling with a second consumer before sharing the paired runner.
 - Evaluate optional summary emphasis through shared Markdown facts. Qualify a plain summary, an emphasized repair and inert example markup.
-- Qualify shared child-process cleanup with a hanging native command, a surviving descendant check and retained stdout. Keep each command and timeout in its owner.
 
 <details>
 <summary><strong>Retained routes for completed module decisions</strong></summary>

@@ -2,6 +2,7 @@ package com.atf.governance;
 
 import atf.core.json.JsonDocuments;
 import atf.governance.LibraryIdentity;
+import atf.governance.evidence.OwnedProcesses;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.publication.PublishedLibrary;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -19,14 +20,15 @@ public class SharedGovernanceAdoptionTest {
     @Test
     public void loadedPublicationsMatchPhysicalProvenance() throws Exception {
         Path root = GovernanceFiles.root();
-        JsonNode record = JsonDocuments.read(Files.readString(root.resolve("lib/library-provenance.json"))).required("governanceLibrary");
+        JsonNode metadata = JsonDocuments.read(Files.readString(root.resolve("lib/library-provenance.json")));
+        JsonNode record = metadata.required("governanceLibrary");
         Assert.assertEquals(record.required("policySchema").intValue(), 1);
         var inputs = new ArrayList<PublishedLibrary.SourceInput>();
         for (JsonNode input : record.required("producerInputFiles")) inputs.add(new PublishedLibrary.SourceInput(
                 text(input, "path"), text(input, "sha256")));
         JsonNode proof = record.required("nativeQualification");
         for (String suite : List.of("jvm.JavaSourceContextTest", "jvm.JavaLexicalFactsTest",
-                "documentation.links.MarkdownLinkSyntaxTest")) {
+                "documentation.links.MarkdownLinkSyntaxTest", "evidence.EvidenceChecksTest")) {
             String qualifiedSuite = "atf.governance." + suite;
             String source = "src/test/java/" + qualifiedSuite.replace('.', '/') + ".java";
             Assert.assertTrue(record.required("producerInputFiles").findValuesAsText("path").contains(source),
@@ -35,6 +37,9 @@ public class SharedGovernanceAdoptionTest {
                             .anyMatch(report -> report.asText().equals("TEST-" + qualifiedSuite + ".xml")),
                     "The producer qualification must include the original result for " + suite);
         }
+        Assert.assertTrue(java.util.stream.StreamSupport.stream(proof.required("caseIdentities").spliterator(), false)
+                        .anyMatch(test -> test.asText().equals("atf.governance.evidence.EvidenceChecksTest#aNativeTimeoutStopsItsOwnedTreeAndPreservesRedirectedStdout")),
+                "The qualified J0 release must prove native timeout cleanup and retained stdout.");
         var descriptor = new PublishedLibrary.Descriptor(text(record, "coordinate"), text(record, "jar"), text(record, "pom"),
                 text(record, "jarSha256"), text(record, "pomSha256"), bool(record, "sourceIncluded"),
                 text(record, "producerSourceInputsSha256"), inputs, new PublishedLibrary.Qualification(integer(proof, "tests"),
@@ -43,8 +48,10 @@ public class SharedGovernanceAdoptionTest {
                 "atf.governancekit.version", "");
         Assert.assertTrue(version.matches("[A-Za-z0-9_.-]+"), "The parent declares the exact managed Governance Kit version");
         Assert.assertEquals(descriptor.coordinate(), "atf.api:atf-governance-kit:" + version);
-        PublishedLibrary.verify(root, descriptor, LibraryIdentity.loaded(JavaSourceContext.class));
-        JsonNode core = record.required("dependencies").get(0);
+        PublishedLibrary.verify(root, descriptor, LibraryIdentity.loaded(OwnedProcesses.class));
+        JsonNode core = metadata.required("coreLibrary");
+        Assert.assertEquals(record.required("dependencies").get(0), core,
+                "The reference reader and the audit classpath must identify the same Core publication.");
         Assert.assertEquals(text(core, "coordinate"), "atf.api:atf-core:1.0.0-c6");
         PublishedLibrary.verifyPair(root, new PublishedLibrary.Pair(text(core, "coordinate"), text(core, "jar"), text(core, "pom"),
                 text(core, "jarSha256"), text(core, "pomSha256")), LibraryIdentity.loaded(atf.core.files.AtfJavaSourceReferences.class));

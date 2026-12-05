@@ -19,6 +19,10 @@ The fixture lifecycle guard shares the annotation projection. ATF_AI requires li
 
 Native documentation probes verify the loader path and SHA-256 from the [tool descriptor](../../../config/atf-documentation-tools.json). The published CLI checks project references and matrix witnesses.
 
+- ATF_AI selects the native command and its deadline.
+- `OwnedProcesses` stops the launcher and the descendants observed at timeout.
+- The test verifies that the real child exits and the diagnostic retains the command name and stdout.
+
 ## From source to an owned finding
 
 ```mermaid

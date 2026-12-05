@@ -2,6 +2,7 @@ package com.atf.governance.documentation;
 
 import atf.core.json.JsonDocuments;
 import atf.governance.evidence.CanonicalFiles;
+import atf.governance.evidence.OwnedProcesses;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
 import com.atf.governance.documentation.root.RootReadmeRules;
@@ -12,8 +13,10 @@ import org.testng.annotations.Test;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.FileSystemException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -96,18 +99,75 @@ public class DocumentationRootGovernanceTest {
         Path loader = verifiedDocumentationLoader(root);
         var arguments = new ArrayList<>(List.of("node", loader.toString(), command, root.toString()));
         arguments.addAll(List.of(options));
+        runDocumentationTool(root, command, arguments, Duration.ofSeconds(60));
+    }
+
+    private static void runDocumentationTool(Path root, String command, List<String> arguments, Duration timeout)
+            throws Exception {
         var receipt = Files.createTempFile("atf-documentation-", ".json");
-        Process process = null;
-        try {
-            process = new ProcessBuilder(arguments)
+        try (AutoCloseable releaseReceipt = () -> releaseDocumentationReceipt(receipt)) {
+            var process = new ProcessBuilder(arguments)
                     .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
-            if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
-                throw new AssertionError("Native documentation rule timed out: " + command);
+            boolean completed;
+            try {
+                completed = OwnedProcesses.waitFor(process, timeout, Duration.ofSeconds(5));
+            } catch (IOException cleanup) {
+                throw new AssertionError("Native documentation rule cleanup failed: " + command + "\n"
+                        + Files.readString(receipt), cleanup);
+            }
+            if (!completed) {
+                throw new AssertionError("Native documentation rule timed out: " + command + "\n" + Files.readString(receipt));
             }
             if (process.exitValue() != 0) throw new AssertionError(Files.readString(receipt));
-        } finally {
-            if (process != null && process.isAlive()) process.destroyForcibly();
-            Files.deleteIfExists(receipt);
+        }
+    }
+
+    private static void releaseDocumentationReceipt(Path receipt) throws IOException, InterruptedException {
+        long deadline = System.nanoTime() + Duration.ofSeconds(2).toNanos();
+        while (true) {
+            try {
+                Files.deleteIfExists(receipt);
+                return;
+            } catch (FileSystemException pending) {
+                // Windows can briefly retain an inherited output handle after process exit.
+                if (System.nanoTime() - deadline >= 0) throw pending;
+                Thread.sleep(100);
+            }
+        }
+    }
+
+    @Test
+    public void aNativeDocumentationTimeoutStopsItsChildAndKeepsStdout() throws Exception {
+        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
+            String probe = """
+                    import { spawn } from "node:child_process";
+                    const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"],
+                        { stdio: "ignore" });
+                    child.once("spawn", () => {
+                        console.log("documentation-progress");
+                        console.log("documentation-child=" + child.pid);
+                    });
+                    setInterval(() => {}, 1000);
+                    """;
+            fixture.write("hanging-probe.mjs", probe);
+            var timeout = Assert.expectThrows(AssertionError.class, () -> runDocumentationTool(GovernanceFiles.root(),
+                    "hanging-probe", List.of("node", fixture.root.resolve("hanging-probe.mjs").toString()), Duration.ofSeconds(15)));
+            String diagnostic = timeout.getMessage();
+            Matcher child = Pattern.compile("(?m)^documentation-child=([0-9]+)$").matcher(diagnostic);
+            Assert.assertTrue(child.find(), "The real child must publish its identity before timeout: " + diagnostic);
+            var handle = ProcessHandle.of(Long.parseLong(child.group(1)));
+            try {
+                Assert.assertTrue(diagnostic.startsWith("Native documentation rule timed out: hanging-probe"));
+                Assert.assertTrue(diagnostic.contains("documentation-progress"),
+                        "Include the stdout already written by the timed-out documentation command.");
+                Assert.assertFalse(handle.filter(ProcessHandle::isAlive).isPresent(),
+                        "Wait for the owned child to exit before returning the timeout.");
+            } finally {
+                if (handle.isPresent() && handle.get().isAlive()) {
+                    handle.get().destroyForcibly();
+                    handle.get().onExit().get(5, java.util.concurrent.TimeUnit.SECONDS);
+                }
+            }
         }
     }
 

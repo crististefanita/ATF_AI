@@ -135,6 +135,37 @@ testChanges:
 
 </details>
 
+<details>
+<summary><strong>Active review · native probe cleanup</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-M016-PROBE-EN
+    status: ACTIVE
+    base: f0d6d6770b8512745b55d13f259cebbd41e74089
+    expires: 2027-01-03
+    reason: Exercise a hanging documentation command through the pinned J0 cleanup and retain stdout in its failure.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationRootGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+  - id: AI-M016-PROBE-RO
+    status: ACTIVE
+    base: 418cbfd61276ae53b0f00b5f233c05924c35dd2b
+    expires: 2027-01-03
+    reason: Exercise a hanging documentation command through the pinned J0 cleanup and retain stdout in its failure.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationRootGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+```
+
+</details>
+
 <a id="verified-corrections"></a>
 ## Verified corrections
 
