@@ -38,7 +38,6 @@ Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
 - Compară pregătirea copiilor de lucru și colectarea dovezilor native cu un al doilea consumator înainte de a partaja orchestrarea edițiilor.
 - Evaluează evidențierea opțională a sumarului folosind datele Markdown comune. Califică un sumar simplu, remedierea cu aldine și marcajul inert din exemple.
-- Califică oprirea comună a proceselor copil cu o comandă nativă blocată, verificarea descendenților și păstrarea ieșirii. Păstrează fiecare comandă și limită la responsabilul ei.
 
 <details>
 <summary><strong>Legături păstrate pentru deciziile modulare încheiate</strong></summary>
