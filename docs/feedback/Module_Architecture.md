@@ -26,33 +26,19 @@ Constatările portabile păstrează metrici explicite și identități structura
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <a id="m-016"></a>
+<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
+<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
+<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
 <a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
-## M-016: separarea responsabilităților rămase pentru regulile documentației
+## M-016: calificarea reutilizării opționale a regulilor documentației
 
 Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
-Limita rămasă: separați politica semantică Living HTML de orchestrarea locală
-între documente. [Biblioteca comună](../governance/shared/README.md) furnizează deja
-proiecția Markdown și verificările structurale.
-
-- Separă orchestrarea locală de politica Living HTML când există o justificare
-  independentă, păstrând apelanții, codurile, observațiile și indiciile de reverificare.
-- Separă orchestrarea datelor de test de evaluator; păstrează identitățile
-  executabile, cazurile negative și controalele reparate existente. Include proză
-  formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
-- Compară pregătirea copiilor și colectarea dovezilor native cu un al doilea consumator înainte de a propune o unealtă comună. Politica edițiilor și selecția TestNG rămân locale.
-- Izolează verificările locale care încă reunesc [responsabilitățile framework-ului și ale arhitecturii vii](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners).
-- Demonstrează separat respingerea și remedierea unei legături către alt responsabil și a unei ediții nealiniate. Păstrează dovezile existente ale platformei.
-- Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
-  EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
-- Evaluează un control opțional pentru aldine în sumar, bazat pe datele Markdown comune. Acoperă un titlu simplu, remedierea cu aldine și marcajul inert din exemple.
+- Compară pregătirea copiilor de lucru și colectarea dovezilor native cu un al doilea consumator înainte de a partaja orchestrarea edițiilor.
+- Evaluează evidențierea opțională a sumarului folosind datele Markdown comune. Califică un sumar simplu, remedierea cu aldine și marcajul inert din exemple.
 - Califică oprirea comună a proceselor copil cu o comandă nativă blocată, verificarea descendenților și păstrarea ieșirii. Păstrează fiecare comandă și limită la responsabilul ei.
-- Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
-  și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
-
-Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
 <details>
 <summary><strong>Legături păstrate pentru deciziile modulare încheiate</strong></summary>

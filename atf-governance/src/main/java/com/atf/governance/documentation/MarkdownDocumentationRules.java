@@ -1,10 +1,8 @@
 package com.atf.governance.documentation;
 
-import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MarkdownCodeSpans;
-import atf.governance.publication.PublishedLibrary;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.JavaSourceScanner;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
@@ -12,16 +10,12 @@ import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 import com.atf.governance.documentation.root.RootReadmeRules;
 import com.atf.governance.documentation.execution.DocumentationExecutionRules;
 
-import java.net.URLDecoder;
-import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -30,17 +24,13 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import javax.swing.text.MutableAttributeSet;
-import javax.swing.text.html.HTML;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.parser.ParserDelegator;
 
 /** Composes maintained documentation contracts and shared Markdown interpretation. */
 public final class MarkdownDocumentationRules {
     public static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
     public static final Pattern LINK = atf.governance.documentation.links.MarkdownLinkSyntax.INLINE;
     public static final Pattern REFERENCE_DEFINITION = atf.governance.documentation.links.MarkdownLinkSyntax.DEFINITION;
-    public static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
+    public static final Pattern HEADING = DocumentationPresentationRules.HEADING;
     private static final Pattern EDITORIAL_ARTIFACT = Pattern.compile("@@CODE_\\d+@@|ZXQ\\d+ZQ|\\u2581");
     private static final Pattern PRESENTATIONAL_HTML = Pattern.compile("(?i)<(?:font|center|script|style)\\b|\\bstyle\\s*=");
     public static final Pattern TABLE_NUMBER = Pattern.compile("(?<![\\p{L}\\p{N}_])\\d+(?:[.,/-]\\d+)*(?:%)?");
@@ -57,7 +47,7 @@ public final class MarkdownDocumentationRules {
     private static final Pattern DIAGRAM_TYPE = Pattern.compile(
             "^(?:flowchart\\b|graph\\b|sequenceDiagram\\b|classDiagram\\b|stateDiagram(?:-v2)?\\b|"
                     + "erDiagram\\b|gantt\\b|journey\\b|mindmap\\b|timeline\\b|quadrantChart\\b|pie\\b).*");
-    public static final String LIVING = "docs/Living_Architecture_UI_API_doc_v1_0";
+    public static final String LIVING = LivingPrincipleRules.LIVING;
     private static final List<String> EXAMPLE_READMES = List.of("atf-playwright/README.md", "atf-selenium/README.md");
     private static final Pattern FEEDBACK_ID = Pattern.compile("[A-Z]+-\\d{3}");
     public static final String EDITION = "docs/governance/readme-edition.properties";
@@ -129,7 +119,7 @@ public final class MarkdownDocumentationRules {
             boolean english = !edition.equals("ro");
             List<String> visible = withoutFences(lines, root, file, violations, diagramDocuments, english);
             List<String> proseLines = MarkdownCodeSpans.withoutInlineCode(visible);
-            validateLinks(root, file, proseLines, violations);
+            DocumentationLinkDiagnostics.validateMarkdown(root, file, proseLines, violations);
             if (!GovernanceFiles.relative(root, file).startsWith("docs/feedback/")) {
                 violations.addAll(DocumentationExecutionRules.validate(root, file, lines, execution));
                 validateStableLifecycle(root, file, proseLines, violations);
@@ -180,7 +170,7 @@ public final class MarkdownDocumentationRules {
         validateBuildFacts(root, violations);
         validateFeedback(root, violations);
         validateAtlasBoundary(root, violations);
-        validateLivingPair(root, violations);
+        LivingHtmlRules.validatePair(root, edition, violations);
         violations.addAll(FeedbackDocumentationRules.validate(root));
         Path englishPolicy = root.resolve("docs/governance/Code_And_Documentation_Policy.md");
         if (Files.isRegularFile(englishPolicy)
@@ -600,304 +590,19 @@ public final class MarkdownDocumentationRules {
         }
     }
 
-    private static void validateLivingPair(Path root, List<String> violations) throws Exception {
-        Path markdown = root.resolve(LIVING + ".md");
-        Path htmlFile = root.resolve(LIVING + ".html");
-        if (!Files.isRegularFile(markdown) || !Files.isRegularFile(htmlFile)) return;
-        String canonical = Files.readString(markdown).replace("\r\n", "\n");
-        String html = Files.readString(htmlFile);
-        violations.addAll(DocumentationPresentationRules.validateLivingHtmlLegends(canonical, html));
-        String edition = readmeEdition(root, new ArrayList<>());
-        if (!html.matches("(?is).*<html\\b[^>]*\\blang=[\"']" + edition + "[\"'].*")) {
-            violations.add(LIVING + ".html:1 DOC-PAIR HTML language must match the declared documentation edition");
-        }
-        if (!meta(html, "atf-source").equals(markdown.getFileName().toString())
-                || !meta(html, "atf-source-sha256").equals(PublishedLibrary.sha256(canonical.getBytes(StandardCharsets.UTF_8)))) {
-            violations.add(LIVING + ".html:1 DOC-PAIR source metadata/hash is missing or stale");
-        }
-        List<String> mdHeadings = new ArrayList<>();
-        List<String> visible = withoutFences(Files.readAllLines(markdown), root, markdown, new ArrayList<>(), new HashSet<>());
-        for (String line : visible) {
-            Matcher heading = HEADING.matcher(line);
-            if (heading.matches()) mdHeadings.add(normalizeHeading(heading.group(1)));
-        }
-        List<String> htmlHeadings = new ArrayList<>();
-        Matcher heading = Pattern.compile("(?is)<h[1-6]\\b[^>]*>(.*?)</h[1-6]\\s*>").matcher(html);
-        while (heading.find()) htmlHeadings.add(normalizeHeading(heading.group(1)));
-        if (!mdHeadings.equals(htmlHeadings)) violations.add(LIVING + ".html:1 DOC-PAIR keep the ordered section map synchronized with Markdown");
-        Set<String> htmlAnchors = new HashSet<>();
-        Matcher anchor = Pattern.compile("(?is)\\bid=[\"']([^\"']+)[\"']").matcher(html);
-        while (anchor.find()) {
-            if (!htmlAnchors.add(anchor.group(1))) violations.add(LIVING + ".html:1 DOC-PAIR duplicate HTML anchor " + anchor.group(1));
-        }
-        Matcher link = Pattern.compile("(?is)\\b(?:href|src)\\s*=\\s*[\"']([^\"']+)[\"']").matcher(html);
-        while (link.find()) {
-            String target = link.group(1);
-            if (target.startsWith("#")) {
-                if (!htmlAnchors.contains(target.substring(1))) violations.add(LIVING + ".html:1 DOC-PAIR missing HTML anchor " + target);
-            } else validateTarget(root, htmlFile, 0, target, violations);
-        }
-    }
-
     public static List<String> validateRetainedLivingPrinciples(Path root) throws Exception {
         String markdown = Files.readString(root.resolve(LIVING + ".md"));
-        List<String> findings = validateRetainedLivingPrinciples(root, markdown);
-        findings.addAll(validateRetainedLivingProjection(root, markdown, Files.readString(root.resolve(LIVING + ".html"))));
+        List<String> findings = LivingPrincipleRules.validate(root, markdown);
+        findings.addAll(LivingHtmlRules.validateProjection(markdown, Files.readString(root.resolve(LIVING + ".html"))));
         return findings;
     }
 
-    private static final int LIVING_PRINCIPLE_COUNT = 12;
-    private static final String RETAINED_PRINCIPLES_ANCHOR = "<a id=\"retained-principles\"></a>";
-    private static final String CLEANUP_PRINCIPLE = "LD-11";
-    private static final String CLEANUP_PROOF_GAP = "ACCOUNT_DELETION_NOT_IMPLEMENTED";
-
-    private enum LivingState {
-        MAINTAINED, PARTIAL;
-
-        static LivingState parse(String value) {
-            return Arrays.stream(values()).filter(state -> state.name().equals(value)).findFirst().orElse(null);
-        }
-    }
-
-    /** Explicit positions preserve the published table schema independently of enum order. */
-    private enum LivingColumn {
-        ID(0, "ID"), INTENT(1, "intent"), IMPLEMENTATION(2, "implementation"),
-        CHECK(3, "check"), STATE(4, "state"), PROOF_BOUNDARY(5, "proof boundary");
-
-        final int htmlIndex;
-        final String description;
-
-        LivingColumn(int htmlIndex, String description) {
-            this.htmlIndex = htmlIndex;
-            this.description = description;
-        }
-
-        String markdown(String[] cells) { return cells[htmlIndex + 1]; }
-    }
-
-    /** A bounded source/check map; MAINTAINED is not an inferred execution or coverage verdict. */
     public static List<String> validateRetainedLivingPrinciples(Path root, String markdown) throws Exception {
-        List<String> findings = new ArrayList<>();
-        Path file = root.resolve(LIVING + ".md");
-        List<String> lines = withoutFences(List.of(markdown.replace("\r\n", "\n").split("\n", -1)),
-                root, file, new ArrayList<>(), new HashSet<>());
-        List<Integer> markers = new ArrayList<>();
-        for (int index = 0; index < lines.size(); index++) {
-            if (lines.get(index).strip().equals(RETAINED_PRINCIPLES_ANCHOR)) markers.add(index);
-        }
-        if (markers.size() != 1) {
-            findings.add(LIVING + ".md:1 DOC-LIVING-PRINCIPLES require one retained-principles anchor, found " + markers.size());
-            return findings;
-        }
-        Set<String> required = new LinkedHashSet<>();
-        for (int index = 1; index <= LIVING_PRINCIPLE_COUNT; index++) required.add(String.format(Locale.ROOT, "LD-%02d", index));
-        Set<String> seen = new HashSet<>();
-        boolean headingSeen = false;
-        for (int index = markers.get(0) + 1; index < lines.size(); index++) {
-            String line = lines.get(index).strip();
-            if (line.matches("^#{1,3}\\s+.*")) {
-                if (headingSeen) break;
-                headingSeen = true;
-            }
-            if (!line.matches("^\\|\\s*LD-[^|]*\\|.*")) continue;
-            String[] cells = line.split("\\|", -1);
-            String id = LivingColumn.ID.markdown(cells).strip();
-            String prefix = location(root, file, index) + "DOC-LIVING-PRINCIPLES " + id + " ";
-            if (!required.contains(id)) findings.add(prefix + "unknown principle " + id);
-            if (!seen.add(id)) findings.add(prefix + "duplicate " + id);
-            if (cells.length != LivingColumn.values().length + 2) {
-                findings.add(prefix + "requires six declared table columns");
-                continue;
-            }
-            if (LivingColumn.INTENT.markdown(cells).isBlank() || LivingColumn.PROOF_BOUNDARY.markdown(cells).isBlank()) findings.add(prefix + "requires an intent and explicit proof boundary");
-            if (id.equals("LD-02") && !LivingColumn.INTENT.markdown(cells).contains("UIActions")) {
-                findings.add(prefix + "preserve the UIActions interaction owner");
-            }
-            if (id.equals("LD-03") && (!LivingColumn.INTENT.markdown(cells).contains("Selenium") || !LivingColumn.INTENT.markdown(cells).contains("Playwright"))) {
-                findings.add(prefix + "preserve the Selenium/Playwright wait distinction");
-            }
-            if (id.equals("LD-04") && (!LivingColumn.INTENT.markdown(cells).contains("WaitUtils")
-                    || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains("WaitUtils") || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains("FAIL"))) {
-                findings.add(prefix + "preserve WaitUtils observation and enclosing verdict ownership");
-            }
-            String declaredState = LivingColumn.STATE.markdown(cells).strip();
-            LivingState state = LivingState.parse(declaredState);
-            if (state == null) {
-                findings.add(prefix + "unsupported state " + declaredState + "; source/check routes cannot infer execution or complete coverage");
-            }
-            if (id.equals(CLEANUP_PRINCIPLE) && (state != LivingState.PARTIAL
-                    || !LivingColumn.PROOF_BOUNDARY.markdown(cells).contains(CLEANUP_PROOF_GAP))) {
-                findings.add(prefix + "LD-11 cleanup remains PARTIAL with ACCOUNT_DELETION_NOT_IMPLEMENTED until its owner supplies independent deletion proof");
-            }
-            validatePrincipleRoutes(root, file, LivingColumn.IMPLEMENTATION.markdown(cells), false, prefix, findings);
-            validatePrincipleRoutes(root, file, LivingColumn.CHECK.markdown(cells), true, prefix, findings);
-        }
-        for (String id : required) if (!seen.contains(id)) {
-            findings.add(LIVING + ".md:1 DOC-LIVING-PRINCIPLES missing " + id + "; restore its source/check owners and proof boundary");
-        }
-        return findings;
+        return LivingPrincipleRules.validate(root, markdown);
     }
 
-    private static void validatePrincipleRoutes(Path root, Path file, String cell,
-                                                boolean check, String prefix, List<String> findings) throws Exception {
-        Matcher links = LINK.matcher(cell);
-        int count = 0;
-        while (links.find()) {
-            count++;
-            String target = links.group(1).strip();
-            boolean valid = target.endsWith(".java") && !target.contains("\\")
-                    && !target.matches("^[A-Za-z][A-Za-z0-9+.-]*:.*") && !target.startsWith("/");
-            Path destination = null;
-            if (valid) {
-                try {
-                    destination = file.getParent().resolve(decode(target)).normalize();
-                    valid = destination.toAbsolutePath().startsWith(root.toAbsolutePath().normalize())
-                            && Files.isRegularFile(destination)
-                            && destination.toRealPath().startsWith(root.toRealPath());
-                } catch (IllegalArgumentException invalid) {
-                    valid = false;
-                }
-            }
-            if (valid) {
-                String relative = GovernanceFiles.relative(root, destination);
-                valid = relative.contains("/src/main/java/") || relative.contains("/src/test/java/");
-                if (check) valid = relative.contains("/src/test/java/")
-                        && destination.getFileName().toString().matches(".*Tests?\\.java")
-                        && Files.readString(destination).contains("@Test");
-            }
-            if (!valid) findings.add(prefix + (check ? "check route must name an existing Java test source: "
-                    : "implementation route is not an owned existing Java source: ") + target);
-        }
-        if (count == 0) findings.add(prefix + (check ? "check route must name an existing Java test source"
-                : "implementation route is not an owned existing Java source"));
-    }
-
-    /** Compare declared table projection only; matching text/hrefs cannot establish application acceptance. */
     public static List<String> validateRetainedLivingProjection(Path root, String markdown, String html) throws Exception {
-        List<String> findings = new ArrayList<>();
-        String prefix = LIVING + ".html:1 DOC-LIVING-PRINCIPLES HTML ";
-        List<String> visible = withoutFences(List.of(markdown.replace("\r\n", "\n").split("\n", -1)),
-                root, root.resolve(LIVING + ".md"), new ArrayList<>(), new HashSet<>());
-        Map<String, String[]> expected = new LinkedHashMap<>();
-        boolean section = false;
-        boolean headingSeen = false;
-        for (String sourceLine : visible) {
-            String line = sourceLine.strip();
-            if (line.equals(RETAINED_PRINCIPLES_ANCHOR)) { section = true; continue; }
-            if (!section) continue;
-            if (line.matches("^#{1,3}\\s+.*")) { if (headingSeen) break; headingSeen = true; }
-            if (!line.matches("^\\|\\s*LD-[^|]*\\|.*")) continue;
-            String[] cells = line.split("\\|", -1);
-            if (cells.length != LivingColumn.values().length + 2 || expected.put(LivingColumn.ID.markdown(cells).strip(), cells) != null) {
-                findings.add(prefix + "projection requires a unique six-column Markdown principle map");
-                return findings;
-            }
-        }
-        if (expected.size() != LIVING_PRINCIPLE_COUNT) {
-            findings.add(prefix + "projection requires the complete twelve-row Markdown principle map");
-            return findings;
-        }
-        LivingHtmlProjection projection = new LivingHtmlProjection();
-        new ParserDelegator().parse(new StringReader(html), projection, true);
-        if (projection.headings != 1) {
-            findings.add(prefix + "require one retained-principles heading outside literal examples");
-            return findings;
-        }
-        Set<String> seen = new HashSet<>();
-        for (List<LivingHtmlCell> cells : projection.rows) {
-                String id = cells.get(0).text.toString().strip();
-                if (!expected.containsKey(id)) { findings.add(prefix + "unknown principle " + id); continue; }
-                if (!seen.add(id)) findings.add(prefix + "duplicate " + id);
-                if (cells.size() != LivingColumn.values().length) { findings.add(prefix + id + " requires six projected columns"); continue; }
-                String[] sourceCells = expected.get(id);
-                for (LivingColumn column : LivingColumn.values()) {
-                    String sourceText = normalizeHeading(column.markdown(sourceCells)
-                            .replaceAll("\\[([^\\]]+)]\\([^)]+\\)", "$1"));
-                    String actualText = cells.get(column.htmlIndex).text.toString().replaceAll("\\s+", " ").strip();
-                    if (!sourceText.equals(actualText)) {
-                        findings.add(prefix + id + " " + column.description + " differs from Markdown; expected="
-                                + sourceText + "; observed=" + actualText);
-                    }
-                    if (column == LivingColumn.IMPLEMENTATION || column == LivingColumn.CHECK) {
-                        List<String> sourceLinks = new ArrayList<>();
-                        Matcher links = LINK.matcher(column.markdown(sourceCells));
-                        while (links.find()) sourceLinks.add(links.group(1).strip());
-                        List<String> actualLinks = cells.get(column.htmlIndex).links;
-                        if (!sourceLinks.equals(actualLinks)) findings.add(prefix + id + " " + column.description
-                                + " hrefs differ from Markdown; expected=" + sourceLinks + "; observed=" + actualLinks);
-                    }
-                }
-        }
-        for (String id : expected.keySet()) if (!seen.contains(id)) findings.add(prefix + "missing " + id);
-        return findings;
-    }
-
-    private static final class LivingHtmlCell {
-        private final StringBuilder text = new StringBuilder();
-        private final List<String> links = new ArrayList<>();
-    }
-
-    /** Narrow JDK HTML callbacks for the rendered six-column table, not a general HTML5 validator. */
-    private static final class LivingHtmlProjection extends HTMLEditorKit.ParserCallback {
-        private static final Set<String> LITERAL = Set.of("pre", "code", "script", "style", "textarea");
-        private final List<List<LivingHtmlCell>> rows = new ArrayList<>();
-        private List<LivingHtmlCell> row;
-        private LivingHtmlCell cell;
-        private int headings;
-        private int literalDepth;
-        private boolean section;
-
-        @Override
-        public void handleStartTag(HTML.Tag tag, MutableAttributeSet attributes, int position) {
-            String name = tag.toString();
-            if (LITERAL.contains(name) && !(name.equals("code") && cell != null && literalDepth == 0)) {
-                literalDepth++;
-                return;
-            }
-            if (literalDepth > 0) return;
-            if (name.matches("h[1-3]")) {
-                boolean selected = name.equals("h3") && "retained-principles".equals(attributes.getAttribute(HTML.Attribute.ID));
-                if (selected) headings++;
-                section = selected;
-            }
-            if (!section) return;
-            if (name.equals("tr")) { row = new ArrayList<>(); cell = null; }
-            else if (name.equals("td") && row != null) { cell = new LivingHtmlCell(); row.add(cell); }
-            else if (name.equals("a") && cell != null) {
-                Object href = attributes.getAttribute(HTML.Attribute.HREF);
-                if (href != null) cell.links.add(href.toString());
-            }
-        }
-
-        @Override
-        public void handleEndTag(HTML.Tag tag, int position) {
-            String name = tag.toString();
-            if (LITERAL.contains(name) && literalDepth > 0) { literalDepth--; return; }
-            if (literalDepth > 0 || !section) return;
-            if (name.equals("td")) cell = null;
-            else if (name.equals("tr")) {
-                if (row != null && !row.isEmpty()) rows.add(row);
-                row = null;
-                cell = null;
-            }
-        }
-
-        @Override
-        public void handleText(char[] data, int position) {
-            if (section && literalDepth == 0 && cell != null) cell.text.append(data);
-        }
-    }
-
-    private static String meta(String html, String name) {
-        Matcher meta = Pattern.compile("(?is)<meta\\b[^>]*\\bname=[\"']" + Pattern.quote(name)
-                + "[\"'][^>]*\\bcontent=[\"']([^\"']*)[\"'][^>]*>").matcher(html);
-        return meta.find() ? meta.group(1) : "";
-    }
-
-    private static String normalizeHeading(String value) {
-        return value.replaceAll("<[^>]+>", "").replace("`", "")
-                .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-                .replace("&quot;", "\"").replace("&#39;", "'").replaceAll("\\s+", " ").strip();
+        return LivingHtmlRules.validateProjection(markdown, html);
     }
 
     /** Keeps line numbers stable; executable Mermaid labels remain visible for language checks. */
@@ -943,37 +648,10 @@ public final class MarkdownDocumentationRules {
         }
     }
 
-    private static void validateLinks(Path root, Path file, List<String> lines, List<String> violations) {
-        var shared = new ArrayList<Violation>();
-        atf.governance.documentation.links.DocumentationLocalLinks.validate(file, root, lines,
-                atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
-        addLinkFindings(shared, violations);
-    }
-
-    private static void validateTarget(Path root, Path file, int index, String target, List<String> violations) {
-        var shared = new ArrayList<Violation>();
-        atf.governance.documentation.links.DocumentationLocalLinks.validateTarget(file, root, index + 1, target,
-                atf.governance.documentation.links.DocumentationLocalLinks.Profile.references(), shared);
-        addLinkFindings(shared, violations);
-    }
-
-    private static void addLinkFindings(List<Violation> findings, List<String> violations) {
-        for (var finding : findings) {
-            String code = finding.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK";
-            String observed = finding.finding().replace("local link points to missing HTML fragment:", "missing HTML fragment:")
-                    .replace("local link points to missing target:", "missing target:");
-            violations.add(finding.file().toString().replace('\\', '/') + ":" + finding.line() + ' ' + code + ' ' + observed);
-        }
-    }
-
     private static String visibleProse(String line) {
         return line.replaceAll("`+[^`]*`+", "")
                 .replaceAll("\\]\\([^)]+\\)", "]").replaceAll("https?://\\S+", "")
                 .replaceAll("<[^>]+>", "");
-    }
-
-    private static String decode(String value) {
-        return URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
     }
 
     private static String location(Path root, Path file, int zeroBasedLine) {

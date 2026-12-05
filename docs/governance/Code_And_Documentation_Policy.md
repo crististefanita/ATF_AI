@@ -670,12 +670,13 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri în feedback și dovezi | Cazuri închise și dovezi corupte |
 | [Regulile de arhitectură ale framework-ului](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) | Granițele modulelor și straturilor, selecția suitelor native și adoptarea guvernanței comune | [Testele de arhitectură](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) |
-| [Arhitectura vie](../Living_Architecture_UI_API_doc_v1_0.md) · [Ediția HTML](../Living_Architecture_UI_API_doc_v1_0.html) | Principiile canonice, trimiterile către responsabili și proiecția HTML din aceeași sursă | [Testele principiilor](../../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java) |
+| [Regulile principiilor arhitecturii vii](../../atf-governance/src/main/java/com/atf/governance/documentation/LivingPrincipleRules.java) | Principiile păstrate în Markdown și rutele către implementare și teste | [Testele principiilor](../../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java) |
+| [Regulile HTML ale arhitecturii vii](../../atf-governance/src/main/java/com/atf/governance/documentation/LivingHtmlRules.java) | Amprenta sursei, limba ediției, ordinea secțiunilor, navigarea și proiecția principiilor | [Testele publicării](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java) |
 
 Parsarea Markdown comună aparține bibliotecii fixate Governance Kit. Fațada păstrează
 etichetele localizate, rutele documentelor și diagnosticele native.
 
-Folosește proiecția comună pentru a citi datele din surse. Aplică regulile proiectului la granițele framework-ului. Verifică Markdown și HTML în arhitectura vie prin contractul comun de sursă și redare.
+Punctul de intrare Markdown compune verificările independente ale arhitecturii vii. J0 furnizează datele Markdown și verificarea destinațiilor. Evaluatorii locali păstrează legătura cu sursa, vocabularul și codurile de diagnostic.
 
 - Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
 - Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.

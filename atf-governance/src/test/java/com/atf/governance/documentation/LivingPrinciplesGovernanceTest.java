@@ -124,7 +124,9 @@ public class LivingPrinciplesGovernanceTest {
             default: throw new AssertionError("Unknown living principle mutation: " + mutation);
         }
         Assert.assertNotEquals(changed, canonical, "The negative control must change its selected matrix boundary");
-        List<String> findings = MarkdownDocumentationRules.validateRetainedLivingPrinciples(root, changed);
+        List<String> findings = LivingPrincipleRules.validate(root, changed);
+        Assert.assertEquals(MarkdownDocumentationRules.validateRetainedLivingPrinciples(root, changed), findings,
+                "The facade retains the Markdown evaluator diagnostics");
         assertFinding(findings, "DOC-LIVING-PRINCIPLES");
         Assert.assertTrue(findings.stream().anyMatch(finding -> GovernanceFiles.matchesFinding(
                 finding, "DOC-LIVING-PRINCIPLES") && finding.contains(expected)),

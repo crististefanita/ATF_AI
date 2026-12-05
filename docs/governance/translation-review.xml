@@ -41,14 +41,14 @@
   <document path="docs/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="515135404e30bfa522a9e5df50e0fb5c723a68cba2b6eb6f66dc01bde14525f7" ro-sha256="076422be2e34bfb387ae57fc3e12c1320e62995f58733bd28cd7b4d31da62d38"/>
   <document path="docs/testing/Testing.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="68ca74141c7614fc58cc76828923ed55fc17a62cfc81469b43de4ac68c93a0a3" ro-sha256="a5d20ab579374db71f9afa8b953e06ebc8090d0764a0a8a8ce31edca494c579d"/>
   <document path="docs/feedback/Module_Architecture.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="912dd9817644a379b60469118027b970507c0734f03f8eb5ac79806b040a2325"
-    ro-sha256="bac9efc85ff9a81b164a3c897a5bf9ceeb6659191d876e971bd7b023c983bd0d"/>
+    en-sha256="22a1e5fd955d6944c2abb049d279c8f5631b6cfe1ff6ee4d97602ab28a65a531"
+    ro-sha256="8af1be25b6b37a254b12d83f4c0f096e888f8a32e5bc3df91f9c2a8cb6286673"/>
   <document path="docs/feedback/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="fb4d28823ba38a1cc8da033578f96a755a2cb019d8c909a50db892610ae99434"
-    ro-sha256="14af2ee841f7fff9057f99e1c5a105054155a5c579d67ab3059cea697a8764d5"/>
+    en-sha256="530c1a3ccfb68ac8bb6b60c1cb46981a6413ec5c7aecabf5d41eba40794de7ab"
+    ro-sha256="4d5341c259972cefd8797cc1a1e24636ff9020c74c4f29d70f19326e7b859953"/>
   <document path="docs/governance/Code_And_Documentation_Policy.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="dcca323f1e15da87af5e76194141ddd2cfd3992065eb59afcd64a6abfce649d5"
-    ro-sha256="f981f1d9b583e7340a100edd092da51eb476bbcbc6b4d4be32f3e7b13e01066a"/>
+    en-sha256="27f9609481e76b85176659c24aab94c45336b4d5d09f4cabcf589124c80c53c4"
+    ro-sha256="c9c70616d2217b22a8f4cd9148c157c37a28da36eae215f726482285d362cd67"/>
   <document path="docs/governance/guides/practices/Documentation_Best_Practices.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="a651377ad46c58183910b921427b81cca7b0154a776c9ccf0a503b2d655f1d79"
     ro-sha256="118a7ec4f11515f235792d1d9733c76a3af54e4fa65e5bdde5c44419a3ebad71"/>

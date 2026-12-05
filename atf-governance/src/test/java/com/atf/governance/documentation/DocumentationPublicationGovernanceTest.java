@@ -38,10 +38,13 @@ public class DocumentationPublicationGovernanceTest {
             fixture.write(file, html.replace("<h2 id=\"overview\">Overview</h2>", "<h2 id=\"overview\">Different section</h2>")
                     .replace("href=\"#overview\"", "href=\"#missing\""));
             append(fixture, "docs/Living_Architecture_UI_API_doc_v1_0.md", "\nCurrent ownership changed.\n");
+            List<String> publication = new java.util.ArrayList<>();
+            LivingHtmlRules.validatePair(fixture.root, "en", publication);
             List<String> failures = MarkdownDocumentationRules.validate(fixture.root);
-            assertFinding(failures, "DOC-PAIR source metadata/hash");
-            assertFinding(failures, "DOC-PAIR keep the ordered section map");
-            assertFinding(failures, "DOC-PAIR missing HTML anchor");
+            Assert.assertTrue(failures.containsAll(publication), "The facade retains the HTML evaluator diagnostics");
+            assertFinding(publication, "DOC-PAIR source metadata/hash");
+            assertFinding(publication, "DOC-PAIR keep the ordered section map");
+            assertFinding(publication, "DOC-PAIR missing HTML anchor");
         }
     }
 

@@ -8,9 +8,12 @@ import com.atf.governance.documentation.diagram.DiagramLegendRules;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /** Module identities, labels and suite routes are local policy over common presentation facts. */
 public final class DocumentationPresentationRules {
+    static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
+
     private DocumentationPresentationRules() { }
 
     static List<String> validate(String relative, List<String> lines) { return validate(relative, lines, true); }

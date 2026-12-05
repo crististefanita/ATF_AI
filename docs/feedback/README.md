@@ -10,7 +10,7 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 | M-014 | Califică revizia portabilă pe alt sistem și rezolvă intrările efective ale compilării | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
-| M-016 | Separă responsabilitățile rămase pentru regulile documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
+| M-016 | Calificarea reutilizării opționale a regulilor documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
 
 Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
 Fiecare element deschis are un responsabil și criterii observabile de închidere.
@@ -88,6 +88,33 @@ testChanges:
     paths:
       - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Revizuire activă · responsabilitatea evaluatorilor Living</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-LIVING-EVALUATORS-EN
+    status: ACTIVE
+    base: 51243542f11b0c37353cb9ce84566ecbdcc596f8
+    expires: 2027-01-03
+    reason: Preserve independent Living Markdown and HTML diagnostics through the maintained facade.
+    proof: mvn -o -B -ntp -pl atf-governance -am -Dtest=LivingPrinciplesGovernanceTest,DocumentationPublicationGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+  - id: AI-LIVING-EVALUATORS-RO
+    status: ACTIVE
+    base: be2bf6308218c133e50950653e6fa8135663b198
+    expires: 2027-01-03
+    reason: Preserve independent Living Markdown and HTML diagnostics through the maintained facade.
+    proof: mvn -o -B -ntp -pl atf-governance -am -Dtest=LivingPrinciplesGovernanceTest,DocumentationPublicationGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
 ```
 
 </details>
