@@ -4,7 +4,8 @@
 <a id="at-a-glance"></a>
 ## Pe scurt
 
-Folosește politica pentru a identifica regula și responsabilul. Consultă ghidul acestuia pentru exemple și comenzi complete.
+Identifică regula, dovada necesară și responsabilul deciziei.
+Consultă ghidurile de referință pentru exemple și comenzi complete.
 
 | Sarcină de revizuire | Punct de plecare |
 |---|---|
@@ -26,11 +27,42 @@ suprafețe de execuție. Nu restaura fațade istorice de skills, cataloage de ru
 validatori Java MCP/Atlas sau infrastructură de teste generate prin lucrul la politici.
 
 <a id="review-a-change-at-its-owner"></a>
+<a id="owned-change-flow"></a>
 ## Revizuiește o schimbare la responsabilul său
 
-Folosește această listă pentru contractul afectat, fără a o copia în fiecare
-README de modul. Revizuiește împreună implementarea, POM-ul, testele existente
-și ghidul responsabil înaintea interpretării unui TODO vechi sau raport de rulare.
+Revizuiește schimbarea la sursă. Alege selecția minimă care poate observa
+comportamentul afectat. Evaluează apoi dacă dovada permite actualizarea
+ghidului de referință sau dacă punctul rămâne deschis.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Owner["Responsabil"] -->|alege| Proof["Verificare"]
+    Proof -->|produce| Review{"Dovadă suficientă?"}
+    Review -->|da| Contract["Ghid de referință"]
+    Review -->|nu| Gap["Punct deschis"]
+    Gap -->|revine la| Owner
+```
+
+<details>
+<summary><strong>Legendă — decizii și feedback</strong></summary>
+
+- Săgețile etichetate arată predarea între pași. Responsabilul alege verificarea și interpretează dovada.
+- Dovezile suficiente actualizează ghidul de referință. Un criteriu neîndeplinit intră în feedback-ul activ și revine la responsabil.
+- Verificările de sursă protejează structura. Revizorul confirmă comportamentul, sensul traducerii și lizibilitatea în domeniul inspectat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — sursă, verificare și feedback</strong></summary>
+
+- [Limitele modulelor](../architecture/Architecture.md)
+- [Strategia de testare](../testing/Testing.md)
+- [Feedback activ](../feedback/README.md)
+
+</details>
+
+Verifică contractul afectat înainte de a interpreta o rulare anterioară sau un TODO.
 
 - [ ] Schimbarea are un responsabil clar de modul/document și păstrează direcția
   dependențelor; conversiile specifice furnizorului rămân în adaptorul său.
@@ -286,6 +318,10 @@ scopul și precondițiile esențiale vizibile înaintea diagramei. Exemplele lit
 și diagramele comentate sunt date; o legendă nevidă nu dovedește că explicația
 corespunde sursei. Inspectează randarea reală.
 Diagramele explică POM-ul sau implementarea; nu înlocuiesc aceste surse.
+
+Cerința DOC-POLICY-FLOW: păstrează fiecare diagramă vizibilă în secțiunea sa,
+cu o legendă pliată și referințe de sursă pliate separat. Graful reviziei arată
+decizia pe baza dovezii și întoarcerea la responsabil.
 
 Cerința DOC-PRESENT-003: scrie fiecare legendă de diagramă întreținută în cel puțin
 două buleturi neordonate, fiecare cu 3–45 de cuvinte vizibile. Explică sensul
@@ -676,7 +712,7 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 Parsarea Markdown comună aparține bibliotecii fixate Governance Kit. Fațada păstrează
 etichetele localizate, rutele documentelor și diagnosticele native.
 
-Punctul de intrare Markdown compune verificările independente ale arhitecturii vii. J0 furnizează datele Markdown și verificarea destinațiilor. Evaluatorii locali păstrează legătura cu sursa, vocabularul și codurile de diagnostic.
+Punctul de intrare Markdown compune verificările independente ale arhitecturii vii. Versiunea fixată a Governance Kit furnizează datele Markdown și verificarea destinațiilor. Evaluatorii locali păstrează legătura cu sursa, vocabularul și codurile de diagnostic.
 
 - Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
 - Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.
@@ -706,11 +742,20 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: limita reviziei surselor</strong></summary>
+<summary><strong>Legendă — limita reviziei surselor</strong></summary>
 
 - Săgețile arată capturarea și inspecția surselor.
 - Copia păstrează octeții UTF-8 originali.
 - Un candidat cere revizie față de baseline-ul aprobat al proiectului; nu dovedește un defect, acceptanța aplicației sau randarea observată.
+
+</details>
+
+<details>
+<summary><strong>Referințe — scop și execuție</strong></summary>
+
+- [Execuția reviziei portabile](guides/Portable_Review_Adoption.md#portable-review-execution)
+- [Modulul de guvernanță](../../atf-governance/README.md)
+- [Analiza statică](../quality/Static_Analysis.md)
 
 </details>
 
