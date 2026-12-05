@@ -43,7 +43,7 @@ proiecția Markdown și verificările structurale.
   executabile, cazurile negative și controalele reparate existente. Include proză
   formatată și contraexemple literale/comentate când schimbi regulile de interpretare.
 - Compară pregătirea copiilor și colectarea dovezilor native cu un al doilea consumator înainte de a propune o unealtă comună. Politica edițiilor și selecția TestNG rămân locale.
-- Folosește aceleași date canonice din surse pentru verificările de arhitectură și Markdown. Păstrează semantica perechii Markdown și HTML la responsabilul pentru arhitectura vie.
+- Izolează verificările locale care încă reunesc [responsabilitățile framework-ului și ale arhitecturii vii](../governance/Code_And_Documentation_Policy.md#documentation-rule-owners).
 - Demonstrează separat respingerea și remedierea unei legături către alt responsabil și a unei ediții nealiniate. Păstrează dovezile existente ale platformei.
 - Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
   EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.

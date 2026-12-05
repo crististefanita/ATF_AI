@@ -669,9 +669,13 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | [Verificări Markdown comune](shared/README.md#reuse-and-local-responsibility) | Ancore, fragmente de cod, celule și structura secțiunilor colapsabile | Text ascuns, sumare fără pereche și remedieri colapsate |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
 | [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri în feedback și dovezi | Cazuri închise și dovezi corupte |
+| [Regulile de arhitectură ale framework-ului](../../atf-governance/src/main/java/com/atf/governance/FrameworkArchitectureRules.java) | Granițele modulelor și straturilor, selecția suitelor native și adoptarea guvernanței comune | [Testele de arhitectură](../../atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java) |
+| [Arhitectura vie](../Living_Architecture_UI_API_doc_v1_0.md) · [Ediția HTML](../Living_Architecture_UI_API_doc_v1_0.html) | Principiile canonice, trimiterile către responsabili și proiecția HTML din aceeași sursă | [Testele principiilor](../../atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java) |
 
 Parsarea Markdown comună aparține bibliotecii fixate Governance Kit. Fațada păstrează
 etichetele localizate, rutele documentelor și diagnosticele native.
+
+Folosește proiecția comună pentru a citi datele din surse. Aplică regulile proiectului la granițele framework-ului. Verifică Markdown și HTML în arhitectura vie prin contractul comun de sursă și redare.
 
 - Evaluatorul principal păstrează tipul existent al proiecției și constatările ordonate.
 - Parsarea comună furnizează prezența exemplelor; responsabilul principal evaluează poziționarea.
