@@ -3,24 +3,35 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Extent prezintă rezultatele, pașii și atașamentele selecției executate prin
-[Reporting](../../atf-reporting/README.md). XML-ul nativ, sursele capturate și
-auditurile rămân împreună în pachetul înregistrat al rulării sau arhiva sa externă originală.
+Deschide [indexul Extent local](local/index.html) pentru selecția de raportare publicată. Consultă pachetul rulării originale pentru rezultate native, loguri și domeniul complet al testării.
+
+Publicatorul verifică rularea înregistrată înainte de a copia raportul Extent original și resursele sale locale.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-Source["Rulare all completă"] -->|păstrează| Evidence["Rezultate native"]
-Source -->|publică| Extent["Raport Extent selectat"]
-Extent -->|apare în| Reader["Index local"]
+    Source["Rulare all înregistrată"] -->|furnizează| Gate{"Eligibilă?"}
+    Gate -->|da| Publish["Publică Extent"]
+    Publish -->|actualizează| Index["Index local"]
+    Gate -->|nu| Evidence["Dovada originală"]
 ```
 
 <details>
-<summary><strong>Legendă: raportul și dovezile originale</strong></summary>
+<summary><strong>Legendă — dovezi și publicare</strong></summary>
 
-- Rularea păstrează rezultatele native pentru fiecare control executat.
-- Indexul local trimite la raportul Extent al selecției dedicate de raportare.
-- Înregistrarea publicării păstrează revizia sursei și identitatea rulării originale.
+- Eligibilitatea cere o rulare all completă din revizia comisă exactă, hash-uri verificate și un pas Extent nativ trecut.
+- Publicarea copiază raportul original și scrie indexul și înregistrarea locală. Raportul acoperă selecția Extent dedicată.
+- O rulare neeligibilă rămâne dovadă în domeniul înregistrat. Citirea sau verificarea ei nu execută teste.
+
+</details>
+
+<details>
+<summary><strong>Referințe — responsabilii publicării</strong></summary>
+
+- [Dovezile rulării înregistrate](../README.md#governed-test-runs)
+- [Modulul de raportare](../../atf-reporting/README.md)
+- [Publicatorul Extent local](../../tools/publication/local-extent.mjs)
+- [Înregistrarea publicată](local/receipt.json)
 
 </details>
 
@@ -85,8 +96,7 @@ node tools/collect-artifacts.mjs --check-layout artifacts
 | UI Selenium | current/e2e/selenium/ExtentReport.html | Selecția executată prin Selenium |
 | Guvernanță păstrată | current/governance/atlas-construction/ExtentReport.html | Dovezi istorice de construcție și componentă |
 
-Indexul `current/index.html` descrie revizia sursei, selecția și limitele dovezii
-pentru rapoartele anterioare păstrate în acea locație.
+Rutele istorice se aplică selecțiilor păstrate. Când este prezent, `current/index.html` indică revizia originală, selecția și limitele dovezii.
 
 <a id="how-to-read-the-evidence"></a>
 ## Cum citim dovezile

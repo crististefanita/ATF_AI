@@ -46,67 +46,50 @@ complet calificate se schimbă. Proprietarii, scopurile și importurile definesc
 <a id="provider-composition"></a>
 ## Compoziția furnizorilor
 
-[UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java)
-este API-ul independent de browser. [UiEngineProvider](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java)
-este descoperit prin Java ServiceLoader. Setarea `ui.engine` selectează un furnizor
-disponibil; JAR-ul adaptorului oferă implementarea și înregistrarea serviciului.
-Tipurile SDK-ului de browser rămân în modulul adaptorului responsabil.
+Un test UI apelează Core prin [UIActions](../../atf-core/src/main/java/com/ui/support/actions/UIActions.java). Core păstrează un [UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java) pentru firul curent. [Registrul](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) folosește `ui.engine` și Java ServiceLoader pentru a alege [furnizorul](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java) instalat.
 
-Core gestionează și ReportLogger, TestStatus, StepLogger și
-[SPI-ul ReportingBackend](../../atf-core/src/main/java/com/reporting/spi/ReportingBackend.java).
-Modulul de raportare oferă
-[DefaultReportingBackend](../../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java)
-prin ServiceLoader. Fațada de compatibilitate
-[TestListener](../../atf-core/src/main/java/com/reporting/listener/TestListener.java)
-din Core transmite evenimentele TestNG către
-[ReportingTestListener](../../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java)
-concret al implementării. Integrarea Extent aparține atf-reporting;
-clasele de bază Core nu declară un ascultător de raportare al unui furnizor.
+Exemplul urmărește o singură citire. Observația din browser trece prin adaptorul selectat și prin Core înainte ca testul să o verifice.
 
 ```mermaid
+%%{init: {"sequence":{"width":104,"height":52,"actorMargin":26,"messageMargin":16,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
-    %%{init: {"sequence":{"width":80,"actorMargin":16,"messageMargin":22,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
     participant Test as Test
     participant Core as Core
     participant Registry as Registru UI
-    participant Adapter as Furnizor UI
+    participant Adapter as Adaptor UI
     participant Browser as Browser
-    participant Listener as Listener
-    participant Reports as Rapoarte
-    Test->>Core: Pornește testul și solicită sesiunea UI
-    Core->>Registry: Rezolvă motorul configurat
-    Registry->>Adapter: Creează motorul neutru
+    Test->>Core: Pregătește UI
+    Core->>Registry: Alege motorul
+    Registry->>Adapter: Creează motorul
     Adapter->>Browser: Deschide sesiunea
-    Test->>Core: Execută pași UI sau API
-    Core->>Adapter: Deleagă acțiunea UI
-    Adapter->>Browser: Acționează și citește dovezile
-    Browser-->>Test: Stare observată
-    Core->>Reports: Publică pașii prin SPI-ul de raportare
-    Listener->>Reports: Publică rezultatul ciclului de viață și atașamentele
-    Core->>Adapter: Închide sesiunea UI
-    Listener->>Reports: Finalizează și scrie complet execuția
+    Test->>Core: Citește textul
+    Core->>Adapter: Cere textul
+    Adapter->>Browser: Citește elementul
+    Browser-->>Adapter: Text din pagină
+    Adapter-->>Core: Text
+    Core-->>Test: Valoare observată
+    Core->>Adapter: Închide motorul
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — inițializare, citire și închidere</strong></summary>
 
-- Săgețile continue arată apeluri sau publicări direcționate; cea punctată întoarce o stare observată.
-- Secvența arată limitele responsabilităților, fără să enumere fiecare apel TestNG.
+- Săgețile continue arată apeluri. Cele punctate întorc textul observat prin aceleași limite.
+- Coloana adaptorului grupează furnizorul și motorul. Tipurile SDK rămân în modulul adaptorului.
+- Core gestionează închiderea motorului. Testul consumator deține aserțiunea.
 
 </details>
 
-| ID actor | Responsabilitate reală |
-|---|---|
-| `Test` | Testul consumatorului și fixture-ul de produs |
-| `Core` | Ciclul de viață și pașii Core |
-| `Registry` | UiEngineRegistry rezolvă UiEngineProvider configurat |
-| `Adapter` | Furnizorul UIEngine instalat selectat și adaptorul său de browser |
-| `Browser` | Sesiunea de browser și aplicația țintă |
-| `Listener` | ReportingTestListener oferit de atf-reporting |
-| `Reports` | ReportingBackend oferit de atf-reporting |
+<details>
+<summary><strong>Referințe — responsabilii ciclului UI</strong></summary>
 
-Ascultătorul și implementarea raportării sunt oferite de atf-reporting. Execuția
-exclusiv API folosește infrastructura API Core fără o sesiune de browser.
+- [Pregătirea și închiderea testului UI](../../atf-core/src/main/java/com/ui/runtime/BaseTestUI.java)
+- [Motorul deținut de fir](../../atf-core/src/main/java/com/ui/runtime/DriverManager.java)
+- [Observarea textului](../../atf-core/src/main/java/com/ui/support/actions/UiReadActions.java)
+
+</details>
+
+Verificările exclusiv API folosesc [executorul de cereri](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) din atf-api. Traseul UI deține sesiunea de browser. Ambele trasee pot folosi [contractul neutru de raportare](#reporting-and-evidence).
 
 <a id="configuration-and-resources"></a>
 ## Configurație și resurse
@@ -137,10 +120,14 @@ rezultatul observat; o eroare de formular nu declanșează implicit un client î
 <a id="reporting-and-evidence"></a>
 ## Raportare și dovezi
 
-[atf-reporting](../../atf-reporting/README.md) transformă operațiile neutre de raportare
-în Extent. Registrele de execuție leagă capturile și atașamentele stării
-finale de testul corect. Generatoarele agregate păstrează rezultatele executate,
-numărătorile, temporizarea și dovezile de execuție cu un descriptor gestionat de apelant.
+[atf-reporting](../../atf-reporting/README.md) deține integrarea Extent. Core deține tipurile neutre de raportare și puntea către TestNG.
+
+| Intrare | Traseu | Ce se păstrează |
+|---|---|---|
+| Operații ReportLogger și StepLogger | [SPI-ul ReportingBackend](../../atf-core/src/main/java/com/reporting/spi/ReportingBackend.java) → [DefaultReportingBackend](../../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java) prin ServiceLoader | Pașii și starea testului curent |
+| Ciclul TestNG | [TestListener din Core](../../atf-core/src/main/java/com/reporting/listener/TestListener.java) → [ReportingTestListener](../../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java) | Verdictul și atașamentele proprii |
+
+Registrele de execuție asociază capturile de ecran și atașamentele de stare finală cu testul. Generatorul agregat păstrează rezultate, totaluri, durate și dovezi alături de descriptorul furnizat de apelant.
 
 Execuția obișnuită nu necesită rapoarte istorice sau fișiere de calibrare.
 [Testare](../testing/Testing.md) distinge rezultatele native, acceptanța aplicației și inspecția

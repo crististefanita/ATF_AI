@@ -7,6 +7,17 @@ pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execu
 
 Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../../governance/shared/README.md) necesită Java 21 numai în guvernanță.
 
+<a id="choose-a-recipe"></a>
+## Alege o rețetă
+
+| Ce vrei să faci | De unde începi |
+|---|---|
+| Inspectezi sau rulezi un profil întreținut | [Execuție independentă](#standalone-execution) |
+| Verifici un contract API sau UI precis | [Verificări selective](#selective-checks) |
+| Pregătești un browser real pentru fixture-urile locale | [Pregătirea browserelor](#browser-preparation-and-checks) |
+| Consulți sau publici dovezile Extent | [Acceptanța raportării](#reporting-acceptance) |
+| Califici ambele ediții ale documentației | [Calificarea perechii EN/RO](../../governance/Readme_Editions.md#paired-edition-qualification) |
+
 <a id="standalone-execution"></a>
 ## Execuție independentă
 
@@ -65,20 +76,17 @@ Planul `all` rulează `coverage`, `node`, `quality-bootstrap`, `quality` și
 Java implicit cu JaCoCo și înregistrează `coverage/cohorts.json`. Etapa `extent`
 execută agregatul raportării în domeniul propriu.
 
-Planul afișează JSON doar la ieșirea standard. Fiecare execuție creează `artifacts/runs/<unique-id>/`, ignorat de Git,
-cu un singur index `README.md` și cu `run.json` în rădăcină. Indexul trimite la
-rezultatele fiecărei etape, logurile și XML-ul nativ original și hash-urile artefactelor înregistrate.
+| Mod | Rezultat | Cum îl folosești |
+|---|---|---|
+| Planificare | JSON la ieșirea standard | Vezi comenzile selectate și limitele |
+| Execuție | `artifacts/runs/<unique-id>/` cu `README.md` și run.json | Deschide indexul pentru rezultate native, loguri și hash-uri înregistrate |
+| Verificarea unei rulări existente | Căi și hash-uri verificate | Confirmă integritatea dovezilor înregistrate |
 
-Doar extent/ conține HTML Extent nativ. Rapoartele native de acoperire și analiză
-își păstrează tipurile proprii, iar reports/current păstrează cititoarele selectate anterior.
+Directorul rulării independente este ignorat de Git. Citește verdictul fiecărui control și erorile sale originale înainte de a folosi rezultatul.
 
-Citește rezultatele controalelor cu scop independent și erorile originale înaintea
-acceptării unei afirmații. Finalizarea orchestrării și trecerea unui control sunt
-observații distincte.
-
-Profilul all selectează doar axele locale menținute proprii. Implementarea în mediu și
-acceptanța externă/live folosesc fluxurile explicite proprii. Profilul browser este explicit și păstrează
-rezultatele fiecărui furnizor.
+- **Extent** — Pasul extent/ produce HTML-ul Extent nativ. Acoperirea și analiza au rapoarte native proprii.
+- **Publicări anterioare** — reports/current păstrează rapoarte istorice selectate, cu domeniul lor original.
+- **Limita execuției** — Profilul all acoperă verificările locale întreținute. Rulările în browser sunt explicite și păstrează rezultatele fiecărui furnizor. Implementarea și acceptanța aplicației live au fluxuri proprii.
 
 <a id="run-location-and-scope"></a>
 ## Locația și domeniul rulării

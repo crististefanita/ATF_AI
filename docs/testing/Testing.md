@@ -55,15 +55,17 @@ executorul propriu; UI deleagă prin contractul comun UIEngine către un furnizo
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["Verificare API"] -->|execută| Request["Executor cereri"]
-    UI["Verificare UI"] -->|deleagă| Port["UIEngine"]
-    Port -->|selectează| PW["Playwright"]
-    Port -->|selectează| SE["Selenium"]
+    UI["Verificare UI"] -->|apelează| Actions["UIActions"]
+    Actions -->|deleagă| Port["UIEngine"]
+    PW["Playwright"] -->|implementează| Port
+    SE["Selenium"] -->|implementează| Port
 ```
 
 <details>
 <summary><strong>Legendă: căi de execuție și furnizori alternativi</strong></summary>
 
-- Săgețile continue arată execuția sau delegarea; ramurile furnizorilor sunt alternative.
+- Citește fiecare săgeată după verb. API folosește executorul propriu. Playwright și Selenium implementează același contract UI.
+- [Registrul UI](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selectează furnizorul configurat.
 - API deține bugetele cererilor, reîncercările și aserțiunile asupra răspunsurilor.
 - Fiecare adaptor UI deține achiziția, interacțiunea și eliberarea browserului; rezultatul unui furnizor nu îl validează pe celălalt.
 - Configurația și raportarea susțin ambele căi; [Arhitectura](../architecture/Architecture.md) deține harta dependențelor.
