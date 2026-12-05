@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-READER-GUIDES-EN
+    status: ACTIVE
+    base: e68c569e8f98c8f33272dd5c91b372b41b5da13a
+    expires: 2027-01-05
+    reason: Reject hidden guide sections, incorrect relationships, long legends and missing policy owner routes.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-READER-GUIDES-RO
+    status: ACTIVE
+    base: 23ea75e39422afa6ad22c31917580f48ca364bd0
+    expires: 2027-01-05
+    reason: Reject hidden guide sections, incorrect relationships, long legends and missing policy owner routes.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-README-DIAGRAMS-EN
     status: ACTIVE
     base: 4e79763fe7d2c4c7df3fd131e2192418ade96675

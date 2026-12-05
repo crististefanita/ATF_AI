@@ -13,8 +13,8 @@ public final class DiagramLegendRules {
     public static final int MIN_BULLETS = 2;
     public static final int MIN_WORDS_PER_BULLET = 3;
     public static final int MAX_WORDS_PER_BULLET = 45;
-    private static final int README_MAX_BULLETS = 4;
-    private static final int README_MAX_WORDS = 25;
+    private static final int CONCISE_MAX_BULLETS = 4;
+    private static final int CONCISE_MAX_WORDS = 25;
     public static final WordLegendRules.Profile PROFILE = new WordLegendRules.Profile(Pattern.compile("(?iu)^legend"),
             10, MIN_BULLETS, MIN_WORDS_PER_BULLET, MAX_WORDS_PER_BULLET,
             new LegendBodyRules.Profile(true, false, true, true));
@@ -28,7 +28,7 @@ public final class DiagramLegendRules {
         return findings(relative, WordLegendRules.markdown(lines, start, PROFILE));
     }
 
-    public static List<String> readmeBudget(String relative, MarkdownSource source, int firstLine) {
+    public static List<String> conciseBudget(String relative, MarkdownSource source, int firstLine, String diagnostic) {
         var legend = source.disclosures().stream()
                 .filter(item -> item.start() == firstLine && item.closed() && !item.open())
                 .findFirst().orElse(null);
@@ -39,11 +39,11 @@ public final class DiagramLegendRules {
 
         int bullets = body.items().size();
         int longest = body.items().stream().mapToInt(DiagramLegendRules::visibleWords).max().orElse(0);
-        if (bullets <= README_MAX_BULLETS && longest <= README_MAX_WORDS) return List.of();
+        if (bullets <= CONCISE_MAX_BULLETS && longest <= CONCISE_MAX_WORDS) return List.of();
 
-        return List.of(relative + ':' + firstLine + " DOC-README-LEGEND-BRIEF observed " + bullets
-                + " bullets and " + longest + " words in the longest item; keep 2–" + README_MAX_BULLETS
-                + " direct bullets of 3–" + README_MAX_WORDS
+        return List.of(relative + ':' + firstLine + ' ' + diagnostic + " observed " + bullets
+                + " bullets and " + longest + " words in the longest item; keep 2–" + CONCISE_MAX_BULLETS
+                + " direct bullets of 3–" + CONCISE_MAX_WORDS
                 + " visible words. Explain arrow meaning, ownership and limits; link implementation detail from the owner guide.");
     }
 

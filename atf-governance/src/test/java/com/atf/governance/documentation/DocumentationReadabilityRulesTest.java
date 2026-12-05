@@ -30,6 +30,39 @@ public class DocumentationReadabilityRulesTest {
         assertUnbrokenProseControls();
         assertEditionGuideDisclosures();
         assertReadmeLegendBudget();
+        assertReaderGuideControls(root);
+    }
+
+    private static void assertReaderGuideControls(Path root) throws Exception {
+        String architecturePath = DocumentationPresentationRules.ARCHITECTURE;
+        String architecture = Files.readString(root.resolve(architecturePath)).replace("\r\n", "\n");
+        String reversed = architecture.replaceFirst("(?m)^    Tests -->\\|([^|]+)\\| Core$", "    Core -->|$1| Tests");
+        Assert.assertNotEquals(reversed, architecture, "Change a real reactor relationship.");
+        assertFinding(DocumentationPresentationRules.validate(architecturePath, reversed.lines().toList()),
+                "DOC-GUIDE-FLOW", "#module-ownership");
+        Assert.assertTrue(DocumentationPresentationRules.validate(architecturePath, architecture.lines().toList()).isEmpty());
+
+        String strategyPath = GovernanceFiles.TESTING_STRATEGY;
+        String strategy = Files.readString(root.resolve(strategyPath)).replace("\r\n", "\n");
+        String anchor = "<a id=\"test-design-contracts\"></a>";
+        String collapsed = strategy.replace(anchor, "<details>\n<summary>Execution details</summary>\n\n" + anchor)
+                .replace("<a id=\"standalone-selection\"></a>", "</details>\n\n<a id=\"standalone-selection\"></a>");
+        Assert.assertNotEquals(collapsed, strategy, "Hide the actual section when testing visibility.");
+        var hiddenFindings = DocumentationPresentationRules.validate(strategyPath, collapsed.lines().toList());
+        assertFinding(hiddenFindings, "DOC-GUIDE-DISCLOSURE", "main section hidden");
+        assertFinding(hiddenFindings, "DOC-GUIDE-FLOW", "test-design-contracts");
+        String verbose = strategy.replaceFirst("(?m)^- [^\\n]+$", "- " + "word ".repeat(26).strip());
+        assertFinding(DocumentationPresentationRules.validate(strategyPath, verbose.lines().toList()),
+                "DOC-GUIDE-LEGEND-BRIEF", "26 words");
+        Assert.assertTrue(DocumentationPresentationRules.validate(strategyPath, strategy.lines().toList()).isEmpty());
+
+        String policyPath = DocumentationPresentationRules.POLICY;
+        String policy = Files.readString(root.resolve(policyPath));
+        String orphaned = policy.replace("](guides/Source_And_Test_Contracts.md)", "](guides/README.md)");
+        Assert.assertNotEquals(orphaned, policy, "Remove the live entry route, leaving historical anchor routes.");
+        assertFinding(DocumentationPresentationRules.validate(policyPath, orphaned.lines().toList()),
+                "DOC-POLICY-ROUTES", "opening section");
+        Assert.assertTrue(DocumentationPresentationRules.validate(policyPath, policy.lines().toList()).isEmpty());
     }
 
     private static void assertReadmeLegendBudget() {

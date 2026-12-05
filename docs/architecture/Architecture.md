@@ -1,32 +1,29 @@
 <a id="framework-architecture"></a>
 # Arhitectura framework-ului
 
+Identifică modulul responsabil, apoi urmărește execuția API sau UI. POM-ul părinte construiește șapte module cu aceeași versiune.
+
 <a id="module-ownership"></a>
 ## Responsabilitățile modulelor
 
-[POM-ul părinte](../../pom.xml) coordonează șapte module cu aceeași versiune. Core deține configurarea comună, contractele UI și raportarea neutră. Bibliotecile API, browser și raportare depind de Core. Modulele de verificare separă helperele reutilizabile de clasele TestNG adnotate.
+Săgețile de compilare merg de la consumator la biblioteca declarată în POM. Core deține configurația, contractul UI și interfețele de raportare.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["atf-api"] -->|folosește| Core["atf-core"]
-    PW["atf-playwright"] -->|implementează| Core
-    SE["atf-selenium"] -->|implementează| Core
+    PW["atf-playwright"] -->|folosește SPI| Core
+    SE["atf-selenium"] -->|folosește SPI| Core
     Reporting["atf-reporting"] -->|folosește| Core
     Tests["atf-tests"] -->|folosește| API
     Tests -->|folosește| Core
-    Tests -. test .-> PW
-    Tests -. test .-> SE
-    Tests -. test .-> Reporting
-    Governance["atf-governance"] -. inspectează .-> Core
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — dependențe de compilare</strong></summary>
 
-- Săgețile continue arată dependențe de compilare selectate.
-- Săgețile punctate marcate test arată dependențe de verificare; săgeata guvernanței reprezintă inspecția surselor.
-- Core nu expune tipuri din SDK-urile REST Assured, Playwright, Selenium sau Extent.
+- Fiecare săgeată indică o dependență directă de compilare în reactor.
+- Tabelul arată dependențele private de verificare. Guvernanța folosește biblioteca partajată din afara reactorului.
 
 </details>
 
@@ -40,43 +37,54 @@ flowchart LR
 | [atf-governance](../../atf-governance/README.md) | Reguli/helpere în main; teste de guvernanță adnotate și inventarul metodelor în test |
 | [atf-tests](../../atf-tests/README.md) | Main: helpere de produs; test: aplicație și integrare între furnizori |
 
-Pachetele elimină segmentele ai/core. Numele simple publice rămân, iar numele
-complet calificate se schimbă. Proprietarii, scopurile și importurile definesc limitele.
+<details>
+<summary><strong>Dependențe folosite doar în teste</strong></summary>
+
+| Responsabil | Dependențe din reactor pentru verificare |
+|---|---|
+| atf-tests | Playwright, Selenium și Reporting |
+| atf-governance | Core, API, Playwright, Selenium și Reporting |
+| atf-reporting | Playwright și Selenium |
+| JAR-ul de fixture-uri Core | API, Playwright, Selenium, Reporting, Governance și Tests |
+
+Tabelul arată dependențele directe de test. Fixture-urile Core folosesc clasificatorul `tests` și tipul `test-jar`.
+
+</details>
+
+Vezi [responsabilitatea testelor](../testing/Module_Test_Ownership.md) pentru fixture-uri private și migrarea pachetelor.
 
 <a id="provider-composition"></a>
 ## Compoziția furnizorilor
 
-Un test UI apelează Core prin [UIActions](../../atf-core/src/main/java/com/ui/support/actions/UIActions.java). Core păstrează un [UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java) pentru firul curent. [Registrul](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) folosește `ui.engine` și Java ServiceLoader pentru a alege [furnizorul](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java) instalat.
-
-Exemplul urmărește o singură citire. Observația din browser trece prin adaptorul selectat și prin Core înainte ca testul să o verifice.
+Inițializarea TestNG deleagă din BaseTestUI către DriverManager. Registrul selectează providerul cu Java ServiceLoader și `ui.engine`. Citirea trece prin UIActions către motorul firului curent.
 
 ```mermaid
-%%{init: {"sequence":{"width":104,"height":52,"actorMargin":26,"messageMargin":16,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
+%%{init: {"sequence":{"width":104,"height":46,"actorMargin":22,"messageMargin":15,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
-    participant Test as Test
+    participant Test as TestNG / test
     participant Core as Core
     participant Registry as Registru UI
     participant Adapter as Adaptor UI
     participant Browser as Browser
-    Test->>Core: Pregătește UI
+    Test->>Core: Pornește UI
     Core->>Registry: Alege motorul
-    Registry->>Adapter: Creează motorul
-    Adapter->>Browser: Deschide sesiunea
-    Test->>Core: Citește textul
-    Core->>Adapter: Cere textul
-    Adapter->>Browser: Citește elementul
+    Registry->>Adapter: Creează sesiunea
+    Adapter->>Browser: Deschide browserul
+    Test->>Core: Citește text
+    Core->>Adapter: Citește elementul
+    Adapter->>Browser: Citește pagina
     Browser-->>Adapter: Text din pagină
-    Adapter-->>Core: Text
-    Core-->>Test: Valoare observată
-    Core->>Adapter: Închide motorul
+    Adapter-->>Core: Valoare observată
+    Core-->>Test: Returnează valoarea
+    Core->>Adapter: Eliberează sesiunea
+    Adapter->>Browser: Închide browserul
 ```
 
 <details>
-<summary><strong>Legendă — inițializare, citire și închidere</strong></summary>
+<summary><strong>Legendă — sesiunea browserului și observația</strong></summary>
 
-- Săgețile continue arată apeluri. Cele punctate întorc textul observat prin aceleași limite.
-- Coloana adaptorului grupează furnizorul și motorul. Tipurile SDK rămân în modulul adaptorului.
-- Core gestionează închiderea motorului. Testul consumator deține aserțiunea.
+- Săgețile continue sunt apeluri. Cele punctate returnează textul observat către test.
+- Core deține inițializarea și închiderea. Adaptorul selectat deține resursele browserului; testul deține aserțiunea.
 
 </details>
 
@@ -87,21 +95,22 @@ sequenceDiagram
 - [Motorul deținut de fir](../../atf-core/src/main/java/com/ui/runtime/DriverManager.java)
 - [Observarea textului](../../atf-core/src/main/java/com/ui/support/actions/UiReadActions.java)
 
+- [Selectarea providerului](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java)
+
 </details>
 
 Verificările exclusiv API folosesc [executorul de cereri](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) din atf-api. Traseul UI deține sesiunea de browser. Ambele trasee pot folosi [contractul neutru de raportare](#reporting-and-evidence).
 
 <a id="configuration-and-resources"></a>
-## Configurație și resurse
+<a id="configuration-and-source-ownership"></a>
+## Configurație și responsabilitatea surselor
 
-[ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java)
-încarcă valorile implicite Core din classpath sau un fișier selectat explicit.
-Proprietățile JVM suprascriu setări individuale. Consumatorii trebuie să rezolve
-resursele împachetate din classpath; locațiile surselor servesc guvernanței dezvoltării.
-
-Sursele de producție aparțin arborelui src/main al fiecărei biblioteci. Ambele module de verificare împachetează helperele din src/main/java și păstrează clasele adnotate în src/test/java. Datele de produs și schemele aparțin atf-tests/src/main/resources; suitele XML și inventarul metodelor rămân resurse de test.
-Guvernanța care citește surse rezolvă rădăcina reactorului și modulul responsabil,
-fără să presupună că directorul curent al procesului conține un singur arbore src.
+| Zonă | Responsabil | Regulă |
+|---|---|---|
+| Configurație la execuție | [ConfigManager](../../atf-core/src/main/java/com/support/config/ConfigManager.java) | Valori din classpath sau dintr-un fișier explicit; proprietățile JVM au prioritate |
+| Fixture-uri și scheme de produs | atf-tests | Împachetate în `src/main/resources` |
+| Intrări pentru testarea nativă | Modulul responsabil | XML-urile suitelor și inventarul metodelor rămân resurse de test |
+| Guvernanță de sursă | Rădăcina reactorului și modulul responsabil | Rezolvă căile din arborele sursă respectiv |
 
 <a id="observable-product-evidence"></a>
 ## Dovezi observabile ale produsului

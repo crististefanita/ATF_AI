@@ -2,73 +2,65 @@
 <a id="testing-strategy"></a>
 # Strategia de testare
 
-Alegeți comportamentul protejat, modulul responsabil și cea mai mică verificare
-care îl poate observa. Strategia explică dovada; [ghidul comenzilor](execution/Testing_Commands.md)
-deține rețetele de execuție, iar [ghidul de proiectare](../governance/guides/practices/Test_Design_Best_Practices.md) deține structura testelor.
+Alege dovada potrivită afirmației. Pornește de la cel mai restrâns comportament observabil și adaugă dovezi de browser sau de aplicație când afirmația depășește acea limită.
+
+[Comenzile](execution/Testing_Commands.md) aleg execuția. [Proiectarea testelor](../governance/guides/practices/Test_Design_Best_Practices.md) explică fixture-urile, acțiunile și aserțiunile independente.
 
 Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
 
 <a id="choose-the-proof-boundary"></a>
 ## Alegeți limita dovezii
 
-Selectați după comportamentul observabil, nu după numele clasei sau dimensiunea suitei.
+Citește de la risc la afirmație. Compară rezultatul observat cu comportamentul așteptat în domeniul selectat.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Change["Comportament"] -->|aparține| Owner["Modul"]
-    Owner -->|selectează| Check["Verificare minimă"]
-    Check -->|observă| Result["Rezultat real"]
-    Result -->|susține| Proof["Afirmație"]
+    Change["Caz"] -->|atribuie| Owner
+    Owner["Modul"] -->|alege| Check
+    Check["Test"] -->|observă| Result
+    Result["Rezultat"] -->|susține| Proof["Dovadă"]
 ```
 
 <details>
-<summary><strong>Legendă: de la schimbare la o afirmație observabilă</strong></summary>
+<summary><strong>Legendă — alegerea dovezii</strong></summary>
 
-- Săgețile arată ordinea reviziei, nu dependențe de execuție.
-- Rezultatul așteptat provine din contract; observația provine din execuție.
-- Afirmația rămâne limitată la verificarea și contextul executate.
-- Adăugați dovada prin browser sau mediu când comportamentul afirmat depinde de acea limită.
-- Cazurile negative verifică respingerea intenționată și cauza originală; o excepție arbitrară este insuficientă.
+- Săgețile urmăresc revizia. Modulul responsabil alege testul care poate observa comportamentul.
+- Un caz negativ dovedește respingerea așteptată. Afirmația acoperă testul executat și contextul său.
 
 </details>
 
-| Limita dovezii | Alegeți-o pentru | Observație necesară | Limită |
+| Limita dovezii | Alege pentru | Observație necesară | Limită |
 |---|---|---|---|
-| Unitate | O politică, un parser sau un validator | Valoarea așteptată sau respingerea exactă | Fără acceptanță de browser sau aplicație |
-| Componentă | Contractul unui modul cu colaboratori controlați | Rezultat public, ordinea apelurilor și responsabilitatea resurselor | Colaboratorii nu dovedesc un sistem extern |
-| Integrare | Colaborare reală între componente | Starea schimbată efectiv și propagarea erorilor | Compilarea dependențelor nu dovedește colaborarea |
-| Browser | Interacțiunile adaptorului și comportamentul paginii | Starea reală a paginii, răspunsul și curățarea | Paginile locale nu demonstrează acceptanța mediului |
-| Scenariu de aplicație | Un flux existent al aplicației vizate | Oracol business independent în mediul configurat | Se aplică doar scenariului și contextului executate |
+| Unitar | O regulă, un parser sau un validator | Valoare așteptată sau respingere exactă | Comportament direct |
+| Componentă | Comportament cu colaboratori controlați | Rezultat public, ordine sau proprietatea resurselor | Colaboratorii substituie sisteme externe |
+| Integrare | Interacțiune reală între componente | Starea schimbată și propagarea erorii | Componentele conectate efectiv |
+| Browser | Interacțiunea adaptorului și a paginii | Starea paginii, răspuns și eliberare | Paginile locale dovedesc comportament local |
+| Scenariu de aplicație | Un flux țintă existent | Oracol business independent în mediul configurat | Scenariul și contextul executat |
 
-Suitele XML TestNG existente selectează execuția. Aceste limite descriu ce pot
-dovedi rezultatele lor; [responsabilitatea modulelor](Module_Test_Ownership.md) identifică responsabilul testului.
+XML-ul TestNG selectează clasele. [Responsabilitatea testelor](Module_Test_Ownership.md) indică modulul responsabil și fixture-urile comune.
 
 <a id="test-design-contracts"></a>
 <a id="three-lanes-explicit-proof"></a>
 ## Trei direcții, dovezi explicite
 
-API și UI folosesc aceeași configurație și raportare. API execută cereri prin
-executorul propriu; UI deleagă prin contractul comun UIEngine către un furnizor.
+API are propriul executor de cereri. Acțiunile UI folosesc același contract de motor și providerul configurat, Playwright sau Selenium.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    API["Verificare API"] -->|execută| Request["Executor cereri"]
-    UI["Verificare UI"] -->|apelează| Actions["UIActions"]
+    Test["Test"] -->|cerere API| Request["Executor HTTP"]
+    Test -->|acțiune UI| Actions["UIActions"]
     Actions -->|deleagă| Port["UIEngine"]
     PW["Playwright"] -->|implementează| Port
     SE["Selenium"] -->|implementează| Port
 ```
 
 <details>
-<summary><strong>Legendă: căi de execuție și furnizori alternativi</strong></summary>
+<summary><strong>Legendă — căile API și UI</strong></summary>
 
-- Citește fiecare săgeată după verb. API folosește executorul propriu. Playwright și Selenium implementează același contract UI.
-- [Registrul UI](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selectează furnizorul configurat.
-- API deține bugetele cererilor, reîncercările și aserțiunile asupra răspunsurilor.
-- Fiecare adaptor UI deține achiziția, interacțiunea și eliberarea browserului; rezultatul unui furnizor nu îl validează pe celălalt.
-- Configurația și raportarea susțin ambele căi; [Arhitectura](../architecture/Architecture.md) deține harta dependențelor.
+- Cererile API merg direct la executor. Acțiunile UI deleagă motorului comun.
+- Registrul selectează un adaptor. Dovada se aplică providerului și sesiunii folosite.
 
 </details>
 
