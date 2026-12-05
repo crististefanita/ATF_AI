@@ -19,6 +19,8 @@ configuration, evidence and the [feedback register](../../../feedback/README.md)
 
 Write each collapsible title as a bold HTML summary and keep the first decision visible.
 
+Use [the visible prose rule](../../Code_And_Documentation_Policy.md#readability-checks-and-their-limits) to find long passages. Choose the form by what the reader needs to do. A heading names a new decision, a list shows independent checks and a table compares equivalent facts.
+
 ## Diagrams describe real relationships
 
 Requirement DOC-GRAPH-001: every flowchart relationship MUST have a meaningful

@@ -140,6 +140,9 @@ Every declared outcome has a case witness; all behavior nodes are reachable from
 entry and can reach an outcome. Supported finite cycle walks remain valid.
 Dependency maps keep their separate disconnected-module semantics.
 
+<a id="negative-evidence-and-counterexamples"></a>
+### Negative evidence and counterexamples
+
 Negative scope records reviewed cases or an explicit source-backed search gap.
 It does not require inventing application tests. NOT_FOUND oracles use UNKNOWN
 claims with reviewed search evidence. Case kind is declared after source review,
@@ -152,12 +155,18 @@ repairs. Authentic receipts and lexical ranking are separate from project
 understanding. A query without lexical matches still retains mandatory policy;
 its ranking cannot establish source correctness or semantic completeness.
 
+<a id="current-presentation-and-source-review"></a>
+### Current presentation and source review
+
 The retrieved KB-STYLE record supplies the archived design context. Apply the
 current [reader presentation contract](Report_Contract.md#reader-presentation-and-render-review)
 and its component/render controls before publication. A retrieved styling excerpt
 does not replace current requirements or establish visual readability. New
 publication uses version 5 with a business projection and adjacent technical audit;
 retained case and reachability rules still apply.
+
+<a id="canonical-json-input"></a>
+### Canonical JSON input
 
 Knowledge IDs and archived SHA-256 values are JSON strings. Arrays or objects that coerce to matching text must fail before ranking or receipt construction; duplicate identity checks use validated strings. This is typed input governance, separate from verifying actual archived bytes and semantic source review.
 
@@ -166,6 +175,9 @@ unique member names within each object, including after escape decoding. Repeate
 members fail even when their values agree; independent objects may reuse a key.
 Valid JSON strings and values remain unchanged. The diagnostic retains its rule,
 owner, repair hint and recheck selection.
+
+<a id="what-retrieval-must-keep"></a>
+### What retrieval must keep
 
 Mandatory KB-BUSINESS-READER keeps the business audience, adjacent audit and
 hierarchical numbering in every retrieval, including unrelated questions.

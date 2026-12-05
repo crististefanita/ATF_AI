@@ -27,6 +27,44 @@ public class DocumentationReadabilityRulesTest {
         findings.addAll(DocumentationReadabilityRules.validateTestingStrategy(Files.readAllLines(root.resolve("docs/testing/Testing.md"))));
         Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
         assertModuleDiagramControls();
+        assertUnbrokenProseControls();
+    }
+
+    private static void assertUnbrokenProseControls() {
+        String guide = "docs/governance/Policy.md";
+        String introduction = "# Policy\n\n";
+        String firstDecision = sentence(30) + " " + sentence(30);
+        String exactBound = String.join("\n\n", firstDecision, firstDecision, firstDecision);
+        Assert.assertTrue(validate(guide, introduction + exactBound).isEmpty());
+
+        String extraDecision = sentence(1);
+        String dense = introduction + exactBound + "\n\n" + extraDecision;
+        List<String> findings = validate(guide, dense);
+        assertFinding(findings, "DOC-PROSE-RUN", "observed 181 visible words");
+        assertFinding(validate(guide, dense.replace("\n\n" + extraDecision, "\n\n| decorated |\n\n" + extraDecision)),
+                "DOC-PROSE-RUN", "182 visible words");
+        assertFinding(findings, "DOC-PROSE-RUN", ":3 ");
+        String report = GovernanceFiles.problems(findings);
+        Assert.assertTrue(report.contains("Repair hint: Group the reported passage by purpose"));
+        Assert.assertTrue(report.contains("#reader-oriented-guides"));
+        Assert.assertTrue(report.contains("DocumentationReadabilityRulesTest"));
+
+        for (String decoy : List.of("\n\n\n", "\n\n<!-- ## False break -->\n\n", "\n\n<a id=\"invisible\"></a>\n\n")) {
+            assertFinding(validate(guide, dense.replace("\n\n" + extraDecision, decoy + extraDecision)),
+                    "DOC-PROSE-RUN", "181 visible words");
+        }
+
+        for (String breakPoint : List.of("## Expected result", "- Check the result.",
+                "| Choice | Result |\n|---|---|\n| Local | Scoped evidence |",
+                "~~~text\nRetained evidence\n~~~")) {
+            Assert.assertTrue(validate(guide, dense.replace("\n\n" + extraDecision,
+                    "\n\n" + breakPoint + "\n\n" + extraDecision)).isEmpty(), breakPoint);
+        }
+        String disclosed = introduction + "<details open>\n<summary>Review context</summary>\n\n"
+                + exactBound + "\n\n" + extraDecision + "\n\n</details>";
+        assertFinding(validate(guide, disclosed), "DOC-PROSE-RUN", "181 visible words");
+        Assert.assertTrue(validate(guide, disclosed.replace("<details open>", "<details>")).isEmpty());
+        Assert.assertTrue(validate("docs/feedback/Historical_Record.md", dense).isEmpty());
     }
 
     private static void assertModuleDiagramControls() {

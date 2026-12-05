@@ -146,16 +146,16 @@ vendor-SDK ownership checks continue to apply independently of import style.
 
 Requirement ENG-001: `authored identifiers, comments/Javadoc and framework/test messages MUST be written in English.`
 
-English documentation is canonical on main. The main_RO documentation edition
+- **Edition contract** — English documentation is canonical on main. The main_RO documentation edition
 translates all maintained documentation prose and explanatory diagram labels, as declared by the
 [README edition contract](Readme_Editions.md). That explicit exception does not
 change the English source/comment requirement.
 
-Preserve external payloads, proper names and
+- **External data** — Preserve external payloads, proper names and
 deliberate localization/negative fixtures as data; do not silently translate an
 external contract to satisfy a language check.
 
-Existing source governance inspects lexical code, comment and literal regions
+- **Scanner scope** — Existing source governance inspects lexical code, comment and literal regions
 separately, after Java Unicode translation. It rejects known Romanian markers
 in authored names/comments/messages. This deterministic policy complements human
 English review; a finite vocabulary is not a universal language detector.
@@ -166,7 +166,7 @@ non-English authored diagnostics in those files. Unused data
 exceptions fail, and a production file cannot receive a blanket test-data
 exemption. New external-language cases need explicit owner review.
 
-The executable owner is
+- **Run the owned checks** — The executable owner is
 [JavaSourceScannerTest](../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
 including repository inspection and deliberate failing comment/name/message cases.
 The documentation-test owners protect this mandatory requirement, README diagrams
@@ -241,115 +241,46 @@ active gaps. Cross-link an existing owner instead of maintaining parallel rules.
 
 ### Reader orientation and diagrams
 
+Start each guide with the outcome, its owner and the reader's next decision. Show how to verify the result and where to go for detail.
+
+| Reader needs | Keep visible | Route further detail to |
+|---|---|---|
+| Understand the framework | Purpose, composition and API/UI execution | [Architecture](../architecture/Architecture.md) |
+| Choose a module | One responsibility and link per module | Public boundary and examples in the module README |
+| Review a claim | Observable proof and its scope | [Testing strategy](../testing/Testing.md) |
+| Find another edition | The same project reading order | [Edition guide](Readme_Editions.md) |
+
+- **Edition routes** — Keep translated branch names and URLs in the edition guide, including routes in comments and encoded examples.
+
+- **DOC-ROOT-OVERVIEW-001** — After an 8–60-word purpose and ownership lead, keep At a glance (Pe scurt in Romanian) as the first visible H2. Retain the `at-a-glance` anchor and one visible two-column map linking all seven Maven module owners and roles. Comments, examples and collapsed copies cannot supply this map.
+- **DOC-TECHNOLOGY-001** — Follow the map in the same section with one closed three-column technology table. Use the bold summary “Technology stack — runtime, reporting and verification” or its Romanian equivalent. Name each technology's real role and owner. Mark optional reporting, test-only mocks and `provided` compiler support.
+- **Source of the catalog** — Check active direct Maven declarations. Keep exact versions in their build owners. Node.js verifies documentation rendering and runs Atlas maintenance tools outside the Java runtime.
+- **Next in the root story** — Put the dependency map under [The design in one view](../../README.md#the-design-in-one-view) and the API/UI map under [How a check runs](../../README.md#how-a-check-runs). Explain contracts, providers, reporting and verification once. Put compilable Playwright and Selenium consumer examples in the respective adapter guides beside their configuration.
+
+| Rule | What to keep | Review against |
+|---|---|---|
+| `DOC-PRESENT-001` | One question per map. Name real roles and label relationships. | Source, POM or call path |
+| `DOC-PRESENT-002` | One descriptive, closed legend directly below each Mermaid block. | The arrows and owners shown |
+| `DOC-PRESENT-003` | At least two direct legend bullets of 3–45 visible words each. | Arrow meaning, responsibility and limits |
+| `DOC-POLICY-FLOW` | Visible policy maps in their own sections, each with a separate closed source-reference block. | Decision and return to owner, or the portable review boundary |
+| `DOC-TABLE-001` | Normative prose cells stay within 140 visible characters and 22 words. | Column balance and wrapping at 900 and 1440 CSS px |
+| `DOC-REVIEW-001` | Exactly one H1, no skipped heading levels downward, and a language on each fence. | Heading hierarchy and runnable examples |
+
+- **Flow direction** — Keep maintained flowcharts and explicit subgraph directions compact and `LR`. Sequence, state and class diagrams keep their semantic direction. Any proposed vertical flow requires a reviewed requirement with an owner, rationale and acceptance criterion.
+- **Live examples** — See the [root overview](../../README.md#at-a-glance) and [technology catalog](../../README.md#technology-stack).
+- **Visible context** — State the diagram's purpose and prerequisites before it. Shorten labels or split the question when the figure needs more space.
+- **Legends** — Indent wrapped lines only. Nested lists, token lists, prose paragraphs and bullets hidden in comments or fences do not count. Keep the Living HTML companion's legends closed and bulleted too.
+- **Tables** — Compare parallel facts. Separate different questions and move longer explanations to prose or an owner guide. Preserve distinct fields such as Priority and Quality. Keep legitimately wide reference tables locally scrollable. Historical feedback tables preserve their captured form.
+- **Markup** — Use semantic Markdown and one bold summary at the start of each disclosure. Fonts and CSS belong to the renderer. Use `text` for literal output. Preserve the executable meanings of `java compile` and `properties defaults`. Comments and fenced examples are data. Drafting tokens in prose and diagram labels are findings.
+- **Render and read** — At both widths inspect clipping, wrapping, proportion and legend placement. Review arrow meaning against live source in both languages. Short package guides can use a list or table. Preserve a correct flow's geometry when its direction explains the relationship.
+- **Living controls** — Review LD-02/LD-03/LD-04 against UIActions interaction ownership, provider-specific waits and WaitUtils verdict limits. Counterexamples swap those roles. Confirm conditions and negations as well as owner names.
+
+<details>
+<summary><strong>Canonical wording for the edition route</strong></summary>
+
 `DOC-ROOT-FOCUS-001: The root README routes project decisions to owner guides; keep translated branch names and URLs in the edition guide, including references in comments and encoded examples.`
 
-The root README explains project purpose, composition and reader decisions.
-Keep translated-branch names and routes in the [edition guide](Readme_Editions.md),
-including references otherwise placed in comments, examples or encoded links.
-The same root-page structure applies to both maintained editions.
-
-The first screen should answer what the area does, who owns it, what result it
-produces, how it is verified and where the reader should continue. Use a short
-question-to-owner table when several entry points are useful. The root explains
-composition; module and package guides explain their own contracts.
-
-The root README is the framework's route map: explain the separation between
-contracts, providers, reporting and verification; summarize the seven Maven
-modules; show how API and UI checks enter the framework; then route the reader
-to the owner guide. Keep its module summary to two columns. Put compilable
-Playwright/Selenium consumer examples in their adapter READMEs, where provider
-configuration and setup are visible beside the example.
-Place the dependency map under the design section and the API/UI execution map
-under the check-run section; governance verifies both diagram locations.
-
-Requirement DOC-ROOT-OVERVIEW-001: after the concise project introduction, the
-first visible H2 is At a glance (Pe scurt in Romanian). Keep one visible
-two-column map of the seven linked module owners and responsibilities in that
-section. Follow it with the closed technology disclosure, then the existing
-design and execution maps. Comments, examples and collapsed copies cannot replace
-the overview; keep detailed module contracts at their own guides.
-
-Keep the purpose and ownership introduction within 8–60 words before the map,
-with the stable `at-a-glance` target.
-
-Requirement DOC-TECHNOLOGY-001: after the map, in the same section, keep one
-three-column technology table in a disclosure closed by default. The bold summary
-is “Technology stack — runtime, reporting and verification”; RO uses the
-equivalent translated summary. Each row names its real role and owner. Optional
-reporting, test-only mocks and provided compiler support remain explicit.
-
-Check active direct Maven declarations, not managed or inactive examples;
-Node.js verifies documentation rendering and owns standalone Atlas maintenance tools, with no Java runtime role. Exact
-versions remain in the build owners. The architecture diagram follows in its
-own section; do not repeat the module inventory. Repair hints identify the rule,
-owner and recheck. Meaning and rendering review complement structural governance
-in both languages. See [orientation](../../README.md#at-a-glance) and the
-[technology stack](../../README.md#technology-stack).
-
-Requirement DOC-PRESENT-001: use one diagram for one question: dependency,
-runtime flow or lifecycle order. Maintained flowcharts, including explicit subgraph directions, use compact `LR` reading;
-sequence, state and class diagrams retain their semantic direction. Simplify
-labels or split a question before widening a diagram. A proposed vertical map
-needs an owned requirement, rationale and revised acceptance criterion.
-
-Requirement DOC-PRESENT-002: immediately after every Mermaid fence, place one
-balanced `<details>` without an open attribute. Its descriptive Legend summary
-introduces an explanation of arrows, responsibilities, branches and omissions.
-Keep essential purpose and preconditions visible before the diagram. Literal
-examples and commented diagrams are data; a mere nonempty legend is not proof
-that its explanation matches the source. Inspect the actual rendering.
-Diagrams explain the POM or implementation; they do not replace either source.
-
-Requirement DOC-POLICY-FLOW: keep each policy diagram visible in its owning
-section, with a closed legend and separate closed source references. The change
-review graph must show the evidence decision and the return to the owner.
-
-Requirement DOC-PRESENT-003: write every maintained diagram legend as at least
-two unordered bullets, each with 3–45 visible words. Explain arrow meaning and
-actual ownership or limits; wrap continuation lines with indentation. Prose
-paragraphs, token lists, nested lists and bullets hidden in comments or literal
-fences do not satisfy the rule. Keep the descriptive disclosure closed. The
-component guard checks this bounded shape; source and visual review check meaning.
-The static Living companion retains the same collapsed bullet presentation.
-
-Use semantic Markdown headings, minimal tables, typed code fences and concise
-labels. Place secondary detail in its owner guide or a named `<details>` block.
-Keep renderer styling out of Markdown rather than embedding local fonts or CSS.
-
-Requirement DOC-TABLE-001: each prose cell in a maintained normative Markdown table MUST
-stay within 140 visible characters and 22 words. Keep tables for short mappings
-and comparisons; move explanations to nearby prose or a linked owner, and split
-a table when its rows answer different questions. The bound is a deterministic
-review prompt, not a rendering or readability guarantee. Inspect each changed
-table at its actual rendered width. Preserve distinct fields such as Priority
-and Quality even when a compact layout requires more deliberate wording.
-
-Historical feedback tables retain their captured proof shape; the active feedback
-index remains governed. Short package guides can use bullets or tables without
-an artificial diagram quota. Table limits cannot establish column balance:
-inspect wrapping, clipping and proportion at 1440 and 900 CSS px on a desktop
-browser; keep legitimate wide reference tables in a locally scrollable area.
-
-Requirement DOC-REVIEW-001: every maintained Markdown document MUST have one H1,
-begin its heading hierarchy at H1 and descend by at most one level at a time.
-Returning to an earlier level is valid. Every opening code fence declares its
-language or `text` for literal output; `java compile` and `properties defaults`
-retain their executable meanings. Fenced examples may illustrate invalid
-Markdown without becoming document structure.
-
-Shared checks inspect presentation markup and disclosures in all maintained Markdown.
-Optional details start collapsed with one visible summary before the body.
-Use a bold title inside each summary.
-Literal examples in comments, inline code and fences remain data.
-The local editorial rule catches unresolved drafting tokens in prose and diagram labels.
-
-Every diagram has an adjacent explanation of arrows, responsibilities and
-omissions. Human review compares that explanation with code/POM ownership and
-actual rendering. Preserve a correct, approved diagram rather than changing
-its geometry merely to satisfy a preferred visual style.
-
-The living LD-02/LD-03/LD-04 controls retain UIActions interaction ownership, the Selenium/Playwright wait distinction and WaitUtils verdict limits. Counterexamples swap those
-roles between rows. Owner names are bounded consistency signals; review the conditions and negations against source.
+</details>
 
 ### Apply the documentation review in practice
 
@@ -375,7 +306,7 @@ defect and recheck; do not loosen a rule simply to obtain a green report.
 
 ### Portable paths and executable facts
 
-Tracked project paths and links are relative to their owning document or the
+- **Portable paths** — Tracked project paths and links are relative to their owning document or the
 reactor root. External locations use an explicit caller-supplied override or a
 declared placeholder such as `${ATF_WORK_ROOT}/runs/...`, as defined in
 [Development](../testing/execution/Development.md#working-roles). Do not publish a workstation drive,
@@ -384,12 +315,12 @@ or documentation. Dynamic home-directory inputs and explicit runtime inputs may
 resolve to absolute paths on the caller's machine; derive those values from the
 current reactor root or a named override before passing them to forked processes.
 
-Documented coordinates, paths, commands, profiles, defaults and public entry
+- **Claims with a live source** — Documented coordinates, paths, commands, profiles, defaults and public entry
 points must agree with the POM, resources and sources they describe. Maintain
 English prose and diagrams whose arrows explain actual responsibilities.
 Literal examples are examples, not evidence that a behavior exists.
 
-Executable Maven examples use selections that resolve against their actual
+- **Runnable example types** — Executable Maven examples use selections that resolve against their actual
 POM/reactor. Configuration blocks explicitly marked `properties defaults`
 describe checked source defaults; override examples do not claim to be defaults.
 Complete public consumer examples marked `java compile` in the browser adapter
@@ -399,19 +330,43 @@ ordinary partial/literal examples are not executed as tests.
 
 ### Contracts, gaps and execution evidence
 
-Keep review scores and execution receipts outside stable owner documentation.
-Feedback closure must identify the reproducer, owner, expected outcome and
-observable proof. Preserve the source checkpoint and exact run scope. A source
-move, successful copy, compile or green local suite does not prove a controlled
-application journey. Historical results must retain their original scope.
-Promote reusable behavior into its owner guide and link the closure record rather
-than copying a dated delivery summary into the README. Preserve failed runs when
-they explain the reproducer or limit of a later success.
+Use the original capture when it supports the claim at the current review scope. Retain the source checkpoint and exact run selection.
 
-Feedback assessments declare their criterion, affected scope and supporting
-source/evidence reference. Priority and quality assess different questions and
-follow the [feedback rubric](../feedback/README.md); a count of passing tests does
-not by itself establish coverage or area quality.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Checkpoint["Source checkpoint"] -->|binds| Capture["Observed run"]
+    Capture -->|supports| Scope{"Scope matches?"}
+    Scope -->|yes| Retain["Retain proof"]
+    Scope -->|no| Gap["Active gap"]
+```
+
+<details>
+<summary><strong>Legend — when evidence applies</strong></summary>
+
+- The checkpoint and run selection fix what was observed and where.
+- Review matches the claim to the observation. A missing match leaves an active gap.
+- Retained proof carries its scope even when a later check passes.
+
+</details>
+
+<details>
+<summary><strong>References — evidence owners</strong></summary>
+
+- [Review evidence](../quality/Review_Evidence.md)
+- [Testing strategy](../testing/Testing.md)
+- [Feedback lifecycle](../feedback/README.md#recording-and-closing-feedback)
+
+</details>
+
+| Decision | Keep with the owner |
+|---|---|
+| Close feedback | Reproducer, responsible owner, expected result and observable proof |
+| Publish an enduring rule | Reusable behavior in its guide, linked to the closure record |
+| Preserve a run | Actual scope and checkpoint, including failures that explain a later limit |
+| Assess quality | Criterion, affected scope and source. Apply priority and quality separately using the [rubric](../feedback/README.md). |
+
+A source move, successful copy, compilation or local suite establishes only its own scope. Controlled application acceptance needs its own observation. A passing count alone establishes neither coverage nor area quality. Keep review scores and dated receipts with evidence.
 
 <a id="selective-adoption-from-the-archive-and-j0"></a>
 ## Adopting reviewed rules
@@ -433,6 +388,9 @@ for its execution paths and review sequence. Keep one question per diagram and
 an adjacent legend explaining branches, arrow meaning and omitted responsibilities.
 This explicit strategy requirement does not change approved diagrams in other
 owners; a grouped architecture map can have a different semantic direction.
+
+<a id="compare-the-three-test-paths"></a>
+### Compare the three test paths
 
 Requirement DOC-STRATEGY-002: under the stable test-design-contracts anchor,
 compare API, Playwright and Selenium exactly once in a four-column table: lane,
@@ -465,17 +423,25 @@ not diagram/table/bullet quotas. A diagram
 explains real relationships; its legend states arrow meaning, ownership and
 omissions. Do not hide a prerequisite in a disclosure merely to shorten a page.
 
+<a id="readability-checks-and-their-limits"></a>
+### Readability checks and their limits
+
 The source guard measures logical prose blocks across physical wraps. README
 orientation and Testing.md permit at most 3 sentences and 100 visible words per
 paragraph. Detailed operational references use the 100-word paragraph bound;
 all inspected prose uses a 45-word sentence bound. These are review triggers,
 not readability scores or proof that shorter text is correct.
 
+**DOC-PROSE-RUN** — Keep visible prose runs within 180 words. Blank lines and invisible anchors do not break a run. Make the next decision findable with a purposeful subheading, list, comparison table or labelled diagram. Use closed details for secondary rationale and keep prerequisites and proof limits visible.
+
 Lists, tables, literal code and disclosure content have distinct reading roles.
 Historical issue prose retains its evidence form; feedback/README remains an
 operational guide. Their source facts, links, code and translation remain
 subject to the other guards. Review prose inside disclosures manually as part
 of the complete document review.
+
+<a id="execution-recipes-and-retained-scope"></a>
+### Execution recipes and retained scope
 
 Requirement DOC-RUN-001: runnable Maven shell fences in maintained documentation
 MUST sit inside balanced details without any open attribute. Give the summary
@@ -486,6 +452,9 @@ and recognizes Maven/wrapper invocations, not a keyword in prose.
 
 Feedback reconciliation follows the [lifecycle owner](../feedback/README.md#recording-and-closing-feedback): an empty active register needs an explicit declaration, while
 closed, external and withdrawn scope retain their actual proof boundaries. A fenced example cannot declare the backlog empty.
+
+<a id="inventory-and-reader-boundaries"></a>
+### Inventory and reader boundaries
 
 Source inventories prune excluded generated directories before inspecting descendants. The same ownership policy must retain output-like names under owned source/resource
 roots. Resolve the canonical root once per scan, preserve its escape boundary and qualify relative, spaced and Unicode roots. Directory observations test traversal scope
@@ -517,6 +486,9 @@ Mockito remains test-scoped and cannot enter production source. Product data
 and schemas belong to atf-tests/src/main/resources.
 See [test ownership](../testing/Module_Test_Ownership.md) for the complete boundaries.
 
+<a id="artifact-versions-and-consumer-isolation"></a>
+### Artifact versions and consumer isolation
+
 Requirement GOV-MODULE-002: module parents, explicit module versions and internal
 artifact versions must align with the declared reactor checkpoint. Inspect direct
 and managed dependencies in all profiles, including shared test classifiers;
@@ -527,6 +499,9 @@ global REST Assured base URI and bind the current configured target to each
 request. Existing component controls exercise changed/blank configuration and
 retained specifications; readiness diagnostics remain product-neutral.
 Other shared defaults retain the [documented consumer boundary](../../atf-api/README.md#request-target-isolation).
+
+<a id="application-sources-and-verification-packages"></a>
+### Application sources and verification packages
 
 Requirement GOV-APP-PACKAGES-001: atf-tests Java sources use only com.api or com.ui.
 Product components and opt-in journeys stay distinct from retained provider
