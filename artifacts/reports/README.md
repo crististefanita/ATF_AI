@@ -2,24 +2,35 @@
 
 ## Overview
 
-Extent presents outcomes, steps and attachments from the selection executed through
-[Reporting](../../atf-reporting/README.md). Native XML, captured source and audits
-remain together in the registered run bundle or its original external archive.
+Open the [local Extent index](local/index.html) for the published reporting selection. Use the original run bundle for native results, logs and the full test scope.
+
+The publication tool checks the registered run before copying the original Extent reader and its local assets.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-Source["Complete all run"] -->|retains| Evidence["Native results"]
-Source -->|publishes| Extent["Selected Extent"]
-Extent -->|appears in| Reader["Local index"]
+    Source["Recorded all run"] -->|supplies| Gate{"Eligible?"}
+    Gate -->|yes| Publish["Publish Extent"]
+    Publish -->|updates| Index["Local index"]
+    Gate -->|no| Evidence["Original proof"]
 ```
 
 <details>
-<summary><strong>Legend: readers and original evidence</strong></summary>
+<summary><strong>Legend — evidence and publication</strong></summary>
 
-- The run preserves the native results for every executed gate.
-- The local index links the Extent report for the dedicated reporting selection.
-- The receipt carries the original source revision and run identity into the publication.
+- Eligibility requires a complete all run from the exact committed revision, verified hashes and its passing native Extent step.
+- Publication copies the original reader and writes the local index and receipt. The report covers the dedicated Extent selection.
+- An ineligible run remains evidence at its recorded scope. Reading or verifying it adds no execution.
+
+</details>
+
+<details>
+<summary><strong>References — publication owners</strong></summary>
+
+- [Registered run evidence](../README.md#governed-test-runs)
+- [Reporting module](../../atf-reporting/README.md)
+- [Local Extent publisher](../../tools/publication/local-extent.mjs)
+- [Published receipt](local/receipt.json)
 
 </details>
 
@@ -82,8 +93,7 @@ node tools/collect-artifacts.mjs --check-layout artifacts
 | Selenium UI | current/e2e/selenium/ExtentReport.html | The selection executed through Selenium |
 | Retained governance | current/governance/atlas-construction/ExtentReport.html | Historical construction and component evidence |
 
-The index at `current/index.html` describes the source revision, selection and
-proof limits of the earlier reports retained there.
+Historical routes apply to retained selections. When present, `current/index.html` gives the original revision, selection and proof limits.
 
 ## How to read the evidence
 

@@ -52,15 +52,17 @@ own executor; UI delegates through the common UIEngine contract to one provider.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     API["API check"] -->|executes| Request["Request executor"]
-    UI["UI check"] -->|delegates| Port["UIEngine"]
-    Port -->|selects| PW["Playwright"]
-    Port -->|selects| SE["Selenium"]
+    UI["UI check"] -->|calls| Actions["UIActions"]
+    Actions -->|delegates| Port["UIEngine"]
+    PW["Playwright"] -->|implements| Port
+    SE["Selenium"] -->|implements| Port
 ```
 
 <details>
 <summary><strong>Legend: execution paths and provider alternatives</strong></summary>
 
-- Solid arrows mean execution or delegation; the provider branches are alternatives.
+- Read each arrow by its verb. API executes through its own executor. Playwright and Selenium implement the same UI contract.
+- The [UI registry](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selects the configured provider.
 - API owns request budgets, retries and response assertions.
 - Each UI adapter owns browser acquisition, interaction and release; one provider's result does not validate the other.
 - Configuration and reporting support both paths; [Architecture](../architecture/Architecture.md) owns their dependency map.

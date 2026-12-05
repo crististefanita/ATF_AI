@@ -6,6 +6,17 @@ to the changed contract; a command printed here is not an execution receipt.
 
 Verification uses a full JDK 21. Application modules retain their Java 11 target; the [governance library boundary](../../governance/shared/README.md) requires Java 21 only in governance.
 
+<a id="choose-a-recipe"></a>
+## Choose a recipe
+
+| I want to | Start here |
+|---|---|
+| Inspect or run a maintained profile | [Standalone execution](#standalone-execution) |
+| Check a specific API or UI contract | [Selective checks](#selective-checks) |
+| Prepare a real browser for local fixtures | [Browser preparation](#browser-preparation-and-checks) |
+| Inspect or publish Extent evidence | [Reporting acceptance](#reporting-acceptance) |
+| Qualify both documentation editions | [Paired edition qualification](../../governance/Readme_Editions.md#paired-edition-qualification) |
+
 <a id="standalone-execution"></a>
 ## Standalone execution
 
@@ -64,18 +75,17 @@ The `all` plan runs `coverage`, `node`, `quality-bootstrap`, `quality` and
 with JaCoCo and registers `coverage/cohorts.json`. The `extent` step runs the
 reporting aggregate in its own scope.
 
-The plan prints JSON to standard output only. Each execution creates ignored `artifacts/runs/<unique-id>/`
-with one `README.md` index and `run.json` at its root. The index links scoped
-results, original native logs and XML, and registered artifact hashes.
+| Mode | Output | How to use it |
+|---|---|---|
+| Plan | JSON on standard output | Preview the selected commands and limits |
+| Execute | `artifacts/runs/<unique-id>/` with `README.md` and run.json | Open the index for native results, logs and registered hashes |
+| Verify an existing run | Checked targets and hashes | Establish integrity for the recorded evidence |
 
-Only extent/ contains native Extent report HTML. Native coverage and analyzer
-readers retain their own kinds, and reports/current keeps its earlier selected readers.
+The standalone run directory is ignored by Git. Read the verdict of each gate and its original failures before using the result.
 
-Read independently scoped gate results and original failures before accepting a
-claim. Completion of orchestration and a passing gate are distinct observations.
-
-The all profile selects only its maintained local axes. Deployment and external/live
-acceptance use their explicit workflows. The browser profile is explicit and preserves each provider's results.
+- **Extent** — The extent/ step owns the native Extent HTML. Coverage and analysis have their own native readers.
+- **Earlier publications** — reports/current retains selected historical readers within their original scope.
+- **Execution boundary** — The all profile covers maintained local checks. Browser runs are explicit and preserve provider results. Deployment and live application acceptance follow their own workflows.
 
 ## Run location and scope
 

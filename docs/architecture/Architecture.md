@@ -43,67 +43,50 @@ names change. Module ownership, scopes and imports together define the boundary.
 
 ## Provider composition
 
-[UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java)
-is the browser-neutral API. [UiEngineProvider](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java)
-is discovered with Java ServiceLoader. The configured `ui.engine` selects an
-available provider; an adapter JAR supplies its implementation and service
-registration. Browser SDK types stay inside the owning adapter module.
+A UI test calls Core through [UIActions](../../atf-core/src/main/java/com/ui/support/actions/UIActions.java). Core keeps a thread-owned [UIEngine](../../atf-core/src/main/java/com/ui/engine/UIEngine.java). The [registry](../../atf-core/src/main/java/com/ui/engine/UiEngineRegistry.java) selects the installed [provider](../../atf-core/src/main/java/com/ui/engine/UiEngineProvider.java) using `ui.engine` and Java ServiceLoader.
 
-Core also owns ReportLogger, TestStatus, StepLogger and the
-[ReportingBackend SPI](../../atf-core/src/main/java/com/reporting/spi/ReportingBackend.java).
-The reporting module supplies
-[DefaultReportingBackend](../../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java)
-through ServiceLoader. Core's compatibility
-[TestListener](../../atf-core/src/main/java/com/reporting/listener/TestListener.java)
-forwards TestNG events to the backend's concrete
-[ReportingTestListener](../../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java).
-Extent integration belongs to atf-reporting; Core base classes
-do not declare a vendor reporting listener.
+The example follows a single read. The browser observation travels through the selected adapter and Core before the test asserts it.
 
 ```mermaid
+%%{init: {"sequence":{"width":104,"height":52,"actorMargin":26,"messageMargin":16,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
-    %%{init: {"sequence":{"width":80,"actorMargin":16,"messageMargin":22,"diagramMarginX":8,"diagramMarginY":8,"wrap":true,"mirrorActors":false}}}%%
     participant Test as Test
     participant Core as Core
     participant Registry as UI registry
-    participant Adapter as UI provider
+    participant Adapter as UI adapter
     participant Browser as Browser
-    participant Listener as TestNG listener
-    participant Reports as Reports
-    Test->>Core: Start test and request UI session
-    Core->>Registry: Resolve configured engine
-    Registry->>Adapter: Create neutral engine
-    Adapter->>Browser: Open session
-    Test->>Core: Execute UI or API steps
-    Core->>Adapter: Delegate UI action
-    Adapter->>Browser: Act and read evidence
-    Browser-->>Test: Observed state
-    Core->>Reports: Publish steps through reporting SPI
-    Listener->>Reports: Publish lifecycle outcome and attachments
-    Core->>Adapter: Close UI session
-    Listener->>Reports: Finish and flush execution
+    Test->>Core: Set up UI
+    Core->>Registry: Select engine
+    Registry->>Adapter: Create engine
+    Adapter->>Browser: Acquire session
+    Test->>Core: Read text
+    Core->>Adapter: Request text
+    Adapter->>Browser: Read element
+    Browser-->>Adapter: Page text
+    Adapter-->>Core: Text
+    Core-->>Test: Observed value
+    Core->>Adapter: Quit engine
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — setup, read and teardown</strong></summary>
 
-- Solid arrows show directed calls or publication; the dotted arrow returns an observed state.
-- The sequence maps responsibility boundaries, not every TestNG callback.
+- Solid arrows are calls. Dotted arrows return the observed text through the same boundaries.
+- The adapter lane groups its provider and engine. Browser SDK types stay inside that module.
+- Core's lifecycle owns engine cleanup. The consumer test owns the assertion.
 
 </details>
 
-| Actor ID | Actual responsibility |
-|---|---|
-| `Test` | Consumer test and product fixture |
-| `Core` | Core lifecycle and steps |
-| `Registry` | UiEngineRegistry resolves the configured UiEngineProvider |
-| `Adapter` | Selected installed UIEngine provider and its browser adapter |
-| `Browser` | Browser session and target application |
-| `Listener` | ReportingTestListener supplied by atf-reporting |
-| `Reports` | ReportingBackend supplied by atf-reporting |
+<details>
+<summary><strong>References — UI lifecycle owners</strong></summary>
 
-The reporting listener and backend are supplied by atf-reporting. API-only
-execution uses the atf-api runtime without a browser session.
+- [UI test setup and teardown](../../atf-core/src/main/java/com/ui/runtime/BaseTestUI.java)
+- [Thread-owned engine](../../atf-core/src/main/java/com/ui/runtime/DriverManager.java)
+- [Text observation](../../atf-core/src/main/java/com/ui/support/actions/UiReadActions.java)
+
+</details>
+
+API-only checks use the [request executor](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) in atf-api. Browser session ownership belongs to the UI path. Both routes can use the neutral [reporting contract](#reporting-and-evidence).
 
 ## Configuration and resources
 
@@ -131,10 +114,14 @@ a form error does not trigger an implicit replacement customer.
 
 ## Reporting and evidence
 
-[atf-reporting](../../atf-reporting/README.md) translates neutral report operations
-into Extent. Runtime registries connect screenshots and final-state
-attachments to the correct test. Aggregate writers preserve executed outcomes,
-counts, timing and runtime evidence with a caller-owned descriptor.
+[atf-reporting](../../atf-reporting/README.md) owns Extent. Core owns the neutral reporting types and the TestNG bridge.
+
+| Input | Route | What is retained |
+|---|---|---|
+| ReportLogger and StepLogger operations | [ReportingBackend SPI](../../atf-core/src/main/java/com/reporting/spi/ReportingBackend.java) → [DefaultReportingBackend](../../atf-reporting/src/main/java/com/reporting/DefaultReportingBackend.java) via ServiceLoader | Steps and status for the current test |
+| TestNG lifecycle | [Core TestListener](../../atf-core/src/main/java/com/reporting/listener/TestListener.java) → [ReportingTestListener](../../atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java) | Verdict and owned attachments |
+
+Runtime registries associate screenshots and final-state attachments with the test. Aggregate writers retain outcomes, counts, timing and evidence with a caller-owned descriptor.
 
 Ordinary execution requires no historical report or calibration file.
 [Testing](../testing/Testing.md) distinguishes native results, application acceptance and
