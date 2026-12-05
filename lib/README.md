@@ -9,7 +9,7 @@ Acest director conține intrări imuabile pentru guvernanță. Framework-ul păs
 
 | Publicație | Responsabilitate | Mediu de execuție |
 | --- | --- | --- |
-| Governance Kit `1.0.0-g6` | Verificări pentru surse, documentație, dovezi și publicații | Java 21 |
+| Governance Kit `1.0.0-g12` | Verificări pentru surse, documentație, dovezi și publicații | Java 21 |
 | Core neutru `1.0.0-c6` | Fapte lexicale folosite de Governance Kit | Java 21 |
 | Instrumente de guvernanță `1.0.0-g2-t4` | Motoare Node reutilizabile și resurse de execuție verificate | Node.js `>=24.22.3 <25` |
 

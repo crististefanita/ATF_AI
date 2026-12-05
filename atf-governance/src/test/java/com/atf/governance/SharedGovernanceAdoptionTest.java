@@ -25,11 +25,16 @@ public class SharedGovernanceAdoptionTest {
         for (JsonNode input : record.required("producerInputFiles")) inputs.add(new PublishedLibrary.SourceInput(
                 text(input, "path"), text(input, "sha256")));
         JsonNode proof = record.required("nativeQualification");
-        Assert.assertTrue(record.required("producerInputFiles").findValuesAsText("path").contains(
-                "src/test/java/atf/governance/jvm/JavaSourceContextTest.java"));
-        Assert.assertTrue(proof.required("reportFiles").toString().contains(
-                "\"TEST-atf.governance.jvm.JavaSourceContextTest.xml\""),
-                "Retain the producer suite that covers parser batching, snapshots and invalid selections.");
+        for (String suite : List.of("jvm.JavaSourceContextTest", "jvm.JavaLexicalFactsTest",
+                "documentation.links.MarkdownLinkSyntaxTest")) {
+            String qualifiedSuite = "atf.governance." + suite;
+            String source = "src/test/java/" + qualifiedSuite.replace('.', '/') + ".java";
+            Assert.assertTrue(record.required("producerInputFiles").findValuesAsText("path").contains(source),
+                    "The producer input seal must include " + source);
+            Assert.assertTrue(java.util.stream.StreamSupport.stream(proof.required("reportFiles").spliterator(), false)
+                            .anyMatch(report -> report.asText().equals("TEST-" + qualifiedSuite + ".xml")),
+                    "The producer qualification must include the original result for " + suite);
+        }
         var descriptor = new PublishedLibrary.Descriptor(text(record, "coordinate"), text(record, "jar"), text(record, "pom"),
                 text(record, "jarSha256"), text(record, "pomSha256"), bool(record, "sourceIncluded"),
                 text(record, "producerSourceInputsSha256"), inputs, new PublishedLibrary.Qualification(integer(proof, "tests"),

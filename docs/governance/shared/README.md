@@ -103,3 +103,14 @@ Acceptarea sintaxei nu dovedește rezolvarea tipurilor, comportamentul la execu�
 ## Limita publicării încărcate
 
 CLI-ul de audit verifică clasele încărcate pentru analizoare, teste native, rapoarte XML și citire XML față de perechile binare fixate în copia înghețată, înaintea lansării Maven. O arhivă substituită în cache eșuează la admitere; restaurarea publicării exacte remediază problema. Etichetele seturilor de surse sunt date explicite ale profilului de audit, astfel încât amplasările arbitrare nu moștenesc presupuneri despre directoarele aplicației.
+
+<a id="producer-proof-and-consumer-acceptance"></a>
+## Dovada producătorului și acceptanța consumatorului
+
+| Contract | Responsabilul verificării |
+|---|---|
+| Proiecția spațiilor de nume Java și alinierea regiunilor lexicale | Suita lexicală calificată a producătorului și testele Core c6 fixate |
+| Referințe complete, abreviate, implicite și pentru imagini; exemple literale | Suita calificată a producătorului pentru legături Markdown |
+| Cod scris în engleză, excepții de date aprobate și legături locale întreținute | Acceptanța locală a codului și documentației |
+
+Testul local de admitere leagă sursele și rapoartele calificate ale producătorului de publicația încărcată. Testele locale de documentație păstrează traseele invalide și corectate către responsabili.

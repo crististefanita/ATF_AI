@@ -15,7 +15,7 @@
     <module>atf-tests</module>
   </modules>
   <properties>
-    <atf.governancekit.version>1.0.0-g6</atf.governancekit.version>
+    <atf.governancekit.version>1.0.0-g12</atf.governancekit.version>
     <atf.governance.core.version>1.0.0-c6</atf.governance.core.version>
     <surefire.failIfNoSpecifiedTests>true</surefire.failIfNoSpecifiedTests>
     <maven.compiler.release>11</maven.compiler.release>
