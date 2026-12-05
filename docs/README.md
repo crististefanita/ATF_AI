@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilități și dovezi</strong></summary>
 
-- Fluxul leagă POM-ul părinte de responsabilitatea modulelor, selecția testelor și dovezi. Guvernanța verifică sursa și declarațiile care susțin fluxul.
+- Urmărește POM-ul părinte până la modul și testul selectat. Testul consemnează dovada.
+- Guvernanța verifică responsabilitatea sursei și declarațiile. Selecția executată limitează verdictul.
 
 </details>
 
