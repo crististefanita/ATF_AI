@@ -165,7 +165,7 @@ The default selection verifies the provider without starting a browser.
 
 The owned browser class retains existing locator and real-response checks for
 Selenium. The peer adapter has its own class and selection. Follow
-[browser preparation](../docs/testing/Testing_Commands.md#browser-preparation-and-checks).
+[browser preparation](../docs/execution/Testing_Commands.md#browser-preparation-and-checks).
 
 Screenshot and publication checks remain owned by Reporting.
 
@@ -180,7 +180,7 @@ Canonical documentation is English; Romanian README translations follow the
 [edition contract](../docs/governance/Readme_Editions.md). Follow the [code/documentation policy](../docs/governance/Code_And_Documentation_Policy.md)
 and its [source scanner regression cases](../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java).
 
-The [maintained browser/driver/CDP matrix](../docs/testing/Testing_Commands.md#selenium-pinned-manager-route)
+The [maintained browser/driver/CDP matrix](../docs/execution/Testing_Commands.md#selenium-pinned-manager-route)
 owns exact versions and portable preparation. It uses the existing Manager route
 with an explicitly selected browser and a separate empty ATF fallback cache;
 an explicit or cached driver can otherwise bypass Manager's browser selection.

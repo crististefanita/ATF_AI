@@ -85,7 +85,7 @@ the owned local selections once and retains separate per-module results.
 The aggregate profile now belongs to reporting. Its Extent reader covers the
 reporting module's local selection. It does not represent the complete reactor;
 the reactor's original Surefire reports remain the evidence for other owners.
-See the [command cookbook](Testing_Commands.md) for exact selections.
+See the [command cookbook](../execution/Testing_Commands.md) for exact selections.
 
 ## Verification package map
 
@@ -193,4 +193,4 @@ Rebuild the parent, Core and API from one qualified checkpoint; compare the
 consumer's resolved payload with those accepted packages. Packaging with
 skipTests is producer preparation, not another test execution.
 
-The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](Test_Design_Best_Practices.md#application-validation-layer).
+The validation-layer checkpoint retains all earlier methods and adds four local API counterexample methods and one governance method. Product validators and contract oracles belong to the application helpers in main; annotated cases keep orchestration and private engine doubles. See [validation boundaries](../practices/Test_Design_Best_Practices.md#application-validation-layer).

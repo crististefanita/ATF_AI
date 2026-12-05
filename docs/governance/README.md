@@ -1,6 +1,7 @@
 # Framework governance
 
-## Purpose and scope
+<a id="purpose-and-scope"></a>
+## At a glance
 
 This area owns the review policies for code, existing tests and maintained
 documentation. It translates useful historical practices into framework
@@ -18,7 +19,7 @@ The seven-module reactor gives [API](../../atf-api/README.md) and [governance](.
 | Which module owns the changed contract? | [Architecture](../Architecture.md) and its linked module guide |
 | Which existing tests protect it? | [Atlas coverage map](../../atf-atlas/Coverage_Map.md) and [Testing](../testing/Testing.md) |
 | What remains unresolved, and what would close it? | [Feedback](../feedback/README.md) |
-| Where do validation and synchronization happen? | [Development](../testing/Development.md) |
+| Where do validation and synchronization happen? | [Development](../execution/Development.md) |
 | Which code and test practices are executable rules? | [Imports, ownership and stable regression policy](Code_And_Documentation_Policy.md) |
 | How are generated reports separated from maintained sources? | [Artifacts](../../artifacts/README.md) and [report archive](../../artifacts/reports/README.md) |
 
@@ -94,7 +95,7 @@ The supported style checks apply to all maintained Markdown.
 
 See [test ownership and package migration](../testing/Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
 
-The [documentation standard](guides/Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.
+The [documentation standard](../practices/Documentation_Best_Practices.md) specifies the root story, diagram labels and directory budget.
 
 [Portable review adoption](guides/Portable_Review_Adoption.md) owns candidate triage
 and the evidence required before reusing a rule in another project.
@@ -102,3 +103,5 @@ and the evidence required before reusing a rule in another project.
 [Shared governance](shared/README.md) distinguishes reusable mechanisms, local acceptance and evidence authority.
 
 [Test change register](ATF_Test_Changes_Baseline.md) · [Governance guides](guides/README.md).
+
+ATF verifies the loaded publication, local boundaries and repair diagnostics. Parser batching, immutable snapshots and invalid source selection are exercised by the qualified producer suite recorded in [library provenance](../../lib/library-provenance.json).

@@ -303,8 +303,8 @@ public class DocumentationReadabilityRulesTest {
     @Test
     public void theParagraphWordBoundAndItsExactBoundaryAreIndependentOfSentenceCount() {
         String boundary = sentence(33) + " " + sentence(33) + " " + sentence(34);
-        Assert.assertTrue(validate("docs/testing/Testing_Commands.md", "# Commands\n\n" + boundary).isEmpty());
-        assertFinding(validate("docs/testing/Testing_Commands.md", "# Commands\n\n" + boundary + " extra"), "DOC-PROSE-DENSE", "101 visible words");
+        Assert.assertTrue(validate("docs/execution/Testing_Commands.md", "# Commands\n\n" + boundary).isEmpty());
+        assertFinding(validate("docs/execution/Testing_Commands.md", "# Commands\n\n" + boundary + " extra"), "DOC-PROSE-DENSE", "101 visible words");
         Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n- " + sentence(33) + "\n- " + sentence(33) + "\n- " + sentence(35)).isEmpty());
     }
 
@@ -313,7 +313,7 @@ public class DocumentationReadabilityRulesTest {
         String conciseContract = "Select local checks. Inspect the outcomes. Preserve the evidence. Explain the limits.";
         assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n" + conciseContract), "DOC-PROSE-DENSE", "testing strategy");
         assertFinding(validate("atf-core/README.md", "# Reference\n\n" + conciseContract), "DOC-PROSE-DENSE", "README orientation");
-        for (String reference : List.of("docs/testing/Testing_Commands.md", "docs/Architecture.md")) {
+        for (String reference : List.of("docs/execution/Testing_Commands.md", "docs/Architecture.md")) {
             Assert.assertTrue(validate(reference, "# Reference\n\n" + conciseContract).isEmpty());
             assertFinding(validate(reference, "# Reference\n\n" + sentence(34) + " " + sentence(34) + " " + sentence(33)), "DOC-PROSE-DENSE", "101 visible words");
         }

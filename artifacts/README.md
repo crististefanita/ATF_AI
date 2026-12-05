@@ -90,7 +90,7 @@ their kind, status, original logs and native XML.
 Native Extent report HTML belongs to extent/. Coverage and analyzer outputs
 retain their native kind and meaning. The receipt registers captured artifacts and their hashes.
 
-Run the [standalone command](../docs/testing/Testing_Commands.md#standalone-execution)
+Run the [standalone command](../docs/execution/Testing_Commands.md#standalone-execution)
 from a committed checkout. Its catalog binds approved profiles to trusted source
 anchors, hashes and fixed command arguments. The plan describes the approved selection.
 

@@ -1,52 +1,54 @@
+<a id="framework-documentation"></a>
 # Framework documentation
 
-Choose a guide by the decision you need to make. The root explains the framework;
-owner guides keep the detailed contract, and feedback keeps reproducible gaps.
+Choose a guide by the decision you need to make. The parent POM owns module and library declarations. The guides explain the contracts those modules implement.
 
-## Find the owner
+<a id="find-the-owner"></a>
+## At a glance
 
-| Reader's question | Start here |
+| Need | Start here |
 |---|---|
-| What is ATF, and which library do I need? | [Root overview](../README.md) |
-| Who owns an API, provider or dependency boundary? | [Architecture](Architecture.md) |
-| Where are runnable recipes without obscuring strategy? | [Collapsed command cookbook](testing/Testing_Commands.md) |
-| How do fixtures, actions and validations make tests readable? | [Test design](testing/Test_Design_Best_Practices.md) |
-| How do I run and interpret the free code-quality audit? | [Static analysis](quality/Static_Analysis.md) |
-| Which existing checks establish the behavior I changed? | [Testing](testing/Testing.md) and [Atlas coverage map](../atf-atlas/Coverage_Map.md) |
-| Where should edits, validation copies, caches and evidence live? | [Development](testing/Development.md) |
-| How should code, tests, READMEs and diagrams be reviewed? | [Governance policies](governance/README.md) |
-| How do UI/API lifecycle, steps and reporting contracts work? | Living architecture in [Markdown](Living_Architecture_UI_API_doc_v1_0.md) and [HTML](Living_Architecture_UI_API_doc_v1_0.html) |
-| Which acceptance criteria remain open? | [Feedback and TODOs](feedback/README.md) |
-| How are reports preserved and another project mapped? | [Artifacts](../artifacts/README.md) and [reusable Atlas intake](../atf-atlas/intake/README.md) |
+| Understand modules, providers and UI/API contracts | [Architecture](architecture/README.md) |
+| Choose the smallest test and interpret its evidence | [Testing](testing/README.md) |
+| Run a supported selection or synchronize a verified change | [Execution](execution/README.md) |
+| Design a readable test or review a document | [Engineering practices](practices/README.md) |
+| Review a rule, edition or protected test change | [Governance](governance/README.md) |
+| Inspect quality evidence and retained Extent reports | [Quality](quality/README.md) · [Artifacts](../artifacts/README.md) |
+| Find unresolved work and its closure criterion | [Feedback](feedback/README.md) |
 
-For test-executed lines and branches, use [Java coverage](quality/Test_Coverage.md).
-Governed coverage evidence is registered in `artifacts/runs/<unique-id>/`, and
-historical evidence keeps its original archive. The strategy defines what the check establishes.
+## Documentation groups
 
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Pom["Parent POM"] -->|declares| Module["Module"]
+    Module -->|owns| Check["Selected test"]
+    Check -->|records| Evidence["Evidence"]
+    Governance["Governance"] -. inspects .-> Module
+```
+
+<details>
+<summary><strong>Legend — ownership and proof</strong></summary>
+
+- The flow connects the parent POM, module ownership, test selection and evidence. Governance inspects the source and declarations for that flow.
+
+</details>
+
+<details>
+<summary><strong>References — source of truth</strong></summary>
+
+[Parent POM](../pom.xml) · [Module ownership](Architecture.md#module-ownership) · [Test ownership](testing/Module_Test_Ownership.md).
+
+</details>
+
+<a id="module-owners"></a>
 ## Module owners
 
-| Module | Owner document |
-|---|---|
-| Neutral contracts, configuration and UI lifecycle | [atf-core](../atf-core/README.md) |
-| Reusable REST execution and response assertions | [atf-api](../atf-api/README.md) |
-| Playwright implementation | [atf-playwright](../atf-playwright/README.md) |
-| Selenium implementation | [atf-selenium](../atf-selenium/README.md) |
-| Extent reporting lifecycle | [atf-reporting](../atf-reporting/README.md) |
-| Code and documentation governance | [atf-governance](../atf-governance/README.md) |
-| Product helpers and application checks | [atf-tests](../atf-tests/README.md) |
+The [framework overview](../README.md) maps the reactor. [Architecture](Architecture.md#module-ownership) explains its dependencies. The [test ownership guide](testing/Module_Test_Ownership.md) identifies each native suite and its proof boundary.
 
-Owner documents describe current contracts. Feedback records retain source
-checkpoints, commands and external evidence; historical results keep their
-original execution scope.
-
+<a id="documentation-boundaries"></a>
 ## Documentation boundaries
 
-The [code and documentation policy](governance/Code_And_Documentation_Policy.md) owns review rules.
-
-- Module READMEs describe use and verification; package guides explain local responsibilities.
-- testing/ groups the testing strategy, command cookbook and test-design guide under distinct owners.
-- Living Markdown owns retained cross-layer contracts; its HTML companion projects the same content.
-- The separate [Atlas](../atf-atlas/README.md) connects capabilities to existing source/tests and their proof limits.
-- Link to these owners rather than copying their contracts into another guide.
-
-See [test ownership and package migration](testing/Module_Test_Ownership.md) for each module suite, shared fixtures and dependency boundaries.
+- Owner READMEs describe module usage and verification.
+- Living architecture preserves shared UI/API contracts in [Markdown](Living_Architecture_UI_API_doc_v1_0.md) and [HTML](Living_Architecture_UI_API_doc_v1_0.html).
+- The [Atlas](../atf-atlas/README.md) connects capabilities to source, tests and proof limits.

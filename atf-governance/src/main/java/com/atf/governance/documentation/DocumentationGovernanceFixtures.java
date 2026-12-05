@@ -57,8 +57,14 @@ public final class DocumentationGovernanceFixtures {
                 + "[Documentation index](docs/README.md)\n\n[Feedback](docs/feedback/README.md)\n");
         fixture.write("docs/Architecture.md", "# Architecture\n\n## Runtime\n\n" + diagram());
         fixture.write("docs/testing/Testing.md", "# Testing\n\nRun the maintained suites in staging.\n");
-        fixture.write("docs/testing/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
-        fixture.write("docs/testing/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
+        fixture.write("docs/execution/Testing_Commands.md", "# Testing commands\n\nSelect a maintained recipe.\n");
+        fixture.write("docs/execution/Development.md", "# Development\n\nReview and synchronize verified source commits.\n");
+        fixture.write("docs/architecture/README.md", "# Owned guide\n");
+        fixture.write("docs/execution/README.md", "# Owned guide\n");
+        fixture.write("docs/practices/README.md", "# Owned guide\n");
+        fixture.write("docs/testing/README.md", "# Owned guide\n");
+        fixture.write("docs/practices/Test_Design_Best_Practices.md", "# Owned guide\n");
+        fixture.write("docs/practices/Documentation_Best_Practices.md", "# Owned guide\n");
         String modules = GovernanceFiles.MODULES.stream().map(module -> "<module>" + module + "</module>")
                 .collect(java.util.stream.Collectors.joining());
         fixture.write("pom.xml", "<project><groupId>com.ai</groupId><artifactId>atf-parent</artifactId><version>1.0.0</version>"

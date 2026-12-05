@@ -146,7 +146,7 @@ flowchart LR
 
 ## Verification
 
-Run from an isolated reactor copy, following [Development](../docs/testing/Development.md):
+Run from an isolated reactor copy, following [Development](../docs/execution/Development.md):
 
 <details>
 <summary><strong>Run Verification commands</strong></summary>

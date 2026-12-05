@@ -111,7 +111,7 @@ flowchart LR
 
 </details>
 
-API cases call UserValidation; UI cases use product and contract validators. ValidationAudit records subject evidence and restores the invocation reporter. See the [test design guide](../docs/testing/Test_Design_Best_Practices.md#application-validation-layer) for the exact owners and lifecycle.
+API cases call UserValidation; UI cases use product and contract validators. ValidationAudit records subject evidence and restores the invocation reporter. See the [test design guide](../docs/practices/Test_Design_Best_Practices.md#application-validation-layer) for the exact owners and lifecycle.
 
 ## Execution
 

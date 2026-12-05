@@ -70,7 +70,7 @@ The [API documentation evaluator](src/main/java/com/atf/governance/documentation
 owns configuration facts behind the existing Markdown facade.
 
 The [shared Markdown rules](../docs/governance/shared/README.md#reuse-and-local-responsibility)
-parse anchors, code spans, table cells and disclosures. The [fragment contract](../docs/governance/guides/Documentation_Best_Practices.md#fragment-truth)
+parse anchors, code spans, table cells and disclosures. The [fragment contract](../docs/practices/Documentation_Best_Practices.md#fragment-truth)
 defines supported targets and literal-context controls.
 
 ## Reusable project review

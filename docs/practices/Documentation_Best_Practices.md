@@ -8,7 +8,7 @@ meaning against the code before styling and rendering.
 
 Explain the purpose, consumer boundary, module roles and execution path before
 implementation detail. Keep the technology catalog collapsed. Make verification,
-configuration, evidence and the [feedback register](../../feedback/README.md) easy to find.
+configuration, evidence and the [feedback register](../feedback/README.md) easy to find.
 
 | Reader question | Preferred form |
 |---|---|
@@ -103,7 +103,7 @@ headings and explicit anchor/heading IDs; it is a bounded repository parser.
 | HTML comment or fenced example | Create no target | Comment/fence interaction controls |
 | Inline code or escaped tag | Create no explicit HTML target | Literal rejection and real-target repair |
 
-The [source contract](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+The [source contract](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
 checks the exact anchor set, unresolved route and actual repair. Comments cannot
 consume heading suffixes or change the next call's parser state.
 Code-span offsets and the public Markdown facade retain their existing contract.

@@ -37,6 +37,11 @@ public class DocumentationStructureGovernanceTest {
             Assert.assertEquals(MarkdownDocumentationRules.readmeEdition(fixture.root, new java.util.ArrayList<>()), "en");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             assertValid(MarkdownDocumentationRules.validateCompilableExamples(fixture.root));
+            Path legacyRecipes = fixture.root.resolve("docs/testing/Testing_Commands.md");
+            Files.copy(fixture.root.resolve("docs/execution/Testing_Commands.md"), legacyRecipes);
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-OWNER-LOCATION", "docs/testing/Testing_Commands.md");
+            Files.delete(legacyRecipes);
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
             Path strategy = fixture.root.resolve("docs/testing/Testing.md");
             Path legacy = fixture.root.resolve("docs/Testing.md");
             Files.copy(strategy, legacy);

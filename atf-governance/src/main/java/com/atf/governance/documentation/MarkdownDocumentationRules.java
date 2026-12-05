@@ -93,11 +93,18 @@ public final class MarkdownDocumentationRules {
                 || Files.exists(root.resolve("docs/Testing.md"))) {
             violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-LOCATION keep one strategy at docs/testing/Testing.md; remove the legacy docs/Testing.md copy after reconciling its links");
         }
+        for (String legacy : List.of("docs/testing/Development.md", "docs/testing/Testing_Commands.md",
+                "docs/testing/Test_Design_Best_Practices.md", "docs/governance/guides/Documentation_Best_Practices.md")) {
+            if (Files.exists(root.resolve(legacy))) violations.add(legacy
+                    + ":1 DOC-OWNER-LOCATION move the guide to docs/execution or docs/practices and follow its index");
+        }
         String edition = readmeEdition(root, violations);
         DocumentationExecutionRules.Inventory execution = DocumentationExecutionRules.inventory(root);
         Set<Path> diagramDocuments = new HashSet<>();
         List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/Architecture.md",
-                "docs/testing/Testing.md", "docs/testing/Testing_Commands.md", "docs/testing/Development.md", "docs/feedback/README.md",
+                "docs/architecture/README.md", "docs/execution/README.md", "docs/practices/README.md", "docs/testing/README.md",
+                "docs/practices/Test_Design_Best_Practices.md", "docs/practices/Documentation_Best_Practices.md",
+                "docs/testing/Testing.md", "docs/execution/Testing_Commands.md", "docs/execution/Development.md", "docs/feedback/README.md",
                 "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/guides/Failure_Diagnostics.md",
                 "atf-atlas/README.md", "atf-atlas/Coverage_Map.md", LIVING + ".md", LIVING + ".html"));
         for (String module : GovernanceFiles.MODULES) required.add(module + "/README.md");

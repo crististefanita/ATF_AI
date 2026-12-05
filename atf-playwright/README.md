@@ -166,7 +166,7 @@ The default selection verifies the provider without starting a browser.
 
 The owned browser class retains existing locator and real-response checks for
 Playwright. The peer adapter has its own class and selection. Follow
-[browser preparation](../docs/testing/Testing_Commands.md#browser-preparation-and-checks).
+[browser preparation](../docs/execution/Testing_Commands.md#browser-preparation-and-checks).
 
 Screenshot and publication checks remain owned by Reporting.
 

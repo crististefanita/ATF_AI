@@ -15,7 +15,7 @@ Do not build in the development or live checkout. Copy the intended source
 checkpoint into a separate validation directory and run Maven there. Use a
 fresh validation copy or unique evidence location for each acceptance run.
 
-For governed profiles, invoke the [test runner](Testing.md#governed-test-runs)
+For governed profiles, invoke the [test runner](../testing/Testing.md#governed-test-runs)
 from the clean checkout. It prepares disposable copies and keeps the indexed
 results under the caller’s ignored artifacts/runs directory.
 
@@ -38,7 +38,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Check that the resolved work root is outside both source checkouts before
 creating directories. Choose a unique child of validation for each snapshot;
-enter that snapshot's reactor root before running [Testing](Testing.md) commands.
+enter that snapshot's reactor root before running [Testing](../testing/Testing.md) commands.
 These variables are shell setup, not framework configuration. In feedback,
 `${ATF_WORK_ROOT}/...` denotes a path below this resolved external root; it is
 portable provenance notation, not a literal PowerShell path.

@@ -1,6 +1,6 @@
 # Framework testing command cookbook
 
-Choose the proof boundary in [Testing](Testing.md) before selecting a recipe.
+Choose the proof boundary in [Testing](../testing/Testing.md) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 
@@ -56,7 +56,7 @@ node tools/testing/run.mjs browser
 </details>
 
 The `unit` and `component` commands select every class at that level in the
-[reviewed inventory](Testing.md#local-test-classification) by its fully qualified
+[reviewed inventory](../testing/Testing.md#local-test-classification) by its fully qualified
 name. Browser fixtures and application journeys use separate entry points.
 
 The `all` plan runs `coverage`, `node`, `quality-bootstrap`, `quality` and
@@ -497,4 +497,4 @@ artifact paths in feedback. Distinguish historical baseline evidence, newly
 executed checks, skipped cases and unexecuted checks. A copied report or a
 renamed directory is not a new run.
 
-Current owners and the fixture classifier are explained in [test ownership](Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.
+Current owners and the fixture classifier are explained in [test ownership](../testing/Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.

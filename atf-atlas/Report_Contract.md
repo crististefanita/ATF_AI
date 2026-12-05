@@ -715,7 +715,7 @@ Failures preserve a stable rule ID, observed evidence, meaning, repair hint,
 canonical owner and recheck command. Unknown failures remain unclassified.
 Hints are investigations, not evidence that a proposed cause is established.
 Use an isolated reactor copy for existing Java documentation governance, following
-[Development](../docs/testing/Development.md). Render old and new reports in real desktop
+[Development](../docs/execution/Development.md). Render old and new reports in real desktop
 Chromium, inspect diagrams, disclosure, overflow, navigation and offline resources.
 Preserve failing observations and successful reruns in the selected artifact area.
 

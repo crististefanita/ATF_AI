@@ -4,8 +4,8 @@
 A test explains its input, action and acceptance criterion. The fixture owns
 context; services and flows express product operations; validations explain the
 observed result. Use only the layers the subject needs.
-[Testing strategy](Testing.md) selects the proof boundary;
-[module ownership](Module_Test_Ownership.md) selects its owner.
+[Testing strategy](../testing/Testing.md) selects the proof boundary;
+[module ownership](../testing/Module_Test_Ownership.md) selects its owner.
 
 <a id="purpose-before-mechanics"></a>
 ## Purpose before mechanics

@@ -313,7 +313,7 @@ defect and recheck; do not loosen a rule simply to obtain a green report.
 Tracked project paths and links are relative to their owning document or the
 reactor root. External locations use an explicit caller-supplied override or a
 declared placeholder such as `${ATF_WORK_ROOT}/runs/...`, as defined in
-[Development](../testing/Development.md#working-roles). Do not publish a workstation drive,
+[Development](../execution/Development.md#working-roles). Do not publish a workstation drive,
 network share, local-file URI or fixed named account root in source, configuration
 or documentation. Dynamic home-directory inputs and explicit runtime inputs may
 resolve to absolute paths on the caller's machine; derive those values from the
@@ -361,7 +361,7 @@ Requirement DOC-READ-001: keep the reader's decision visible before implementati
 or execution detail. The canonical strategy lives at docs/testing/Testing.md; it MUST remain
 the only strategy owner, without a duplicate at docs/Testing.md. The testing directory
 groups strategy, recipes and test design. Testing.md owns proof selection and evidence limits; the linked
-[command cookbook](../testing/Testing_Commands.md) owns reproducible recipes.
+[command cookbook](../execution/Testing_Commands.md) owns reproducible recipes.
 
 Requirement DOC-STRATEGY-001: Testing.md uses compact `flowchart LR` diagrams
 for its execution paths and review sequence. Keep one question per diagram and
@@ -568,14 +568,14 @@ Requirement TEST-DESIGN-001: tests describe input, action and verdict. Fixtures
 own invocation resources; validations own the oracle. The action contract uses
 BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
 Governance rejects AfterTest for this role and duplicated cleanup in this
-contract body. Use the [test design guide](../testing/Test_Design_Best_Practices.md) and
+contract body. Use the [test design guide](../practices/Test_Design_Best_Practices.md) and
 [application-subject rule](../testing/Module_Test_Ownership.md#application-test-subjects).
 
 
 <a id="application-validation"></a>
 ## Application validation
 
-Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../testing/Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
+Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real counterexamples and original failure identity. The [validation design contract](../practices/Test_Design_Best_Practices.md#application-validation-layer) owns source placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
 
 <a id="document-roles"></a>
 ## Document roles
@@ -739,7 +739,7 @@ Record the inputs and observations with the evidence; do not rescore old history
 Requirement DOC-ROOT-001: the root README MUST connect purpose, module roles,
 execution, configuration, verification and evidence, with a visible direct
 [feedback route](../feedback/README.md). Detailed commands remain collapsed;
-the [documentation standard](guides/Documentation_Best_Practices.md) owns presentation.
+the [documentation standard](../practices/Documentation_Best_Practices.md) owns presentation.
 
 <a id="directory-file-budget"></a>
 ## Directory file budget
