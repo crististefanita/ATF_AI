@@ -2,7 +2,7 @@
 # Guvernanța framework-ului
 
 <a id="purpose-and-scope"></a>
-## Scop și limite
+## Pe scurt
 
 Această zonă gestionează politicile de revizuire pentru cod, testele existente și
 documentația menținută. Transformă practici istorice utile în contracte de framework
@@ -21,7 +21,7 @@ Reactorul cu șapte module oferă responsabilități explicite pentru [API](../.
 | Ce modul gestionează contractul modificat? | [Arhitectură](../Architecture.md) și ghidul de modul indicat |
 | Ce teste existente îl protejează? | [Harta de acoperire Atlas](../../atf-atlas/Coverage_Map.md) și [Testare](../testing/Testing.md) |
 | Ce rămâne nerezolvat și ce ar închide constatarea? | [Feedback](../feedback/README.md) |
-| Unde se fac validarea și sincronizarea? | [Dezvoltare](../testing/Development.md) |
+| Unde se fac validarea și sincronizarea? | [Dezvoltare](../execution/Development.md) |
 | Ce practici pentru cod și teste au verificări executabile? | [Politica importurilor, responsabilităților și regresiilor stabile](Code_And_Documentation_Policy.md) |
 | Cum sunt separate rapoartele generate de sursele menținute? | [Artefacte](../../artifacts/README.md) și [arhiva rapoartelor](../../artifacts/reports/README.md) |
 
@@ -99,7 +99,7 @@ Verificările de stil susținute se aplică tuturor documentelor Markdown menți
 
 Vezi [responsabilitatea testelor și migrarea pachetelor](../testing/Module_Test_Ownership.md) pentru suita fiecărui modul, fixture-uri și limitele dependențelor.
 
-[Standardul documentației](guides/Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
+[Standardul documentației](../practices/Documentation_Best_Practices.md) precizează povestea principală, etichetele diagramelor și limita fișierelor.
 
 [Adoptarea reviziei portabile](guides/Portable_Review_Adoption.md) deține trierea
 candidaților și dovezile necesare unei reguli reutilizate în alt proiect.
@@ -107,3 +107,5 @@ candidaților și dovezile necesare unei reguli reutilizate în alt proiect.
 [Guvernanța comună](shared/README.md) separă mecanismele reutilizabile, acceptanța locală și autoritatea dovezilor.
 
 [Registrul modificărilor testelor](ATF_Test_Changes_Baseline.md) · [Ghidurile de guvernanță](guides/README.md).
+
+ATF verifică publicația încărcată, granițele locale și indiciile de remediere. Gruparea parsării, instantaneele nemodificabile și refuzul selecțiilor de surse invalide sunt verificate de suita calificată în [proveniența bibliotecii](../../lib/library-provenance.json).

@@ -11,7 +11,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -26,6 +25,11 @@ public class SharedGovernanceAdoptionTest {
         for (JsonNode input : record.required("producerInputFiles")) inputs.add(new PublishedLibrary.SourceInput(
                 text(input, "path"), text(input, "sha256")));
         JsonNode proof = record.required("nativeQualification");
+        Assert.assertTrue(record.required("producerInputFiles").findValuesAsText("path").contains(
+                "src/test/java/atf/governance/jvm/JavaSourceContextTest.java"));
+        Assert.assertTrue(proof.required("reportFiles").toString().contains(
+                "\"TEST-atf.governance.jvm.JavaSourceContextTest.xml\""),
+                "Retain the producer suite that covers parser batching, snapshots and invalid selections.");
         var descriptor = new PublishedLibrary.Descriptor(text(record, "coordinate"), text(record, "jar"), text(record, "pom"),
                 text(record, "jarSha256"), text(record, "pomSha256"), bool(record, "sourceIncluded"),
                 text(record, "producerSourceInputsSha256"), inputs, new PublishedLibrary.Qualification(integer(proof, "tests"),
@@ -41,29 +45,6 @@ public class SharedGovernanceAdoptionTest {
                 text(core, "jarSha256"), text(core, "pomSha256")), LibraryIdentity.loaded(atf.core.files.AtfJavaSourceReferences.class));
         Assert.assertTrue(FrameworkArchitectureRules.validateSharedGovernance(root).isEmpty(),
                 "The actual project must execute the same shared ownership guard as controlled mutations.");
-    }
-
-    @Test
-    public void batchedSyntaxFactsRejectEmptyInventoryAndFreezeInputs() throws Exception {
-        try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
-            fixture.write("First.java", "class First { void first() {} }");
-            fixture.write("Second.java", "class Second { void second() {} }");
-            Path first = fixture.root.resolve("First.java"), second = fixture.root.resolve("Second.java");
-            try (var context = JavaSourceContext.analyze(fixture.root, List.of(first, second))) {
-                Assert.assertEquals(context.taskCount(), 1, "One admitted analysis uses one compiler task, not one per file.");
-                Assert.assertEquals(context.sources().size(), 2);
-                Files.writeString(first, "class Broken {");
-                Assert.assertTrue(context.source(first).text().contains("class First"), "The context owns its immutable source snapshot.");
-                Assert.expectThrows(UnsupportedOperationException.class, () -> context.sources().clear());
-            }
-            Assert.expectThrows(JavaSourceContext.AnalysisException.class, () -> JavaSourceContext.analyze(fixture.root, List.of(first, second)));
-            Assert.expectThrows(IOException.class, () -> JavaSourceContext.analyze(fixture.root, List.of()));
-            fixture.write("First.java", "class Repaired {}");
-            try (var repaired = JavaSourceContext.analyze(fixture.root, List.of(first, second))) {
-                Assert.assertEquals(repaired.taskCount(), 1);
-                Assert.assertTrue(repaired.source(first).text().contains("class Repaired"));
-            }
-        }
     }
 
     @Test

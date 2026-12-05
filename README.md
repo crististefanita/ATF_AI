@@ -116,7 +116,7 @@ flowchart LR
 <a id="build-and-verify"></a>
 ## Construiește și verifică
 
-Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/testing/Development.md), apoi rulează din rădăcina reactorului.
+Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/execution/Development.md), apoi rulează din rădăcina reactorului.
 
 <details>
 <summary><strong>Rulează selecțiile implicite, browser și agregare</strong></summary>
@@ -177,7 +177,7 @@ flowchart LR
 | Întrebare de revizie | Ghid responsabil |
 |---|---|
 | Ce este în așteptare și cum se închide? | [Feedback și criterii observabile](docs/feedback/README.md) |
-| Cărui modul îi aparține un test? | [Responsabilitatea testelor](docs/testing/Module_Test_Ownership.md) · [Proiectarea testelor](docs/testing/Test_Design_Best_Practices.md) |
+| Cărui modul îi aparține un test? | [Responsabilitatea testelor](docs/testing/Module_Test_Ownership.md) · [Proiectarea testelor](docs/practices/Test_Design_Best_Practices.md) |
 | Ce protejează codul și documentația? | [Politica de guvernanță](docs/governance/Code_And_Documentation_Policy.md) · [Indicații pentru eșecuri](docs/governance/guides/Failure_Diagnostics.md) |
 | Cum se revizuiesc observațiile analizoarelor? | [Analiză statică auditabilă](docs/quality/Static_Analysis.md) |
 
@@ -194,5 +194,5 @@ flowchart LR
 | Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/guides/Failure_Diagnostics.md) |
 | Înțelegerea contractelor detaliate de ciclu de viață UI/API | Arhitectura vie în [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |
 | Trasarea capabilităților sau păstrarea rapoartelor | [Harta de acoperire Atlas](atf-atlas/Coverage_Map.md) · [Artefacte](artifacts/README.md) |
-| Scrie un README sau o diagramă | [Bune practici pentru documentație](docs/governance/guides/Documentation_Best_Practices.md) |
+| Scrie un README sau o diagramă | [Bune practici pentru documentație](docs/practices/Documentation_Best_Practices.md) |
 | Consultarea hărții complete a documentației | [Indexul documentației](docs/README.md) |

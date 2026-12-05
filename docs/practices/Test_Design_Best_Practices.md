@@ -4,8 +4,8 @@
 Un test explică intrarea, acțiunea și criteriul de acceptare. Fixture-ul gestionează
 contextul; serviciile și fluxurile exprimă operațiile produsului; validările
 explică rezultatul observat. Folosește numai straturile necesare subiectului.
-[Strategia de testare](Testing.md) alege nivelul de dovadă, iar
-[responsabilitatea modulelor](Module_Test_Ownership.md) alege proprietarul.
+[Strategia de testare](../testing/Testing.md) alege nivelul de dovadă, iar
+[responsabilitatea modulelor](../testing/Module_Test_Ownership.md) alege proprietarul.
 
 <a id="purpose-before-mechanics"></a>
 ## Scopul înaintea mecanicii

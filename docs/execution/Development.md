@@ -17,7 +17,7 @@ Nu compila în checkout-ul de dezvoltare sau live. Copiază punctul de control d
 al sursei într-un director separat de validare și rulează Maven acolo. Folosește
 o copie nouă de validare sau o locație unică a dovezilor pentru fiecare rulare de acceptanță.
 
-Pentru profilurile guvernate, apelează [orchestratorul](Testing.md#governed-test-runs)
+Pentru profilurile guvernate, apelează [orchestratorul](../testing/Testing.md#governed-test-runs)
 din checkout-ul curat. El pregătește copii temporare și păstrează rezultatele
 indexate în directorul ignorat artifacts/runs al apelantului.
 
@@ -40,7 +40,7 @@ $evidenceRoot = Join-Path $workRoot 'runs'
 
 Verifică dacă rădăcina de lucru rezolvată este în afara ambelor checkout-uri de surse
 înainte de a crea directoare. Alege un subdirector unic al validation pentru fiecare
-instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](Testing.md).
+instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](../testing/Testing.md).
 Aceste variabile pregătesc shell-ul, fără să configureze framework-ul. În feedback,
 `${ATF_WORK_ROOT}/...` desemnează o cale sub această rădăcină externă rezolvată;
 este o notație portabilă de proveniență, nu o cale PowerShell literală.

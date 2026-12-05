@@ -326,7 +326,7 @@ test('actual audit failures resolve to a live owner and a runnable four-input re
     assert.ok(anchors.has(fragment),'Missing emitted owner fragment: '+owner);
   };
   assertOwnerFragment(fs.readFileSync(file,'utf8'));
-  const cookbook=fs.readFileSync(path.join(root,'docs/testing/Testing_Commands.md'),'utf8');
+  const cookbook=fs.readFileSync(path.join(root,'docs/execution/Testing_Commands.md'),'utf8');
   const assertExternalRecipe=markdown=>{
     const recipes=[...markdown.matchAll(/```powershell\r?\n([\s\S]*?)```/g)].map(match=>match[1]);
     const recipe=recipes.find(text=>text.includes('node tools/verify-ui-e2e-audit.mjs --source'));

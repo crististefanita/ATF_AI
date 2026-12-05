@@ -1,11 +1,13 @@
-# Testare și dezvoltare
+# Strategia de testare și dovezile
 
 ## Pe scurt
 
-Comenzile și responsabilitățile testelor sunt păstrate lângă politica de execuție.
+| Întrebare | Responsabil |
+|---|---|
+| Ce comportament trebuie să observe verificarea? | [Strategia de testare](Testing.md) |
+| Care sunt modulul, fixture-ul și suita responsabile? | [Responsabilitatea modulelor și testelor](Module_Test_Ownership.md) |
+| Cum rulez verificarea selectată? | [Rețete de execuție](../execution/Testing_Commands.md) |
+| Cum proiectez un oracol independent? | [Proiectarea testelor](../practices/Test_Design_Best_Practices.md) |
+| Unde citesc și păstrez rezultatul? | [Artefacte](../../artifacts/README.md) |
 
-- [Strategie](Testing.md)
-- [Comenzi](Testing_Commands.md)
-- [Proiectarea testelor](Test_Design_Best_Practices.md)
-- [Dezvoltare](Development.md)
-- [Responsabilitățile modulelor](Module_Test_Ownership.md)
+O suită selectează teste. Rezultatele originale și aserțiunile observate stabilesc domeniul executat.

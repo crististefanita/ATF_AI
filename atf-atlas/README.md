@@ -155,7 +155,7 @@ flowchart LR
 <a id="verification"></a>
 ## Verificare
 
-Rulează dintr-o copie izolată a reactorului, conform ghidului [Dezvoltare](../docs/testing/Development.md):
+Rulează dintr-o copie izolată a reactorului, conform ghidului [Dezvoltare](../docs/execution/Development.md):
 
 <details>
 <summary><strong>Rulează comenzile: Verificare</strong></summary>

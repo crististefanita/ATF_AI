@@ -10,7 +10,7 @@ intră în validare; validatorul deține comparația și verdictul. Verificați 
 
 Explicați scopul, limita consumatorului, rolurile modulelor și calea de execuție
 înaintea detaliilor de implementare. Păstrați catalogul tehnologiilor colapsat.
-Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de feedback](../../feedback/README.md).
+Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de feedback](../feedback/README.md).
 
 | Întrebarea cititorului | Formă preferată |
 |---|---|
@@ -111,7 +111,7 @@ identic dintr-un comentariu sau exemplu literal. Evaluatorul suportă titluri AT
 | Comentariu HTML sau exemplu delimitat | Nu creează țintă | Controale pentru interacțiunea comentariu/bloc |
 | Cod în linie sau etichetă cu escapare | Nu creează țintă HTML explicită | Respingerea literalului și reparare cu țintă reală |
 
-[Contractul sursă](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
+[Contractul sursă](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java)
 verifică mulțimea exactă, ruta nerezolvată și repararea reală. Comentariile nu pot
 consuma sufixele titlurilor sau schimba starea parserului apelului următor.
 Pozițiile fragmentelor de cod și fațada publică Markdown păstrează contractul existent.

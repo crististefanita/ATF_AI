@@ -19,8 +19,8 @@ responsabilitățile: `com.support`, `com.ui`, `com.api`, `com.reporting` și
 |---|---|
 | Ce bibliotecă pot reutiliza? | [Module și limite](Architecture.md) |
 | Ce dovedește o selecție de teste? | [Strategia de testare](testing/Testing.md) |
-| Unde găsesc comenzile și pregătirea browserului? | [Rețete de execuție](testing/Testing_Commands.md) |
-| Cum separ fluxurile de validări? | [Proiectarea testelor](testing/Test_Design_Best_Practices.md) |
+| Unde găsesc comenzile și pregătirea browserului? | [Rețete de execuție](execution/Testing_Commands.md) |
+| Cum separ fluxurile de validări? | [Proiectarea testelor](practices/Test_Design_Best_Practices.md) |
 | Cine păstrează rapoartele și rezultatele? | [Publicarea rapoartelor](../artifacts/reports/README.md) |
 | Ce obligații rămân neînchise? | [Feedback](feedback/README.md) și matricea de principii de mai jos |
 

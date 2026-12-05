@@ -1,7 +1,7 @@
 <a id="framework-testing-command-cookbook"></a>
 # Colecția comenzilor de testare a framework-ului
 
-Alege limitele dovezii în [Testare](Testing.md) înaintea unei rețete.
+Alege limitele dovezii în [Testare](../testing/Testing.md) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 
@@ -57,7 +57,7 @@ node tools/testing/run.mjs browser
 </details>
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
-la nivelul respectiv din [inventarul revizuit](Testing.md#local-test-classification).
+la nivelul respectiv din [inventarul revizuit](../testing/Testing.md#local-test-classification).
 Testele pe pagini locale în browser și scenariile aplicației au puncte de intrare separate.
 
 Planul `all` rulează `coverage`, `node`, `quality-bootstrap`, `quality` și
@@ -515,4 +515,4 @@ Consemnează în feedback punctul sursei, comanda exactă, suita selectată, num
 nou executate, cazurile omise și verificările neexecutate. Un raport copiat sau un
 director redenumit nu reprezintă o rulare nouă.
 
-Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.
+Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](../testing/Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.
