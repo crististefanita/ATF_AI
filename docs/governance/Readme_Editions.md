@@ -1,14 +1,11 @@
 <a id="english-and-romanian-documentation-editions"></a>
 # Edițiile documentației în engleză și română
 
-<a id="ownership-and-scope"></a>
 Contractul următor este destinat mentenanților edițiilor. Cititorii proiectului
 pot începe cu [prezentarea ATF_AI](../../README.md); reviziile și dovezile
 aparțin [artefactelor](../quality/Review_Evidence.md).
 
-<details>
-<summary><strong>Contract tehnic pentru întreținerea edițiilor</strong></summary>
-
+<a id="ownership-and-scope"></a>
 ## Responsabilitate și domeniu
 
 Ramura main deține frameworkul și documentația în engleză. Ramura main_RO
@@ -78,9 +75,14 @@ flowchart LR
 Folosește referințele locale actualizate sau indică două commituri pentru calificarea versiunii.
 Runnerul fixează ambele commituri și bazele Git înainte de pregătirea reactoarelor.
 
+<details>
+<summary><strong>Rulează calificarea ambelor ediții</strong></summary>
+
 ```powershell
 node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 ```
+
+</details>
 
 Fiecare ediție primește explicit cealaltă copie temporară pentru comparație. După pregătirea reactorului,
 rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate, totaluri egale și zero eșecuri sau omisiuni.
@@ -199,5 +201,3 @@ diagramele și blocurile pliabile. Intrările lipsă, duplicate, străine, parț
 sau învechite eșuează. Revizorul declarat rămâne responsabil pentru calitatea
 semantică pe care verificările deterministe nu o pot stabili. O verificare
 reușită a perechii are exact limitele declarate.
-
-</details>

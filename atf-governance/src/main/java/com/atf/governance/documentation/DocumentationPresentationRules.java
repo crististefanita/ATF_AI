@@ -18,6 +18,7 @@ public final class DocumentationPresentationRules {
     static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
 
     static final String POLICY = "docs/governance/Code_And_Documentation_Policy.md";
+    static final String EDITION_GUIDE = "docs/governance/Readme_Editions.md";
     private static final Set<String> REVIEW_EDGES = Set.of(
             "Owner->Proof", "Proof->Review", "Review->Contract", "Review->Gap", "Gap->Owner");
     private static final Set<String> PORTABLE_EDGES = Set.of("Input->Snapshot", "Snapshot->Rules", "Rules->Review");
@@ -39,6 +40,7 @@ public final class DocumentationPresentationRules {
         var findings = new ArrayList<>(DiagramLegendRules.findings(relative, DiagramPresentationRules.inspect(lines, profile)));
         var source = MarkdownSource.parse(String.join("\n", lines));
         if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
+        if (projectContracts && relative.equals(EDITION_GUIDE)) inspectEditionSectionVisibility(source, findings);
         for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid"))
             findings.addAll(DiagramStyleRules.validate(relative, block.start(), List.of(block.body().split("\\R", -1))));
         if (module) {
@@ -52,6 +54,16 @@ public final class DocumentationPresentationRules {
             findings.addAll(DiagramLegendRules.findings(relative, TechnologyOverviewRules.moduleOrientation(source, orientation)));
         }
         return findings;
+    }
+
+    private static void inspectEditionSectionVisibility(MarkdownSource source, List<String> findings) {
+        for (var line : source.lines()) {
+            String heading = line.text().strip();
+            if (line.depth() > 0 && heading.startsWith("## ")) {
+                findings.add(EDITION_GUIDE + ':' + line.number() + " DOC-EDITION-DISCLOSURE main section hidden in details: "
+                        + heading.substring(3) + "; expose the section and collapse its commands or legend individually");
+            }
+        }
     }
 
     private static List<String> validatePolicyFlow(MarkdownSource source) {

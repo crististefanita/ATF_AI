@@ -28,6 +28,21 @@ public class DocumentationReadabilityRulesTest {
         Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
         assertModuleDiagramControls();
         assertUnbrokenProseControls();
+        assertEditionGuideDisclosures();
+    }
+
+    private static void assertEditionGuideDisclosures() {
+        String title = "# Documentation editions\n\n";
+        String section = "## Qualify both editions\n\nKeep selection and proof visible.\n\n";
+        String recipe = "<details>\n<summary><strong>Run qualification</strong></summary>\n\n"
+                + "```powershell\nnode tools/testing/run.mjs qualify-editions\n```\n\n</details>\n";
+        String wrapped = title + "<details>\n<summary><strong>Edition contract</strong></summary>\n\n"
+                + section + recipe + "\n</details>\n";
+        String path = DocumentationPresentationRules.EDITION_GUIDE;
+        List<String> findings = DocumentationPresentationRules.validate(path, wrapped.lines().toList());
+        assertFinding(findings, "DOC-EDITION-DISCLOSURE", "Qualify both editions");
+        Assert.assertTrue(GovernanceFiles.problems(findings).contains("#ownership-and-scope"));
+        Assert.assertTrue(DocumentationPresentationRules.validate(path, (title + section + recipe).lines().toList()).isEmpty());
     }
 
     private static void assertUnbrokenProseControls() {

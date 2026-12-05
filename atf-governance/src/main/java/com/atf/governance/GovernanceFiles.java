@@ -276,6 +276,10 @@ public final class GovernanceFiles {
                 "Consecutive visible paragraphs bury the next reader decision.",
                 "Group the reported passage by purpose. Add a meaningful subheading, short comparison table, decision list or labelled diagram. Keep prerequisites and proof limits visible; extra blank lines or comments do not fix the finding.",
                 policy + "#reader-oriented-guides", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-EDITION-DISCLOSURE",
+                "A disclosure hides a main section of the documentation edition guide.",
+                "Keep main section headings and their reading context visible. Put only a named recipe, legend or supporting detail in its own closed disclosure.",
+                "docs/governance/Readme_Editions.md#ownership-and-scope", "DocumentationReadabilityRulesTest");
         help(result, "DOC-COMMAND-DISCLOSURE",
                 "A runnable Maven example is exposed or its disclosure opens by default without useful orientation.",
                 "Keep essential strategy visible and place the shell command in balanced details without an open attribute. Give its summary the actual selection or purpose; retain prerequisites and expected proof outside it.",
