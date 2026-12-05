@@ -2,6 +2,7 @@
 # Guvernanța framework-ului
 
 <a id="purpose-and-scope"></a>
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 Această zonă gestionează politicile de revizuire pentru cod, testele existente și

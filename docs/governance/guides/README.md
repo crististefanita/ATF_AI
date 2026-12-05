@@ -1,5 +1,7 @@
+<a id="governance-guides"></a>
 # Ghidurile de guvernanță
 
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 Ghidurile explică standardul, diagnosticele și adoptarea regulilor comune.

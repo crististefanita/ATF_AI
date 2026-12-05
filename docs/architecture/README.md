@@ -1,5 +1,7 @@
+<a id="architecture-and-library-boundaries"></a>
 # Arhitectură și granițele bibliotecilor
 
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 | Decizie | Responsabil |

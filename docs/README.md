@@ -4,6 +4,7 @@
 Alege ghidul după decizia pe care trebuie să o iei. POM-ul părinte declară modulele și bibliotecile. Ghidurile explică ce contract implementează fiecare modul.
 
 <a id="find-the-owner"></a>
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 | Nevoie | Punct de plecare |
@@ -16,6 +17,7 @@ Alege ghidul după decizia pe care trebuie să o iei. POM-ul părinte declară m
 | Consultă dovezile de calitate și rapoartele Extent păstrate | [Calitate](quality/README.md) · [Artefacte](../artifacts/README.md) |
 | Găsește lucrările deschise și criteriile de închidere | [Feedback](feedback/README.md) |
 
+<a id="documentation-groups"></a>
 ## Grupe de documente
 
 ```mermaid

@@ -1,5 +1,7 @@
+<a id="test-execution-and-synchronization"></a>
 # Execuția testelor și sincronizarea
 
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 | Decizie | Responsabil |

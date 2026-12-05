@@ -307,7 +307,7 @@ leagă această cunoaștere de codul și testele menținute.
 <a id="distributed-rule-profile"></a>
 ## Profilul de reguli distribuit
 
-[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul comun PMD și Checkstyle. [Responsabilul arhivei](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md) întreține regulile comune. ATF_AI selectează pachetul `com.atf.governance`.
+[Adaptorul proiectului](../../tools/quality/rulesets.mjs) încarcă profilul comun PMD și Checkstyle. [Responsabilul arhivei](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) întreține regulile comune. ATF_AI selectează pachetul `com.atf.governance`.
 
 - **Configurație.** Testul de componentă compară ambele fișiere folosite de Maven cu profilul publicat și indică fișierul și primul rând care diferă.
 - **Execuție.** Rapoartele native păstrează rezultatele reale ale analizoarelor pentru sursele verificate.

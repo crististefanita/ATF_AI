@@ -1,5 +1,7 @@
+<a id="engineering-practices"></a>
 # Practici de inginerie
 
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 | Decizie | Responsabil |

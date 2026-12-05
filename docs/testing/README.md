@@ -1,5 +1,7 @@
+<a id="test-strategy-and-evidence"></a>
 # Strategia de testare și dovezile
 
+<a id="at-a-glance"></a>
 ## Pe scurt
 
 | Întrebare | Responsabil |
