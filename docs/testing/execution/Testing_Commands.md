@@ -149,16 +149,23 @@ the cross-module regressions in atf-tests.
 The source guard compares executable TestNG method identities with a reviewed,
 sorted baseline. If an intentional test addition, rename or retirement changes
 the inventory, inspect every reported signature and its proof before updating
-the list. Update the digest constant in `TestMethodInventoryRules` with the
-SHA-256 printed by the second command below, then rerun the focused owner. A
-digest change alone does not review or approve the test change.
+the list. Use the canonical SHA-256 from the recipe below to update the pin in
+`TestMethodInventoryRules`, then rerun the focused owner. Keep the test-change
+review and the inventory update together.
 
 <details>
 <summary><strong>Review and recheck the existing TestNG method inventory</strong></summary>
 
 ```powershell
 mvn -B -ntp "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=FrameworkArchitectureGovernanceTest" test
-(Get-FileHash -LiteralPath atf-governance/src/test/resources/governance/test-method-inventory.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+$inventoryPath = 'atf-governance/src/test/resources/governance/test-method-inventory.txt'
+$canonicalText = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $inventoryPath)).Replace("`r`n", "`n")
+$inventoryStream = [System.IO.MemoryStream]::new([System.Text.Encoding]::UTF8.GetBytes($canonicalText))
+try {
+    (Get-FileHash -InputStream $inventoryStream -Algorithm SHA256).Hash.ToLowerInvariant()
+} finally {
+    $inventoryStream.Dispose()
+}
 ```
 
 </details>

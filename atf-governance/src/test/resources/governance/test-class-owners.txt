@@ -30,6 +30,7 @@ atf-governance|com.atf.governance.FrameworkArchitectureGovernanceTest
 atf-governance|com.atf.governance.JavaSourceScannerTest
 atf-governance|com.atf.governance.QualityAuditGovernanceTest
 atf-governance|com.atf.governance.StaticAnalysisGovernanceTest
+atf-governance|com.atf.governance.TestChangeGovernanceTest
 atf-governance|com.atf.governance.documentation.DocumentationEditionGovernanceTest
 atf-governance|com.atf.governance.documentation.DocumentationGovernanceTest
 atf-governance|com.atf.governance.documentation.DocumentationPublicationGovernanceTest

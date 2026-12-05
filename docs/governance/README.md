@@ -20,7 +20,7 @@ The seven-module reactor gives [API](../../atf-api/README.md) and [governance](.
 | Which existing tests protect it? | [Atlas coverage map](../../atf-atlas/Coverage_Map.md) and [Testing](../testing/Testing.md) |
 | What remains unresolved, and what would close it? | [Feedback](../feedback/README.md) |
 | Where do validation and synchronization happen? | [Development](../testing/execution/Development.md) |
-| Which code and test practices are executable rules? | [Imports, ownership and stable regression policy](Code_And_Documentation_Policy.md) |
+| Which rules come from the library and which checks stay local? | [Shared governance](shared/README.md) and [test-change register](ATF_Test_Changes_Baseline.md) |
 | How are generated reports separated from maintained sources? | [Artifacts](../../artifacts/README.md) and [report archive](../../artifacts/reports/README.md) |
 
 ```mermaid

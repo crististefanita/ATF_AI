@@ -56,12 +56,12 @@ Keep the testing strategy, recipes and test-design detail together under docs/te
 with one owner per reader decision. Review Living Markdown and HTML together against
 current code, preserving its twelve principles and explicit cleanup limit.
 
-## Eight direct files per documentation or test directory
+<a id="eight-direct-files-per-documentation-or-test-directory"></a>
+## Directory budgets for documentation and tests
 
-Requirement GOV-DIR-001: every maintained Markdown directory and every test
-directory MUST contain at most eight direct authored files. Count README files,
-helpers, fixtures, resources and script tests together. Child directories have
-their own budget; descendants are not added to the parent count.
+GOV-DIR-001 limits each group under project or module docs/ to eight immediate authored entries. Count the README.md index and each immediate child group once. Every authored group needs its own index.
+
+Other maintained Markdown or test directories retain the eight-file limit, including helpers, fixtures, resources and script tests.
 
 | Boundary | Qualification |
 |---|---|
@@ -70,10 +70,10 @@ their own budget; descendants are not added to the parent count.
 | Directories containing Node component tests | Includes structurally relocated Atlas tools |
 | Generated output and retained current reports | Excluded by the existing authored-source inventory |
 
-Group by an actual responsibility. Update packages, imports, suites, links and
-the reviewed method inventory together; retain all existing test methods. Do not
-bundle unrelated classes into one file to disguise a cohesion problem. The
-portable Java type-count review remains a separate advisory analysis.
+Group by responsibility. Update packages, imports, suites, links and the reviewed method inventory together.
+A local fixture can retire through explicit review when the published producer test covers the same oracle and local acceptance covers the integration.
+
+The portable Java type-count review remains a separate advisory analysis.
 
 ## Enforcement and review
 

@@ -23,6 +23,7 @@ projection. Generated historical reports keep their captured language and source
 | Mermaid topology and rendering directives | Canonical | Same nodes, edges and geometry; explanatory labels translated |
 | Living HTML | English source-bound projection | Romanian source-bound projection with the same dedicated CSS and owner routes |
 | Runtime, tests, POMs, configuration, knowledge records and tools | Canonical | Identical source |
+| config/atf-native-test-matrix.json | English matrix labels | Romanian labels with the same native selections |
 | docs/governance/readme-edition.properties | language=en | language=ro |
 | docs/governance/translation-review.xml | Shared EN/RO review declaration | Identical declaration with both document digests |
 

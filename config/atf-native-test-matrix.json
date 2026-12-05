@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "guide": "docs/testing/Module_Test_Ownership.md",
+  "modules": {
+    "atf-core": {
+      "unit": "com.ui.engine.UiEngineRegistryTest#duplicateProvidersFailBeforeSessionCreation@framework-local.xml",
+      "component": "com.reporting.ConsoleOnlyReportingContractTest#coreRunsWithoutAnyConcreteReportingImplementation@framework-local.xml"
+    },
+    "atf-api": {
+      "component": "com.api.contract.BaseTestAPIContractTest#baseTestApiWiresListenersAndClassScopedSetup@framework-api.xml"
+    },
+    "atf-playwright": {
+      "component": "com.ui.engine.playwright.PlaywrightProviderTest#adapterClasspathDiscoversOnlyItsOwnEngineWithoutStartingBrowser@framework-local.xml",
+      "integration": "com.ui.engine.playwright.PlaywrightBrowserContractTest#networkWaitReturnsTheActualLocalRequestAndResponse@framework-browser.xml"
+    },
+    "atf-selenium": {
+      "component": "com.ui.engine.selenium.SeleniumProviderTest#successfulAcquisitionUsesAndClosesTheOwnedDriver@framework-local.xml",
+      "integration": "com.ui.engine.selenium.SeleniumBrowserContractTest#networkWaitReturnsTheActualLocalRequestAndResponse@framework-browser.xml"
+    },
+    "atf-reporting": {
+      "component": "com.reporting.contract.adapters.ExtentHtmlPatchPipelineContractTest#componentReportProducesTypedPatchResultAndComponentOverviewAudit@framework-local.xml",
+      "integration": "com.reporting.contract.adapters.spark.ExtentSparkRuntimeAuditContractTest@framework-browser.xml"
+    },
+    "atf-governance": {
+      "component": "com.atf.governance.QualityAuditGovernanceTest#analyzerObservationsRemainAdvisoryAndCarryFrozenSourceIdentity@framework-governance.xml"
+    },
+    "atf-tests": {
+      "component": "com.api.tests.component.UserValidationContractTest#assignedAndPositiveIdentitiesKeepTheirDifferentBoundaries@framework-local.xml",
+      "integration": "com.ui.tests.component.InvoiceSelectorContractTest#playwrightInvoiceSelectorsKeepAdjacentInvoiceNumbersSeparate@framework-browser.xml",
+      "e2e": "com.ui.tests.RegistrationTests#positive_registration_redirects_to_login@explicit"
+    }
+  }
+}

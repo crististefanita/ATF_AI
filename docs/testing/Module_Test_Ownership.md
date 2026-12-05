@@ -12,15 +12,20 @@ distinguishes product checks, existing live journeys and product selector checks
 Installed-provider checks retain both adapters in governance, even when their
 imports reference only Core interfaces. Provider-native suites load one adapter.
 
-| Owner | Existing checks and helpers |
-|---|---|
-| atf-core | Configuration, common UI/support contracts and shared test fixtures |
-| atf-api | Request execution, API lifecycle and local response contracts |
-| atf-playwright | Native Playwright provider contracts |
-| atf-selenium | Native Selenium provider and internal engine contracts |
-| atf-reporting | Reporting components, failure fixtures, browser rendering and aggregate helpers |
-| atf-governance | Architecture, documentation, source discipline and negative controls |
-| atf-tests | Product API/UI helpers, retained application tests and product selector checks |
+<a id="detailed-module--test-level-matrix"></a>
+## Detailed module × test level matrix
+
+✅ marks an executable witness declared in the [local profile](../../config/atf-native-test-matrix.json). The marker describes the selection. Run results belong in the native receipts.
+
+| Maven module | Unit | Component | Integration | E2E | Main verification boundary |
+|---|---|---|---|---|---|
+| [`atf-core`](../../atf-core/pom.xml) | ✅ | ✅ | — | — | Provider registry and renderer-independent lifecycle. |
+| [`atf-api`](../../atf-api/pom.xml) | — | ✅ | — | — | Transport contracts and local execution with the native API suite. |
+| [`atf-playwright`](../../atf-playwright/pom.xml) | — | ✅ | ✅ | — | Provider contracts and real browser traffic against local pages. |
+| [`atf-selenium`](../../atf-selenium/pom.xml) | — | ✅ | ✅ | — | Provider contracts and real browser traffic against local pages. |
+| [`atf-reporting`](../../atf-reporting/pom.xml) | — | ✅ | ✅ | — | Extent patching and runtime audit against the native TestNG inventory. |
+| [`atf-governance`](../../atf-governance/pom.xml) | — | ✅ | — | — | Source boundaries and independently verified governance decisions. |
+| [`atf-tests`](../../atf-tests/pom.xml) | — | ✅ | ✅ | ✅ | Product contracts, real browser selectors on local pages and explicit deployed registration. |
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%

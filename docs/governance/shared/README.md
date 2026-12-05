@@ -48,9 +48,10 @@ flowchart LR
 | Build models | Secure XML and literal Maven facts | Seven-module graph and dependency scopes |
 | Test inventory | Canonical Java file admission and published SHA-256 | Seven TestNG roots, method identity and reviewed baseline |
 | Native reports | Analyzer schemas, counters and source attribution | Frozen inventory, expected bytecode and exact test identities |
+| Test changes | Git admission and source-bound native receipts | [Exact paths and TestNG controls](../ATF_Test_Changes_Baseline.md) |
 | Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
 | Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
-| Directory cohesion | File counts for the admitted groups | Authored directories, eight direct files and no exemptions |
+| Directory cohesion | Counts for supplied groups | Eight entries in local documentation groups and eight files in verification directories |
 | Evidence | Streaming file hashes and canonical required paths | Frozen checkout, no-link policy, producer scope and original receipts |
 
 FrameworkArchitectureRules, TestMethodInventoryRules and the review adapter consume shared facts.
@@ -88,7 +89,9 @@ Application modules continue to target Java 11. Only atf-governance targets Java
 
 ## Qualification boundary
 
-Retained native fixtures challenge malformed syntax, false namespace references, literal examples, incomplete report inventories, inconsistent totals and their real repairs. Module ownership and historical method baselines remain local oracles.
+The producer owns parser snapshots, lexical projections and Markdown reference forms. Local fixtures assert the loaded publication, the TestNG profile, authored routes, diagnostic routing and the integrity of native evidence.
+
+Module ownership and the reviewed method inventory remain local oracles. Retire a local fixture only when the producer covers the same behavior and the ATF_AI acceptance check still exercises the active integration.
 
 A syntax pass does not prove type resolution, runtime behavior, business correctness or visual quality. Documentation examples keep their real Java 11 compilation check; source parsing does not replace that authority.
 

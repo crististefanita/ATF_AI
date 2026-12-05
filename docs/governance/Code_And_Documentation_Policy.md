@@ -744,9 +744,10 @@ the [documentation standard](guides/practices/Documentation_Best_Practices.md) o
 <a id="directory-file-budget"></a>
 ## Directory file budget
 
-GOV-DIR-001 applies an eight-file direct budget to maintained Markdown folders,
-module test trees and script-test directories. Helpers, resources and README
-files count. Preserve existing source-inventory exclusions for generated output.
+GOV-DIR-001 limits each project or module documentation group to eight immediate entries, including its README.md and child groups. Every authored group has an index.
+
+Other maintained Markdown folders, module test trees and script-test directories retain the eight-file budget. Helpers, resources and README files count. Generated output remains outside the authored inventory.
+
 Split by ownership and qualify packages, suites, links and EN/RO together.
 
 DOC-GRAPH-001 additionally requires a semantic label on every flowchart edge

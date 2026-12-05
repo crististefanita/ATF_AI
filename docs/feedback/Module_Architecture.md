@@ -5,25 +5,21 @@ Only pending module work belongs here. Stable responsibilities live in
 and the [audit guide](../quality/Static_Analysis.md). Original completed reviews remain in Git.
 
 <a id="m-014"></a>
-## M-014: calibrated portable review adoption
+## M-014: qualify portable review on another OS
 
 Status: TODO. Owner: governance and documentation.
 Priority 64 (impact 70 / exposure 60 / urgency 55).
 Baseline quality 86 (correctness 90 / verification 85 / clarity 82).
 
 Portable findings retain explicit metrics and structured source identities.
-J1 calibration distinguishes its owned style and cohesion baselines from pending
-presentation recommendations. The [adoption contract](../governance/guides/Portable_Review_Adoption.md)
-keeps target decisions separate from the source-review verdict.
+The [adoption contract](../governance/guides/Portable_Review_Adoption.md) keeps the target verdict and evidence bound to this checkout.
 
-- Resolve the remaining J1 presentation recommendations against its approved
-  policy; gate adoption still needs target-owned tests and source-bound decisions.
 - Qualify another OS and target build/runtime behavior before broad portability
   claims. Source-only CLI qualification across Java language levels does not
   establish dependency resolution, reactor compatibility or application behavior.
 - Qualify effective Maven inputs and rendering separately. Include inherited and
   plugin-added roots and profile expressions in the target build verification.
-- Close this item after those boundaries and target-owner adoption qualify
+- Close this item after those boundaries and target-owner execution qualify
   without weakening existing controls.
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.

@@ -9,11 +9,54 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
-| M-014 | Qualify J1 adoption and remaining portability boundaries | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
+| M-014 | Qualify portable review on another OS and resolve effective build inputs | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
 | M-016 | Separate remaining documentation rule responsibilities | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
 
 The register tracks framework governance, stability and documentation gaps.
 Each pending item has an owner and observable closure criteria.
+
+<details>
+<summary><strong>Active review · shared TestNG admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-SHARED-TEST-GOVERNANCE
+    status: ACTIVE
+    base: 90c0c6c1322ce2927929aed604e02b09dd74d839
+    expires: 2027-01-04
+    reason: Bind native admission, localized matrix labels, documentation groups and retirement of producer-qualified fixtures.
+    proof: mvn -B -pl atf-governance -am "-Dtest=TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/TestChangeGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-class-owners.txt
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+      - atf-governance/src/test/resources/suites/framework-governance.xml
+      - config/atf-documentation-tools.json
+      - config/atf-native-test-matrix.json
+      - config/test-change-paths.txt
+  - id: AI-SHARED-TEST-GOVERNANCE-RO
+    status: ACTIVE
+    base: e1608158387a14bb18400cd4c4e4f1210e711e89
+    expires: 2027-01-04
+    reason: Bind native admission, localized matrix labels, documentation groups and retirement of producer-qualified fixtures.
+    proof: mvn -B -pl atf-governance -am "-Dtest=TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/TestChangeGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-class-owners.txt
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+      - atf-governance/src/test/resources/suites/framework-governance.xml
+      - config/atf-documentation-tools.json
+      - config/atf-native-test-matrix.json
+      - config/test-change-paths.txt
+```
+
+</details>
 
 <a id="verified-corrections"></a>
 ## Verified corrections
