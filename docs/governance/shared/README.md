@@ -12,6 +12,9 @@ The pinned Governance Kit owns portable inspection mechanisms. This reactor owns
 | Evidence authority | Original producer, frozen checkout and reviewed source identities |
 | Evidence digests | Governance Kit measures bytes. ATF_AI selects the documents, archives and canonical text. |
 
+The TestNG suite guard and reviewed method inventory share `ReviewedTestMethods.project`. The kit resolves annotation identity from source and the declared vocabulary.
+ATF_AI selects concrete top-level classes, keeps reviewed manual exceptions, and enforces literal flags for its maintained tests.
+
 ## From source to an owned finding
 
 ```mermaid

@@ -1,12 +1,11 @@
 package com.atf.governance;
 
+import atf.governance.jvm.tests.ReviewedTestMethods.AnnotationUse;
 import com.sun.source.tree.AssignmentTree;
 import com.sun.source.tree.ClassTree;
-import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.MethodTree;
-import com.sun.source.tree.ModifiersTree;
 import com.sun.source.tree.ParenthesizedTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.TryTree;
@@ -15,7 +14,6 @@ import com.sun.source.tree.MethodInvocationTree;
 import org.w3c.dom.Element;
 import com.sun.source.util.TreeScanner;
 
-import javax.lang.model.element.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -199,37 +197,16 @@ public final class FrameworkArchitectureRules {
             return executable;
         }
         try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
+            Set<String> vocabulary = TestNgSourceProjection.vocabulary(context);
             for (var selected : context.sources()) {
-                CompilationUnitTree unit = selected.facts().tree();
-                String namespace = unit.getPackageName() == null ? "" : unit.getPackageName().toString();
-                boolean imported = unit.getImports().stream().anyMatch(value -> !value.isStatic()
-                        && Set.of("org.testng.annotations.Test", "org.testng.annotations.*")
-                        .contains(value.getQualifiedIdentifier().toString()));
-                for (Tree declaration : unit.getTypeDecls()) {
-                    if (declaration.getKind() != Tree.Kind.CLASS) continue;
-                    ClassTree type = (ClassTree) declaration;
-                    if (type.getModifiers().getFlags().contains(Modifier.ABSTRACT)) continue;
-                    boolean visibleImport = imported && unit.getTypeDecls().stream().noneMatch(FrameworkArchitectureRules::declaresTestType)
-                            && type.getMembers().stream().noneMatch(FrameworkArchitectureRules::declaresTestType);
-                    boolean ownsTest = testAnnotation(type.getModifiers(), visibleImport);
-                    for (Tree member : type.getMembers()) {
-                        if (member instanceof MethodTree && testAnnotation(((MethodTree) member).getModifiers(), visibleImport)) ownsTest = true;
-                    }
-                    if (ownsTest) {
-                        String name = namespace.isEmpty() ? type.getSimpleName().toString()
-                                : namespace + '.' + type.getSimpleName();
-                        executable.add(name);
-                        if (!SUITE_EXEMPTIONS.containsKey(name)) {
-                            String location = GovernanceFiles.relative(root, Path.of(unit.getSourceFile().toUri()));
-                            validateTestEnabled(type.getModifiers(), visibleImport, location, name, violations);
-                            for (Tree member : type.getMembers()) {
-                                if (member instanceof MethodTree) {
-                                    MethodTree method = (MethodTree) member;
-                                    validateTestEnabled(method.getModifiers(), visibleImport, location,
-                                            name + '#' + method.getName(), violations);
-                                }
-                            }
-                        }
+                for (var type : TestNgSourceProjection.selectedClasses(selected.facts(), vocabulary)) {
+                    String owner = type.declaration().qualifiedName();
+                    executable.add(owner);
+                    if (SUITE_EXEMPTIONS.containsKey(owner)) continue;
+                    String location = GovernanceFiles.relative(root, Path.of(selected.facts().tree().getSourceFile().toUri()));
+                    validateTestEnabled(type.declaration().annotations(), location, owner, violations);
+                    for (var method : type.methods()) {
+                        validateTestEnabled(method.annotations(), location, owner + '#' + method.name(), violations);
                     }
                 }
             }
@@ -239,28 +216,16 @@ public final class FrameworkArchitectureRules {
         return executable;
     }
 
-    private static boolean testAnnotation(ModifiersTree modifiers, boolean imported) {
-        return modifiers.getAnnotations().stream().anyMatch(value -> value.getAnnotationType().toString().equals("org.testng.annotations.Test")
-                || imported && value.getAnnotationType().toString().equals("Test"));
-    }
-
-    private static boolean declaresTestType(Tree declaration) {
-        return declaration instanceof ClassTree && ((ClassTree) declaration).getSimpleName().contentEquals("Test");
-    }
-
     /** Maintained selection stays explicit; parse-only inspection does not resolve external constant values. */
-    private static void validateTestEnabled(ModifiersTree modifiers, boolean imported, String location,
-                                            String owner, List<String> violations) {
-        for (com.sun.source.tree.AnnotationTree annotation : modifiers.getAnnotations()) {
-            String name = annotation.getAnnotationType().toString();
-            if (!name.equals("org.testng.annotations.Test") && !(imported && name.equals("Test"))) continue;
-            for (ExpressionTree argument : annotation.getArguments()) {
+    private static void validateTestEnabled(List<AnnotationUse> annotations, String location, String owner, List<String> violations) {
+        for (AnnotationUse annotation : annotations) {
+            if (!TestNgSourceProjection.testNg(annotation)) continue;
+            for (ExpressionTree argument : annotation.arguments()) {
                 if (!(argument instanceof AssignmentTree)) continue;
                 AssignmentTree assignment = (AssignmentTree) argument;
                 String attribute = assignment.getVariable().toString();
-                ExpressionTree expression = assignment.getExpression();
-                while (expression instanceof ParenthesizedTree) expression = ((ParenthesizedTree) expression).getExpression();
-                Object literal = expression instanceof LiteralTree ? ((LiteralTree) expression).getValue() : null;
+                Tree expression = unwrap(assignment.getExpression());
+                Object literal = expression instanceof LiteralTree value ? value.getValue() : null;
                 if (attribute.equals("enabled") && !Boolean.TRUE.equals(literal)) {
                     violations.add(location + ": SUITE-DISABLED " + owner
                             + " must omit enabled or explicitly use true; observed enabled=" + assignment.getExpression());
