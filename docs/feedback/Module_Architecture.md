@@ -45,6 +45,7 @@ proiecția Markdown și verificările structurale.
 - Compară pregătirea copiilor și colectarea dovezilor native cu un al doilea consumator înainte de a propune o unealtă comună. Politica edițiilor și selecția TestNG rămân locale.
 - Califică împreună responsabilitatea surselor, limitele directoarelor și ghidurile
   EN/RO. Nu crește limitele și nu adăuga un router generic de reguli pentru mutare.
+- Evaluează un control opțional pentru aldine în sumar, bazat pe datele Markdown comune. Acoperă un titlu simplu, remedierea cu aldine și marcajul inert din exemple.
 - Închide după ce fiecare responsabilitate păstrată are un proprietar denumit
   și dovadă independentă focalizată, cu acceptanța documentelor menținute neschimbată.
 

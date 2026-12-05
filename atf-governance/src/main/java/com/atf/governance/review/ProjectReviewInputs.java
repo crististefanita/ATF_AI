@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.publication.PublishedLibrary;
 import atf.governance.sources.SourceInventory;
 import atf.governance.sources.SourceRoot;
 import java.io.IOException;
@@ -10,7 +11,6 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -130,10 +130,7 @@ final class ProjectReviewInputs {
     static String relative(Path root, Path file) { return root.relativize(file).toString().replace('\\', '/'); }
 
     static String sha(String text) throws Exception {
-        StringBuilder digest = new StringBuilder();
-        for (byte value : MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)))
-            digest.append(String.format(java.util.Locale.ROOT, "%02x", value & 255));
-        return digest.toString();
+        return PublishedLibrary.sha256(text.getBytes(StandardCharsets.UTF_8));
     }
 
     static Map<String, Object> row(Object... pairs) {

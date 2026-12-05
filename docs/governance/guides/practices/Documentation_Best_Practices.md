@@ -19,6 +19,8 @@ Faceți ușor de găsit verificarea, configurația, dovezile și [registrul de f
 | Cum se verifică afirmația? | Selecția testelor, rezultat observabil și limită a dovezii |
 | Ce urmează să se schimbe? | Legătură vizibilă spre feedback și criterii observabile de închidere |
 
+Scrie cu aldine fiecare titlu colapsabil și păstrează prima decizie la vedere.
+
 <a id="diagrams-describe-real-relationships"></a>
 ## Diagramele descriu relații reale
 

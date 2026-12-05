@@ -4,6 +4,7 @@ import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MarkdownCodeSpans;
+import atf.governance.publication.PublishedLibrary;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.JavaSourceScanner;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
@@ -16,7 +17,6 @@ import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -612,7 +612,7 @@ public final class MarkdownDocumentationRules {
             violations.add(LIVING + ".html:1 DOC-PAIR HTML language must match the declared documentation edition");
         }
         if (!meta(html, "atf-source").equals(markdown.getFileName().toString())
-                || !meta(html, "atf-source-sha256").equals(sha256(canonical))) {
+                || !meta(html, "atf-source-sha256").equals(PublishedLibrary.sha256(canonical.getBytes(StandardCharsets.UTF_8)))) {
             violations.add(LIVING + ".html:1 DOC-PAIR source metadata/hash is missing or stale");
         }
         List<String> mdHeadings = new ArrayList<>();
@@ -898,14 +898,6 @@ public final class MarkdownDocumentationRules {
         return value.replaceAll("<[^>]+>", "").replace("`", "")
                 .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
                 .replace("&quot;", "\"").replace("&#39;", "'").replaceAll("\\s+", " ").strip();
-    }
-
-    private static String sha256(String source) throws Exception {
-        StringBuilder hash = new StringBuilder();
-        for (byte value : MessageDigest.getInstance("SHA-256").digest(source.getBytes(StandardCharsets.UTF_8))) {
-            hash.append(String.format("%02x", value & 0xff));
-        }
-        return hash.toString();
     }
 
     /** Keeps line numbers stable; executable Mermaid labels remain visible for language checks. */

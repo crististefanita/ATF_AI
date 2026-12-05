@@ -3,7 +3,7 @@
 
 Revizia portabilă ajută responsabilul să decidă ce reguli de sursă se potrivesc
 proiectului. Păstrează candidați și indicii de reparare; testele menținute ale
-țintei dețin în continuare acceptanța. [Invocarea și codurile de ieșire](../Code_And_Documentation_Policy.md#portable-project-review)
+țintei dețin în continuare acceptanța. [Invocarea și codurile de ieșire](#portable-review-execution)
 definesc limita executabilă.
 
 <a id="from-observation-to-an-owned-rule"></a>
@@ -162,3 +162,49 @@ calificări independente.
 
 Folosiți [responsabilul feedback-ului](../../feedback/Module_Architecture.md#m-014)
 pentru adoptarea rămasă și [ghidul modulului](../../../atf-governance/README.md) pentru responsabilitățile regulilor.
+
+<a id="portable-review-execution"></a>
+<a id="run-the-portable-source-review"></a>
+## Rulează revizia portabilă a surselor
+
+Rulează din rădăcina reactorului cu JDK 21, clasele de guvernanță și arhivele Governance Kit și Core fixate. Admiterea respinge inventarul Java gol, legăturile, refolosirea ieșirii și sursele modificate.
+
+<details>
+<summary><strong>Construiește și apelează revizia portabilă</strong></summary>
+
+```powershell
+mvn -B -ntp -pl atf-governance -am package -DskipTests
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
+```
+
+Pentru căi Unicode pe Windows, păstrați argumentul nativ ASCII și citiți căile
+din Properties UTF-8. Declarați exact root și out, fără chei duplicate.
+
+```properties
+root=../other-project
+out=../project-review-002
+```
+
+```powershell
+$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
+$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
+java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
+```
+
+Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de
+apelant; proiectul poate fi oriunde. Poarta obișnuită rămâne obligatorie pentru
+publicarea modulului; skipTests de mai sus pregătește doar cititorul opțional.
+
+| Ieșire | Semnificație | Decizia următoare |
+|---|---|---|
+| 0 | Niciun candidat în regulile declarate | Revizuiți perimetrul și limitele dovezii |
+| 1 | Inspecție completă cu candidați | Triați sursa, baseline-ul și responsabilul |
+| 2 | Inspecție incompletă sau intrări respinse | Păstrați refuzul și reparați intrările |
+
+Păstrați source.json, review.json, sursa capturată, hashul JAR-ului producător și
+identitatea JDK-ului executat. Legătura responsabilului din raport se referă la
+contractul acestui producător, nu la un document inventat în proiectul inspectat.
+
+</details>

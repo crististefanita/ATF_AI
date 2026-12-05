@@ -1,6 +1,18 @@
 <a id="code-and-documentation-policy"></a>
 # Politica de cod și documentație
 
+<a id="at-a-glance"></a>
+## Pe scurt
+
+Folosește politica pentru a identifica regula și responsabilul. Consultă ghidul acestuia pentru exemple și comenzi complete.
+
+| Sarcină de revizuire | Punct de plecare |
+|---|---|
+| Schimbi codul sau un test | [Lista de verificare](#review-a-change-at-its-owner) și [calitatea testelor](#existing-test-quality) |
+| Scrii sau revizuiești un ghid | [Documentație și dovezi](#documentation-and-evidence) și [ghiduri pentru cititori](#reader-oriented-guides) |
+| Verifici o constatare | [Responsabilii regulilor](#documentation-rule-owners) și [diagnosticele](guides/Failure_Diagnostics.md) |
+| Califici ambele ediții sau închizi un punct de feedback | [Verificarea edițiilor](Readme_Editions.md#paired-edition-qualification) și [evaluarea feedback-ului](#feedback-assessment) |
+
 <a id="ownership-and-change-scope"></a>
 ## Responsabilitate și domeniul schimbării
 
@@ -167,9 +179,11 @@ textuală globală sau o excepție nouă nerevizuită.
 <a id="reporting-scope"></a>
 ### Domeniul raportării
 
-Extent este implementarea menținută a raportării. Opțiunea runtime reporting.engine acceptă extent; publicarea agregată acceptă extent sau dezactivare explicită. Dependențele Allure retrase, furnizorii, suitele active și rețetele nu pot reveni printr-o valoare implicită.
+Extent este implementarea menținută a raportării. Opțiunea runtime reporting.engine acceptă extent; publicarea agregată acceptă extent sau dezactivare explicită. Dependențele
+Allure retrase, furnizorii, suitele active și rețetele nu pot reveni printr-o valoare implicită.
 
-Controalele dependențelor/sursei și contractele comenzilor resping integrarea retrasă și valorile nesusținute ale motorului. Colectorii generici pot păstra formate istorice sau externe; aceasta nu reactivează raportarea framework-ului. Dovezile istorice își păstrează sursa, numerele și verdictele originale.
+Controalele dependențelor/sursei și contractele comenzilor resping integrarea retrasă și valorile nesusținute ale motorului. Colectorii generici pot păstra formate istorice
+sau externe; aceasta nu reactivează raportarea framework-ului. Dovezile istorice își păstrează sursa, numerele și verdictele originale.
 
 <a id="maintainability-and-exceptions"></a>
 ## Mentenabilitate și excepții
@@ -244,6 +258,21 @@ existente de design și execuție. Comentariile, exemplele și copiile colapsate
 Păstrează explicația scopului și a responsabilităților în 8–60 de cuvinte,
 înaintea hărții, și ancora stabilă `at-a-glance`.
 
+Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
+tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
+este „Tehnologii — execuție, raportare și verificare”; ediția EN folosește
+titlul echivalent. Fiecare rând numește rolul și responsabilul real. Raportarea
+opțională, mock-urile doar pentru teste și suportul de compilare provided rămân explicite.
+
+Verifică declarațiile Maven directe și active, nu exemplele gestionate sau
+inactive; Node.js verifică randarea documentației și susține unelte autonome de mentenanță Atlas, fără rol în execuția Java.
+Versiunile exacte rămân în fișierele responsabile de compilare. Diagrama de
+arhitectură urmează în secțiunea proprie; nu repeta inventarul modulelor.
+Indiciile de reparare identifică regula, responsabilul și reverificarea.
+Revizuirea sensului și a randării completează guvernanța structurală, în ambele
+limbi. Vezi [orientarea](../../README.md#at-a-glance) și
+[tehnologiile](../../README.md#technology-stack).
+
 Cerința DOC-PRESENT-001: folosește o diagramă pentru o întrebare: dependență,
 flux de execuție sau ciclu de viață. Fluxurile întreținute, inclusiv direcțiile explicite ale subgrafurilor, folosesc citire compactă
 `LR`; diagramele de secvență, stare și clase își păstrează direcția semantică.
@@ -297,6 +326,7 @@ pot ilustra Markdown invalid fără a deveni structura documentului.
 
 Verificările comune inspectează marcajele de prezentare și secțiunile colapsabile în tot Markdown-ul menținut.
 Detaliile opționale se deschid la cerere și au un singur sumar vizibil înaintea conținutului.
+Scrie cu aldine titlul din fiecare element summary.
 Exemplele literale din comentarii, cod inline și blocuri delimitate rămân date.
 Regula editorială locală detectează marcajele de redactare rămase în proză și etichetele diagramelor.
 
@@ -305,7 +335,8 @@ Fiecare diagramă are o explicație adiacentă a săgeților, responsabilități
 codului/POM-ului și randarea reală. Păstrează o diagramă corectă și aprobată
 în locul schimbării geometriei sale doar pentru un stil vizual preferat.
 
-Controalele living LD-02/LD-03/LD-04 păstrează responsabilitatea UIActions, distincția așteptărilor Selenium/Playwright și limitele verdictului WaitUtils. Contraexemplele schimbă aceste roluri între rânduri. Numele sunt semnale limitate de consistență; revizuiește condițiile și negațiile față de sursă.
+Controalele living LD-02/LD-03/LD-04 păstrează responsabilitatea UIActions, distincția așteptărilor Selenium/Playwright și limitele verdictului WaitUtils. Contraexemplele
+schimbă aceste roluri între rânduri. Numele sunt semnale limitate de consistență; revizuiește condițiile și negațiile față de sursă.
 
 <a id="apply-the-documentation-review-in-practice"></a>
 ### Aplică revizuirea documentației în practică
@@ -453,9 +484,12 @@ Cazurile literale de text/cod nu sunt rețete shell executabile. Controlul
 inspectează taguri reale în afara blocurilor/comentariilor și recunoaște
 invocări Maven/wrapper, nu un cuvânt-cheie din proză.
 
-Reconcilierea feedback-ului urmează [responsabilul ciclului de viață](../feedback/README.md#recording-and-closing-feedback): un registru activ gol cere o declarație explicită, iar domeniul închis, extern sau retras își păstrează limitele reale ale dovezii. Un exemplu delimitat nu poate declara lista goală.
+Reconcilierea feedback-ului urmează [responsabilul ciclului de viață](../feedback/README.md#recording-and-closing-feedback): un registru activ gol cere o declarație explicită,
+iar domeniul închis, extern sau retras își păstrează limitele reale ale dovezii. Un exemplu delimitat nu poate declara lista goală.
 
-Inventarele sursei exclud directoarele generate înaintea inspectării descendenților. Aceeași politică păstrează numele de rezultate sub rădăcinile surselor/resurselor deținute. Rezolvă rădăcina canonică o singură dată per scanare, păstrează limita sa și califică rădăcini relative, cu spații și Unicode. Observațiile directoarelor verifică domeniul parcurgerii fără praguri temporale dependente de planificare.
+Inventarele sursei exclud directoarele generate înaintea inspectării descendenților. Aceeași politică păstrează numele de rezultate sub rădăcinile surselor/resurselor
+deținute. Rezolvă rădăcina canonică o singură dată per scanare, păstrează limita sa și califică rădăcini relative, cu spații și Unicode. Observațiile directoarelor verifică
+domeniul parcurgerii fără praguri temporale dependente de planificare.
 
 Cititorul Atlas actual respectă [limita publicului](../../atf-atlas/Report_Contract.md#reader-and-audit-responsibilities):
 explicații business numerotate, cazuri și limite în HTML; datele tehnice de construire
@@ -471,8 +505,8 @@ Bibliotecile păstrează verificările și fixture-urile private în src/test/ja
 atf-tests împachetează helperele produsului din main; guvernanța împachetează regulile reutilizabile din main.
 
 Cerința GOV-MODULE-001: toate clasele TestNG @Test rămân în test, la proprietarul
-revizuit. Inventarele protejează 660 de metode existente și 127 proprietari de
-clase din toate modulele. Mutările intenționate cer revizuirea sursei, suitei,
+revizuit. [Inventarul metodelor](../../atf-governance/src/test/resources/governance/test-method-inventory.txt)
+și [proprietarii claselor](../../atf-governance/src/test/resources/governance/test-class-owners.txt) definesc domeniul curent. Mutările intenționate cer revizuirea sursei, suitei,
 inventarului și digestului; o mutare nu retrage dovada.
 
 Cerința GOV-PACKAGE-001: pachetele Java proprii elimină segmentele exacte ai/core,
@@ -514,21 +548,6 @@ Componentele interne ale furnizorilor rămân colocate când accesul în pachet 
 intenționat. Singura excepție UI a raportării este UiReportSubject exact, exclusiv
 metadate; metodele adnotate sau alte clase sunt respinse. Vezi
 [pachetele de verificare](../testing/Module_Test_Ownership.md#verification-package-map).
-
-Cerința DOC-TECHNOLOGY-001: după hartă, în aceeași secțiune, păstrează un singur
-tabel tehnologic cu trei coloane într-o zonă închisă implicit. Titlul îngroșat
-este „Tehnologii — execuție, raportare și verificare”; ediția EN folosește
-titlul echivalent. Fiecare rând numește rolul și responsabilul real. Raportarea
-opțională, mock-urile doar pentru teste și suportul de compilare provided rămân explicite.
-
-Verifică declarațiile Maven directe și active, nu exemplele gestionate sau
-inactive; Node.js verifică randarea documentației și susține unelte autonome de mentenanță Atlas, fără rol în execuția Java.
-Versiunile exacte rămân în fișierele responsabile de compilare. Diagrama de
-arhitectură urmează în secțiunea proprie; nu repeta inventarul modulelor.
-Indiciile de reparare identifică regula, responsabilul și reverificarea.
-Revizuirea sensului și a randării completează guvernanța structurală, în ambele
-limbi. Vezi [orientarea](../../README.md#at-a-glance) și
-[tehnologiile](../../README.md#technology-stack).
 
 <a id="module-technology-and-boundary-guides"></a>
 ## Tehnologiile și granițele din ghidurile modulelor
@@ -615,7 +634,9 @@ acestui contract. Folosește [ghidul de proiectare](guides/practices/Test_Design
 <a id="application-validation"></a>
 ## Validarea aplicației
 
-Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](guides/practices/Test_Design_Best_Practices.md#application-validation-layer) deține amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
+Cerința TEST-DESIGN-002 păstrează oracolele de aserțiuni, HTTP și schemă în helperele validării aplicației. Scenariile adnotate apelează validări denumite; păstrează
+contraexemplele reale și identitatea eșecului. [Contractul proiectării validărilor](guides/practices/Test_Design_Best_Practices.md#application-validation-layer) deține
+amplasarea surselor, auditul temporar și integrarea ulterioară a raportării. APPLICATION-VALIDATION-LAYER oferă îndrumare fără excepție generală.
 
 <a id="document-roles"></a>
 ## Rolurile documentelor
@@ -642,12 +663,12 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 | DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
-| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Selecții Maven declarate și valori implicite din sursă | Coordonate redenumite/externe, legarea de rădăcină și selecții reparate |
-| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Orientarea principală, poziția hărții modulelor și navigarea | Stări de proiecție independente, contraexemple ascunse/literale și diagnostice ordonate prin fațadă |
-| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Setări API, valori implicite și legături sursă | Valori greșite, configurație malformată și controale reparate |
+| [DocumentationExecutionRules](../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Selecții Maven și valori implicite | Intrări greșite și selecții remediate |
+| [RootReadmeRules](../../atf-governance/src/main/java/com/atf/governance/documentation/root/RootReadmeRules.java) | Orientare și navigare | Controale cu text ascuns sau literal și remediere |
+| [DocumentationApiSettingsRules](../../atf-governance/src/main/java/com/atf/governance/documentation/api/DocumentationApiSettingsRules.java) | Valori API și surse | Valori greșite și remediere |
 | [Verificări Markdown comune](shared/README.md#reuse-and-local-responsibility) | Ancore, fragmente de cod, celule și structura secțiunilor colapsabile | Text ascuns, sumare fără pereche și remedieri colapsate |
 | [DiagramLegendRules](../../atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) | Limite și sumare comune legendelor Markdown/HTML | Limite independente și controale reparate |
-| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri ale ghidurilor/feedback-ului și revizii capturate | Respingerea încheierilor și coruperea conținutului |
+| [FeedbackDocumentationRules](../../atf-governance/src/main/java/com/atf/governance/documentation/feedback/FeedbackDocumentationRules.java) | Roluri în feedback și dovezi | Cazuri închise și dovezi corupte |
 
 Parsarea Markdown comună aparține bibliotecii fixate Governance Kit. Fațada păstrează
 etichetele localizate, rutele documentelor și diagnosticele native.
@@ -694,53 +715,7 @@ flowchart LR
 | Poarta Maven locală | Arhitectură locală, cataloage, ediții și contracte de componentă | Verdicte native de test |
 | QualityAudit | Checkout local înghețat și analizatoare native selectate | Dovezi originale ale producătorilor |
 
-CLI-ul portabil cere un JDK 21 complet, clasele de guvernanță și arhivele
-Governance Kit/Core fixate mai jos. Inventarul include Markdown scris manual, Java
-sub un segment src sau o rădăcină Maven literală main/test și POM-urile admise.
-
-Metadatele Git, ieșirile generate din afara rădăcinilor proprii și lib/release/artifacts
-din rădăcină rămân excluse. Politica din source.json respinge inventarul Java gol,
-sintaxa invalidă, intrările legate, ieșirile refolosite și modificarea surselor capturate.
-
-<details>
-<summary><strong>Construiește și apelează revizia portabilă</strong></summary>
-
-```powershell
-mvn -B -ntp -pl atf-governance -am package -DskipTests
-$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
-$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --root ../other-project --out ../project-review-001
-```
-
-Pentru căi Unicode pe Windows, păstrați argumentul nativ ASCII și citiți căile
-din Properties UTF-8. Declarați exact root și out, fără chei duplicate.
-
-```properties
-root=../other-project
-out=../project-review-002
-```
-
-```powershell
-$governance = (Get-Content -Raw lib/library-provenance.json | ConvertFrom-Json).governanceLibrary
-$governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @($governance.dependencies.jar)) -join [IO.Path]::PathSeparator
-java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
-```
-
-Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de
-apelant; proiectul poate fi oriunde. Poarta obișnuită rămâne obligatorie pentru
-publicarea modulului; skipTests de mai sus pregătește doar cititorul opțional.
-
-| Ieșire | Semnificație | Decizia următoare |
-|---|---|---|
-| 0 | Niciun candidat în regulile declarate | Revizuiți perimetrul și limitele dovezii |
-| 1 | Inspecție completă cu candidați | Triați sursa, baseline-ul și responsabilul |
-| 2 | Inspecție incompletă sau intrări respinse | Păstrați refuzul și reparați intrările |
-
-Păstrați source.json, review.json, sursa capturată, hashul JAR-ului producător și
-identitatea JDK-ului executat. Legătura responsabilului din raport se referă la
-contractul acestui producător, nu la un document inventat în proiectul inspectat.
-
-</details>
+Folosește [ghidul de execuție portabilă](guides/Portable_Review_Adoption.md#portable-review-execution) pentru intrări, comenzi, coduri de ieșire și dovezi.
 
 Pragul de opt tipuri pe director/set de surse cere
 revizie, nu numără defecte și nu dă automat note. Identitățile tipurilor arată

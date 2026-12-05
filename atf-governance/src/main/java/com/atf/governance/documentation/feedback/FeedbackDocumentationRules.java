@@ -1,13 +1,14 @@
 package com.atf.governance.documentation.feedback;
 
+import atf.governance.evidence.CanonicalFiles;
 import atf.governance.markdown.MarkdownCodeSpans;
+import atf.governance.publication.PublishedLibrary;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.MarkdownDocumentationRules;
 import org.w3c.dom.Element;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -76,7 +77,7 @@ public final class FeedbackDocumentationRules {
             Element document = GovernanceFiles.pom(manifest);
             if (!document.getTagName().equals("review-history") || !document.getAttribute("version").equals("1")
                     || !document.getAttribute("archive").equals("history.zip")) throw new IllegalArgumentException("unsupported history schema");
-            if (!sha256(Files.readAllBytes(archive)).equals(document.getAttribute("sha256"))) throw new IllegalArgumentException("archive digest differs");
+            if (!CanonicalFiles.digest(archive).equals(document.getAttribute("sha256"))) throw new IllegalArgumentException("archive digest differs");
             Map<String, String> declared = declaredRecords(document);
             Set<String> seen = new HashSet<>();
             int total = 0;
@@ -88,7 +89,7 @@ public final class FeedbackDocumentationRules {
                     byte[] bytes = zip.readNBytes(MAX_ENTRY_BYTES + 1);
                     total += bytes.length;
                     if (bytes.length > MAX_ENTRY_BYTES || total > MAX_TOTAL_BYTES) throw new IllegalArgumentException("history size exceeds its review boundary");
-                    if (!sha256(bytes).equals(declared.get(name))) throw new IllegalArgumentException("payload digest differs: " + name);
+                    if (!PublishedLibrary.sha256(bytes).equals(declared.get(name))) throw new IllegalArgumentException("payload digest differs: " + name);
                 }
             }
             Set<String> missing = new HashSet<>(declared.keySet());
@@ -117,9 +118,4 @@ public final class FeedbackDocumentationRules {
         return declared;
     }
 
-    private static String sha256(byte[] bytes) throws Exception {
-        StringBuilder hash = new StringBuilder();
-        for (byte value : MessageDigest.getInstance("SHA-256").digest(bytes)) hash.append(String.format("%02x", value & 0xff));
-        return hash.toString();
-    }
 }

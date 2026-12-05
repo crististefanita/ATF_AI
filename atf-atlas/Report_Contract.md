@@ -1,20 +1,28 @@
 <a id="complete-atlas-report-contract"></a>
 # Contractul raportului Atlas complet
 
+<a id="find-the-right-section"></a>
+## Găsește secțiunea potrivită
+
+| Sarcină | Contract |
+|---|---|
+| Citește sau distribuie HTML-ul offline | [Responsabilitățile cititorului și auditului](#reader-and-audit-responsibilities) |
+| Creează un raport curent | [Profilele de sursă](#current-source-bound-authoring-profiles) și [ciclul de redactare](#governed-authoring-loop) |
+| Verifică experiența de lectură | [Structura numerotată](#numbered-reading-structure) și [dovada locală de prezentare](#business-reference-opening-and-local-proof) |
+| Verifică un raport publicat | [Auditul artefactului](#artifact-audit-and-calibration) și [revizia semantică](#semantic-review-and-compact-identity) |
+| Verifică o versiune de randare arhivată | [Contractul istoric](#historical-contract-and-retained-provenance) |
+
 <a id="reader-and-audit-responsibilities"></a>
 ## Responsabilitățile cititorului și auditului
 
-Publicarea nouă folosește renderVersion 5. Livrabilul este un HTML offline de
-înțelegere business pentru un singur proiect selectat. Explică scopul, valoarea,
-capabilitățile, comportamentele utile, relațiile, încrederea și limitele înaintea implementării.
-Cititorul este util fără înregistrările construirii sale.
+Publicările noi folosesc renderVersion 5 și livrează un HTML offline pentru un singur proiect.
+Explică scopul, valoarea, capabilitățile, comportamentele, relațiile operaționale, încrederea și limitele înaintea implementării.
 
 `ATLAS-READER-001: Publish business understanding in one numbered offline HTML; preserve source, commands, file verification, raw JSON and execution evidence in a separate adjacent audit, never hidden in the reader.`
 
-Publicatorul păstrează pachetul tehnic complet în atlas-audit.json lângă
-analysis.json. delivery/ conține doar atlas.html. Cititorul copiat rămâne lizibil;
-verificarea completă cere auditul adiacent original și rendererul canonic.
-Nu elimina dovezi tehnice, nu reconstrui rezultate trecute și nu suprascrie istoricul.
+Publicatorul scrie doar atlas.html în delivery/ și păstrează atlas-audit.json complet lângă analysis.json.
+HTML-ul copiat rămâne lizibil. Verificarea completă cere auditul original și mecanismul canonic de randare.
+Păstrează dovezile tehnice, rezultatul original și istoricul publicării.
 
 | Public | Conținut | Limită |
 |---|---|---|
@@ -263,7 +271,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: responsabilitățile redactării și acceptanței</summary>
+<summary><strong>Legendă: responsabilitățile redactării și acceptanței</strong></summary>
 
 - Săgețile descriu secvența reviziei, nu execuția automată a unui model lingvistic.
 - Un control component, de proveniență sau de aspect eșuat păstrează dovada originală și revine la responsabil pentru corecție.
@@ -278,7 +286,7 @@ dovezile. O execuție eșuată rămâne eșuată, un oracol lipsă rămâne lips
 observațiile din sursă nu devin executate prin prezentare.
 
 <details>
-<summary>Câmpuri tehnice pentru redactare și organizarea auditului</summary>
+<summary><strong>Câmpuri tehnice pentru redactare și organizarea auditului</strong></summary>
 
 Schema executabilă este în [validatorul cititorului](../tools/atlas/reader/atlas-reader.mjs), iar [fixture-ul component](../tools/atlas/reader/atlas-reader.test.mjs) arată un proiect generic. Păstrează câmpurile tehnice în analiză, nu în textul cititorului.
 
@@ -326,7 +334,7 @@ păstrează eșecurile specifice și reparațiile reale; [controalele diagramelo
 protejează așezarea orizontală finită, ciclurile și relațiile originale.
 
 <details>
-<summary>Secvența auditului tehnic și limitele dovezii</summary>
+<summary><strong>Secvența auditului tehnic și limitele dovezii</strong></summary>
 
 1. Recuperează politica obligatorie de public și calibrare înainte de redactare.
 2. Verifică sursa capturată și auditul complet față de proiectul live efectiv.
@@ -381,7 +389,7 @@ Textul nu este ascuns sau tăiat. Limba rămâne metadată semantică; data revi
 apare la încredere. Limitele sunt verificate în randare la 1440 și 900 CSS px.
 
 <details>
-<summary>Responsabili și verificări ale calificării semantice</summary>
+<summary><strong>Responsabili și verificări ale calificării semantice</strong></summary>
 
 - [Componenta semantică](../tools/atlas/analysis/atlas-semantics.mjs) și [controalele sale](../tools/atlas/analysis/atlas-semantics.test.mjs) verifică promovările și reparațiile.
 - [Legarea execuției](../tools/atlas/publication/atlas-execution.mjs) păstrează testele originale inclusiv pentru criteriile fațetelor.
@@ -493,7 +501,7 @@ ordine de execuție. Ciclurile și relațiile lungi primesc trasee separate. Har
 de lectură rămâne distinctă de arhitectură și de comportamentele cu ramuri.
 
 <details>
-<summary>Verificări de componentă și randare</summary>
+<summary><strong>Verificări de componentă și randare</strong></summary>
 
 - [Componenta grafică](../tools/atlas/reader/atlas-reader-graphs.mjs) păstrează identitățile, sensul și etichetele, inclusiv ciclurile.
 - [Controalele](../tools/atlas/reader/atlas-reader-graphs.test.mjs) refuză nodurile șablon și etichetele generice; textul lung este păstrat sau refuzat explicit.
@@ -512,7 +520,7 @@ separarea cititor/audit de mai sus. HTML-ul istoric este imuabil; validarea folo
 politica și stilul capturate pentru acel cititor istoric.
 
 <details>
-<summary>Renderere istorice 1–4: cititor tehnic și audit încorporat</summary>
+<summary><strong>Renderere istorice 1–4: cititor tehnic și audit încorporat</strong></summary>
 
 
 Extrasele canonice pentru regăsire apar ca literali tehnici inline. Păstrează textul
@@ -537,7 +545,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile descriu revizia publicării, nu comportamentul aplicației.
 - Identitățile surselor și execuțiilor originale rămân neschimbate de o actualizare a prezentării.

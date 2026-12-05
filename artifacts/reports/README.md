@@ -16,7 +16,7 @@ Extent -->|apare în| Reader["Index local"]
 ```
 
 <details>
-<summary>Legendă: raportul și dovezile originale</summary>
+<summary><strong>Legendă: raportul și dovezile originale</strong></summary>
 
 - Rularea păstrează rezultatele native pentru fiecare control executat.
 - Indexul local trimite la raportul Extent al selecției dedicate de raportare.
@@ -35,7 +35,7 @@ Profilul `all` include aceeași selecție. Deschide `README.md` al rulării pent
 `run.json`, rezultatele controalelor, XML-ul și logurile originale și hash-urile artefactelor.
 
 <details>
-<summary>Planifică și execută selecția Extent existentă de raportare</summary>
+<summary><strong>Planifică și execută selecția Extent existentă de raportare</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs extent --plan
@@ -59,7 +59,7 @@ pentru revizia exactă a sursei comise. Publicatorul verifică înregistrarea ru
 Extent original și resursele necesare în `local/report/`. Git urmărește publicarea locală.
 
 <details>
-<summary>Verifică rularea și publică selecția de raportare</summary>
+<summary><strong>Verifică rularea și publică selecția de raportare</strong></summary>
 
 Înlocuiește `recorded-run-id` cu numele directorului rulării din `artifacts/runs/`.
 
@@ -118,7 +118,7 @@ Execuțiile independente înregistrează deja dovezile selectate într-un pachet
 al rulării și păstrează acea înregistrare alături de fișierele native originale.
 
 <details>
-<summary>Colectați dovezile originale în istoricul extern</summary>
+<summary><strong>Colectați dovezile originale în istoricul extern</strong></summary>
 
 ```powershell
 $sourceRoot = (Get-Location).Path
@@ -155,7 +155,7 @@ auditul JSON în structura lor originală; copierea în proiect păstrează octe
 ## Verificare
 
 <details>
-<summary>Verificați colectarea și publicarea fără execuții E2E</summary>
+<summary><strong>Verificați colectarea și publicarea fără execuții E2E</strong></summary>
 
 ```powershell
 node tools/collect-artifacts.mjs --check-layout artifacts
@@ -171,7 +171,7 @@ păstrează XML, JSON, TAP și celelalte dovezi native. Rapoartele din `current/
 își păstrează domeniul anterior.
 
 <details>
-<summary>Verifică fișierele indexate ale unei rulări independente capturate</summary>
+<summary><strong>Verifică fișierele indexate ale unei rulări independente capturate</strong></summary>
 
 Înlocuiește recorded-run-id cu numele directorului capturat sub artifacts/runs.
 
@@ -186,7 +186,7 @@ Verdictele native și datele originale ale analizoarelor/acoperirii își păstr
 scopul. Verificarea integrității păstrează rezultatele originale ale testelor.
 
 <details>
-<summary>Rute anterioare ale raportării</summary>
+<summary><strong>Rute anterioare ale raportării</strong></summary>
 
 <a id="report-archives"></a>
 <a id="extent-reports-and-evidence"></a>

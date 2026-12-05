@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată utilizarea cunoștințelor și validarea.
 - Regăsirea oferă context de politică, niciodată dovezi de execuție.
@@ -113,7 +113,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: relații și limita dovezii</summary>
+<summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile arată porți succesive de revizuire, nu apeluri de execuție.
 - Un eșec păstrează dovada observată și calea delimitată de remediere.

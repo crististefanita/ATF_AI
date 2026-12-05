@@ -12,6 +12,7 @@ Biblioteca fixată Governance Kit deține mecanismele portabile de inspecție. A
 | Acceptanța proiectului | Verificări TestNG native și cazuri negative/cu remediere |
 | Adevărul surselor | Inventar explicit, text imuabil și un lot AST pentru fiecare analiză |
 | Autoritatea dovezilor | Producător original, copie înghețată și identități revizuite ale surselor |
+| Amprentele dovezilor | Governance Kit măsoară octeții. ATF_AI alege documentele, arhivele și textul canonic. |
 
 <a id="from-source-to-an-owned-finding"></a>
 ## De la sursă la o constatare cu responsabil
