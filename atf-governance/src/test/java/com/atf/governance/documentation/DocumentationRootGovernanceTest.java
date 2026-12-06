@@ -199,7 +199,11 @@ public class DocumentationRootGovernanceTest {
         String technology = "<a id=\"technology-stack\"></a>";
         Assert.assertFalse(visible.contains(technology), "The general fixture intentionally omits technology detail");
         assertRootProjection(visible, Set.of(RootFact.ORIENTATION, RootFact.MODULE_MAP));
-        int nextSection = visible.indexOf("## The design in one view");
+        int orientation = visible.indexOf("## At a glance");
+        Assert.assertTrue(orientation >= 0, "The fixture has a real orientation section");
+        int nextSection = java.util.stream.IntStream.range(orientation + 1, visible.size())
+                .filter(index -> visible.get(index).startsWith("## "))
+                .findFirst().orElse(-1);
         Assert.assertTrue(nextSection >= 0, "Place the technology target inside the real orientation section");
         visible.add(nextSection, technology);
         assertRootProjection(visible, Set.of(RootFact.values()));

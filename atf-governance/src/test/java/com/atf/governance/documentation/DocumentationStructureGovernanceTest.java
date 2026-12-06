@@ -61,7 +61,7 @@ public class DocumentationStructureGovernanceTest {
             fixture.write("docs/testing/Testing.md", "# Testing route\n\n[Testing strategy](ATF_TestingStrategy.md#framework-testing).\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             fixture.write("docs/testing/Testing.md", "# Testing route\n\n[Retired target](ATF_TestingStrategy.md#retired).\n");
-            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-ROUTE");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-LOCATION");
             Files.delete(fixture.root.resolve("docs/testing/Testing.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             String policy = Files.readString(fixture.root.resolve("docs/governance/Code_And_Documentation_Policy.md"));

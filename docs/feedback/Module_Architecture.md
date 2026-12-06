@@ -173,6 +173,7 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
   - id: AI-ATLAS-TESTING-STRATEGY-RO
     status: ACTIVE
@@ -184,6 +185,7 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
 ```
 

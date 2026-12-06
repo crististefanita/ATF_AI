@@ -369,6 +369,14 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
+  - id: AI-GOVERNANCE-KIT-G19-RO
+    status: ACTIVE
+    base: 267b4c551e07177fdf0f8d95e91ece3bb1151321
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
 
 ```
 
