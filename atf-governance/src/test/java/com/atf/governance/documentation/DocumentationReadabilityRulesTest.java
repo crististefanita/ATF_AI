@@ -546,7 +546,17 @@ public class DocumentationReadabilityRulesTest {
             assertFinding(findings, "DOC-TABLE-LONG-CELL", "column 2");
             String report = GovernanceFiles.problems(findings);
             Assert.assertTrue(report.contains("Repair hint:"));
-            fixture.write("docs/Owner_Contract.md", original.replace(dense, "The caller owns the resource."));
+            String atLimit = "a".repeat(42);
+            String unbroken = atLimit + "b";
+            fixture.write("docs/Owner_Contract.md", original.replace(dense, "`" + unbroken + "`"));
+            findings = MarkdownDocumentationRules.validate(fixture.root);
+            assertFinding(findings, "DOC-TABLE-FIT", "docs/Owner_Contract.md:5 DOC-TABLE-FIT column 2"
+                    + " contains a visible run of 43 characters (limit 42)");
+            Assert.assertTrue(findings.stream().noneMatch(finding -> finding.contains("DOC-TABLE-LONG-CELL")), findings.toString());
+            Assert.assertTrue(GovernanceFiles.problems(findings).contains("Repair hint: Link a short label"));
+
+            fixture.write("docs/Owner_Contract.md", original.replace(dense,
+                    "`" + atLimit + "` and [owner](https://example.invalid/" + unbroken + ")"));
             DocumentationGovernanceFixtures.assertValid(MarkdownDocumentationRules.validate(fixture.root));
         }
     }

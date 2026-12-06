@@ -537,13 +537,20 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 | Rezultate Surefire/TestNG | target/surefire-reports al fiecărui modul testat |
 | Rezultate între module | atf-tests/target/surefire-reports |
 | Rapoarte Extent | atf-tests/target/reports |
-| Publicare Extent agregată | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
+| Publicare Extent agregată | Directorul target al modulului de raportare · vezi calea exactă mai jos |
 | Rezumatul și înregistrarea rulării independente | `artifacts/runs/<unique-id>/README.md` și run.json |
-| Invocări Java reconciliate | `artifacts/runs/<unique-id>/coverage/cohorts.json` |
+| Invocări Java reconciliate | `coverage/cohorts.json` în directorul rulării |
 | Raport Extent local selectat | `artifacts/reports/local/index.html` |
 
-Raportul agregat păstrează calea nativă a producătorului. Proprietățile de execuție
-pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate
+<details>
+<summary><strong>Căi exacte generate</strong></summary>
+
+- **Extent agregat** · `atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html`
+- **Grupe de invocări Java** · `artifacts/runs/<unique-id>/coverage/cohorts.json`
+
+</details>
+
+Proprietățile de execuție pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate
 pentru fiecare rulare de acceptanță, ca o rerulare focalizată să nu suprascrie XML-ul anterior.
 
 Consemnează în feedback punctul sursei, comanda exactă, suita selectată, numărătorile

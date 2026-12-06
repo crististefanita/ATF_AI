@@ -68,7 +68,7 @@ flowchart LR
 | Inventarul testelor | Admiterea canonică a fișierelor Java și SHA-256 publicat | Șapte rădăcini TestNG, identitatea metodelor și baza revizuită |
 | Rapoarte native | Schemele analizoarelor, contoarele și identificarea sursei | Inventarul înghețat, clasele compilate așteptate și identitățile exacte ale testelor |
 | Modificarea testelor | Admitere Git și recipise native legate de sursă | [Căi exacte și controale TestNG](../ATF_Test_Changes_Baseline.md) |
-| Markdown | Ancore, fragmente de cod, celule, secțiuni colapsabile și proiecții ale edițiilor | Teme tehnologice, contracte bilingve, limite de text și relațiile reale ale modulelor |
+| Markdown | Ancore, fragmente de cod, lizibilitatea tabelelor, secțiuni colapsabile și proiecții ale edițiilor | Tabele întreținute, limite de text, contracte bilingve și relații între module |
 | Feedback | Liniile vizibile ale politicii și celulele Markdown | Prioritate și calitate distincte, ciclul de viață și starea goală explicită |
 | Coeziunea directoarelor | Numărarea elementelor grupurilor declarate | Opt intrări în grupurile de documente și opt fișiere în directoarele de verificare |
 | Dovezi | Hash-uri calculate incremental și căi obligatorii canonice | Copie înghețată, politică fără legături, scopul producătorului și recipise originale |

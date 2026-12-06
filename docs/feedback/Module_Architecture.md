@@ -36,6 +36,8 @@ Status: TODO. Responsabil: guvernanța documentației.
 Prioritate 63 (impact 70 / expunere 60 / urgență 50).
 Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
 
+Verificarea comună a [lizibilității tabelelor](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) acoperă acum tabelele întreținute. Mai jos sunt deciziile de reutilizare rămase.
+
 - Compară pregătirea copiilor de lucru și colectarea dovezilor native cu un al doilea consumator înainte de a partaja orchestrarea edițiilor.
 - Evaluează evidențierea opțională a sumarului în secțiunea care îl conține. Compară rezumatele simple și evidențiate prin regula comună pentru diagrame. Păstrează exemplele inerte și legăturile către responsabili vizibile.
 

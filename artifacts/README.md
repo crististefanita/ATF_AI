@@ -33,7 +33,7 @@ flowchart LR
 | Rezultate Maven originale | `<step>/native/<module>/TEST-*.xml` |
 | Acoperire Java și contoare pe grupe | `coverage/<module>/report/index.html` și `coverage/cohorts.json` |
 | Înregistrarea analizei statice | `quality/quality/audit/run.json` |
-| Raport Extent nativ | `extent/report/ATFCoreAggregateExtentReport.html` |
+| Raport Extent nativ | [Calea raportului](reports/README.md#standalone-reporting-receipt) |
 
 [Comanda independentă](../docs/testing/execution/Testing_Commands.md#standalone-execution) leagă profilul aprobat de reperele sursei, amprente și argumente fixe. Folosește o copie cu modificările înregistrate în Git. Planul afișează doar JSON.
 

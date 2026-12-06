@@ -48,6 +48,7 @@ Fișierele README și șabloanele rămân sursă chiar în zona de artefacte. Nu
 | `DOC-GUIDE-DISCLOSURE` | Păstrează secțiunile principale vizibile. Colapsează separat legendele și rețetele. | Ordinea implicită a lecturii |
 | `DOC-GUIDE-RECIPE` | Colapsează rețetele shell din ghidurile de execuție și cele tematice. Lasă condițiile și dovada la vedere. | Maven, Node și pregătire PowerShell |
 | `DOC-TABLE-001` | Celulele de proză normativă au maximum 140 de caractere vizibile și 22 de cuvinte. | Echilibrul coloanelor și împachetarea la 900 și 1440 px CSS |
+| `DOC-TABLE-FIT` | Limitează fiecare șir vizibil neîntrerupt la 42 de caractere în tabelele întreținute. | Folosește etichete scurte și verifică randarea coloanelor |
 | `DOC-REVIEW-001` | Exact un H1, fără salturi descendente între niveluri și cu limbaj la fiecare bloc de cod. | Ierarhia titlurilor și exemplele executabile |
 
 - **Direcția fluxului** — Păstrează diagramele de flux și direcțiile explicite ale subgrafurilor compacte, în `LR`. Diagramele de secvență, stare și clase își păstrează direcția semantică. Un flux vertical propus cere o cerință revizuită, cu responsabil, motiv și criteriu de acceptanță.
