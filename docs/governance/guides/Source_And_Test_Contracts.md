@@ -1,45 +1,33 @@
+<a id="source-and-test-contracts"></a>
 # Source and test contracts
 
-Review executable code, test ownership and consumer isolation before interpreting the result.
+Use this guide to decide what to inspect when a test, source file or module changes. Each route links to its proof and owner. See the [policy overview](../Code_And_Documentation_Policy.md) for the full review workflow.
 
-[Policy overview](../Code_And_Documentation_Policy.md)
-
-| Decision | Start here |
-|---|---|
-| Review the existing test | [Oracle and cleanup](#oracle-and-cleanup) |
-| Change selection or test identity | [TestNG and inventory](#testng-and-inventory) |
-| Change code, a package or a dependency | [Executable contracts](#executable-code-contracts) and [ownership](#verification-source-ownership) |
+| Change | First check | Proof to retain |
+|---|---|---|
+| Behavior or test assertion | [Oracle and cleanup](#oracle-and-cleanup) | Observation, independent expectation and useful failure |
+| Test selection or identity | [TestNG and inventory](#testng-and-inventory) | Suite, AST inventory and native result |
+| Java source or dependency | [Executable contracts](#executable-code-contracts) | Owning source and compiler result |
+| Module or package | [Verification ownership](#verification-source-ownership) | Class owner, suite and compiled consumers |
 
 <a id="existing-test-quality"></a>
 ## Existing test quality
 
-Requirement GOV-DIAG-001: supported governance findings MUST preserve observed
-evidence and provide failure meaning, repair hint, canonical owner and a maintained
-recheck selection. Follow [failure diagnostics](Failure_Diagnostics.md) and keep
-raw evidence separate from suggested causes. Negative fixtures match the emitted
-rule token and requested detail; a related prefix or code mentioned in payload
-does not establish the expected failure. Unknown findings remain unclassified.
+**GOV-DIAG-001** requires the observed evidence, failure meaning, repair hint, canonical owner and maintained recheck. Keep suggested causes separate from observations. Match the exact emitted rule and required detail in negative fixtures. Leave unknown findings unclassified. See [failure diagnostics](Failure_Diagnostics.md).
 
+<a id="oracle-and-cleanup"></a>
 ### Oracle and cleanup
 
-- State the protected behavior, its observable result and a useful failure case.
-  Assertions must distinguish the intended result from a plausible wrong result.
-- Prefer observed state and an independent expected value. Matching a copied
-  string, counting assertion words or calling the implementation twice does
-  not establish behavioral correctness.
-- Bound external processes, network waits and browser waits. A timeout must
-  identify the failed operation and preserve useful diagnostics.
-- Polling controls inspect requested pauses and observation counts. An exhausted
-  budget must not request another pause; avoid using host scheduling latency as
-  the expected result. Distinguish the polling budget from callback cancellation.
-- Restore changed properties, engine state and listeners in cleanup that also
-  runs after failure. Do not convert an unexpected exception into a passing test.
-- **Concurrency** — Coordinate the observed event with a bounded rendezvous. Record ordered identities and failure results, and guarantee cleanup. Keep the timeout oracle when diagnosing a scheduling assumption.
+- **Oracle** · Name the behavior, observation, independent expectation and plausible wrong result.
+- **External waits** · Bound process, network and browser waits. Identify the failed operation in the timeout.
+- **Polling** · Check requested pauses and observation count. An exhausted budget stops pauses. Test callback cancellation separately.
+- **Concurrency** · Use a bounded rendezvous. Record ordered identities and failures. Preserve timeout proof and cleanup.
+- **Cleanup** · Restore changed properties, engine state and listeners after failure. Propagate unexpected exceptions.
+
+Use actual observations. Copied strings, assertion-word counts, duplicate implementation calls and host scheduling latency can produce misleading oracles.
 
 <a id="testng-and-inventory"></a>
 ### TestNG and inventory
-
-Review declaration, selection and outcome as separate facts.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -52,39 +40,25 @@ flowchart LR
 <details>
 <summary><strong>Legend — declared identity and native result</strong></summary>
 
-- The AST guard compares declared method identities. Suite XML selects execution.
-- Surefire supplies native invocation outcomes. Read the assertions and the run to evaluate behavior.
+- Suite XML selects execution. The AST inventory stores declaring type, method name and parameter types.
+- Surefire records invocations. Use the actual assertions and native result to evaluate behavior.
 
 </details>
 
-- Maintained TestNG source annotations must omit `enabled` or use literal `true`
-  (parentheses are allowed). Disabled or indirect flags fail source governance;
-  reviewed nested/manual fixtures retain their explicit boundary.
-- Omit `invocationCount` or use a positive integer literal (parentheses are allowed).
-  Zero, negative values and indirect expressions/constants fail with
-  `SUITE-INVOCATIONS`; parse-only inspection does not certify constant values.
-  Repair the annotation while preserving the method and assertions.
-- Keep meaningful existing test classes reachable through the maintained suite
-  selections. Distinguish deliberate opt-in application tests, fixtures and
-  environment probes from accidentally omitted regressions.
-- Preserve the sorted executable TestNG method identities in
-  [test-method-inventory.txt](../../../atf-governance/src/test/resources/governance/test-method-inventory.txt).
-  The AST guard records each declaring type, method name and parameter types,
-  independently of the suite's class selection.
-- `TEST-METHOD-REMOVED` identifies a pinned method missing from source;
-  `TEST-METHOD-UNREGISTERED` identifies a source method missing from the reviewed
-  inventory. Both findings route to the existing framework governance test and
-  include a repair hint.
-- For an intentional method addition, rename or retirement, review the signature
-  delta and affected proof, then update the sorted inventory and its SHA-256 pin
-  in `TestMethodInventoryRules`. This is a source-level identity baseline, not
-  proof that the method ran or that a Git change was approved. Review the paired
-  inventory and digest changes with the owning test.
-- The executable-method seal uses UTF-8 with CRLF normalized to LF. Git checkout
-  conversion must preserve the digest; metadata, whitespace and method-content
-  changes remain protected. Review the canonical seal with its existing owner.
-- A source guard checks architecture or policy. Label that scope separately
-  from runtime execution and controlled application acceptance.
+| Decision | Contract |
+|---|---|
+| Keep a test enabled | Omit `enabled` or use literal `true`. |
+| Set repetitions | Omit `invocationCount` or use a positive integer literal. |
+| Change a selection | Keep meaningful regressions reachable in maintained suites. |
+| Change a signature | Update the sorted inventory and SHA-256 pin with the owning test. |
+
+Parentheses are allowed for both literal forms. `SUITE-INVOCATIONS` rejects zero, negatives and indirect expressions such as named constants.
+
+Mark opt-in application tests, reviewed nested or manual fixtures, and environment probes explicitly. Before updating the seal, review the signature change and the proof it adds or removes.
+
+The [method inventory](../../../atf-governance/src/test/resources/governance/test-method-inventory.txt) and `TestMethodInventoryRules` protect source identities. `TEST-METHOD-REMOVED` points to a missing declaration. `TEST-METHOD-UNREGISTERED` points to a declaration absent from the inventory. Both route to the framework governance test.
+
+The seal uses UTF-8 with CRLF normalized to LF. Preserve the digest through Git checkout conversion. Review metadata, whitespace and content changes with the source owner. Treat this check as source-level proof. Use native test results for execution and the controlled application workflow for acceptance.
 
 <a id="executable-code-contracts"></a>
 ## Executable code contracts
@@ -92,51 +66,29 @@ flowchart LR
 <a id="explicit-imports-and-visible-dependencies"></a>
 ### Explicit imports and visible dependencies
 
-Name every imported Java type and static member explicitly. Normal and static
-wildcard imports hide dependency ownership and are rejected by the existing
-architecture guard. Literal examples and comments are not import declarations.
-Keep same-package references local and remove redundant imports when changing
-the affected file. Compiler attribution and implementation-tree comparison are
-useful for import-only cleanup; a passing text scan alone is not compilation.
-
-Use named static imports when they make ownership clear. Do not move business
-logic into a test or renderer to shorten a call site. The module boundary and
-vendor-SDK ownership checks continue to apply independently of import style.
+- Name Java types and static members explicitly. The architecture guard rejects normal and static wildcards in declarations. It treats comments and string examples as data.
+- Keep same-package references local. Remove redundant imports when editing the affected file. Review attribution and implementation-tree equivalence for import-only changes.
+- Keep business logic with its owner. Module and vendor SDK boundaries apply to tests and renderers as well as runtime code.
 
 <a id="english-source-and-comments"></a>
 ### English source and comments
 
-[English source requirement](../Code_And_Documentation_Policy.md#english-source-and-comments).
+| Review | Contract |
+|---|---|
+| Authored source | Use English for code, comments and diagnostic messages under the [source policy](../Code_And_Documentation_Policy.md#english-source-and-comments). |
+| Documentation | English is canonical on `main`. The [edition contract](../Readme_Editions.md) translates documentation prose and diagram labels on `main_RO`. |
+| External data | Preserve payloads, proper names and deliberate localization or negative fixtures in their original form. |
 
-- **Edition contract** — English documentation is canonical on main. The main_RO documentation edition
-translates all maintained documentation prose and explanatory diagram labels, as declared by the
-[README edition contract](../Readme_Editions.md). That explicit exception does not
-change the English source/comment requirement.
+The scanner inspects code, comments and literals separately after Java Unicode translation. It rejects known Romanian markers and supports human review with a finite vocabulary.
 
-- **External data** — Preserve external payloads, proper names and
-deliberate localization/negative fixtures as data; do not silently translate an
-external contract to satisfy a language check.
+Scope exceptions to the literal regions of the reviewed fixture files. Their identifiers, comments and authored diagnostics follow the English rule. Reject unused exceptions and blanket production exemptions. Review new external-language fixtures with their owner.
 
-- **Scanner scope** — Existing source governance inspects lexical code, comment and literal regions
-separately, after Java Unicode translation. It rejects known Romanian markers
-in authored names/comments/messages. This deterministic policy complements human
-English review; a finite vocabulary is not a universal language detector.
-The exact language-policy fixture files have documented literal-data
-ownership for their literal regions, while their identifiers and comments
-remain governed. This is reviewed policy/fixture data, not permission to add
-non-English authored diagnostics in those files. Unused data
-exceptions fail, and a production file cannot receive a blanket test-data
-exemption. New external-language cases need explicit owner review.
-
-- **Run the owned checks** — The executable owner is
-[JavaSourceScannerTest](../../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java),
-including repository inspection and deliberate failing comment/name/message cases.
-The documentation-test owners protect this mandatory requirement, README diagrams
-and compilable consumer examples. The owners are listed explicitly in the local
-and aggregate TestNG suites. From an isolated reactor copy:
+[JavaSourceScannerTest](../../../atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java) checks the source and failing samples. Documentation checks cover the source requirement, README diagrams and compilable consumer examples. Local and aggregate suites list their owners.
 
 <details>
-<summary><strong>Run English source and comments commands</strong></summary>
+<summary><strong>Run the source language and documentation checks</strong></summary>
+
+Run from an isolated reactor copy.
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -147,122 +99,94 @@ mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationGo
 <a id="visibility-and-execution"></a>
 ### Visibility and execution
 
-Inventories must retain legal source-package segments such as `target` and
-`artifacts`; directory names only identify build output outside owned source
-trees. A guard that silently ignores source is not an ownership check.
+| Concern | Owner or check |
+|---|---|
+| Source inventory | Include legal `target` and `artifacts` package segments inside owned source trees. |
+| Fixed pauses | Use `ApiSleeper`, `UiSleeper` or `AtfTestWaiter` through the owning facade. |
+| Console publication | Use `ConsoleLogger`. |
+| Interrupt handling | Restore the current thread flag in `InterruptedException` handling. Recheck with execution. |
 
-Direct fixed pauses belong to ApiSleeper, UiSleeper and AtfTestWaiter; direct
-console publication belongs to ConsoleLogger. Other code uses the owning
-facade. InterruptedException handling restores the current thread's flag.
-Structural inspection of those call shapes complements real interruption
-tests; it does not prove every possible control-flow path. An API's intentional
-executor/future contract is not an excuse for a blanket text ban or a new
-unreviewed exception.
+Treat structural matches as source evidence. Review intentional executor and future contracts with their owner before any exception.
 
 <a id="reporting-scope"></a>
 ### Reporting scope
 
-Extent is the maintained reporting backend. Runtime reporting.engine accepts extent; aggregate publication accepts extent or an explicit disabled setting. Retired Allure
-dependencies, providers, active suites and execution recipes must not return through an implicit default.
+- **Runtime** · `reporting.engine` accepts `extent`.
+- **Aggregate** · The engine accepts `extent` or explicit disablement.
+- **History** · Collectors preserve original external formats, counts and verdicts. Dependency, source and command guards reject retired Allure integration and unsupported values.
 
-The dependency/source guards and existing command contracts reject retired integration and unsupported engine values. Generic artifact collectors may preserve historical or
-external producer formats; that does not reactivate a framework backend. Historical receipts retain their original source, counts and verdicts.
+See the [Extent publication guide](../../../artifacts/reports/README.md#publish-local-extent) for the native reader and its receipt.
 
 <a id="maintainability-and-exceptions"></a>
 ## Maintainability and exceptions
 
-Inspect large methods, classes and resource growth at their owner. Treat each measurement as a review signal.
-
 | Decision | What to retain |
 |---|---|
-| Review cohesion or growth | The source location, metric and impact on the owning contract |
+| Review cohesion or growth | Source location, method/class/resource measurement and impact on the owning contract |
 | Allow a scoped exception | Exact inventory, owner, issue, repair criterion and expiry or review trigger |
 | Close an exception | Source removal, observed acceptance or expiry |
 | Reject an exception | Stale record or widened scope |
 
-Keep the threshold when growth alone is the justification.
-
-Java compatibility follows the compiler contract in the [parent POM](../../../pom.xml).
-Keep dependency and source checks aligned with declared module ownership and
-actual compiler behavior; do not infer Java support from a method-name search.
+Keep the threshold when growth alone is the justification. Use the [parent POM](../../../pom.xml) and actual compiler behavior to verify Java compatibility.
 
 <a id="verification-source-ownership"></a>
 ## Verification source ownership
 
-The seven-module reactor isolates REST Assured and JSON Schema validation in atf-api.
-Core and browser/reporting adapters remain independent of that API implementation.
-Libraries keep verification and private fixtures in src/test/java. atf-tests
-packages product helpers from main; governance packages reusable rules from main.
+| Location | Ownership |
+|---|---|
+| `atf-api` | REST Assured and JSON Schema implementation. Core, browser and reporting adapters stay independent of it. |
+| Library `src/test/java` | Verification and private fixtures for the owning module |
+| `atf-tests` main | Product helpers, data and schemas. Product data uses `src/main/resources`. |
+| `atf-governance` main | Reusable source and test rules |
 
-Requirement GOV-MODULE-001: all TestNG @Test classes stay in test under their
-reviewed owner. The [method inventory](../../../atf-governance/src/test/resources/governance/test-method-inventory.txt)
-and [class owners](../../../atf-governance/src/test/resources/governance/test-class-owners.txt) define the current scope. Deliberate moves require review of source, suite, inventory
-and digest together; relocation does not retire proof.
-
-Requirement GOV-PACKAGE-001: owned Java packages omit exact ai/core segments,
-and source paths match declarations. Update imports, reflection, services and
-selections together, then recompile consumers.
-
-Shared Core fixtures require classifier tests, type test-jar and test scope.
-Mockito remains test-scoped and cannot enter production source. Product data
-and schemas belong to atf-tests/src/main/resources.
-See [test ownership](../../testing/Module_Test_Ownership.md) for the complete boundaries.
+- **GOV-MODULE-001** · Keep TestNG `@Test` classes in test under their reviewed owner. Review source, suite, [method inventory](../../../atf-governance/src/test/resources/governance/test-method-inventory.txt), [class owners](../../../atf-governance/src/test/resources/governance/test-class-owners.txt) and digest together when moving a test. Preserve its proof.
+- **GOV-PACKAGE-001** · Match Java declarations to their source paths. Omit exact `ai` and `core` package segments. Update imports, reflection, services and selections together, then recompile consumers.
+- **Shared fixtures** · Use the Core `tests` classifier, `test-jar` type and test scope. Keep Mockito test-scoped. See [test ownership](../../testing/Module_Test_Ownership.md).
 
 <a id="artifact-versions-and-consumer-isolation"></a>
 ### Artifact versions and consumer isolation
 
-Requirement GOV-MODULE-002: module parents, explicit module versions and internal
-artifact versions must align with the declared reactor checkpoint. Inspect direct
-and managed dependencies in all profiles, including shared test classifiers;
-duplicate Core test dependencies require correction. See [artifact coherence](../../testing/Module_Test_Ownership.md#coherent-artifact-versions).
-
-Requirement API-REUSE-001: request construction must preserve the consumer's
-global REST Assured base URI and bind the current configured target to each
-request. Existing component controls exercise changed/blank configuration and
-retained specifications; readiness diagnostics remain product-neutral.
-Other shared defaults retain the [documented consumer boundary](../../../atf-api/README.md#request-target-isolation).
+- **GOV-MODULE-002** · Align module parents and explicit internal versions with the reactor checkpoint. Check direct and managed dependencies in every profile, including test classifiers. Remove duplicate Core test dependencies. See [artifact coherence](../../testing/Module_Test_Ownership.md#coherent-artifact-versions).
+- **API-REUSE-001** · Preserve the consumer’s global REST Assured base URI. Bind the current target on each request. Component checks cover changed or blank configuration and retained specifications. Keep readiness diagnostics product-neutral. See [consumer isolation](../../../atf-api/README.md#request-target-isolation).
 
 <a id="application-sources-and-verification-packages"></a>
 ### Application sources and verification packages
 
-Requirement GOV-APP-PACKAGES-001: atf-tests Java sources use only com.api or com.ui.
-Product components and opt-in journeys stay distinct from retained provider
-integration. Runtime dependency review includes ServiceLoader providers, not
-only imports. Exact namespace changes require bijective method/owner migration
-and coherent historical audit identities. See the [package map](../../../atf-tests/README.md#package-map).
-
-Requirement DOC-API-CONFIG-001: the API guide lists every declared canonical
-setting exactly once with its source default, admitted relation and source
-owner. Fenced/comment examples cannot satisfy the table. Runtime component
-controls protect admission semantics; source governance checks the published
-facts and repair hints. See [API settings](../../../atf-api/README.md#api-settings-and-wait-boundaries).
-
-Requirement GOV-VERIFICATION-PACKAGES-001: private library tests and fixtures use
-their owned package families, with exact segment boundaries. Provider internals
-stay collocated when package access is intentional. Reporting's sole UI exception
-is the exact metadata-only UiReportSubject; an annotated method or another class
-is rejected. See [verification packages](../../testing/Module_Test_Ownership.md#verification-package-map).
+- **GOV-APP-PACKAGES-001** · Use `com.api` or `com.ui` in `atf-tests`. Keep product components and opt-in journeys distinct from provider integration. Review `ServiceLoader` providers as runtime dependencies. Migrate namespace identities one-to-one across methods, owners and historical audit records. See the [package map](../../../atf-tests/README.md#package-map).
+- **DOC-API-CONFIG-001** · List each canonical API setting once with its source default, admitted relation and owner. Runtime checks prove admission. Documentation checks verify the actual table and repair hints. See [API settings](../../../atf-api/README.md#api-settings-and-wait-boundaries).
+- **GOV-VERIFICATION-PACKAGES-001** · Keep private tests and fixtures in their owning package families with exact segment boundaries. Co-locate provider internals when package access is intentional. Reporting’s sole UI exception is the metadata-only `UiReportSubject`. The guard rejects annotated methods and other types. See the [verification package map](../../testing/Module_Test_Ownership.md#verification-package-map).
 
 <a id="verification-package-disclosures"></a>
 <a id="collapsed-verification-package-details"></a>
 ## Collapsed verification-package details
 
-Requirement DOC-PACKAGE-DISCLOSURE-001: the six library/governance guides retain
-the verification-packages anchor immediately before a default-closed disclosure.
-Preserve its owner route and private-fixture boundary. Verification decisions
-and the application API/UI package map remain visible; disclosure does not hide
-prerequisites needed to choose a selection.
-
-Requirement TEST-DESIGN-001: tests describe input, action and verdict. Fixtures
-own invocation resources; validations own the oracle. The action contract uses
-BeforeMethod and AfterMethod(alwaysRun=true), with an actual close call.
-Governance rejects AfterTest for this role and duplicated cleanup in this
-contract body. Use the [test design guide](practices/Test_Design_Best_Practices.md) and
-[application-subject rule](../../testing/Module_Test_Ownership.md#application-test-subjects).
+**DOC-PACKAGE-DISCLOSURE-001** keeps the `verification-packages` anchor directly before a default-closed detail in the six library and governance guides. Preserve the owner link and private fixture boundary. Keep the application API/UI map and selection decisions visible.
 
 <a id="application-validation"></a>
 ## Application validation
 
-Requirement TEST-DESIGN-002 keeps low-level assertion, HTTP and schema oracles in application validation helpers. Annotated scenarios call named validations; retain real
-counterexamples and original failure identity. The [validation design contract](practices/Test_Design_Best_Practices.md#application-validation-layer) owns source
-placement, temporary audit bindings and the future reporting seam. APPLICATION-VALIDATION-LAYER supplies repair guidance without granting a blanket exception.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Scenario["Scenario"] -->|calls| Action["Action"]
+    Action -->|returns| Observation["Result"]
+    Observation -->|feeds| Validation["Validation"]
+    Validation -->|decides| Verdict["Verdict"]
+```
+
+<details>
+<summary><strong>Legend — behavior and the independent oracle</strong></summary>
+
+- The scenario names the input and action. The fixture owns resources for each invocation.
+- A named validation compares the result to its expectation and preserves the original failure.
+
+</details>
+
+- **TEST-DESIGN-001** · Show input, action and verdict. Release resources per invocation.
+- **TEST-DESIGN-002** · Keep assertion, HTTP and schema oracles in named validation helpers. Preserve real counterexamples and the original failure.
+
+The action fixture uses `BeforeMethod` and `AfterMethod(alwaysRun=true)` with an actual close. The guard rejects `AfterTest` for this role and duplicated cleanup.
+
+**Component example** · [RegistrationValidationContractTest](../../../atf-tests/src/test/java/com/ui/tests/component/RegistrationValidationContractTest.java) drives a sequence of observed messages through [RegistrationValidation](../../../atf-tests/src/main/java/com/ui/support/validation/RegistrationValidation.java). It checks the timeout assertion when the expected phone error never appears.
+
+Use the [test design guide](practices/Test_Design_Best_Practices.md), [application subject rule](../../testing/Module_Test_Ownership.md#application-test-subjects) and [validation contract](practices/Test_Design_Best_Practices.md#application-validation-layer) for source placement, audit bindings and the reporting seam. The `APPLICATION-VALIDATION-LAYER` hint points to the owning rule.

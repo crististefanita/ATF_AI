@@ -1,104 +1,67 @@
 # ATF artifacts
 
+<a id="overview"></a>
 ## Overview
 
-Each standalone execution writes its evidence to `runs/<unique-id>/`. Git tracks
-the selected local Extent report under `reports/local/`.
-
-The `reports/current/` directory retains earlier readers. Historical EN/RO
-reviews and Atlases remain under `ATF_EVIDENCE_ROOT`.
+Start with the bundle to verify what ran. Open the [local Extent index](reports/local/index.html) to read the published reporting selection. Use the [report guide](reports/README.md) to choose a reader.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-Source["Source + profile"] -->|records| Bundle["Run bundle"]
-Bundle -->|retains| Evidence["Native evidence"]
-Bundle -->|publishes selected Extent| Reader["Local report index"]
+    Run["Run"] -->|registers| Bundle["Bundle"]
+    Bundle -->|keeps| Native["Native files"]
+    Bundle -->|supplies| Gate{"Eligible?"}
+    Gate -->|publishes| Reader["Extent"]
 ```
 
 <details>
-<summary><strong>Legend: preservation and selection</strong></summary>
+<summary><strong>Legend — run evidence and report selection</strong></summary>
 
-- The run bundle ties the approved selection and native results to a source revision.
-- The local index links the selected Extent reader and its publication receipt.
-- Readers in `reports/current/` retain their earlier run identities and verdicts.
+- The bundle preserves native results for the selected run and revision.
+- The publication gate admits the Extent reader from an eligible `all` run.
 
 </details>
 
 <a id="governed-test-runs"></a>
 ## Governed test runs
 
-Run states are RUNNING, then COMPLETE or INCOMPLETE. Step states are PASSED,
-ANALYZED, PREPARED, FAILED, INCOMPLETE or BLOCKED. Read their scope: preparation
-does not execute tests, and completed analysis still needs findings review.
+Start at `artifacts/runs/<unique-id>/README.md`. Its companion `run.json` records the selection, source revision, gate results and artifact hashes. Paths in the table are relative to that run folder.
 
-The `all` plan includes coverage, Node controls, quality preparation, quality
-analysis and Extent. The native coverage test results provide one count per case.
-The gate reconciles the reported classes against the owned unit and component
-inventories and records Java governance separately.
+| Evidence | Path inside the run |
+|---|---|
+| Original Maven results | `<step>/native/<module>/TEST-*.xml` |
+| Java coverage and cohort counts | `coverage/<module>/report/index.html` and `coverage/cohorts.json` |
+| Static analysis receipt | `quality/quality/audit/run.json` |
+| Native Extent reader | `extent/report/ATFCoreAggregateExtentReport.html` |
 
-Evidence directories use the step kind, with a step identifier when that kind
-has multiple steps. Maven evidence preserves `native/<module>/TEST-*.xml`, and coverage
-keeps `coverage/<module>/report/index.html`, the quality receipt remains at
-quality/quality/audit/run.json, and the Extent reader is
-extent/report/ATFCoreAggregateExtentReport.html. These paths are relative to the
-unique run root.
+The [standalone command](../docs/testing/execution/Testing_Commands.md#standalone-execution) binds the approved profile to source anchors, hashes and fixed arguments. Use a committed checkout. The plan prints JSON only.
 
-README.md links the recorded artifacts, and run.json retains their
-identities and hashes. --plan prints JSON to standard output only.
+- **Run state** starts at `RUNNING` and ends at `COMPLETE` or `INCOMPLETE`.
+- **Step state** can be `PASSED`, `ANALYZED`, `PREPARED`, `FAILED`, `INCOMPLETE` or `BLOCKED`.
+- **Proof** comes from each step’s native files. Review findings after `ANALYZED`. `PREPARED` records setup. Preserve failed, incomplete and skipped results with their original status.
 
+The `all` profile runs coverage, Node controls, quality preparation, quality analysis and Extent. Its Java counts reconcile native invocations against the owned unit and component inventories. Java governance has a separate cohort.
+
+<a id="ownership"></a>
 ## Ownership
 
-| Content | Location |
-|---|---|
-| Standalone receipt, original logs/XML and measured outputs | `runs/<unique-id>/` |
-| Native Extent report HTML from that run | `runs/<unique-id>/extent/` |
-| Tracked local Extent reader, receipt and required assets | [Publication guide](reports/README.md#publish-local-extent) · `reports/local/` |
-| Earlier Extent readers and required assets | [Report guide](reports/README.md#current-selection-and-history) · `reports/current/` |
-| Historical EN/RO reviews and audits | External history under the original run identity |
-| Project understanding | [Atlas module](../atf-atlas/README.md), with external outputs |
-| Completed review context | [Review evidence](../docs/quality/Review_Evidence.md) |
+| Destination | What it holds | Git |
+|---|---|---|
+| `runs/<unique-id>/` | Individual run, native evidence and hashes | Ignored |
+| [`reports/local/`](reports/README.md#publish-local-extent) | Selected Extent HTML, required assets, index and receipt | Tracked |
+| [`reports/current/`](reports/README.md#current-selection-and-history) | Earlier Extent readers, when retained | Ignored |
+| `ATF_EVIDENCE_ROOT` | Historical audits, EN/RO reviews and [Atlas outputs](../atf-atlas/README.md) | External |
 
-```text
-artifacts/
-  README.md
-  runs/
-    <unique-id>/
-      README.md
-      run.json
-      <kind>/
-      extent/
-  reports/
-    README.md
-    local/
-      index.html
-      receipt.json
-      report/ATFCoreAggregateExtentReport.html
-    current/
-      index.html
-      e2e/playwright/ExtentReport.html
-      e2e/selenium/ExtentReport.html
-      governance/atlas-construction/ExtentReport.html
-```
+Keep the run folder with its original files. Use the [review evidence guide](../docs/quality/Review_Evidence.md) when citing a completed review.
 
-Git tracks the guides and the local publication. The run bundles and earlier
-reader selection are ignored output.
-
-Each run has `README.md` and `run.json` at its root. Step directories preserve
-their kind, status, original logs and native XML.
-
-Native Extent report HTML belongs to extent/. Coverage and analyzer outputs
-retain their native kind and meaning. The receipt registers captured artifacts and their hashes.
-
-Run the [standalone command](../docs/testing/execution/Testing_Commands.md#standalone-execution)
-from a committed checkout. Its catalog binds approved profiles to trusted source
-anchors, hashes and fixed command arguments. The plan describes the approved selection.
-
-Inspect each gate and its native results before accepting a claim. Preserve
-original failed or incomplete gate outcomes with the terminal receipt.
-An absent report, skipped check or failed producer supplies no passing evidence.
-
+<a id="verification"></a>
 ## Verification
+
+| Claim | Check |
+|---|---|
+| The published reader and its assets match their receipt | Publication layout |
+| The bundle’s registered paths and hashes match | Standalone run verification |
+| The selection passed at its stated scope | Original verdicts and native results |
 
 <details>
 <summary><strong>Check publication layout and negative controls</strong></summary>
@@ -110,13 +73,10 @@ node --test tools/publication/extent-publication.test.mjs
 
 </details>
 
-The layout checker verifies the publication receipt, Extent markup, index links
-and required local assets. Native data stays in its own run bundle.
-
 <details>
-<summary><strong>Verify the registered paths and hashes of an existing run</strong></summary>
+<summary><strong>Verify the registered paths and hashes of a run</strong></summary>
 
-Replace recorded-run-id with the directory name of the captured run.
+Replace `recorded-run-id` with the captured run folder name.
 
 ```powershell
 node tools/testing/run.mjs --verify 'recorded-run-id'
@@ -124,6 +84,4 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 
 </details>
 
-The separate --verify gate validates indexed run targets and hashes. Its success
-confirms bundle integrity. The [report contract](reports/README.md) retains the
-original execution verdicts and proof limits.
+Read the original verdicts and proof limits in the [report contract](reports/README.md).

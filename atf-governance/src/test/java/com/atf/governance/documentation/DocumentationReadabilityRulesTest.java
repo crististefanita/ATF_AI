@@ -34,6 +34,38 @@ public class DocumentationReadabilityRulesTest {
         assertExecutionGuideControls(root);
         assertMaintainerGuideControls(root);
         assertQualityGuideControls(root);
+        assertArtifactAndSourceGuideControls(root);
+    }
+
+    private static void assertArtifactAndSourceGuideControls(Path root) throws Exception {
+        assertGuideMapRepair(root, DocumentationPresentationRules.ARTIFACTS, "#overview",
+                "(?m)^(    Bundle -->\\|[^|]+\\| )Native", "$1Reader");
+        String reportPath = DocumentationPresentationRules.EXTENT_REPORTS;
+        assertGuideMapRepair(root, reportPath, "#publish-local-extent",
+                "(?m)^    Check( -->\\|[^|]+\\| Publish)", "    Run$1");
+        assertGuideMapRepair(root, DocumentationPresentationRules.SOURCE_CONTRACTS, "#application-validation",
+                "(?m)^(    Observation -->\\|[^|]+\\| )Validation", "$1Verdict");
+
+        String report = Files.readString(root.resolve(reportPath));
+        String wrongProfile = report.replaceAll("(?m)^(\\| [^|]+ \\| )`all`", "$1`extent`");
+        Assert.assertNotEquals(wrongProfile, report, "Replace the actual source profile in the publication table.");
+        assertFinding(DocumentationPresentationRules.validate(reportPath, wrongProfile.lines().toList()),
+                "DOC-EXTENT-PUBLICATION", "a COMPLETE all run");
+
+        int command = report.indexOf("node tools/publication/local-extent.mjs");
+        int disclosure = report.lastIndexOf("<details>", command);
+        Assert.assertTrue(command >= 0 && disclosure >= 0, "Select the actual publishing recipe.");
+        String exposed = report.substring(0, disclosure) + "<details open>" + report.substring(disclosure + "<details>".length());
+        assertFinding(DocumentationPresentationRules.validate(reportPath, exposed.lines().toList()),
+                "DOC-GUIDE-RECIPE", "shell recipe");
+    }
+
+    private static void assertGuideMapRepair(Path root, String path, String anchor, String edge, String redirect) throws Exception {
+        String original = Files.readString(root.resolve(path));
+        String changed = original.replaceFirst(edge, redirect);
+        Assert.assertNotEquals(changed, original, "Redirect the maintained relationship at " + anchor);
+        assertFinding(DocumentationPresentationRules.validate(path, changed.lines().toList()), "DOC-GUIDE-FLOW", anchor);
+        Assert.assertTrue(DocumentationPresentationRules.validate(path, original.lines().toList()).isEmpty());
     }
 
     private static void assertQualityGuideControls(Path root) throws Exception {
