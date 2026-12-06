@@ -4,24 +4,24 @@ Coverage shows which compiled code a selected test run executed. Use it to
 locate review candidates, then inspect the test's independent oracle and the
 source contract before deciding whether a gap needs work.
 
+<a id="from-selection-to-evidence"></a>
 ## From selection to evidence
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Cohort["Checks"] -->|runs| Code["Code"]
-    Code -->|records| Counts["Counters"]
-    Counts -->|guides| Review["Review"]
-    Review -->|informs| Work["Feedback"]
+    Run["Java run"] -->|exercises| Code["Classes"]
+    Code -->|emits probes| Counts["JaCoCo"]
+    Run -->|records| Native["Surefire"]
+    Counts -->|locates| Review["Review"]
+    Native -->|scopes| Review
 ```
 
 <details>
-<summary><strong>Legend: measured execution and reviewed meaning</strong></summary>
+<summary><strong>Legend — counters and native verdicts</strong></summary>
 
-- Arrows describe one source checkpoint and one Java selection.
-- JaCoCo records execution. Review the assertions to establish what a test protects.
-- The reviewed inventory and Surefire results establish the proof axes and invocation counts.
-- Feedback retains the source, counter, owner and required proof before a gap becomes accepted work.
+- JaCoCo records execution probes. Surefire records test invocations and verdicts.
+- Compare counters with the source and the independent oracle. Use both outputs to limit the claim to its selection.
 
 </details>
 
@@ -51,15 +51,16 @@ assigns an owning module and proof level to each class in the default local
 suites. The `atf-governance` suite supplies its own axis. A class that spans
 unit and component checks belongs to component.
 
-- `coverage/cohorts.json` reconciles original Surefire invocations by owning class into `unit`, `component` and `governance`. Each invocation belongs to one axis.
-- Suite or class drift stops planning. Missing or unmatched native evidence makes the run incomplete.
-- JaCoCo percentages describe the combined Java selection. To compare code coverage for different selections, keep their native files separate and use the same main classes and bytecode.
-- A module report includes that module's main classes; cross-module execution needs merged data from the same checkpoint.
-- Child JVMs are outside the Surefire agent by default; their passing tests can leave parent coverage gaps.
+| Evidence | What it establishes |
+|---|---|
+| Reviewed suite and class inventory | An owning module and proof axis for every selected class |
+| cohorts.json and original Surefire XML | One axis per invocation (unit, component or governance) |
+| JaCoCo module report | Counters for that module’s main classes |
+| Compatible merged exec data | Cross-module coverage at the same source checkpoint |
 
-No numerical coverage threshold is enabled. Missing execution data, absent
-reports or class-mismatch diagnostics make the declared measurement incomplete.
-A successful build alone cannot establish measurement completeness.
+Keep native files separate when comparing selections. Use the same main bytecode and source; child JVMs ordinarily run outside the Surefire agent.
+
+A suite/inventory mismatch stops planning. Missing or unmatched native evidence, missing coverage files or class-mismatch diagnostics make the run incomplete. Coverage is measured without a numeric threshold.
 
 ## Reproducible use
 
@@ -112,7 +113,7 @@ Preserve its HTML, XML/CSV and exec in the registered run bundle or original
 external archive, following the [artifact contract](../../artifacts/README.md#governed-test-runs).
 
 Selected Extent readers retain their publication kind. [Feedback](../feedback/README.md)
-retains pending acceptance; completed measurements remain in external evidence.
+records pending gaps with the source, counter, owner and required proof. Keep completed measurements in external evidence.
 
 For [API collections](../../atf-api/README.md#collection-validation), compare the
 retained and expanded selections against the same final main classes. Preserve

@@ -31,8 +31,13 @@ public final class DocumentationPresentationRules {
     static final String PORTABLE_ADOPTION = "docs/governance/guides/Portable_Review_Adoption.md";
     static final String DOCUMENTATION_PRACTICES = "docs/governance/guides/practices/Documentation_Best_Practices.md";
     static final String TEST_PRACTICES = "docs/governance/guides/practices/Test_Design_Best_Practices.md";
+    static final String STATIC_ANALYSIS = "docs/quality/Static_Analysis.md";
+    static final String TEST_COVERAGE = "docs/quality/Test_Coverage.md";
+    static final String REVIEW_EVIDENCE = "docs/quality/Review_Evidence.md";
+    private static final String SOURCE_CONTRACTS = "docs/governance/guides/Source_And_Test_Contracts.md";
     private static final Set<String> RECIPE_GUIDES = Set.of(
-            COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES);
+            COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES,
+            STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE);
     private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
@@ -54,23 +59,31 @@ public final class DocumentationPresentationRules {
             "Owner->Proof", "Proof->Review", "Review->Contract", "Review->Gap", "Gap->Owner");
     private static final Set<String> PORTABLE_EDGES = Set.of("Input->Snapshot", "Snapshot->Rules", "Rules->Review");
 
-    private static final Map<String, List<GuideMap>> GUIDE_MAPS = Map.of(
-            STRATEGY, List.of(new GuideMap("choose-the-proof-boundary", PROOF_EDGES),
-                    new GuideMap("test-design-contracts", LANE_EDGES)),
-            ARCHITECTURE, List.of(new GuideMap("module-ownership", COMPILE_EDGES),
-                    new GuideMap("provider-composition", Set.of())),
-            COOKBOOK, List.of(new GuideMap("standalone-execution", COOKBOOK_EDGES)),
-            DEVELOPMENT, List.of(new GuideMap("checkpoint-workflow", DEVELOPMENT_EDGES)),
-            WRITING_GUIDE, List.of(new GuideMap("contracts-gaps-and-execution-evidence", EVIDENCE_EDGES)),
-            VERIFICATION_GUIDE, List.of(new GuideMap("documentation-review-flow", VERIFICATION_EDGES)),
-            DIAGNOSTICS, List.of(new GuideMap("read-the-evidence-before-changing-the-rule",
-                    Set.of("Finding->Inspect", "Inspect->Repair", "Repair->Recheck", "Recheck->Inspect"))),
-            PORTABLE_ADOPTION, List.of(new GuideMap("from-observation-to-an-owned-rule",
-                    Set.of("Source->Review", "Review->Decision", "Decision->Gate"))),
-            DOCUMENTATION_PRACTICES, List.of(new GuideMap("diagrams-describe-real-relationships",
-                    Set.of("Action->Observed", "Observed->Validate", "Validate->Verdict"))),
-            TEST_PRACTICES, List.of(new GuideMap("purpose-before-mechanics",
-                    Set.of("Test->Act", "Act->Observed", "Observed->Validate", "Validate->Verdict"))));
+    private static final Map<String, List<GuideMap>> GUIDE_MAPS = Map.ofEntries(
+            Map.entry(STRATEGY, List.of(new GuideMap("choose-the-proof-boundary", PROOF_EDGES),
+                    new GuideMap("test-design-contracts", LANE_EDGES))),
+            Map.entry(ARCHITECTURE, List.of(new GuideMap("module-ownership", COMPILE_EDGES),
+                    new GuideMap("provider-composition", Set.of()))),
+            Map.entry(COOKBOOK, List.of(new GuideMap("standalone-execution", COOKBOOK_EDGES))),
+            Map.entry(DEVELOPMENT, List.of(new GuideMap("checkpoint-workflow", DEVELOPMENT_EDGES))),
+            Map.entry(WRITING_GUIDE, List.of(new GuideMap("contracts-gaps-and-execution-evidence", EVIDENCE_EDGES))),
+            Map.entry(VERIFICATION_GUIDE, List.of(new GuideMap("documentation-review-flow", VERIFICATION_EDGES))),
+            Map.entry(DIAGNOSTICS, List.of(new GuideMap("read-the-evidence-before-changing-the-rule",
+                    Set.of("Finding->Inspect", "Inspect->Repair", "Repair->Recheck", "Recheck->Inspect")))),
+            Map.entry(PORTABLE_ADOPTION, List.of(new GuideMap("from-observation-to-an-owned-rule",
+                    Set.of("Source->Review", "Review->Decision", "Decision->Gate")))),
+            Map.entry(DOCUMENTATION_PRACTICES, List.of(new GuideMap("diagrams-describe-real-relationships",
+                    Set.of("Action->Observed", "Observed->Validate", "Validate->Verdict")))),
+            Map.entry(TEST_PRACTICES, List.of(new GuideMap("purpose-before-mechanics",
+                    Set.of("Test->Act", "Act->Observed", "Observed->Validate", "Validate->Verdict")))),
+            Map.entry(STATIC_ANALYSIS, List.of(new GuideMap("audit-process",
+                    Set.of("Source->Tools", "Tools->Evidence", "Evidence->Review", "Review->Decision")))),
+            Map.entry(TEST_COVERAGE, List.of(new GuideMap("from-selection-to-evidence",
+                    Set.of("Run->Code", "Code->Counts", "Run->Native", "Counts->Review", "Native->Review")))),
+            Map.entry(REVIEW_EVIDENCE, List.of(new GuideMap("retained-snapshots",
+                    Set.of("Capture->Manifest", "Manifest->Archive", "Archive->Review")))),
+            Map.entry(SOURCE_CONTRACTS, List.of(new GuideMap("testng-and-inventory",
+                    Set.of("Suite->Method", "Method->Inventory", "Method->Native")))));
 
     private record GuideMap(String anchor, Set<String> edges) { }
 

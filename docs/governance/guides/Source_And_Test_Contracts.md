@@ -36,7 +36,26 @@ does not establish the expected failure. Unknown findings remain unclassified.
   runs after failure. Do not convert an unexpected exception into a passing test.
 - **Concurrency** — Coordinate the observed event with a bounded rendezvous. Record ordered identities and failure results, and guarantee cleanup. Keep the timeout oracle when diagnosing a scheduling assumption.
 
+<a id="testng-and-inventory"></a>
 ### TestNG and inventory
+
+Review declaration, selection and outcome as separate facts.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Suite["Suite XML"] -->|selects| Method["TestNG method"]
+    Method -->|appears in| Inventory["AST inventory"]
+    Method -->|yields| Native["Surefire XML"]
+```
+
+<details>
+<summary><strong>Legend — declared identity and native result</strong></summary>
+
+- The AST guard compares declared method identities. Suite XML selects execution.
+- Surefire supplies native invocation outcomes. Read the assertions and the run to evaluate behavior.
+
+</details>
 
 - Maintained TestNG source annotations must omit `enabled` or use literal `true`
   (parentheses are allowed). Disabled or indirect flags fail source governance;
@@ -152,15 +171,16 @@ external producer formats; that does not reactivate a framework backend. Histori
 <a id="maintainability-and-exceptions"></a>
 ## Maintainability and exceptions
 
-Review package cohesion, large methods/classes and resource growth where the
-change occurs. Measurements are signals for an owner to inspect, not quality
-scores or inherited universal limits.
+Inspect large methods, classes and resource growth at their owner. Treat each measurement as a review signal.
 
-When existing debt needs an exception, name the exact source or inventory,
-owner, observed issue, repair criterion and expiry/review trigger in feedback.
-Do not increase a threshold merely to accept growth. Remove an exception when
-its source disappears or its closure/expiry condition is met; stale or broader
-exceptions must be rejected during review.
+| Decision | What to retain |
+|---|---|
+| Review cohesion or growth | The source location, metric and impact on the owning contract |
+| Allow a scoped exception | Exact inventory, owner, issue, repair criterion and expiry or review trigger |
+| Close an exception | Source removal, observed acceptance or expiry |
+| Reject an exception | Stale record or widened scope |
+
+Keep the threshold when growth alone is the justification.
 
 Java compatibility follows the compiler contract in the [parent POM](../../../pom.xml).
 Keep dependency and source checks aligned with declared module ownership and

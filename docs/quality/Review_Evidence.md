@@ -9,16 +9,34 @@ configured through ATF_EVIDENCE_ROOT. Project guidance retains current contracts
 <a id="retained-snapshots"></a>
 ## Ownership
 
-- Archive original bytes, source revision, executed selection and verdict limits.
-- Retain EN/RO and governance evidence in external history without retroactive translation.
-- Move only after verifying hashes; preserve the original capture's relative links.
-- Copied history does not become a current assessment or proof for another revision.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Capture["Capture"] -->|identifies| Manifest
+    Manifest["Manifest"] -->|binds| Archive
+    Archive["Archive"] -->|supports| Review["Review"]
+```
+
+<details>
+<summary><strong>Legend — integrity and proof scope</strong></summary>
+
+- The manifest links original bytes to the source revision, selection and hash.
+- Archive checks establish integrity. Review the original proof scope before citing the capture again.
+
+</details>
+
+| Record | What to keep |
+|---|---|
+| Source and selection | Original revision, executed selection and limits of its verdict |
+| Native results | Original bytes and relative links |
+| EN/RO and governance reviews | Original language and evidence hashes |
+| External history | Location under ATF_EVIDENCE_ROOT and digests verified before moving |
+
+Cite archived evidence for its original revision and selection. Qualify a later revision with its own capture.
 
 ## Verification
 
-FeedbackGovernanceTest retains local archive controls: changed bytes, missing or
-undeclared records and unsupported language. The validator can check the historical
-history.xml/history.zip pair in an external capture; a clean checkout does not depend on that capture.
+[FeedbackGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java) qualifies the history.xml/history.zip pair. It rejects changed bytes, undeclared or missing entries and unsupported languages. The clean checkout can run the checks with its local fixtures.
 
 The [documentation policy](../governance/Code_And_Documentation_Policy.md#document-roles)
 separates guides, feedback and evidence; [reports](../../artifacts/reports/README.md)
