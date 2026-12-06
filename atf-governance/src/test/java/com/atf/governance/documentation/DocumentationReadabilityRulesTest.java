@@ -33,6 +33,40 @@ public class DocumentationReadabilityRulesTest {
         assertReaderGuideControls(root);
         assertExecutionGuideControls(root);
         assertMaintainerGuideControls(root);
+        assertQualityGuideControls(root);
+    }
+
+    private static void assertQualityGuideControls(Path root) throws Exception {
+        String coveragePath = DocumentationPresentationRules.TEST_COVERAGE;
+        String coverage = Files.readString(root.resolve(coveragePath));
+        String conflated = coverage.replaceFirst("(?m)^(    Native -->\\|[^|]+\\|) Review\\r?$", "$1 Counts");
+        Assert.assertNotEquals(conflated, coverage, "Change the documented Surefire-to-review relationship.");
+        assertFinding(DocumentationPresentationRules.validate(coveragePath, conflated.lines().toList()),
+                "DOC-GUIDE-FLOW", "#from-selection-to-evidence");
+        Assert.assertTrue(DocumentationPresentationRules.validate(coveragePath, coverage.lines().toList()).isEmpty());
+
+        String reviewPath = DocumentationPresentationRules.REVIEW_EVIDENCE;
+        String review = Files.readString(root.resolve(reviewPath)).replace("\r\n", "\n");
+        int begin = review.indexOf("<a id=\"retained-snapshots\"></a>");
+        int end = review.indexOf("<a id=\"verification\"></a>", begin);
+        if (end < 0) end = review.indexOf("\n## Verification", begin);
+        Assert.assertTrue(begin >= 0 && end > begin, "Select the actual evidence ownership section.");
+        String collapsed = review.substring(0, begin) + "<details>\n<summary>Capture ownership</summary>\n\n"
+                + review.substring(begin, end) + "\n</details>\n\n" + review.substring(end);
+        var hidden = DocumentationPresentationRules.validate(reviewPath, collapsed.lines().toList());
+        assertFinding(hidden, "DOC-GUIDE-DISCLOSURE", "main section hidden");
+        assertFinding(hidden, "DOC-GUIDE-FLOW", "#retained-snapshots");
+        Assert.assertTrue(DocumentationPresentationRules.validate(reviewPath, review.lines().toList()).isEmpty());
+
+        String auditPath = DocumentationPresentationRules.STATIC_ANALYSIS;
+        String audit = Files.readString(root.resolve(auditPath));
+        int command = audit.indexOf("node tools/testing/run.mjs quality --plan");
+        int disclosure = audit.lastIndexOf("<details>", command);
+        Assert.assertTrue(command >= 0 && disclosure >= 0, "Select the actual quality plan disclosure.");
+        String exposed = audit.substring(0, disclosure) + "<details open>" + audit.substring(disclosure + "<details>".length());
+        assertFinding(DocumentationPresentationRules.validate(auditPath, exposed.lines().toList()),
+                "DOC-GUIDE-RECIPE", "shell recipe");
+        Assert.assertTrue(DocumentationPresentationRules.validate(auditPath, audit.lines().toList()).isEmpty());
     }
 
     private static void assertMaintainerGuideControls(Path root) throws Exception {

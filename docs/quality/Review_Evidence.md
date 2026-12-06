@@ -13,18 +13,35 @@ contractele curente; [feedback-ul](../feedback/README.md) păstrează criteriile
 <a id="ownership"></a>
 ## Responsabilități
 
-- Arhivați octeții originali, revizia sursei, selecția executată și limitele verdictului.
-- Păstrați dovezile EN/RO și de guvernanță în istoricul extern, fără a le traduce retroactiv.
-- Mutați doar după verificarea hash-urilor și păstrați legăturile relative ale capturii originale.
-- Un istoric copiat nu devine evaluare curentă sau dovadă pentru altă revizie.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Capture["Captură"] -->|identifică| Manifest
+    Manifest["Manifest"] -->|leagă| Archive
+    Archive["Arhivă"] -->|susține| Review["Revizie"]
+```
+
+<details>
+<summary><strong>Legendă — integritate și domeniul dovezii</strong></summary>
+
+- Manifestul leagă octeții originali de revizia sursei, selecție și amprentă.
+- Controalele arhivei verifică integritatea. Revizuiește domeniul dovezii originale înainte de a cita din nou captura.
+
+</details>
+
+| Înregistrare | Ce păstrezi |
+|---|---|
+| Sursă și selecție | Revizia originală, selecția executată și limitele verdictului |
+| Rezultate native | Octeții originali și legăturile relative |
+| Revizii EN/RO și de guvernanță | Limba originală și amprentele dovezilor |
+| Istoric extern | Locația sub ATF_EVIDENCE_ROOT și amprentele verificate înainte de mutare |
+
+Citează dovezile arhivate pentru revizia și selecția originale. Califică o revizie ulterioară cu propria captură.
 
 <a id="verification"></a>
 ## Verificare
 
-FeedbackGovernanceTest păstrează controalele cu arhive locale de test: octeți
-modificați, înregistrări lipsă sau nedeclarate și limbă nesusținută. Validatorul
-poate verifica perechea istorică history.xml/history.zip dintr-o captură externă;
-checkout-ul curat nu depinde de existența acelei capturi.
+[FeedbackGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java) verifică perechea history.xml/history.zip. Respinge octeții modificați, intrările nedeclarate sau absente și limbile neacceptate. Checkout-ul curat poate rula controalele cu fixture-urile locale.
 
 [Politica documentației](../governance/Code_And_Documentation_Policy.md#document-roles)
 delimitează ghidurile, feedback-ul și dovezile; [rapoartele](../../artifacts/reports/README.md)

@@ -11,19 +11,18 @@ independent al testului și contractul sursei înainte de a accepta o lacună.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Cohort["Teste"] -->|rulează| Code["Cod"]
-    Code -->|produce| Counts["Contoare"]
-    Counts -->|susțin| Review["Revizie"]
-    Review -->|ghidează| Work["Feedback"]
+    Run["Rulare Java"] -->|execută| Code["Clase"]
+    Code -->|emit semnale| Counts["JaCoCo"]
+    Run -->|înregistrează| Native["Surefire"]
+    Counts -->|localizează| Review["Revizie"]
+    Native -->|delimitează| Review
 ```
 
 <details>
-<summary><strong>Legendă: execuție măsurată și sens revizuit</strong></summary>
+<summary><strong>Legendă — contoare și verdicte native</strong></summary>
 
-- Săgețile descriu un singur reper de sursă și o selecție Java.
-- JaCoCo înregistrează execuția. Revizuiește aserțiunile pentru a stabili ce protejează testul.
-- Inventarul revizuit și rezultatele Surefire stabilesc axele de dovadă și numărul invocărilor.
-- Feedback-ul păstrează sursa, contorul, responsabilul și dovada cerută înaintea acceptării unei lacune.
+- JaCoCo înregistrează semnale de execuție. Surefire consemnează invocările și verdictele testelor.
+- Compară contoarele cu sursa și oracolul independent. Folosește ambele rezultate pentru a delimita afirmația la selecția executată.
 
 </details>
 
@@ -55,15 +54,16 @@ stabilește modulul responsabil și nivelul dovezii pentru fiecare clasă din su
 locale implicite. Suita `atf-governance` are propria axă. O clasă care combină
 verificări unitare și de componentă este încadrată la componentă.
 
-- `coverage/cohorts.json` reconciliază invocările Surefire originale după clasa responsabilă și le împarte între `unit`, `component` și `governance`. Fiecare invocare aparține unei singure axe.
-- Diferențele dintre suite și inventar opresc generarea planului. Dovezile native lipsă sau necorelate fac rularea incompletă.
-- Procentele JaCoCo descriu selecția Java combinată. Pentru a compara acoperirea între selecții, păstrează separat fișierele native și folosește aceleași clase principale și același bytecode.
-- Raportul unui modul include clasele principale ale acelui modul; execuția între module cere date reunite din același reper.
-- Procesele JVM copil rămân implicit în afara agentului Surefire; testele lor trecute pot lăsa lacune în acoperirea părintelui.
+| Dovadă | Ce stabilește |
+|---|---|
+| Inventarul revizuit de suite și clase | Modulul responsabil și axa fiecărei clase selectate |
+| cohorts.json și XML-ul Surefire original | O axă pentru fiecare invocare (unitară, componentă sau guvernanță) |
+| Raportul JaCoCo al modulului | Contoare pentru clasele principale ale acelui modul |
+| Date exec compatibile, reunite | Acoperire între module la aceeași revizie a sursei |
 
-Nu este activat un prag numeric de acoperire. Datele de execuție lipsă, rapoartele
-absente sau diagnosticele de nepotrivire a claselor fac măsurarea declarată incompletă.
-O compilare reușită nu demonstrează singură că măsurarea este completă.
+Păstrează fișierele native separat când compari selecții. Folosește același bytecode principal și aceeași sursă. Procesele JVM copil rulează de regulă în afara agentului Surefire.
+
+O nepotrivire între suită și inventar oprește planificarea. Dovezile native lipsă sau necorelate, fișierele de acoperire absente și nepotrivirile claselor fac rularea incompletă. Acoperirea se măsoară fără prag numeric.
 
 <a id="reproducible-use"></a>
 ## Utilizare reproductibilă
@@ -119,7 +119,7 @@ Păstrați HTML, XML/CSV și exec în pachetul înregistrat al rulării sau arhi
 originală, conform [contractului artefactelor](../../artifacts/README.md#governed-test-runs).
 
 Rapoartele Extent selectate își păstrează tipul publicării. [Feedback-ul](../feedback/README.md)
-păstrează acceptanța în așteptare; măsurările finalizate rămân dovezi externe.
+consemnează lacunele deschise cu sursa, contorul, responsabilul și dovada cerută. Păstrează măsurările finalizate în dovezile externe.
 
 Pentru [colecțiile API](../../atf-api/README.md#collection-validation), comparați
 selecția păstrată cu cea extinsă pe aceleași clase principale finale. Păstrați

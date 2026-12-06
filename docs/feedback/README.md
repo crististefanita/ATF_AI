@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-QUALITY-GUIDES-EN
+    status: ACTIVE
+    base: 787f1e7239fecc17aeb955cd6a0386439c619f1c
+    expires: 2027-01-05
+    reason: Reject hidden quality guidance, exposed recipes and conflation of coverage counters with native verdicts.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-QUALITY-GUIDES-RO
+    status: ACTIVE
+    base: 834525031beda80771eb618dbe694b3468e11f69
+    expires: 2027-01-05
+    reason: Reject hidden quality guidance, exposed recipes and conflation of coverage counters with native verdicts.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-MAINTAINER-GUIDES-EN
     status: ACTIVE
     base: f7929bfeb3bb83380947343874fd8e62a2672362

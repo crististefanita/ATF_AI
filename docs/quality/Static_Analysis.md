@@ -1,9 +1,7 @@
 <a id="static-analysis-and-actionable-code-review"></a>
 # Analiză statică și revizuire acționabilă a codului
 
-Analiza statică oferă constatări candidate pentru corectitudine, mentenabilitate
-și arhitectură. Leagă fiecare constatare de sursa exactă, regulă și raportul
-original. Verifică efectiv codul înainte de acceptarea recomandării.
+Folosește rapoartele analizoarelor ca să găsești candidați pentru revizie. Consultă [domeniul instrumentelor](#tools-and-proof-boundaries), apoi alege [traseul auditului](#maintained-audit-command). Leagă deciziile de revizia sursei, regula exactă și raportul original.
 
 <a id="audit-process"></a>
 <a id="from-observation-to-a-decision"></a>
@@ -12,19 +10,17 @@ original. Verifică efectiv codul înainte de acceptarea recomandării.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Sursă fixată"] -->|analizează| Tools["Analizoare fixate"]
-    Tools -->|produce| Evidence["Rapoarte originale"]
-    Evidence -->|fundamentează| Review["Revizuire pe cod"]
-    Review -->|informează| Decision["Feedback / remediere"]
+    Source["Sursă"] -->|limitează| Tools
+    Tools["Unelte"] -->|emit| Evidence
+    Evidence["Rapoarte"] -->|susțin| Review
+    Review["Triere"] -->|notează| Decision["Decizie"]
 ```
 
 <details>
-<summary><strong>Legendă: execuție, dovezi și revizuire</strong></summary>
+<summary><strong>Legendă — dovezi native și decizie</strong></summary>
 
-- Săgețile descriu un singur reper de sursă.
-- Procesul reușit al analizorului confirmă execuția; constatările cer revizuire.
-- Cazul remediat primește o rulare separată.
-- Păstrează rezultatul anterior și distinge defecte confirmate, modele justificate, fals pozitive și recomandări din afara scopului curent.
+- Analizoarele fixate produc observații legate de revizia sursei. Responsabilul verifică fiecare constatare pe cod.
+- Consemnează decizia și păstrează raportul original. O remediere primește o reverificare nativă separată.
 
 </details>
 
@@ -59,6 +55,7 @@ ArchUnit este o dependență de test a [guvernanței](../../atf-governance/pom.x
 - Separă constatările main de test; un fixture invalid intenționat este dovadă utilă când este revizuit.
 - Revizuiește bytecode-ul generat de Lombok și convențiile de proprietate imuabilă înainte de acceptarea avertismentului.
 - Citește aserțiunile duplicate în context: așteptările independente pot proteja contracte diferite.
+- Clasifică fiecare constatare revizuită ca defect confirmat, tipar justificat, fals pozitiv sau recomandare în afara domeniului.
 - Adaugă constatarea acceptată în [feedback](../feedback/README.md), cu responsabil, impact și remediere verificabilă.
 - Reverifică comportamentul modificat cu testele existente relevante și păstrează ambele rezultate ale analizoarelor.
 
@@ -84,11 +81,12 @@ procesare sau intrările incomplete se consemnează ca analiză incompletă.
 Zero constatări parsate nu este suficient. Nu se acceptă suprimări sau excluderi
 generale pentru creșterea notei.
 
-Pe combinația Windows/JDK revizuită, lansarea Java directă a procesului copil
-pierde argumente Unicode. Prima rulare SpotBugs eșuează astfel înaintea analizei;
-rularea separată din staging ASCII confirmă analiza în acel mediu. Păstrează
-limita explicită la notarea portabilității. Configurația relativă singură nu
-certifică orice combinație de lansator și sistem de fișiere.
+<details>
+<summary><strong>Observație păstrată despre lansarea pe Windows</strong></summary>
+
+O rulare SpotBugs revizuită pe Windows/JDK s-a oprit înaintea analizei când procesul Java copil a pierdut argumente Unicode. O rulare separată cu o locație ASCII a calificat acea invocare. Păstrează ambele rezultate cu mediile lor originale.
+
+</details>
 
 Păstrează dovezile selectate în arhiva externă a reviziei, conform
 [ghidului rapoartelor](../../artifacts/reports/README.md). Rezultatele generate ale
@@ -140,25 +138,25 @@ fiecare producător. Păstrează XML-ul nativ anterior în preexisting înaintea
 producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică și
 identitatea claselor de pornire față de compilarea copiei după fiecare fază.
 
+<a id="native-audit-outcomes"></a>
+### Stările auditului nativ
+
 | Rezultat nativ | Starea auditului | Ieșire |
 |---|---|---:|
 | Producători compleți și teste selectate trecute; pot rămâne observații | COMPLETE | 0 |
 | Eșec real sau test selectat sărit | GOVERNANCE_FAILED | 1 |
 | Raport absent/invalid, eroare de procesare, sursă sau executabil schimbat | INCOMPLETE | 2 |
 
-Înregistrările RUNNING descriu lucru neîncheiat și nu califică execuția.
-Inventarele Checkstyle și CPD trebuie să corespundă surselor fixate main/test;
-SpotBugs trebuie să includă ambele ieșiri compilate. PMD nu enumeră fișierele fără
-constatări; scopul său se bazează pe configurația validată și producătorul încheiat.
-
-<details>
-<summary><strong>Compilează și rulează auditul menținut</strong></summary>
+O înregistrare `RUNNING` descrie lucru neîncheiat. Checkstyle și CPD compară listele de intrări cu sursele main/test fixate. SpotBugs acoperă ambele ieșiri compilate. Domeniul PMD rezultă din configurația validată și execuția finalizată.
 
 Cerințe: mediul JDK/Maven menținut, Git și MAVEN_HOME sau opțiunea explicită
 --maven-home. Alege un director nou de dovezi în afara copiei surselor.
 Folosește un depozit Maven separat pentru fiecare copie rulată în paralel.
 Pregătirea și auditul folosesc același depozit în acea copie, astfel încât Windows
 să încarce JAR-urile publicate fără reinstalări din altă copie. Argumentele Maven arbitrare sunt respinse.
+
+<details>
+<summary><strong>Compilează și rulează auditul menținut</strong></summary>
 
 ```powershell
 $auditRepo = [IO.Path]::GetFullPath("../quality-maven-001")

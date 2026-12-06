@@ -42,6 +42,24 @@ așteptat. Constatările necunoscute rămân neclasificate.
 <a id="testng-and-inventory"></a>
 ### TestNG și inventar
 
+Revizuiește declarația, selecția și rezultatul ca fapte distincte.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Suite["Suită XML"] -->|selectează| Method["Metodă TestNG"]
+    Method -->|apare în| Inventory["Inventar AST"]
+    Method -->|produce| Native["XML Surefire"]
+```
+
+<details>
+<summary><strong>Legendă — identitate declarată și rezultat nativ</strong></summary>
+
+- Controlul AST compară identitățile metodelor declarate. Suita XML selectează execuția.
+- Surefire furnizează rezultatele native ale invocărilor. Consultă aserțiunile și rularea pentru a evalua comportamentul.
+
+</details>
+
 - Anotările TestNG întreținute din sursă trebuie să omită `enabled` sau să
   folosească literalul `true` (parantezele sunt permise). Indicatorii dezactivați
   sau indirecți pică guvernanța sursei; cazurile imbricate/manuale revizuite păstrează limita explicită.
@@ -159,15 +177,16 @@ sau externe; aceasta nu reactivează raportarea framework-ului. Dovezile istoric
 <a id="maintainability-and-exceptions"></a>
 ## Mentenabilitate și excepții
 
-Revizuiește coeziunea pachetelor, metodele/clasele mari și creșterea resurselor
-acolo unde are loc schimbarea. Măsurătorile sunt semnale pentru inspecția
-responsabilului, nu note de calitate sau limite universale moștenite.
+Inspectează metodele și clasele mari și creșterea resurselor la responsabilul schimbării. Folosește fiecare măsurătoare ca semnal de revizie.
 
-Când datoria existentă necesită o excepție, numește în feedback sursa sau
-inventarul exact, responsabilul, problema observată, criteriul de reparare
-și expirarea/declanșatorul revizuirii. Nu crește un prag doar pentru a accepta
-creșterea. Elimină excepția când sursa dispare sau condiția de închidere/expirare
-este îndeplinită; excepțiile învechite sau mai ample trebuie respinse la revizuire.
+| Decizie | Ce păstrezi |
+|---|---|
+| Verifici coeziunea sau creșterea | Locația sursei, măsura și impactul asupra contractului responsabil |
+| Accepți o excepție delimitată | Inventar exact, responsabil, problemă, criteriu de remediere și expirare sau revizie |
+| Închizi o excepție | Eliminarea sursei, acceptanța demonstrată sau expirarea |
+| Respingi o excepție | Înregistrare depășită sau domeniu extins |
+
+Păstrează pragul când singura justificare este creșterea.
 
 Compatibilitatea Java urmează contractul compilatorului din
 [POM-ul părinte](../../../pom.xml). Aliniază verificările dependențelor și sursei
