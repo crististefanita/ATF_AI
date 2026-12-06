@@ -28,7 +28,7 @@ public final class DocumentationReadabilityRules {
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)",
             Pattern.CASE_INSENSITIVE);
-    private static final Set<String> SHELL_LANGUAGES = Set.of(
+    static final Set<String> SHELL_LANGUAGES = Set.of(
             "powershell", "pwsh", "bash", "sh", "shell", "console", "cmd", "bat", "zsh");
 
     private DocumentationReadabilityRules() { }

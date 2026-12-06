@@ -45,6 +45,7 @@ Fișierele README și șabloanele rămân sursă chiar în zona de artefacte. Nu
 | `DOC-POLICY-FLOW` | Hărți de politică vizibile în secțiunile lor, cu un bloc separat și pliat de referințe. | Decizia și întoarcerea la responsabil sau limita reviziei portabile |
 | `DOC-GUIDE-LEGEND-BRIEF` | Folosește 2–4 puncte directe de 3–25 de cuvinte în legendele strategiei, arhitecturii și politicii. | Sensul săgeților, responsabilul și limita dovezii |
 | `DOC-GUIDE-DISCLOSURE` | Păstrează secțiunile principale vizibile. Colapsează separat legendele și rețetele. | Ordinea implicită a lecturii |
+| `DOC-GUIDE-RECIPE` | Colapsează rețetele shell din ghidurile de execuție și cele tematice. Lasă condițiile și dovada la vedere. | Maven, Node și pregătire PowerShell |
 | `DOC-TABLE-001` | Celulele de proză normativă au maximum 140 de caractere vizibile și 22 de cuvinte. | Echilibrul coloanelor și împachetarea la 900 și 1440 px CSS |
 | `DOC-REVIEW-001` | Exact un H1, fără salturi descendente între niveluri și cu limbaj la fiecare bloc de cod. | Ierarhia titlurilor și exemplele executabile |
 
@@ -134,9 +135,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — când se aplică dovada</strong></summary>
 
-- Revizia și selecția rulării fixează ce s-a observat și unde.
-- Revizia compară afirmația cu observația. O nepotrivire lasă o lacună activă.
-- Dovada păstrată își menține domeniul chiar dacă o verificare ulterioară trece.
+- Compară revizia sursei, selecția exactă și rezultatul original cu afirmația.
+- O observație potrivită își păstrează domeniul. Un criteriu neîndeplinit rămâne în feedback-ul activ.
 
 </details>
 

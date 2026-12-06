@@ -25,6 +25,14 @@ flowchart LR
 
 </details>
 
+Folosește tabelul pentru a alege ce inspectezi. Controalele de sursă, observațiile din browser și revizia edițiilor furnizează dovezi distincte.
+
+| Revizie | Compară | Păstrează |
+|---|---|---|
+| Sursă | Afirmația cu codul, POM-ul sau resursa | Contractul selectat și rezultatul nativ |
+| Randare | Ambele ediții cu zonele colapsabile închise și extinse | Capturi și geometrie legate de sursă |
+| EN/RO | Sens, condiții, legături și relațiile diagramelor | Înregistrarea reviziei în pereche și rezultatele native |
+
 <a id="selective-adoption-from-the-archive-and-j0"></a>
 <a id="adopting-reviewed-rules"></a>
 ## Adoptarea regulilor revizuite
@@ -112,6 +120,7 @@ mutați invariantul cu aceleași controale negative și reparate, nu după lungi
 |---|---|---|
 | DocumentationTechnologyRules | Declarații POM active, domenii și legături către responsabili | Controalele cataloagelor rădăcină și de modul |
 | DocumentationReadabilityRules | Proza vizibilă și comenzile colapsate | Controale dens/concis și deschis/închis |
+| [DocumentationPresentationRules](../../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) | Hărți vizibile, legende și rețete shell colapsate | Relații lipsă, ascunse sau redirecționate și remedieri |
 | DocumentationEditionRules | Căi pereche, topologie și fapte protejate | Perechi lipsă, schimbate și reparate |
 | DocumentationTranslationRules | Indicii de limbă și revizia integrală | Revizie legată de sursă și controale de traducere |
 | [DocumentationExecutionRules](../../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Selecții Maven și valori implicite | Intrări greșite și selecții remediate |

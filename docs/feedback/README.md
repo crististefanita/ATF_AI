@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-EXECUTION-GUIDES-EN
+    status: ACTIVE
+    base: d85dbfa91d39a025ddd721ac8aaa12930cee180e
+    expires: 2027-01-05
+    reason: Reject exposed recipes and incorrect execution, evidence and verification relationships.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-EXECUTION-GUIDES-RO
+    status: ACTIVE
+    base: 752f20e78fbe5ad0fbb4bb8b0718cfd5cd620e1d
+    expires: 2027-01-05
+    reason: Reject exposed recipes and incorrect execution, evidence and verification relationships.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-READER-GUIDES-EN
     status: ACTIVE
     base: e68c569e8f98c8f33272dd5c91b372b41b5da13a

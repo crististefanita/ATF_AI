@@ -296,6 +296,11 @@ public final class GovernanceFiles {
                 "A policy section lost its visible review flow, decision path or local source references.",
                 "Restore the horizontal graph in its owning section, including the decision and feedback loop. Keep the adjacent legend and source links in separate closed disclosures.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-GUIDE-RECIPE",
+                "An executable command or shell setup interrupts the default reading path.",
+                "Restore a closed details block with a summary naming the action. Keep its prerequisites and expected evidence visible.",
+                "docs/governance/guides/Documentation_Contracts.md#execution-recipes-and-retained-scope",
+                "DocumentationReadabilityRulesTest");
         help(result, "DOC-GUIDE-DISCLOSURE DOC-GUIDE-FLOW DOC-GUIDE-LEGEND-BRIEF DOC-POLICY-ROUTES",
                 "A decision, source relationship or supporting route is difficult to find in the owning guide.",
                 "Restore the open section and diagram. Check arrow roles against code and POMs. Keep 2–4 short legend bullets and route detailed rules to the topical owners.",

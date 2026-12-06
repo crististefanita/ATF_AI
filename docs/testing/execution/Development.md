@@ -21,9 +21,12 @@ Pentru profilurile guvernate, apelează [orchestratorul](../Testing.md#governed-
 din checkout-ul curat. El pregătește copii temporare și păstrează rezultatele
 indexate în directorul ignorat artifacts/runs al apelantului.
 
-Începe din rădăcina reactorului de dezvoltare. Rezolvă suprascrierea opțională
-ATF_WORK_ROOT oferită de apelant sau derivă un director de lucru vecin din
-locația curentă a proiectului:
+Pentru o rulare manuală, pornește din rădăcina reactorului de dezvoltare. Rezolvă căile externe înainte de a crea directoare. Alege o copie de validare unică și intră în rădăcina reactorului ei pentru Maven.
+
+Folosește `ATF_WORK_ROOT` sau directorul vecin `.atf-work`. Păstrează-l în afara ambelor checkout-uri sursă. Variabilele de mai jos pregătesc shell-ul pentru lucrul manual.
+
+<details>
+<summary><strong>Rezolvă căile externe pentru validare</strong></summary>
 
 ```powershell
 $projectRoot = (Get-Location).Path
@@ -38,12 +41,9 @@ $mavenCache = Join-Path $workRoot 'cache/m2'
 $evidenceRoot = Join-Path $workRoot 'runs'
 ```
 
-Verifică dacă rădăcina de lucru rezolvată este în afara ambelor checkout-uri de surse
-înainte de a crea directoare. Alege un subdirector unic al validation pentru fiecare
-instantaneu; intră în rădăcina reactorului său înainte de comenzile din [Testare](../Testing.md).
-Aceste variabile pregătesc shell-ul, fără să configureze framework-ul. În feedback,
-`${ATF_WORK_ROOT}/...` desemnează o cale sub această rădăcină externă rezolvată;
-este o notație portabilă de proveniență, nu o cale PowerShell literală.
+</details>
+
+În feedback, `${ATF_WORK_ROOT}/…` desemnează o locație sub rădăcina externă rezolvată. Folosește calea efectivă în PowerShell.
 
 <a id="checkpoint-workflow"></a>
 ## Fluxul punctelor de control
@@ -51,18 +51,18 @@ este o notație portabilă de proveniență, nu o cale PowerShell literală.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Edit["Inspectați și editați"] -->|fixează| Stage["Fixați sursa"]
-    Stage -->|validează| Verify["Verificări și revizie"]
-    Verify -->|publică| Sync["Commit și sincronizare"]
+    Edit["Editare"] -->|fixează| Stage["Instantaneu"]
+    Stage -->|verifică| Verify["Verificare"]
+    Verify -->|publică| Sync["Sincronizare"]
     Verify -. eșec .-> Edit
     Sync -. divergență .-> Stage
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — revizia punctului de control</strong></summary>
 
-- Săgețile arată succesiunea punctelor de control.
-- Revenirea punctată necesită corecție sau reconciliere și validare repetată; sincronizarea urmează revizuirii sursei și confirmării unei stări live compatibile.
+- Traseul continuu duce instantaneul izolat prin verificare până la sincronizare.
+- O verificare eșuată revine la editare. Divergența cere un instantaneu nou și o nouă verificare.
 
 </details>
 

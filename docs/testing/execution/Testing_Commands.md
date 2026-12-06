@@ -17,24 +17,36 @@ Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează țint
 | Pregătești un browser real pentru fixture-urile locale | [Pregătirea browserelor](#browser-preparation-and-checks) |
 | Consulți sau publici dovezile Extent | [Acceptanța raportării](#reporting-acceptance) |
 | Califici ambele ediții ale documentației | [Calificarea perechii EN/RO](../../governance/Readme_Editions.md#paired-edition-qualification) |
+| Verifici pachetul unei rulări existente | [Execuție independentă](#standalone-execution) |
+| Măsori acoperirea execuției Java | [Acoperire](#coverage-audit) |
 
 <a id="standalone-execution"></a>
 ## Execuție independentă
 
-Invocă punctul de intrare menținut din rădăcina unui checkout cu sursa comisă.
-Acesta regăsește un profil aprobat în catalogul local, verifică ancorele de sursă
-de încredere și hash-urile, apoi gestionează execuția izolată și colectarea
-dovezilor.
+Rulează lansatorul din rădăcina depozitului. Inspectează o versiune de lucru cu `--plan`. Pentru execuție, înregistrează sursa într-un commit și pornește dintr-un checkout curat.
 
-Pregătește Git, Node.js `>=24.22.3 <25`, un JDK 21 complet și Maven și folosește mediile
-pregătite mai jos pentru execuția în browser. Lansatorul acceptă nume de profil
-și --plan, folosind argumente fixe ale comenzilor din catalogul menținut.
-Modul separat `--verify <run-id>` verifică țintele și hash-urile înregistrate ale unei rulări existente.
+Consultă planul JSON înainte de rulare. După execuție, verifică pachetul existent folosind ID-ul de rulare generat.
 
-Folosește JAVA_HOME sau un JDK în PATH și setează MAVEN_HOME pentru quality. Opțiunea
-ATF_WORK_ROOT alege un director existent pentru clonele temporare, în afara
-checkout-ului (altfel se folosește directorul temporar al sistemului de operare).
-ATF_MAVEN_REPO selectează un cache Maven furnizat de apelant.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Profile["Profil"] -->|inspectează| Plan["Plan JSON"]
+    Profile -->|execută| Run["Rulare în copie"]
+    Run -->|produce| Bundle["Pachet rulare"]
+    Bundle -->|verifică| Integrity["Integritate"]
+```
+
+<details>
+<summary><strong>Legendă — plan, execuție și verificare</strong></summary>
+
+- Planificarea rezolvă comenzile aprobate, amprentele surselor și limitele de timp. Execuția are propriul mod.
+- Verificarea controlează căile și amprentele înregistrate. Consultă rezultatele native pentru a stabili ce controale au trecut.
+
+</details>
+
+Pregătește Git, Node.js `>=24.22.3 <25`, un JDK 21 complet și Maven. Setează `JAVA_HOME` sau folosește JDK-ul din `PATH`. Setează `MAVEN_HOME` pentru quality.
+
+`ATF_WORK_ROOT` alege un director existent în afara checkout-ului pentru copii temporare. Implicit se folosește directorul temporar al sistemului. `ATF_MAVEN_REPO` alege cache-ul Maven al apelantului.
 
 Fiecare etapă obișnuită are o limită de 60 de minute. Auditul de calitate are
 130 de minute pentru cei patru producători cu limite proprii și pregătirea
@@ -63,6 +75,16 @@ node tools/testing/run.mjs component
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
+```
+
+</details>
+
+<details>
+<summary><strong>Verifică dovezile unei rulări existente</strong></summary>
+
+```powershell
+$runId = Read-Host 'Run ID'
+node tools/testing/run.mjs --verify $runId
 ```
 
 </details>

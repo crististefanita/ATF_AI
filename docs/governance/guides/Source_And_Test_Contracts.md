@@ -5,6 +5,12 @@ Verifică sursa executabilă, responsabilitatea testelor și izolarea consumator
 
 [Sinteza politicii](../Code_And_Documentation_Policy.md)
 
+| Decizie | Punct de intrare |
+|---|---|
+| Revizuiești un test existent | [Oracol și curățare](#oracle-and-cleanup) |
+| Schimbi selecția sau identitatea unui test | [TestNG și inventar](#testng-and-inventory) |
+| Schimbi cod, pachet sau dependență | [Contracte executabile](#executable-code-contracts) și [responsabilitate](#verification-source-ownership) |
+
 <a id="existing-test-quality"></a>
 ## Calitatea testelor existente
 
@@ -15,6 +21,9 @@ canonic și o selecție întreținută de reverificare. Urmează
 cauzele sugerate. Cazurile negative potrivesc tokenul regulii emise și detaliul
 cerut; un prefix înrudit sau un cod menționat în conținut nu stabilește eșecul
 așteptat. Constatările necunoscute rămân neclasificate.
+
+<a id="oracle-and-cleanup"></a>
+### Oracol și curățare
 
 - Precizează comportamentul protejat, rezultatul observabil și un caz util
   de eșec. Aserțiunile trebuie să distingă rezultatul intenționat de unul plauzibil greșit.
@@ -29,6 +38,10 @@ așteptat. Constatările necunoscute rămân neclasificate.
 - Restaurează proprietățile schimbate, starea motorului și listener-ele prin
   curățare care rulează și după eșec. Nu transforma o excepție neașteptată într-un test trecut.
 - **Concurență** — Coordonează evenimentul observat printr-un punct de întâlnire cu limită de timp. Reține ordinea identităților și erorile și garantează curățarea. Păstrează oracolul de timeout când investighezi planificarea.
+
+<a id="testng-and-inventory"></a>
+### TestNG și inventar
+
 - Anotările TestNG întreținute din sursă trebuie să omită `enabled` sau să
   folosească literalul `true` (parantezele sunt permise). Indicatorii dezactivați
   sau indirecți pică guvernanța sursei; cazurile imbricate/manuale revizuite păstrează limita explicită.
