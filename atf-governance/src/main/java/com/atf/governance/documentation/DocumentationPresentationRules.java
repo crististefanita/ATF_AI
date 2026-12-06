@@ -24,7 +24,7 @@ public final class DocumentationPresentationRules {
     static final String POLICY = "docs/governance/Code_And_Documentation_Policy.md";
     static final String EDITION_GUIDE = "docs/governance/Readme_Editions.md";
     static final String ARCHITECTURE = "docs/architecture/Architecture.md";
-    private static final String STRATEGY = "docs/testing/Testing.md";
+    private static final String STRATEGY = "docs/testing/ATF_TestingStrategy.md";
     static final String COOKBOOK = "docs/testing/execution/Testing_Commands.md";
     static final String DEVELOPMENT = "docs/testing/execution/Development.md";
     static final String WRITING_GUIDE = "docs/governance/guides/Documentation_Contracts.md";

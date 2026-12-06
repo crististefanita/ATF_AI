@@ -6,7 +6,7 @@
 
 | Întrebare | Responsabil |
 |---|---|
-| Ce comportament trebuie să observe verificarea? | [Strategia de testare](Testing.md) |
+| Ce comportament trebuie să observe verificarea? | [Strategia de testare](ATF_TestingStrategy.md) |
 | Care sunt modulul, fixture-ul și suita responsabile? | [Responsabilitatea modulelor și testelor](Module_Test_Ownership.md) |
 | Cum rulez verificarea selectată? | [Rețete de execuție](execution/Testing_Commands.md) |
 | Cum proiectez un oracol independent? | [Proiectarea testelor](../governance/guides/practices/Test_Design_Best_Practices.md) |

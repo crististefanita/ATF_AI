@@ -158,3 +158,34 @@ testChanges:
 [Guvernanța comună](../governance/shared/README.md) descrie responsabilitatea implementării și acceptanța nativă.
 
 </details>
+
+<details>
+<summary><strong>Control de revizuire pentru strategia canonică de testare</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-ATLAS-TESTING-STRATEGY-EN
+    status: ACTIVE
+    base: b94122ae08d581c7d50760ce5fee1f2f351cfbf3
+    expires: 2027-01-03
+    reason: Verify the canonical testing strategy and preserve existing documentation routes.
+    proof: mvn -o -B -ntp -pl atf-governance -am "-Dtest=DocumentationStructureGovernanceTest,DocumentationGovernanceTest,DocumentationEditionGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=b94122ae08d581c7d50760ce5fee1f2f351cfbf3" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
+  - id: AI-ATLAS-TESTING-STRATEGY-RO
+    status: ACTIVE
+    base: eda8e0b1d5b41254023f2a02fbfe7f2d7eaab04a
+    expires: 2027-01-03
+    reason: Verify the canonical testing strategy and preserve existing documentation routes.
+    proof: mvn -o -B -ntp -pl atf-governance -am "-Dtest=DocumentationStructureGovernanceTest,DocumentationGovernanceTest,DocumentationEditionGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=eda8e0b1d5b41254023f2a02fbfe7f2d7eaab04a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
+```
+
+</details>
