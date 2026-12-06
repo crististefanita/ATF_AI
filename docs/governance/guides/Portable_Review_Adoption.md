@@ -5,6 +5,7 @@ retains candidates and repair hints; the target's maintained tests still own
 acceptance. [Invocation and exits](#portable-review-execution)
 define the executable boundary.
 
+<a id="from-observation-to-an-owned-rule"></a>
 ## From observation to an owned rule
 
 Requirement GOV-PORTABLE-002: qualify source scope and triage actual candidates
@@ -14,17 +15,16 @@ report, exact source identities and the reason for each decision.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Captured source"] -->|produces| Review["Review candidates"]
-    Review -->|informs| Decision["Owner triage"]
-    Decision -->|qualifies| Gate["Local gate"]
+    Source["Snapshot"] -->|yields| Review
+    Review["Candidates"] -->|routes| Decision
+    Decision["Owner"] -->|qualifies| Gate["Local gate"]
 ```
 
 <details>
-<summary><strong>Legend: adoption decisions</strong></summary>
+<summary><strong>Legend — candidates and local adoption</strong></summary>
 
-- Arrows describe the review process.
-- The owner classifies candidates and proves the proposed local rule with positive, negative and repaired cases.
-- The CLI does not make adoption decisions or modify a consumer project.
+- Portable review captures source and reports candidates. The target owner decides which rule fits.
+- An adopted gate needs passing, failing and repaired controls for the same scope.
 
 </details>
 
@@ -157,6 +157,16 @@ adoption work and the [module guide](../../../atf-governance/README.md) for rule
 
 Run from the reactor root with JDK 21, governance classes and the pinned Governance Kit and Core archives. Source admission rejects an empty Java inventory, links, output reuse and observed source drift.
 
+The exit describes the source review. Open the retained report to see the actual findings and their scope.
+
+| Exit | Reported status | Next decision |
+|---|---|---|
+| 0 | NO_CANDIDATES | Review the declared scope |
+| 1 | REVIEW_REQUIRED | Inspect candidates with the target owner |
+| 2 | INCOMPLETE or rejected input | Preserve the refusal and repair the source or options |
+
+Choose a fresh external output with an existing parent. Use the normal gate for module publication. The build recipe prepares the optional reader with skipTests.
+
 <details>
 <summary><strong>Build and invoke portable source review</strong></summary>
 
@@ -181,18 +191,6 @@ $governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @(
 java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
 ```
 
-Use a new external output with an existing parent. Paths are caller-supplied;
-the project need not live in this workspace. The ordinary gate remains required
-for publishing this module; skipTests above only prepares the optional reader.
-
-| Exit | Meaning | Next decision |
-|---|---|---|
-| 0 | No candidates in the declared rules | Review scope and remaining proof limits |
-| 1 | Inspection completed with candidates | Triage source, baseline and owner |
-| 2 | Inspection incomplete or inputs rejected | Preserve the refusal and repair inputs |
-
-Retain source.json, review.json, captured source, producer JAR hash and executing
-JDK identity. The report's owner route refers to this producer contract, not an
-invented document inside the inspected project.
-
 </details>
+
+When the command creates a capture, retain source.json, review.json, captured source, the producer JAR digest and the executing JDK. An early input refusal can stop before either JSON file is written. Keep the original error and exit.

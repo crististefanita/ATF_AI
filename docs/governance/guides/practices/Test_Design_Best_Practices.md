@@ -10,24 +10,22 @@ observed result. Use only the layers the subject needs.
 <a id="purpose-before-mechanics"></a>
 ## Purpose before mechanics
 
+Read from the test’s intent to its assertion. The fixture lifecycle brackets that path.
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Fixture["Context"] -->|prepares| Test["Test"]
-    Test -->|invokes| Flow["Action"]
-    Flow -->|observes| State["Result"]
-    State -->|supplies| Validate["Validation"]
-    Validate -->|records| Verdict["Evidence"]
+    Test["Test"] -->|calls| Act
+    Act["Action"] -->|returns| Observed
+    Observed["Observed"] -->|feeds| Validate
+    Validate["Validation"] -->|decides| Verdict["Verdict"]
 ```
 
 <details>
-<summary><strong>Legend: responsibility and evidence</strong></summary>
+<summary><strong>Legend — from action to verdict</strong></summary>
 
-- Arrows show verification order.
-- Action may be a direct call, a service operation or a flow; the observed result stays separate from its expected value.
-- The fixture precedes the action and releases context when the invocation ends.
-- The flow supplies observations; validation compares them with an independent expected result.
-- Reporting preserves the verdict and limits rather than replacing the oracle.
+- A fixture prepares and releases context. The action may be a direct call, service or flow.
+- Validation owns the expected value and comparison. Reporting retains the verdict and its scope.
 
 </details>
 
@@ -207,20 +205,17 @@ The [static-analysis process](../../../quality/Static_Analysis.md) supplies size
 duplication candidates for review, without treating line counts as correctness.
 
 <a id="additional-e2e-decision"></a>
-## Proof before an additional journey
+<a id="proof-before-an-additional-journey"></a>
+## Qualify existing journeys
 
-An additional E2E needs a named business gap that the existing journeys and
-lower-level checks cannot establish. Record the target, identities, observable
-result and cleanup before selecting that execution boundary.
+Use the existing journeys for claims that need deployed application state. Record target, identity, observable result and cleanup. Use smaller checks for contracts that establish the claim locally.
 
 The existing registration submission contracts now challenge both factory routes
 with a required-field failure. They verify the original cause, no later field
 writes and zero submissions, without a browser. That proves local stop behavior;
 the existing journeys remain responsible for real registration and profile state.
 
-Keep the gap and proof plan in [feedback](../../../feedback/README.md).
-Add a journey after reviewing the gap and controlled environment, then update
-the executable inventory, owning suite and EN/RO guidance together.
+Record an unmet proof criterion and its scope in [feedback](../../../feedback/README.md). Keep native journey outcomes separate by provider and deployment.
 
 [Local API collection validation](../../../../atf-api/README.md#collection-validation)
 illustrates this model: the test names the condition, the fixture builds the

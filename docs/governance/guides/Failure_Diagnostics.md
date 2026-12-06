@@ -1,5 +1,6 @@
 # Understanding and repairing a governance failure
 
+<a id="read-the-evidence-before-changing-the-rule"></a>
 ## Read the evidence before changing the rule
 
 Requirement GOV-DIAG-001: a supported governance finding MUST preserve observed
@@ -16,18 +17,17 @@ editions. This is existing test support, with no runtime service or rule module.
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Finding["Finding and owner"] -->|reproduces| Cause["Reproduce and inspect"]
-    Cause -->|repairs| Repair["Repair and recheck"]
-    Repair -->|records| Feedback["Scoped feedback"]
-    Repair -. still fails .-> Cause
+    Finding["Finding"] -->|reproduce| Inspect
+    Inspect["Inspect"] -->|choose| Repair
+    Repair["Repair"] -->|verify| Recheck["Recheck"]
+    Recheck -. fails .-> Inspect
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — original evidence and recheck</strong></summary>
 
-- Arrows show a correction based on observed evidence.
-- A failed recheck returns to investigation; a suggested repair becomes verified only through inspection and execution.
-- Feedback closes only the demonstrated acceptance criteria.
+- Follow the original finding to its rule and owner. Inspect the cause before applying a repair hint.
+- A failed recheck returns to inspection. Record the observed scope and outcome in feedback.
 
 </details>
 
@@ -39,12 +39,8 @@ flowchart LR
 | Failure meaning | Why the supported rule matters | Check its boundary against current source |
 | Repair hint | A correction to investigate | Reproduce before changing the source or owner guide |
 | Owner | Canonical project-relative contract path/fragment | Read the contract and implementation together |
-| Recheck | Maintained selection from an isolated reactor root | Execute the affected guard and inspect the result |
 
-Order, repeated findings and multiline details are preserved. Only repeated
-recheck commands are collapsed. Line numbers are shown only when supplied by the
-producer; file/suite findings remain at that scope. An empty list means no
-findings were supplied, not that every guard ran.
+The report preserves the order, repeated findings and multiline observations. The shared recheck list follows all findings and prints each maintained Maven selection once. Run the relevant selection from an isolated reactor root. Line numbers come from the producer. An empty list describes this invocation.
 
 An actual IMPORT-WILDCARD finding retains its Java path and rule token, explains
 explicit imports, links the [import owner](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
@@ -130,7 +126,7 @@ formatter does not convert every exception into a classified result.
 From an isolated reactor copy, run the existing owners:
 
 <details>
-<summary><strong>Run Verification and feedback commands</strong></summary>
+<summary><strong>Run the owned governance checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,JavaSourceScannerTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

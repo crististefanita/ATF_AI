@@ -296,6 +296,11 @@ public final class GovernanceFiles {
                 "A policy section lost its visible review flow, decision path or local source references.",
                 "Restore the horizontal graph in its owning section, including the decision and feedback loop. Keep the adjacent legend and source links in separate closed disclosures.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-GUIDE-PORTABLE-EXITS",
+                "The portable guide hides or misstates the boundary between a completed review and an incomplete inspection.",
+                "Restore the visible exit table with 0 for NO_CANDIDATES, 1 for REVIEW_REQUIRED and 2 for INCOMPLETE or rejected inputs.",
+                "docs/governance/guides/Portable_Review_Adoption.md#portable-review-execution",
+                "DocumentationReadabilityRulesTest,ProjectGovernanceTest");
         help(result, "DOC-GUIDE-RECIPE",
                 "An executable command or shell setup interrupts the default reading path.",
                 "Restore a closed details block with a summary naming the action. Keep its prerequisites and expected evidence visible.",

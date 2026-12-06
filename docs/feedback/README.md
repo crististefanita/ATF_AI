@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-MAINTAINER-GUIDES-EN
+    status: ACTIVE
+    base: f7929bfeb3bb83380947343874fd8e62a2672362
+    expires: 2027-01-05
+    reason: Reject hidden or misstated portable exit states and changed maintainer diagram responsibilities.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-MAINTAINER-GUIDES-RO
+    status: ACTIVE
+    base: f5d263b585ec4888375dfa2b186161c9cfa6d3f3
+    expires: 2027-01-05
+    reason: Reject hidden or misstated portable exit states and changed maintainer diagram responsibilities.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-EXECUTION-GUIDES-EN
     status: ACTIVE
     base: d85dbfa91d39a025ddd721ac8aaa12930cee180e

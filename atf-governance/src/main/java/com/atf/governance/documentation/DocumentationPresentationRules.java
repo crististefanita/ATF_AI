@@ -10,6 +10,7 @@ import com.atf.governance.documentation.diagram.DiagramLegendRules;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -26,7 +27,14 @@ public final class DocumentationPresentationRules {
     static final String DEVELOPMENT = "docs/testing/execution/Development.md";
     static final String WRITING_GUIDE = "docs/governance/guides/Documentation_Contracts.md";
     static final String VERIFICATION_GUIDE = "docs/governance/guides/Documentation_Verification.md";
-    private static final Set<String> EXECUTION_GUIDES = Set.of(COOKBOOK, DEVELOPMENT);
+    static final String DIAGNOSTICS = "docs/governance/guides/Failure_Diagnostics.md";
+    static final String PORTABLE_ADOPTION = "docs/governance/guides/Portable_Review_Adoption.md";
+    static final String DOCUMENTATION_PRACTICES = "docs/governance/guides/practices/Documentation_Best_Practices.md";
+    static final String TEST_PRACTICES = "docs/governance/guides/practices/Test_Design_Best_Practices.md";
+    private static final Set<String> RECIPE_GUIDES = Set.of(
+            COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES);
+    private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
+    private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
             "Profile->Plan", "Profile->Run", "Run->Bundle", "Bundle->Integrity");
     private static final Set<String> DEVELOPMENT_EDGES = Set.of(
@@ -37,7 +45,6 @@ public final class DocumentationPresentationRules {
     private static final String POLICY_GUIDES = "docs/governance/guides/";
     private static final Set<String> POLICY_ROUTE_NAMES = Set.of(
             "Source_And_Test_Contracts.md", "Documentation_Contracts.md", "Documentation_Verification.md");
-    private static final Set<String> READER_GUIDES = Set.of(POLICY, STRATEGY, ARCHITECTURE);
     private static final Set<String> PROOF_EDGES = Set.of("Change->Owner", "Owner->Check", "Check->Result", "Result->Proof");
     private static final Set<String> LANE_EDGES = Set.of(
             "Test->Request", "Test->Actions", "Actions->Port", "PW->Port", "SE->Port");
@@ -46,6 +53,26 @@ public final class DocumentationPresentationRules {
     private static final Set<String> REVIEW_EDGES = Set.of(
             "Owner->Proof", "Proof->Review", "Review->Contract", "Review->Gap", "Gap->Owner");
     private static final Set<String> PORTABLE_EDGES = Set.of("Input->Snapshot", "Snapshot->Rules", "Rules->Review");
+
+    private static final Map<String, List<GuideMap>> GUIDE_MAPS = Map.of(
+            STRATEGY, List.of(new GuideMap("choose-the-proof-boundary", PROOF_EDGES),
+                    new GuideMap("test-design-contracts", LANE_EDGES)),
+            ARCHITECTURE, List.of(new GuideMap("module-ownership", COMPILE_EDGES),
+                    new GuideMap("provider-composition", Set.of())),
+            COOKBOOK, List.of(new GuideMap("standalone-execution", COOKBOOK_EDGES)),
+            DEVELOPMENT, List.of(new GuideMap("checkpoint-workflow", DEVELOPMENT_EDGES)),
+            WRITING_GUIDE, List.of(new GuideMap("contracts-gaps-and-execution-evidence", EVIDENCE_EDGES)),
+            VERIFICATION_GUIDE, List.of(new GuideMap("documentation-review-flow", VERIFICATION_EDGES)),
+            DIAGNOSTICS, List.of(new GuideMap("read-the-evidence-before-changing-the-rule",
+                    Set.of("Finding->Inspect", "Inspect->Repair", "Repair->Recheck", "Recheck->Inspect"))),
+            PORTABLE_ADOPTION, List.of(new GuideMap("from-observation-to-an-owned-rule",
+                    Set.of("Source->Review", "Review->Decision", "Decision->Gate"))),
+            DOCUMENTATION_PRACTICES, List.of(new GuideMap("diagrams-describe-real-relationships",
+                    Set.of("Action->Observed", "Observed->Validate", "Validate->Verdict"))),
+            TEST_PRACTICES, List.of(new GuideMap("purpose-before-mechanics",
+                    Set.of("Test->Act", "Act->Observed", "Observed->Validate", "Validate->Verdict"))));
+
+    private record GuideMap(String anchor, Set<String> edges) { }
 
     private DocumentationPresentationRules() { }
 
@@ -67,13 +94,14 @@ public final class DocumentationPresentationRules {
         if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
         if (projectContracts && relative.equals(EDITION_GUIDE))
             inspectSectionVisibility(relative, source, "DOC-EDITION-DISCLOSURE", findings);
-        boolean executionGuide = EXECUTION_GUIDES.contains(relative);
+        boolean recipeGuide = RECIPE_GUIDES.contains(relative);
         boolean topicalGuide = POLICY_ROUTE_NAMES.stream().anyMatch(name -> relative.equals(POLICY_GUIDES + name));
-        boolean readerGuide = projectContracts && (READER_GUIDES.contains(relative) || executionGuide || topicalGuide);
+        boolean readerGuide = projectContracts && (relative.equals(POLICY) || GUIDE_MAPS.containsKey(relative) || topicalGuide);
         if (readerGuide) {
             inspectSectionVisibility(relative, source, "DOC-GUIDE-DISCLOSURE", findings);
             inspectGuideMaps(relative, source, findings);
-            if (executionGuide || topicalGuide) inspectGuideRecipes(relative, source, findings);
+            if (recipeGuide || topicalGuide) inspectGuideRecipes(relative, source, findings);
+            if (relative.equals(PORTABLE_ADOPTION)) inspectPortableExits(source, findings);
         }
         for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid")) {
             findings.addAll(DiagramStyleRules.validate(relative, block.start(), List.of(block.body().split("\\R", -1))));
@@ -118,23 +146,34 @@ public final class DocumentationPresentationRules {
     }
 
     private static void inspectGuideMaps(String relative, MarkdownSource source, List<String> findings) {
-        if (relative.equals(STRATEGY)) {
-            inspectSection(relative, source, "choose-the-proof-boundary", PROOF_EDGES, Set.of(), findings);
-            inspectSection(relative, source, "test-design-contracts", LANE_EDGES, Set.of(), findings);
-        }
-        if (relative.equals(ARCHITECTURE)) {
-            inspectSection(relative, source, "module-ownership", COMPILE_EDGES, Set.of(), findings);
-            inspectSection(relative, source, "provider-composition", Set.of(), Set.of(), findings);
-        }
+        for (GuideMap map : GUIDE_MAPS.getOrDefault(relative, List.of()))
+            inspectSection(relative, source, map.anchor(), map.edges(), Set.of(), findings);
         if (relative.equals(POLICY)) inspectPolicyRoutes(source, findings);
-        if (relative.equals(COOKBOOK))
-            inspectSection(relative, source, "standalone-execution", COOKBOOK_EDGES, Set.of(), findings);
-        if (relative.equals(DEVELOPMENT))
-            inspectSection(relative, source, "checkpoint-workflow", DEVELOPMENT_EDGES, Set.of(), findings);
-        if (relative.equals(WRITING_GUIDE))
-            inspectSection(relative, source, "contracts-gaps-and-execution-evidence", EVIDENCE_EDGES, Set.of(), findings);
-        if (relative.equals(VERIFICATION_GUIDE))
-            inspectSection(relative, source, "documentation-review-flow", VERIFICATION_EDGES, Set.of(), findings);
+    }
+
+    private static void inspectPortableExits(MarkdownSource source, List<String> findings) {
+        int position = source.lines().stream()
+                .filter(line -> line.depth() == 0 && line.text().strip().equals(PORTABLE_EXECUTION))
+                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
+        boolean visible = position > 0 && source.tables().stream()
+                .filter(table -> table.start() > position && source.lines().get(table.start() - 1).depth() == 0)
+                .anyMatch(DocumentationPresentationRules::hasPortableStatuses);
+        if (!visible) findings.add(PORTABLE_ADOPTION + ':' + Math.max(position, 1)
+                + " DOC-GUIDE-PORTABLE-EXITS show exit codes 0, 1 and 2 with their reported statuses and next decisions"
+                + " in one visible table under #portable-review-execution");
+    }
+
+    private static boolean hasPortableStatuses(MarkdownSource.Table table) {
+        var rows = table.rows();
+        if (rows.size() != PORTABLE_STATUSES.size() + 2) return false;
+        for (int code = 0; code < PORTABLE_STATUSES.size(); code++) {
+            var row = rows.get(code + 2);
+            if (row.size() != 3 || !row.get(0).strip().equals(Integer.toString(code))
+                    || row.get(2).isBlank()) return false;
+            String status = row.get(1).strip().split("\\s+", 2)[0];
+            if (!status.equals(PORTABLE_STATUSES.get(code))) return false;
+        }
+        return true;
     }
 
     private static void inspectPolicyRoutes(MarkdownSource source, List<String> findings) {

@@ -21,6 +21,7 @@ Write each collapsible title as a bold HTML summary and keep the first decision 
 
 Use [the visible prose rule](../../Code_And_Documentation_Policy.md#readability-checks-and-their-limits) to find long passages. Choose the form by what the reader needs to do. A heading names a new decision, a list shows independent checks and a table compares equivalent facts.
 
+<a id="diagrams-describe-real-relationships"></a>
 ## Diagrams describe real relationships
 
 Requirement DOC-GRAPH-001: every flowchart relationship MUST have a meaningful
@@ -33,32 +34,27 @@ detail in the immediately adjacent closed legend. Node position alone is not a c
 - Check the actual owner, POM or call path before describing a relationship.
 - Inspect the rendered diagram at the declared desktop widths. Source syntax cannot prove readability or business truth.
 
-<details>
-<summary><strong>Compact Mermaid baseline and a complete example</strong></summary>
+The action audit illustrates where the observation becomes a verdict.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Intent["Test intent"] -->|selects| Owner["Owned boundary"]
-    Owner -->|produces| Proof["Observed evidence"]
+    Action["Action"] -->|returns| Observed
+    Observed["Observed"] -->|feeds| Validate
+    Validate["Validation"] -->|decides| Verdict["Verdict"]
 ```
 
 <details>
-<summary><strong>Legend: intent, ownership and evidence</strong></summary>
+<summary><strong>Legend — action and verdict</strong></summary>
 
-- The arrows select a bounded responsibility and retain its observed result.
-- This is a maintenance model; actual application behavior needs its selected tests.
-
-</details>
-
-The directive uses 15px node text, 14px edge text, linear routes and 24px node
-spacing. Density, label fit and contrast still require a real rendering review.
+- The action supplies observed data. Validation compares it with an independent expectation.
+- The verdict covers the selected action contract. Product acceptance has its own execution evidence.
 
 </details>
 
-Keep the testing strategy, recipes and test-design detail together under docs/testing,
-with one owner per reader decision. Review Living Markdown and HTML together against
-current code, preserving its twelve principles and explicit cleanup limit.
+Use the compact baseline shown here: 15 px node labels, 14 px edge labels, linear routes and 24 px node spacing. Verify the effective size, clipping and contrast in the rendered view.
+
+Use the [strategy](../../../testing/Testing.md) for proof boundaries, the [cookbook](../../../testing/execution/Testing_Commands.md) for commands and [test design](Test_Design_Best_Practices.md) for layers and oracles. Review Living Markdown and HTML together against the current implementation, including its twelve principles and cleanup limit.
 
 <a id="eight-direct-files-per-documentation-or-test-directory"></a>
 ## Directory budgets for documentation and tests
