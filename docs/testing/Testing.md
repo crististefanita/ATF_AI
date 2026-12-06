@@ -11,22 +11,28 @@ Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează țint
 <a id="choose-the-proof-boundary"></a>
 ## Alegeți limita dovezii
 
-Citește de la risc la afirmație. Compară rezultatul observat cu comportamentul așteptat în domeniul selectat.
+Alege verificarea cea mai restrânsă care poate observa defectul. Compară observația cu o așteptare definită independent, apoi stabilește ce dovedește rezultatul.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Change["Caz"] -->|atribuie| Owner
-    Owner["Modul"] -->|alege| Check
-    Check["Test"] -->|observă| Result
-    Result["Rezultat"] -->|susține| Proof["Dovadă"]
+    Change["Schimbare"] -->|alege| Check["Verificare minimă"]
+    Check -->|observă| Comparison["Comparație"]
+    Comparison -->|decide| Verdict["Verdict în context"]
 ```
 
 <details>
 <summary><strong>Legendă — alegerea dovezii</strong></summary>
 
-- Săgețile urmăresc revizia. Modulul responsabil alege testul care poate observa comportamentul.
-- Un caz negativ dovedește respingerea așteptată. Afirmația acoperă testul executat și contextul său.
+- Modulul responsabil alege verificarea capabilă să observe riscul.
+- Un caz negativ trece când observă respingerea așteptată. Verdictul se aplică în contextul executat.
+
+</details>
+
+<details>
+<summary><strong>Referințe — responsabilitate și dovezi native</strong></summary>
+
+[Responsabilitatea testelor](Module_Test_Ownership.md) · [Interpretarea rezultatelor native](../quality/Review_Evidence.md#native-test-evidence)
 
 </details>
 
@@ -75,28 +81,18 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Selecție independentă și înregistrări ale rulărilor
 
-Folosește [punctul de intrare independent](execution/Testing_Commands.md#standalone-execution)
-din rădăcina unui checkout cu sursa comisă. Catalogul local de încredere leagă
-profilul de comenzi fixe și ancore de sursă cu hash. Regăsirea planului afișează
-selecția, iar execuția gestionează izolarea și produce un pachet ignorat, identificat
-unic, cu README.md și run.json în rădăcină.
+Pornește de la [clasificarea locală](#local-test-classification). Folosește [punctul de intrare independent](execution/Testing_Commands.md#standalone-execution) pentru profilul ales, dintr-o copie cu modificările înregistrate în Git.
 
-- Profilurile `unit` și `component` rulează clasele încadrate la nivelul respectiv în [clasificarea testelor locale](#local-test-classification).
-- Profilul `all` rulează testele Java implicite cu JaCoCo într-o singură execuție a reactorului. Aceeași rulare înregistrează apoi verificările Node, auditul de calitate și agregatul Extent nativ.
-- Execuția în browser este o selecție explicită pe fixture-uri locale controlate, cu browsere reale pregătite.
-- Verificările aplicației externe și ale implementării în mediu folosesc fluxuri explicite proprii.
-- Citește starea și dovezile native ale fiecărui control. Un control eșuat, incomplet, blocat sau omis nu oferă dovadă de reușită.
+- **Unitar sau componentă** · Verifică schimbarea la cea mai restrânsă limită observabilă.
+- **All** · Rulează testele Java implicite cu JaCoCo, controalele Node, analiza de calitate și agregatul Extent nativ.
+- **Browser sau aplicație** · Selectează explicit aceste verificări când afirmația cere contextul lor.
 
-[Contractul artefactelor](../../artifacts/README.md#governed-test-runs) deține
-înregistrarea și păstrarea rulărilor. Starea terminală a orchestrării descrie
-rularea, iar rezultatele native susțin afirmațiile limitate ale controalelor cu scop independent.
+Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată, incompletă, blocată sau omisă nu oferă dovadă de trecere.
 
 <a id="native-test-evidence"></a>
 ### Dovezi native ale testelor
 
-- Cititorul fixat reconciliază rezultatele individuale TAP din Node, planul și contoarele.
-- Contoarele Surefire trebuie să corespundă verdictelor individuale. Invocările TestNG repetate cu aceeași clasă și metodă se numără separat.
-- Dovezile native invalide marchează etapa afectată ca `INCOMPLETE`. Pachetul rulării păstrează fișierul TAP sau XML original.
+Vezi [interpretarea rezultatelor native](../quality/Review_Evidence.md#native-test-evidence) pentru reconciliere. [Contractul artefactelor](../../artifacts/README.md#governed-test-runs) stabilește ce se păstrează.
 
 <a id="local-baseline"></a>
 ## Verificarea locală de bază

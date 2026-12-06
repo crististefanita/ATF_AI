@@ -187,10 +187,8 @@ public final class RootReadmeRules {
         }
 
         Set<String> diagramSections = rootDiagramSections(source);
-        for (String required : List.of("the-design-in-one-view", "how-a-check-runs")) {
-            if (!diagramSections.contains(required)) {
-                violations.add(location(root, file, 0) + "DOC-README-DIAGRAM keep the module dependency map and API/UI execution flow visible in their own sections");
-            }
+        if (!diagramSections.contains("how-a-check-runs") || diagramSections.contains("the-design-in-one-view")) {
+            violations.add(location(root, file, 0) + "DOC-README-DIAGRAM show the test, verdict and report in the visible check flow; link to the architecture guide for the dependency map");
         }
         return violations;
     }

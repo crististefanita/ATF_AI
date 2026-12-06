@@ -476,7 +476,7 @@ public final class GovernanceFiles {
                 "README.md#at-a-glance", documentation);
         help(result, "DOC-README-DIAGRAM DOC-README-MODULE-TABLE DOC-README-ROUTE DOC-README-EXAMPLE-PLACEMENT",
                 "The root README no longer serves as a compact map to module owners, consumer routes and detailed guides.",
-                "Restore the two-column seven-module map, dependency diagram under the design section and API/UI flow under check execution; restore required reader routes and section anchors, and keep compilable examples in the Playwright/Selenium owner guides.",
+                "Restore the two-column seven-module map and the visible test-to-verdict flow. Link to the architecture guide for dependencies and keep runnable examples in the provider READMEs.",
                 "README.md#the-design-in-one-view", documentation);
         help(result, "DOC-TITLE DOC-HEADING DOC-FENCE DOC-FENCE-LANGUAGE DOC-README-DETAILS DOC-README-STYLE DOC-EDITORIAL",
                 "Maintained Markdown has invalid structure, presentation markup or unresolved editorial artifacts.",

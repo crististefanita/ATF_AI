@@ -38,6 +38,16 @@ flowchart LR
 
 Citează dovezile arhivate pentru revizia și selecția originale. Califică o revizie ulterioară cu propria captură.
 
+<a id="native-test-evidence"></a>
+<a id="read-native-test-results"></a>
+## Interpretarea rezultatelor native
+
+- **Node TAP** · Compară punctele individuale ale testelor cu planul și toate contoarele de rezultate.
+- **Surefire** · Compară totalurile suitei cu rezultatele individuale. Numără fiecare invocare TestNG, inclusiv atunci când se repetă clasa și metoda.
+- **Dovezi incomplete** · Runnerul independent marchează etapa afectată `INCOMPLETE` și păstrează fișierul TAP sau XML original.
+
+Pentru punctul de pornire și locația rezultatelor native, consultă [contractul artefactelor](../../artifacts/README.md#governed-test-runs).
+
 <a id="verification"></a>
 ## Verificare
 

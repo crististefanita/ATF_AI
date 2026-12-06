@@ -43,8 +43,9 @@ public final class DocumentationGovernanceFixtures {
                 .map(module -> "| [" + module + "](" + module + "/README.md) | Existing module owner. |\n")
                 .collect(java.util.stream.Collectors.joining());
         fixture.write("README.md", "# ATF\n\ncom.ai:atf-parent:1.0.0 targets Java 11.\n\n"
-                + "## At a glance\n\n" + moduleTable + "\n## The design in one view\n\n" + diagram()
+                + "## At a glance\n\n" + moduleTable
                 + "\n## How a check runs\n\nAPI and UI contracts select their current framework owners.\n\n" + diagram()
+                + "\n## The design in one view\n\nThe architecture guide owns dependency scopes.\n"
                 + "\n## How to choose a consumer route\n\n"
                 + "[Playwright](atf-playwright/README.md#consumer-example)\n\n"
                 + "[Selenium](atf-selenium/README.md#consumer-example)\n\n"

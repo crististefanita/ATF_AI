@@ -47,54 +47,39 @@ aparțin [părintelui](pom.xml) și POM-urilor modulelor. Node.js rulează utili
 
 </details>
 
-<a id="the-design-in-one-view"></a>
-## Designul într-o singură imagine
-
-Core oferă configurarea, contractele UI și interfețele neutre de raportare. Execuția API, implementările de browser și publicarea HTML au responsabili separați; verificările de guvernanță protejează aceste limite.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
-flowchart LR
-    API["atf-api"] -->|folosește| Core["atf-core"]
-    PW["atf-playwright"] -->|folosește SPI| Core
-    SE["atf-selenium"] -->|folosește SPI| Core
-    Reporting["atf-reporting"] -->|folosește| Core
-    Tests["atf-tests"] -->|folosește| API
-    Governance["atf-governance"] -. inspectează .-> Core
-```
-
-<details>
-<summary><strong>Legendă — dependențele modulelor</strong></summary>
-
-- Săgețile continue arată dependențe de compilare selectate. Săgeata punctată arată inspecția sursei.
-- Core deține contractele neutre. Fiecare modul de implementare deține tipurile SDK proprii.
-
-</details>
-
-Consultă [responsabilitățile modulelor](docs/architecture/Architecture.md#module-ownership) pentru harta completă. [Atlas](atf-atlas/README.md) documentează proiectul în afara reactorului Maven.
-
 <a id="how-a-check-runs"></a>
 ## Cum rulează o verificare
 
-Un test furnizează date de intrare și un rezultat așteptat. Clientul API sau furnizorul de browser ales înregistrează observația; validatorii decid acceptanța. Un backend opțional de raportare păstrează dovezile ciclului de viață și diagnosticarea.
+Cazul de test stabilește rezultatul așteptat. Clientul API sau browserul ales furnizează observația. Comparația dintre ele determină verdictul testului.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Runner["TestNG"] -->|selectează| Test["Test consumator"]
-    Test -->|execută| Api["Execuție API"]
-    Test -->|deleagă| Ui["Furnizor UI"]
-    Api -->|întoarce| Result["Rezultat observat"]
-    Ui -->|întoarce| Result
+    Test["Caz TestNG"] -->|rulează| Action["API sau UI"]
+    Action -->|observă| Comparison["Comparație"]
+    Comparison -->|decide| Verdict["Verdict nativ"]
+    Comparison -->|se explică în| Report["Extent HTML"]
 ```
 
 <details>
-<summary><strong>Legendă — execuție și dovezi</strong></summary>
+<summary><strong>Legendă — verdict și raport</strong></summary>
 
-- Sesiunile de browser aparțin traseului UI. Consumatorul compară observația returnată cu rezultatul așteptat.
-- Raportarea opțională primește evenimentele TestNG și păstrează dovezile verificărilor selectate.
+- Testul stabilește valorile așteptate. Clientul sau adaptorul furnizează observația.
+- TestNG consemnează verdictul. Listenerul opțional Extent îl prezintă împreună cu pașii și informațiile de diagnostic.
 
 </details>
+
+<details>
+<summary><strong>Referințe — verificări și raportare</strong></summary>
+
+[Alege limita dovezii](docs/testing/Testing.md#choose-the-proof-boundary) · [Listener Extent](atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java)
+
+</details>
+
+<a id="the-design-in-one-view"></a>
+## Designul într-o singură imagine
+
+Core furnizează configurația, contractele UI și interfețele de raportare. Adaptoarele de browser implementează contractul UI. Vezi [responsabilitatea modulelor](docs/architecture/Architecture.md#module-ownership) pentru scopurile dependențelor și [Atlasul](atf-atlas/README.md) pentru harta proiectului.
 
 <a id="how-to-choose-a-consumer-route"></a>
 ## Cum alegi calea consumatorului

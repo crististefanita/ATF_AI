@@ -42,6 +42,33 @@ Verificarea comună a [lizibilității tabelelor](../governance/guides/Documenta
 - Evaluează evidențierea opțională a sumarului în secțiunea care îl conține. Compară rezumatele simple și evidențiate prin regula comună pentru diagrame. Păstrează exemplele inerte și legăturile către responsabili vizibile.
 
 <details>
+<summary><strong>Revizie activă · diagramele din README și strategie</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-README-PROOF-FLOW-EN
+    status: ACTIVE
+    base: 079bf76164e5de95fc315c202f7f39b0b00b7d79
+    expires: 2027-01-05
+    reason: Reject changed test-to-verdict relationships, hidden diagrams and missing report ownership.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+  - id: AI-README-PROOF-FLOW-RO
+    status: ACTIVE
+    base: b647c16091ba9707971c54710eb5b86117ff48ec
+    expires: 2027-01-05
+    reason: Reject changed test-to-verdict relationships, hidden diagrams and missing report ownership.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+```
+
+</details>
+
+<details>
 <summary><strong>Legături păstrate pentru deciziile modulare încheiate</strong></summary>
 
 <a id="m-020"></a>
@@ -108,7 +135,7 @@ Verificarea comună a [lizibilității tabelelor](../governance/guides/Documenta
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
 | Nivelurile și numărarea testelor locale | [Responsabilii testelor](../testing/Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
-| Reconcilierea rezultatelor native TAP și Surefire | [Strategia de testare](../testing/Testing.md#native-test-evidence) |
+| Reconcilierea rezultatelor native TAP și Surefire | [Dovezi de revizie](../quality/Review_Evidence.md#native-test-evidence) |
 | Reverificarea verdictului Node salvat | [Cititorul comun și jurnalul original](../governance/shared/README.md) |
 | Dovada validării colecțiilor | [Contractul API](../../atf-api/README.md#collection-validation) |
 | Limitele modulelor și aplicației | [Harta responsabilităților](../testing/Module_Test_Ownership.md) |

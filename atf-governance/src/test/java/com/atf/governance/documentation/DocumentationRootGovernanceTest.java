@@ -345,12 +345,12 @@ public class DocumentationRootGovernanceTest {
             assertFinding(findings, "DOC-README-ROUTE");
             String report = GovernanceFiles.problems(findings);
             Assert.assertTrue(report.contains("Owner: README.md#the-design-in-one-view"));
-            Assert.assertTrue(report.contains("Repair hint: Restore the two-column seven-module map, dependency diagram under the design section"));
+            Assert.assertTrue(report.contains("Repair hint: Restore the two-column seven-module map and the visible test-to-verdict flow"));
 
             fixture.write("README.md", original.replaceFirst(Pattern.quote(diagram()), ""));
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-README-DIAGRAM");
 
-            String collapsedDiagram = "<details>\n<summary><strong>Design map</strong></summary>\n\n"
+            String collapsedDiagram = "<details>\n<summary><strong>Check flow</strong></summary>\n\n"
                     + diagram() + "\n</details>\n";
             fixture.write("README.md", original.replaceFirst(Pattern.quote(diagram()),
                     java.util.regex.Matcher.quoteReplacement(collapsedDiagram)));
