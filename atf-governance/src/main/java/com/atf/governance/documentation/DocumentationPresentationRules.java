@@ -37,10 +37,15 @@ public final class DocumentationPresentationRules {
     static final String SOURCE_CONTRACTS = "docs/governance/guides/Source_And_Test_Contracts.md";
     static final String ARTIFACTS = "artifacts/README.md";
     static final String EXTENT_REPORTS = "artifacts/reports/README.md";
+    static final String REPORTING_MODULE = "atf-reporting/README.md";
+    private static final String REPORTING_SOURCE_GUIDES = "atf-reporting/src/main/java/com/reporting/";
+    static final String AGGREGATE_GUIDE = REPORTING_SOURCE_GUIDES + "aggregate/README.md";
+    static final String LISTENER_GUIDE = REPORTING_SOURCE_GUIDES + "listener/README.md";
     private static final String EXTENT_PUBLICATION = "publish-local-extent";
     private static final Set<String> RECIPE_GUIDES = Set.of(
             COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES,
-            STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE, ARTIFACTS, EXTENT_REPORTS);
+            STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE, ARTIFACTS, EXTENT_REPORTS,
+            REPORTING_MODULE, AGGREGATE_GUIDE, LISTENER_GUIDE);
     private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
@@ -89,6 +94,12 @@ public final class DocumentationPresentationRules {
                     Set.of("Run->Bundle", "Bundle->Native", "Bundle->Gate", "Gate->Reader")))),
             Map.entry(EXTENT_REPORTS, List.of(new GuideMap(EXTENT_PUBLICATION,
                     Set.of("Run->Check", "Check->Publish", "Publish->Index", "Check->Retain")))),
+            Map.entry(REPORTING_MODULE, List.of(new GuideMap("module-boundary",
+                    Set.of("Events->Listener", "Listener->Runtime", "Cases->Aggregate", "Aggregate->Reader")))),
+            Map.entry(AGGREGATE_GUIDE, List.of(new GuideMap("overview",
+                    Set.of("Results->Cases", "Cases->Writer", "Descriptor->Writer", "Writer->Reader")))),
+            Map.entry(LISTENER_GUIDE, List.of(new GuideMap("overview",
+                    Set.of("Facade->Listener", "Listener->Session", "Session->Runtime")))),
             Map.entry(SOURCE_CONTRACTS, List.of(new GuideMap("testng-and-inventory",
                     Set.of("Suite->Method", "Method->Inventory", "Method->Native")),
                     new GuideMap("application-validation",
