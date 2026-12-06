@@ -524,13 +524,20 @@ Under the default configuration, paths are relative to the validation copy:
 | Surefire/TestNG results | Each tested module's target/surefire-reports |
 | Cross-module results | atf-tests/target/surefire-reports |
 | Extent reports | atf-tests/target/reports |
-| Aggregate Extent publication | atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html |
+| Aggregate Extent publication | Reporting module target · see exact path below |
 | Standalone run summary and registration | `artifacts/runs/<unique-id>/README.md` and run.json |
-| Reconciled Java test invocations | `artifacts/runs/<unique-id>/coverage/cohorts.json` |
+| Reconciled Java test invocations | `coverage/cohorts.json` inside the run folder |
 | Curated local Extent reader | `artifacts/reports/local/index.html` |
 
-The aggregate reader retains its native producer path. Runtime properties can
-redirect report output. Preserve a fresh copy or unique result directories for
+<details>
+<summary><strong>Exact generated paths</strong></summary>
+
+- **Aggregate Extent** · `atf-reporting/target/atf-core-aggregate-report/extent/ATFCoreAggregateExtentReport.html`
+- **Java invocation cohorts** · `artifacts/runs/<unique-id>/coverage/cohorts.json`
+
+</details>
+
+Runtime properties can redirect report output. Preserve a fresh copy or unique result directories for
 each acceptance run so a focused rerun cannot overwrite earlier XML.
 
 Record the source checkpoint, exact command, selected suite, counts and external

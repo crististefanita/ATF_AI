@@ -54,6 +54,8 @@ public final class MarkdownDocumentationRules {
     private static final List<String> ARTIFACT_GUIDES = List.of(
             "artifacts/README.md", "artifacts/reports/README.md", "atf-atlas/intake/README.md", "docs/quality/Review_Evidence.md");
 
+    private static final int MAX_TABLE_CELL_RUN = 42;
+
     private MarkdownDocumentationRules() { }
 
     public static Pattern languageMarkers() { return ROMANIAN_PROSE; }
@@ -131,8 +133,9 @@ public final class MarkdownDocumentationRules {
                     violations.add(location(root, file, index) + "DOC-LANGUAGE known Romanian prose marker; maintain English documentation");
                 }
             }
-            validateReadmeStyle(root, file, lines, proseLines, violations);
-            validateTableReadability(root, file, visible, violations);
+            var source = MarkdownSource.parse(String.join("\n", lines));
+            validateReadmeStyle(root, file, source, proseLines, violations);
+            validateTableReadability(root, file, source, visible, violations);
             validateMarkdownHeadings(root, file, proseLines, violations);
             String relative = GovernanceFiles.relative(root, file);
             if (relative.equals("atf-api/README.md")) violations.addAll(validateApiSettings(root, lines));
@@ -261,11 +264,17 @@ public final class MarkdownDocumentationRules {
         return header;
     }
 
-    /** Short prose cells keep Markdown tables scannable; the bound is a review signal, not a renderer guarantee. */
-    private static void validateTableReadability(Path root, Path file, List<String> lines,
-                                                       List<String> violations) {
+    /** Checks cell density and unbroken text in maintained tables. */
+    private static void validateTableReadability(Path root, Path file, MarkdownSource source, List<String> lines,
+                                                 List<String> violations) {
         if (GovernanceFiles.relative(root, file).startsWith("docs/feedback/")
                 && !file.getFileName().toString().equalsIgnoreCase("README.md")) return;
+        for (var table : source.tables()) {
+            for (var finding : MarkdownChecks.tableFit(table, MAX_TABLE_CELL_RUN)) {
+                violations.add(location(root, file, finding.line() - 1) + finding.code() + " "
+                        + finding.observed() + "; " + finding.hint());
+            }
+        }
         for (int index = 0; index + 1 < lines.size(); index++) {
             if (!isTableRow(lines.get(index)) || !isTableSeparator(lines.get(index + 1))) continue;
             int columns = tableCells(lines.get(index)).size();
@@ -304,9 +313,8 @@ public final class MarkdownDocumentationRules {
                 .map(cell -> cell.replace("\\|", "|")).collect(Collectors.toList());
     }
 
-    private static void validateReadmeStyle(Path root, Path file, List<String> lines, List<String> proseLines,
+    private static void validateReadmeStyle(Path root, Path file, MarkdownSource source, List<String> proseLines,
                                             List<String> violations) {
-        var source = MarkdownSource.parse(String.join("\n", lines));
         var findings = new ArrayList<>(MarkdownChecks.presentation(source, PRESENTATIONAL_HTML));
         findings.addAll(MarkdownChecks.disclosures(source));
         for (var finding : findings) {

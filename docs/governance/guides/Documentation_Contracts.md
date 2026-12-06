@@ -47,6 +47,7 @@ Start each guide with the outcome, its owner and the reader's next decision. Sho
 | `DOC-GUIDE-DISCLOSURE` | Keep main sections visible. Collapse each legend and recipe separately. | Default reading order |
 | `DOC-GUIDE-RECIPE` | Close shell recipes in the execution and topical guides. Keep prerequisites and proof outside. | Maven, Node and PowerShell setup |
 | `DOC-TABLE-001` | Normative prose cells stay within 140 visible characters and 22 words. | Column balance and wrapping at 900 and 1440 CSS px |
+| `DOC-TABLE-FIT` | Limit each unbroken visible run to 42 characters in maintained tables. | Use short link labels and check the rendered columns |
 | `DOC-REVIEW-001` | Exactly one H1, no skipped heading levels downward, and a language on each fence. | Heading hierarchy and runnable examples |
 
 - **Flow direction** — Keep maintained flowcharts and explicit subgraph directions compact and `LR`. Sequence, state and class diagrams keep their semantic direction. Any proposed vertical flow requires a reviewed requirement with an owner, rationale and acceptance criterion.

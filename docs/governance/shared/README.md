@@ -64,7 +64,7 @@ flowchart LR
 | Test inventory | Canonical Java file admission and published SHA-256 | Seven TestNG roots, method identity and reviewed baseline |
 | Native reports | Analyzer schemas, counters and source attribution | Frozen inventory, expected bytecode and exact test identities |
 | Test changes | Git admission and source-bound native receipts | [Exact paths and TestNG controls](../ATF_Test_Changes_Baseline.md) |
-| Markdown | Anchors, code spans, table cells, disclosure checks and edition projections | Technology topics, bilingual contracts, prose budgets and real module relationships |
+| Markdown | Anchors, code spans, table fit, disclosures and edition projections | Maintained table scope, text budgets, bilingual contracts and module relationships |
 | Feedback | Visible policy lines and Markdown table cells | Separate priority and quality, lifecycle and the explicit empty state |
 | Directory cohesion | Counts for supplied groups | Eight entries in local documentation groups and eight files in verification directories |
 | Evidence | Streaming file hashes and canonical required paths | Frozen checkout, no-link policy, producer scope and original receipts |

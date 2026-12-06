@@ -32,7 +32,7 @@ Start at `artifacts/runs/<unique-id>/README.md`. Its companion `run.json` record
 | Original Maven results | `<step>/native/<module>/TEST-*.xml` |
 | Java coverage and cohort counts | `coverage/<module>/report/index.html` and `coverage/cohorts.json` |
 | Static analysis receipt | `quality/quality/audit/run.json` |
-| Native Extent reader | `extent/report/ATFCoreAggregateExtentReport.html` |
+| Native Extent reader | [Reader path](reports/README.md#standalone-reporting-receipt) |
 
 The [standalone command](../docs/testing/execution/Testing_Commands.md#standalone-execution) binds the approved profile to source anchors, hashes and fixed arguments. Use a committed checkout. The plan prints JSON only.
 

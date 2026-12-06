@@ -458,6 +458,10 @@ public final class GovernanceFiles {
                 "Markdown structure or a diagram no longer explains the owned contract in its supported form.",
                 "Repair the reported fence/section/disclosure, diagram declaration or adjacent legend, then render the affected diagram and preserve its actual responsibilities.",
                 "docs/governance/guides/Failure_Diagnostics.md#documentation-and-rendering", documentation);
+        help(result, "DOC-TABLE-FIT",
+                "An unbroken visible label or literal can force a Markdown column wider than its role needs.",
+                "Link a short label or place the exact path, selector or command below the table. Recheck wrapping after rendering.",
+                "docs/governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams", documentation);
         help(result, "DOC-TABLE-LONG-CELL DOC-TABLE-SHAPE",
                 "A normative Markdown table cell is too dense for scanning or a row no longer matches its declared columns.",
                 "Keep explanatory cells within 140 visible characters and 22 words, move detail into nearby prose or a linked owner, and recheck the rendered table; align every row with its header.",

@@ -35,6 +35,8 @@ Status: TODO. Owner: documentation governance.
 Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
+The [shared table-fit check](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) now covers maintained tables. The remaining reuse decisions are below.
+
 - Compare checkout preparation and native evidence handling with a second consumer before sharing the paired runner.
 - Evaluate optional summary emphasis in the owning section. Use the common diagram support rule to compare plain and emphasized summaries. Keep examples inert and owner links visible.
 
