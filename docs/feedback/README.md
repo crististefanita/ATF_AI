@@ -356,3 +356,20 @@ Use the [assessment and lifecycle owner](../governance/Code_And_Documentation_Po
 for stable rules. Original ratings and execution journals remain in Git history.
 
 </details>
+
+<details>
+<summary><strong>Governance Kit publication control</strong></summary>
+```yaml
+testChanges:
+  - id: AI-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: edff91b9d9f643280ebdcf37a819def1eb5607fe
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
