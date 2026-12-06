@@ -83,7 +83,12 @@ public final class MarkdownDocumentationRules {
         List<String> violations = new ArrayList<>();
         if (!Files.isRegularFile(root.resolve(GovernanceFiles.TESTING_STRATEGY))
                 || Files.exists(root.resolve("docs/Testing.md"))) {
-            violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-LOCATION keep one strategy at docs/testing/Testing.md; remove the legacy docs/Testing.md copy after reconciling its links");
+            violations.add("docs/testing/ATF_TestingStrategy.md:1 DOC-STRATEGY-LOCATION keep one strategy at docs/testing/ATF_TestingStrategy.md; remove the legacy docs/Testing.md copy after reconciling its links");
+        }
+        Path previousTestingRoute = root.resolve("docs/testing/Testing.md");
+        if (Files.isRegularFile(previousTestingRoute)
+                && !Files.readString(previousTestingRoute).contains("](ATF_TestingStrategy.md#framework-testing)")) {
+            violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-ROUTE preserve the former strategy URL as a guide to ATF_TestingStrategy.md#framework-testing");
         }
         for (String legacy : List.of("docs/testing/Development.md", "docs/testing/Testing_Commands.md",
                 "docs/testing/Test_Design_Best_Practices.md", "docs/governance/guides/Documentation_Best_Practices.md")) {
@@ -96,7 +101,7 @@ public final class MarkdownDocumentationRules {
         List<String> required = new ArrayList<>(List.of("README.md", "docs/README.md", "docs/architecture/Architecture.md",
                 "docs/architecture/README.md", "docs/testing/execution/README.md", "docs/governance/guides/practices/README.md", "docs/testing/README.md",
                 "docs/governance/guides/practices/Test_Design_Best_Practices.md", "docs/governance/guides/practices/Documentation_Best_Practices.md",
-                "docs/testing/Testing.md", "docs/testing/execution/Testing_Commands.md", "docs/testing/execution/Development.md", "docs/feedback/README.md",
+                "docs/testing/ATF_TestingStrategy.md", "docs/testing/execution/Testing_Commands.md", "docs/testing/execution/Development.md", "docs/feedback/README.md",
                 "docs/governance/README.md", "docs/governance/Code_And_Documentation_Policy.md", "docs/governance/guides/Failure_Diagnostics.md",
                 "atf-atlas/README.md", "atf-atlas/Coverage_Map.md", LIVING + ".md", LIVING + ".html"));
         for (String module : GovernanceFiles.MODULES) required.add(module + "/README.md");

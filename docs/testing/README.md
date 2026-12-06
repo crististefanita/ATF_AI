@@ -4,7 +4,7 @@
 
 | Question | Owner |
 |---|---|
-| What behavior should the check observe? | [Testing strategy](Testing.md) |
+| What behavior should the check observe? | [Testing strategy](ATF_TestingStrategy.md) |
 | Which module, fixture and suite own it? | [Module and test ownership](Module_Test_Ownership.md) |
 | How do I execute the selected check? | [Execution recipes](execution/Testing_Commands.md) |
 | How do I design an independent oracle? | [Test design](../governance/guides/practices/Test_Design_Best_Practices.md) |

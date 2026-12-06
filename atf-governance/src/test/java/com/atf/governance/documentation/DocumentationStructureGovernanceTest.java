@@ -42,14 +42,14 @@ public class DocumentationStructureGovernanceTest {
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-OWNER-LOCATION");
             Files.delete(legacyRecipes);
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            Path strategy = fixture.root.resolve("docs/testing/Testing.md");
+            Path strategy = fixture.root.resolve("docs/testing/ATF_TestingStrategy.md");
             Path legacy = fixture.root.resolve("docs/Testing.md");
             Files.copy(strategy, legacy);
             List<String> duplicate = MarkdownDocumentationRules.validate(fixture.root);
             assertFinding(duplicate, "DOC-STRATEGY-LOCATION");
             String diagnostic = GovernanceFiles.problems(duplicate);
             Assert.assertTrue(diagnostic.contains("Repair hint:"));
-            Assert.assertTrue(diagnostic.contains("Restore the strategy at docs/testing/Testing.md"));
+            Assert.assertTrue(diagnostic.contains("Restore the strategy at docs/testing/ATF_TestingStrategy.md"));
             Files.delete(strategy);
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-LOCATION");
             Files.move(legacy, strategy);
@@ -57,7 +57,12 @@ public class DocumentationStructureGovernanceTest {
             String retained = Files.readString(strategy);
             Files.delete(strategy);
             assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-LOCATION");
-            fixture.write("docs/testing/Testing.md", retained);
+            fixture.write("docs/testing/ATF_TestingStrategy.md", retained);
+            fixture.write("docs/testing/Testing.md", "# Testing route\n\n[Testing strategy](ATF_TestingStrategy.md#framework-testing).\n");
+            assertValid(MarkdownDocumentationRules.validate(fixture.root));
+            fixture.write("docs/testing/Testing.md", "# Testing route\n\n[Retired target](ATF_TestingStrategy.md#retired).\n");
+            assertFinding(MarkdownDocumentationRules.validate(fixture.root), "DOC-STRATEGY-ROUTE");
+            Files.delete(fixture.root.resolve("docs/testing/Testing.md"));
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             String policy = Files.readString(fixture.root.resolve("docs/governance/Code_And_Documentation_Policy.md"));
             fixture.write("docs/governance/Code_And_Documentation_Policy.md", policy.replace("MUST be written", "MUST\nbe written"));
@@ -87,7 +92,7 @@ public class DocumentationStructureGovernanceTest {
             fixture.write(html, Files.readString(fixture.root.resolve(html)).replace("lang=\"en\"", "lang=\"ro\""));
             append(fixture, "README.md", "\nPentru verificare, folosiți comenzile existente.\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
-            append(fixture, "docs/testing/Testing.md", "\nPentru verificare.\n");
+            append(fixture, "docs/testing/ATF_TestingStrategy.md", "\nPentru verificare.\n");
             assertValid(MarkdownDocumentationRules.validate(fixture.root));
             append(fixture, "atf-playwright/README.md", "\n```java compile\n// Pentru verificare.\npublic class Example {}\n```\n");
             assertFinding(MarkdownDocumentationRules.validateCompilableExamples(fixture.root), "DOC-CODE-LANGUAGE");
@@ -139,7 +144,7 @@ public class DocumentationStructureGovernanceTest {
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-ANCHOR");
             romanian.write(path, original.replace("-->", "-.->"));
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-PARITY");
-            romanian.write(path, original.replace("docs/architecture/Architecture.md", "docs/testing/Testing.md"));
+            romanian.write(path, original.replace("docs/architecture/Architecture.md", "docs/testing/ATF_TestingStrategy.md"));
             assertFinding(MarkdownDocumentationRules.validateReadmeParity(english.root, romanian.root), "DOC-EDITION-PARITY");
             String provider = "atf-playwright/README.md";
             romanian.write(provider, Files.readString(romanian.root.resolve(provider))

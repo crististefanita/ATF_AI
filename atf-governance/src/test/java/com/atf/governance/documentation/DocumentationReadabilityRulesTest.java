@@ -25,7 +25,7 @@ public class DocumentationReadabilityRulesTest {
             findings.addAll(DocumentationReadabilityRules.validate(root, file, Files.readAllLines(file)));
             findings.addAll(DocumentationPresentationRules.validate(GovernanceFiles.relative(root, file), Files.readAllLines(file)));
         }
-        findings.addAll(DocumentationReadabilityRules.validateTestingStrategy(Files.readAllLines(root.resolve("docs/testing/Testing.md"))));
+        findings.addAll(DocumentationReadabilityRules.validateTestingStrategy(Files.readAllLines(root.resolve("docs/testing/ATF_TestingStrategy.md"))));
         Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
         assertModuleDiagramControls();
         assertUnbrokenProseControls();
@@ -680,19 +680,19 @@ public class DocumentationReadabilityRulesTest {
     @Test
     public void denseDecisionProseFailsAcrossWrapsAndARealListRepairClearsIt() {
         String prose = "Select local checks. Inspect the outcomes. Preserve the evidence. Explain the limits.";
-        List<String> flat = validate("docs/testing/Testing.md", "# Testing\n\n" + prose);
-        List<String> wrapped = validate("docs/testing/Testing.md", "# Testing\n\n" + prose.replace(". ", ".\n"));
+        List<String> flat = validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + prose);
+        List<String> wrapped = validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + prose.replace(". ", ".\n"));
         assertFinding(flat, "DOC-PROSE-DENSE", ":3 ");
         Assert.assertEquals(wrapped, flat, "Physical wrapping must not change the visible paragraph finding.");
-        Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n- Select local checks.\n- Inspect the outcomes.\n- Preserve the evidence.\n- Explain the limits.").isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n- Select local checks.\n- Inspect the outcomes.\n- Preserve the evidence.\n- Explain the limits.").isEmpty());
     }
 
     @Test
     public void aRunOnSentenceCannotEvadeTheBoundByDroppingPunctuationOrAddingWraps() {
         String runOn = "word ".repeat(46).strip();
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n" + runOn), "DOC-PROSE-SENTENCE", "46 visible words");
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n" + runOn.replace(" ", "\n")), "DOC-PROSE-SENTENCE", ":3 ");
-        Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n" + "word ".repeat(45).strip()).isEmpty());
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + runOn), "DOC-PROSE-SENTENCE", "46 visible words");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + runOn.replace(" ", "\n")), "DOC-PROSE-SENTENCE", ":3 ");
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + "word ".repeat(45).strip()).isEmpty());
     }
 
     @Test
@@ -700,13 +700,13 @@ public class DocumentationReadabilityRulesTest {
         String boundary = sentence(33) + " " + sentence(33) + " " + sentence(34);
         Assert.assertTrue(validate("docs/testing/execution/Testing_Commands.md", "# Commands\n\n" + boundary).isEmpty());
         assertFinding(validate("docs/testing/execution/Testing_Commands.md", "# Commands\n\n" + boundary + " extra"), "DOC-PROSE-DENSE", "101 visible words");
-        Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n- " + sentence(33) + "\n- " + sentence(33) + "\n- " + sentence(35)).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n- " + sentence(33) + "\n- " + sentence(33) + "\n- " + sentence(35)).isEmpty());
     }
 
     @Test
     public void theStrategyAndDetailedReferencesHaveDifferentReaderTasksButBothKeepWordBounds() {
         String conciseContract = "Select local checks. Inspect the outcomes. Preserve the evidence. Explain the limits.";
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n" + conciseContract), "DOC-PROSE-DENSE", "testing strategy");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + conciseContract), "DOC-PROSE-DENSE", "testing strategy");
         assertFinding(validate("atf-core/README.md", "# Reference\n\n" + conciseContract), "DOC-PROSE-DENSE", "README orientation");
         for (String reference : List.of("docs/testing/execution/Testing_Commands.md", "docs/architecture/Architecture.md")) {
             Assert.assertTrue(validate(reference, "# Reference\n\n" + conciseContract).isEmpty());
@@ -719,8 +719,8 @@ public class DocumentationReadabilityRulesTest {
         String prose = "Use local fixtures, e.g. the API double, with SDK 1.2.3. "
                 + "Dr. Smith compares the U.S. reference, i.e. [the owner](https://example.test/a.b?q=1.2). "
                 + "Inspect ``a ` literal " + "word ".repeat(65) + "`` and https://example.test/guide.v1.";
-        Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n" + prose).isEmpty());
-        Assert.assertTrue(validate("docs/testing/Testing.md", "# Testing\n\n" + prose.replace("API double", "API\ndouble")).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + prose).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + prose.replace("API double", "API\ndouble")).isEmpty());
     }
 
     @Test
@@ -751,10 +751,10 @@ public class DocumentationReadabilityRulesTest {
     @Test(dataProvider = "invalidCommandDisclosures")
     public void runnableMavenCommandsRejectOpenOrUnnamedDisclosureAndAcceptTheRealRepair(String before, String after) {
         String command = "```powershell\nmvn -B -ntp test\n```";
-        List<String> findings = validate("docs/testing/Testing.md", "# Testing\n\n" + before + command + after);
+        List<String> findings = validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + before + command + after);
         assertFinding(findings, "DOC-COMMAND-DISCLOSURE", "descriptive summary");
         String repaired = "# Testing\n\nSelect the proof boundary first.\n\n<details>\n<summary>Run local checks</summary>\n\n" + command + "\n\n</details>";
-        Assert.assertTrue(validate("docs/testing/Testing.md", repaired).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", repaired).isEmpty());
     }
 
     @DataProvider(name = "shellCommandForms")
@@ -768,13 +768,13 @@ public class DocumentationReadabilityRulesTest {
 
     @Test(dataProvider = "shellCommandForms")
     public void disclosureChecksTheActualRunnableShellCommand(String language, String command) {
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n```" + language + "\n" + command + "\n```"), "DOC-COMMAND-DISCLOSURE", ":4 ");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n```" + language + "\n" + command + "\n```"), "DOC-COMMAND-DISCLOSURE", ":4 ");
     }
 
     @Test
     public void fencedOrCommentedFakeTagsCannotHideTheActualCommand() {
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n```powershell\n<details><summary>Run local checks</summary>\nmvn test\n</details>\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n<!-- <details><summary>Run local checks</summary> -->|uses|\n```powershell\nmvn test\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n```powershell\n<details><summary>Run local checks</summary>\nmvn test\n</details>\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n<!-- <details><summary>Run local checks</summary> -->|uses|\n```powershell\nmvn test\n```"), "DOC-COMMAND-DISCLOSURE", ":5 ");
     }
 
     @Test
@@ -783,14 +783,14 @@ public class DocumentationReadabilityRulesTest {
                 + "````text\n```powershell\nmvn test\n```\n<details open>\n````\n\n"
                 + "~~~java\nString command = \"mvn test\";\n~~~\n\n"
                 + "```powershell\nWrite-Output 'mvn test'\nnode --test tools/example.test.mjs\n```";
-        Assert.assertTrue(validate("docs/testing/Testing.md", document).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", document).isEmpty());
     }
 
     @Test
     public void urlAndQuotationPunctuationStillSeparateVisibleDecisions() {
         String prose = "Inspect https://example.test/one. Compare https://example.test/two. "
                 + "Record \"the observed result.\" Preserve https://example.test/three.";
-        assertFinding(validate("docs/testing/Testing.md", "# Testing\n\n" + prose), "DOC-PROSE-DENSE", "4 sentences");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", "# Testing\n\n" + prose), "DOC-PROSE-DENSE", "4 sentences");
     }
 
     @Test
@@ -807,7 +807,7 @@ public class DocumentationReadabilityRulesTest {
                 + "```powershell\nmvn -B -ntp test\n```\n\n"
                 + "This rationale has several independent sentences. It preserves diagnostic context. "
                 + "Its details explain an exception. It remains secondary to the visible proof boundary.\n\n</details>";
-        Assert.assertTrue(validate("docs/testing/Testing.md", document).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", document).isEmpty());
     }
 
     @Test
@@ -815,9 +815,9 @@ public class DocumentationReadabilityRulesTest {
         String command = "```powershell\nmvn test\n```";
         String document = "# Testing\n\n<details open><summary>Broader review context</summary>\n"
                 + "<details><summary>Run local checks</summary>\n" + command + "\n</details>\n</details>";
-        Assert.assertTrue(validate("docs/testing/Testing.md", document).isEmpty());
+        Assert.assertTrue(validate("docs/testing/ATF_TestingStrategy.md", document).isEmpty());
         String unlabelledInner = document.replace("<details><summary>Run local checks</summary>", "<details>");
-        assertFinding(validate("docs/testing/Testing.md", unlabelledInner), "DOC-COMMAND-DISCLOSURE", "descriptive summary");
+        assertFinding(validate("docs/testing/ATF_TestingStrategy.md", unlabelledInner), "DOC-COMMAND-DISCLOSURE", "descriptive summary");
     }
 
     private static String sentence(int words) { return "word ".repeat(words).strip() + "."; }

@@ -23,7 +23,7 @@ import java.util.stream.Stream;
 
 /** Filesystem and secure POM primitives shared by the governance validators. */
 public final class GovernanceFiles {
-    public static final String TESTING_STRATEGY = "docs/testing/Testing.md";
+    public static final String TESTING_STRATEGY = "docs/testing/ATF_TestingStrategy.md";
     public static final List<String> MODULES = List.of(
             "atf-core", "atf-api", "atf-playwright", "atf-selenium", "atf-reporting", "atf-governance", "atf-tests");
     private static final Set<String> EXCLUDED = Set.of(
@@ -332,7 +332,7 @@ public final class GovernanceFiles {
                 "docs/README.md", "DocumentationStructureGovernanceTest");
         help(result, "DOC-STRATEGY-LOCATION",
                 "The canonical testing strategy is missing, remains only at the legacy route or has a duplicate root copy.",
-                "Restore the strategy at docs/testing/Testing.md and remove the legacy docs/Testing.md copy after reconciling content and links. Keep execution recipes in Testing_Commands.md and test design in Test_Design_Best_Practices.md. Recheck missing, legacy-only and duplicate owners.",
+                "Restore the strategy at docs/testing/ATF_TestingStrategy.md and remove the legacy docs/Testing.md copy after reconciling content and links. Keep execution recipes in Testing_Commands.md and test design in Test_Design_Best_Practices.md. Recheck missing, legacy-only and duplicate owners.",
                 policy + "#reader-oriented-guides", "DocumentationStructureGovernanceTest");
         help(result, "DOC-LIVING-LEGENDS",
                 "The static Living companion loses a source diagram or its schematic collapsed legend.",
@@ -389,7 +389,7 @@ public final class GovernanceFiles {
         help(result, "SUITE-MISSING SUITE-EMPTY SUITE-UNDECLARED SUITE-XML SUITE-FILTER SUITE-DUPLICATE SUITE-OWNER SUITE-CLASS",
                 "A maintained selection is absent, malformed, filtered or points to an invalid class.",
                 "Inspect the reported suite XML and existing class; restore explicit supported wiring and retain separate opt-in application selections.",
-                "docs/testing/Testing.md", architecture);
+                "docs/testing/ATF_TestingStrategy.md", architecture);
         help(result, "SUITE-INVOCATIONS",
                 "A selected source test can be suppressed or its execution count is not explicit.",
                 "Repair the owned test annotation: omit enabled or use true, and omit invocationCount or use a positive integer literal. Preserve the method, assertions and maintained selection; parse-only governance does not resolve constants.",
@@ -513,7 +513,7 @@ public final class GovernanceFiles {
         help(result, "DOC-README-EXAMPLE DOC-JAVA-COMPILE",
                 "A required consumer example is absent or does not compile against the current public API.",
                 "Inspect the compiler evidence and repair the example at its README owner; retain a useful consumer assertion and the maintained compile fence.",
-                "docs/testing/Testing.md", documentation);
+                "docs/testing/ATF_TestingStrategy.md", documentation);
         help(result, "DOC-PAIR",
                 "The maintained living architecture HTML and Markdown no longer describe the same source contract.",
                 "Reconcile both formats, source digest, real headings and local navigation; retain the essential document in both formats without adding executable scripts.",
