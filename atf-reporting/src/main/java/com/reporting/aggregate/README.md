@@ -4,38 +4,57 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Publicarea agregată din [atf-reporting](../../../../../../README.md)
-construiește un raport din înregistrările cazurilor executate, numărători,
-temporizări și un descriptor gestionat de apelant.
+[Suita agregată](../../../../../test/resources/suites/framework-aggregate.xml) furnizează rezultatele consemnate ale cazurilor de raportare, inclusiv omiterile. Începe cu rezultatele native ca să verifici ce s-a rulat. Consultă raportul Extent pentru cazuri, durate și dovezi.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Results["TestNG"] -->|produce| Cases["Cazuri"]
+    Cases -->|intră în| Writer["Generator"]
+    Descriptor["Descriptor"] -->|setează| Writer
+    Writer -->|scrie| Reader["HTML Extent"]
+```
+
+<details>
+<summary><strong>Legendă — cazurile observate și identitatea raportului</strong></summary>
+
+- Apelantul colectează rezultatele cazurilor și furnizează identitatea raportului.
+- Generatorul reconciliază și prezintă rezultatele, duratele și dovezile primite.
+
+</details>
 
 <a id="entry-points"></a>
 ## Puncte de intrare
 
-- [AggregateReportDescriptor](AggregateReportDescriptor.java): identitatea și metadatele raportului furnizate de apelant.
-- [AggregateExtentReportWriter](AggregateExtentReportWriter.java): punctul de intrare pentru agregarea Extent.
-- [AggregateExtentPublicationPipeline](AggregateExtentPublicationPipeline.java): publicarea ordonată a secțiunilor raportului și a dovezilor.
+| Sursă | Rol |
+|---|---|
+| [Ascultătorul suitei agregate](../../../../../test/java/com/reporting/contract/aggregate/AtfCoreAggregateReportListener.java) | Colectează cazurile TestNG ale selecției de raportare menținute |
+| [AggregateReportDescriptor](AggregateReportDescriptor.java) | Păstrează identitatea și metadatele raportului furnizate de apelant |
+| [AggregateExtentReportWriter](AggregateExtentReportWriter.java) | Scrie prezentarea Extent și nodurile cazurilor |
+| [Fluxul publicării](AggregateExtentPublicationPipeline.java) | Adaugă auditul necesar, standardizează raportul și reconciliază duratele |
 
-Biblioteca publică înregistrările observate.
-[Infrastructura de agregare a testelor](../../../../../test/java/com/reporting/contract/aggregate)
-colectează cazurile framework-ului prin ascultătorul său TestNG și furnizează descriptorul.
-Publicarea păstrează dovezile rezultatelor și temporizării; nu deduce acceptanța
-din rapoarte istorice.
+Colectorul folosește rezultatele suitei TestNG. Când acestea lipsesc, folosește înregistrările ascultătorului.
+
+Generatorul agregat publică acele înregistrări. Celelalte module își păstrează rezultatele native. Înregistrările istorice păstrează domeniul rulării originale.
 
 <a id="verification"></a>
 ## Verificare
 
-Profilul aggregate selectează suita din [atf-reporting](../../../../../../pom.xml), cu rezultatele native în modulul responsabil. Directorul implicit al raportului este
-atf-reporting/target/atf-core-aggregate-report.
+[POM-ul modulului](../../../../../../pom.xml) activează generatorul în profilul `aggregate`. [Configurația agregării](../../../../../test/java/com/reporting/contract/config/AtfCoreAggregateConfig.java) salvează manifestul și raportul sub `atf-reporting/target/atf-core-aggregate-report/`. [Căile artefactelor](artifact/AggregateReportFiles.java) definesc raportul nativ ca `extent/ATFCoreAggregateExtentReport.html`.
+
+- **Cazuri** · Compară subiecții selectați și stările originale cu rezultatele native TestNG.
+- **Raport** · Compară contoarele, duratele și atașamentele cu înregistrările cazurilor furnizate.
+- **Publicare** · Urmează [controlul Extent local](../../../../../../../artifacts/reports/README.md#publish-local-extent) pentru a selecta un raport urmărit dintr-o rulare verificată.
 
 <details>
-<summary><strong>Comanda de publicare agregată</strong></summary>
+<summary><strong>Rulează suita de raportare agregată</strong></summary>
+
+Rulează de la rădăcina unei copii izolate a reactorului.
 
 ```powershell
-mvn -B -ntp -Paggregate test
+mvn -B -ntp -pl atf-reporting -am -Paggregate test
 ```
 
 </details>
 
-Verifică numărătorile, stările, temporizările și atașamentele generate. Comenzile complete,
-locațiile artefactelor și regulile pentru dovezi aparțin ghidului
-[Testare](../../../../../../../docs/testing/Testing.md).
+Consultă [strategia de testare](../../../../../../../docs/testing/Testing.md) pentru limitele dovezii și [ghidul modulului](../../../../../../README.md#module-boundary) pentru raportul de execuție.

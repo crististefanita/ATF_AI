@@ -1,6 +1,6 @@
 # atf-reporting
 
-Reporting implementează contractul neutru ReportingBackend din Core și traduce evenimentele TestNG de ciclu de viață și pașii în HTML Extent. Deține sesiunile de raportare, atașamentele și publicarea; codul de test deține acceptanța.
+Raportarea publică dovezi Extent pentru invocările TestNG și rezultatele colectate ale suitelor. Core furnizează contractul neutru de raportare. Testele stabilesc acceptanța.
 
 <a id="overview"></a>
 <a id="at-a-glance"></a>
@@ -9,7 +9,7 @@ Reporting implementează contractul neutru ReportingBackend din Core și traduce
 | Decizie | Contract |
 |---|---|
 | Rezultat | HTML Extent, atașamente și publicare agregată |
-| Limita integrării | Testele dețin acceptanța; backend-ul publică dovezile furnizate |
+| Limita integrării | Testele stabilesc acceptanța. Backend-ul publică dovezile furnizate. |
 | Verificare | [Suita locală](src/test/resources/suites/framework-local.xml): Contractele backend-ului, listener-ului, agregării și HTML-ului |
 
 <a id="module-technologies"></a>
@@ -38,66 +38,55 @@ Coordonate: `com.ai:atf-reporting:1.0.0`. [Părintele](../pom.xml) stabilește �
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Events["Evenimente TestNG"] -->|transmite| Backend["Backend raportare"]
-    Steps["Pași Core"] -->|transmite| Backend
-    Backend -->|scrie| Extent["Extent HTML"]
+    Events["Evenimente TestNG"] -->|pornesc| Listener["Ascultător"]
+    Listener -->|scrie| Runtime["HTML de execuție"]
+    Cases["Cazuri din suită"] -->|intră în| Aggregate["Agregare"]
+    Aggregate -->|scrie| Reader["HTML agregat"]
 ```
 
 <details>
-<summary><strong>Legendă — intrări și rezultat</strong></summary>
+<summary><strong>Legendă — două rapoarte Extent</strong></summary>
 
-- Evenimentele TestNG și pașii neutri Core ajung la backend-ul Extent prin traseele proprii.
-- Raportul păstrează execuția selectată și atașamentele. Aserțiunile consumatorului dețin verdictul.
+- Ascultătorul captează pașii, rezultatele și atașamentele unei rulări.
+- Generatorul agregat primește cazurile executate de la apelant. Ambele rapoarte păstrează rezultatele originale ale aserțiunilor.
 
 </details>
-
-Vezi [rapoartele Extent și dovezile](../artifacts/reports/README.md#extent-readers) pentru schema publicării, locațiile cititorilor și modul de corelare cu XML-ul, sursa și auditul.
 
 <a id="ownership-and-entry-points"></a>
 ## Responsabilități și puncte de intrare
 
-| Zonă | Responsabil |
-|---|---|
-| Conversie către furnizori | [Adaptoare](src/main/java/com/reporting/adapters/README.md) |
-| Evenimente TestNG și rezultate de execuție | [Ascultător](src/main/java/com/reporting/listener/README.md) |
-| Publicarea combinată a cazurilor executate | [Raportare agregată](src/main/java/com/reporting/aggregate/README.md) |
-| Artefacte de execuție | Registre de atașamente, capturi, audit și HTML pentru rapoarte |
+| Nevoie | Responsabil | Rezultat |
+|---|---|---|
+| Urmărești pașii, rezultatele și atașamentele | [Ascultătorul de execuție](src/main/java/com/reporting/listener/README.md) | HTML Extent sub `reports.dir` |
+| Consulți cazurile executate în suita de raportare | [Ghidul agregării](src/main/java/com/reporting/aggregate/README.md) | HTML agregat și manifestul nativ |
+| Urmărești integrarea Extent | [Adaptoare](src/main/java/com/reporting/adapters/README.md) | Conversia apelurilor neutre către furnizor |
+| Găsești raportul publicat | [Indexul rapoartelor Extent](../artifacts/reports/README.md#extent-readers) | Raport și înregistrarea sursei |
 
-[DefaultReportingBackend](src/main/java/com/reporting/DefaultReportingBackend.java) implementează SPI-ul Core ReportingBackend și este descoperit prin ServiceLoader.
+[DefaultReportingBackend](src/main/java/com/reporting/DefaultReportingBackend.java) implementează SPI-ul de raportare Core și este descoperit prin `ServiceLoader`. Fațada Core transmite evenimentele către ascultătorul concret.
 
-- [ReportingTestListener](src/main/java/com/reporting/listener/ReportingTestListener.java) este ascultătorul concret al ciclului de viață, accesat prin fațada de compatibilitate Core.
-- Core gestionează contractele neutre ReportLogger/TestStatus/pași și nu include adnotarea ascultătorului unui furnizor.
+Core definește contractele neutre `ReportLogger`, `TestStatus` și pașii. Aserțiunile testelor stabilesc acceptanța.
 
 <a id="dependencies-and-configuration"></a>
 ## Dependențe și configurație
 
-[Valorile implicite Core](../atf-core/src/main/resources/framework.properties) selectează `reporting.engine=extent` și `reports.dir=target/reports`.
-
-- Cheile de marcaj temporal controlează denumirea rezultatelor Extent.
-- Profilul aggregate selectează suita sa menținută și publică HTML Extent folosind configurația de agregare.
-
-Raportarea obișnuită nu depinde de dovezi istorice sau de fișiere de calibrare.
+- **Execuție** · [Valorile implicite Core](../atf-core/src/main/resources/framework.properties) stabilesc `reporting.engine=extent` și `reports.dir=target/reports`. Setările temporale controlează numele fișierului.
+- **Agregare** · [POM-ul modulului](pom.xml) activează agregarea și selectează `framework-aggregate.xml` în profilul `aggregate`. Consultă rezultatele native ale modulului pentru domeniul execuției.
+- **Publicare** · [Ghidul artefactelor](../artifacts/reports/README.md#publish-local-extent) definește controlul și rapoartele păstrate. Raportarea obișnuită folosește dovezile rulării curente.
 
 <a id="evidence-ownership-and-limits"></a>
 ## Proprietatea dovezilor și limitele lor
 
-Fiecare invocare deține propriul context de pași și propria eligibilitate pentru
-capturi. Componentele locale existente compară observatori separați într-o
-suprapunere controlată, șterg starea veche înaintea altei invocări și permit o
-singură captură eligibilă pentru fiecare context UI. Ele nu demonstrează orice
-planificare, pixelii unui browser real sau siguranța distribuirii imaginilor.
+- **Context** · Fiecare invocare deține propriii pași. Controalele locale verifică suprapunerea limitată, curățarea stării vechi și o captură eligibilă pentru fiecare context UI.
+- **Eșec** · Hook-urile de atașare la eșec diagnostichează erorile apelurilor și continuă către handler-ele funcționale. Hook-urile de succes apelează direct handler-ele înregistrate.
+- **Dovadă** · Folosește [contractele pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) pentru eligibilitate și responsabilitate. Captura în browser real și fiecare eroare de planificare sau de callback cer dovezi proprii.
 
-Hook-urile de atașare la eșec își diagnostichează erorile și continuă distribuirea
-către handler-ele sănătoase în fixture-ul selectat. Hook-urile stării de succes
-apelează direct handler-ele; testele cu handler-e sănătoase nu demonstrează
-recuperarea din orice eroare de hook sau jurnal. Vezi [registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment)
-și [contractele existente pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java).
+[Registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment) gestionează apelarea hook-urilor. Inspectează raportul împreună cu rezultatul nativ.
 
 <a id="verification-packages"></a>
 <details>
 <summary><strong>Pachete de verificare și fixture-uri private</strong></summary>
 
-Componentele și helperele raportării folosesc com.reporting.contract; testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă nu poate conține teste executabile.
+Componentele și helperele raportării folosesc com.reporting.contract. Testul nativ al backend-ului rămâne în com.reporting. Un singur subiect UI, exclusiv metadate, reprezintă ciclul UI în fixture-uri. Excepția exactă exclude testele executabile.
 
 Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#verification-package-map) pentru reguli, excepții exacte și obligațiile migrării.
 
@@ -106,10 +95,12 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 <a id="verification"></a>
 ## Verificare
 
-Dintr-o copie izolată a reactorului:
+Începe cu [suita locală](src/test/resources/suites/framework-local.xml) pentru contractele backend-ului, ascultătorului și HTML-ului. Folosește [strategia de testare](../docs/testing/Testing.md) pentru dovezi agregate sau de browser real.
 
 <details>
 <summary><strong>Rulează verificările de raportare și agregare</strong></summary>
+
+Rulează dintr-o copie izolată a reactorului.
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
@@ -119,9 +110,6 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-Verificările native protejează integrarea modulului; regresiile între module protejează
-ciclul de viață și prezentarea. [Testare](../docs/testing/Testing.md) definește și verificările
-agregate și acceptanța artefactelor în browsere reale. Inspectează rapoartele și
-atașamentele emise, împreună cu rezultatul testelor.
+Corelează raportul cu suita selectată și rezultatele sale native.
 
-Testele de backend și fixture-urile private aparțin acestui modul. Raportul Extent aggregate reprezintă selecția locală reporting; celelalte module își păstrează rezultatele native separate. Vezi [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md).
+Raportul agregat acoperă selecția locală de raportare. Celelalte module își păstrează propriile rezultate. Vezi [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md).

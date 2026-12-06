@@ -35,6 +35,25 @@ public class DocumentationReadabilityRulesTest {
         assertMaintainerGuideControls(root);
         assertQualityGuideControls(root);
         assertArtifactAndSourceGuideControls(root);
+        assertReportingGuideControls(root);
+    }
+
+    private static void assertReportingGuideControls(Path root) throws Exception {
+        assertGuideMapRepair(root, DocumentationPresentationRules.REPORTING_MODULE, "#module-boundary",
+                "(?m)^(    Listener -->\\|[^|]+\\| )Runtime", "$1Reader");
+        assertGuideMapRepair(root, DocumentationPresentationRules.AGGREGATE_GUIDE, "#overview",
+                "(?m)^(    Cases -->\\|[^|]+\\| )Writer", "$1Reader");
+        assertGuideMapRepair(root, DocumentationPresentationRules.LISTENER_GUIDE, "#overview",
+                "(?m)^(    Listener -->\\|[^|]+\\| )Session", "$1Runtime");
+
+        String path = DocumentationPresentationRules.AGGREGATE_GUIDE;
+        String guide = Files.readString(root.resolve(path));
+        int command = guide.indexOf("mvn -B -ntp -pl atf-reporting -am -Paggregate test");
+        int disclosure = guide.lastIndexOf("<details>", command);
+        Assert.assertTrue(command >= 0 && disclosure >= 0, "Select the actual aggregate command disclosure.");
+        String exposed = guide.substring(0, disclosure) + "<details open>" + guide.substring(disclosure + "<details>".length());
+        assertFinding(DocumentationPresentationRules.validate(path, exposed.lines().toList()),
+                "DOC-GUIDE-RECIPE", "shell recipe");
     }
 
     private static void assertArtifactAndSourceGuideControls(Path root) throws Exception {

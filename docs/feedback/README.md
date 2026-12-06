@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-REPORTING-READER-GUIDES-EN
+    status: ACTIVE
+    base: a9665eccc2a5fb5709efdd312f5d6d48381ef4f9
+    expires: 2027-01-05
+    reason: Protect the documented runtime and aggregate Extent paths and the collapsed aggregate recipe.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-REPORTING-READER-GUIDES-RO
+    status: ACTIVE
+    base: 922d37916c943ee032726adca0b0c11b6caa3ec6
+    expires: 2027-01-05
+    reason: Protect the documented runtime and aggregate Extent paths and the collapsed aggregate recipe.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-EXTENT-CONTRACT-GUIDES-EN
     status: ACTIVE
     base: 125f83b6a33ea08f0c27b67a8e8e0e1bc5ba0c68
