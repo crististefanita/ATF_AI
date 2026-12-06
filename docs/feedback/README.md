@@ -104,6 +104,22 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-EXTENT-CONTRACT-GUIDES-EN
+    status: ACTIVE
+    base: 125f83b6a33ea08f0c27b67a8e8e0e1bc5ba0c68
+    expires: 2027-01-05
+    reason: Protect the Extent publication gate and the source-to-validation proof route with maintained guide checks.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-EXTENT-CONTRACT-GUIDES-RO
+    status: ACTIVE
+    base: e7a0398145cf68f99782d80d14c565e49f6b342d
+    expires: 2027-01-05
+    reason: Protect the Extent publication gate and the source-to-validation proof route with maintained guide checks.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-QUALITY-GUIDES-EN
     status: ACTIVE
     base: 787f1e7239fecc17aeb955cd6a0386439c619f1c

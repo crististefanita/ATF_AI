@@ -34,10 +34,13 @@ public final class DocumentationPresentationRules {
     static final String STATIC_ANALYSIS = "docs/quality/Static_Analysis.md";
     static final String TEST_COVERAGE = "docs/quality/Test_Coverage.md";
     static final String REVIEW_EVIDENCE = "docs/quality/Review_Evidence.md";
-    private static final String SOURCE_CONTRACTS = "docs/governance/guides/Source_And_Test_Contracts.md";
+    static final String SOURCE_CONTRACTS = "docs/governance/guides/Source_And_Test_Contracts.md";
+    static final String ARTIFACTS = "artifacts/README.md";
+    static final String EXTENT_REPORTS = "artifacts/reports/README.md";
+    private static final String EXTENT_PUBLICATION = "publish-local-extent";
     private static final Set<String> RECIPE_GUIDES = Set.of(
             COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES,
-            STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE);
+            STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE, ARTIFACTS, EXTENT_REPORTS);
     private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
@@ -82,8 +85,14 @@ public final class DocumentationPresentationRules {
                     Set.of("Run->Code", "Code->Counts", "Run->Native", "Counts->Review", "Native->Review")))),
             Map.entry(REVIEW_EVIDENCE, List.of(new GuideMap("retained-snapshots",
                     Set.of("Capture->Manifest", "Manifest->Archive", "Archive->Review")))),
+            Map.entry(ARTIFACTS, List.of(new GuideMap("overview",
+                    Set.of("Run->Bundle", "Bundle->Native", "Bundle->Gate", "Gate->Reader")))),
+            Map.entry(EXTENT_REPORTS, List.of(new GuideMap(EXTENT_PUBLICATION,
+                    Set.of("Run->Check", "Check->Publish", "Publish->Index", "Check->Retain")))),
             Map.entry(SOURCE_CONTRACTS, List.of(new GuideMap("testng-and-inventory",
-                    Set.of("Suite->Method", "Method->Inventory", "Method->Native")))));
+                    Set.of("Suite->Method", "Method->Inventory", "Method->Native")),
+                    new GuideMap("application-validation",
+                            Set.of("Scenario->Action", "Action->Observation", "Observation->Validation", "Validation->Verdict")))));
 
     private record GuideMap(String anchor, Set<String> edges) { }
 
@@ -234,6 +243,9 @@ public final class DocumentationPresentationRules {
                 && (line.text().strip().startsWith("## ") || subsection && line.text().strip().startsWith("### ")))
                 .mapToInt(MarkdownSource.Line::number)
                 .findFirst().orElse(source.lines().size() + 1);
+        if (relative.equals(EXTENT_REPORTS) && sectionAnchor.equals(EXTENT_PUBLICATION)) {
+            inspectExtentPublicationPrerequisites(source, start, end, findings);
+        }
         var diagrams = source.blocks().stream().filter(block -> block.start() > start && block.end() < end
                 && block.closed() && block.language().equals("mermaid")
                 && source.lines().get(block.start() - 1).depth() == 0).toList();
@@ -258,6 +270,18 @@ public final class DocumentationPresentationRules {
             findings.add(prefix + diagram.end() + rule + "place a separate closed References disclosure"
                     + " directly after the legend with owner links: " + requiredRoutes.stream().sorted().toList());
         }
+    }
+
+    private static void inspectExtentPublicationPrerequisites(MarkdownSource source, int start, int end,
+                                                              List<String> findings) {
+        boolean visible = source.tables().stream()
+                .filter(table -> table.start() > start && table.start() < end
+                        && source.lines().get(table.start() - 1).depth() == 0)
+                .map(table -> table.rows().stream().skip(2).map(row -> String.join(" ", row)).toList())
+                .anyMatch(rows -> rows.stream().anyMatch(row -> row.contains("`all`") && row.contains("`COMPLETE`"))
+                        && rows.stream().anyMatch(row -> row.contains("`PASSED`")));
+        if (!visible) findings.add(EXTENT_REPORTS + ":" + start + " DOC-EXTENT-PUBLICATION show the publishing prerequisites"
+                + " in a visible table at #" + EXTENT_PUBLICATION + ": a COMPLETE all run and its PASSED Extent step");
     }
 
     private static boolean hasLocalReferences(MarkdownSource source, int diagramEnd, int sectionEnd, Set<String> requiredRoutes) {
