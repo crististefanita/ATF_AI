@@ -18,18 +18,17 @@ rămân în engleză în ambele ediții. Acesta este suport de test existent, f�
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Finding["Constatare și responsabil"] -->|reproduce| Cause["Reproduceți și inspectați"]
-    Cause -->|corectează| Repair["Corectați și reverificați"]
-    Repair -->|înregistrează| Feedback["Feedback delimitat"]
-    Repair -. încă eșuează .-> Cause
+    Finding["Constatare"] -->|reproduce| Inspect
+    Inspect["Inspecție"] -->|alege| Repair
+    Repair["Reparare"] -->|verifică| Recheck["Reverificare"]
+    Recheck -. eșec .-> Inspect
 ```
 
 <details>
-<summary><strong>Legendă: relații și limita dovezii</strong></summary>
+<summary><strong>Legendă — dovadă originală și reverificare</strong></summary>
 
-- Săgețile arată o corecție bazată pe dovada observată.
-- O reverificare eșuată revine la investigare; o remediere sugerată devine verificată numai prin inspecție și execuție.
-- Feedback-ul închide numai criteriile de acceptanță demonstrate.
+- Urmărește constatarea originală până la regulă și responsabil. Verifică motivul înainte de a aplica indiciul.
+- O reverificare eșuată revine la inspecție. Consemnează în feedback domeniul și rezultatul observat.
 
 </details>
 
@@ -42,13 +41,8 @@ flowchart LR
 | Failure meaning | Motivul pentru care contează regula suportată | Verifică limita sa față de sursa curentă |
 | Repair hint | O corecție de investigat | Reproduce înainte de schimbarea sursei sau a ghidului responsabil |
 | Owner | Calea/fragmentul contractului canonic, relativ la proiect | Citește împreună contractul și implementarea |
-| Recheck | Selecția întreținută din rădăcina unui reactor izolat | Execută controlul afectat și inspectează rezultatul |
 
-Ordinea, constatările repetate și detaliile pe mai multe linii sunt păstrate.
-Numai comenzile repetate de reverificare sunt grupate. Numerele liniilor sunt
-afișate numai când sunt furnizate de producător; constatările de fișier/suită
-rămân la acel nivel. O listă goală înseamnă că nu s-au furnizat constatări,
-nu că fiecare control a rulat.
+Raportul păstrează ordinea, constatările repetate și observațiile pe mai multe linii. Lista comună de reverificare urmează după toate constatările și afișează fiecare selecție Maven o singură dată. Rulează selecția relevantă dintr-un reactor izolat. Numerele de linie provin de la producător. O listă goală descrie această invocare.
 
 O constatare reală IMPORT-WILDCARD își păstrează calea Java și tokenul regulii,
 explică importurile explicite, leagă [responsabilul importurilor](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
@@ -138,7 +132,7 @@ stiva/cauza; formatatorul nu transformă orice excepție într-un rezultat clasi
 Dintr-o copie izolată a reactorului, rulează responsabilii existenți:
 
 <details>
-<summary><strong>Rulează comenzile de verificare și feedback</strong></summary>
+<summary><strong>Rulează controalele de guvernanță</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am "-Dtest=FrameworkArchitectureGovernanceTest,DocumentationGovernanceTest,DocumentationRootGovernanceTest,DocumentationEditionGovernanceTest,LivingPrinciplesGovernanceTest,DocumentationStructureGovernanceTest,FeedbackGovernanceTest,DocumentationPublicationGovernanceTest,DocumentationReadabilityRulesTest,JavaSourceScannerTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

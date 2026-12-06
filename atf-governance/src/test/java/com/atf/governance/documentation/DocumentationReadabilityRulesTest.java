@@ -32,6 +32,41 @@ public class DocumentationReadabilityRulesTest {
         assertReadmeLegendBudget();
         assertReaderGuideControls(root);
         assertExecutionGuideControls(root);
+        assertMaintainerGuideControls(root);
+    }
+
+    private static void assertMaintainerGuideControls(Path root) throws Exception {
+        String path = DocumentationPresentationRules.PORTABLE_ADOPTION;
+        String guide = Files.readString(root.resolve(path)).replace("\r\n", "\n");
+        String shortcut = guide.replaceFirst("(?m)^(    Review\\[[^\\n]+? -->\\|[^|]+\\|) Decision$", "$1 Gate");
+        Assert.assertNotEquals(shortcut, guide, "Change the actual candidate-to-owner relationship.");
+        assertFinding(DocumentationPresentationRules.validate(path, shortcut.lines().toList()),
+                "DOC-GUIDE-FLOW", "#from-observation-to-an-owned-rule");
+
+        int first = guide.indexOf("\n| 0 | NO_CANDIDATES |");
+        int separator = guide.lastIndexOf('\n', first - 1);
+        int start = guide.lastIndexOf('\n', separator - 1) + 1;
+        int end = guide.indexOf("\n\n", first);
+        Assert.assertTrue(first >= 0 && separator > start && end > first, "Select the actual three-row exit table.");
+        String table = guide.substring(start, end);
+        String hidden = guide.replace(table, "<details>\n<summary>Exit code reference</summary>\n\n" + table + "\n\n</details>");
+        assertFinding(DocumentationPresentationRules.validate(path, hidden.lines().toList()),
+                "DOC-GUIDE-PORTABLE-EXITS", "one visible table");
+        for (String invalidStatus : List.of("INCOMPLETE", "REVIEW_REQUIRED_LATER")) {
+            String mislabeled = guide.replace("| 1 | REVIEW_REQUIRED |", "| 1 | " + invalidStatus + " |");
+            Assert.assertNotEquals(mislabeled, guide, "Replace the actual CLI status.");
+            assertFinding(DocumentationPresentationRules.validate(path, mislabeled.lines().toList()),
+                    "DOC-GUIDE-PORTABLE-EXITS", "reported statuses");
+        }
+        Assert.assertTrue(DocumentationPresentationRules.validate(path, guide.lines().toList()).isEmpty());
+
+        String practices = DocumentationPresentationRules.DOCUMENTATION_PRACTICES;
+        String document = Files.readString(root.resolve(practices));
+        String bypass = document.replaceFirst("(?m)^(    Observed\\[[^\\r\\n]+? -->\\|[^|]+\\|) Validate\\r?$", "$1 Verdict");
+        Assert.assertNotEquals(bypass, document, "Remove the relation from observation to the validator.");
+        assertFinding(DocumentationPresentationRules.validate(practices, bypass.lines().toList()),
+                "DOC-GUIDE-FLOW", "#diagrams-describe-real-relationships");
+        Assert.assertTrue(DocumentationPresentationRules.validate(practices, document.lines().toList()).isEmpty());
     }
 
     private static void assertExecutionGuideControls(Path root) throws Exception {

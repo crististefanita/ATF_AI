@@ -10,24 +10,22 @@ explică rezultatul observat. Folosește numai straturile necesare subiectului.
 <a id="purpose-before-mechanics"></a>
 ## Scopul înaintea mecanicii
 
+Citește de la intenția testului până la aserțiune. Ciclul fixture-ului încadrează acest traseu.
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Fixture["Context"] -->|pregătește| Test["Test"]
-    Test -->|apelează| Flow["Acțiune"]
-    Flow -->|observă| State["Rezultat"]
-    State -->|oferă| Validate["Validare"]
-    Validate -->|înregistrează| Verdict["Dovadă"]
+    Test["Test"] -->|cere| Act
+    Act["Acțiune"] -->|oferă| Observed
+    Observed["Rezultat"] -->|trimite| Validate
+    Validate["Validare"] -->|decide| Verdict["Verdict"]
 ```
 
 <details>
-<summary><strong>Legendă: responsabilitate și dovadă</strong></summary>
+<summary><strong>Legendă — de la acțiune la verdict</strong></summary>
 
-- Săgețile arată ordinea verificării.
-- Acțiunea poate fi un apel direct, o operație de serviciu sau un flux; rezultatul observat rămâne separat de valoarea așteptată.
-- Fixture-ul precede acțiunea și eliberează contextul la sfârșitul invocării.
-- Fluxul oferă observații; validarea compară cu un rezultat așteptat independent.
-- Raportarea păstrează verdictul și limitele, fără a înlocui oracolul.
+- Un fixture pregătește și eliberează contextul. Acțiunea poate fi un apel direct, un serviciu sau un flux.
+- Validarea deține așteptarea și comparația. Raportarea păstrează verdictul și domeniul său.
 
 </details>
 
@@ -208,20 +206,18 @@ de revizie pentru dimensiune și duplicare, fără a trata numărul de linii dre
 
 <a id="additional-e2e-decision"></a>
 <a id="proof-before-an-additional-journey"></a>
-## Dovadă înaintea unui traseu suplimentar
+<a id="dovadă-înaintea-unui-traseu-suplimentar"></a>
+<a id="qualify-existing-journeys"></a>
+## Califică traseele existente
 
-Un E2E suplimentar cere o lipsă business denumită pe care traseele existente și
-verificările de nivel inferior nu o pot dovedi. Înregistrează ținta, identitățile,
-rezultatul observabil și curățarea înaintea alegerii acestei limite de execuție.
+Folosește traseele existente pentru afirmațiile care cer starea aplicației implementate. Consemnează ținta, identitatea, rezultatul observabil și curățarea. Alege verificări mai mici pentru contractele care pot dovedi afirmația local.
 
 Contractele existente ale trimiterii înregistrării verifică acum ambele fabrici
 cu un eșec al unui câmp obligatoriu. Verifică aceeași cauză, absența scrierilor
 ulterioare și zero trimiteri, fără browser. Aceasta dovedește oprirea locală;
 traseele existente rămân responsabile pentru înregistrarea și profilul reale.
 
-Păstrează lipsa și planul dovezii în [feedback](../../../feedback/README.md).
-Adaugă un traseu după revizia lipsei și a mediului controlat, apoi actualizează
-împreună inventarul executabil, suita responsabilă și ghidurile EN/RO.
+Consemnează criteriul de dovadă neîndeplinit și domeniul său în [feedback](../../../feedback/README.md). Păstrează rezultatele native ale traseelor separat pe provider și mediu.
 
 [Validarea locală a colecțiilor API](../../../../atf-api/README.md#collection-validation)
 exemplifică acest model: testul numește condiția, fixture-ul construiește răspunsul,

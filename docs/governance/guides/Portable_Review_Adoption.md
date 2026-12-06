@@ -16,17 +16,16 @@ raportul original, identitățile exacte ale surselor și motivul fiecărei deci
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Source["Sursă capturată"] -->|produce| Review["Candidați de revizie"]
-    Review -->|informează| Decision["Triere de responsabil"]
-    Decision -->|califică| Gate["Poartă locală"]
+    Source["Captură"] -->|produce| Review
+    Review["Candidați"] -->|trimite| Decision
+    Decision["Responsabil"] -->|califică| Gate["Regulă locală"]
 ```
 
 <details>
-<summary><strong>Legendă: deciziile de adoptare</strong></summary>
+<summary><strong>Legendă — candidați și adoptare locală</strong></summary>
 
-- Săgețile descriu procesul de revizie.
-- Responsabilul clasifică observațiile și dovedește regula locală propusă prin cazuri pozitive, negative și reparate.
-- CLI-ul nu decide adoptarea și nu modifică proiectul consumator.
+- Revizia portabilă capturează sursa și raportează candidați. Responsabilul proiectului decide ce regulă se potrivește.
+- O regulă adoptată cere cazuri acceptate, respinse și reparate în același domeniu.
 
 </details>
 
@@ -169,6 +168,16 @@ pentru adoptarea rămasă și [ghidul modulului](../../../atf-governance/README.
 
 Rulează din rădăcina reactorului cu JDK 21, clasele de guvernanță și arhivele Governance Kit și Core fixate. Admiterea respinge inventarul Java gol, legăturile, refolosirea ieșirii și sursele modificate.
 
+Codul de ieșire descrie revizia sursei. Consultă raportul păstrat pentru constatările efective și domeniul lor.
+
+| Ieșire | Stare raportată | Decizia următoare |
+|---|---|---|
+| 0 | NO_CANDIDATES | Verifică domeniul declarat |
+| 1 | REVIEW_REQUIRED | Inspectează candidații cu responsabilul proiectului |
+| 2 | INCOMPLETE sau intrare respinsă | Păstrează refuzul și repară sursa sau opțiunile |
+
+Alege o ieșire externă nouă cu un director părinte existent. Folosește controlul obișnuit pentru publicarea modulului. Rețeta pregătește utilitarul opțional cu skipTests.
+
 <details>
 <summary><strong>Construiește și apelează revizia portabilă</strong></summary>
 
@@ -193,18 +202,6 @@ $governanceClasspath = (@("atf-governance/target/classes", $governance.jar) + @(
 java -cp $governanceClasspath com.atf.governance.review.ProjectGovernance --config ../project-review.properties
 ```
 
-Folosiți o ieșire externă nouă cu un părinte existent. Căile sunt furnizate de
-apelant; proiectul poate fi oriunde. Poarta obișnuită rămâne obligatorie pentru
-publicarea modulului; skipTests de mai sus pregătește doar cititorul opțional.
-
-| Ieșire | Semnificație | Decizia următoare |
-|---|---|---|
-| 0 | Niciun candidat în regulile declarate | Revizuiți perimetrul și limitele dovezii |
-| 1 | Inspecție completă cu candidați | Triați sursa, baseline-ul și responsabilul |
-| 2 | Inspecție incompletă sau intrări respinse | Păstrați refuzul și reparați intrările |
-
-Păstrați source.json, review.json, sursa capturată, hashul JAR-ului producător și
-identitatea JDK-ului executat. Legătura responsabilului din raport se referă la
-contractul acestui producător, nu la un document inventat în proiectul inspectat.
-
 </details>
+
+Când comanda creează o captură, păstrează source.json, review.json, sursa capturată, amprenta JAR-ului producător și JDK-ul utilizat. Un refuz la admitere poate opri rularea înainte de scrierea ambelor fișiere JSON. Păstrează eroarea și codul de ieșire.

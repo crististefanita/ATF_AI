@@ -36,34 +36,27 @@ detaliile omise în legenda închisă imediat următoare. Poziția nodului nu co
 - Inspectați responsabilul real, POM-ul sau calea apelurilor înainte de a descrie o relație.
 - Inspectați randarea la lățimile desktop declarate. Sintaxa sursei nu demonstrează lizibilitatea sau adevărul de business.
 
-<details>
-<summary><strong>Stil Mermaid compact și exemplu complet</strong></summary>
+Auditul acțiunilor arată unde observația devine verdict.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Intent["Intenția testului"] -->|selectează| Owner["Limită deținută"]
-    Owner -->|produce| Proof["Dovadă observată"]
+    Action["Acțiune"] -->|returnează| Observed
+    Observed["Observație"] -->|transmite| Validate
+    Validate["Validare"] -->|decide| Verdict["Verdict"]
 ```
 
 <details>
-<summary><strong>Legendă: intenție, responsabilitate și dovadă</strong></summary>
+<summary><strong>Legendă — acțiune și verdict</strong></summary>
 
-- Săgețile selectează o responsabilitate delimitată și păstrează rezultatul observat.
-- Acesta este un model de mentenanță; comportamentul aplicației cere testele selectate.
-
-</details>
-
-Directiva folosește text de 15px în noduri, 14px pe săgeți, trasee liniare și
-spațiere între noduri de 24px. Densitatea, încadrarea etichetelor și contrastul
-necesită în continuare o revizie reală a randării.
+- Acțiunea furnizează datele observate. Validarea le compară cu o așteptare independentă.
+- Verdictul acoperă contractul acțiunii selectate. Acceptanța produsului are propriile dovezi de execuție.
 
 </details>
 
-Păstrează strategia, rețetele și proiectarea testelor împreună în docs/testing,
-cu un responsabil pentru fiecare decizie a cititorului. Revizuiește Living
-Markdown și HTML împreună față de codul actual, păstrând cele douăsprezece
-principii și limita explicită a curățării.
+Folosește stilul compact din exemplu: 15 px pentru noduri, 14 px pentru muchii, trasee drepte și 24 px între noduri. Verifică dimensiunea efectivă, tăierea textului și contrastul în vederea randată.
+
+Folosește [strategia](../../../testing/Testing.md) pentru limitele dovezii, [ghidul comenzilor](../../../testing/execution/Testing_Commands.md) pentru execuție și [proiectarea testelor](Test_Design_Best_Practices.md) pentru straturi și oracole. Revizuiește documentele Living Markdown și HTML împreună pe implementarea curentă, inclusiv cele douăsprezece principii și limita de curățare.
 
 <a id="eight-direct-files-per-documentation-or-test-directory"></a>
 <a id="directory-budgets-for-documentation-and-tests"></a>
