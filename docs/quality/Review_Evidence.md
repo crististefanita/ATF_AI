@@ -34,6 +34,15 @@ flowchart LR
 
 Cite archived evidence for its original revision and selection. Qualify a later revision with its own capture.
 
+<a id="native-test-evidence"></a>
+## Read native test results
+
+- **Node TAP** · Match individual test points to the plan and all outcome counters.
+- **Surefire** · Match suite totals to individual outcomes. Count each repeated TestNG invocation, including repeated class and method names.
+- **Incomplete evidence** · The standalone runner marks the affected step `INCOMPLETE` and retains the original TAP or XML.
+
+For the run entry point and the location of native results, follow the [artifact contract](../../artifacts/README.md#governed-test-runs).
+
 ## Verification
 
 [FeedbackGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java) qualifies the history.xml/history.zip pair. It rejects changed bytes, undeclared or missing entries and unsupported languages. The clean checkout can run the checks with its local fixtures.

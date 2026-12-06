@@ -32,12 +32,27 @@ public class DocumentationReadabilityRulesTest {
         assertEditionGuideDisclosures();
         assertReadmeLegendBudget();
         assertReaderGuideControls(root);
+        assertCheckFlowControls(root);
         assertExecutionGuideControls(root);
         assertMaintainerGuideControls(root);
         assertQualityGuideControls(root);
         assertArtifactAndSourceGuideControls(root);
         assertReportingGuideControls(root);
         assertReportingAdapterAndContractGuides(root);
+    }
+
+    private static void assertCheckFlowControls(Path root) throws Exception {
+        assertGuideMapRepair(root, "README.md", "#how-a-check-runs",
+                "(?m)^(    Comparison -->\\|[^|]+\\| )Report", "$1Verdict");
+        assertGuideMapRepair(root, GovernanceFiles.TESTING_STRATEGY, "#choose-the-proof-boundary",
+                "(?m)^    Comparison( -->\\|[^|]+\\| Verdict)", "    Check$1");
+
+        String rootReadme = Files.readString(root.resolve("README.md"));
+        String missingListener = rootReadme.replace(
+                "atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java", "atf-reporting/README.md");
+        Assert.assertNotEquals(missingListener, rootReadme, "Replace the actual source reference.");
+        assertFinding(DocumentationPresentationRules.validate("README.md", missingListener.lines().toList()),
+                "DOC-DIAGRAM-REFERENCES", "#how-a-check-runs");
     }
 
     private static void assertReportingAdapterAndContractGuides(Path root) throws Exception {
@@ -274,7 +289,7 @@ public class DocumentationReadabilityRulesTest {
         String rest = "- The consumer owns assertions.\n- The provider owns its session.\n- Results retain their scope.\n";
         String end = "\n</details>\n";
         String repaired = graph + start + first + rest + end;
-        Assert.assertTrue(DocumentationPresentationRules.validate("README.md", repaired.lines().toList()).isEmpty());
+        assertRootDiagramFragment(repaired);
 
         for (String invalid : List.of(
                 graph + start + first + rest + "- Another visible point.\n" + end,
@@ -285,6 +300,13 @@ public class DocumentationReadabilityRulesTest {
             Assert.assertTrue(GovernanceFiles.problems(findings).contains("#module-diagram-rendering"));
             Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", invalid.lines().toList()).isEmpty());
         }
+    }
+
+    private static void assertRootDiagramFragment(String fragment) {
+        var findings = DocumentationPresentationRules.validate("README.md", fragment.lines().toList()).stream()
+                .filter(finding -> !finding.endsWith("DOC-GUIDE-FLOW restore the visible owning section at #how-a-check-runs"))
+                .toList();
+        Assert.assertTrue(findings.isEmpty(), GovernanceFiles.problems(findings));
     }
 
     private static void assertEditionGuideDisclosures() {
@@ -572,14 +594,13 @@ public class DocumentationReadabilityRulesTest {
                     "flowchart LR\nsubgraph Group\ndirection " + direction + "\nend");
             assertFinding(DocumentationPresentationRules.validate("README.md", List.of(nested.split("\\n", -1))),
                     "DOC-DIAGRAM-ORIENTATION", "nested direction");
-            Assert.assertTrue(DocumentationPresentationRules.validate("README.md",
-                    List.of(nested.replace("direction " + direction, "direction LR").split("\\n", -1))).isEmpty());
-            Assert.assertTrue(DocumentationPresentationRules.validate("README.md", List.of(invalid.replace("flowchart " + direction, "flowchart LR").split("\\n", -1))).isEmpty());
+            assertRootDiagramFragment(nested.replace("direction " + direction, "direction LR"));
+            assertRootDiagramFragment(invalid.replace("flowchart " + direction, "flowchart LR"));
         }
         String example = "````text\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart TB\nA -->|uses| B\n```\n````\n<!--\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart TB\nA -->|uses| B\n```\n-->\n";
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of(example.split("\\n", -1))).isEmpty());
         String commented = "\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\n%% direction TB is documentation\nA -->|uses| B\n```\n" + legend;
-        Assert.assertTrue(DocumentationPresentationRules.validate("README.md", List.of(commented.split("\\n", -1))).isEmpty());
+        assertRootDiagramFragment(commented);
         String sequence = "```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nsequenceDiagram\nA->>B: Invoke\n```\n" + legend;
         Assert.assertTrue(DocumentationPresentationRules.validate("docs/Guide.md", List.of(sequence.split("\\n", -1))).isEmpty());
     }

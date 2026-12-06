@@ -10,22 +10,28 @@ Verification uses a full JDK 21. Application modules retain their Java 11 target
 <a id="choose-the-proof-boundary"></a>
 ## Choose the proof boundary
 
-Read from risk to claim. Compare the observed result with the expected behavior at the selected boundary.
+Choose the smallest check that can observe the failure. Compare the observation with an independently defined expectation before deciding what the result proves.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Change["Case"] -->|assign| Owner
-    Owner["Owner"] -->|select| Check
-    Check["Check"] -->|observe| Result
-    Result["Result"] -->|support| Proof["Proof"]
+    Change["Change"] -->|selects| Check["Smallest check"]
+    Check -->|observes| Comparison["Comparison"]
+    Comparison -->|decides| Verdict["Scoped verdict"]
 ```
 
 <details>
-<summary><strong>Legend — selecting evidence</strong></summary>
+<summary><strong>Legend — choosing proof</strong></summary>
 
-- The arrows follow the review. The owning module selects what can observe the behavior.
-- A negative case proves the intended rejection. The claim covers the executed check and context.
+- The owning module selects the check that can observe the risk.
+- A negative case passes when it observes the intended rejection. The verdict applies to the executed context.
+
+</details>
+
+<details>
+<summary><strong>References — ownership and native proof</strong></summary>
+
+[Module test ownership](Module_Test_Ownership.md) · [Read native test results](../quality/Review_Evidence.md#native-test-evidence)
 
 </details>
 
@@ -72,27 +78,18 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Standalone selection and receipts
 
-Use the [standalone entry point](execution/Testing_Commands.md#standalone-execution) from
-the repository root of a committed checkout. Its trusted local catalog maps a
-profile to fixed commands and hashed source anchors. Plan retrieval prints the
-selection, and execution owns isolation and produces an ignored, uniquely identified
-run bundle with README.md and run.json at its root.
+Start with the [local classification](#local-test-classification). Use the [standalone entry point](execution/Testing_Commands.md#standalone-execution) to run the selected profile from a committed checkout.
 
-- The `unit` and `component` profiles run the classes assigned to their level in the [local classification](#local-test-classification).
-- The `all` profile runs the default Java tests with JaCoCo in one reactor execution. The same run then records the Node checks, quality audit and native Extent aggregate.
-- Browser execution is an explicit selection against controlled local fixtures with prepared real browsers.
-- External application and deployment checks use their own explicit workflows.
-- Read each gate's own status and native evidence. A failed, incomplete, blocked or skipped check supplies no passing proof.
+- **Unit or component** · Verify the changed contract at its smallest observable boundary.
+- **All** · Run the default Java tests with JaCoCo, Node checks, quality audit and the native Extent aggregate.
+- **Browser or application** · Select these explicitly when the claim needs that context.
 
-The [artifact contract](../../artifacts/README.md#governed-test-runs) owns run
-registration and retention. A terminal orchestration state describes the run, and
-native results establish the limited claims of each independently scoped gate.
+Read the step verdict and preserve the original result. A failed, incomplete, blocked or skipped step gives no passing proof.
 
+<a id="native-test-evidence"></a>
 ### Native test evidence
 
-- The pinned reader reconciles Node TAP test points, plan and counters.
-- Surefire counters must match testcase outcomes. Repeated TestNG invocations with the same class and method count separately.
-- Invalid native evidence makes the affected step `INCOMPLETE`. The run bundle retains the original TAP or XML.
+[Read native test results](../quality/Review_Evidence.md#native-test-evidence) for reconciliation. The [artifact contract](../../artifacts/README.md#governed-test-runs) owns retention.
 
 ## Local baseline
 

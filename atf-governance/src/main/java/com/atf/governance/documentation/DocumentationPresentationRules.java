@@ -64,7 +64,10 @@ public final class DocumentationPresentationRules {
     private static final String POLICY_GUIDES = "docs/governance/guides/";
     private static final Set<String> POLICY_ROUTE_NAMES = Set.of(
             "Source_And_Test_Contracts.md", "Documentation_Contracts.md", "Documentation_Verification.md");
-    private static final Set<String> PROOF_EDGES = Set.of("Change->Owner", "Owner->Check", "Check->Result", "Result->Proof");
+    private static final String CHECK_FLOW = "how-a-check-runs";
+    private static final String PROOF_BOUNDARY = "choose-the-proof-boundary";
+    private static final Set<String> CHECK_EDGES = Set.of("Test->Action", "Action->Comparison", "Comparison->Verdict", "Comparison->Report");
+    private static final Set<String> PROOF_EDGES = Set.of("Change->Check", "Check->Comparison", "Comparison->Verdict");
     private static final Set<String> LANE_EDGES = Set.of(
             "Test->Request", "Test->Actions", "Actions->Port", "PW->Port", "SE->Port");
     private static final Set<String> COMPILE_EDGES = Set.of(
@@ -74,7 +77,8 @@ public final class DocumentationPresentationRules {
     private static final Set<String> PORTABLE_EDGES = Set.of("Input->Snapshot", "Snapshot->Rules", "Rules->Review");
 
     private static final Map<String, List<GuideMap>> GUIDE_MAPS = Map.ofEntries(
-            Map.entry(STRATEGY, List.of(new GuideMap("choose-the-proof-boundary", PROOF_EDGES),
+            Map.entry("README.md", List.of(new GuideMap(CHECK_FLOW, CHECK_EDGES))),
+            Map.entry(STRATEGY, List.of(new GuideMap(PROOF_BOUNDARY, PROOF_EDGES),
                     new GuideMap("test-design-contracts", LANE_EDGES))),
             Map.entry(ARCHITECTURE, List.of(new GuideMap("module-ownership", COMPILE_EDGES),
                     new GuideMap("provider-composition", Set.of()))),
@@ -124,6 +128,11 @@ public final class DocumentationPresentationRules {
     }
 
     private static final Map<String, List<ReferencePanel>> REFERENCE_PANELS = Map.of(
+            "README.md", List.of(new ReferencePanel(CHECK_FLOW, Set.of(
+                    STRATEGY + "#" + PROOF_BOUNDARY,
+                    "atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java"))),
+            STRATEGY, List.of(new ReferencePanel(PROOF_BOUNDARY, Set.of(
+                    "Module_Test_Ownership.md", "../quality/Review_Evidence.md#native-test-evidence"))),
             "docs/README.md", List.of(new ReferencePanel("documentation-groups")),
             "docs/governance/shared/README.md", List.of(new ReferencePanel("source-to-owned-finding")),
             ARCHITECTURE, List.of(new ReferencePanel("provider-composition")),

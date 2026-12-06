@@ -41,6 +41,33 @@ The [shared table-fit check](../governance/guides/Documentation_Contracts.md#rea
 - Evaluate optional summary emphasis in the owning section. Use the common diagram support rule to compare plain and emphasized summaries. Keep examples inert and owner links visible.
 
 <details>
+<summary><strong>Active review · README and testing diagrams</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-README-PROOF-FLOW-EN
+    status: ACTIVE
+    base: 079bf76164e5de95fc315c202f7f39b0b00b7d79
+    expires: 2027-01-05
+    reason: Reject changed test-to-verdict relationships, hidden diagrams and missing report ownership.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+  - id: AI-README-PROOF-FLOW-RO
+    status: ACTIVE
+    base: b647c16091ba9707971c54710eb5b86117ff48ec
+    expires: 2027-01-05
+    reason: Reject changed test-to-verdict relationships, hidden diagrams and missing report ownership.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+```
+
+</details>
+
+<details>
 <summary><strong>Retained routes for completed module decisions</strong></summary>
 
 <a id="m-020"></a>
@@ -107,7 +134,7 @@ The [shared table-fit check](../governance/guides/Documentation_Contracts.md#rea
 | Decision area | Stable owner |
 |---|---|
 | Local test levels and native counts | [Test owners](../testing/Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
-| Native TAP and Surefire reconciliation | [Testing strategy](../testing/Testing.md#native-test-evidence) |
+| Native TAP and Surefire reconciliation | [Review evidence](../quality/Review_Evidence.md#native-test-evidence) |
 | Rechecking a saved Node verdict | [Shared reader and original log](../governance/shared/README.md) |
 | Collection-validation proof | [API contract](../../atf-api/README.md#collection-validation) |
 | Module and application boundaries | [Ownership map](../testing/Module_Test_Ownership.md) |

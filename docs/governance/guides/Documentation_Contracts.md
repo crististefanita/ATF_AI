@@ -34,7 +34,7 @@ Start each guide with the outcome, its owner and the reader's next decision. Sho
 - **DOC-ROOT-OVERVIEW-001** — After an 8–60-word purpose and ownership lead, keep At a glance (Pe scurt in Romanian) as the first visible H2. Retain the `at-a-glance` anchor and one visible two-column map linking all seven Maven module owners and roles. Comments, examples and collapsed copies cannot supply this map.
 - **DOC-TECHNOLOGY-001** — Follow the map in the same section with one closed three-column technology table. Use the bold summary “Technology stack — runtime, reporting and verification” or its Romanian equivalent. Name each technology's real role and owner. Mark optional reporting, test-only mocks and `provided` compiler support.
 - **Source of the catalog** — Check active direct Maven declarations. Keep exact versions in their build owners. Node.js verifies documentation rendering and runs Atlas maintenance tools outside the Java runtime.
-- **Next in the root story** — Put the dependency map under [The design in one view](../../../README.md#the-design-in-one-view) and the API/UI map under [How a check runs](../../../README.md#how-a-check-runs). Explain contracts, providers, reporting and verification once. Put compilable Playwright and Selenium consumer examples in the respective adapter guides beside their configuration.
+- **Next in the root story** — Show the visible test flow under [How a check runs](../../../README.md#how-a-check-runs). Link each verdict and report to the owning contract in a separate reference panel. Route full dependencies to the architecture guide and compilable examples to the adapter guides.
 
 | Rule | What to keep | Review against |
 |---|---|---|

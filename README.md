@@ -46,52 +46,39 @@ to the [parent](pom.xml) and module POMs. Node.js runs standalone maintenance to
 
 </details>
 
-## The design in one view
-
-Core supplies configuration, UI contracts and neutral reporting interfaces. API execution, browser implementations and HTML publication have separate owners; governance checks protect those boundaries.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
-flowchart LR
-    API["atf-api"] -->|uses| Core["atf-core"]
-    PW["atf-playwright"] -->|uses UI SPI| Core
-    SE["atf-selenium"] -->|uses UI SPI| Core
-    Reporting["atf-reporting"] -->|uses| Core
-    Tests["atf-tests"] -->|uses| API
-    Governance["atf-governance"] -. inspects .-> Core
-```
-
-<details>
-<summary><strong>Legend — module dependencies</strong></summary>
-
-- Solid arrows show selected compile dependencies. The dotted arrow shows source inspection.
-- Core owns the neutral contracts. Each implementation module owns its SDK types.
-
-</details>
-
-Follow [module ownership](docs/architecture/Architecture.md#module-ownership) for the full dependency map. [Atlas](atf-atlas/README.md) documents the project outside the Maven reactor.
-
+<a id="how-a-check-runs"></a>
 ## How a check runs
 
-A test supplies inputs and an expected outcome. The API client or selected browser provider records the observation; validators decide acceptance. An optional reporting backend preserves lifecycle and diagnostic evidence.
+The case supplies an expectation. The API client or the selected browser supplies the observation. Their comparison determines the test outcome.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Runner["TestNG"] -->|selects| Test["Consumer test"]
-    Test -->|executes| Api["API runtime"]
-    Test -->|delegates| Ui["UI provider"]
-    Api -->|returns| Result["Actual result"]
-    Ui -->|returns| Result
+    Test["TestNG case"] -->|runs| Action["API or UI"]
+    Action -->|observes| Comparison["Comparison"]
+    Comparison -->|decides| Verdict["Native verdict"]
+    Comparison -->|explains in| Report["Extent HTML"]
 ```
 
 <details>
-<summary><strong>Legend — execution and evidence</strong></summary>
+<summary><strong>Legend — verdict and report</strong></summary>
 
-- Browser sessions belong to the UI path. The consumer compares the returned observation with its expectation.
-- Optional reporting receives TestNG events and retains evidence for the selected checks.
+- The test owns expected values. The client or provider owns the observation.
+- TestNG records the verdict. The optional Extent listener presents it with captured steps and diagnostics.
 
 </details>
+
+<details>
+<summary><strong>References — checks and reporting</strong></summary>
+
+[Choose the proof boundary](docs/testing/Testing.md#choose-the-proof-boundary) · [Extent listener](atf-reporting/src/main/java/com/reporting/listener/ReportingTestListener.java)
+
+</details>
+
+<a id="the-design-in-one-view"></a>
+## The design in one view
+
+Core supplies configuration, UI contracts and reporting interfaces. The browser adapters implement the UI contract. Follow [module ownership](docs/architecture/Architecture.md#module-ownership) for dependency scopes or [Atlas](atf-atlas/README.md) for a project map.
 
 ## How to choose a consumer route
 
