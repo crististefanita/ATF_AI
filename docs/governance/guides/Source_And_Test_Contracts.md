@@ -117,6 +117,8 @@ Treat structural matches as source evidence. Review intentional executor and fut
 
 See the [Extent publication guide](../../../artifacts/reports/README.md#publish-local-extent) for the native reader and its receipt.
 
+Keep each proof table under its named heading. Governance Kit scopes visible tables to the explicit anchor and its heading. ATF_AI checks suite routes and exit codes inside that section.
+
 <a id="maintainability-and-exceptions"></a>
 ## Maintainability and exceptions
 
