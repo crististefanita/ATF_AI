@@ -28,6 +28,7 @@ Probele native de documentație verifică ruta și amprenta SHA-256 a loaderului
 - Testul verifică ieșirea copilului real și păstrarea numelui comenzii și a stdout-ului în diagnostic.
 
 <a id="from-source-to-an-owned-finding"></a>
+<a id="source-to-owned-finding"></a>
 ## De la sursă la o constatare cu responsabil
 
 ```mermaid

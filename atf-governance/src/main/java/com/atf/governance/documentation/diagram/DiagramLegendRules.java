@@ -2,11 +2,15 @@ package com.atf.governance.documentation.diagram;
 
 import atf.governance.documentation.diagram.LegendBodyRules;
 import atf.governance.documentation.diagram.WordLegendRules;
+import atf.governance.documentation.links.MarkdownLinkSyntax;
+import atf.governance.documentation.profiled.DiagramSupportRules;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /** Local legend budgets and native diagnostics; the canonical projection and checks are shared. */
 public final class DiagramLegendRules {
@@ -18,6 +22,12 @@ public final class DiagramLegendRules {
     public static final WordLegendRules.Profile PROFILE = new WordLegendRules.Profile(Pattern.compile("(?iu)^legend"),
             10, MIN_BULLETS, MIN_WORDS_PER_BULLET, MAX_WORDS_PER_BULLET,
             new LegendBodyRules.Profile(true, false, true, true));
+    private static final Pattern REFERENCE_LABEL = Pattern.compile("(?iu)^(?:References|Referin\u021be)(?=\\s|[\u2014\u2013:-]|$)");
+    // The existing word-based profile retains the legend length and reading budgets.
+    private static final DiagramSupportRules.SupportProfile REFERENCE_SUPPORT = new DiagramSupportRules.SupportProfile(
+            Pattern.compile("(?iu)^Legend(?:\u0103)?(?=\\s|[\u2014\u2013:-]|$)"),
+            REFERENCE_LABEL, MIN_BULLETS, Integer.MAX_VALUE, Integer.MAX_VALUE, true, true);
+
     private DiagramLegendRules() { }
 
     public static List<String> validateLivingHtmlLegends(String markdown, String html) {
@@ -26,6 +36,41 @@ public final class DiagramLegendRules {
 
     public static List<String> validateMarkdown(String relative, List<String> lines, int start) {
         return findings(relative, WordLegendRules.markdown(lines, start, PROFILE));
+    }
+
+    public static List<MarkdownChecks.Check> inspectSupport(MarkdownSource source, Set<String> requiredRoutes) {
+        var shared = DiagramSupportRules.support(source, REFERENCE_SUPPORT);
+        if (!shared.isEmpty()) return shared;
+
+        var panels = source.disclosures().stream().filter(item -> item.depth() == 0).toList();
+        var legend = panels.getFirst();
+        var references = panels.stream().filter(item -> REFERENCE_LABEL.matcher(item.label()).find()).toList();
+        if (references.size() != 1 || !panels.get(1).equals(references.getFirst())) {
+            return referenceFinding(legend.end() + 1, "the diagram needs one References disclosure immediately after its legend",
+                    "Keep the legend and source links in separate closed disclosures beside the diagram.");
+        }
+
+        var reference = references.getFirst();
+        boolean gap = source.visibleLines().subList(legend.end(), reference.start() - 1).stream()
+                .anyMatch(line -> !line.isBlank())
+                || source.blocks().stream().anyMatch(block -> block.start() > legend.end() && block.start() < reference.start());
+        if (gap) {
+            return referenceFinding(reference.start(), "the References disclosure is separated from its legend",
+                    "Move the References disclosure directly after its legend, before other text or examples.");
+        }
+
+        var routes = MarkdownLinkSyntax.extract(reference.body(), MarkdownLinkSyntax.Mode.INLINE_ONLY, false, true)
+                .targets().stream().map(link -> link.destination()).collect(Collectors.toSet());
+        if (routes.isEmpty() || !routes.containsAll(requiredRoutes)) {
+            return referenceFinding(reference.start(), "the References disclosure lacks its visible owner links",
+                    requiredRoutes.isEmpty() ? "Link a source or proof owner outside comments, code and images."
+                            : "Restore these owner links: " + requiredRoutes.stream().sorted().toList());
+        }
+        return List.of();
+    }
+
+    private static List<MarkdownChecks.Check> referenceFinding(int line, String observed, String hint) {
+        return List.of(new MarkdownChecks.Check("DOC-REFERENCES", line, observed, hint));
     }
 
     public static List<String> conciseBudget(String relative, MarkdownSource source, int firstLine, String diagnostic) {

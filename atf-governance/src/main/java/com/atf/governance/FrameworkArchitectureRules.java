@@ -287,7 +287,9 @@ public final class FrameworkArchitectureRules {
                         "atf.governance.documentation.profiled.TechnologyOverviewRules")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java"),
-                        "com.atf.governance.documentation.diagram.DiagramLegendRules", Set.of("atf.governance.documentation.diagram.WordLegendRules")));
+                        "com.atf.governance.documentation.diagram.DiagramLegendRules", Set.of(
+                        "atf.governance.documentation.diagram.WordLegendRules",
+                        "atf.governance.documentation.profiled.DiagramSupportRules")));
         var profile = atf.governance.ownership.LegacyImplementationRules.Profile.consumer(facades);
         try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, sources)) {
             return atf.governance.ownership.LegacyImplementationRules.inspect(context, profile).stream()

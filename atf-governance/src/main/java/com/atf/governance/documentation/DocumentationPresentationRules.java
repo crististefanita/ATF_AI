@@ -119,6 +119,22 @@ public final class DocumentationPresentationRules {
 
     private record GuideMap(String anchor, Set<String> edges) { }
 
+    private record ReferencePanel(String anchor, Set<String> requiredRoutes) {
+        private ReferencePanel(String anchor) { this(anchor, Set.of()); }
+    }
+
+    private static final Map<String, List<ReferencePanel>> REFERENCE_PANELS = Map.of(
+            "docs/README.md", List.of(new ReferencePanel("documentation-groups")),
+            "docs/governance/shared/README.md", List.of(new ReferencePanel("source-to-owned-finding")),
+            ARCHITECTURE, List.of(new ReferencePanel("provider-composition")),
+            WRITING_GUIDE, List.of(new ReferencePanel("contracts-gaps-and-execution-evidence")),
+            POLICY, List.of(
+                    new ReferencePanel("owned-change-flow",
+                            Set.of("../architecture/Architecture.md", "../testing/Testing.md", "../feedback/README.md")),
+                    new ReferencePanel("portable-project-review",
+                            Set.of("guides/Portable_Review_Adoption.md#portable-review-execution",
+                                    "../../atf-governance/README.md", "../quality/Static_Analysis.md"))));
+
     private DocumentationPresentationRules() { }
 
     static List<String> validate(String relative, List<String> lines) { return validate(relative, lines, true); }
@@ -136,7 +152,8 @@ public final class DocumentationPresentationRules {
         var profile = new DiagramPresentationRules.Profile(Set.of("LR"), module, anchor, 4, 8, 2, 24, DiagramLegendRules.PROFILE);
         var findings = new ArrayList<>(DiagramLegendRules.findings(relative, DiagramPresentationRules.inspect(lines, profile)));
         var source = MarkdownSource.parse(String.join("\n", lines));
-        if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
+        if (projectContracts && relative.equals(POLICY)) validatePolicyFlow(source, findings);
+        if (projectContracts) inspectReferencePanels(relative, lines, source, findings);
         if (projectContracts && relative.equals(EDITION_GUIDE))
             inspectSectionVisibility(relative, source, "DOC-EDITION-DISCLOSURE", findings);
         boolean recipeGuide = RECIPE_GUIDES.contains(relative);
@@ -192,7 +209,7 @@ public final class DocumentationPresentationRules {
 
     private static void inspectGuideMaps(String relative, MarkdownSource source, List<String> findings) {
         for (GuideMap map : GUIDE_MAPS.getOrDefault(relative, List.of()))
-            inspectSection(relative, source, map.anchor(), map.edges(), Set.of(), findings);
+            inspectSection(relative, source, map.anchor(), map.edges(), findings);
         if (relative.equals(POLICY)) inspectPolicyRoutes(source, findings);
         if (relative.equals(REPORTING_CONTRACTS)) inspectReportingSelections(source, findings);
     }
@@ -255,18 +272,36 @@ public final class DocumentationPresentationRules {
         findings.add(POLICY + ":1 DOC-POLICY-ROUTES keep visible links to the source, writing and verification guides in the opening section");
     }
 
-    private static List<String> validatePolicyFlow(MarkdownSource source) {
-        List<String> findings = new ArrayList<>();
-        inspectSection(POLICY, source, "owned-change-flow",
-                REVIEW_EDGES, Set.of("../architecture/Architecture.md", "../testing/Testing.md", "../feedback/README.md"), findings);
-        inspectSection(POLICY, source, "portable-project-review",
-                PORTABLE_EDGES, Set.of("guides/Portable_Review_Adoption.md#portable-review-execution",
-                        "../../atf-governance/README.md", "../quality/Static_Analysis.md"), findings);
-        return findings;
+    private static void validatePolicyFlow(MarkdownSource source, List<String> findings) {
+        inspectSection(POLICY, source, "owned-change-flow", REVIEW_EDGES, findings);
+        inspectSection(POLICY, source, "portable-project-review", PORTABLE_EDGES, findings);
+    }
+
+    private static void inspectReferencePanels(String relative, List<String> lines, MarkdownSource source, List<String> findings) {
+        String diagnostic = relative.equals(POLICY) ? "DOC-POLICY-FLOW" : "DOC-DIAGRAM-REFERENCES";
+        for (var panel : REFERENCE_PANELS.getOrDefault(relative, List.of())) {
+            var owner = VisibleSection.find(source, panel.anchor());
+            var diagrams = owner.stream().flatMap(section -> section.blocks().stream())
+                    .filter(block -> block.language().equals("mermaid")).toList();
+            if (diagrams.size() != 1) {
+                if (!relative.equals(POLICY) && !GUIDE_MAPS.containsKey(relative)) {
+                    findings.add(relative + ":" + owner.map(VisibleSection::headingLine).orElse(1) + " " + diagnostic
+                            + " restore one visible diagram with its reference panel at #" + panel.anchor());
+                }
+                continue;
+            }
+
+            int diagramEnd = diagrams.getFirst().end();
+            var support = MarkdownSource.parse(String.join("\n", lines.subList(diagramEnd, owner.orElseThrow().endExclusive() - 1)));
+            for (var check : DiagramLegendRules.inspectSupport(support, panel.requiredRoutes())) {
+                findings.add(relative + ":" + (diagramEnd + check.line()) + " " + diagnostic + " #" + panel.anchor()
+                        + " " + check.observed() + "; " + check.hint());
+            }
+        }
     }
 
     private static void inspectSection(String relative, MarkdownSource source, String sectionAnchor, Set<String> requiredEdges,
-                                       Set<String> requiredRoutes, List<String> findings) {
+                                       List<String> findings) {
         String diagnostic = relative.equals(POLICY) ? "DOC-POLICY-FLOW" : "DOC-GUIDE-FLOW";
         String prefix = relative + ':';
         String rule = " " + diagnostic + " ";
@@ -298,10 +333,6 @@ public final class DocumentationPresentationRules {
             findings.add(prefix + diagram.start() + rule + "restore the required relationships at #" + sectionAnchor + ": "
                     + requiredEdges.stream().sorted().toList());
         }
-        if (!requiredRoutes.isEmpty() && !hasLocalReferences(source, diagram.end(), owner.endExclusive(), requiredRoutes)) {
-            findings.add(prefix + diagram.end() + rule + "place a separate closed References disclosure"
-                    + " directly after the legend with owner links: " + requiredRoutes.stream().sorted().toList());
-        }
     }
 
     private static void inspectExtentPublicationPrerequisites(VisibleSection section, List<String> findings) {
@@ -311,24 +342,6 @@ public final class DocumentationPresentationRules {
                         && rows.stream().anyMatch(row -> row.contains("`PASSED`")));
         if (!visible) findings.add(EXTENT_REPORTS + ":" + section.headingLine() + " DOC-EXTENT-PUBLICATION show the publishing prerequisites"
                 + " in a visible table at #" + EXTENT_PUBLICATION + ": a COMPLETE all run and its PASSED Extent step");
-    }
-
-    private static boolean hasLocalReferences(MarkdownSource source, int diagramEnd, int sectionEnd, Set<String> requiredRoutes) {
-        var adjacent = source.disclosures().stream()
-                .filter(block -> block.start() > diagramEnd && block.end() < sectionEnd && block.depth() == 0)
-                .limit(2).toList();
-        if (adjacent.size() != 2) return false;
-        var legend = adjacent.get(0);
-        var references = adjacent.get(1);
-        if (!legend.closed() || legend.open() || !references.closed() || references.open() || references.nested()
-                || references.label().isBlank()
-                || nextText(source, diagramEnd) != legend.start()
-                || nextText(source, legend.end()) != references.start()) return false;
-        var routes = source.lines().subList(references.start(), references.end() - 1).stream()
-                .map(MarkdownSource.Line::text).map(MarkdownSource::maskInlineCode)
-                .flatMap(line -> MarkdownLinkSyntax.INLINE.matcher(line).results())
-                .map(link -> link.group(1).strip()).collect(Collectors.toSet());
-        return routes.containsAll(requiredRoutes);
     }
 
     private static int nextText(MarkdownSource source, int after) {

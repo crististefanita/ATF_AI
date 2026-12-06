@@ -292,6 +292,10 @@ public final class GovernanceFiles {
                 "A maintained diagram loses the agreed horizontal reading or its immediately adjacent explained legend.",
                 "Reduce the diagram to one question and use a compact LR flow. Put one balanced details block immediately after the fence, without open, with a descriptive Legend summary and the arrow meaning, actors and omitted detail. Keep sequence/state/class semantics and verify rendered geometry; a short source label is not visual proof.",
                 policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
+        help(result, "DOC-DIAGRAM-REFERENCES",
+                "A diagram lost its visible owner links or their adjacent disclosure.",
+                "Restore one closed References panel immediately after the legend. Link the owners or evidence in ordinary Markdown.",
+                policy + "#reader-orientation-and-diagrams", "DocumentationReadabilityRulesTest");
         help(result, "DOC-POLICY-FLOW",
                 "A policy section lost its visible review flow, decision path or local source references.",
                 "Restore the horizontal graph in its owning section, including the decision and feedback loop. Keep the adjacent legend and source links in separate closed disclosures.",

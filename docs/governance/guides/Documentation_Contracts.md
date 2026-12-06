@@ -43,6 +43,7 @@ Fișierele README și șabloanele rămân sursă chiar în zona de artefacte. Nu
 | `DOC-PRESENT-002` | O legendă descriptivă, pliată, imediat după fiecare bloc Mermaid. | Săgețile și responsabilitățile din hartă |
 | `DOC-PRESENT-003` | Cel puțin două puncte directe în legendă, cu câte 3–45 de cuvinte vizibile. | Sensul săgeților, responsabilitatea și limitele |
 | `DOC-POLICY-FLOW` | Hărți de politică vizibile în secțiunile lor, cu un bloc separat și pliat de referințe. | Decizia și întoarcerea la responsabil sau limita reviziei portabile |
+| `DOC-DIAGRAM-REFERENCES` | Un bloc pliat de referințe imediat după legendă, în fiecare secțiune declarată. | Legături către sursă și dovezi |
 | `DOC-GUIDE-LEGEND-BRIEF` | Folosește 2–4 puncte directe de 3–25 de cuvinte în legendele strategiei, arhitecturii și politicii. | Sensul săgeților, responsabilul și limita dovezii |
 | `DOC-GUIDE-DISCLOSURE` | Păstrează secțiunile principale vizibile. Colapsează separat legendele și rețetele. | Ordinea implicită a lecturii |
 | `DOC-GUIDE-RECIPE` | Colapsează rețetele shell din ghidurile de execuție și cele tematice. Lasă condițiile și dovada la vedere. | Maven, Node și pregătire PowerShell |
@@ -53,6 +54,7 @@ Fișierele README și șabloanele rămân sursă chiar în zona de artefacte. Nu
 - **Exemple din proiect** — Vezi [prezentarea proiectului](../../../README.md#at-a-glance) și [catalogul tehnologic](../../../README.md#technology-stack).
 - **Context vizibil** — Spune înaintea diagramei ce explică și ce precondiții are. Scurtează etichetele sau separă întrebarea când figura cere mai mult loc.
 - **Legende** — Indentează doar continuările. Listele imbricate, enumerările de termeni, paragrafele și punctele ascunse în comentarii sau blocuri de cod nu se numără. Păstrează și în versiunea Living HTML legendele pliate și cu puncte.
+- **Blocuri de referințe** — `DiagramSupportRules` verifică perechea legendă–referințe. Păstrează blocurile alăturate și leagă sursele responsabile în afara exemplelor de cod.
 - **Tabele** — Compară informații de același tip. Separă întrebările diferite și mută explicațiile lungi în proză sau în ghidul responsabil. Păstrează distincte Prioritatea și Calitatea. Tabelele de referință care chiar au nevoie de lățime pot derula local. Tabelele istorice de feedback își păstrează forma originală.
 - **Marcaj** — Folosește Markdown semantic și un singur sumar cu aldine la începutul fiecărei secțiuni pliate. Fonturile și CSS-ul aparțin rendererului. Folosește `text` pentru ieșiri literale. Păstrează sensul executabil pentru `java compile` și `properties defaults`. Comentariile și exemplele dintre delimitatori rămân date. Marcajele de lucru rămase în proză ori etichete sunt semnalate.
 - **Randare și lectură** — La ambele lățimi, verifică tăieturile, împachetarea, proporțiile și poziția legendei. Compară săgețile cu sursa curentă în ambele limbi. Ghidurile scurte de pachet se pot baza pe liste sau tabele. Păstrează geometria unui flux corect dacă direcția explică relația.
