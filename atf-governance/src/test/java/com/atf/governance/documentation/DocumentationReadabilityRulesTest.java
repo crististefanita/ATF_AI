@@ -36,6 +36,23 @@ public class DocumentationReadabilityRulesTest {
         assertQualityGuideControls(root);
         assertArtifactAndSourceGuideControls(root);
         assertReportingGuideControls(root);
+        assertReportingAdapterAndContractGuides(root);
+    }
+
+    private static void assertReportingAdapterAndContractGuides(Path root) throws Exception {
+        assertGuideMapRepair(root, DocumentationPresentationRules.REPORTING_IMPLEMENTATION, "#overview",
+                "(?m)^(    Backend -->\\|[^|]+\\| )Listener", "$1Adapter");
+        assertGuideMapRepair(root, DocumentationPresentationRules.ADAPTERS_GUIDE, "#overview",
+                "(?m)^    Adapter( -->\\|[^|]+\\| Spark)", "    Calls$1");
+        String path = DocumentationPresentationRules.REPORTING_CONTRACTS;
+        assertGuideMapRepair(root, path, "#overview", "(?m)^(    Native -->\\|[^|]+\\| )Review", "$1Reader");
+
+        String original = Files.readString(root.resolve(path));
+        String conflated = original.replace("resources/suites/framework-browser.xml", "resources/suites/framework-local.xml");
+        Assert.assertFalse(conflated.equals(original), "Replace the actual browser suite link with the local selection.");
+        assertFinding(DocumentationPresentationRules.validate(path, conflated.lines().toList()),
+                "DOC-GUIDE-FLOW", "four distinct suite links");
+        Assert.assertTrue(DocumentationPresentationRules.validate(path, original.lines().toList()).isEmpty());
     }
 
     private static void assertReportingGuideControls(Path root) throws Exception {
@@ -82,7 +99,7 @@ public class DocumentationReadabilityRulesTest {
     private static void assertGuideMapRepair(Path root, String path, String anchor, String edge, String redirect) throws Exception {
         String original = Files.readString(root.resolve(path));
         String changed = original.replaceFirst(edge, redirect);
-        Assert.assertNotEquals(changed, original, "Redirect the maintained relationship at " + anchor);
+        Assert.assertFalse(changed.equals(original), "Redirect the maintained relationship at " + anchor);
         assertFinding(DocumentationPresentationRules.validate(path, changed.lines().toList()), "DOC-GUIDE-FLOW", anchor);
         Assert.assertTrue(DocumentationPresentationRules.validate(path, original.lines().toList()).isEmpty());
     }

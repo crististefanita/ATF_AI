@@ -1,27 +1,39 @@
+<a id="reporting-implementation-packages"></a>
 # Reporting implementation packages
 
+<a id="overview"></a>
 ## Overview
 
-These packages belong to [atf-reporting](../../../../../README.md).
-They implement report publication and TestNG integration over Core reporting
-contracts.
+Core defines the neutral logging, outcome and lifecycle contracts. The [reporting module](../../../../../README.md) supplies their implementation through `ServiceLoader`.
 
-Core owns ReportLogger, TestStatus, StepLogger and ReportingBackend. This module
-supplies the backend through ServiceLoader and owns vendor-specific types and
-Extent lifecycle publication.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Core["Core SPI"] -->|loads| Backend["Backend"]
+    Backend -->|supplies| Adapter["Extent adapter"]
+    Backend -->|supplies| Listener["Listener"]
+```
 
+<details>
+<summary><strong>Legend — implementation ownership</strong></summary>
+
+- The backend binds Core’s logger and listener contracts to this module.
+- The adapter owns Extent nodes and the listener owns invocation events.
+
+</details>
+
+<a id="entry-points"></a>
 ## Entry points
 
-- [Adapters](adapters/README.md): Extent translation.
-- [Listener](listener/README.md): TestNG lifecycle, reporting sessions and outcomes.
-- [Aggregate reporting](aggregate/README.md): combined executed-case publication.
+| Need | Start here | Owner in code |
+|---|---|---|
+| Translate steps and attachments | [Adapters](adapters/README.md) | [ExtentAdapter](adapters/ExtentAdapter.java) |
+| Track an invocation’s outcome | [Listener](listener/README.md) | [ReportingTestListener](listener/ReportingTestListener.java) |
+| Publish collected test cases | [Aggregate reporting](aggregate/README.md) | [AggregateExtentReportWriter](aggregate/AggregateExtentReportWriter.java) |
 
-Runtime attachment and audit helpers preserve the test identity, status and
-observed browser state. Ordinary execution requires no historical reports.
+[DefaultReportingBackend](DefaultReportingBackend.java) supplies the runtime adapter and listener. Aggregate publication starts with case records from a caller. Keep the report’s original test identity and status with its evidence.
 
+<a id="verification"></a>
 ## Verification
 
-The maintained reporting suite exercises local lifecycle and presentation
-contracts. Extent aggregate publication and real-browser attachments
-have explicit acceptance selections in
-[Testing](../../../../../../docs/testing/Testing.md).
+Start with the [local contract suite](../../../../test/resources/suites/framework-local.xml) for lifecycle and presentation. The [testing strategy](../../../../../../docs/testing/Testing.md) identifies the separate selections for aggregation and real-browser artifacts. Open the [Extent report index](../../../../../../artifacts/reports/README.md#extent-readers) to find the reader for a retained run.

@@ -41,11 +41,15 @@ public final class DocumentationPresentationRules {
     private static final String REPORTING_SOURCE_GUIDES = "atf-reporting/src/main/java/com/reporting/";
     static final String AGGREGATE_GUIDE = REPORTING_SOURCE_GUIDES + "aggregate/README.md";
     static final String LISTENER_GUIDE = REPORTING_SOURCE_GUIDES + "listener/README.md";
+    static final String REPORTING_IMPLEMENTATION = REPORTING_SOURCE_GUIDES + "README.md";
+    static final String ADAPTERS_GUIDE = REPORTING_SOURCE_GUIDES + "adapters/README.md";
+    static final String REPORTING_CONTRACTS = "atf-reporting/src/test/java/com/reporting/contract/README.md";
+    private static final String REPORTING_SUITE_ROUTE = "../../../../resources/suites/";
     private static final String EXTENT_PUBLICATION = "publish-local-extent";
     private static final Set<String> RECIPE_GUIDES = Set.of(
             COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES,
             STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE, ARTIFACTS, EXTENT_REPORTS,
-            REPORTING_MODULE, AGGREGATE_GUIDE, LISTENER_GUIDE);
+            REPORTING_MODULE, AGGREGATE_GUIDE, LISTENER_GUIDE, REPORTING_CONTRACTS);
     private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
@@ -100,6 +104,12 @@ public final class DocumentationPresentationRules {
                     Set.of("Results->Cases", "Cases->Writer", "Descriptor->Writer", "Writer->Reader")))),
             Map.entry(LISTENER_GUIDE, List.of(new GuideMap("overview",
                     Set.of("Facade->Listener", "Listener->Session", "Session->Runtime")))),
+            Map.entry(REPORTING_IMPLEMENTATION, List.of(new GuideMap("overview",
+                    Set.of("Core->Backend", "Backend->Adapter", "Backend->Listener")))),
+            Map.entry(ADAPTERS_GUIDE, List.of(new GuideMap("overview",
+                    Set.of("Calls->Adapter", "Adapter->Context", "Adapter->Spark")))),
+            Map.entry(REPORTING_CONTRACTS, List.of(new GuideMap("overview",
+                    Set.of("Case->Native", "Case->Reader", "Native->Review", "Reader->Review")))),
             Map.entry(SOURCE_CONTRACTS, List.of(new GuideMap("testng-and-inventory",
                     Set.of("Suite->Method", "Method->Inventory", "Method->Native")),
                     new GuideMap("application-validation",
@@ -182,6 +192,24 @@ public final class DocumentationPresentationRules {
         for (GuideMap map : GUIDE_MAPS.getOrDefault(relative, List.of()))
             inspectSection(relative, source, map.anchor(), map.edges(), Set.of(), findings);
         if (relative.equals(POLICY)) inspectPolicyRoutes(source, findings);
+        if (relative.equals(REPORTING_CONTRACTS)) inspectReportingSelections(source, findings);
+    }
+
+    private static void inspectReportingSelections(MarkdownSource source, List<String> findings) {
+        int start = source.lines().stream()
+                .filter(line -> line.depth() == 0 && line.text().strip().equals("<a id=\"execution\"></a>"))
+                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
+        var suites = Set.of(REPORTING_SUITE_ROUTE + "framework-local.xml", REPORTING_SUITE_ROUTE + "framework-reporting.xml",
+                REPORTING_SUITE_ROUTE + "framework-aggregate.xml", REPORTING_SUITE_ROUTE + "framework-browser.xml");
+        boolean distinct = start > 0 && source.tables().stream()
+                .filter(table -> table.start() > start && source.lines().get(table.start() - 1).depth() == 0)
+                .filter(table -> table.rows().size() == suites.size() + 2)
+                .anyMatch(table -> table.rows().stream().skip(2).map(row -> row.get(0))
+                        .flatMap(cell -> MarkdownLinkSyntax.INLINE.matcher(cell).results())
+                        .map(link -> link.group(1).strip()).collect(Collectors.toSet()).equals(suites));
+        if (!distinct) findings.add(REPORTING_CONTRACTS + ":" + Math.max(start, 1)
+                + " DOC-GUIDE-FLOW show four distinct suite links in the visible #execution table: local, reporting,"
+                + " aggregate and browser. Link each selection to its own suite XML.");
     }
 
     private static void inspectPortableExits(MarkdownSource source, List<String> findings) {

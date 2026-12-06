@@ -104,6 +104,24 @@ testChanges:
     proof: mvn -B -pl atf-governance -am "-Dtest=DocumentationReadabilityRulesTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-REPORTING-ADAPTER-GUIDES-EN
+    status: ACTIVE
+    base: fe8b0e449e6f943732fe18547a0fd2620ad27d70
+    expires: 2027-01-05
+    reason: Protect the adapter emission path and the four distinct reporting contract selections.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-reporting/src/test/java/com/reporting/contract/README.md
+  - id: AI-REPORTING-ADAPTER-GUIDES-RO
+    status: ACTIVE
+    base: 5274241e9e24339c11f9c09eb281d4fed86fa345
+    expires: 2027-01-05
+    reason: Protect the adapter emission path and the four distinct reporting contract selections.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-reporting/src/test/java/com/reporting/contract/README.md
   - id: AI-REPORTING-READER-GUIDES-EN
     status: ACTIVE
     base: a9665eccc2a5fb5709efdd312f5d6d48381ef4f9
