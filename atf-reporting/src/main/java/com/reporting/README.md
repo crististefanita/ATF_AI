@@ -4,28 +4,36 @@
 <a id="overview"></a>
 ## Prezentare generală
 
-Aceste pachete aparțin [atf-reporting](../../../../../README.md).
-Implementează publicarea rapoartelor și integrarea TestNG peste contractele
-de raportare Core.
+Core definește contractele neutre de jurnalizare, rezultate și ciclu de viață. [Modulul de raportare](../../../../../README.md) furnizează implementarea prin `ServiceLoader`.
 
-Core gestionează ReportLogger, TestStatus, StepLogger și ReportingBackend. Acest modul
-furnizează implementarea prin ServiceLoader și gestionează tipurile furnizorilor și
-publicarea ciclului de viață Extent.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Core["SPI Core"] -->|încarcă| Backend["Backend"]
+    Backend -->|furnizează| Adapter["Adaptor Extent"]
+    Backend -->|furnizează| Listener["Ascultător"]
+```
+
+<details>
+<summary><strong>Legendă — responsabilitatea implementării</strong></summary>
+
+- Backend-ul leagă contractele Core pentru jurnal și ascultător de acest modul.
+- Adaptorul deține nodurile Extent, iar ascultătorul gestionează evenimentele invocării.
+
+</details>
 
 <a id="entry-points"></a>
 ## Puncte de intrare
 
-- [Adaptoare](adapters/README.md): conversie către Extent.
-- [Ascultător](listener/README.md): ciclu de viață TestNG, sesiuni de raportare și rezultate.
-- [Raportare agregată](aggregate/README.md): publicarea combinată a cazurilor executate.
+| Nevoie | Începe aici | Responsabil în cod |
+|---|---|---|
+| Convertești pașii și atașamentele | [Adaptoare](adapters/README.md) | [ExtentAdapter](adapters/ExtentAdapter.java) |
+| Urmărești rezultatul unei invocări | [Ascultător](listener/README.md) | [ReportingTestListener](listener/ReportingTestListener.java) |
+| Publici cazurile colectate | [Raportare agregată](aggregate/README.md) | [AggregateExtentReportWriter](aggregate/AggregateExtentReportWriter.java) |
 
-Utilitarele de atașare și audit păstrează identitatea testului, starea și
-starea observată în browser. Execuția obișnuită nu necesită rapoarte istorice.
+[DefaultReportingBackend](DefaultReportingBackend.java) furnizează adaptorul și ascultătorul de execuție. Publicarea agregată pornește de la cazurile apelantului. Păstrează identitatea testului și starea originală împreună cu dovezile sale.
 
 <a id="verification"></a>
 ## Verificare
 
-Suita menținută de raportare verifică local contractele de ciclu de viață și
-prezentare. Publicarea agregată Extent și atașamentele din browsere reale
-au selecții explicite de acceptanță în
-[Testare](../../../../../../docs/testing/Testing.md).
+Începe cu [suita locală de contracte](../../../../test/resources/suites/framework-local.xml) pentru ciclul de viață și prezentare. [Strategia de testare](../../../../../../docs/testing/Testing.md) indică selecțiile distincte pentru agregare și artefactele din browser real. Deschide [indexul rapoartelor Extent](../../../../../../artifacts/reports/README.md#extent-readers) pentru o rulare păstrată.
