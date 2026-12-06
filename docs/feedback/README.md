@@ -356,3 +356,20 @@ Folosiți [responsabilul evaluării și ciclului](../governance/Code_And_Documen
 pentru regulile stabile. Notele și jurnalele originale rămân în istoricul Git.
 
 </details>
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: AI-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: 267b4c551e07177fdf0f8d95e91ece3bb1151321
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
