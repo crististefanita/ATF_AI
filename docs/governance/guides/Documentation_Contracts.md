@@ -42,6 +42,7 @@ Start each guide with the outcome, its owner and the reader's next decision. Sho
 | `DOC-PRESENT-002` | One descriptive, closed legend directly below each Mermaid block. | The arrows and owners shown |
 | `DOC-PRESENT-003` | At least two direct legend bullets of 3–45 visible words each. | Arrow meaning, responsibility and limits |
 | `DOC-POLICY-FLOW` | Visible policy maps in their own sections, each with a separate closed source-reference block. | Decision and return to owner, or the portable review boundary |
+| `DOC-DIAGRAM-REFERENCES` | One closed reference panel directly after the legend in each declared section. | Live source and proof links |
 | `DOC-GUIDE-LEGEND-BRIEF` | Use 2–4 direct bullets of 3–25 visible words in strategy, architecture and policy guides. | Arrow meaning, owner and proof limit |
 | `DOC-GUIDE-DISCLOSURE` | Keep main sections visible. Collapse each legend and recipe separately. | Default reading order |
 | `DOC-GUIDE-RECIPE` | Close shell recipes in the execution and topical guides. Keep prerequisites and proof outside. | Maven, Node and PowerShell setup |
@@ -52,6 +53,7 @@ Start each guide with the outcome, its owner and the reader's next decision. Sho
 - **Live examples** — See the [root overview](../../../README.md#at-a-glance) and [technology catalog](../../../README.md#technology-stack).
 - **Visible context** — State the diagram's purpose and prerequisites before it. Shorten labels or split the question when the figure needs more space.
 - **Legends** — Indent wrapped lines only. Nested lists, token lists, prose paragraphs and bullets hidden in comments or fences do not count. Keep the Living HTML companion's legends closed and bulleted too.
+- **Reference panels** — `DiagramSupportRules` verifies the paired legend and references. Keep the two blocks adjacent and link actual owners outside code examples.
 - **Tables** — Compare parallel facts. Separate different questions and move longer explanations to prose or an owner guide. Preserve distinct fields such as Priority and Quality. Keep legitimately wide reference tables locally scrollable. Historical feedback tables preserve their captured form.
 - **Markup** — Use semantic Markdown and one bold summary at the start of each disclosure. Fonts and CSS belong to the renderer. Use `text` for literal output. Preserve the executable meanings of `java compile` and `properties defaults`. Comments and fenced examples are data. Drafting tokens in prose and diagram labels are findings.
 - **Render and read** — At both widths inspect clipping, wrapping, proportion and legend placement. Review arrow meaning against live source in both languages. Short package guides can use a list or table. Preserve a correct flow's geometry when its direction explains the relationship.

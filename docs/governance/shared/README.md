@@ -25,6 +25,7 @@ Native documentation probes verify the loader path and SHA-256 from the [tool de
 - `OwnedProcesses` stops the launcher and the descendants observed at timeout.
 - The test verifies that the real child exits and the diagnostic retains the command name and stdout.
 
+<a id="source-to-owned-finding"></a>
 ## From source to an owned finding
 
 ```mermaid

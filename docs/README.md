@@ -16,6 +16,7 @@ Choose a guide by the decision you need to make. The parent POM owns module and 
 | Inspect quality evidence and retained Extent reports | [Quality](quality/README.md) · [Artifacts](../artifacts/README.md) |
 | Find unresolved work and its closure criterion | [Feedback](feedback/README.md) |
 
+<a id="documentation-groups"></a>
 ## Documentation groups
 
 ```mermaid

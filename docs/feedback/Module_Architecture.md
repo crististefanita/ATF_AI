@@ -36,7 +36,7 @@ Priority 63 (impact 70 / exposure 60 / urgency 50).
 Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
 
 - Compare checkout preparation and native evidence handling with a second consumer before sharing the paired runner.
-- Evaluate optional summary emphasis in the owning section. Qualify a plain summary, an emphasized repair and inert example markup with the common Markdown selector.
+- Evaluate optional summary emphasis in the owning section. Use the common diagram support rule to compare plain and emphasized summaries. Keep examples inert and owner links visible.
 
 <details>
 <summary><strong>Retained routes for completed module decisions</strong></summary>

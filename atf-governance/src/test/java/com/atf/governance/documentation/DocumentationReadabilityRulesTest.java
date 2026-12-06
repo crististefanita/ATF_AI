@@ -442,6 +442,7 @@ public class DocumentationReadabilityRulesTest {
     @Test
     public void diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints() throws Exception {
         assertPolicyReviewGraphControls();
+        assertGuideReferenceControls();
         String graph = "# Guide\n\n```mermaid\n" + DiagramStyleRules.COMPACT_STYLE + "\nflowchart LR\nA -->|uses| B\n```\n\n";
         String legend = "<details>\n<summary>Legend: ownership</summary>\n\n- Arrows show delegation.\n- Vendor details stay with the provider.\n\n</details>\n";
         for (String broken : List.of("", "Unrelated text.\n\n" + legend,
@@ -488,6 +489,30 @@ public class DocumentationReadabilityRulesTest {
             Assert.assertTrue(GovernanceFiles.problems(findings).contains("separate closed disclosures"));
         }
         Assert.assertEquals(DocumentationPresentationRules.validate(DocumentationPresentationRules.POLICY, lines), List.of());
+    }
+
+    private static void assertGuideReferenceControls() throws Exception {
+        Path root = GovernanceFiles.root();
+        for (String path : List.of("docs/README.md", "docs/governance/shared/README.md",
+                DocumentationPresentationRules.ARCHITECTURE, DocumentationPresentationRules.WRITING_GUIDE)) {
+            String guide = Files.readString(root.resolve(path)).replace("\r\n", "\n");
+            var source = MarkdownSource.parse(guide);
+            var reference = source.disclosures().stream()
+                    .filter(item -> item.label().matches("(?iu)^(References|Referin\u021be)\\b.*")).findFirst().orElseThrow();
+            var lines = guide.lines().toList();
+            String panel = String.join("\n", lines.subList(reference.start() - 1, reference.end()));
+            String sample = "<details>\n<summary>" + reference.label() + "</summary>\n\n```markdown\n"
+                    + "[Example](owner.md)\n```\n\n</details>";
+            String renamed = panel.replaceFirst("(?iu)(References|Referin\u021be)", "Details");
+            String separated = "```text\nExample between disclosures\n```\n\n" + panel;
+            for (String invalid : List.of("", panel.replaceFirst("<details>", "<details open>"), renamed,
+                    panel + "\n\n" + panel, sample, separated)) {
+                Assert.assertNotEquals(invalid, panel, "Mutate the actual panel in " + path);
+                assertFinding(DocumentationPresentationRules.validate(path, guide.replace(panel, invalid).lines().toList()),
+                        "DOC-DIAGRAM-REFERENCES", "References");
+            }
+            Assert.assertTrue(DocumentationPresentationRules.validate(path, lines).isEmpty(), path);
+        }
     }
 
     private static void assertSchematicLegendControls(String graph, String legend) {
