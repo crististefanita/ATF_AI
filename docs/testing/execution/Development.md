@@ -19,9 +19,12 @@ For governed profiles, invoke the [test runner](../Testing.md#governed-test-runs
 from the clean checkout. It prepares disposable copies and keeps the indexed
 results under the caller’s ignored artifacts/runs directory.
 
-Start at the development reactor root. Resolve the optional caller-provided
-ATF_WORK_ROOT override, or derive a sibling work directory from the current
-project location:
+For a manual run, start at the development reactor root. Resolve the external paths before creating directories. Choose a unique validation copy and enter its reactor root for Maven.
+
+Use `ATF_WORK_ROOT` or a sibling `.atf-work` directory. Keep it outside both source checkouts. The variables below prepare the shell for manual work.
+
+<details>
+<summary><strong>Resolve the external validation paths</strong></summary>
 
 ```powershell
 $projectRoot = (Get-Location).Path
@@ -36,30 +39,28 @@ $mavenCache = Join-Path $workRoot 'cache/m2'
 $evidenceRoot = Join-Path $workRoot 'runs'
 ```
 
-Check that the resolved work root is outside both source checkouts before
-creating directories. Choose a unique child of validation for each snapshot;
-enter that snapshot's reactor root before running [Testing](../Testing.md) commands.
-These variables are shell setup, not framework configuration. In feedback,
-`${ATF_WORK_ROOT}/...` denotes a path below this resolved external root; it is
-portable provenance notation, not a literal PowerShell path.
+</details>
 
+In feedback, `${ATF_WORK_ROOT}/…` identifies a location under the resolved external root. Use the actual path in PowerShell.
+
+<a id="checkpoint-workflow"></a>
 ## Checkpoint workflow
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Edit["Inspect and edit"] -->|freezes| Stage["Snapshot source"]
-    Stage -->|qualifies| Verify["Checks and review"]
-    Verify -->|publishes| Sync["Commit and synchronize"]
+    Edit["Edit"] -->|freeze| Stage["Snapshot"]
+    Stage -->|check| Verify["Verify"]
+    Verify -->|publish| Sync["Sync"]
     Verify -. failure .-> Edit
     Sync -. drift .-> Stage
 ```
 
 <details>
-<summary><strong>Legend: relationships and proof boundary</strong></summary>
+<summary><strong>Legend — checkpoint review</strong></summary>
 
-- Arrows show the checkpoint sequence.
-- Dotted returns require correction or reconciliation and renewed validation; synchronization follows a source review and compatible live state.
+- The solid path takes an isolated snapshot through verification to synchronization.
+- A failed check returns to editing. Drift requires a new snapshot and renewed verification.
 
 </details>
 

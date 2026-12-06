@@ -44,6 +44,7 @@ Start each guide with the outcome, its owner and the reader's next decision. Sho
 | `DOC-POLICY-FLOW` | Visible policy maps in their own sections, each with a separate closed source-reference block. | Decision and return to owner, or the portable review boundary |
 | `DOC-GUIDE-LEGEND-BRIEF` | Use 2–4 direct bullets of 3–25 visible words in strategy, architecture and policy guides. | Arrow meaning, owner and proof limit |
 | `DOC-GUIDE-DISCLOSURE` | Keep main sections visible. Collapse each legend and recipe separately. | Default reading order |
+| `DOC-GUIDE-RECIPE` | Close shell recipes in the execution and topical guides. Keep prerequisites and proof outside. | Maven, Node and PowerShell setup |
 | `DOC-TABLE-001` | Normative prose cells stay within 140 visible characters and 22 words. | Column balance and wrapping at 900 and 1440 CSS px |
 | `DOC-REVIEW-001` | Exactly one H1, no skipped heading levels downward, and a language on each fence. | Heading hierarchy and runnable examples |
 
@@ -130,9 +131,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — when evidence applies</strong></summary>
 
-- The checkpoint and run selection fix what was observed and where.
-- Review matches the claim to the observation. A missing match leaves an active gap.
-- Retained proof carries its scope even when a later check passes.
+- Match the source revision, exact selection and original outcome to the claim.
+- A matching observation keeps its scope. An unmet criterion stays in active feedback.
 
 </details>
 

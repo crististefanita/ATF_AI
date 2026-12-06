@@ -31,6 +31,43 @@ public class DocumentationReadabilityRulesTest {
         assertEditionGuideDisclosures();
         assertReadmeLegendBudget();
         assertReaderGuideControls(root);
+        assertExecutionGuideControls(root);
+    }
+
+    private static void assertExecutionGuideControls(Path root) throws Exception {
+        String cookbookPath = DocumentationPresentationRules.COOKBOOK;
+        String cookbook = Files.readString(root.resolve(cookbookPath)).replace("\r\n", "\n");
+        String shortcut = cookbook.replaceFirst("(?m)^    Profile -->\\|([^|]+)\\| Run", "    Plan -->|$1| Run");
+        Assert.assertNotEquals(shortcut, cookbook, "Redirect the documented execution edge.");
+        assertFinding(DocumentationPresentationRules.validate(cookbookPath, shortcut.lines().toList()),
+                "DOC-GUIDE-FLOW", "#standalone-execution");
+        String plan = "node tools/testing/run.mjs local --plan";
+        int command = cookbook.indexOf(plan);
+        int disclosure = cookbook.lastIndexOf("<details>", command);
+        Assert.assertTrue(command >= 0 && disclosure >= 0, "Select the disclosure of an actual standalone command.");
+        String exposed = cookbook.substring(0, disclosure) + "<details open>"
+                + cookbook.substring(disclosure + "<details>".length());
+        var openFindings = DocumentationPresentationRules.validate(cookbookPath, exposed.lines().toList());
+        assertFinding(openFindings, "DOC-GUIDE-RECIPE", "shell recipe");
+        Assert.assertTrue(GovernanceFiles.problems(openFindings).contains("#execution-recipes-and-retained-scope"));
+        Assert.assertTrue(DocumentationPresentationRules.validate(cookbookPath, cookbook.lines().toList()).isEmpty());
+
+        String developmentPath = DocumentationPresentationRules.DEVELOPMENT;
+        String development = Files.readString(root.resolve(developmentPath));
+        String exposedSetup = development.replaceFirst("<details>", "<details open=\"false\">");
+        assertFinding(DocumentationPresentationRules.validate(developmentPath, exposedSetup.lines().toList()),
+                "DOC-GUIDE-RECIPE", "shell recipe");
+        String literal = "\n\n````text\n```powershell\nnode tools/testing/run.mjs all\n```\n````\n";
+        Assert.assertTrue(DocumentationPresentationRules.validate(developmentPath, (development + literal).lines().toList()).isEmpty());
+
+        String verificationPath = DocumentationPresentationRules.VERIFICATION_GUIDE;
+        String verification = Files.readString(root.resolve(verificationPath));
+        String bypass = verification.replaceFirst("(?m)^    Render\\[([^\\]]+)] -->\\|([^|]+)\\| Pair",
+                "    Render[$1] -->|$2| Source");
+        Assert.assertNotEquals(bypass, verification, "Redirect a live verification relationship.");
+        assertFinding(DocumentationPresentationRules.validate(verificationPath, bypass.lines().toList()),
+                "DOC-GUIDE-FLOW", "#documentation-review-flow");
+        Assert.assertTrue(DocumentationPresentationRules.validate(verificationPath, verification.lines().toList()).isEmpty());
     }
 
     private static void assertReaderGuideControls(Path root) throws Exception {

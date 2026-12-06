@@ -23,6 +23,14 @@ flowchart LR
 
 </details>
 
+Use the table to choose what to inspect. The source checks, browser observations and edition review each supply their own evidence.
+
+| Review | Compare | Retain |
+|---|---|---|
+| Source | Claim against code, POM or resource | Selected contract and native result |
+| Rendering | Both edition views with details closed and expanded | Source-bound captures and geometry |
+| EN/RO | Meaning, conditions, links and diagram relations | Paired review record and native results |
+
 <a id="selective-adoption-from-the-archive-and-j0"></a>
 <a id="adopting-reviewed-rules"></a>
 ## Adopting reviewed rules
@@ -110,6 +118,7 @@ move an invariant with its negative and repaired controls, not by file length.
 |---|---|---|
 | DocumentationTechnologyRules | Active POM declarations, scopes and owner routes | Root and module catalog controls |
 | DocumentationReadabilityRules | Visible prose and command disclosure | Dense/concise and open/closed controls |
+| [DocumentationPresentationRules](../../../atf-governance/src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) | Visible guide maps, legends and shell disclosures | Missing, hidden or redirected relationships and repairs |
 | DocumentationEditionRules | Paired paths, topology and protected facts | Missing, changed and repaired pairs |
 | DocumentationTranslationRules | Language signals and whole-document review | Source-bound review and translation controls |
 | [DocumentationExecutionRules](../../../atf-governance/src/main/java/com/atf/governance/documentation/execution/DocumentationExecutionRules.java) | Maven selections and defaults | Wrong inputs and repaired selections |

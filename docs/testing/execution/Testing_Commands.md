@@ -16,24 +16,36 @@ Verification uses a full JDK 21. Application modules retain their Java 11 target
 | Prepare a real browser for local fixtures | [Browser preparation](#browser-preparation-and-checks) |
 | Inspect or publish Extent evidence | [Reporting acceptance](#reporting-acceptance) |
 | Qualify both documentation editions | [Paired edition qualification](../../governance/Readme_Editions.md#paired-edition-qualification) |
+| Verify an existing run bundle | [Standalone execution](#standalone-execution) |
+| Measure Java execution coverage | [Coverage](#coverage-audit) |
 
 <a id="standalone-execution"></a>
 ## Standalone execution
 
-Invoke the maintained entry point from the repository root of a committed
-checkout. It retrieves an approved profile from the local catalog, verifies
-trusted source anchors and hashes, then owns the isolated execution and evidence
-collection.
+Run the launcher from the repository root. Inspect a draft with `--plan`. To execute a profile, commit the intended source and start with a clean checkout.
 
-Prepare Git, Node.js `>=24.22.3 <25`, a full JDK 21 and Maven, and use the
-prepared runtimes described below for browser execution. The runner accepts
-profile names and --plan, using fixed command arguments from the maintained catalog.
-The separate `--verify <run-id>` mode checks an existing run's registered targets and hashes.
+Read plan JSON before running. After execution, use the generated run ID to check the existing bundle.
 
-Use JAVA_HOME or a JDK on PATH, and set MAVEN_HOME for quality. The optional
-ATF_WORK_ROOT selects an existing scratch-clone parent outside the checkout
-(otherwise the operating-system temporary directory is used). ATF_MAVEN_REPO
-selects a caller-provided Maven cache.
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Profile["Profile"] -->|inspect| Plan["Plan JSON"]
+    Profile -->|execute| Run["Run in copy"]
+    Run -->|records| Bundle["Run bundle"]
+    Bundle -->|verify| Integrity["Integrity"]
+```
+
+<details>
+<summary><strong>Legend — plan, execute and verify</strong></summary>
+
+- Plan mode resolves the approved commands, source hashes and time limits. It leaves execution to the run mode.
+- Verification checks the existing bundle’s registered paths and hashes. Read native outcomes to establish which checks passed.
+
+</details>
+
+Prepare Git, Node.js `>=24.22.3 <25`, a full JDK 21 and Maven. Set `JAVA_HOME` or use the JDK on `PATH`. Set `MAVEN_HOME` for quality.
+
+`ATF_WORK_ROOT` selects an existing directory outside the checkout for temporary copies. Its default is the system temp directory. `ATF_MAVEN_REPO` selects a caller-owned Maven cache.
 
 Each ordinary step has a 60-minute limit. The quality audit has 130 minutes for
 its four bounded producers and audit preparation. The plan and receipt record
@@ -62,6 +74,16 @@ node tools/testing/run.mjs component
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
+```
+
+</details>
+
+<details>
+<summary><strong>Verify the evidence for an existing run</strong></summary>
+
+```powershell
+$runId = Read-Host 'Run ID'
+node tools/testing/run.mjs --verify $runId
 ```
 
 </details>

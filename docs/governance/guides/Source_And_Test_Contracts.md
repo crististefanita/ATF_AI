@@ -4,6 +4,12 @@ Review executable code, test ownership and consumer isolation before interpretin
 
 [Policy overview](../Code_And_Documentation_Policy.md)
 
+| Decision | Start here |
+|---|---|
+| Review the existing test | [Oracle and cleanup](#oracle-and-cleanup) |
+| Change selection or test identity | [TestNG and inventory](#testng-and-inventory) |
+| Change code, a package or a dependency | [Executable contracts](#executable-code-contracts) and [ownership](#verification-source-ownership) |
+
 <a id="existing-test-quality"></a>
 ## Existing test quality
 
@@ -13,6 +19,8 @@ recheck selection. Follow [failure diagnostics](Failure_Diagnostics.md) and keep
 raw evidence separate from suggested causes. Negative fixtures match the emitted
 rule token and requested detail; a related prefix or code mentioned in payload
 does not establish the expected failure. Unknown findings remain unclassified.
+
+### Oracle and cleanup
 
 - State the protected behavior, its observable result and a useful failure case.
   Assertions must distinguish the intended result from a plausible wrong result.
@@ -27,6 +35,9 @@ does not establish the expected failure. Unknown findings remain unclassified.
 - Restore changed properties, engine state and listeners in cleanup that also
   runs after failure. Do not convert an unexpected exception into a passing test.
 - **Concurrency** — Coordinate the observed event with a bounded rendezvous. Record ordered identities and failure results, and guarantee cleanup. Keep the timeout oracle when diagnosing a scheduling assumption.
+
+### TestNG and inventory
+
 - Maintained TestNG source annotations must omit `enabled` or use literal `true`
   (parentheses are allowed). Disabled or indirect flags fail source governance;
   reviewed nested/manual fixtures retain their explicit boundary.

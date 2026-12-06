@@ -9,6 +9,7 @@ import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.diagram.DiagramLegendRules;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -21,6 +22,18 @@ public final class DocumentationPresentationRules {
     static final String EDITION_GUIDE = "docs/governance/Readme_Editions.md";
     static final String ARCHITECTURE = "docs/architecture/Architecture.md";
     private static final String STRATEGY = "docs/testing/Testing.md";
+    static final String COOKBOOK = "docs/testing/execution/Testing_Commands.md";
+    static final String DEVELOPMENT = "docs/testing/execution/Development.md";
+    static final String WRITING_GUIDE = "docs/governance/guides/Documentation_Contracts.md";
+    static final String VERIFICATION_GUIDE = "docs/governance/guides/Documentation_Verification.md";
+    private static final Set<String> EXECUTION_GUIDES = Set.of(COOKBOOK, DEVELOPMENT);
+    private static final Set<String> COOKBOOK_EDGES = Set.of(
+            "Profile->Plan", "Profile->Run", "Run->Bundle", "Bundle->Integrity");
+    private static final Set<String> DEVELOPMENT_EDGES = Set.of(
+            "Edit->Stage", "Stage->Verify", "Verify->Sync", "Verify->Edit", "Sync->Stage");
+    private static final Set<String> EVIDENCE_EDGES = Set.of(
+            "Checkpoint->Capture", "Capture->Scope", "Scope->Retain", "Scope->Gap");
+    private static final Set<String> VERIFICATION_EDGES = Set.of("Claim->Source", "Source->Render", "Render->Pair");
     private static final String POLICY_GUIDES = "docs/governance/guides/";
     private static final Set<String> POLICY_ROUTE_NAMES = Set.of(
             "Source_And_Test_Contracts.md", "Documentation_Contracts.md", "Documentation_Verification.md");
@@ -54,11 +67,13 @@ public final class DocumentationPresentationRules {
         if (projectContracts && relative.equals(POLICY)) findings.addAll(validatePolicyFlow(source));
         if (projectContracts && relative.equals(EDITION_GUIDE))
             inspectSectionVisibility(relative, source, "DOC-EDITION-DISCLOSURE", findings);
-        boolean readerGuide = projectContracts && (READER_GUIDES.contains(relative)
-                || POLICY_ROUTE_NAMES.stream().anyMatch(name -> relative.equals(POLICY_GUIDES + name)));
+        boolean executionGuide = EXECUTION_GUIDES.contains(relative);
+        boolean topicalGuide = POLICY_ROUTE_NAMES.stream().anyMatch(name -> relative.equals(POLICY_GUIDES + name));
+        boolean readerGuide = projectContracts && (READER_GUIDES.contains(relative) || executionGuide || topicalGuide);
         if (readerGuide) {
             inspectSectionVisibility(relative, source, "DOC-GUIDE-DISCLOSURE", findings);
             inspectGuideMaps(relative, source, findings);
+            if (executionGuide || topicalGuide) inspectGuideRecipes(relative, source, findings);
         }
         for (var block : source.blocks()) if (block.closed() && block.language().equals("mermaid")) {
             findings.addAll(DiagramStyleRules.validate(relative, block.start(), List.of(block.body().split("\\R", -1))));
@@ -88,6 +103,20 @@ public final class DocumentationPresentationRules {
         }
     }
 
+    private static void inspectGuideRecipes(String relative, MarkdownSource source, List<String> findings) {
+        for (var block : source.blocks()) {
+            String language = block.language().strip().split("\\s+", 2)[0].toLowerCase(Locale.ROOT);
+            if (!DocumentationReadabilityRules.SHELL_LANGUAGES.contains(language) || block.body().isBlank()) continue;
+            boolean collapsed = source.disclosures().stream()
+                    .anyMatch(details -> details.closed() && !details.open() && !details.label().isBlank()
+                            && details.start() < block.start() && details.end() > block.end());
+            if (!block.closed() || !collapsed) {
+                findings.add(relative + ':' + block.start() + " DOC-GUIDE-RECIPE place the shell recipe inside "
+                        + "a closed details block with a summary naming its purpose");
+            }
+        }
+    }
+
     private static void inspectGuideMaps(String relative, MarkdownSource source, List<String> findings) {
         if (relative.equals(STRATEGY)) {
             inspectSection(relative, source, "choose-the-proof-boundary", PROOF_EDGES, Set.of(), findings);
@@ -98,6 +127,14 @@ public final class DocumentationPresentationRules {
             inspectSection(relative, source, "provider-composition", Set.of(), Set.of(), findings);
         }
         if (relative.equals(POLICY)) inspectPolicyRoutes(source, findings);
+        if (relative.equals(COOKBOOK))
+            inspectSection(relative, source, "standalone-execution", COOKBOOK_EDGES, Set.of(), findings);
+        if (relative.equals(DEVELOPMENT))
+            inspectSection(relative, source, "checkpoint-workflow", DEVELOPMENT_EDGES, Set.of(), findings);
+        if (relative.equals(WRITING_GUIDE))
+            inspectSection(relative, source, "contracts-gaps-and-execution-evidence", EVIDENCE_EDGES, Set.of(), findings);
+        if (relative.equals(VERIFICATION_GUIDE))
+            inspectSection(relative, source, "documentation-review-flow", VERIFICATION_EDGES, Set.of(), findings);
     }
 
     private static void inspectPolicyRoutes(MarkdownSource source, List<String> findings) {
@@ -135,12 +172,15 @@ public final class DocumentationPresentationRules {
         int start = source.lines().stream().filter(line -> marker >= 0 && line.number() > marker
                 && !line.text().isBlank() && !line.text().strip().matches("<a id=\"[^\"]+\"></a>"))
                 .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
-        if (start < 0 || !source.lines().get(start - 1).text().strip().startsWith("## ")) {
+        String heading = start < 0 ? "" : source.lines().get(start - 1).text().strip();
+        boolean subsection = heading.startsWith("### ");
+        if (!heading.startsWith("## ") && !subsection) {
             findings.add(prefix + "1" + rule + "restore the visible owning section at #" + sectionAnchor);
             return;
         }
         int end = source.lines().stream().filter(line -> line.depth() == 0 && line.number() > start
-                && line.text().strip().startsWith("## ")).mapToInt(MarkdownSource.Line::number)
+                && (line.text().strip().startsWith("## ") || subsection && line.text().strip().startsWith("### ")))
+                .mapToInt(MarkdownSource.Line::number)
                 .findFirst().orElse(source.lines().size() + 1);
         var diagrams = source.blocks().stream().filter(block -> block.start() > start && block.end() < end
                 && block.closed() && block.language().equals("mermaid")
