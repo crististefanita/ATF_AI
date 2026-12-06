@@ -5,9 +5,11 @@ import atf.governance.documentation.links.MarkdownLinkSyntax;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
+import atf.governance.markdown.VisibleSection;
 import com.atf.governance.GovernanceFiles;
 import com.atf.governance.documentation.diagram.DiagramLegendRules;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -50,7 +52,7 @@ public final class DocumentationPresentationRules {
             COOKBOOK, DEVELOPMENT, DIAGNOSTICS, PORTABLE_ADOPTION, DOCUMENTATION_PRACTICES, TEST_PRACTICES,
             STATIC_ANALYSIS, TEST_COVERAGE, REVIEW_EVIDENCE, ARTIFACTS, EXTENT_REPORTS,
             REPORTING_MODULE, AGGREGATE_GUIDE, LISTENER_GUIDE, REPORTING_CONTRACTS);
-    private static final String PORTABLE_EXECUTION = "<a id=\"portable-review-execution\"></a>";
+    private static final String PORTABLE_EXECUTION = "portable-review-execution";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
             "Profile->Plan", "Profile->Run", "Run->Bundle", "Bundle->Integrity");
@@ -196,30 +198,32 @@ public final class DocumentationPresentationRules {
     }
 
     private static void inspectReportingSelections(MarkdownSource source, List<String> findings) {
-        int start = source.lines().stream()
-                .filter(line -> line.depth() == 0 && line.text().strip().equals("<a id=\"execution\"></a>"))
-                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
+        var section = VisibleSection.find(source, "execution");
         var suites = Set.of(REPORTING_SUITE_ROUTE + "framework-local.xml", REPORTING_SUITE_ROUTE + "framework-reporting.xml",
                 REPORTING_SUITE_ROUTE + "framework-aggregate.xml", REPORTING_SUITE_ROUTE + "framework-browser.xml");
-        boolean distinct = start > 0 && source.tables().stream()
-                .filter(table -> table.start() > start && source.lines().get(table.start() - 1).depth() == 0)
-                .filter(table -> table.rows().size() == suites.size() + 2)
-                .anyMatch(table -> table.rows().stream().skip(2).map(row -> row.get(0))
-                        .flatMap(cell -> MarkdownLinkSyntax.INLINE.matcher(cell).results())
-                        .map(link -> link.group(1).strip()).collect(Collectors.toSet()).equals(suites));
-        if (!distinct) findings.add(REPORTING_CONTRACTS + ":" + Math.max(start, 1)
+        boolean distinct = section.stream().flatMap(value -> value.tables().stream())
+                .anyMatch(table -> hasReportingSelections(table, suites));
+        if (!distinct) findings.add(REPORTING_CONTRACTS + ":" + section.map(VisibleSection::headingLine).orElse(1)
                 + " DOC-GUIDE-FLOW show four distinct suite links in the visible #execution table: local, reporting,"
                 + " aggregate and browser. Link each selection to its own suite XML.");
     }
 
+    private static boolean hasReportingSelections(MarkdownSource.Table table, Set<String> suites) {
+        if (table.rows().size() != suites.size() + 2) return false;
+        var destinations = new HashSet<String>();
+        for (var row : table.rows().subList(2, table.rows().size())) {
+            var links = MarkdownLinkSyntax.extract(List.of(row.getFirst()), MarkdownLinkSyntax.Mode.INLINE_ONLY, false, true)
+                    .targets();
+            if (links.size() != 1 || !destinations.add(links.getFirst().destination())) return false;
+        }
+        return destinations.equals(suites);
+    }
+
     private static void inspectPortableExits(MarkdownSource source, List<String> findings) {
-        int position = source.lines().stream()
-                .filter(line -> line.depth() == 0 && line.text().strip().equals(PORTABLE_EXECUTION))
-                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
-        boolean visible = position > 0 && source.tables().stream()
-                .filter(table -> table.start() > position && source.lines().get(table.start() - 1).depth() == 0)
+        var section = VisibleSection.find(source, PORTABLE_EXECUTION);
+        boolean visible = section.stream().flatMap(value -> value.tables().stream())
                 .anyMatch(DocumentationPresentationRules::hasPortableStatuses);
-        if (!visible) findings.add(PORTABLE_ADOPTION + ':' + Math.max(position, 1)
+        if (!visible) findings.add(PORTABLE_ADOPTION + ":" + section.map(VisibleSection::headingLine).orElse(1)
                 + " DOC-GUIDE-PORTABLE-EXITS show exit codes 0, 1 and 2 with their reported statuses and next decisions"
                 + " in one visible table under #portable-review-execution");
     }
@@ -266,28 +270,17 @@ public final class DocumentationPresentationRules {
         String diagnostic = relative.equals(POLICY) ? "DOC-POLICY-FLOW" : "DOC-GUIDE-FLOW";
         String prefix = relative + ':';
         String rule = " " + diagnostic + " ";
-        String anchor = "<a id=\"" + sectionAnchor + "\"></a>";
-        int marker = source.lines().stream().filter(line -> line.depth() == 0 && line.text().strip().equals(anchor))
-                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
-        int start = source.lines().stream().filter(line -> marker >= 0 && line.number() > marker
-                && !line.text().isBlank() && !line.text().strip().matches("<a id=\"[^\"]+\"></a>"))
-                .mapToInt(MarkdownSource.Line::number).findFirst().orElse(-1);
-        String heading = start < 0 ? "" : source.lines().get(start - 1).text().strip();
-        boolean subsection = heading.startsWith("### ");
-        if (!heading.startsWith("## ") && !subsection) {
+        var section = VisibleSection.find(source, sectionAnchor);
+        if (section.isEmpty()) {
             findings.add(prefix + "1" + rule + "restore the visible owning section at #" + sectionAnchor);
             return;
         }
-        int end = source.lines().stream().filter(line -> line.depth() == 0 && line.number() > start
-                && (line.text().strip().startsWith("## ") || subsection && line.text().strip().startsWith("### ")))
-                .mapToInt(MarkdownSource.Line::number)
-                .findFirst().orElse(source.lines().size() + 1);
+        var owner = section.get();
+        int start = owner.headingLine();
         if (relative.equals(EXTENT_REPORTS) && sectionAnchor.equals(EXTENT_PUBLICATION)) {
-            inspectExtentPublicationPrerequisites(source, start, end, findings);
+            inspectExtentPublicationPrerequisites(owner, findings);
         }
-        var diagrams = source.blocks().stream().filter(block -> block.start() > start && block.end() < end
-                && block.closed() && block.language().equals("mermaid")
-                && source.lines().get(block.start() - 1).depth() == 0).toList();
+        var diagrams = owner.blocks().stream().filter(block -> block.language().equals("mermaid")).toList();
         if (diagrams.size() != 1) {
             findings.add(prefix + start + rule + "keep exactly one visible Mermaid diagram at #" + sectionAnchor);
             return;
@@ -305,21 +298,18 @@ public final class DocumentationPresentationRules {
             findings.add(prefix + diagram.start() + rule + "restore the required relationships at #" + sectionAnchor + ": "
                     + requiredEdges.stream().sorted().toList());
         }
-        if (!requiredRoutes.isEmpty() && !hasLocalReferences(source, diagram.end(), end, requiredRoutes)) {
+        if (!requiredRoutes.isEmpty() && !hasLocalReferences(source, diagram.end(), owner.endExclusive(), requiredRoutes)) {
             findings.add(prefix + diagram.end() + rule + "place a separate closed References disclosure"
                     + " directly after the legend with owner links: " + requiredRoutes.stream().sorted().toList());
         }
     }
 
-    private static void inspectExtentPublicationPrerequisites(MarkdownSource source, int start, int end,
-                                                              List<String> findings) {
-        boolean visible = source.tables().stream()
-                .filter(table -> table.start() > start && table.start() < end
-                        && source.lines().get(table.start() - 1).depth() == 0)
+    private static void inspectExtentPublicationPrerequisites(VisibleSection section, List<String> findings) {
+        boolean visible = section.tables().stream()
                 .map(table -> table.rows().stream().skip(2).map(row -> String.join(" ", row)).toList())
                 .anyMatch(rows -> rows.stream().anyMatch(row -> row.contains("`all`") && row.contains("`COMPLETE`"))
                         && rows.stream().anyMatch(row -> row.contains("`PASSED`")));
-        if (!visible) findings.add(EXTENT_REPORTS + ":" + start + " DOC-EXTENT-PUBLICATION show the publishing prerequisites"
+        if (!visible) findings.add(EXTENT_REPORTS + ":" + section.headingLine() + " DOC-EXTENT-PUBLICATION show the publishing prerequisites"
                 + " in a visible table at #" + EXTENT_PUBLICATION + ": a COMPLETE all run and its PASSED Extent step");
     }
 

@@ -117,6 +117,8 @@ Tratează potrivirile structurale ca dovezi de sursă. Revizuiește contractele 
 
 Consultă [publicarea Extent](../../../artifacts/reports/README.md#publish-local-extent) pentru raportul nativ și înregistrarea sa.
 
+Păstrează fiecare tabel de dovezi sub titlul secțiunii sale. Governance Kit limitează tabelele vizibile la secțiunea ancorei explicite. ATF_AI verifică legăturile către suite și codurile de ieșire în acea secțiune.
+
 <a id="maintainability-and-exceptions"></a>
 ## Mentenabilitate și excepții
 

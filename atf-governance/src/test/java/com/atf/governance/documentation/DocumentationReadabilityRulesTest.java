@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /** Component checks of guide readability; no browser or application journey is selected. */
 public class DocumentationReadabilityRulesTest {
@@ -52,7 +53,33 @@ public class DocumentationReadabilityRulesTest {
         Assert.assertFalse(conflated.equals(original), "Replace the actual browser suite link with the local selection.");
         assertFinding(DocumentationPresentationRules.validate(path, conflated.lines().toList()),
                 "DOC-GUIDE-FLOW", "four distinct suite links");
+        String browserCode = original.replaceFirst("(\\[[^\\]\\n]+\\]\\([^\\n)]*framework-browser\\.xml\\))",
+                "\u0060$1\u0060");
+        Assert.assertNotEquals(browserCode, original, "Turn the actual browser route into literal inline code.");
+        assertFinding(DocumentationPresentationRules.validate(path, browserCode.lines().toList()),
+                "DOC-GUIDE-FLOW", "four distinct suite links");
+        assertDisplacedTable(original, path, "execution", "DOC-GUIDE-FLOW", "four distinct suite links");
+
+        String portablePath = DocumentationPresentationRules.PORTABLE_ADOPTION;
+        String portable = Files.readString(root.resolve(portablePath));
+        assertDisplacedTable(portable, portablePath, "portable-review-execution", "DOC-GUIDE-PORTABLE-EXITS",
+                "one visible table");
         Assert.assertTrue(DocumentationPresentationRules.validate(path, original.lines().toList()).isEmpty());
+        Assert.assertTrue(DocumentationPresentationRules.validate(portablePath, portable.lines().toList()).isEmpty());
+    }
+
+    private static void assertDisplacedTable(String document, String path, String anchor, String code, String hint) {
+        String markdown = document.replace("\r\n", "\n");
+        var matcher = Pattern.compile("(?m)(?:^\\|[^\\n]*\\|[ \\t]*\\n){3,}").matcher(markdown);
+        int start = markdown.indexOf("<a id=\"" + anchor + "\"></a>");
+        Assert.assertTrue(start >= 0 && matcher.find(start), "Select the real table at #" + anchor);
+        String table = matcher.group();
+        String otherSection = markdown.replace(table, "") + "\n\n## Independent section\n\n" + table;
+        String inDetails = markdown.replace(table, "<details>\n<summary>Example table</summary>\n\n" + table
+                + "\n</details>\n");
+        for (String invalid : List.of(otherSection, inDetails)) {
+            assertFinding(DocumentationPresentationRules.validate(path, invalid.lines().toList()), code, hint);
+        }
     }
 
     private static void assertReportingGuideControls(Path root) throws Exception {
