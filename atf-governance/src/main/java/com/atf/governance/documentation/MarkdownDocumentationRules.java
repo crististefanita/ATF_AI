@@ -88,7 +88,7 @@ public final class MarkdownDocumentationRules {
         Path previousTestingRoute = root.resolve("docs/testing/Testing.md");
         if (Files.isRegularFile(previousTestingRoute)
                 && !Files.readString(previousTestingRoute).contains("](ATF_TestingStrategy.md#framework-testing)")) {
-            violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-ROUTE preserve the former strategy URL as a guide to ATF_TestingStrategy.md#framework-testing");
+            violations.add("docs/testing/Testing.md:1 DOC-STRATEGY-LOCATION preserve the former strategy URL as a guide to ATF_TestingStrategy.md#framework-testing");
         }
         for (String legacy : List.of("docs/testing/Development.md", "docs/testing/Testing_Commands.md",
                 "docs/testing/Test_Design_Best_Practices.md", "docs/governance/guides/Documentation_Best_Practices.md")) {

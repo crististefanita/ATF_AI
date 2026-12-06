@@ -363,9 +363,17 @@ pentru regulile stabile. Notele și jurnalele originale rămân în istoricul Gi
 testChanges:
   - id: AI-GOVERNANCE-KIT-G19
     status: ACTIVE
+    base: edff91b9d9f643280ebdcf37a819def1eb5607fe
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: AI-GOVERNANCE-KIT-G19-RO
+    status: ACTIVE
     base: 267b4c551e07177fdf0f8d95e91ece3bb1151321
     expires: 2027-01-03
-    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
     proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
