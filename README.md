@@ -159,7 +159,7 @@ flowchart LR
 | Need | Continue with |
 |---|---|
 | Understand module and provider boundaries | [Architecture](docs/architecture/Architecture.md) |
-| Select checks and interpret their proof | [Testing](docs/testing/ATF_TestingStrategy.md) |
+| Select checks and interpret their proof | [Testing](docs/testing/ATF_TestingStrategy.md) · [Run guide](docs/testing/ATF_TestingGuide.md) |
 | Configure a consumer browser | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
 | Review a code, test or documentation change | [Governance](docs/governance/README.md) · [Failure hints](docs/governance/guides/Failure_Diagnostics.md) |
 | Understand detailed UI/API lifecycle contracts | Living architecture in [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |

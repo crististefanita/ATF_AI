@@ -173,6 +173,7 @@ for the selected integration and reader checks.
 
 | Decision | Owner guide |
 |---|---|
+| Match test levels to runnable selections and evidence | [Run guide](ATF_TestingGuide.md) |
 | Prepare browsers, configure a run or select commands | [Command cookbook](execution/Testing_Commands.md) |
 | Structure fixtures, services, flows and validations | [Readable test design](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Locate source, tests and shared helpers | [Module ownership](Module_Test_Ownership.md) |
