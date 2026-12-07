@@ -1,3 +1,5 @@
+<a id="atf-ai-testing-guide"></a>
+
 # Ghid de testare ATF AI
 
 <a id="at-a-glance"></a>
