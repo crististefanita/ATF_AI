@@ -1,4 +1,8 @@
+<a id="atf-ai-testing-guide"></a>
+
 # ATF AI testing guide
+
+<a id="at-a-glance"></a>
 
 ## At a glance
 
@@ -18,6 +22,8 @@ Use the [testing strategy](ATF_TestingStrategy.md) to choose the proof boundary.
 | Configured application | E2E acceptance | [Application journeys](execution/Testing_Commands.md#application-journeys) | Business assertions in the configured API or UI |
 
 See [module test ownership](Module_Test_Ownership.md) for individual classes and their collaborators.
+
+<a id="run-the-checks"></a>
 
 ## Run the checks
 
@@ -48,6 +54,8 @@ mvn -B -ntp -pl atf-reporting -am "-Datf.reporting.suite=src/test/resources/suit
 </details>
 
 Prepare the selected browser and pin its runtime before `node tools/testing/run.mjs browser`. Use the [command cookbook](execution/Testing_Commands.md) for native API and UI selections, browser prerequisites and application acceptance.
+
+<a id="read-the-evidence"></a>
 
 ## Read the evidence
 
