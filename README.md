@@ -164,7 +164,7 @@ flowchart LR
 | Nevoie | Continuă cu |
 |---|---|
 | Înțelegerea limitelor modulelor și furnizorilor | [Arhitectură](docs/architecture/Architecture.md) |
-| Selectarea verificărilor și interpretarea dovezilor | [Testare](docs/testing/ATF_TestingStrategy.md) |
+| Selectarea verificărilor și interpretarea dovezilor | [Testare](docs/testing/ATF_TestingStrategy.md) · [Ghid de rulare](docs/testing/ATF_TestingGuide.md) |
 | Configurarea unui browser pentru consumator | [Playwright](atf-playwright/README.md) · [Selenium](atf-selenium/README.md) |
 | Revizuirea unei schimbări de cod, test sau documentație | [Guvernanță](docs/governance/README.md) · [Indicii de depanare](docs/governance/guides/Failure_Diagnostics.md) |
 | Înțelegerea contractelor detaliate de ciclu de viață UI/API | Arhitectura vie în [Markdown](docs/Living_Architecture_UI_API_doc_v1_0.md) · [HTML](docs/Living_Architecture_UI_API_doc_v1_0.html) |

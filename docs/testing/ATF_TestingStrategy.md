@@ -183,6 +183,7 @@ pentru verificările selectate ale integrării și raportului.
 
 | Decizie | Ghid responsabil |
 |---|---|
+| Leagă nivelurile de selecții executabile și dovezi | [Ghid de rulare](ATF_TestingGuide.md) |
 | Pregătiți browsere, configurați o rulare sau selectați comenzi | [Ghidul comenzilor](execution/Testing_Commands.md) |
 | Structurați fixture-uri, servicii, fluxuri și validări | [Proiectarea lizibilă a testelor](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](Module_Test_Ownership.md) |
