@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Maps shared link findings to this reactor’s stable diagnostics. */
-final class DocumentationLinkDiagnostics {
+public final class DocumentationLinkDiagnostics {
     private DocumentationLinkDiagnostics() { }
 
     static void validateMarkdown(Path root, Path file, List<String> lines, List<String> violations) {
@@ -17,7 +17,7 @@ final class DocumentationLinkDiagnostics {
         addLinkFindings(shared, violations);
     }
 
-    static void validateTarget(Path root, Path file, int index, String target, List<String> violations) {
+    public static void validateTarget(Path root, Path file, int index, String target, List<String> violations) {
         var shared = new ArrayList<Violation>();
         DocumentationLocalLinks.validateTarget(file, root, index + 1, target,
                 DocumentationLocalLinks.Profile.references(), shared);

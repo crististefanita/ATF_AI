@@ -2,22 +2,22 @@ package com.reporting.adapters.extent.spark.style;
 
 import com.reporting.adapters.extent.tokens.ExtentDomIds;
 
-final class ExtentSparkCssSelectors {
+public final class ExtentSparkCssSelectors {
     private static final String CLASS_PREFIX = ".";
     private static final String SELECTOR_SEPARATOR = ",";
 
     private ExtentSparkCssSelectors() {
     }
 
-    static String dashboard(String suffix) {
+    public static String dashboard(String suffix) {
         return CLASS_PREFIX + ExtentDomIds.DASHBOARD_VIEW + suffix;
     }
 
-    static String category(String suffix) {
+    public static String category(String suffix) {
         return CLASS_PREFIX + ExtentDomIds.CATEGORY_VIEW + suffix;
     }
 
-    static String dashboardAndCategory(String suffix) {
+    public static String dashboardAndCategory(String suffix) {
         return dashboard(suffix) + SELECTOR_SEPARATOR + category(suffix);
     }
 }

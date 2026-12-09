@@ -19,13 +19,13 @@ import java.nio.file.Path;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.append;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.assertFinding;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.assertValid;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.diagram;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.documentation;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.hash;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.writeReviewArchive;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.append;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.assertFinding;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.assertValid;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.diagram;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.documentation;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.hash;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.writeReviewArchive;
 
 /**
  * Protects feedback schema, evidence-bound scores and the documentation-only Atlas boundary.

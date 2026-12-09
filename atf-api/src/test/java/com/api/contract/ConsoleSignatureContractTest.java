@@ -4,7 +4,7 @@ import com.support.contract.ids.AtfContractNarrativeIds;
 import com.support.contract.AtfContractSuiteRef;
 import com.support.contract.AtfContractRef;
 import com.api.client.ApiActions;
-import com.api.client.ApiExecutionReporter;
+import com.api.client.execution.ApiExecutionReporter;
 import com.support.contract.ids.AtfRuntimeConfigSandbox;
 import com.support.contract.ids.AtfSourcePaths;
 import com.support.contract.yaml.model.AtfCoreYamlPolicySpec;

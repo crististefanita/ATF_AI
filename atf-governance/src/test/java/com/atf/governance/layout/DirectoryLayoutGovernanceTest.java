@@ -15,7 +15,7 @@ public class DirectoryLayoutGovernanceTest {
 
     @Test
     public void ninthFileFailsIncludingHelpersReadmesResourcesAndToolTestsThenARealMoveRepairsIt() throws Exception {
-        for (String directory : new String[] {"atf-core/src/test/java/com/checks", "atf-core/src/test/resources/cases", "tools/checks"}) {
+        for (String directory : new String[] {"atf-core/src/main/java/com/product", "atf-core/src/test/java/com/checks", "atf-core/src/test/resources/cases", "tools/checks"}) {
             try (GovernanceFiles.Fixture fixture = new GovernanceFiles.Fixture()) {
                 String sentinel = directory.startsWith("tools") ? "rule.test.mjs" : "helper.txt";
                 fixture.write(directory + "/" + sentinel, "Owned source.\n");

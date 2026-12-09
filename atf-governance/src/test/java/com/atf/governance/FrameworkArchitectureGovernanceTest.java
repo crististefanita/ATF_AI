@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.source.JavaTypeReferences;
 import com.atf.governance.documentation.MarkdownDocumentationRules;
 
 import org.testng.Assert;
@@ -1199,8 +1200,11 @@ public class FrameworkArchitectureGovernanceTest {
         }
         try (GovernanceFiles.Fixture fixture = reactor()) {
             String directory = "atf-governance/src/main/java/com/atf/governance/documentation/";
-            for (String owner : List.of("DocumentationLinkDiagnostics", "LivingHtmlRules", "LivingPrincipleRules")) {
-                fixture.write(directory + owner + ".java", "package com.atf.governance.documentation; final class " + owner + " {}");
+            fixture.write(directory + "DocumentationLinkDiagnostics.java",
+                    "package com.atf.governance.documentation; final class DocumentationLinkDiagnostics {}");
+            for (String owner : List.of("LivingHtmlRules", "LivingPrincipleRules")) {
+                fixture.write(directory + "living/" + owner + ".java",
+                        "package com.atf.governance.documentation.living; final class " + owner + " {}");
             }
             assertValid(FrameworkArchitectureRules.validate(fixture.root));
             fixture.write(directory + "Unreviewed.java", "package com.atf.governance.documentation; final class Unreviewed {}");

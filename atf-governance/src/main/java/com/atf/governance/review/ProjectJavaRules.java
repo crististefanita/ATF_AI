@@ -1,6 +1,6 @@
 package com.atf.governance.review;
 
-import com.atf.governance.JavaSourceScanner;
+import com.atf.governance.source.JavaSourceScanner;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.Tree;

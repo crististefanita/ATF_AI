@@ -1,4 +1,4 @@
-package com.api.client;
+package com.api.client.retry;
 
 public enum RetryOutcome {
     RETRY,

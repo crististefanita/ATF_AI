@@ -1,9 +1,11 @@
-package com.atf.governance.documentation;
+package com.atf.governance.documentation.living;
 
+import com.atf.governance.documentation.DocumentationLinkDiagnostics;
+import com.atf.governance.documentation.DocumentationPresentationRules;
 import atf.governance.documentation.links.MarkdownLinkSyntax;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.publication.PublishedLibrary;
-import com.atf.governance.documentation.LivingPrincipleRules.LivingColumn;
+import com.atf.governance.documentation.living.LivingPrincipleRules.LivingColumn;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -21,15 +23,15 @@ import javax.swing.text.html.HTML;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.parser.ParserDelegator;
 
-import static com.atf.governance.documentation.LivingPrincipleRules.LIVING;
-import static com.atf.governance.documentation.LivingPrincipleRules.LIVING_PRINCIPLE_COUNT;
-import static com.atf.governance.documentation.LivingPrincipleRules.RETAINED_PRINCIPLES_ANCHOR;
+import static com.atf.governance.documentation.living.LivingPrincipleRules.LIVING;
+import static com.atf.governance.documentation.living.LivingPrincipleRules.LIVING_PRINCIPLE_COUNT;
+import static com.atf.governance.documentation.living.LivingPrincipleRules.RETAINED_PRINCIPLES_ANCHOR;
 
 /** Owns the HTML companion’s source binding, navigation and retained-principle projection. */
-final class LivingHtmlRules {
+public final class LivingHtmlRules {
     private LivingHtmlRules() { }
 
-    static void validatePair(Path root, String edition, List<String> violations) throws Exception {
+    public static void validatePair(Path root, String edition, List<String> violations) throws Exception {
         Path markdown = root.resolve(LIVING + ".md");
         Path htmlFile = root.resolve(LIVING + ".html");
         if (!Files.isRegularFile(markdown) || !Files.isRegularFile(htmlFile)) return;
@@ -68,7 +70,7 @@ final class LivingHtmlRules {
     }
 
     /** Compare declared table projection only; matching text/hrefs cannot establish application acceptance. */
-    static List<String> validateProjection(String markdown, String html) throws Exception {
+    public static List<String> validateProjection(String markdown, String html) throws Exception {
         List<String> findings = new ArrayList<>();
         String prefix = LIVING + ".html:1 DOC-LIVING-PRINCIPLES HTML ";
         List<String> visible = MarkdownSource.parse(markdown.replace("\r\n", "\n")).visibleLines();

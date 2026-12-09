@@ -1,4 +1,4 @@
-package com.atf.governance;
+package com.atf.governance.source;
 
 import atf.governance.jvm.JavaLexicalFacts;
 import java.util.List;
@@ -7,11 +7,11 @@ import java.util.List;
 public final class JavaSourceScanner {
     private JavaSourceScanner() { }
 
-    static boolean containsNamespace(String source, String namespace) {
+    public static boolean containsNamespace(String source, String namespace) {
         return JavaLexicalFacts.containsNamespace(source, namespace);
     }
 
-    static boolean containsCodeNamespace(String code, String namespace) {
+    public static boolean containsCodeNamespace(String code, String namespace) {
         return JavaLexicalFacts.containsCodeNamespace(code, namespace);
     }
 

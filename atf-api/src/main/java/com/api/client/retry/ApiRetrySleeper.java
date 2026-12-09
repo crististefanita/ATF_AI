@@ -1,4 +1,4 @@
-package com.api.client;
+package com.api.client.retry;
 
 import com.api.utils.ApiSleeper;
 

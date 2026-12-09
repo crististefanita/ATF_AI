@@ -1,5 +1,6 @@
-package com.reporting.adapters.extent.spark.style;
+package com.reporting.adapters.extent.spark.style.runtime;
 
+import com.reporting.adapters.extent.spark.style.ExtentSparkVisualTokens;
 import com.reporting.adapters.extent.tokens.ExtentDataAttributes;
 
 final class ExtentSparkRuntimeTimelineCss {

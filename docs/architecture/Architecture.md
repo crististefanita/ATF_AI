@@ -98,7 +98,7 @@ sequenceDiagram
 
 </details>
 
-API-only checks use the [request executor](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) in atf-api. Browser session ownership belongs to the UI path. Both routes can use the neutral [reporting contract](#reporting-and-evidence).
+API-only checks use the [request executor](../../atf-api/src/main/java/com/api/client/execution/ApiRequestExecutor.java) in atf-api. Browser session ownership belongs to the UI path. Both routes can use the neutral [reporting contract](#reporting-and-evidence).
 
 <a id="configuration-and-resources"></a>
 ## Configuration and source ownership

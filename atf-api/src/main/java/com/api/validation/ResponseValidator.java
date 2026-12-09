@@ -1,5 +1,10 @@
 package com.api.validation;
 
+import com.api.validation.body.BodyAssertions;
+import com.api.validation.body.ErrorPayloadAssertions;
+import com.api.validation.body.JsonArrayAssertions;
+import com.api.validation.body.JsonFieldAssertions;
+import com.api.validation.body.ResponseJsonAssertions;
 import com.api.validation.model.ApiErrorMessage;
 import com.api.validation.model.ApiValidationError;
 import io.restassured.response.Response;

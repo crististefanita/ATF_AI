@@ -1,10 +1,12 @@
 package com.atf.governance.documentation;
 
+import com.atf.governance.documentation.living.LivingHtmlRules;
+import com.atf.governance.documentation.living.LivingPrincipleRules;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MarkdownCodeSpans;
 import com.atf.governance.GovernanceFiles;
-import com.atf.governance.JavaSourceScanner;
+import com.atf.governance.source.JavaSourceScanner;
 import com.atf.governance.documentation.api.DocumentationApiSettingsRules;
 import com.atf.governance.documentation.feedback.FeedbackDocumentationRules;
 import com.atf.governance.documentation.root.RootReadmeRules;

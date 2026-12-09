@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import com.atf.governance.source.JavaSourceScanner;
+import com.atf.governance.source.JavaTypeReferences;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.jvm.tests.ReviewedTestMethods.AnnotationUse;
@@ -32,6 +34,23 @@ import java.util.stream.Collectors;
 
 /** Structural guards complement native and browser behavior tests. */
 public final class FrameworkArchitectureRules {
+    private static final Map<String, Set<String>> GOVERNANCE_SOURCE_OWNERS = Map.of(
+            "com.atf.governance.review",
+            Set.of("ProjectGovernance.java", "ProjectReviewInputs.java", "ProjectJavaRules.java", "ProjectDocumentationRules.java"),
+            "com.atf.governance.source", Set.of("JavaSourceScanner.java", "JavaTypeReferences.java"),
+            "com.atf.governance.documentation",
+            Set.of("DocumentationEditionRules.java", "DocumentationPresentationRules.java", "DocumentationReadabilityRules.java",
+                    "DocumentationTechnologyRules.java", "DocumentationTranslationRules.java", "MarkdownDocumentationRules.java",
+                    "DiagramStyleRules.java", "DocumentationLinkDiagnostics.java"),
+            "com.atf.governance.documentation.living",
+            Set.of("DocumentationGovernanceFixtures.java", "LivingHtmlRules.java", "LivingPrincipleRules.java"),
+            "com.atf.governance.layout", Set.of("DirectoryLayoutRules.java"),
+            "com.atf.governance.documentation.api", Set.of("DocumentationApiSettingsRules.java"),
+            "com.atf.governance.documentation.diagram", Set.of("DiagramLegendRules.java"),
+            "com.atf.governance.documentation.feedback", Set.of("FeedbackDocumentationRules.java"),
+            "com.atf.governance.documentation.root", Set.of("RootReadmeRules.java"),
+            "com.atf.governance.documentation.execution", Set.of("DocumentationExecutionRules.java"));
+
     public static final String UI_SPI = "com.ui.engine.UiEngineProvider";
     public static final String REPORTING_SPI = "com.reporting.spi.ReportingBackend";
     public static final List<String> MAINTAINED_SUITES = List.of(
@@ -265,11 +284,11 @@ public final class FrameworkArchitectureRules {
                         Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DiagramStyleRules.java"),
                         "com.atf.governance.documentation.DiagramStyleRules", Set.of("atf.governance.markdown.MermaidGraph")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
-                        Path.of("atf-governance/src/main/java/com/atf/governance/JavaSourceScanner.java"),
-                        "com.atf.governance.JavaSourceScanner", Set.of("atf.governance.jvm.JavaLexicalFacts")),
+                        Path.of("atf-governance/src/main/java/com/atf/governance/source/JavaSourceScanner.java"),
+                        "com.atf.governance.source.JavaSourceScanner", Set.of("atf.governance.jvm.JavaLexicalFacts")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
-                        Path.of("atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java"),
-                        "com.atf.governance.JavaTypeReferences", Set.of("atf.governance.jvm.JavaSourceParser",
+                        Path.of("atf-governance/src/main/java/com/atf/governance/source/JavaTypeReferences.java"),
+                        "com.atf.governance.source.JavaTypeReferences", Set.of("atf.governance.jvm.JavaSourceParser",
                         "atf.governance.jvm.references.ScopedJavaReferences", "atf.governance.jvm.references.JdkExecutionFacts")),
                 new atf.governance.ownership.LegacyImplementationRules.Facade(
                         Path.of("atf-governance/src/main/java/com/atf/governance/documentation/DocumentationEditionRules.java"),
@@ -693,29 +712,9 @@ public final class FrameworkArchitectureRules {
         boolean apiNamespace = (source.namespace.equals("com.api") || source.namespace.startsWith("com.api.")) && !productApi;
         if (apiNamespace != source.module.equals("atf-api"))
             violations.add(location + "PACKAGE-OWNER reusable API source belongs to atf-api under com.api");
-        boolean portableReview = source.namespace.equals("com.atf.governance.review")
-                && Set.of("ProjectGovernance.java", "ProjectReviewInputs.java", "ProjectJavaRules.java", "ProjectDocumentationRules.java")
-                .contains(source.file.getFileName().toString());
-        boolean documentationOwner = source.namespace.equals("com.atf.governance.documentation")
-                && Set.of("DocumentationEditionRules.java", "DocumentationGovernanceFixtures.java", "DocumentationPresentationRules.java",
-                "DocumentationReadabilityRules.java", "DocumentationTechnologyRules.java", "DocumentationTranslationRules.java",
-                "MarkdownDocumentationRules.java", "DiagramStyleRules.java",
-                "DocumentationLinkDiagnostics.java", "LivingHtmlRules.java", "LivingPrincipleRules.java")
-                .contains(source.file.getFileName().toString());
-        boolean layoutOwner = source.namespace.equals("com.atf.governance.layout")
-                && source.file.getFileName().toString().equals("DirectoryLayoutRules.java");
-        boolean apiDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.api")
-                && source.file.getFileName().toString().equals("DocumentationApiSettingsRules.java");
-        boolean diagramOwner = source.namespace.equals("com.atf.governance.documentation.diagram")
-                && source.file.getFileName().toString().equals("DiagramLegendRules.java");
-        boolean feedbackOwner = source.namespace.equals("com.atf.governance.documentation.feedback")
-                && source.file.getFileName().toString().equals("FeedbackDocumentationRules.java");
-        boolean rootDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.root")
-                && source.file.getFileName().toString().equals("RootReadmeRules.java");
-        boolean executionDocumentationOwner = source.namespace.equals("com.atf.governance.documentation.execution")
-                && source.file.getFileName().toString().equals("DocumentationExecutionRules.java");
         if (source.module.equals("atf-governance") && !source.namespace.equals("com.atf.governance")
-                && !portableReview && !documentationOwner && !layoutOwner && !apiDocumentationOwner && !diagramOwner && !feedbackOwner && !rootDocumentationOwner && !executionDocumentationOwner)
+                && !GOVERNANCE_SOURCE_OWNERS.getOrDefault(source.namespace, Set.of())
+                        .contains(source.file.getFileName().toString()))
             violations.add(location + "PACKAGE-OWNER source governance helpers belong under com.atf.governance");
         for (String engine : List.of("playwright", "selenium")) {
             String implementation = "com.ui.engine." + engine;
@@ -846,7 +845,7 @@ public final class FrameworkArchitectureRules {
     }
 
     /** Scoped action-contract style: real per-invocation release, with resource mechanics outside test bodies. */
-    static List<String> actionLifecycleProblems(String source) {
+    public static List<String> actionLifecycleProblems(String source) {
         List<String> problems = new ArrayList<>();
         boolean before = false, after = false;
         var facts = JavaSourceFacts.parse(source);

@@ -1,21 +1,21 @@
-package com.ui.engine.playwright;
+package com.ui.engine.playwright.lifecycle;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
 
-final class PlaywrightSessionCleaner {
+public final class PlaywrightSessionCleaner {
     private static final String CLEAR_SESSION_SCRIPT = "() => { localStorage.clear(); sessionStorage.clear(); }";
 
     private final BrowserContext context;
     private final Page page;
 
-    PlaywrightSessionCleaner(BrowserContext context, Page page) {
+    public PlaywrightSessionCleaner(BrowserContext context, Page page) {
         this.context = context;
         this.page = page;
     }
 
-    void clearSession() {
+    public void clearSession() {
         context.clearCookies();
         try {
             page.evaluate(CLEAR_SESSION_SCRIPT);

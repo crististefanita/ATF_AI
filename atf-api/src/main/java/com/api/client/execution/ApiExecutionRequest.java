@@ -1,5 +1,6 @@
-package com.api.client;
+package com.api.client.execution;
 
+import com.api.client.ApiActions;
 import java.util.Objects;
 import lombok.Getter;
 import lombok.experimental.Accessors;

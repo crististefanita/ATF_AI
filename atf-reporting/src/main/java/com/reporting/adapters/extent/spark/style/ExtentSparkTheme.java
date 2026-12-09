@@ -1,5 +1,6 @@
 package com.reporting.adapters.extent.spark.style;
 
+import com.reporting.adapters.extent.spark.style.runtime.ExtentSparkRuntimeAuditCss;
 import com.reporting.adapters.extent.spark.sections.ExtentSparkTreeCollapseCss;
 import com.reporting.adapters.extent.spark.sections.theme.ExtentSparkNestedNodeTypographyCss;
 import com.reporting.adapters.extent.spark.sections.theme.ExtentSparkSideNavSelectionCss;

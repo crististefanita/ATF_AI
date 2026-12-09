@@ -162,7 +162,7 @@ options accept true/false, ignoring case; malformed values fail explicitly.
 
 ## Retry delay contract
 
-[RetryAfterParser](src/main/java/com/api/client/RetryAfterParser.java) retains the existing numeric contract. The first nonblank
+[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java) retains the existing numeric contract. The first nonblank
 supported header is authoritative; a malformed value uses the configured fallback
 rather than selecting a later alias.
 

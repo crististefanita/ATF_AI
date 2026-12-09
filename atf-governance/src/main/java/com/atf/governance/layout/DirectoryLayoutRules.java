@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-/** ATF_AI selects authored documentation and verification directories for the shared budget check. */
+/** ATF_AI selects authored production, verification and documentation directories for the shared budget check. */
 public final class DirectoryLayoutRules {
     private static final int DIRECT_ENTRY_LIMIT = 8;
 
@@ -67,7 +67,8 @@ public final class DirectoryLayoutRules {
     }
 
     private static boolean governed(String directory, Collection<String> files) {
-        return ("/" + directory + "/").contains("/src/test/")
+        String qualified = "/" + directory + "/";
+        return qualified.contains("/src/main/java/") || qualified.contains("/src/test/")
                 || files.stream().anyMatch(name -> name.matches(".*\\.test\\.(?:mjs|cjs|js)")
                         || isMarkdown(name));
     }

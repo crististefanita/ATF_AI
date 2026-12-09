@@ -1,4 +1,4 @@
-package com.reporting.adapters.extent.spark.style;
+package com.reporting.adapters.extent.spark.style.runtime;
 
 import com.reporting.adapters.extent.spark.sections.ExtentSparkFailureTriageCss;
 
@@ -6,7 +6,7 @@ import com.reporting.adapters.extent.spark.sections.ExtentSparkFailureTriageCss;
  * Runtime-audit CSS for the customized Extent Spark overview and failure triage tabs.
  * Keeping this separate from the base Spark shell makes the report skin easier to audit and evolve.
  */
-final class ExtentSparkRuntimeAuditCss {
+public final class ExtentSparkRuntimeAuditCss {
 
     private static final String CSS = ExtentSparkRuntimeTimelineCss.css()
                     + ExtentSparkRuntimeTagAuditCss.css()
@@ -15,7 +15,7 @@ final class ExtentSparkRuntimeAuditCss {
     private ExtentSparkRuntimeAuditCss() {
     }
 
-    static String css() {
+    public static String css() {
         return CSS;
     }
 }

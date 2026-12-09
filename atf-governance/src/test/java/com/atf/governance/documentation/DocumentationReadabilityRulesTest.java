@@ -1,5 +1,6 @@
 package com.atf.governance.documentation;
 
+import com.atf.governance.documentation.living.DocumentationGovernanceFixtures;
 import atf.governance.markdown.MarkdownSource;
 import com.atf.governance.GovernanceFiles;
 

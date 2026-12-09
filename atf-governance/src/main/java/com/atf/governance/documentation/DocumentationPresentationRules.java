@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 /** Module identities, labels and suite routes are local policy over common presentation facts. */
 public final class DocumentationPresentationRules {
-    static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
+    public static final Pattern HEADING = Pattern.compile("^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$");
 
     static final String POLICY = "docs/governance/Code_And_Documentation_Policy.md";
     static final String EDITION_GUIDE = "docs/governance/Readme_Editions.md";

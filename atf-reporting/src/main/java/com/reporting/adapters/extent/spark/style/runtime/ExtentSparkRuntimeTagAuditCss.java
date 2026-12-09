@@ -1,5 +1,7 @@
-package com.reporting.adapters.extent.spark.style;
+package com.reporting.adapters.extent.spark.style.runtime;
 
+import com.reporting.adapters.extent.spark.style.ExtentSparkCssSelectors;
+import com.reporting.adapters.extent.spark.style.ExtentSparkVisualTokens;
 final class ExtentSparkRuntimeTagAuditCss {
     private static final String RUNTIME_TAGS = " .atf-runtime-tags";
     private static final String RUNTIME_TAGS_HEADING = " .atf-runtime-tags-heading";

@@ -94,7 +94,7 @@ permits unresolved dependencies.
 <details>
 <summary><strong>Syntax parser isolation</strong></summary>
 
-Both [type inspection](../../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java)
+Both [type inspection](../../../atf-governance/src/main/java/com/atf/governance/source/JavaTypeReferences.java)
 and [portable Java review](../../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
 clear caller class, source and annotation-processor search paths. They parse
 explicit inputs without inheriting the caller's dependency search.

@@ -8,7 +8,7 @@ import com.support.contract.ids.AtfSourcePaths;
 import com.support.contract.yaml.AtfCoreYamlContractCatalog;
 import com.support.contract.yaml.model.AtfCoreYamlUiEngineSpec;
 import com.reporting.listener.TestListener;
-import com.atf.governance.JavaSourceScanner;
+import com.atf.governance.source.JavaSourceScanner;
 import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;

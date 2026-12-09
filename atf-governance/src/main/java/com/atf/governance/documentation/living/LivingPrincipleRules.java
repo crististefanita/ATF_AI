@@ -1,4 +1,4 @@
-package com.atf.governance.documentation;
+package com.atf.governance.documentation.living;
 
 import atf.governance.documentation.links.MarkdownLinkSyntax;
 import atf.governance.markdown.MarkdownSource;
@@ -17,13 +17,13 @@ import java.util.Set;
 import java.util.regex.Matcher;
 
 /** Owns the canonical principle rows and their implementation and verification routes. */
-final class LivingPrincipleRules {
-    static final String LIVING = "docs/Living_Architecture_UI_API_doc_v1_0";
+public final class LivingPrincipleRules {
+    public static final String LIVING = "docs/Living_Architecture_UI_API_doc_v1_0";
 
     private LivingPrincipleRules() { }
 
-    static final int LIVING_PRINCIPLE_COUNT = 12;
-    static final String RETAINED_PRINCIPLES_ANCHOR = "<a id=\"retained-principles\"></a>";
+    public static final int LIVING_PRINCIPLE_COUNT = 12;
+    public static final String RETAINED_PRINCIPLES_ANCHOR = "<a id=\"retained-principles\"></a>";
     private static final String CLEANUP_PRINCIPLE = "LD-11";
     private static final String CLEANUP_PROOF_GAP = "ACCOUNT_DELETION_NOT_IMPLEMENTED";
 
@@ -52,7 +52,7 @@ final class LivingPrincipleRules {
     }
 
     /** A bounded source/check map; MAINTAINED is not an inferred execution or coverage verdict. */
-    static List<String> validate(Path root, String markdown) throws Exception {
+    public static List<String> validate(Path root, String markdown) throws Exception {
         List<String> findings = new ArrayList<>();
         Path file = root.resolve(LIVING + ".md");
         List<String> lines = MarkdownSource.parse(markdown.replace("\r\n", "\n")).visibleLines();

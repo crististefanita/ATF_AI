@@ -70,7 +70,7 @@ flowchart LR
 
 | Lane | Design owner | Observable oracle | Proof limit |
 |---|---|---|---|
-| API | [Request executor](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) | Call order, retry budget and original failure | Local doubles do not prove GoRest behavior |
+| API | [Request executor](../../atf-api/src/main/java/com/api/client/execution/ApiRequestExecutor.java) | Call order, retry budget and original failure | Local doubles do not prove GoRest behavior |
 | Playwright | [Playwright provider](../../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Acquired resources, page state and response | Collaborators do not prove Chromium behavior |
 | Selenium | [Selenium provider](../../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Acquired resources, page state and response | Browser proof binds the selected binary, driver and typed CDP |
 

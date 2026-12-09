@@ -1,4 +1,4 @@
-package com.reporting.adapters.extent.spark.sections.theme;
+package com.reporting.adapters.extent.spark.sections.theme.content;
 
 import com.reporting.adapters.extent.spark.style.ExtentSparkVisualTokens;
 

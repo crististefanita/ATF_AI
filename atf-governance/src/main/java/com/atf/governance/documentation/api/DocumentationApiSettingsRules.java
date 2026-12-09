@@ -1,6 +1,6 @@
 package com.atf.governance.documentation.api;
 
-import com.atf.governance.JavaSourceScanner;
+import com.atf.governance.source.JavaSourceScanner;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
