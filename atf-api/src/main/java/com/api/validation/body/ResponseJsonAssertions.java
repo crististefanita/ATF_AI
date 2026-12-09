@@ -1,4 +1,4 @@
-package com.api.validation;
+package com.api.validation.body;
 
 import com.api.validation.model.ApiErrorMessage;
 import com.api.validation.model.ApiValidationError;
@@ -10,27 +10,27 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-final class ResponseJsonAssertions {
+public final class ResponseJsonAssertions {
     private ResponseJsonAssertions() {
     }
 
-    static ApiErrorMessage errorMessage(Response response) {
+    public static ApiErrorMessage errorMessage(Response response) {
         return response.as(ApiErrorMessage.class);
     }
 
-    static List<ApiValidationError> validationErrors(Response response) {
+    public static List<ApiValidationError> validationErrors(Response response) {
         ApiValidationError[] errors = response.as(ApiValidationError[].class);
         Assert.assertNotNull(errors, "Expected validation errors array");
         return Arrays.asList(errors);
     }
 
-    static List<?> rootArray(Response response) {
+    public static List<?> rootArray(Response response) {
         Object root = response.jsonPath().get("$");
         Assert.assertTrue(root instanceof List<?>, "Expected response body to be a JSON array");
         return (List<?>) root;
     }
 
-    static void assertEveryFieldEquals(Response response, String jsonPath, Object expectedValue) {
+    public static void assertEveryFieldEquals(Response response, String jsonPath, Object expectedValue) {
         List<?> values = response.jsonPath().getList(jsonPath);
         Assert.assertNotNull(values, "Expected values for path: " + jsonPath);
         Assert.assertFalse(values.isEmpty(), "Expected at least one value for path: " + jsonPath);
@@ -44,7 +44,7 @@ final class ResponseJsonAssertions {
         }
     }
 
-    static void assertValidationErrorContains(
+    public static void assertValidationErrorContains(
             Response response,
             String fieldName,
             String expectedMessageFragment

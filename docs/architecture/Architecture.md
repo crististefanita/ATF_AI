@@ -99,7 +99,7 @@ sequenceDiagram
 
 </details>
 
-Verificările exclusiv API folosesc [executorul de cereri](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) din atf-api. Traseul UI deține sesiunea de browser. Ambele trasee pot folosi [contractul neutru de raportare](#reporting-and-evidence).
+Verificările exclusiv API folosesc [executorul de cereri](../../atf-api/src/main/java/com/api/client/execution/ApiRequestExecutor.java) din atf-api. Traseul UI deține sesiunea de browser. Ambele trasee pot folosi [contractul neutru de raportare](#reporting-and-evidence).
 
 <a id="configuration-and-resources"></a>
 <a id="configuration-and-source-ownership"></a>

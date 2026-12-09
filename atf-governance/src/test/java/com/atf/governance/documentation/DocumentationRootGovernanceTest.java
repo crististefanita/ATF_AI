@@ -27,12 +27,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.append;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.assertFinding;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.assertValid;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.diagram;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.documentation;
-import static com.atf.governance.documentation.DocumentationGovernanceFixtures.hash;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.append;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.assertFinding;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.assertValid;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.diagram;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.documentation;
+import static com.atf.governance.documentation.living.DocumentationGovernanceFixtures.hash;
 
 /**
  * Protects the project README as a concise orientation map and keeps owner routes and tables readable.

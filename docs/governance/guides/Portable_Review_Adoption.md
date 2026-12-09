@@ -101,7 +101,7 @@ Parsarea sintactică permite dependențe nerezolvate.
 <details>
 <summary><strong>Izolarea parserului de sintaxă</strong></summary>
 
-Atât [inspecția tipurilor](../../../atf-governance/src/main/java/com/atf/governance/JavaTypeReferences.java),
+Atât [inspecția tipurilor](../../../atf-governance/src/main/java/com/atf/governance/source/JavaTypeReferences.java),
 cât și [revizia portabilă Java](../../../atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java)
 golesc căile de căutare a claselor, surselor și procesoarelor de adnotări ale
 apelantului. Parsează intrările explicite fără a moșteni căutarea dependențelor apelantului.

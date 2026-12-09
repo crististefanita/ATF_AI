@@ -74,7 +74,7 @@ test('Linguist excludes Extent output while keeping authored HTML and Java detec
     'artifacts/runs/20261202-001/extent/manifest.json': 'unspecified',
     'artifacts/reports/README.md': 'unspecified',
     [livingHtml]: 'unspecified',
-    'atf-api/src/main/java/com/api/client/ApiExecutionReporter.java': 'unspecified'
+    'atf-api/src/main/java/com/api/client/execution/ApiExecutionReporter.java': 'unspecified'
   });
 });
 

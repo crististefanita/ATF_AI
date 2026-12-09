@@ -1,5 +1,6 @@
-package com.api.client;
+package com.api.client.retry;
 
+import com.api.client.ApiRuntimeOptions;
 import io.restassured.response.Response;
 
 public final class ApiRateLimitPolicy {

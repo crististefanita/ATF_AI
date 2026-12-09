@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import com.atf.governance.source.JavaSourceScanner;
+import com.atf.governance.source.JavaTypeReferences;
 import org.w3c.dom.Element;
 
 import java.io.IOException;

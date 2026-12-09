@@ -43,3 +43,58 @@ Setează `$reviewBase` la commitul complet al reviziei. CI acceptă același com
 5. Setează `atf.governance.testChanges.evidenceDirectory` la arhiva externă a recipiselor când verifici un control VERIFIED.
 
 [Feedback activ](../feedback/README.md) · [Guvernanța bibliotecilor comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
+
+
+## AI-REACTOR-PACKAGES-20261210
+
+```yaml
+testChanges:
+  - id: AI-REACTOR-PACKAGES-20261210-EN
+    status: VERIFIED
+    evidenceSha256: c8d1c0fd7a0da30f5baf9e2b143c4123b263d31dea43c98f6f5d13a21110edd9
+    allowDelete: false
+    base: a8029082e1a312c2fbf9af2211e1adfb84e3adfc
+    expires: 2027-03-09
+    reason: Group the production Java owners and extend the existing TestNG budget to production, tests and documentation.
+    proof: 'mvn -o -pl atf-governance "-Dtest=DirectoryLayoutGovernanceTest,TestChangeGovernanceTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java
+      - atf-api/src/test/java/com/api/contract/ConsoleSignatureContractTest.java
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ui/UiCoreConfigOverrideDisciplineTest.java
+      - atf-reporting/src/test/java/com/reporting/contract/adapters/css/ExtentSparkThemeCompositionContractTest.java
+  - id: AI-REACTOR-PACKAGES-20261210-RO
+    status: VERIFIED
+    evidenceSha256: 8d11e3cdfe7fbd66a66862aa0525115f2be85ebbfcd513feddc76df096aab9dd
+    allowDelete: false
+    base: cd9aa8f564982f9c365c2fe1fcfa4ce4bb6c24ae
+    expires: 2027-03-09
+    reason: Grupează sursele de producție și extinde verificarea nativă TestNG la producție, teste și documentație.
+    proof: 'mvn -o -pl atf-governance "-Dtest=DirectoryLayoutGovernanceTest,TestChangeGovernanceTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-api/src/test/java/com/api/contract/ApiCoreExecutionArchitectureContractTest.java
+      - atf-api/src/test/java/com/api/contract/ConsoleSignatureContractTest.java
+      - atf-governance/src/test/java/com/atf/governance/FrameworkArchitectureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationEditionGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationPublicationGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationStructureGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/FeedbackGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/LivingPrinciplesGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/layout/DirectoryLayoutGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ui/UiCoreConfigOverrideDisciplineTest.java
+      - atf-reporting/src/test/java/com/reporting/contract/adapters/css/ExtentSparkThemeCompositionContractTest.java
+```

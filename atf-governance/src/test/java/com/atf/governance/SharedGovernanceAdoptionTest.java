@@ -6,7 +6,7 @@ import atf.governance.evidence.OwnedProcesses;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.publication.PublishedLibrary;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.atf.governance.documentation.DocumentationGovernanceFixtures;
+import com.atf.governance.documentation.living.DocumentationGovernanceFixtures;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

@@ -167,7 +167,7 @@ booleene acceptă true/false indiferent de majuscule; valorile greșite eșueaz�
 <a id="retry-delay-contract"></a>
 ## Contractul întârzierii de reîncercare
 
-[RetryAfterParser](src/main/java/com/api/client/RetryAfterParser.java) păstrează contractul numeric existent. Primul antet acceptat
+[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java) păstrează contractul numeric existent. Primul antet acceptat
 nevid este autoritar; o valoare greșită folosește întârzierea implicită, fără
 alegerea unui alias ulterior.
 

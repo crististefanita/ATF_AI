@@ -1,17 +1,17 @@
-package com.ui.engine.playwright;
+package com.ui.engine.playwright.lifecycle;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
-final class PlaywrightUserDataDirectory {
+public final class PlaywrightUserDataDirectory {
     private static final String TEMP_USER_DATA_DIR_PREFIX = "playwright-zoom-profile-";
 
     private PlaywrightUserDataDirectory() {
     }
 
-    static Path createTemporary() {
+    public static Path createTemporary() {
         try {
             return Files.createTempDirectory(TEMP_USER_DATA_DIR_PREFIX);
         } catch (IOException e) {
@@ -19,7 +19,7 @@ final class PlaywrightUserDataDirectory {
         }
     }
 
-    static void deleteQuietly(Path root) {
+    public static void deleteQuietly(Path root) {
         if (root == null) {
             return;
         }

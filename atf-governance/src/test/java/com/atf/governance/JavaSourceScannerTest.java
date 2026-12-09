@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.source.JavaSourceScanner;
 import com.atf.governance.documentation.MarkdownDocumentationRules;
 
 import org.testng.Assert;

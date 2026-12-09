@@ -1,5 +1,6 @@
-package com.atf.governance;
+package com.atf.governance.source;
 
+import com.atf.governance.FrameworkArchitectureRules;
 import atf.governance.jvm.JavaSourceParser;
 import atf.governance.jvm.references.ScopedJavaReferences;
 import atf.governance.jvm.references.JdkExecutionFacts;

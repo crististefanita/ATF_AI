@@ -1,14 +1,15 @@
-package com.api.validation;
+package com.api.validation.body;
 
+import com.api.validation.ResponseValidationStep;
 import com.reporting.StepLogger;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
-final class JsonFieldAssertions {
+public final class JsonFieldAssertions {
     private JsonFieldAssertions() {
     }
 
-    static void fieldEquals(Response resp, String jsonPath, Object expectedValue) {
+    public static void fieldEquals(Response resp, String jsonPath, Object expectedValue) {
         ResponseValidationStep.run("Validate: " + jsonPath + "=" + expectedValue, () -> {
             Object actual = resp.jsonPath().get(jsonPath);
             StepLogger.logDetail("actual=" + actual);
@@ -16,7 +17,7 @@ final class JsonFieldAssertions {
         });
     }
 
-    static void fieldNotBlank(Response resp, String jsonPath) {
+    public static void fieldNotBlank(Response resp, String jsonPath) {
         ResponseValidationStep.run("Validate: " + jsonPath + " is non-blank", () -> {
             Object actual = resp.jsonPath().get(jsonPath);
             StepLogger.logDetail("actual=" + actual);
@@ -25,7 +26,7 @@ final class JsonFieldAssertions {
         });
     }
 
-    static void everyFieldEquals(Response resp, String jsonPath, Object expectedValue) {
+    public static void everyFieldEquals(Response resp, String jsonPath, Object expectedValue) {
         ResponseValidationStep.run("Validate: every " + jsonPath + "=" + expectedValue,
                 () -> ResponseJsonAssertions.assertEveryFieldEquals(resp, jsonPath, expectedValue));
     }

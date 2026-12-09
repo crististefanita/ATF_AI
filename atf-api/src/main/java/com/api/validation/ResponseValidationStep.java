@@ -2,11 +2,11 @@ package com.api.validation;
 
 import com.reporting.StepLogger;
 
-final class ResponseValidationStep {
+public final class ResponseValidationStep {
     private ResponseValidationStep() {
     }
 
-    static void run(String stepName, Runnable assertion) {
+    public static void run(String stepName, Runnable assertion) {
         StepLogger.startStep(stepName);
         try {
             assertion.run();

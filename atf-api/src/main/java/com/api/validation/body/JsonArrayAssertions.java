@@ -1,16 +1,17 @@
-package com.api.validation;
+package com.api.validation.body;
 
+import com.api.validation.ResponseValidationStep;
 import com.reporting.StepLogger;
 import io.restassured.response.Response;
 import org.testng.Assert;
 
 import java.util.List;
 
-final class JsonArrayAssertions {
+public final class JsonArrayAssertions {
     private JsonArrayAssertions() {
     }
 
-    static void arrayNotEmpty(Response resp) {
+    public static void arrayNotEmpty(Response resp) {
         ResponseValidationStep.run("Validate: array not empty", () -> {
             List<?> items = ResponseJsonAssertions.rootArray(resp);
             int size = items.size();
@@ -19,7 +20,7 @@ final class JsonArrayAssertions {
         });
     }
 
-    static void arraySizeAtMost(Response resp, int maxSize) {
+    public static void arraySizeAtMost(Response resp, int maxSize) {
         ResponseValidationStep.run("Validate: array size <= " + maxSize, () -> {
             List<?> items = ResponseJsonAssertions.rootArray(resp);
             int size = items.size();
@@ -31,7 +32,7 @@ final class JsonArrayAssertions {
         });
     }
 
-    static void arraySizeEquals(Response resp, int expectedSize) {
+    public static void arraySizeEquals(Response resp, int expectedSize) {
         ResponseValidationStep.run("Validate: array size = " + expectedSize, () -> {
             List<?> items = ResponseJsonAssertions.rootArray(resp);
             int size = items.size();

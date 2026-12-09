@@ -72,7 +72,7 @@ flowchart LR
 
 | Direcție | Responsabil de proiectare | Oracol observabil | Limita dovezii |
 |---|---|---|---|
-| API | [Executor de cereri](../../atf-api/src/main/java/com/api/client/ApiRequestExecutor.java) | Ordinea apelurilor, bugetul de reîncercare și eroarea originală | Dublurile locale nu dovedesc comportamentul GoRest |
+| API | [Executor de cereri](../../atf-api/src/main/java/com/api/client/execution/ApiRequestExecutor.java) | Ordinea apelurilor, bugetul de reîncercare și eroarea originală | Dublurile locale nu dovedesc comportamentul GoRest |
 | Playwright | [Furnizor Playwright](../../atf-playwright/src/main/java/com/ui/engine/playwright/PlaywrightProvider.java) | Resurse dobândite, starea paginii și răspunsul | Colaboratorii nu dovedesc comportamentul Chromium |
 | Selenium | [Furnizor Selenium](../../atf-selenium/src/main/java/com/ui/engine/selenium/SeleniumProvider.java) | Resurse dobândite, starea paginii și răspunsul | Dovada browserului se leagă de binarul, driverul și CDP-ul tipizat selectate |
 

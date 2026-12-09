@@ -1,5 +1,6 @@
-package com.atf.governance.documentation;
+package com.atf.governance.documentation.living;
 
+import com.atf.governance.documentation.DiagramStyleRules;
 import com.atf.governance.GovernanceFiles;
 
 import org.testng.Assert;
