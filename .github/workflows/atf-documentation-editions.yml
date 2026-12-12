@@ -46,6 +46,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
           $env:ATF_WORK_ROOT = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'atf-ai-editions') |
               Select-Object -ExpandProperty FullName
           $en = git rev-parse --verify refs/remotes/origin/main
@@ -58,9 +59,12 @@ jobs:
           $bundle = Get-ChildItem -LiteralPath $env:ATF_WORK_ROOT -Directory -Filter 'atf-editions-*'
           if (@($bundle).Count -ne 1) { throw 'Expected one qualification bundle.' }
           $audit = node tools/testing/run.mjs verify-editions $bundle.FullName $en $ro
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $audit | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/audit.json" -Encoding utf8
-          $audit | Write-Output
+          $code = $LASTEXITCODE
+          if ($audit) {
+              $audit | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/audit.json" -Encoding utf8
+              $audit | Write-Output
+          }
+          exit $code
       - name: Retain the verdict and original reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

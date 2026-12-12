@@ -42,7 +42,8 @@ flowchart LR
     Translate -->|reviews| Review["Meaning and rendering"]
     Review -->|verifies| Check["Paired checks"]
     Check -->|retains evidence| Audit["Audit saved reports"]
-    Audit -->|authorizes| Publish["Synchronize branches"]
+    Audit -->|records| Verdict["Audit verdict"]
+    Audit -->|VERIFIED| Publish["Synchronize branches"]
     Check -. drift .-> Translate
 ```
 
@@ -50,7 +51,7 @@ flowchart LR
 <summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show delivery order; the dashed arrow returns observed drift to its owner.
-- Checks follow full-text review. The audit rereads the retained reports.
+- Checks follow full-text review. The audit rereads the retained reports and records its outcome.
 - Publishing follows the validated source state and does not establish semantic quality by itself.
 
 </details>
@@ -85,7 +86,7 @@ The temporary checkout for each edition receives the other edition as its explic
 one unfiltered TestNG suite runs per commit. The runner requires all declared classes and matches each Surefire testcase by class, name and invocation count. Every case must pass.
 
 The qualification directory contains `qualification.json`, Maven logs and the original TestNG and Surefire XML.
-The [Actions workflow](../../.github/workflows/atf-documentation-editions.yml) audits that directory before uploading it.
+The [Actions workflow](../../.github/workflows/atf-documentation-editions.yml) uploads `audit.json` even when the audit rejects the bundle. `REJECTED` records the expected commits and the diagnostic.
 
 <details>
 <summary><strong>Audit downloaded qualification evidence</strong></summary>

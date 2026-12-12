@@ -289,8 +289,18 @@ async function main(args) {
     if (args.length !== 4) {
       throw new Error('Usage: node tools/testing/run.mjs verify-editions <directory> <main-commit> <main_RO-commit>');
     }
-    console.log(JSON.stringify(await verifyEditionQualification(mode, args[2], args[3]), null, 2));
-    return 0;
+    const [, , english, romanian] = args;
+    try {
+      console.log(JSON.stringify(await verifyEditionQualification(mode, english, romanian), null, 2));
+      return 0;
+    } catch (error) {
+      console.log(JSON.stringify({
+        status: 'REJECTED',
+        expected: {main: english, main_RO: romanian},
+        diagnostic: error.message
+      }, null, 2));
+      throw error;
+    }
   }
   if (profile === '--verify') {
     if (args.length !== 2 || !/^\d{8}T\d{9}Z-[a-z]+-[a-z0-9]{6}$/i.test(mode)) throw new Error('Supply a generated run ID to --verify');
