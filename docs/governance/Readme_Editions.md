@@ -103,6 +103,8 @@ node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
 
 Auditul verifică commiturile, asocierea edițiilor și amprentele fișierelor, apoi recitește inventarul cazurilor din Surefire.
 
+Pentru un refuz controlat, selectează `reject_audit_fixture` din **Run workflow**. Actions modifică o copie a XML-ului românesc. Din **Artifacts**, în rularea eșuată, descarcă `atf-ai-editions-*` și deschide `audit.json`.
+
 </details>
 Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
 

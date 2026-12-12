@@ -1,4 +1,5 @@
 name: ATF AI documentation editions
+run-name: ${{ inputs.reject_audit_fixture && 'ATF AI controlled audit rejection' || 'ATF AI documentation editions' }}
 
 on:
   push:
@@ -14,12 +15,17 @@ on:
       - 'atf-governance/**'
       - '.github/workflows/atf-documentation-editions.yml'
   workflow_dispatch:
+    inputs:
+      reject_audit_fixture:
+        description: Audit an altered copy to verify refusal and artifact upload
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: atf-ai-documentation-editions
+  group: atf-ai-documentation-editions-${{ inputs.reject_audit_fixture && 'audit-fixture' || 'published' }}
   cancel-in-progress: true
 
 jobs:
@@ -44,6 +50,8 @@ jobs:
         run: node --test tools/testing/run.test.mjs
       - name: Qualify the exact published pair
         shell: pwsh
+        env:
+          ATF_REJECT_AUDIT_FIXTURE: ${{ inputs.reject_audit_fixture }}
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $false
@@ -58,12 +66,24 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $bundle = Get-ChildItem -LiteralPath $env:ATF_WORK_ROOT -Directory -Filter 'atf-editions-*'
           if (@($bundle).Count -ne 1) { throw 'Expected one qualification bundle.' }
-          $audit = node tools/testing/run.mjs verify-editions $bundle.FullName $en $ro
+          $auditBundle = $bundle.FullName
+          $fixtureEnabled = $env:ATF_REJECT_AUDIT_FIXTURE -ceq 'true'
+          if ($fixtureEnabled) {
+              $auditBundle = Join-Path $env:ATF_WORK_ROOT 'audit-fixture'
+              Copy-Item -LiteralPath $bundle.FullName -Destination $auditBundle -Recurse
+              $report = Get-ChildItem -LiteralPath (Join-Path $auditBundle 'main_RO/native/atf-governance') -Filter 'TEST-*.xml' -File |
+                  Sort-Object Name | Select-Object -First 1
+              if (!$report) { throw 'Expected a Romanian native report in the audit fixture.' }
+              Add-Content -LiteralPath $report.FullName -Value '<!-- controlled audit rejection -->' -Encoding utf8
+              Write-Output "Changed the audit fixture copy of $($report.Name)"
+          }
+          $audit = node tools/testing/run.mjs verify-editions $auditBundle $en $ro
           $code = $LASTEXITCODE
           if ($audit) {
               $audit | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/audit.json" -Encoding utf8
               $audit | Write-Output
           }
+          if ($fixtureEnabled -and $code -eq 0) { throw 'Audit unexpectedly accepted the altered fixture.' }
           exit $code
       - name: Retain the verdict and original reports
         if: ${{ !cancelled() }}
