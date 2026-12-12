@@ -104,7 +104,9 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 |---|---|
 | `VERIFIED` | Verifică din nou directorul extras care conține `qualification.json`. Compară cu auditul salvat folosind comanda de mai jos. |
 | `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
-| Lipsește `audit.json` | Deschide `qualification.json`. Pentru `INCOMPLETE`, citește starea ediției și diagnosticul disponibil, apoi jurnalul original `prepare.log` sau `governance.log`. Dacă lipsește fișa, deschide pasul de calificare în jurnalul jobului. |
+| Lipsește `audit.json` | Deschide `qualification.json` pentru ediție, rezultat și diagnostic. |
+
+Pentru `INCOMPLETE`, consultă jurnalul original `prepare.log` sau `governance.log`. Dacă lipsește fișa de calificare, deschide pasul de calificare în jurnalul jobului.
 
 <details>
 <summary><strong>Verifică din nou calificarea și compară verdictul salvat</strong></summary>
@@ -128,18 +130,14 @@ Pentru a proba un eșec înainte de audit, selectează `fail_qualification_fixtu
 
 ## Verificarea rapidă a unei modificări EN/RO
 
-Dintr-un reactor izolat, setează `ATF_DOCS_PEER_ROOT` la copia celeilalte ediții. Rulează cele două verificări native pentru amprentele revizuite, linkuri, diagrame, ancore și paritate structurală. Folosește [calificarea completă](#paired-edition-qualification) pentru perechea publicată.
+Dintr-un reactor izolat, setează `ATF_DOCS_PEER_ROOT` la copia celeilalte ediții. Rulează cele două clase de guvernanță pentru amprentele revizuite, linkuri, diagrame, ancore și paritate structurală. Folosește [calificarea completă](#paired-edition-qualification) pentru perechea publicată.
 
 <details>
 <summary><strong>Rulează verificările țintite ale perechii</strong></summary>
 
 ~~~powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
-$selectors = @(
-    'DocumentationEditionGovernanceTest#completeDocumentationEditionHasCurrentWholeTextReviewAndLanguageSignals'
-    'DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy'
-) -join ','
-mvn -B -ntp -pl atf-governance -am "-Dtest=$selectors" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
+mvn -B -ntp -pl atf-governance -am "-Dtest=DocumentationEditionGovernanceTest,DocumentationRootGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
 ~~~
 
 </details>
