@@ -45,7 +45,7 @@ flowchart LR
     Translate -->|revizuiește| Review["Sens și randare"]
     Review -->|verifică| Check["Verificări pereche"]
     Check -->|păstrează dovezile| Audit["Auditul rapoartelor păstrate"]
-    Audit -->|consemnează| Verdict["Verdictul auditului"]
+    Audit -->|consemnează| Verdict["Verdict și amprenta fișei"]
     Audit -->|VERIFIED| Publish["Sincronizați ramurile"]
     Check -. divergență .-> Translate
 ```
@@ -54,7 +54,7 @@ flowchart LR
 <summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva observată la responsabil.
-- Verificările urmează revizuirii textelor complete. Auditul recitește rapoartele păstrate și consemnează rezultatul.
+- Verificările urmează revizuirii textelor complete. Auditul recitește rapoartele și leagă verdictul favorabil de amprenta fișei.
 - Publicarea urmează stării sursă validate și nu stabilește singură calitatea semantică.
 
 </details>
@@ -95,13 +95,13 @@ Directorul de calificare conține `qualification.json`, jurnalele Maven și fiș
 <details>
 <summary><strong>Auditează dovezile descărcate</strong></summary>
 
-Setează `$bundle` la directorul care conține `qualification.json`. Setează `$enCommit` și `$roCommit` la ID-urile exacte ale commiturilor selectate pentru rulare.
+Setează `$bundle` la directorul cu `qualification.json` și folosește ID-urile exacte ale commiturilor din rulare. În `$audit` indică verdictul `VERIFIED` salvat pentru comparație.
 
 ~~~powershell
-node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
+node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$audit"
 ~~~
 
-Auditul verifică commiturile, asocierea edițiilor și amprentele fișierelor, apoi recitește inventarul cazurilor din Surefire.
+Auditul verifică perechea de commituri, amprentele fișierelor și cazurile Surefire. Cu primele trei argumente obții un verdict nou, legat de octeții exacți din `qualification.json`.
 
 Pentru un refuz controlat, selectează `reject_audit_fixture` din **Run workflow**. Actions modifică o copie a XML-ului românesc. Din **Artifacts**, în rularea eșuată, descarcă `atf-ai-editions-*` și deschide `audit.json`.
 
