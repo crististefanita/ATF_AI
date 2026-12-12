@@ -300,7 +300,9 @@ test('paired qualification retains original XML and rejects incomplete class exe
   await mkdir(reports, {recursive: true});
   const native = '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="com.atf.One" name="smoke"/></testsuite>';
   await writeFile(path.join(reports, 'TEST-com.atf.One.xml'), native);
-  await assert.rejects(collectEditionResult(root, path.join(root, 'missing'), ['com.atf.One']), {code: 'ENOENT'});
+  const missing = path.join(root, 'missing');
+  await assert.rejects(collectEditionResult(root, missing, ['com.atf.One']), /Expected the original TestNG report/);
+  assert.equal(await readFile(path.join(missing, 'native', 'atf-governance', 'TEST-com.atf.One.xml'), 'utf8'), native);
   const raw = '<testng-results total="1" passed="1" failed="0" skipped="0"/>';
   await writeFile(path.join(reports, 'testng-results.xml'), raw);
   const evidence = path.join(root, 'result');
@@ -310,4 +312,24 @@ test('paired qualification retains original XML and rejects incomplete class exe
   assert.equal(classifyStep(complete.step, success, complete.native), 'PASSED');
   assert.deepEqual(complete.invocations.map(({className, name}) => ({className, name})), [{className: 'com.atf.One', name: 'smoke'}]);
   assert.equal(await readFile(path.join(evidence, 'testng-results.xml'), 'utf8'), raw);
+});
+
+test('edition qualification retains TestNG and all Surefire originals when a report is truncated', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'atf-edition-truncated-'));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const reports = path.join(root, 'atf-governance', 'target', 'surefire-reports');
+  await mkdir(reports, {recursive: true});
+  const summary = '<testng-results total="1" passed="1" failed="0" skipped="0"/>\n';
+  const truncated = '<testsuite tests="1">\n';
+  const complete = '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="com.atf.One" name="smoke"/></testsuite>';
+  await writeFile(path.join(reports, 'testng-results.xml'), summary);
+  await writeFile(path.join(reports, 'TEST-A.xml'), truncated);
+  await writeFile(path.join(reports, 'TEST-B.xml'), complete);
+
+  const evidence = path.join(root, 'retained');
+  await assert.rejects(collectEditionResult(root, evidence, ['com.atf.One']), /TEST-A\.xml · NATIVE-SUREFIRE/);
+  const retained = path.join(evidence, 'native', 'atf-governance');
+  assert.equal(await readFile(path.join(evidence, 'testng-results.xml'), 'utf8'), summary);
+  assert.equal(await readFile(path.join(retained, 'TEST-A.xml'), 'utf8'), truncated);
+  assert.equal(await readFile(path.join(retained, 'TEST-B.xml'), 'utf8'), complete);
 });

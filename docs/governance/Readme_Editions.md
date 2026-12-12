@@ -106,7 +106,7 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 | `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
 | Lipsește `audit.json` | Deschide `qualification.json` pentru ediție, rezultat și diagnostic. |
 
-Pentru `INCOMPLETE`, consultă jurnalul original `prepare.log` sau `governance.log`. Dacă lipsește fișa de calificare, deschide pasul de calificare în jurnalul jobului.
+Pentru `INCOMPLETE`, consultă `prepare.log` sau `governance.log`. Arhiva păstrează XML-urile originale TestNG și Surefire disponibile din rulare, inclusiv un raport care nu poate fi citit. Dacă lipsește fișa de calificare, deschide pasul de calificare în jurnalul jobului.
 
 <details>
 <summary><strong>Verifică din nou calificarea și compară verdictul salvat</strong></summary>

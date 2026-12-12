@@ -42,9 +42,17 @@ async function readEditionSuites(directory, filenames) {
 export async function collectEditionResult(workspace, target, classes) {
   const original = path.join(workspace, reports, 'testng-results.xml');
   const step = {kind: 'governance', command: 'mvn', modules: [moduleName], expectedClasses: {[moduleName]: classes}};
+  const report = await lstat(original).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  const hasTestNg = report?.isFile();
+  if (hasTestNg) {
+    await mkdir(target, {recursive: true});
+    await copyFile(original, path.join(target, 'testng-results.xml'));
+  }
   const native = await collectEvidence({step, workspace, target});
-  if (!(await lstat(original)).isFile()) throw new Error('Expected the original TestNG report');
-  await copyFile(original, path.join(target, 'testng-results.xml'));
+  if (!hasTestNg) throw new Error('Expected the original TestNG report');
   const filenames = (await readdir(path.dirname(original))).filter(name => /^TEST-.+\.xml$/.test(name));
   const suites = await readEditionSuites(path.join(target, 'native', moduleName), filenames);
   return {step, native, invocations: suites.flatMap(suite => suite.testcases)};
