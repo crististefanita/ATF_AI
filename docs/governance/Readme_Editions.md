@@ -104,7 +104,7 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 |---|---|
 | `VERIFIED` | Verifică din nou directorul extras care conține `qualification.json`. Compară cu auditul salvat folosind comanda de mai jos. |
 | `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
-| Lipsește `audit.json` | Deschide pasul de calificare în jurnalul jobului. Dacă rularea se oprește înainte de audit, dovezile pot fi parțiale. |
+| Lipsește `audit.json` | Deschide `qualification.json`. Pentru `INCOMPLETE`, citește starea ediției și diagnosticul disponibil, apoi jurnalul original `prepare.log` sau `governance.log`. Dacă lipsește fișa, deschide pasul de calificare în jurnalul jobului. |
 
 <details>
 <summary><strong>Verifică din nou calificarea și compară verdictul salvat</strong></summary>
@@ -118,6 +118,29 @@ node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$a
 Auditul verifică commiturile, edițiile pereche, amprentele fișierelor și cazurile Surefire. Omite al patrulea argument pentru a genera un verdict nou, legat de conținutul exact al fișierului `qualification.json`.
 
 Pentru a proba un refuz controlat, selectează `reject_audit_fixture` în **Run workflow**. Actions modifică o copie a unui XML din ediția română. Diagnosticul refuzului se referă la acea copie. Arhiva descărcată conține pachetul de calificare original.
+
+Pentru a proba un eșec înainte de audit, selectează `fail_qualification_fixture` în **Run workflow**. Calificarea folosește un cache Maven gol în mod offline. Rularea eșuată așteptată păstrează fișa incompletă și jurnalele de pregătire pentru ambele ediții.
+
+</details>
+
+<a id="paired-edition-preflight"></a>
+<a id="check-an-enro-edit-early"></a>
+
+## Verificarea rapidă a unei modificări EN/RO
+
+Dintr-un reactor izolat, setează `ATF_DOCS_PEER_ROOT` la copia celeilalte ediții. Rulează cele două verificări native pentru amprentele revizuite, linkuri, diagrame, ancore și paritate structurală. Folosește [calificarea completă](#paired-edition-qualification) pentru perechea publicată.
+
+<details>
+<summary><strong>Rulează verificările țintite ale perechii</strong></summary>
+
+~~~powershell
+$peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
+$selectors = @(
+    'DocumentationEditionGovernanceTest#completeDocumentationEditionHasCurrentWholeTextReviewAndLanguageSignals'
+    'DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy'
+) -join ','
+mvn -B -ntp -pl atf-governance -am "-Dtest=$selectors" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
+~~~
 
 </details>
 
