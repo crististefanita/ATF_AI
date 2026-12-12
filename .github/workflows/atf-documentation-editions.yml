@@ -1,0 +1,65 @@
+name: ATF AI documentation editions
+
+on:
+  push:
+    branches: [main, main_RO]
+    paths:
+      - README.md
+      - '**/README.md'
+      - 'docs/**'
+      - 'atf-atlas/**'
+      - 'config/**'
+      - 'tools/testing/**'
+      - 'atf-governance/**'
+      - '.github/workflows/atf-documentation-editions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atf-ai-documentation-editions
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Qualify the exact published pair
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:ATF_WORK_ROOT = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'atf-ai-editions') |
+              Select-Object -ExpandProperty FullName
+          $en = git rev-parse --verify refs/remotes/origin/main
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $ro = git rev-parse --verify refs/remotes/origin/main_RO
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @("main=$en", "main_RO=$ro") | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/pair.txt" -Encoding utf8
+          node tools/testing/run.mjs qualify-editions $en $ro
+          exit $LASTEXITCODE
+      - name: Retain the verdict and original reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atf-ai-editions-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/atf-ai-editions/pair.txt
+            ${{ runner.temp }}/atf-ai-editions/atf-editions-*/qualification.json
+            ${{ runner.temp }}/atf-ai-editions/atf-editions-*/main/
+            ${{ runner.temp }}/atf-ai-editions/atf-editions-*/main_RO/
+          if-no-files-found: error
