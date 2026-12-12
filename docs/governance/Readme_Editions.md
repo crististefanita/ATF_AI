@@ -89,24 +89,37 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 Fiecare ediție primește explicit cealaltă copie temporară pentru comparație. După pregătirea reactorului,
 rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate și compară cazurile Surefire după clasă, nume și număr de invocări. Fiecare caz trebuie să treacă.
 
-Directorul de calificare conține `qualification.json`, jurnalele Maven și fișierele XML originale TestNG și Surefire.
-[Workflow-ul Actions](../../.github/workflows/atf-documentation-editions.yml) publică `audit.json` și când auditul respinge dosarul. Verdictul `REJECTED` consemnează commiturile așteptate și diagnosticul.
+Directorul de calificare păstrează `qualification.json`, jurnalele Maven și XML-urile originale TestNG și Surefire.
+
+Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
+
+<a id="audit-downloaded-evidence"></a>
+<a id="check-a-downloaded-audit"></a>
+
+## Verificarea unui audit descărcat
+
+Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanita/ATF_AI/actions/workflows/atf-documentation-editions.yml), descarcă `atf-ai-editions-*` din **Artifacts**. Deschide `pair.txt` pentru cele două revizii și `audit.json` pentru rezultatul auditului.
+
+| Rezultat | Ce faci |
+|---|---|
+| `VERIFIED` | Verifică din nou directorul extras care conține `qualification.json`. Compară cu auditul salvat folosind comanda de mai jos. |
+| `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
+| Lipsește `audit.json` | Deschide pasul de calificare în jurnalul jobului. Dacă rularea se oprește înainte de audit, dovezile pot fi parțiale. |
 
 <details>
-<summary><strong>Auditează dovezile descărcate</strong></summary>
+<summary><strong>Verifică din nou calificarea și compară verdictul salvat</strong></summary>
 
-Setează `$bundle` la directorul cu `qualification.json` și folosește ID-urile exacte ale commiturilor din rulare. În `$audit` indică verdictul `VERIFIED` salvat pentru comparație.
+Folosește commiturile exacte din `pair.txt`. Setează `$bundle` la directorul care conține `qualification.json` și `$audit` la fișierul `audit.json` descărcat când are starea `VERIFIED`.
 
 ~~~powershell
 node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$audit"
 ~~~
 
-Auditul verifică perechea de commituri, amprentele fișierelor și cazurile Surefire. Cu primele trei argumente obții un verdict nou, legat de octeții exacți din `qualification.json`.
+Auditul verifică commiturile, edițiile pereche, amprentele fișierelor și cazurile Surefire. Omite al patrulea argument pentru a genera un verdict nou, legat de conținutul exact al fișierului `qualification.json`.
 
-Pentru un refuz controlat, selectează `reject_audit_fixture` din **Run workflow**. Actions modifică o copie a XML-ului românesc. Din **Artifacts**, în rularea eșuată, descarcă `atf-ai-editions-*` și deschide `audit.json`.
+Pentru a proba un refuz controlat, selectează `reject_audit_fixture` în **Run workflow**. Actions modifică o copie a unui XML din ediția română. Diagnosticul refuzului se referă la acea copie. Arhiva descărcată conține pachetul de calificare original.
 
 </details>
-Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
 
 <a id="existing-executable-checks"></a>
 ## Verificările executabile existente

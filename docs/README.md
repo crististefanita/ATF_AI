@@ -11,7 +11,8 @@ Alege ghidul după decizia pe care trebuie să o iei. POM-ul părinte declară m
 |---|---|
 | Înțelege modulele, furnizorii și contractele UI/API | [Arhitectură](architecture/README.md) |
 | Alege testul minim și interpretează dovada | [Testare](testing/README.md) |
-| Rulează o selecție sau sincronizează o schimbare verificată | [Execuție](testing/execution/README.md) |
+| Rulează o selecție sau sincronizează o schimbare verificată | [Execuție](testing/execution/README.md#overview) |
+| Califică ambele ediții sau verifică un verdict descărcat | [Calificarea perechii](governance/Readme_Editions.md#paired-edition-qualification) · [Audit](governance/Readme_Editions.md#audit-downloaded-evidence) |
 | Proiectează un test lizibil sau revizuiește un document | [Practici de inginerie](governance/guides/practices/README.md) |
 | Revizuiește o regulă, o ediție sau o schimbare protejată | [Guvernanță](governance/README.md) |
 | Consultă dovezile de calitate și rapoartele Extent păstrate | [Calitate](quality/README.md) · [Artefacte](../artifacts/README.md) |
