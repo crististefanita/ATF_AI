@@ -1,4 +1,5 @@
 import {copyFile, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile} from 'node:fs/promises';
+import {isDeepStrictEqual} from 'node:util';
 import os from 'node:os';
 import path from 'node:path';
 import {standardTimeoutMinutes} from './catalog.mjs';
@@ -33,6 +34,10 @@ function mavenArgs(repository, offline) {
   return ['-B', '-ntp', '-V', ...(offline ? ['-o'] : []), '-Dmaven.repo.local=' + repository];
 }
 
+async function readEditionSuites(directory, filenames) {
+  return Promise.all(filenames.map(async name => readSurefireXml(await readFile(path.join(directory, name), 'utf8'))));
+}
+
 export async function collectEditionResult(workspace, target, classes) {
   const original = path.join(workspace, reports, 'testng-results.xml');
   const step = {kind: 'governance', command: 'mvn', modules: [moduleName], expectedClasses: {[moduleName]: classes}};
@@ -40,11 +45,8 @@ export async function collectEditionResult(workspace, target, classes) {
   if (!(await lstat(original)).isFile()) throw new Error('Expected the original TestNG report');
   await copyFile(original, path.join(target, 'testng-results.xml'));
   const filenames = (await readdir(path.dirname(original))).filter(name => /^TEST-.+\.xml$/.test(name));
-  const invocations = await Promise.all(filenames.map(async name => {
-    const xml = await readFile(path.join(target, 'native', moduleName, name), 'utf8');
-    return readSurefireXml(xml).testcases;
-  }));
-  return {step, native, invocations: invocations.flat()};
+  const suites = await readEditionSuites(path.join(target, 'native', moduleName), filenames);
+  return {step, native, invocations: suites.flatMap(suite => suite.testcases)};
 }
 
 export function compareEditionInvocations(english, romanian) {
@@ -57,6 +59,72 @@ export function compareEditionInvocations(english, romanian) {
     }
   }
   return [...cases.keys()].sort().map(key => cases.get(key)).filter(test => test.main !== test.main_RO);
+}
+
+async function verifyEditionFiles(root, edition) {
+  const directory = path.join(root, edition.branch);
+  if (!(await lstat(directory)).isDirectory() || !Array.isArray(edition.files)) {
+    throw new Error(edition.branch + ' · Expected an ordinary evidence directory and its file inventory');
+  }
+  const expected = new Map(edition.files.map(file => [file.path, file]));
+  const observed = await evidenceFiles(directory);
+  if (expected.size !== edition.files.length || expected.size !== observed.length) {
+    throw new Error(edition.branch + ' · Registered and observed file inventories differ');
+  }
+  for (const file of observed) {
+    if (!isDeepStrictEqual(file, expected.get(file.path))) {
+      throw new Error(edition.branch + ' · Unregistered or changed file ' + file.path);
+    }
+  }
+
+  const prefix = 'native/' + moduleName + '/';
+  const reports = observed.map(file => file.path).filter(name => name.startsWith(prefix))
+    .map(name => name.slice(prefix.length)).filter(name => /^TEST-[^/]+\.xml$/.test(name));
+  if (!reports.length || ['prepare.log', 'governance.log', 'testng-results.xml'].some(name => !expected.get(name)?.bytes)) {
+    throw new Error(edition.branch + ' · Missing original logs or native reports');
+  }
+
+  const suites = await readEditionSuites(path.join(directory, prefix), reports);
+  const cases = suites.flatMap(suite => suite.testcases);
+  const counts = new Map();
+  for (const {className} of cases) counts.set(className, (counts.get(className) ?? 0) + 1);
+  const classes = [...counts.keys()].sort();
+  const results = edition.native?.results;
+  const native = results?.[0];
+  if (results?.length !== 1 || !cases.length || cases.some(test => !test.className || test.outcome !== 'PASSED')
+    || native?.module !== moduleName || native.reportCount !== reports.length || native.tests !== cases.length
+    || ['failures', 'errors', 'skipped'].some(key => native[key] !== 0)
+    || !isDeepStrictEqual(classes, native.classes) || !isDeepStrictEqual(Object.fromEntries(counts), native.invocationsByClass)
+    || !Array.isArray(edition.classes) || !isDeepStrictEqual(classes, [...edition.classes].sort())) {
+    throw new Error(edition.branch + ' · Saved suite verdict differs from original Surefire reports');
+  }
+  return cases;
+}
+
+export async function verifyEditionQualification(root, english, romanian) {
+  const commits = [english, romanian];
+  if (english === romanian || commits.some(commit => !/^[a-f0-9]{40}$/.test(commit ?? ''))) {
+    throw new Error('Supply two distinct full edition commit IDs');
+  }
+  const filename = path.join(root, 'qualification.json');
+  if (!(await lstat(root)).isDirectory() || !(await lstat(filename)).isFile()) {
+    throw new Error('Qualification must have an ordinary directory and receipt');
+  }
+  const receipt = JSON.parse(await readFile(filename, 'utf8'));
+  if (receipt.schemaVersion !== 1 || receipt.status !== 'PASSED' || !Array.isArray(receipt.editions)
+    || receipt.editions.length !== branches.length
+    || receipt.editions.some((edition, index) => edition.branch !== branches[index] || edition.status !== 'PASSED'
+      || edition.commit !== commits[index] || edition.peer !== commits[1 - index])) {
+    throw new Error('Qualification must be passing and match both expected commits and peers');
+  }
+  const invocations = await Promise.all(receipt.editions.map(edition => verifyEditionFiles(root, edition)));
+  const differences = compareEditionInvocations(...invocations);
+  if (differences.length || (receipt.invocationComparison
+    && !isDeepStrictEqual(receipt.invocationComparison, {status: 'MATCHED', differences: []}))) {
+    throw new Error('Saved qualification comparison differs from original Surefire cases');
+  }
+  return {status: 'VERIFIED', editions: receipt.editions.map(({branch, commit}, index) =>
+    ({branch, commit, cases: invocations[index].length}))};
 }
 
 async function qualifyEdition({report, edition, peer, output, repository, offline, tools, environment}) {

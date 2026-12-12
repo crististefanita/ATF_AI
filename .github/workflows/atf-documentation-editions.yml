@@ -54,7 +54,13 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           @("main=$en", "main_RO=$ro") | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/pair.txt" -Encoding utf8
           node tools/testing/run.mjs qualify-editions $en $ro
-          exit $LASTEXITCODE
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $bundle = Get-ChildItem -LiteralPath $env:ATF_WORK_ROOT -Directory -Filter 'atf-editions-*'
+          if (@($bundle).Count -ne 1) { throw 'Expected one qualification bundle.' }
+          $audit = node tools/testing/run.mjs verify-editions $bundle.FullName $en $ro
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $audit | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/audit.json" -Encoding utf8
+          $audit | Write-Output
       - name: Retain the verdict and original reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -62,6 +68,7 @@ jobs:
           name: atf-ai-editions-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/atf-ai-editions/pair.txt
+            ${{ runner.temp }}/atf-ai-editions/audit.json
             ${{ runner.temp }}/atf-ai-editions/atf-editions-*/qualification.json
             ${{ runner.temp }}/atf-ai-editions/atf-editions-*/main/
             ${{ runner.temp }}/atf-ai-editions/atf-editions-*/main_RO/

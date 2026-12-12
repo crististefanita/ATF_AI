@@ -41,7 +41,8 @@ flowchart LR
     Freeze["English checkpoint"] -->|translates| Translate["Translate complete pairs"]
     Translate -->|reviews| Review["Meaning and rendering"]
     Review -->|verifies| Check["Paired checks"]
-    Check -->|publishes| Publish["Synchronize branches"]
+    Check -->|retains evidence| Audit["Audit saved reports"]
+    Audit -->|authorizes| Publish["Synchronize branches"]
     Check -. drift .-> Translate
 ```
 
@@ -49,7 +50,7 @@ flowchart LR
 <summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show delivery order; the dashed arrow returns observed drift to its owner.
-- Checks follow full-text review.
+- Checks follow full-text review. The audit rereads the retained reports.
 - Publishing follows the validated source state and does not establish semantic quality by itself.
 
 </details>
@@ -83,7 +84,21 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 The temporary checkout for each edition receives the other edition as its explicit peer. After reactor preparation,
 one unfiltered TestNG suite runs per commit. The runner requires all declared classes and matches each Surefire testcase by class, name and invocation count. Every case must pass.
 
-Open the printed directory and read `qualification.json`. Each edition has its Maven log, original TestNG XML and native Surefire XML.
+The qualification directory contains `qualification.json`, Maven logs and the original TestNG and Surefire XML.
+The [Actions workflow](../../.github/workflows/atf-documentation-editions.yml) audits that directory before uploading it.
+
+<details>
+<summary><strong>Audit downloaded qualification evidence</strong></summary>
+
+Set `$bundle` to the directory containing `qualification.json`. Set `$enCommit` and `$roCommit` to the exact commit IDs selected for the run.
+
+~~~powershell
+node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
+~~~
+
+The audit checks both commit IDs and peers, verifies the file hashes and rereads the Surefire case inventory.
+
+</details>
 Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
 
 ## Existing executable checks
