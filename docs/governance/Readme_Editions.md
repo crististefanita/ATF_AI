@@ -101,7 +101,7 @@ On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/work
 | `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
 | `audit.json` is absent | Open `qualification.json` for the edition, outcome and diagnostic. |
 
-For `INCOMPLETE`, read the original `prepare.log` or `governance.log`. If the qualification receipt is absent, open the qualification step in the job log.
+For `INCOMPLETE`, read `prepare.log` or `governance.log`. The archive keeps the original TestNG and Surefire XML available from the run, including an unreadable report. If the qualification receipt is absent, open the qualification step in the job log.
 
 <details>
 <summary><strong>Recheck the qualification and compare the saved verdict</strong></summary>
