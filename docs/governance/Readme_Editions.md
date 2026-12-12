@@ -99,7 +99,9 @@ On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/work
 |---|---|
 | `VERIFIED` | Recheck the extracted directory that contains `qualification.json`. Compare it with the saved audit using the command below. |
 | `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
-| `audit.json` is absent | Open `qualification.json`. For `INCOMPLETE`, read the edition’s status and available diagnostic, then its original `prepare.log` or `governance.log`. If the receipt is absent, open the qualification step in the job log. |
+| `audit.json` is absent | Open `qualification.json` for the edition, outcome and diagnostic. |
+
+For `INCOMPLETE`, read the original `prepare.log` or `governance.log`. If the qualification receipt is absent, open the qualification step in the job log.
 
 <details>
 <summary><strong>Recheck the qualification and compare the saved verdict</strong></summary>
@@ -122,18 +124,14 @@ To exercise a failure before audit, select `fail_qualification_fixture` under **
 
 ## Check an EN/RO edit early
 
-From an isolated reactor, set `ATF_DOCS_PEER_ROOT` to the other edition’s checkout. Run the two native checks for reviewed digests, links, diagrams, anchors and structural parity. Use [full qualification](#paired-edition-qualification) for the published pair.
+From an isolated reactor, set `ATF_DOCS_PEER_ROOT` to the other edition’s checkout. Run the two governance classes for reviewed digests, links, diagrams, anchors and structural parity. Use [full qualification](#paired-edition-qualification) for the published pair.
 
 <details>
 <summary><strong>Run the focused peer checks</strong></summary>
 
 ~~~powershell
 $peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
-$selectors = @(
-    'DocumentationEditionGovernanceTest#completeDocumentationEditionHasCurrentWholeTextReviewAndLanguageSignals'
-    'DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy'
-) -join ','
-mvn -B -ntp -pl atf-governance -am "-Dtest=$selectors" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
+mvn -B -ntp -pl atf-governance -am "-Dtest=DocumentationEditionGovernanceTest,DocumentationRootGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
 ~~~
 
 </details>
