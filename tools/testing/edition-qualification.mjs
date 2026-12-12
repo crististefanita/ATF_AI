@@ -4,6 +4,7 @@ import path from 'node:path';
 import {standardTimeoutMinutes} from './catalog.mjs';
 import {declaredLocalClasses} from './cohorts.mjs';
 import {collectEvidence, evidenceFiles} from './evidence.mjs';
+import {readSurefireXml} from '../evidence/native-test-reports.mjs';
 
 const moduleName = 'atf-governance';
 const suiteFile = moduleName + '/src/test/resources/suites/framework-governance.xml';
@@ -38,7 +39,24 @@ export async function collectEditionResult(workspace, target, classes) {
   const native = await collectEvidence({step, workspace, target});
   if (!(await lstat(original)).isFile()) throw new Error('Expected the original TestNG report');
   await copyFile(original, path.join(target, 'testng-results.xml'));
-  return {step, native};
+  const filenames = (await readdir(path.dirname(original))).filter(name => /^TEST-.+\.xml$/.test(name));
+  const invocations = await Promise.all(filenames.map(async name => {
+    const xml = await readFile(path.join(target, 'native', moduleName, name), 'utf8');
+    return readSurefireXml(xml).testcases;
+  }));
+  return {step, native, invocations: invocations.flat()};
+}
+
+export function compareEditionInvocations(english, romanian) {
+  const cases = new Map();
+  for (const [edition, invocations] of [['main', english], ['main_RO', romanian]]) {
+    for (const {className, name} of invocations) {
+      const key = JSON.stringify([className, name]);
+      if (!cases.has(key)) cases.set(key, {className, name, main: 0, main_RO: 0});
+      cases.get(key)[edition]++;
+    }
+  }
+  return [...cases.keys()].sort().map(key => cases.get(key)).filter(test => test.main !== test.main_RO);
 }
 
 async function qualifyEdition({report, edition, peer, output, repository, offline, tools, environment}) {
@@ -53,6 +71,7 @@ async function qualifyEdition({report, edition, peer, output, repository, offlin
   const suiteArgs = [...baseArgs, '-pl', moduleName, '-Dsurefire.rerunFailingTestsCount=0',
     '-Datf.docs.peer.root=' + peer.workspace, '-Datf.governance.testChanges.baseRef=' + edition.base, 'test'];
   const result = {...report, preparationArgs, suiteArgs, status: 'INCOMPLETE'};
+  let invocations = [];
   const run = (args, file) => tools.spawnTool('mvn', args, edition.workspace, env, path.join(target, file), standardTimeoutMinutes);
 
   try {
@@ -69,7 +88,9 @@ async function qualifyEdition({report, edition, peer, output, repository, offlin
 
     console.log(edition.branch + ' · running full governance suite');
     result.execution = await run(suiteArgs, 'governance.log');
-    const {step, native} = await collectEditionResult(edition.workspace, target, edition.classes);
+    const collected = await collectEditionResult(edition.workspace, target, edition.classes);
+    const {step, native} = collected;
+    invocations = collected.invocations;
     result.native = native;
     result.status = tools.classifyStep(step, result.execution, native);
     if (tools.git(edition.workspace, 'status', '--porcelain', '--untracked-files=all')) {
@@ -83,7 +104,7 @@ async function qualifyEdition({report, edition, peer, output, repository, offlin
   }
   result.files = await evidenceFiles(target);
   console.log(edition.branch + ' · ' + result.status + (result.diagnostic ? ' · ' + result.diagnostic : ''));
-  return result;
+  return {result, invocations};
 }
 
 async function removeScratch(parent, scratch) {
@@ -127,15 +148,19 @@ export async function qualifyEditions(root, args, tools) {
       ? await outsideCheckout(project, path.resolve(root, environment.ATF_MAVEN_REPO), 'ATF_MAVEN_REPO')
       : path.join(source, 'maven');
     const editions = await checkoutEditions(project, source, revisions, tools);
+    const invocations = [];
     for (const [index, edition] of editions.entries()) {
       const peer = editions[1 - index];
       const report = {branch: edition.branch, commit: edition.commit, base: edition.base, peer: peer.commit, classes: edition.classes};
-      receipt.editions.push(await qualifyEdition({report, edition, peer, output, repository, offline, tools, environment}));
+      const qualification = await qualifyEdition({report, edition, peer, output, repository, offline, tools, environment});
+      receipt.editions.push(qualification.result);
+      invocations.push(qualification.invocations);
     }
     if (receipt.editions.every(edition => edition.status === 'PASSED')) {
-      const counts = receipt.editions.map(edition => edition.native.results[0].tests);
-      if (counts[0] === counts[1]) receipt.status = 'PASSED';
-      else receipt.diagnostic = 'Edition invocation totals differ: ' + counts.join(' / ');
+      const differences = compareEditionInvocations(...invocations);
+      receipt.invocationComparison = {status: differences.length ? 'DIFFERENT' : 'MATCHED', differences};
+      if (differences.length) receipt.diagnostic = 'Surefire testcase identities or invocation counts differ between editions.';
+      else receipt.status = 'PASSED';
     }
   } catch (error) {
     receipt.diagnostic = error.message;

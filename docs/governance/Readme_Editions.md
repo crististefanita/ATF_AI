@@ -85,7 +85,7 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 </details>
 
 Fiecare ediție primește explicit cealaltă copie temporară pentru comparație. După pregătirea reactorului,
-rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate, totaluri egale și zero eșecuri sau omisiuni.
+rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate și compară cazurile Surefire după clasă, nume și număr de invocări. Fiecare caz trebuie să treacă.
 
 Deschide directorul afișat și consultă `qualification.json`. Fiecare ediție are jurnalul Maven, XML-ul original TestNG și XML-urile native Surefire.
 Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.

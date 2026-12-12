@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
-import {collectEditionResult, editionArguments} from './edition-qualification.mjs';
+import {collectEditionResult, compareEditionInvocations, editionArguments} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, hasExtentView, verifyRunBundle} from './evidence.mjs';
 
 const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missing: [], classMismatches: [], readers: []};
@@ -214,6 +214,22 @@ test('paired qualification accepts two explicit revisions and the offline mode o
   }
 });
 
+test('paired qualification rejects substitutions and multiplicity drift with equal suite totals', () => {
+  const check = name => ({className: 'com.atf.One', name});
+  const smoke = check('smoke');
+  const review = check('review');
+  const foreign = check('foreign');
+  assert.deepEqual(compareEditionInvocations([smoke, review, smoke], [review, smoke, smoke]), []);
+  assert.deepEqual(compareEditionInvocations([smoke, review], [smoke, foreign]), [
+    {...foreign, main: 0, main_RO: 1},
+    {...review, main: 1, main_RO: 0}
+  ]);
+  assert.deepEqual(compareEditionInvocations([smoke, review, smoke], [review, smoke, review]), [
+    {...review, main: 1, main_RO: 2},
+    {...smoke, main: 2, main_RO: 1}
+  ]);
+});
+
 test('paired qualification retains original XML and rejects incomplete class execution', async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'atf-edition-evidence-'));
   t.after(() => rm(root, {recursive: true, force: true}));
@@ -229,5 +245,6 @@ test('paired qualification retains original XML and rejects incomplete class exe
   assert.equal(classifyStep(incomplete.step, success, incomplete.native), 'INCOMPLETE');
   const complete = await collectEditionResult(root, evidence, ['com.atf.One']);
   assert.equal(classifyStep(complete.step, success, complete.native), 'PASSED');
+  assert.deepEqual(complete.invocations.map(({className, name}) => ({className, name})), [{className: 'com.atf.One', name: 'smoke'}]);
   assert.equal(await readFile(path.join(evidence, 'testng-results.xml'), 'utf8'), raw);
 });

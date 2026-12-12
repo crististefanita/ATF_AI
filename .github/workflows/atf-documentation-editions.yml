@@ -10,6 +10,7 @@ on:
       - 'atf-atlas/**'
       - 'config/**'
       - 'tools/testing/**'
+      - 'tools/evidence/native-test-reports.mjs'
       - 'atf-governance/**'
       - '.github/workflows/atf-documentation-editions.yml'
   workflow_dispatch:
@@ -39,6 +40,8 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Exercise the qualification controls
+        run: node --test tools/testing/run.test.mjs
       - name: Qualify the exact published pair
         shell: pwsh
         run: |
