@@ -91,3 +91,29 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/ui/UiCoreConfigOverrideDisciplineTest.java
       - atf-reporting/src/test/java/com/reporting/contract/adapters/css/ExtentSparkThemeCompositionContractTest.java
 ```
+
+## AI-DOC-LABEL-OWNERS
+
+```yaml
+testChanges:
+  - id: AI-DOC-LABEL-OWNERS-EN
+    status: VERIFIED
+    evidenceSha256: 71eb9fa635bbc760ea1ef375f1d90a4538a07c1a3ad5576038e98981bade3910
+    allowDelete: false
+    base: f9218c8564299ebe347f2a9eb901b0c22de61f75
+    expires: 2027-03-12
+    reason: Register the exact diagram label data owners while retaining the English rule for authored diagnostics.
+    proof: 'mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationReadabilityRulesTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+  - id: AI-DOC-LABEL-OWNERS-RO
+    status: VERIFIED
+    evidenceSha256: 71eb9fa635bbc760ea1ef375f1d90a4538a07c1a3ad5576038e98981bade3910
+    allowDelete: false
+    base: 54f9aba03a2cf83f2e9b8714b4bfb6e6d9341226
+    expires: 2027-03-12
+    reason: Verifică proprietarii datelor pentru etichetele diagramelor și păstrează regula de limbă pentru mesajele scrise în Java.
+    proof: 'mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationReadabilityRulesTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+```
