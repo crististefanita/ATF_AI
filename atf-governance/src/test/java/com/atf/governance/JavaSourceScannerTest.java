@@ -23,14 +23,17 @@ public class JavaSourceScannerTest {
     private static final Set<String> POLICY_LITERAL_FILES = Set.of(
             "atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java",
             "atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTechnologyRules.java",
+            "atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java",
             "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java");
     private static final Map<String, String> LANGUAGE_DATA_OWNERS = Map.of(
             "atf-governance/src/main/java/com/atf/governance/documentation/MarkdownDocumentationRules.java", "Known language-policy vocabulary",
             "atf-governance/src/main/java/com/atf/governance/documentation/DocumentationTechnologyRules.java", "Localized catalog labels and scope vocabulary moved with their owner",
             "atf-governance/src/main/java/com/atf/governance/review/ProjectJavaRules.java", "Bounded comment-language vocabulary, not authored diagnostics",
+            "atf-governance/src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java", "Localized legend and references labels in the diagram profile",
             GOVERNANCE_PATH + "review/ProjectGovernanceTest.java", "Deliberate localized comment and string inputs for negative and repaired controls",
             GOVERNANCE_PATH + "documentation/DocumentationEditionGovernanceTest.java", "Deliberate Romanian translation examples and localized-data fixtures",
             GOVERNANCE_PATH + "documentation/DocumentationStructureGovernanceTest.java", "Deliberate Romanian translation and literal-data fixtures",
+            GOVERNANCE_PATH + "documentation/DocumentationReadabilityRulesTest.java", "Localized labels used to exercise the published diagram controls",
             GOVERNANCE_PATH + "documentation/FeedbackGovernanceTest.java", "Deliberate Romanian feedback-schema labels",
             GOVERNANCE_PATH + "JavaSourceScannerTest.java", "Code-language vocabulary and deliberate failing fixtures");
 
