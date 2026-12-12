@@ -4,6 +4,7 @@ import {lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile} from '
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {resolvePlan, sourceDigest} from './catalog.mjs';
 import {qualifyEditions, verifyEditionQualification} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, nodeStepStatus, verifyRunBundle} from './evidence.mjs';
@@ -286,12 +287,16 @@ async function main(args) {
     return qualifyEditions(projectRoot, args.slice(1), {git, isolate, spawnTool, toolchain, classifyStep});
   }
   if (profile === 'verify-editions') {
-    if (args.length !== 4) {
-      throw new Error('Usage: node tools/testing/run.mjs verify-editions <directory> <main-commit> <main_RO-commit>');
+    if (args.length < 4 || args.length > 5) {
+      throw new Error('Usage: node tools/testing/run.mjs verify-editions <directory> <main-commit> <main_RO-commit> [audit.json]');
     }
-    const [, , english, romanian] = args;
+    const [, , english, romanian, savedAudit] = args;
     try {
-      console.log(JSON.stringify(await verifyEditionQualification(mode, english, romanian), null, 2));
+      const audit = await verifyEditionQualification(mode, english, romanian);
+      if (savedAudit !== undefined && !isDeepStrictEqual(audit, JSON.parse(await readFile(savedAudit, 'utf8')))) {
+        throw new Error('Saved audit does not match the verified qualification receipt.');
+      }
+      console.log(JSON.stringify(audit, null, 2));
       return 0;
     } catch (error) {
       console.log(JSON.stringify({

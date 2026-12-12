@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {copyFile, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile} from 'node:fs/promises';
 import {isDeepStrictEqual} from 'node:util';
 import os from 'node:os';
@@ -110,7 +111,8 @@ export async function verifyEditionQualification(root, english, romanian) {
   if (!(await lstat(root)).isDirectory() || !(await lstat(filename)).isFile()) {
     throw new Error('Qualification must have an ordinary directory and receipt');
   }
-  const receipt = JSON.parse(await readFile(filename, 'utf8'));
+  const receiptBytes = await readFile(filename);
+  const receipt = JSON.parse(receiptBytes.toString('utf8'));
   if (receipt.schemaVersion !== 1 || receipt.status !== 'PASSED' || !Array.isArray(receipt.editions)
     || receipt.editions.length !== branches.length
     || receipt.editions.some((edition, index) => edition.branch !== branches[index] || edition.status !== 'PASSED'
@@ -123,7 +125,8 @@ export async function verifyEditionQualification(root, english, romanian) {
     && !isDeepStrictEqual(receipt.invocationComparison, {status: 'MATCHED', differences: []}))) {
     throw new Error('Saved qualification comparison differs from original Surefire cases');
   }
-  return {status: 'VERIFIED', editions: receipt.editions.map(({branch, commit}, index) =>
+  const qualificationSha256 = createHash('sha256').update(receiptBytes).digest('hex');
+  return {status: 'VERIFIED', qualificationSha256, editions: receipt.editions.map(({branch, commit}, index) =>
     ({branch, commit, cases: invocations[index].length}))};
 }
 

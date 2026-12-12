@@ -42,7 +42,7 @@ flowchart LR
     Translate -->|reviews| Review["Meaning and rendering"]
     Review -->|verifies| Check["Paired checks"]
     Check -->|retains evidence| Audit["Audit saved reports"]
-    Audit -->|records| Verdict["Audit verdict"]
+    Audit -->|records| Verdict["Verdict and receipt hash"]
     Audit -->|VERIFIED| Publish["Synchronize branches"]
     Check -. drift .-> Translate
 ```
@@ -51,7 +51,7 @@ flowchart LR
 <summary><strong>Legend: relationships and proof boundary</strong></summary>
 
 - Solid arrows show delivery order; the dashed arrow returns observed drift to its owner.
-- Checks follow full-text review. The audit rereads the retained reports and records its outcome.
+- Checks follow full-text review. The audit rereads the reports and binds a passing verdict to the receipt hash.
 - Publishing follows the validated source state and does not establish semantic quality by itself.
 
 </details>
@@ -91,13 +91,13 @@ The [Actions workflow](../../.github/workflows/atf-documentation-editions.yml) u
 <details>
 <summary><strong>Audit downloaded qualification evidence</strong></summary>
 
-Set `$bundle` to the directory containing `qualification.json`. Set `$enCommit` and `$roCommit` to the exact commit IDs selected for the run.
+Set `$bundle` to the directory containing `qualification.json` and use the exact commit IDs from the run. Set `$audit` to the saved `VERIFIED` verdict to compare it.
 
 ~~~powershell
-node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
+node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$audit"
 ~~~
 
-The audit checks both commit IDs and peers, verifies the file hashes and rereads the Surefire case inventory.
+The audit checks the commits, peers, file hashes and Surefire cases. Call it with the first three arguments to generate a fresh verdict linked to the exact `qualification.json` bytes.
 
 To exercise a controlled refusal, select `reject_audit_fixture` under **Run workflow**. Actions alters a copy of the Romanian XML. From **Artifacts** on the failed run, download `atf-ai-editions-*` and open `audit.json`.
 

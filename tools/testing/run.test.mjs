@@ -243,11 +243,28 @@ test('edition audit verifies the pinned pair and refuses changed or substituted 
   assert.equal(verdict.status, 'VERIFIED');
   assert.deepEqual(verdict.editions.map(edition => edition.cases), [1, 1]);
   await assert.rejects(verifyEditionQualification(root, ...commits.toReversed()), /match both expected commits and peers/);
+  const auditPath = path.join(root, 'audit.json');
+  await writeFile(auditPath, JSON.stringify(verdict));
+  const auditCli = (...extra) => spawnSync(process.execPath,
+    [fileURLToPath(new URL('./run.mjs', import.meta.url)), 'verify-editions', root, ...commits, ...extra],
+    {encoding: 'utf8', windowsHide: true});
+  const matching = auditCli(auditPath);
+  assert.equal(matching.status, 0, matching.stderr);
+  assert.deepEqual(JSON.parse(matching.stdout), verdict);
+
+  // The same cases and commits in a separate retained receipt need their own audit.
+  receipt.finished = '2026-01-01T00:00:00.000Z';
+  await save();
+  const substituted = await verifyEditionQualification(root, ...commits);
+  assert.deepEqual(substituted.editions, verdict.editions);
+  assert.notEqual(substituted.qualificationSha256, verdict.qualificationSha256);
+  const staleAudit = auditCli(auditPath);
+  assert.equal(staleAudit.status, 1);
+  assert.match(JSON.parse(staleAudit.stdout).diagnostic, /Saved audit does not match/);
 
   await writeFile(path.join(root, 'main_RO', nativePath), xml.replace('smoke', 'other'));
   await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
-  const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./run.mjs', import.meta.url)), 'verify-editions', root, ...commits],
-    {encoding: 'utf8', windowsHide: true});
+  const cli = auditCli();
   assert.equal(cli.status, 1);
   assert.match(cli.stderr, /Unregistered or changed file/);
   assert.deepEqual(JSON.parse(cli.stdout), {
