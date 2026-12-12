@@ -81,7 +81,7 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 </details>
 
 The temporary checkout for each edition receives the other edition as its explicit peer. After reactor preparation,
-one unfiltered TestNG suite runs per commit. The runner requires all declared classes, matching invocation totals and zero failures or skips.
+one unfiltered TestNG suite runs per commit. The runner requires all declared classes and matches each Surefire testcase by class, name and invocation count. Every case must pass.
 
 Open the printed directory and read `qualification.json`. Each edition has its Maven log, original TestNG XML and native Surefire XML.
 Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
