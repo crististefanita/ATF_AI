@@ -381,3 +381,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Active review · diagram label ownership</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-DOC-LABEL-OWNERS-EN
+    status: ACTIVE
+    allowDelete: false
+    base: f9218c8564299ebe347f2a9eb901b0c22de61f75
+    expires: 2027-03-12
+    reason: Register the exact diagram label data owners while retaining the English rule for authored diagnostics.
+    proof: 'mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationReadabilityRulesTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+  - id: AI-DOC-LABEL-OWNERS-RO
+    status: ACTIVE
+    allowDelete: false
+    base: 54f9aba03a2cf83f2e9b8714b4bfb6e6d9341226
+    expires: 2027-03-12
+    reason: Verifică proprietarii datelor pentru etichetele diagramelor și păstrează regula de limbă pentru mesajele scrise în Java.
+    proof: 'mvn -B -ntp -pl atf-governance -am "-Dtest=JavaSourceScannerTest,DocumentationReadabilityRulesTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaSourceScannerTest.java
+```
+
+</details>
