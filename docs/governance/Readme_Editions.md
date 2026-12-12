@@ -44,7 +44,8 @@ flowchart LR
     Freeze["Reper englez"] -->|traduce| Translate["Traduceți perechile complete"]
     Translate -->|revizuiește| Review["Sens și randare"]
     Review -->|verifică| Check["Verificări pereche"]
-    Check -->|publică| Publish["Sincronizați ramurile"]
+    Check -->|păstrează dovezile| Audit["Auditul rapoartelor păstrate"]
+    Audit -->|permite| Publish["Sincronizați ramurile"]
     Check -. divergență .-> Translate
 ```
 
@@ -52,7 +53,7 @@ flowchart LR
 <summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva observată la responsabil.
-- Verificările urmează revizuirii textelor complete.
+- Verificările urmează revizuirii textelor complete. Auditul recitește rapoartele păstrate.
 - Publicarea urmează stării sursă validate și nu stabilește singură calitatea semantică.
 
 </details>
@@ -87,7 +88,21 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 Fiecare ediție primește explicit cealaltă copie temporară pentru comparație. După pregătirea reactorului,
 rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate și compară cazurile Surefire după clasă, nume și număr de invocări. Fiecare caz trebuie să treacă.
 
-Deschide directorul afișat și consultă `qualification.json`. Fiecare ediție are jurnalul Maven, XML-ul original TestNG și XML-urile native Surefire.
+Directorul de calificare conține `qualification.json`, jurnalele Maven și fișierele XML originale TestNG și Surefire.
+[Workflow-ul Actions](../../.github/workflows/atf-documentation-editions.yml) auditează dosarul înainte de încărcare.
+
+<details>
+<summary><strong>Auditează dovezile descărcate</strong></summary>
+
+Setează `$bundle` la directorul care conține `qualification.json`. Setează `$enCommit` și `$roCommit` la ID-urile exacte ale commiturilor selectate pentru rulare.
+
+~~~powershell
+node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
+~~~
+
+Auditul verifică commiturile, asocierea edițiilor și amprentele fișierelor, apoi recitește inventarul cazurilor din Surefire.
+
+</details>
 Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
 
 <a id="existing-executable-checks"></a>

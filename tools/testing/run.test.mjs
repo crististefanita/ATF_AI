@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
-import {collectEditionResult, compareEditionInvocations, editionArguments} from './edition-qualification.mjs';
+import {collectEditionResult, compareEditionInvocations, editionArguments, verifyEditionQualification} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, hasExtentView, verifyRunBundle} from './evidence.mjs';
 
 const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missing: [], classMismatches: [], readers: []};
@@ -212,6 +212,41 @@ test('paired qualification accepts two explicit revisions and the offline mode o
   for (const invalid of [[], ['main'], ['main', 'main_RO', '--plan'], ['main', 'main_RO', '--offline', '--extra']]) {
     assert.throws(() => editionArguments(invalid), /qualify-editions/);
   }
+});
+
+test('edition audit verifies the pinned pair and refuses changed or substituted original evidence', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'atf-edition-audit-'));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const commits = ['a'.repeat(40), 'b'.repeat(40)];
+  const className = 'com.atf.One';
+  const nativePath = 'native/atf-governance/TEST-TestSuite.xml';
+  const xml = '<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="' + className + '" name="smoke"/></testsuite>';
+  const editions = [];
+  for (const [index, branch] of ['main', 'main_RO'].entries()) {
+    const directory = path.join(root, branch);
+    await mkdir(path.join(directory, path.dirname(nativePath)), {recursive: true});
+    await writeFile(path.join(directory, nativePath), xml);
+    for (const name of ['prepare.log', 'governance.log', 'testng-results.xml']) {
+      await writeFile(path.join(directory, name), 'retained proof\n');
+    }
+    const native = {results: [{module: 'atf-governance', tests: 1, failures: 0, errors: 0, skipped: 0,
+      reportCount: 1, classes: [className], invocationsByClass: {[className]: 1}}]};
+    editions.push({branch, commit: commits[index], peer: commits[1 - index], status: 'PASSED',
+      classes: [className], native, files: await evidenceFiles(directory)});
+  }
+  const receipt = {schemaVersion: 1, status: 'PASSED', editions, invocationComparison: {status: 'MATCHED', differences: []}};
+  const save = () => writeFile(path.join(root, 'qualification.json'), JSON.stringify(receipt));
+  await save();
+  const verdict = await verifyEditionQualification(root, ...commits);
+  assert.equal(verdict.status, 'VERIFIED');
+  assert.deepEqual(verdict.editions.map(edition => edition.cases), [1, 1]);
+  await assert.rejects(verifyEditionQualification(root, ...commits.toReversed()), /match both expected commits and peers/);
+
+  await writeFile(path.join(root, 'main_RO', nativePath), xml.replace('smoke', 'other'));
+  await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
+  editions[1].files = await evidenceFiles(path.join(root, 'main_RO'));
+  await save();
+  await assert.rejects(verifyEditionQualification(root, ...commits), /comparison differs from original Surefire cases/);
 });
 
 test('paired qualification rejects substitutions and multiplicity drift with equal suite totals', () => {
