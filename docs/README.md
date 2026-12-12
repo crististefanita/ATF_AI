@@ -10,7 +10,8 @@ Choose a guide by the decision you need to make. The parent POM owns module and 
 |---|---|
 | Understand modules, providers and UI/API contracts | [Architecture](architecture/README.md) |
 | Choose the smallest test and interpret its evidence | [Testing](testing/README.md) |
-| Run a supported selection or synchronize a verified change | [Execution](testing/execution/README.md) |
+| Run a supported selection or synchronize a verified change | [Execution](testing/execution/README.md#overview) |
+| Qualify both editions or verify a downloaded verdict | [Paired qualification](governance/Readme_Editions.md#paired-edition-qualification) · [Audit](governance/Readme_Editions.md#audit-downloaded-evidence) |
 | Design a readable test or review a document | [Engineering practices](governance/guides/practices/README.md) |
 | Review a rule, edition or protected test change | [Governance](governance/README.md) |
 | Inspect quality evidence and retained Extent reports | [Quality](quality/README.md) · [Artifacts](../artifacts/README.md) |

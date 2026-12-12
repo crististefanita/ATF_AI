@@ -85,24 +85,36 @@ node tools/testing/run.mjs qualify-editions origin/main origin/main_RO
 The temporary checkout for each edition receives the other edition as its explicit peer. After reactor preparation,
 one unfiltered TestNG suite runs per commit. The runner requires all declared classes and matches each Surefire testcase by class, name and invocation count. Every case must pass.
 
-The qualification directory contains `qualification.json`, Maven logs and the original TestNG and Surefire XML.
-The [Actions workflow](../../.github/workflows/atf-documentation-editions.yml) uploads `audit.json` even when the audit rejects the bundle. `REJECTED` records the expected commits and the diagnostic.
+The qualification directory retains `qualification.json`, Maven logs and the original TestNG and Surefire XML.
+
+Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
+
+<a id="audit-downloaded-evidence"></a>
+
+## Check a downloaded audit
+
+On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/workflows/atf-documentation-editions.yml) run page, download `atf-ai-editions-*` from **Artifacts**. Open `pair.txt` for the two revisions and `audit.json` for the audit outcome.
+
+| Outcome | What to do |
+|---|---|
+| `VERIFIED` | Recheck the extracted directory that contains `qualification.json`. Compare it with the saved audit using the command below. |
+| `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
+| `audit.json` is absent | Open the qualification step in the job log. A failure before the audit may leave only partial evidence. |
 
 <details>
-<summary><strong>Audit downloaded qualification evidence</strong></summary>
+<summary><strong>Recheck the qualification and compare the saved verdict</strong></summary>
 
-Set `$bundle` to the directory containing `qualification.json` and use the exact commit IDs from the run. Set `$audit` to the saved `VERIFIED` verdict to compare it.
+Use the exact commit IDs from `pair.txt`. Set `$bundle` to the directory that holds `qualification.json` and `$audit` to the downloaded `audit.json` when its status is `VERIFIED`.
 
 ~~~powershell
 node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$audit"
 ~~~
 
-The audit checks the commits, peers, file hashes and Surefire cases. Call it with the first three arguments to generate a fresh verdict linked to the exact `qualification.json` bytes.
+The audit checks commits, peers, hashes and Surefire cases. Omit the fourth argument to generate a fresh verdict linked to the exact `qualification.json` bytes.
 
-To exercise a controlled refusal, select `reject_audit_fixture` under **Run workflow**. Actions alters a copy of the Romanian XML. From **Artifacts** on the failed run, download `atf-ai-editions-*` and open `audit.json`.
+To exercise a controlled refusal, select `reject_audit_fixture` under **Run workflow**. Actions alters a copy of one Romanian XML. The rejection diagnostic refers to that copy. The download still contains the original qualification bundle.
 
 </details>
-Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
 
 ## Existing executable checks
 
