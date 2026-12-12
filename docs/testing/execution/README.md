@@ -3,6 +3,7 @@
 
 <a id="overview"></a>
 <a id="at-a-glance"></a>
+
 ## Pe scurt
 
 Pornește de la comportamentul pe care vrei să îl verifici. Folosește comanda disponibilă și citește rezultatul în limitele selecției rulate.
