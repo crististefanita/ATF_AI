@@ -99,7 +99,7 @@ On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/work
 |---|---|
 | `VERIFIED` | Recheck the extracted directory that contains `qualification.json`. Compare it with the saved audit using the command below. |
 | `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
-| `audit.json` is absent | Open the qualification step in the job log. A failure before the audit may leave only partial evidence. |
+| `audit.json` is absent | Open `qualification.json`. For `INCOMPLETE`, read the edition’s status and available diagnostic, then its original `prepare.log` or `governance.log`. If the receipt is absent, open the qualification step in the job log. |
 
 <details>
 <summary><strong>Recheck the qualification and compare the saved verdict</strong></summary>
@@ -113,6 +113,28 @@ node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit" "$a
 The audit checks commits, peers, hashes and Surefire cases. Omit the fourth argument to generate a fresh verdict linked to the exact `qualification.json` bytes.
 
 To exercise a controlled refusal, select `reject_audit_fixture` under **Run workflow**. Actions alters a copy of one Romanian XML. The rejection diagnostic refers to that copy. The download still contains the original qualification bundle.
+
+To exercise a failure before audit, select `fail_qualification_fixture` under **Run workflow**. The qualification uses an empty Maven cache in offline mode. The expected failed run retains the incomplete receipt and preparation logs for both editions.
+
+</details>
+
+<a id="paired-edition-preflight"></a>
+
+## Check an EN/RO edit early
+
+From an isolated reactor, set `ATF_DOCS_PEER_ROOT` to the other edition’s checkout. Run the two native checks for reviewed digests, links, diagrams, anchors and structural parity. Use [full qualification](#paired-edition-qualification) for the published pair.
+
+<details>
+<summary><strong>Run the focused peer checks</strong></summary>
+
+~~~powershell
+$peerRoot = (Resolve-Path -LiteralPath $env:ATF_DOCS_PEER_ROOT -ErrorAction Stop).Path
+$selectors = @(
+    'DocumentationEditionGovernanceTest#completeDocumentationEditionHasCurrentWholeTextReviewAndLanguageSignals'
+    'DocumentationRootGovernanceTest#maintainedDocumentationRespectsLinksDiagramsAndTheLanguagePolicy'
+) -join ','
+mvn -B -ntp -pl atf-governance -am "-Dtest=$selectors" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.docs.peer.root=$peerRoot" test
+~~~
 
 </details>
 

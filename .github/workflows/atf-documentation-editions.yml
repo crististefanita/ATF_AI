@@ -1,5 +1,5 @@
 name: ATF AI documentation editions
-run-name: ${{ inputs.reject_audit_fixture && 'ATF AI controlled audit rejection' || 'ATF AI documentation editions' }}
+run-name: ${{ inputs.fail_qualification_fixture && 'ATF AI controlled qualification failure' || inputs.reject_audit_fixture && 'ATF AI controlled audit rejection' || 'ATF AI documentation editions' }}
 
 on:
   push:
@@ -20,12 +20,16 @@ on:
         description: Audit an altered copy to verify refusal and artifact upload
         type: boolean
         default: false
+      fail_qualification_fixture:
+        description: Use an empty offline Maven cache to exercise failure before audit
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: atf-ai-documentation-editions-${{ inputs.reject_audit_fixture && 'audit-fixture' || 'published' }}
+  group: atf-ai-documentation-editions-${{ inputs.fail_qualification_fixture && 'qualification-fixture' || inputs.reject_audit_fixture && 'audit-fixture' || 'published' }}
   cancel-in-progress: true
 
 jobs:
@@ -52,6 +56,7 @@ jobs:
         shell: pwsh
         env:
           ATF_REJECT_AUDIT_FIXTURE: ${{ inputs.reject_audit_fixture }}
+          ATF_FAIL_QUALIFICATION_FIXTURE: ${{ inputs.fail_qualification_fixture }}
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $false
@@ -62,13 +67,22 @@ jobs:
           $ro = git rev-parse --verify refs/remotes/origin/main_RO
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           @("main=$en", "main_RO=$ro") | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/pair.txt" -Encoding utf8
-          node tools/testing/run.mjs qualify-editions $en $ro
+          $auditFixture = $env:ATF_REJECT_AUDIT_FIXTURE -ceq 'true'
+          $qualificationFixture = $env:ATF_FAIL_QUALIFICATION_FIXTURE -ceq 'true'
+          if ($auditFixture -and $qualificationFixture) { throw 'Select one qualification fixture.' }
+          $qualificationOptions = @()
+          if ($qualificationFixture) {
+              $env:ATF_MAVEN_REPO = New-Item -ItemType Directory -Path (Join-Path $env:ATF_WORK_ROOT 'empty-maven-cache') |
+                  Select-Object -ExpandProperty FullName
+              $qualificationOptions = @('--offline')
+          }
+          node tools/testing/run.mjs qualify-editions $en $ro @qualificationOptions
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($qualificationFixture) { throw 'Qualification unexpectedly succeeded with an empty offline cache.' }
           $bundle = Get-ChildItem -LiteralPath $env:ATF_WORK_ROOT -Directory -Filter 'atf-editions-*'
           if (@($bundle).Count -ne 1) { throw 'Expected one qualification bundle.' }
           $auditBundle = $bundle.FullName
-          $fixtureEnabled = $env:ATF_REJECT_AUDIT_FIXTURE -ceq 'true'
-          if ($fixtureEnabled) {
+          if ($auditFixture) {
               $auditBundle = Join-Path $env:ATF_WORK_ROOT 'audit-fixture'
               Copy-Item -LiteralPath $bundle.FullName -Destination $auditBundle -Recurse
               $report = Get-ChildItem -LiteralPath (Join-Path $auditBundle 'main_RO/native/atf-governance') -Filter 'TEST-*.xml' -File |
@@ -83,7 +97,7 @@ jobs:
               $audit | Set-Content -LiteralPath "$env:ATF_WORK_ROOT/audit.json" -Encoding utf8
               $audit | Write-Output
           }
-          if ($fixtureEnabled -and $code -eq 0) { throw 'Audit unexpectedly accepted the altered fixture.' }
+          if ($auditFixture -and $code -eq 0) { throw 'Audit unexpectedly accepted the altered fixture.' }
           exit $code
       - name: Retain the verdict and original reports
         if: ${{ !cancelled() }}
