@@ -99,6 +99,8 @@ node tools/testing/run.mjs verify-editions "$bundle" "$enCommit" "$roCommit"
 
 The audit checks both commit IDs and peers, verifies the file hashes and rereads the Surefire case inventory.
 
+To exercise a controlled refusal, select `reject_audit_fixture` under **Run workflow**. Actions alters a copy of the Romanian XML. From **Artifacts** on the failed run, download `atf-ai-editions-*` and open `audit.json`.
+
 </details>
 Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
 
