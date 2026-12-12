@@ -45,7 +45,8 @@ flowchart LR
     Translate -->|revizuiește| Review["Sens și randare"]
     Review -->|verifică| Check["Verificări pereche"]
     Check -->|păstrează dovezile| Audit["Auditul rapoartelor păstrate"]
-    Audit -->|permite| Publish["Sincronizați ramurile"]
+    Audit -->|consemnează| Verdict["Verdictul auditului"]
+    Audit -->|VERIFIED| Publish["Sincronizați ramurile"]
     Check -. divergență .-> Translate
 ```
 
@@ -53,7 +54,7 @@ flowchart LR
 <summary><strong>Legendă: relații și limita dovezii</strong></summary>
 
 - Săgețile continue arată ordinea livrării; săgeata întreruptă întoarce deriva observată la responsabil.
-- Verificările urmează revizuirii textelor complete. Auditul recitește rapoartele păstrate.
+- Verificările urmează revizuirii textelor complete. Auditul recitește rapoartele păstrate și consemnează rezultatul.
 - Publicarea urmează stării sursă validate și nu stabilește singură calitatea semantică.
 
 </details>
@@ -89,7 +90,7 @@ Fiecare ediție primește explicit cealaltă copie temporară pentru comparație
 rulează o suită TestNG completă pentru fiecare commit. Runnerul cere toate clasele declarate și compară cazurile Surefire după clasă, nume și număr de invocări. Fiecare caz trebuie să treacă.
 
 Directorul de calificare conține `qualification.json`, jurnalele Maven și fișierele XML originale TestNG și Surefire.
-[Workflow-ul Actions](../../.github/workflows/atf-documentation-editions.yml) auditează dosarul înainte de încărcare.
+[Workflow-ul Actions](../../.github/workflows/atf-documentation-editions.yml) publică `audit.json` și când auditul respinge dosarul. Verdictul `REJECTED` consemnează commiturile așteptate și diagnosticul.
 
 <details>
 <summary><strong>Auditează dovezile descărcate</strong></summary>

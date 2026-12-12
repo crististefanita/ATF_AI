@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {mkdtemp, mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -244,6 +246,15 @@ test('edition audit verifies the pinned pair and refuses changed or substituted 
 
   await writeFile(path.join(root, 'main_RO', nativePath), xml.replace('smoke', 'other'));
   await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
+  const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./run.mjs', import.meta.url)), 'verify-editions', root, ...commits],
+    {encoding: 'utf8', windowsHide: true});
+  assert.equal(cli.status, 1);
+  assert.match(cli.stderr, /Unregistered or changed file/);
+  assert.deepEqual(JSON.parse(cli.stdout), {
+    status: 'REJECTED',
+    expected: {main: commits[0], main_RO: commits[1]},
+    diagnostic: 'main_RO · Unregistered or changed file ' + nativePath
+  });
   editions[1].files = await evidenceFiles(path.join(root, 'main_RO'));
   await save();
   await assert.rejects(verifyEditionQualification(root, ...commits), /comparison differs from original Surefire cases/);
