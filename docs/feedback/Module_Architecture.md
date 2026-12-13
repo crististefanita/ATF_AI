@@ -25,27 +25,27 @@ Constatările portabile păstrează metrici explicite și identități structura
 
 Dovezi: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-016"></a>
-<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
-<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
-<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
-<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
-## M-016: calificarea reutilizării opționale a regulilor documentației
-
-Status: TODO. Responsabil: guvernanța documentației.
-Prioritate 63 (impact 70 / expunere 60 / urgență 50).
-Calitate inițială 85 (corectitudine 92 / verificare 88 / claritate 72).
-
-Verificarea comună a [lizibilității tabelelor](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) acoperă acum tabelele întreținute. Mai jos sunt deciziile de reutilizare rămase.
-
-- Compară pregătirea copiilor de lucru și colectarea dovezilor native cu un al doilea consumator înainte de a partaja orchestrarea edițiilor.
-- Evaluează evidențierea opțională a sumarului în secțiunea care îl conține. Compară rezumatele simple și evidențiate prin regula comună pentru diagrame. Păstrează exemplele inerte și legăturile către responsabili vizibile.
-
 <details>
 <summary><strong>Revizie activă · diagramele din README și strategie</strong></summary>
 
 ```yaml
 testChanges:
+  - id: AI-M016-OWNER-ROUTES-EN
+    status: ACTIVE
+    base: 7cecf30eb83726ca1d40253094d70eff8d8c5f95
+    expires: 2027-01-05
+    reason: Both diagram summary styles require the declared owner links outside literal examples.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-M016-OWNER-ROUTES-RO
+    status: ACTIVE
+    base: 8797f17c7ffdb7b19d871ed1e38331615b3b3477
+    expires: 2027-01-05
+    reason: Both diagram summary styles require the declared owner links outside literal examples.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-README-PROOF-FLOW-EN
     status: ACTIVE
     base: 079bf76164e5de95fc315c202f7f39b0b00b7d79
@@ -70,6 +70,12 @@ testChanges:
 
 <details>
 <summary><strong>Legături păstrate pentru deciziile modulare încheiate</strong></summary>
+
+<a id="m-016"></a>
+<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
+<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
+<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
+<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
 
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
@@ -134,6 +140,7 @@ testChanges:
 
 | Domeniul deciziei | Responsabil stabil |
 |---|---|
+| Runner-ul edițiilor și sumarele diagramelor | [Contractele documentației](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) · [Dovezile pentru M-016](../../release/evidence/M-016.md) |
 | Nivelurile și numărarea testelor locale | [Responsabilii testelor](../testing/Module_Test_Ownership.md) · [Rulări guvernate](../testing/Testing.md#governed-test-runs) |
 | Reconcilierea rezultatelor native TAP și Surefire | [Dovezi de revizie](../quality/Review_Evidence.md#native-test-evidence) |
 | Reverificarea verdictului Node salvat | [Cititorul comun și jurnalul original](../governance/shared/README.md) |

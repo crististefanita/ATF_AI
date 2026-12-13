@@ -536,6 +536,34 @@ public class DocumentationReadabilityRulesTest {
             }
             Assert.assertTrue(DocumentationPresentationRules.validate(path, lines).isEmpty(), path);
         }
+        assertEvidenceOwnerSummaries(root);
+    }
+
+    private static void assertEvidenceOwnerSummaries(Path root) throws Exception {
+        String path = DocumentationPresentationRules.WRITING_GUIDE;
+        String guide = Files.readString(root.resolve(path)).replace("\r\n", "\n");
+        String anchor = "contracts-gaps-and-execution-evidence";
+        int start = guide.indexOf("<a id=\"" + anchor + "\"></a>");
+        int end = guide.indexOf("\n<a id=", start + 1);
+        String section = guide.substring(start, end);
+        String plain = section.replace("<summary><strong>", "<summary>").replace("</strong></summary>", "</summary>");
+        String emphasized = plain.replace("<summary>", "<summary><strong>").replace("</summary>", "</strong></summary>");
+        Assert.assertNotEquals(plain, emphasized, "Compare the two real diagram summaries.");
+
+        for (String summaryStyle : List.of(plain, emphasized)) {
+            Assert.assertTrue(DocumentationPresentationRules.validate(path,
+                    guide.replace(section, summaryStyle).lines().toList()).isEmpty(), path);
+            for (String destination : List.of("../../quality/Review_Evidence.md", "../../testing/Testing.md",
+                    "../../feedback/README.md#recording-and-closing-feedback")) {
+                String link = summaryStyle.lines().filter(line -> line.endsWith("](" + destination + ")")).findFirst().orElseThrow();
+                for (String decoy : List.of("<!-- " + link + " -->", "```text\n" + link + "\n```",
+                        link.replace(destination, "../../README.md"))) {
+                    String mutated = summaryStyle.replace(link, decoy);
+                    assertFinding(DocumentationPresentationRules.validate(path, guide.replace(section, mutated).lines().toList()),
+                            "DOC-DIAGRAM-REFERENCES", destination);
+                }
+            }
+        }
     }
 
     private static void assertSchematicLegendControls(String graph, String legend) {

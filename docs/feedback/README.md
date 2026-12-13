@@ -10,7 +10,6 @@ Registrul urmărește lucrările deschise. Regulile stabile aparțin ghidurilor;
 | ID | Constatare | Responsabil | Prioritate (1-100) | Calitate (1-100) | Stare | Dovada închiderii |
 |---|---|---|---:|---:|---|---|
 | M-014 | Califică revizia portabilă pe alt sistem și rezolvă intrările efective ale compilării | Guvernanță | 64 | 94 | TODO | [Criterii observabile](Module_Architecture.md#m-014) |
-| M-016 | Calificarea reutilizării opționale a regulilor documentației | Guvernanța documentației | 63 | 91 | TODO | [Criterii de extragere](Module_Architecture.md#m-016) |
 
 Registrul urmărește problemele de guvernanță, stabilitate și documentație ale framework-ului.
 Fiecare element deschis are un responsabil și criterii observabile de închidere.

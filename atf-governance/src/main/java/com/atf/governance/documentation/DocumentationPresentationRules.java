@@ -136,7 +136,9 @@ public final class DocumentationPresentationRules {
             "docs/README.md", List.of(new ReferencePanel("documentation-groups")),
             "docs/governance/shared/README.md", List.of(new ReferencePanel("source-to-owned-finding")),
             ARCHITECTURE, List.of(new ReferencePanel("provider-composition")),
-            WRITING_GUIDE, List.of(new ReferencePanel("contracts-gaps-and-execution-evidence")),
+            WRITING_GUIDE, List.of(new ReferencePanel("contracts-gaps-and-execution-evidence", Set.of(
+                    "../../quality/Review_Evidence.md", "../../testing/Testing.md",
+                    "../../feedback/README.md#recording-and-closing-feedback"))),
             POLICY, List.of(
                     new ReferencePanel("owned-change-flow",
                             Set.of("../architecture/Architecture.md", "../testing/Testing.md", "../feedback/README.md")),

@@ -93,6 +93,9 @@ Directorul de calificare păstrează `qualification.json`, jurnalele Maven și X
 
 Poți indica prin `ATF_WORK_ROOT` un director temporar extern. Pentru `--offline`, configurează un cache dedicat existent prin `ATF_MAVEN_REPO`.
 
+Regulile comune verifică structura documentelor și citesc rapoartele native.
+ATF_AI răspunde de pregătirea reactorului, selecția suitei și verdictul pentru pereche.
+
 <a id="audit-downloaded-evidence"></a>
 <a id="check-a-downloaded-audit"></a>
 
