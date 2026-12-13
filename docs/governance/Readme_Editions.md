@@ -89,6 +89,9 @@ The qualification directory retains `qualification.json`, Maven logs and the ori
 
 Set `ATF_WORK_ROOT` to an external scratch directory if needed. For `--offline`, use an existing dedicated cache via `ATF_MAVEN_REPO`.
 
+Shared rules handle document structure and native report parsing. ATF_AI owns
+reactor preparation, suite selection and the paired evidence verdict.
+
 <a id="audit-downloaded-evidence"></a>
 
 ## Check a downloaded audit

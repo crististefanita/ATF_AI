@@ -24,27 +24,27 @@ The [adoption contract](../governance/guides/Portable_Review_Adoption.md) keeps 
 
 Evidence: `${ATF_WORK_ROOT}/reviews/execution-owner-20261202`.
 
-<a id="m-016"></a>
-<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
-<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
-<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
-<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
-## M-016: qualify optional documentation rule reuse
-
-Status: TODO. Owner: documentation governance.
-Priority 63 (impact 70 / exposure 60 / urgency 50).
-Baseline quality 85 (correctness 92 / verification 88 / clarity 72).
-
-The [shared table-fit check](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) now covers maintained tables. The remaining reuse decisions are below.
-
-- Compare checkout preparation and native evidence handling with a second consumer before sharing the paired runner.
-- Evaluate optional summary emphasis in the owning section. Use the common diagram support rule to compare plain and emphasized summaries. Keep examples inert and owner links visible.
-
 <details>
 <summary><strong>Active review · README and testing diagrams</strong></summary>
 
 ```yaml
 testChanges:
+  - id: AI-M016-OWNER-ROUTES-EN
+    status: ACTIVE
+    base: 7cecf30eb83726ca1d40253094d70eff8d8c5f95
+    expires: 2027-01-05
+    reason: Both diagram summary styles require the declared owner links outside literal examples.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
+  - id: AI-M016-OWNER-ROUTES-RO
+    status: ACTIVE
+    base: 8797f17c7ffdb7b19d871ed1e38331615b3b3477
+    expires: 2027-01-05
+    reason: Both diagram summary styles require the declared owner links outside literal examples.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=DocumentationReadabilityRulesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationReadabilityRulesTest.java
   - id: AI-README-PROOF-FLOW-EN
     status: ACTIVE
     base: 079bf76164e5de95fc315c202f7f39b0b00b7d79
@@ -69,6 +69,12 @@ testChanges:
 
 <details>
 <summary><strong>Retained routes for completed module decisions</strong></summary>
+
+<a id="m-016"></a>
+<a id="m-016-separate-the-remaining-documentation-rule-responsibilities"></a>
+<a id="m-016-separarea-responsabilităților-rămase-pentru-regulile-documentației"></a>
+<a id="m-016-qualify-optional-documentation-rule-reuse"></a>
+<a id="m-016-calificarea-reutilizării-opționale-a-regulilor-documentației"></a>
 
 <a id="m-020"></a>
 <a id="m-020-share-the-native-tap-reader"></a>
@@ -133,6 +139,7 @@ testChanges:
 
 | Decision area | Stable owner |
 |---|---|
+| Edition runner and diagram summaries | [Documentation contracts](../governance/guides/Documentation_Contracts.md#reader-orientation-and-diagrams) · [M-016 release evidence](../../release/evidence/M-016.md) |
 | Local test levels and native counts | [Test owners](../testing/Module_Test_Ownership.md) · [Governed test runs](../testing/Testing.md#governed-test-runs) |
 | Native TAP and Surefire reconciliation | [Review evidence](../quality/Review_Evidence.md#native-test-evidence) |
 | Rechecking a saved Node verdict | [Shared reader and original log](../governance/shared/README.md) |

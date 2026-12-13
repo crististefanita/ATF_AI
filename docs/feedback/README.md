@@ -10,7 +10,6 @@ The [report guide](../../artifacts/reports/README.md) owns execution-report rete
 | ID | Finding | Owner | Priority (1-100) | Quality (1-100) | Status | Closure evidence |
 |---|---|---|---:|---:|---|---|
 | M-014 | Qualify portable review on another OS and resolve effective build inputs | Governance | 64 | 94 | TODO | [Observable criteria](Module_Architecture.md#m-014) |
-| M-016 | Qualify optional documentation rule reuse | Documentation governance | 63 | 91 | TODO | [Extraction criteria](Module_Architecture.md#m-016) |
 
 The register tracks framework governance, stability and documentation gaps.
 Each pending item has an owner and observable closure criteria.
