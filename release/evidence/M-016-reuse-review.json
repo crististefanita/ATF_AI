@@ -1,0 +1,26 @@
+{
+  "feedback": "M-016",
+  "consumers": {
+    "Whist": {
+      "source": "https://github.com/crististefanita/whist/blob/e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51/atf-tests/tools/check-current-documentation-editions.mjs",
+      "preparation": "Read tracked documentation blobs and the review declaration from the exact revisions.",
+      "nativeEvidence": "Actions retains the JSON verdict, diagnostics and the process exit code.",
+      "localControlsPassed": 9,
+      "verdict": "M-016-whist-verdict.json"
+    },
+    "ATF_AI": {
+      "source": "../../tools/testing/edition-qualification.mjs",
+      "preparation": "Create a detached checkout for each revision and prepare its Maven reactor.",
+      "nativeEvidence": "Actions retains Maven logs, original TestNG and Surefire XML, the qualification receipt and the audit verdict."
+    }
+  },
+  "focusedCheck": {
+    "test": "com.atf.governance.documentation.DocumentationReadabilityRulesTest#diagramsRequireAnAdjacentClosedExplainedLegendWithOwnedRepairHints",
+    "controls": ["plain summary", "bold summary", "commented owner link", "fenced owner link", "unrelated owner link"],
+    "nativeCaseResults": [
+      { "edition": "en", "outcome": "PASSED", "surefireSha256": "cc66599dbb52f906819c5ff624080f6f544e3100a7c2b602c0955f3cd0390531" },
+      { "edition": "ro", "outcome": "PASSED", "surefireSha256": "be11c5a86ccee5b95688fb55af53872f847aa9e077976555e923bfbae63e225d" }
+    ]
+  },
+  "decision": "Keep paired execution with each consumer. Reuse shared J0 diagram support and native report parsing in ATF_AI."
+}
