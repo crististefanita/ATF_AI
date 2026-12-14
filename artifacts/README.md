@@ -86,3 +86,5 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 </details>
 
 Consultă verdictele originale și limitele dovezii în [contractul rapoartelor](reports/README.md).
+
+[Controlul comun pentru rapoarte](../.github/workflows/report-artifacts.yml) verifică destinațiile din [profilul proiectului](../config/atf-report-artifacts.json).

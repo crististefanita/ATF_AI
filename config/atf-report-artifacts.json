@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "outputs": [],
+  "nativeSources": [
+    {
+      "directory": "atf-tests/target/surefire-reports",
+      "kind": "test-results"
+    },
+    {
+      "directory": "target/reports",
+      "kind": "extent"
+    }
+  ]
+}
