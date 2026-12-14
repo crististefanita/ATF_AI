@@ -85,3 +85,5 @@ node tools/testing/run.mjs --verify 'recorded-run-id'
 </details>
 
 Read the original verdicts and proof limits in the [report contract](reports/README.md).
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).
