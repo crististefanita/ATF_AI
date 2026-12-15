@@ -17,7 +17,7 @@ The application modules continue to target Java 11. Only `atf-governance` uses J
 
 - Keep each JAR with its exact published POM. Root Maven `validate` installs those pairs before compiling local adapters.
 - The tools loader verifies the pinned archive, manifest and runtime assets. It uses the explicit local project profile and a generated cache under `target/`.
-- [Provenance](library-provenance.json) records active coordinates, hashes and qualification scope. Producer evidence does not replace consumer acceptance. [Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/governance-legend-markup/README.md).
+- [Provenance](library-provenance.json) records active coordinates, hashes and qualification scope. Producer evidence does not replace consumer acceptance.
 - Previous releases remain in Git history. Active files contain one selected pair per role; do not overwrite immutable coordinates with different bytes.
 
 ## Ownership
