@@ -20,7 +20,7 @@ Modulele aplicației continuă să țintească Java 11. Numai `atf-governance` f
 
 - Păstrează fiecare JAR împreună cu POM-ul publicat exact. Faza Maven `validate` de la rădăcină instalează aceste perechi înainte de compilarea adaptoarelor locale.
 - Încărcătorul instrumentelor verifică arhiva fixată, manifestul și resursele de execuție. Folosește profilul local explicit al proiectului și un cache generat sub `target/`.
-- [Proveniența](library-provenance.json) înregistrează coordonatele active, hash-urile și limitele calificării. Dovezile producătorului nu înlocuiesc acceptanța consumatorului. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/governance-legend-markup/README.md).
+- [Proveniența](library-provenance.json) înregistrează coordonatele active, hash-urile și limitele calificării. Dovezile producătorului nu înlocuiesc acceptanța consumatorului.
 - Versiunile anterioare rămân în istoricul Git. Fișierele active conțin o singură pereche selectată pentru fiecare rol; nu suprascrie coordonate imuabile cu alți octeți.
 
 <a id="ownership"></a>

@@ -198,3 +198,28 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic pentru perechea Governance Kit selectată</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-GOV-PUBLICATION-EN
+    status: ACTIVE
+    base: 99ca68586414e3d9fb42d10bf6e6fe9b3c5e0f91
+    expires: 2027-01-05
+    reason: Bind the managed Governance Kit version to the exact producer pair and local native controls.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+  - id: AI-GOV-PUBLICATION-RO
+    status: ACTIVE
+    base: 156fd84b7925d090e20594ac6365210ade0f39c1
+    expires: 2027-01-05
+    reason: Bind the managed Governance Kit version to the exact producer pair and local native controls.
+    proof: mvn -B -ntp -pl atf-governance -am -Dtest=SharedGovernanceAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+```
+
+</details>
