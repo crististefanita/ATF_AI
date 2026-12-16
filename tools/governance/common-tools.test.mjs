@@ -45,6 +45,8 @@ test('all maintained tool facades export actual shared bindings and reject a cop
   const archiveModule=await import(pathToFileURL(path.join(root,descriptor.loader)).href);
   const members=archiveModule.readToolkitArchive(fs.readFileSync(path.join(root,descriptor.archive)));
   const manifest=JSON.parse(members.get('manifest.json').toString('utf8'));
+  assert.ok(manifest.entrypoints.includes('tools/evidence/evidence-inventory.mjs'),
+    'Select the complete producer toolkit with the evidence inventory entrypoint.');
   let admitted=0;
   for(const entry of manifest.entrypoints){
     const file=path.join(root,...entry.split('/'));

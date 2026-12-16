@@ -19,7 +19,7 @@ Source ownership uses the same projection over one admitted source snapshot. ATF
 
 The fixture lifecycle guard shares the annotation projection. ATF_AI requires literal `alwaysRun` and checks that the annotated teardown closes the fixture.
 
-Native documentation probes verify the loader path and SHA-256 from the [tool descriptor](../../../config/atf-documentation-tools.json). The published CLI checks project references and matrix witnesses.
+The [tool descriptor](../../../config/atf-documentation-tools.json) pins the published ZIP, manifest and loader by SHA-256. TestNG runs the project-reference and test matrix checks. The Node facade test verifies every entry point, including the shared evidence inventory.
 
 - ATF_AI selects the native command and its deadline.
 - `OwnedProcesses` stops the launcher and the descendants observed at timeout.
