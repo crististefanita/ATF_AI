@@ -21,7 +21,7 @@ Responsabilitatea se verifică prin aceeași proiecție, pe un singur lot de sur
 
 Controlul fixture-ului folosește aceeași proiecție a adnotărilor. ATF_AI cere `alwaysRun` literal și verifică închiderea fixture-ului în metoda de teardown adnotată.
 
-Probele native de documentație verifică ruta și amprenta SHA-256 a loaderului din [descriptorul uneltelor](../../../config/atf-documentation-tools.json). CLI-ul publicat verifică referințele și martorii matricei.
+[Descriptorul instrumentelor](../../../config/atf-documentation-tools.json) fixează ZIP-ul, manifestul și loaderul publicate prin SHA-256. TestNG verifică referințele între proiecte și matricea de teste. Testul Node verifică fiecare punct de intrare, inclusiv inventarul comun al dovezilor.
 
 - ATF_AI alege comanda nativă și termenul ei.
 - API-ul `OwnedProcesses` oprește lansatorul și descendenții observați la expirare.

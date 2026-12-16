@@ -407,3 +407,28 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Revizie activă · selecția instrumentelor producătorului</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-PRODUCER-TOOLS-PIN-EN
+    status: ACTIVE
+    base: 5d5ec6a32b243221ef4d1690dc675265b019cf70
+    expires: 2026-12-30
+    reason: Bind the selected toolkit descriptor to the qualified producer archive and native documentation selectors.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-documentation-tools.json
+  - id: AI-PRODUCER-TOOLS-PIN-RO
+    status: ACTIVE
+    base: 689cc141b6f160ca329fc25d7b1929d2d69bcb81
+    expires: 2026-12-30
+    reason: Bind the selected toolkit descriptor to the qualified producer archive and native documentation selectors.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-documentation-tools.json
+```
+
+</details>
