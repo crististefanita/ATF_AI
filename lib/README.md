@@ -11,7 +11,7 @@ Acest director conține intrări imuabile pentru guvernanță. Framework-ul păs
 | --- | --- | --- |
 | Governance Kit `1.0.0-g20` | Surse, documentație, admitere Git și dovezi native | Java 21 |
 | Core neutru `1.0.0-c6` | Fapte lexicale folosite de Governance Kit | Java 21 |
-| Instrumente de guvernanță `1.0.0-g2-t6` | Motoare Node reutilizabile și resurse de execuție verificate | Node.js `>=24.22.3 <25` |
+| Instrumente de guvernanță `1.0.0-g2-t7` | Motoare Node reutilizabile și resurse de execuție verificate | Node.js `>=24.22.3 <25` |
 
 Modulele aplicației continuă să țintească Java 11. Numai `atf-governance` folosește Java 21. Core-ul neutru `atf.api:atf-core` și modulul aplicației `com.ai:atf-core` sunt dependențe distincte.
 
