@@ -46,9 +46,12 @@ Raportul păstrează ordinea, constatările repetate și observațiile pe mai mu
 
 O constatare reală IMPORT-WILDCARD își păstrează calea Java și tokenul regulii,
 explică importurile explicite, leagă [responsabilul importurilor](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
-și selectează FrameworkArchitectureGovernanceTest. DOC-LINK selectează
-guvernanța documentației; ENG-COMMENT selectează JavaSourceScannerTest.
-Dovada originală este independentă de aceste câmpuri explicative.
+și selectează FrameworkArchitectureGovernanceTest.
+
+DOC-LINK selectează guvernanța documentației. Consultă [responsabilul căilor portabile](../Code_And_Documentation_Policy.md#portable-paths-and-executable-facts)
+și [testul de remediere a linkului lipsă](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java#L233).
+ENG-COMMENT selectează JavaSourceScannerTest. Dovada originală este independentă
+de aceste câmpuri explicative.
 
 <a id="choose-the-smallest-owned-correction"></a>
 ## Alege cea mai mică corecție cu responsabil

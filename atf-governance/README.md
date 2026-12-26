@@ -8,7 +8,7 @@ Guvernanța aplică biblioteca comună granițelor dintre module, disciplinei su
 
 | Decizie | Contract |
 |---|---|
-| Rezultat | Constatări cu regulă, indicație de corecție și reverificare |
+| Rezultat | [Constatări cu regulă, indicație de corecție și reverificare](../docs/governance/guides/Failure_Diagnostics.md#message-structure) |
 | Limita integrării | Inspecția sursei și fixture-urile controlate verifică contractele declarate |
 | Verificare | [Suita locală](src/test/resources/suites/framework-governance.xml): Arhitectură, documentație și controale de încălcare/corecție |
 
