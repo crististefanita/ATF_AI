@@ -31,6 +31,7 @@ flowchart LR
 
 </details>
 
+<a id="message-structure"></a>
 ## Message structure
 
 | Field | Meaning | Reader action |
@@ -44,9 +45,12 @@ The report preserves the order, repeated findings and multiline observations. Th
 
 An actual IMPORT-WILDCARD finding retains its Java path and rule token, explains
 explicit imports, links the [import owner](../Code_And_Documentation_Policy.md#explicit-imports-and-visible-dependencies)
-and selects FrameworkArchitectureGovernanceTest. DOC-LINK selects documentation
-governance; ENG-COMMENT selects JavaSourceScannerTest. The original evidence is
-independent of these explanatory fields.
+and selects FrameworkArchitectureGovernanceTest.
+
+DOC-LINK selects documentation governance. Follow the [portable paths owner](../Code_And_Documentation_Policy.md#portable-paths-and-executable-facts)
+and the [missing-link repair test](../../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRootGovernanceTest.java#L233).
+ENG-COMMENT selects JavaSourceScannerTest. The original evidence is independent
+of these explanatory fields.
 
 ## Choose the smallest owned correction
 

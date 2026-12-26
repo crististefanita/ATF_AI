@@ -8,7 +8,7 @@ Governance applies the shared library to module boundaries, source discipline, t
 
 | Decision | Contract |
 |---|---|
-| Result | Owned findings with rule, repair hint and recheck |
+| Result | [Owned findings with rule, repair hint and recheck](../docs/governance/guides/Failure_Diagnostics.md#message-structure) |
 | Consumer boundary | Source inspection and controlled fixtures qualify declared contracts |
 | Verify | [Local suite](src/test/resources/suites/framework-governance.xml): Architecture, documentation and negative/repair controls |
 
