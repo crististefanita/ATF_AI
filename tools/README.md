@@ -53,7 +53,7 @@ Arhiva comună furnizează propriile stiluri și resurse de cunoaștere canonice
 
 Un loader schimbat, o arhivă lipsă, un membru extern, un fișier cache suplimentar sau un profil obligatoriu gol este refuzat cu indicații GOV-TOOLS. Restaurează octeții publicați și repetă fixture-ul original. Dovezile existente se păstrează; un hash actualizat nu reexecută sursa.
 
-Revizia opțională tools este fixată separat de biblioteca Java neschimbată. Verificările native de adoptare compară legăturile exportate efectiv de fiecare fațadă întreținută cu modulul comun încărcat, inclusiv refuzul unei funcții copiate și controlul reparat. Acoperă exporturile declarate; echivalența JavaScript arbitrară și efectele CLI fără legătură rămân în afara verificării.
+Revizia opțională tools este fixată separat de biblioteca Java neschimbată. [Contractul de acceptanță al fațadelor](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) acoperă exporturile declarate ale fiecărei fațade întreținute. Echivalența JavaScript arbitrară și efectele CLI fără legătură rămân în afara verificării.
 
 <details>
 <summary><strong>Comenzi — verificări existente de componentă</strong></summary>

@@ -180,7 +180,7 @@ adaptor; vezi [proprietarii testelor](../docs/testing/Module_Test_Ownership.md).
 <a id="shared-implementation-and-local-acceptance"></a>
 ## Implementare comună și acceptanță locală
 
-[Contractul guvernanței comune](../docs/governance/shared/README.md) descrie mecanismele reutilizabile, fațadele subțiri de compatibilitate și autoritatea păstrată a proiectului. Cazurile TestNG native rămân oracolul acceptanței.
+[Dovada producătorului și acceptanța consumatorului](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) leagă mecanismele comune, fațadele subțiri și cazurile TestNG native de probele lor. ATF_AI păstrează autoritatea asupra acceptanței proiectului.
 
 [Uneltele comune de mentenanță](../tools/README.md) documentează încărcătorul fixat, profilurile proiectului și arhiva binară a uneltelor.
 

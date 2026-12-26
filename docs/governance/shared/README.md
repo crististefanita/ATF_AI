@@ -21,7 +21,7 @@ Responsabilitatea se verifică prin aceeași proiecție, pe un singur lot de sur
 
 Controlul fixture-ului folosește aceeași proiecție a adnotărilor. ATF_AI cere `alwaysRun` literal și verifică închiderea fixture-ului în metoda de teardown adnotată.
 
-[Descriptorul instrumentelor](../../../config/atf-documentation-tools.json) fixează ZIP-ul, manifestul și loaderul publicate prin SHA-256. TestNG verifică referințele între proiecte și matricea de teste. Testul Node verifică fiecare punct de intrare, inclusiv inventarul comun al dovezilor.
+[Descriptorul instrumentelor](../../../config/atf-documentation-tools.json) fixează ZIP-ul, manifestul și loaderul publicate prin SHA-256. TestNG verifică referințele între proiecte și matricea de teste. [Acceptanța fațadelor](#producer-proof-and-consumer-acceptance) acoperă fiecare punct de intrare, inclusiv inventarul comun al dovezilor.
 
 - ATF_AI alege comanda nativă și termenul ei.
 - API-ul `OwnedProcesses` oprește lansatorul și descendenții observați la expirare.
@@ -134,4 +134,6 @@ CLI-ul de audit verifică clasele încărcate pentru analizoare, teste native, r
 | Referințe complete, abreviate, implicite și pentru imagini; exemple literale | Suita calificată a producătorului pentru legături Markdown |
 | Cod scris în engleză, excepții de date aprobate și legături locale întreținute | Acceptanța locală a codului și documentației |
 
-Testul local de admitere leagă sursele și rapoartele calificate ale producătorului de publicația încărcată. Testele locale de documentație păstrează traseele invalide și corectate către responsabili.
+- **Fațada Node.** [Puntea](../../../tools/governance/common-tools.mjs) verifică legăturile exportate efectiv. [Testul copierii și remedierii](../../../tools/governance/common-tools.test.mjs#L43) refuză funcția copiată cu `GOV-TOOLS-DELEGATION` și acceptă restaurarea legăturii originale.
+- **Proveniența Java.** [Testul publicației încărcate](../../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L21) leagă sursele și rapoartele calificate ale producătorului de publicația încărcată. [Testul substituției în cache](../../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L105) refuză JAR-ul schimbat cu `QUALITY-RUNNER-DRIFT` și acceptă restaurarea.
+- **Politica locală.** [Suita TestNG nativă](../../../atf-governance/src/test/resources/suites/framework-governance.xml) selectează verificările proiectului. Testele locale de documentație păstrează traseele invalide și corectate către responsabili.
