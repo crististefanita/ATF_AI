@@ -104,6 +104,8 @@ On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/work
 | `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
 | `audit.json` is absent | Open `qualification.json` for the edition, outcome and diagnostic. |
 
+The [edition audit test](../../tools/testing/run.test.mjs#L219) verifies the original bundle and rejects a changed Surefire XML with `Unregistered or changed file`.
+
 For `INCOMPLETE`, read `prepare.log` or `governance.log`. The archive keeps the original TestNG and Surefire XML available from the run, including an unreadable report. If the qualification receipt is absent, open the qualification step in the job log.
 
 <details>
