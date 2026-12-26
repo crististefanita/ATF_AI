@@ -429,6 +429,22 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - config/atf-documentation-tools.json
+  - id: AI-MATRIX-WITNESS-DIAGNOSTICS-EN
+    status: ACTIVE
+    base: ad2df09bce6664508be77b2d42e2cbd323905149
+    expires: 2027-01-09
+    reason: Select the archive whose native matrix preserves the JVM exit result and stderr and reports a timeout separately.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-documentation-tools.json
+  - id: AI-MATRIX-WITNESS-DIAGNOSTICS-RO
+    status: ACTIVE
+    base: 50dffd908ea59db0fb9c7471276f5113975356a3
+    expires: 2027-01-09
+    reason: Selectează arhiva a cărei matrice nativă păstrează codul JVM și stderr și raportează separat expirarea timpului.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,DocumentationRootGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-documentation-tools.json
 ```
 
 </details>

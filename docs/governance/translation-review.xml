@@ -40,7 +40,7 @@
   <document path="docs/testing/Testing.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="83d05f0548d2c254bad62e3b8373cecff2b1e6d7a5384db660742fdce1413835" ro-sha256="19fc4f0fc3a9d690fd93aa5c242e82b0bafcb959f2e04d20b830321a219473ec"/>
   <document path="docs/feedback/Module_Architecture.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="11b513acbfdfd3a85838917f851887882c5d473223373e2021bb82970d9297c9" ro-sha256="c3dc18664b37dd6887d9acf10632d09cf7b413f54e63d5244da1194ccb286c0d"/>
-  <document path="docs/feedback/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="33358b38956e7335322d5dae39dd93c5c431c45b35b45899943f6a1e3c2a55d2" ro-sha256="9e6a95c2b14de804814610b788d3e07fbe0c8ed86c3d74b038cd680196838156"/>
+  <document path="docs/feedback/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="6abc01fa8c69614b9f5c1deb387383ea529490343060df7a76eda27c57e7439d" ro-sha256="8bc61e28acbc8b659907dc32a90c85846515e33edb9e47b1a84871b6416281df"/>
   <document path="docs/governance/Code_And_Documentation_Policy.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="76fe255492791ae5b2e56666111a2757cb3cfcbe07c25db8c8781f0aaa0b75b6" ro-sha256="f636b2d9918b48ab2b8b4ce817b0542a6f517754570346348e63e76f512a0313"/>
   <document path="docs/governance/guides/practices/Documentation_Best_Practices.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="c968a92076bd27380e2eaac562344d1087bcf199d4ab43a7d34ed9141220019b" ro-sha256="8bba2adcf60fe60e6d29d4709bdcaad8d31f1c9858fb44ca251ead04dfba1e79"/>
   <document path="docs/governance/guides/Failure_Diagnostics.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="fc540aabaeea43601bcbdecc064d97ecc97f03f35a1f83b547bc1f8923bd2311" ro-sha256="a2bf7dcd3f220c1feadc40214775c51aa96538cfc6b9f300e6f18c2a9d78a3f1"/>
@@ -59,8 +59,8 @@
     en-sha256="63d22937efc66ecd821dd99f83983bb2d678368a06635a0925414ad6358678d3"
     ro-sha256="906ecdff341dc329178effd6b967325b26c2a24f01f547653e5d3cd81dd9405c"/>
   <document path="lib/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="a00850ef4d431760a314a1ce65cdf4901a4e41e15ba713dd9868e4ea747bde61"
-    ro-sha256="c7464f947f4ef34d1f416edca3444e634f351e7be4b9da245d7ca6d1895f5806"/>
+    en-sha256="c1fcb582e30d7228f78502acc8e8c2d622ca5d9e5cb17960c0117deca8866acf"
+    ro-sha256="201936f0726e45339e4809f2a75d28925dd20666affe35228e55936131239118"/>
   <document path="tools/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="fe309791351d03e03ccec5ab26761dc6ec6760e4e5652c809a2fb46a37ef018e"
     ro-sha256="9f9ca156df5ac9005f0e7c771d4707034fe0fed9aef51e162dbffb185646c110"/>

@@ -9,7 +9,7 @@ This directory contains immutable inputs for governance. The framework keeps its
 | --- | --- | --- |
 | Governance Kit `1.0.0-g20` | Source, documentation, Git admission and native evidence | Java 21 |
 | Neutral Core `1.0.0-c6` | Lexical facts used by Governance Kit | Java 21 |
-| Governance tools `1.0.0-g2-t6` | Reusable Node engines and verified runtime assets | Node.js `>=24.22.3 <25` |
+| Governance tools `1.0.0-g2-t7` | Reusable Node engines and verified runtime assets | Node.js `>=24.22.3 <25` |
 
 The application modules continue to target Java 11. Only `atf-governance` uses Java 21. Neutral `atf.api:atf-core` and the application's `com.ai:atf-core` are distinct dependencies.
 

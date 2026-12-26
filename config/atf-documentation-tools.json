@@ -1,17 +1,17 @@
 {
   "api": 1,
-  "version": "1.0.0-g2-t6",
+  "version": "1.0.0-g2-t7",
   "classifier": "tools",
-  "archive": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip",
-  "archiveSha256": "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906",
-  "loader": "lib/atf-governance-kit-1.0.0-g2-t6-tools-loader.mjs",
+  "archive": "lib/atf-governance-kit-1.0.0-g2-t7-tools.zip",
+  "archiveSha256": "f59f292ae13bada9adf8856e5661a039c3c5ccf3d30f979b18e81c14ea83119f",
+  "loader": "lib/atf-governance-kit-1.0.0-g2-t7-tools-loader.mjs",
   "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
-  "manifestSha256": "9907105ac9b799961aca7b15698339b6c19ad2eff53b8d793bf4a45ecc949578",
+  "manifestSha256": "4b1f0f0d2686cdae278ac75d855a2c8ab2bbdd5d1f3e26a2ac52f16e5495f783",
   "nodeRequirement": ">=24.22.3 <25",
-  "qualifiedRuntime": "v24.22.3",
+  "qualifiedRuntime": "v24.24.0",
   "source": {
     "repository": "atf_j0",
-    "commit": "cb654a4c8837fcb7accf99660e792e3b09c2e9ef",
+    "commit": "1b6cebb5c6ee5047e18a3d24c8d9065fc0454897",
     "path": "atf-governance-kit/toolkit"
   }
 }
