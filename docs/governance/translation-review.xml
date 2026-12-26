@@ -49,7 +49,7 @@
     en-sha256="0a10c405d5c5b0069ec25b12657583e18f2e7113723d78f6710aad0f4d3b9a91"
     ro-sha256="45f74380a81f144f56d13a5807ba37770c6b4a6e32c267bd4fa62d1ac7b8832a"/>
   <document path="docs/governance/Readme_Editions.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
-    en-sha256="0131c58fc6c1b1684ddf8216fba32375a2f97db3d35d6a9708fe6e510a4a64d1" ro-sha256="fb8745b31855cb5069f5384f99aec0472025ffb00000e898a9debe6298215499"/>
+    en-sha256="b91abf311cd318cc8058b9838ca14e905fd2c32e85210960072004737d4ec756" ro-sha256="9d35d0b77f0f20d476f9f4f555e41db923254746c6610c6c6e64601ad9927ca2"/>
   <document path="docs/quality/Static_Analysis.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="47732c57f9df48fe9e7134a9a2c13a4ddc0e26b6ed90ff9cc2057be670f3baae" ro-sha256="5b09039643b36cbcb77d023d24a9c3931e8461544cd2e923a27011cf6d7a5a6e"/>
   <document path="docs/governance/guides/practices/Test_Design_Best_Practices.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="7722400f073480d6b7617db7c9302442dcc5d321870b4c0676de3bdcc5c6f273" ro-sha256="ec92ebeba038aadcdf2d55d2845218acd3138c12711dc942fdc13c8faaf7656a"/>
   <document path="docs/testing/execution/Testing_Commands.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="916b35d46574c3d59b047e7d682569579b6f28cdd2963a738fe8bd0ff73b5afa" ro-sha256="9670aee1881cfed948bad0e04ff140737c558a32ca36ac3943fb932c9ccf573f"/>

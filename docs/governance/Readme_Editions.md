@@ -109,6 +109,8 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 | `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
 | Lipsește `audit.json` | Deschide `qualification.json` pentru ediție, rezultat și diagnostic. |
 
+[Testul de audit al edițiilor](../../tools/testing/run.test.mjs#L219) verifică pachetul original și refuză un XML Surefire modificat cu diagnosticul `Unregistered or changed file`.
+
 Pentru `INCOMPLETE`, consultă `prepare.log` sau `governance.log`. Arhiva păstrează XML-urile originale TestNG și Surefire disponibile din rulare, inclusiv un raport care nu poate fi citit. Dacă lipsește fișa de calificare, deschide pasul de calificare în jurnalul jobului.
 
 <details>
