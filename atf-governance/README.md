@@ -173,7 +173,7 @@ see [test owners](../docs/testing/Module_Test_Ownership.md).
 
 ## Shared implementation and local acceptance
 
-[The shared governance contract](../docs/governance/shared/README.md) maps reusable mechanisms, thin compatibility facades and retained project authority. Native TestNG fixtures remain the acceptance oracle.
+[Producer proof and consumer acceptance](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) maps the shared mechanisms, thin facades and native TestNG fixtures to their proof. ATF_AI retains authority over project acceptance.
 
 [Shared maintenance tooling](../tools/README.md) documents the pinned loader, project profiles and binary tool archive.
 

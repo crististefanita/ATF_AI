@@ -49,7 +49,7 @@ The shared bundle supplies its own canonical styles and knowledge assets. This p
 
 An altered loader, missing archive, escaping member, extra cache file or empty required profile is refused with GOV-TOOLS guidance. Restore the published bytes and rerun the original failing fixture. Existing evidence is retained; updating a hash does not reexecute its source.
 
-The optional tools revision is pinned separately from the unchanged Java library. Native adoption checks compare every maintained facade's actual exported bindings with the loaded shared module, including a copied-function refusal and repaired control. They cover declared exports; arbitrary JavaScript equivalence and unrelated CLI effects remain outside that check.
+The optional tools revision is pinned separately from the unchanged Java library. The [facade acceptance contract](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) covers the declared exports of every maintained facade. Arbitrary JavaScript equivalence and unrelated CLI effects remain outside that check.
 
 <details>
 <summary><strong>Commands — existing component checks</strong></summary>

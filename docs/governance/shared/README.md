@@ -19,7 +19,7 @@ Source ownership uses the same projection over one admitted source snapshot. ATF
 
 The fixture lifecycle guard shares the annotation projection. ATF_AI requires literal `alwaysRun` and checks that the annotated teardown closes the fixture.
 
-The [tool descriptor](../../../config/atf-documentation-tools.json) pins the published ZIP, manifest and loader by SHA-256. TestNG runs the project-reference and test matrix checks. The Node facade test verifies every entry point, including the shared evidence inventory.
+The [tool descriptor](../../../config/atf-documentation-tools.json) pins the published ZIP, manifest and loader by SHA-256. TestNG runs the project-reference and test matrix checks. [Facade acceptance](#producer-proof-and-consumer-acceptance) covers every entry point, including the shared evidence inventory.
 
 - ATF_AI selects the native command and its deadline.
 - `OwnedProcesses` stops the launcher and the descendants observed at timeout.
@@ -116,6 +116,7 @@ The [paired qualification](../Readme_Editions.md#paired-edition-qualification) r
 
 The audit CLI verifies the loaded analyzer, native-test, XML-report and XML-reader classes against the frozen checkout’s pinned binary pairs before launching Maven. A substituted cached archive fails this admission; restoring the exact publication repairs it. Source-set labels are explicit audit profile data, so arbitrary layouts do not inherit application folder assumptions.
 
+<a id="producer-proof-and-consumer-acceptance"></a>
 ## Producer proof and consumer acceptance
 
 | Contract | Verified owner |
@@ -124,4 +125,6 @@ The audit CLI verifies the loaded analyzer, native-test, XML-report and XML-read
 | Full, collapsed, shortcut and image references; literal examples | Qualified producer Markdown link suite |
 | English authored code, approved data exceptions and maintained local links | Local source and documentation acceptance |
 
-The local admission test binds the qualified producer sources and reports to the loaded publication. The local documentation tests retain invalid and repaired owner routes.
+- **Node facade.** The [bridge](../../../tools/governance/common-tools.mjs) verifies the actual exported bindings. The [copied binding and repair test](../../../tools/governance/common-tools.test.mjs#L43) refuses a copied function with `GOV-TOOLS-DELEGATION` and accepts the restored binding.
+- **Java provenance.** The [loaded publication test](../../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L21) binds qualified producer sources and reports to the loaded publication. The [cache substitution test](../../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L105) refuses changed JAR bytes with `QUALITY-RUNNER-DRIFT` and accepts restoration.
+- **Local policy.** The [native TestNG suite](../../../atf-governance/src/test/resources/suites/framework-governance.xml) selects the project checks. The local documentation tests retain invalid and repaired owner routes.
