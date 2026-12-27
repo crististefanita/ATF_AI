@@ -159,7 +159,7 @@ flowchart LR
 | Git exits with code 17 and deletion fails | [Retain the Git exit as the primary failure](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) |
 | The audit lacks a fresh analyzer report | [Refuse reuse of an archived report](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) |
 
-In the qualification bundle, open the original Surefire XML listed for the requested edition. Match the exact class and method, and verify the XML against that receipt. A passing case from a focused run belongs to its own execution. [Audit the qualification bundle](../governance/Readme_Editions.md#audit-downloaded-evidence)
+In `qualification.json`, choose `main` (EN) or `main_RO` (RO). For the full suite, match the exact class and method in the original `native/atf-governance/TEST-TestSuite.xml` listed for that branch. [Verify the XML against its receipt](../governance/Readme_Editions.md#audit-downloaded-evidence). A passing case from a focused run belongs to its own execution.
 
 ### Native audit outcomes
 
