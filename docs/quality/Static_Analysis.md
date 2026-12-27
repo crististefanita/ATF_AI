@@ -159,7 +159,7 @@ flowchart LR
 | Git exits with code 17 and deletion fails | [Retain the Git exit as the primary failure](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) |
 | The audit lacks a fresh analyzer report | [Refuse reuse of an archived report](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) |
 
-In `qualification.json`, choose `main` (EN) or `main_RO` (RO). For the full suite, match the exact class and method in the original `native/atf-governance/TEST-TestSuite.xml` listed for that branch. [Verify the XML against its receipt](../governance/Readme_Editions.md#audit-downloaded-evidence). A passing case from a focused run belongs to its own execution.
+Select the edition entry directly in `qualification.json` by branch name (`main` for EN or `main_RO` for RO). Match the linked test’s class and method in the original full-suite XML, `native/atf-governance/TEST-TestSuite.xml`, listed for that branch. If the offered XML has a different SHA-256 from the one recorded for that file, reject it even when the case passes. A focused result belongs to its own execution. To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 ### Native audit outcomes
 
