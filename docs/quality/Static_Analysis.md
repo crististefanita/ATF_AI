@@ -160,11 +160,11 @@ flowchart LR
 
 </details>
 
-- **Comanda Git expiră cu ieșirea încă deschisă.** [`gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirmă oprirea descendentului și eliberarea ieșirii.
-- **Git se încheie cu codul 17 și ștergerea eșuează.** [`gitExitRemainsPrimaryWhenDeletingOutputFails`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) păstrează ieșirea Git drept cauză principală.
-- **Auditul nu primește un raport nou.** [`missingNativeOutputsCannotReuseArchivedReports`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuză reutilizarea raportului arhivat.
+- **Comanda Git expiră cu ieșirea încă deschisă.** Caz XML `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirmă oprirea descendentului și eliberarea ieșirii.
+- **Git se încheie cu codul 17 și ștergerea eșuează.** Caz XML `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) păstrează ieșirea Git drept cauză principală.
+- **Auditul nu primește un raport nou.** Caz XML `missingNativeOutputsCannotReuseArchivedReports`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuză reutilizarea raportului arhivat.
 
-Folosește `read-edition-receipt` pentru intrarea din `qualification.json` a ramurii `main` (EN) sau `main_RO` (RO). Deschide cazul numit mai sus în XML-ul original al suitei complete pentru ramura aleasă, `native/atf-governance/TEST-TestSuite.xml`. Apoi citește testul Java indicat pentru a confirma clasa, aserțiunile și diagnosticul. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
+Folosește `read-edition-receipt` pentru intrarea din `qualification.json` a ramurii `main` (EN) sau `main_RO` (RO). Deschide imediat XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`, cu numele cazului XML de mai sus drept selector. Inspectează XML-ul oferit cu același selector. Apoi deschide sursa Java la linia din legătură pentru a confirma clasa, aserțiunile și diagnosticul. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ
