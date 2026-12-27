@@ -2,6 +2,8 @@ package com.atf.governance;
 
 import atf.governance.ProjectScope;
 import atf.governance.evidence.CanonicalFiles;
+import atf.governance.evidence.OwnedProcesses;
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -9,15 +11,18 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /** Captures immutable audit inputs and writes dependency-free evidence. */
 final class QualityAuditInputs {
+    private static final Duration GIT_TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration GIT_CLEANUP_TIMEOUT = Duration.ofSeconds(5);
+
     final Path root;
     final String commit;
     final List<String> modules;
@@ -122,22 +127,38 @@ final class QualityAuditInputs {
     }
 
     static String git(Path root, String... arguments) throws Exception {
-        Files.createDirectories(root.resolve("target"));
-        Path log = Files.createTempFile(root.resolve("target"), "quality-git-", ".txt");
         List<String> command = new ArrayList<>(List.of("git"));
         command.addAll(List.of(arguments));
-        Process process = null;
-        try {
-            process = new ProcessBuilder(command).directory(root.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
-            require(process.waitFor(30, TimeUnit.SECONDS), "QUALITY-GIT", "Restore responsive local Git access before auditing.");
-            require(process.exitValue() == 0, "QUALITY-GIT", "Use a valid local Git checkout; inspect the Git failure before retrying.");
+        return git(new ProcessBuilder(command).directory(root.toFile()), GIT_TIMEOUT);
+    }
+
+    static String git(ProcessBuilder launcher, Duration timeout) throws Exception {
+        Path outputDirectory = launcher.directory().toPath().resolve("target");
+        Files.createDirectories(outputDirectory);
+        Path log = Files.createTempFile(outputDirectory, "quality-git-", ".txt");
+        try (Closeable removeLog = () -> Files.deleteIfExists(log)) {
+            Process process = launcher.redirectErrorStream(true).redirectOutput(log.toFile()).start();
+            awaitGit(process, timeout);
+            int exit = process.exitValue();
+            require(exit == 0, "QUALITY-GIT", "Use a valid local Git checkout. Git exited with code " + exit + ".");
             return Files.readString(log, StandardCharsets.UTF_8);
-        } finally {
-            if (process != null && process.isAlive()) {
-                process.destroyForcibly();
-            }
-            Files.deleteIfExists(log);
         }
+    }
+
+    private static void awaitGit(Process process, Duration timeout) throws IOException, InterruptedException {
+        IOException cleanupFailure = null;
+        try {
+            if (OwnedProcesses.waitFor(process, timeout, GIT_CLEANUP_TIMEOUT)) {
+                return;
+            }
+        } catch (IOException failed) {
+            cleanupFailure = failed;
+        }
+        IOException expired = failure("QUALITY-GIT", "Restore responsive local Git access before auditing.", null);
+        if (cleanupFailure != null) {
+            expired.addSuppressed(cleanupFailure);
+        }
+        throw expired;
     }
 
     static Map<String, Object> row(Object... pairs) {

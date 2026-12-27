@@ -448,3 +448,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Revizie activă pentru curățarea procesului Git al auditului</strong></summary>
+
+```yaml
+testChanges:
+  - id: AI-QUALITY-GIT-OUTPUT-CLEANUP-EN
+    status: ACTIVE
+    base: 399becb5ae665baabbd8bfc00c4bce81f9652a8a
+    expires: 2027-01-10
+    reason: Verify that a timed-out Git process releases its redirected output and that an output cleanup failure preserves the original Git error.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+  - id: AI-QUALITY-GIT-OUTPUT-CLEANUP-RO
+    status: ACTIVE
+    base: 0ba990c0ed33b4fd36a6d2e2241776f86910a092
+    expires: 2027-01-10
+    reason: Verifică eliberarea fișierului după expirarea procesului Git și păstrarea erorii Git inițiale când ștergerea eșuează.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
+      - atf-governance/src/test/resources/governance/test-method-inventory.txt
+```
+
+</details>

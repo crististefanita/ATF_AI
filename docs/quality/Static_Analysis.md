@@ -138,6 +138,8 @@ fiecare producător. Păstrează XML-ul nativ anterior în preexisting înaintea
 producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică și
 identitatea claselor de pornire față de compilarea copiei după fiecare fază.
 
+Fiecare comandă Git are un buget de execuție de 30 de secunde. După expirare, auditul acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de ștergerea fișierului temporar. O eroare de ștergere este atașată erorii Git inițiale. [Martorii de execuție și curățare](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274)
+
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ
 

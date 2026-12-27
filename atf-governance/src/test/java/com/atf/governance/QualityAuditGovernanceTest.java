@@ -5,18 +5,22 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -264,6 +268,102 @@ public class QualityAuditGovernanceTest {
         }));
         Assert.assertEquals(fixture.calls, List.of("governance"));
         Assert.assertTrue(Files.readString(fixture.output.resolve("run.json")).contains("\"status\":\"INCOMPLETE\""));
+    }
+
+    @Test
+    public void gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput() throws Exception {
+        Path owner = fixture.base.resolve("launcher.pid");
+        Path descendant = fixture.base.resolve("descendant.pid");
+        try {
+            IOException failed = Assert.expectThrows(IOException.class,
+                    () -> QualityAuditInputs.git(gitWitness("launcher"), Duration.ofSeconds(30)));
+            Assert.assertTrue(failed.getMessage().contains("QUALITY-GIT"), failed.toString());
+            Assert.assertTrue(failed.getMessage().contains("Restore responsive local Git access"), failed.toString());
+            Assert.assertEquals(failed.getSuppressed().length, 0, "Termination and output cleanup must complete");
+            Assert.assertTrue(Files.isRegularFile(owner), "The launcher was started");
+            Assert.assertTrue(Files.isRegularFile(descendant), "The descendant opened the inherited output");
+            Assert.assertFalse(witnessAlive(owner), "The launcher must have exited");
+            Assert.assertFalse(witnessAlive(descendant), "The descendant must have released the output");
+            try (Stream<Path> files = Files.list(fixture.project.resolve("target"))) {
+                Assert.assertFalse(files.anyMatch(GitWitness::isOutput), "Remove the released Git output");
+            }
+        } finally {
+            stopWitness(descendant);
+            stopWitness(owner);
+        }
+    }
+
+    @Test
+    public void gitExitRemainsPrimaryWhenDeletingOutputFails() throws Exception {
+        IOException failed = Assert.expectThrows(IOException.class,
+                () -> QualityAuditInputs.git(gitWitness("undeletable"), Duration.ofSeconds(30)));
+        Assert.assertTrue(failed.getMessage().contains("QUALITY-GIT"), failed.toString());
+        Assert.assertTrue(failed.getMessage().contains("Git exited with code 17"), failed.toString());
+        Assert.assertEquals(failed.getSuppressed().length, 1, "Keep the failed deletion as secondary evidence");
+        Assert.assertTrue(failed.getSuppressed()[0] instanceof FileSystemException, failed.toString());
+        Assert.assertTrue(failed.getSuppressed()[0].getMessage().contains("quality-git-"), failed.toString());
+    }
+
+    private ProcessBuilder gitWitness(String mode) throws Exception {
+        return new ProcessBuilder(GitWitness.command(fixture.base, mode)).directory(fixture.project.toFile());
+    }
+
+    private static boolean witnessAlive(Path marker) throws IOException {
+        return ProcessHandle.of(Long.parseLong(Files.readString(marker))).filter(ProcessHandle::isAlive).isPresent();
+    }
+
+    private static void stopWitness(Path marker) throws Exception {
+        if (Files.isRegularFile(marker)) {
+            var process = ProcessHandle.of(Long.parseLong(Files.readString(marker))).filter(ProcessHandle::isAlive);
+            if (process.isPresent()) {
+                process.get().destroyForcibly();
+                process.get().onExit().get(5, TimeUnit.SECONDS);
+            }
+        }
+    }
+
+    static final class GitWitness {
+        static boolean isOutput(Path file) {
+            return file.getFileName().toString().startsWith("quality-git-");
+        }
+
+        static List<String> command(Path base, String mode) throws Exception {
+            String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
+            Path java = Path.of(System.getProperty("java.home"), "bin", executable);
+            Path classes = Path.of(GitWitness.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            return List.of(java.toString(), "-cp", classes.toString(), GitWitness.class.getName(), base.toString(), mode);
+        }
+
+        public static void main(String[] args) throws Exception {
+            Path base = Path.of(args[0]);
+            switch (args[1]) {
+                case "launcher" -> {
+                    Files.writeString(base.resolve("launcher.pid"), Long.toString(ProcessHandle.current().pid()));
+                    Process child = new ProcessBuilder(command(base, "descendant")).inheritIO().start();
+                    child.waitFor();
+                }
+                case "descendant" -> {
+                    System.out.println("Inherited Git output is open.");
+                    Files.writeString(base.resolve("descendant.pid"), Long.toString(ProcessHandle.current().pid()));
+                    Thread.sleep(Duration.ofSeconds(60));
+                }
+                case "undeletable" -> {
+                    Path log;
+                    try (Stream<Path> files = Files.list(Path.of("target"))) {
+                        log = files.filter(GitWitness::isOutput).findFirst().orElseThrow();
+                    }
+                    if (System.getProperty("os.name").startsWith("Windows")) {
+                        Files.setAttribute(log, "dos:readonly", true);
+                    } else {
+                        Files.delete(log);
+                        Files.createDirectory(log);
+                        Files.writeString(log.resolve("retained"), "Deletion witness");
+                    }
+                    System.exit(17);
+                }
+                default -> throw new IllegalArgumentException("Unknown Git witness mode");
+            }
+        }
     }
 
     private static void reject(String code, org.testng.Assert.ThrowingRunnable action) {
