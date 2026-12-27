@@ -132,9 +132,9 @@ that producer; a successful process cannot reuse an old report. It also checks
 that the bootstrap classes still match the compiled checkout after each phase.
 
 <a id="git-audit-process-failures"></a>
-### Git audit process failures
+### Audit process and report failures
 
-Use this route when the audit emits `QUALITY-GIT`. The [Git launcher](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) sets a 30-second execution budget. After a timeout it allows up to five seconds for confirmed termination of the launcher and its observed descendants before temporary output cleanup.
+Use the Git cases when the audit emits `QUALITY-GIT`. The [Git launcher](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) sets a 30-second execution budget. After a timeout it allows up to five seconds for confirmed termination of the launcher and its observed descendants before temporary output cleanup.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -155,7 +155,10 @@ flowchart LR
 
 - **Git reaches its deadline with output still open.** XML case `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirms descendant termination and output release.
 - **Git exits with code 17 and deletion fails.** XML case `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) preserves the Git exit as the primary failure.
-- **The audit lacks a fresh analyzer report.** XML case `missingNativeOutputsCannotReuseArchivedReports`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuses reuse of an archived report.
+
+<a id="missing-fresh-analyzer-report"></a>
+
+**The audit lacks a fresh analyzer report (`QUALITY-REPORT`).** XML case `missingNativeOutputsCannotReuseArchivedReports`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuses reuse of an archived report.
 
 Use `read-edition-receipt` to read the entry in `qualification.json` for branch `main` (EN) or `main_RO` (RO). Open the original full-suite XML next, `native/atf-governance/TEST-TestSuite.xml`, with the XML case name above as the selector. Inspect the offered XML with that same selector. Then open Java at the line in its link to confirm the class, assertions and diagnostic. If the offered XML has a different SHA-256 from the one recorded for that file, reject it even when the case passes. A focused result belongs to its own execution. To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
 

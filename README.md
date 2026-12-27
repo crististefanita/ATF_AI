@@ -17,6 +17,8 @@ Seven modules separate reusable contracts, execution, reporting and verification
 | [atf-governance](atf-governance/README.md) | Source, dependency and documentation rules with independent contracts. [Missing documentation links and repair evidence](docs/governance/guides/Failure_Diagnostics.md#message-structure) · [Git audit failures](docs/quality/Static_Analysis.md#git-audit-process-failures) |
 | [atf-tests](atf-tests/README.md) | Application helpers, product components and existing journeys |
 
+[Missing analyzer report](docs/quality/Static_Analysis.md#missing-fresh-analyzer-report)
+
 <a id="technology-stack"></a>
 <details>
 <summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
