@@ -113,6 +113,20 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 
 Pentru `INCOMPLETE`, consultă `prepare.log` sau `governance.log`. Arhiva păstrează XML-urile originale TestNG și Surefire disponibile din rulare, inclusiv un raport care nu poate fi citit. Dacă lipsește fișa de calificare, deschide pasul de calificare în jurnalul jobului.
 
+<a id="read-edition-receipt"></a>
+<a id="read-one-edition-entry"></a>
+
+### Citirea intrării pentru o ediție
+
+Pentru citirea directă din `qualification.json`, setează `$bundle` la directorul de calificare extras. Setează `$branch` la `main` pentru EN sau `main_RO` pentru RO.
+
+~~~powershell
+node tools/testing/run.mjs read-edition-receipt "$bundle" "$branch"
+~~~
+
+Comanda întoarce intrarea înregistrată pentru ramură și starea recipisei. Folosește auditul complet de mai jos pentru a verifica reviziile și fișierele originale.
+
+
 <details>
 <summary><strong>Verifică din nou calificarea și compară verdictul salvat</strong></summary>
 

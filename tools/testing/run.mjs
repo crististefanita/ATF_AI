@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {resolvePlan, sourceDigest} from './catalog.mjs';
-import {qualifyEditions, verifyEditionQualification} from './edition-qualification.mjs';
+import {qualifyEditions, readEditionReceiptEntry, verifyEditionQualification} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, nodeStepStatus, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
@@ -285,6 +285,13 @@ async function main(args) {
   const [profile, mode] = args;
   if (profile === 'qualify-editions') {
     return qualifyEditions(projectRoot, args.slice(1), {git, isolate, spawnTool, toolchain, classifyStep});
+  }
+  if (profile === 'read-edition-receipt') {
+    if (args.length !== 3) {
+      throw new Error('Usage: node tools/testing/run.mjs read-edition-receipt <directory> <main|main_RO>');
+    }
+    console.log(JSON.stringify(await readEditionReceiptEntry(mode, args[2]), null, 2));
+    return 0;
   }
   if (profile === 'verify-editions') {
     if (args.length < 4 || args.length > 5) {

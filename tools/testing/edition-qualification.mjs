@@ -110,17 +110,32 @@ async function verifyEditionFiles(root, edition) {
   return cases;
 }
 
-export async function verifyEditionQualification(root, english, romanian) {
-  const commits = [english, romanian];
-  if (english === romanian || commits.some(commit => !/^[a-f0-9]{40}$/.test(commit ?? ''))) {
-    throw new Error('Supply two distinct full edition commit IDs');
-  }
+async function readQualificationReceipt(root) {
   const filename = path.join(root, 'qualification.json');
   if (!(await lstat(root)).isDirectory() || !(await lstat(filename)).isFile()) {
     throw new Error('Qualification must have an ordinary directory and receipt');
   }
   const receiptBytes = await readFile(filename);
   const receipt = JSON.parse(receiptBytes.toString('utf8'));
+  return {receipt, qualificationSha256: createHash('sha256').update(receiptBytes).digest('hex')};
+}
+
+export async function readEditionReceiptEntry(root, branch) {
+  if (!branches.includes(branch)) throw new Error('Edition branch must be main or main_RO');
+  const {receipt, qualificationSha256} = await readQualificationReceipt(root);
+  const entries = Array.isArray(receipt?.editions) ? receipt.editions.filter(edition => edition?.branch === branch) : [];
+  if (receipt?.schemaVersion !== 1 || entries.length !== 1) {
+    throw new Error(branch + ' · Expected one edition entry in the qualification receipt');
+  }
+  return {qualificationStatus: receipt.status, qualificationSha256, edition: entries[0]};
+}
+
+export async function verifyEditionQualification(root, english, romanian) {
+  const commits = [english, romanian];
+  if (english === romanian || commits.some(commit => !/^[a-f0-9]{40}$/.test(commit ?? ''))) {
+    throw new Error('Supply two distinct full edition commit IDs');
+  }
+  const {receipt, qualificationSha256} = await readQualificationReceipt(root);
   if (receipt.schemaVersion !== 1 || receipt.status !== 'PASSED' || !Array.isArray(receipt.editions)
     || receipt.editions.length !== branches.length
     || receipt.editions.some((edition, index) => edition.branch !== branches[index] || edition.status !== 'PASSED'
@@ -133,7 +148,6 @@ export async function verifyEditionQualification(root, english, romanian) {
     && !isDeepStrictEqual(receipt.invocationComparison, {status: 'MATCHED', differences: []}))) {
     throw new Error('Saved qualification comparison differs from original Surefire cases');
   }
-  const qualificationSha256 = createHash('sha256').update(receiptBytes).digest('hex');
   return {status: 'VERIFIED', qualificationSha256, editions: receipt.editions.map(({branch, commit}, index) =>
     ({branch, commit, cases: invocations[index].length}))};
 }

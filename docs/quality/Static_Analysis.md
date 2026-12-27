@@ -166,7 +166,7 @@ flowchart LR
 | Git se încheie cu codul 17 și ștergerea eșuează | [Păstrează ieșirea Git drept cauză principală](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) |
 | Auditul nu primește un raport nou | [Refuză reutilizarea raportului arhivat](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) |
 
-Selectează direct intrarea ediției în `qualification.json` după numele ramurii (`main` pentru EN sau `main_RO` pentru RO). Caută clasa și metoda din testul indicat în XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`, listat pentru acea ramură. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
+Folosește `read-edition-receipt` pentru intrarea din `qualification.json` a ramurii `main` (EN) sau `main_RO` (RO). Caută clasa și metoda din testul indicat în XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`, listat pentru acea ramură. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ
