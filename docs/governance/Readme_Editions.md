@@ -108,6 +108,19 @@ The [edition audit test](../../tools/testing/run.test.mjs#L219) verifies the ori
 
 For `INCOMPLETE`, read `prepare.log` or `governance.log`. The archive keeps the original TestNG and Surefire XML available from the run, including an unreadable report. If the qualification receipt is absent, open the qualification step in the job log.
 
+<a id="read-edition-receipt"></a>
+
+### Read one edition entry
+
+For the direct lookup in `qualification.json`, set `$bundle` to the extracted qualification directory. Set `$branch` to `main` for EN or `main_RO` for RO.
+
+~~~powershell
+node tools/testing/run.mjs read-edition-receipt "$bundle" "$branch"
+~~~
+
+The command returns the entry recorded for that branch and the receipt status. Use the full audit below to verify the revisions and the original files.
+
+
 <details>
 <summary><strong>Recheck the qualification and compare the saved verdict</strong></summary>
 

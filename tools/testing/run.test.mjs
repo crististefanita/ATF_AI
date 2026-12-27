@@ -262,6 +262,28 @@ test('edition audit verifies the pinned pair and refuses changed or substituted 
   assert.equal(staleAudit.status, 1);
   assert.match(JSON.parse(staleAudit.stdout).diagnostic, /Saved audit does not match/);
 
+  const lookup = branch => spawnSync(process.execPath,
+    [fileURLToPath(new URL('./run.mjs', import.meta.url)), 'read-edition-receipt', root, branch],
+    {encoding: 'utf8', windowsHide: true});
+  for (const [index, branch] of ['main', 'main_RO'].entries()) {
+    const entry = lookup(branch);
+    assert.equal(entry.status, 0, entry.stderr);
+    assert.deepEqual(JSON.parse(entry.stdout), {
+      qualificationStatus: 'PASSED', qualificationSha256: substituted.qualificationSha256, edition: editions[index]
+    });
+  }
+  const wrongSelector = lookup('TIMEOUT');
+  assert.equal(wrongSelector.status, 1);
+  assert.match(wrongSelector.stderr, /Edition branch must be main or main_RO/);
+  editions.push(editions[0]);
+  await save();
+  const duplicate = lookup('main');
+  assert.equal(duplicate.status, 1);
+  assert.match(duplicate.stderr, /Expected one edition entry/);
+  editions.pop();
+  await save();
+
+
   await writeFile(path.join(root, 'main_RO', nativePath), xml.replace('smoke', 'other'));
   await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
   const cli = auditCli();
