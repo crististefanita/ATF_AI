@@ -166,7 +166,7 @@ flowchart LR
 | Git se încheie cu codul 17 și ștergerea eșuează | [Păstrează ieșirea Git drept cauză principală](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) |
 | Auditul nu primește un raport nou | [Refuză reutilizarea raportului arhivat](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) |
 
-În dosarul de calificare, deschide XML-ul Surefire original indicat pentru ediția cerută. Identifică exact clasa și metoda și verifică XML-ul față de recipisă. Un caz trecut într-o rulare focalizată aparține acelei execuții. [Auditează dosarul de calificare](../governance/Readme_Editions.md#audit-downloaded-evidence)
+În `qualification.json`, alege `main` (EN) sau `main_RO` (RO). Pentru suita completă, caută exact clasa și metoda în XML-ul original `native/atf-governance/TEST-TestSuite.xml` din lista ramurii. [Verifică XML-ul față de recipisă](../governance/Readme_Editions.md#audit-downloaded-evidence). Un caz trecut într-o rulare focalizată aparține acelei execuții.
 
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ
