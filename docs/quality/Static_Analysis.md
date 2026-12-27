@@ -139,9 +139,10 @@ producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică
 identitatea claselor de pornire față de compilarea copiei după fiecare fază.
 
 <a id="git-audit-process-failures"></a>
-### Erori ale procesului Git în audit
+<a id="audit-process-and-report-failures"></a>
+### Erori de proces și de raport în audit
 
-Urmează acest traseu când auditul emite `QUALITY-GIT`. [Lansatorul Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) stabilește un buget de execuție de 30 de secunde. După expirare, acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de curățarea ieșirii temporare.
+Consultă cazurile Git când auditul emite `QUALITY-GIT`. [Lansatorul Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) stabilește un buget de execuție de 30 de secunde. După expirare, acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de curățarea ieșirii temporare.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -162,7 +163,10 @@ flowchart LR
 
 - **Comanda Git expiră cu ieșirea încă deschisă.** Caz XML `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirmă oprirea descendentului și eliberarea ieșirii.
 - **Git se încheie cu codul 17 și ștergerea eșuează.** Caz XML `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) păstrează ieșirea Git drept cauză principală.
-- **Auditul nu primește un raport nou.** Caz XML `missingNativeOutputsCannotReuseArchivedReports`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuză reutilizarea raportului arhivat.
+
+<a id="missing-fresh-analyzer-report"></a>
+
+**Auditul nu primește un raport nou (`QUALITY-REPORT`).** Caz XML `missingNativeOutputsCannotReuseArchivedReports`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuză reutilizarea raportului arhivat.
 
 Folosește `read-edition-receipt` pentru intrarea din `qualification.json` a ramurii `main` (EN) sau `main_RO` (RO). Deschide imediat XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`, cu numele cazului XML de mai sus drept selector. Inspectează XML-ul oferit cu același selector. Apoi deschide sursa Java la linia din legătură pentru a confirma clasa, aserțiunile și diagnosticul. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
