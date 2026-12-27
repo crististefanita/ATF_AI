@@ -138,7 +138,35 @@ fiecare producător. Păstrează XML-ul nativ anterior în preexisting înaintea
 producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică și
 identitatea claselor de pornire față de compilarea copiei după fiecare fază.
 
-Fiecare comandă Git are un buget de execuție de 30 de secunde. După expirare, auditul acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de ștergerea fișierului temporar. O eroare de ștergere este atașată erorii Git inițiale. [Martorii de execuție și curățare](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274)
+<a id="git-audit-process-failures"></a>
+### Erori ale procesului Git în audit
+
+Urmează acest traseu când auditul emite `QUALITY-GIT`. [Lansatorul Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) stabilește un buget de execuție de 30 de secunde. După expirare, acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de curățarea ieșirii temporare.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Run["Comandă Git"] -->|expirare| Stop["Oprire procese"]
+    Run -->|ieșire nenulă| Result["Diagnostic principal"]
+    Stop -->|păstrează expirarea| Result
+    Result -->|atașează| Cleanup["Eroare de curățare"]
+```
+
+<details>
+<summary><strong>Legendă — rezultat și curățare</strong></summary>
+
+- Expirarea și ieșirea nenulă au trasee separate. Expirarea rămâne cauza principală cât timp auditul oprește arborele de procese.
+- Dacă Git a eșuat deja și ștergerea ieșirii temporare eșuează la rândul ei, eroarea de ștergere este atașată cauzei inițiale.
+
+</details>
+
+| Condiție observată | Martor executabil |
+| --- | --- |
+| Comanda Git expiră cu ieșirea încă deschisă | [Confirmă oprirea descendentului și eliberarea ieșirii](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) |
+| Git se încheie cu codul 17 și ștergerea eșuează | [Păstrează ieșirea Git drept cauză principală](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) |
+| Auditul nu primește un raport nou | [Refuză reutilizarea raportului arhivat](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) |
+
+În dosarul de calificare, deschide XML-ul Surefire original indicat pentru ediția cerută. Identifică exact clasa și metoda și verifică XML-ul față de recipisă. Un caz trecut într-o rulare focalizată aparține acelei execuții. [Auditează dosarul de calificare](../governance/Readme_Editions.md#audit-downloaded-evidence)
 
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ

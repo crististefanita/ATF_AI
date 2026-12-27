@@ -15,7 +15,7 @@ Cele șapte module separă contractele reutilizabile, execuția, raportarea și 
 | [atf-playwright](atf-playwright/README.md) | Implementarea contractului UI prin Playwright |
 | [atf-selenium](atf-selenium/README.md) | Implementarea contractului UI prin Selenium |
 | [atf-reporting](atf-reporting/README.md) | Adaptoare de raportare TestNG și publicare agregată |
-| [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente. [Linkuri lipsă în documentație și proba remedierii](docs/governance/guides/Failure_Diagnostics.md#message-structure) |
+| [atf-governance](atf-governance/README.md) | Reguli pentru surse, dependențe și documentație, cu contracte independente. [Linkuri lipsă și proba remedierii](docs/governance/guides/Failure_Diagnostics.md#message-structure) · [Erori Git în audit](docs/quality/Static_Analysis.md#git-audit-process-failures) |
 | [atf-tests](atf-tests/README.md) | Helpere, componente ale produsului și scenarii existente |
 
 <a id="technology-stack"></a>
