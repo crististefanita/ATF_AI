@@ -131,6 +131,8 @@ each producer. It preserves earlier native XML under preexisting before starting
 that producer; a successful process cannot reuse an old report. It also checks
 that the bootstrap classes still match the compiled checkout after each phase.
 
+Each Git command has a 30-second execution budget. After a timeout, the audit allows up to five seconds to confirm the launcher and its observed descendants have stopped before deleting their temporary output. A deletion failure is attached to the original Git failure. [Process and cleanup witnesses](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274)
+
 ### Native audit outcomes
 
 | Native outcome | Audit status | Exit |
