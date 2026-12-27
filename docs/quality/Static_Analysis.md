@@ -153,11 +153,11 @@ flowchart LR
 
 </details>
 
-- **Git reaches its deadline with output still open.** [`gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirms descendant termination and output release.
-- **Git exits with code 17 and deletion fails.** [`gitExitRemainsPrimaryWhenDeletingOutputFails`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) preserves the Git exit as the primary failure.
-- **The audit lacks a fresh analyzer report.** [`missingNativeOutputsCannotReuseArchivedReports`](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuses reuse of an archived report.
+- **Git reaches its deadline with output still open.** XML case `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirms descendant termination and output release.
+- **Git exits with code 17 and deletion fails.** XML case `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) preserves the Git exit as the primary failure.
+- **The audit lacks a fresh analyzer report.** XML case `missingNativeOutputsCannotReuseArchivedReports`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuses reuse of an archived report.
 
-Use `read-edition-receipt` to read the entry in `qualification.json` for branch `main` (EN) or `main_RO` (RO). Open the case named above in the branch’s original full-suite XML, `native/atf-governance/TEST-TestSuite.xml`. Then read the linked Java test to confirm its class, assertions and diagnostic. If the offered XML has a different SHA-256 from the one recorded for that file, reject it even when the case passes. A focused result belongs to its own execution. To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
+Use `read-edition-receipt` to read the entry in `qualification.json` for branch `main` (EN) or `main_RO` (RO). Open the original full-suite XML next, `native/atf-governance/TEST-TestSuite.xml`, with the XML case name above as the selector. Inspect the offered XML with that same selector. Then open Java at the line in its link to confirm the class, assertions and diagnostic. If the offered XML has a different SHA-256 from the one recorded for that file, reject it even when the case passes. A focused result belongs to its own execution. To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 ### Native audit outcomes
 
