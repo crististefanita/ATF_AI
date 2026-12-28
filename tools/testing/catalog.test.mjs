@@ -25,6 +25,8 @@ test('named profiles resolve to owned commands and reproducible source hashes', 
       assert.ok(['mvn', 'node', 'java'].includes(step.command));
       assert.equal(step.timeoutMinutes, step.id === 'quality' ? 130 : 60, step.id);
       assert.ok(step.sources.length > 0);
+      assert.ok(step.sources.some(source => source.path === 'docs/testing/ATF_TestingStrategy.md'));
+      assert.ok(step.sources.every(source => source.path !== 'docs/testing/Testing.md'));
       assert.equal(new Set(step.sources.map(source => source.path)).size, step.sources.length);
       for (const source of step.sources) {
         assert.ok(!path.isAbsolute(source.path) && !source.path.includes('\\'));

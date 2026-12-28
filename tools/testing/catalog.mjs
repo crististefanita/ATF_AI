@@ -11,7 +11,7 @@ const browserModules = ['atf-playwright', 'atf-selenium', 'atf-reporting', 'atf-
 const reportingReactor = ['atf-core', 'atf-playwright', 'atf-selenium', 'atf-reporting'];
 const governanceReactor = modules.filter(module => module !== 'atf-tests');
 const nodeRoots = ['tools', 'atf-governance/tools', 'atf-atlas/governance'];
-const testingStrategy = 'docs/testing/Testing.md';
+const testingStrategy = 'docs/testing/ATF_TestingStrategy.md';
 const commandCookbook = 'docs/testing/execution/Testing_Commands.md';
 const governanceModule = 'atf-governance';
 const qualityClass = 'com.atf.governance.QualityAudit';
