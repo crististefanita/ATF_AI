@@ -134,7 +134,7 @@ that the bootstrap classes still match the compiled checkout after each phase.
 <a id="git-audit-process-failures"></a>
 ### Audit process and report failures
 
-Use the Git cases when the audit emits `QUALITY-GIT`. The [Git invocation](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L129) sets a 30-second execution budget. After a timeout it allows up to five seconds for confirmed termination of the launcher and its observed descendants before temporary output cleanup.
+Use the Git cases when the audit emits `QUALITY-GIT`. The [Git invocation](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L134) sets a 30-second execution budget. After a timeout, stopping the launcher and its observed descendants and releasing the temporary output share a five-second cleanup budget.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -150,6 +150,8 @@ flowchart LR
 
 - The deadline and the nonzero exit are separate paths. The deadline stays primary while the audit stops the process tree.
 - If Git has already failed and temporary output deletion also fails, that deletion error is attached to the original failure.
+- After a Windows timeout, retry a generic `FileSystemException` on the temporary output within the remaining budget.
+- A different error or an exhausted budget leaves the first deletion error attached to the timeout.
 
 </details>
 

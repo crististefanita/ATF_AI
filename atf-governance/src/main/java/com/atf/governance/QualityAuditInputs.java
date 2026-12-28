@@ -4,8 +4,10 @@ import atf.governance.ProjectScope;
 import atf.governance.evidence.CanonicalFiles;
 import atf.governance.evidence.OwnedProcesses;
 import java.io.Closeable;
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
@@ -16,12 +18,15 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /** Captures immutable audit inputs and writes dependency-free evidence. */
 final class QualityAuditInputs {
     private static final Duration GIT_TIMEOUT = Duration.ofSeconds(30);
     private static final Duration GIT_CLEANUP_TIMEOUT = Duration.ofSeconds(5);
+    private static final long GIT_DELETE_POLL_NANOS = TimeUnit.MILLISECONDS.toNanos(50);
 
     final Path root;
     final String commit;
@@ -135,30 +140,85 @@ final class QualityAuditInputs {
     static String git(ProcessBuilder launcher, Duration timeout) throws Exception {
         Path outputDirectory = launcher.directory().toPath().resolve("target");
         Files.createDirectories(outputDirectory);
-        Path log = Files.createTempFile(outputDirectory, "quality-git-", ".txt");
-        try (Closeable removeLog = () -> Files.deleteIfExists(log)) {
-            Process process = launcher.redirectErrorStream(true).redirectOutput(log.toFile()).start();
-            awaitGit(process, timeout);
+        try (GitOutput output = new GitOutput(Files.createTempFile(outputDirectory, "quality-git-", ".txt"))) {
+            Process process = launcher.redirectErrorStream(true).redirectOutput(output.file.toFile()).start();
+            output.await(process, timeout);
             int exit = process.exitValue();
             require(exit == 0, "QUALITY-GIT", "Use a valid local Git checkout. Git exited with code " + exit + ".");
-            return Files.readString(log, StandardCharsets.UTF_8);
+            return Files.readString(output.file, StandardCharsets.UTF_8);
         }
     }
 
-    private static void awaitGit(Process process, Duration timeout) throws IOException, InterruptedException {
-        IOException cleanupFailure = null;
-        try {
-            if (OwnedProcesses.waitFor(process, timeout, GIT_CLEANUP_TIMEOUT)) {
-                return;
+    private static final class GitOutput implements Closeable {
+        private final Path file;
+        private boolean timedOut;
+        private long cleanupDeadline;
+
+        private GitOutput(Path file) {
+            this.file = file;
+        }
+
+        private void await(Process process, Duration timeout) throws IOException, InterruptedException {
+            // Both process termination and output release spend the time after the same Git deadline.
+            cleanupDeadline = System.nanoTime() + timeout.toNanos() + GIT_CLEANUP_TIMEOUT.toNanos();
+            IOException cleanupFailure = null;
+            try {
+                if (OwnedProcesses.waitFor(process, timeout, GIT_CLEANUP_TIMEOUT)) {
+                    return;
+                }
+            } catch (IOException failed) {
+                cleanupFailure = failed;
             }
-        } catch (IOException failed) {
-            cleanupFailure = failed;
+            timedOut = true;
+            IOException expired = failure("QUALITY-GIT", "Restore responsive local Git access before auditing.", null);
+            if (cleanupFailure != null) {
+                expired.addSuppressed(cleanupFailure);
+            }
+            throw expired;
         }
-        IOException expired = failure("QUALITY-GIT", "Restore responsive local Git access before auditing.", null);
-        if (cleanupFailure != null) {
-            expired.addSuppressed(cleanupFailure);
+
+        @Override
+        public void close() throws IOException {
+            if (timedOut && cleanupDeadline - System.nanoTime() <= 0) {
+                throw new IOException("Git cleanup deadline expired before deleting " + file);
+            }
+            try {
+                Files.deleteIfExists(file);
+            } catch (FileSystemException failed) {
+                // Windows NIO exposes sharing violations as a generic FileSystemException.
+                if (!timedOut || File.separatorChar != '\\' || failed.getClass() != FileSystemException.class) {
+                    throw failed;
+                }
+                retryDeletion(failed);
+            }
         }
-        throw expired;
+
+        private void retryDeletion(FileSystemException first) throws IOException {
+            for (long remaining = cleanupDeadline - System.nanoTime(); remaining > 0;
+                    remaining = cleanupDeadline - System.nanoTime()) {
+                try {
+                    TimeUnit.NANOSECONDS.sleep(Math.min(remaining, GIT_DELETE_POLL_NANOS));
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    first.addSuppressed(interrupted);
+                    break;
+                }
+                if (cleanupDeadline - System.nanoTime() <= 0) {
+                    break;
+                }
+                try {
+                    Files.deleteIfExists(file);
+                    return;
+                } catch (IOException failed) {
+                    if (!(failed instanceof FileSystemException next) || next.getClass() != FileSystemException.class
+                            || !Objects.equals(first.getReason(), next.getReason())) {
+                        first.addSuppressed(failed);
+                        break;
+                    }
+                }
+            }
+            throw first;
+        }
     }
 
     static Map<String, Object> row(Object... pairs) {
