@@ -108,20 +108,11 @@ Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată
 
 ### Rularea verificărilor
 
-Din rădăcina proiectului, [previzualizează planul testelor locale](execution/Testing_Commands.md#preview-local-plan). Pentru rularea independentă folosește un checkout Git curat, cu modificările înregistrate. Pregătește utilitarele conform [ghidului comenzilor](execution/Testing_Commands.md#standalone-execution).
+Pregătește utilitarele conform [precondițiilor rulării independente](execution/Testing_Commands.md#standalone-execution). Lucrează din rădăcina unui checkout Git curat, cu modificările înregistrate.
 
-<details>
-<summary>Selecția locală și verificarea rulării</summary>
+[Previzualizează sau rulează profilul local](execution/Testing_Commands.md#preview-local-plan) pentru verificarea de bază. Folosește [rețeta pentru componente](execution/Testing_Commands.md#run-component-profile) pentru contractele la acest nivel. [Verifică dovezile rulării](execution/Testing_Commands.md#verify-run-evidence) cu identificatorul afișat la execuție.
 
-```powershell
-node tools/testing/run.mjs local
-node tools/testing/run.mjs component
-node tools/testing/run.mjs --verify $runId
-```
-
-</details>
-
-Atribuie lui `$runId` identificatorul afișat la rulare înainte de a verifica dovezile. Pentru o schimbare izolată, folosește [rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau [rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei copii de validare.
+Pentru o schimbare izolată, folosește [rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau [rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei copii de validare.
 
 Pregătește browserul selectat și fixează versiunea runtime-ului înainte de `node tools/testing/run.mjs browser`. [Ghidul comenzilor](execution/Testing_Commands.md) descrie selecțiile native API și UI, precondițiile browserelor și acceptanța aplicației.
 

@@ -67,19 +67,39 @@ execuției. Planul și manifestul consemnează limita fiecărei etape.
 <a id="preview-local-plan"></a>
 
 <details>
-<summary><strong>Inspectează un plan de încredere și execută un profil menținut</strong></summary>
+<summary><strong>Previzualizează și rulează profilul local</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
+```
+
+</details>
+
+<a id="run-component-profile"></a>
+
+<details>
+<summary><strong>Rulează profilul unitar sau de componentă</strong></summary>
+
+```powershell
 node tools/testing/run.mjs unit
 node tools/testing/run.mjs component
+```
+
+</details>
+
+<details>
+<summary><strong>Verificarea completă și selecția de browser</strong></summary>
+
+```powershell
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
 ```
 
 </details>
+
+<a id="verify-run-evidence"></a>
 
 <details>
 <summary><strong>Verifică dovezile unei rulări existente</strong></summary>
