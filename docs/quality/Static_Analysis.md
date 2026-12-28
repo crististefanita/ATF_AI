@@ -134,7 +134,7 @@ that the bootstrap classes still match the compiled checkout after each phase.
 <a id="git-audit-process-failures"></a>
 ### Audit process and report failures
 
-Use the Git cases when the audit emits `QUALITY-GIT`. The [Git launcher](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) sets a 30-second execution budget. After a timeout it allows up to five seconds for confirmed termination of the launcher and its observed descendants before temporary output cleanup.
+Use the Git cases when the audit emits `QUALITY-GIT`. The [Git invocation](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L129) sets a 30-second execution budget. After a timeout it allows up to five seconds for confirmed termination of the launcher and its observed descendants before temporary output cleanup.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -153,8 +153,10 @@ flowchart LR
 
 </details>
 
-- **Git reaches its deadline with output still open.** XML case `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirms descendant termination and output release. A failure reports `UTC`, `launcher.pid` and `descendant.pid` so a Windows file trace can distinguish the fixture processes.
+- **Git reaches its deadline with output still open.** XML case `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) checks descendant termination and output release. On failure, the XML records `UTC`, `launcher.pid` and `descendant.pid`.
 - **Git exits with code 17 and deletion fails.** XML case `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L302) preserves the Git exit as the primary failure.
+
+For a Windows sharing violation, match the exact path in the XML to the rejected operation in the `ETW` trace from that run. Follow the file object opened without delete sharing to its `Cleanup` event. The event PID identifies the process that closed its final handle.
 
 <a id="missing-fresh-analyzer-report"></a>
 
