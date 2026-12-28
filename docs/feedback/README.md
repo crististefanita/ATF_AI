@@ -488,6 +488,22 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
+  - id: AI-QUALITY-GIT-WITNESS-IDENTITY-EN
+    status: ACTIVE
+    base: f8d4e226f6ffc6b7d99dece38976acf7e6b93dc9
+    expires: 2027-01-10
+    reason: Retain the timeout witness process markers and UTC at failure while preserving the original exception oracle.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
+  - id: AI-QUALITY-GIT-WITNESS-IDENTITY-RO
+    status: ACTIVE
+    base: 677fc887eaf03d724fec9e63e3ab2421b72ca5c2
+    expires: 2027-01-10
+    reason: Păstrează markerii proceselor martor și ora UTC la eșec, cu aceeași aserțiune asupra excepțiilor.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
 ```
 
 </details>
