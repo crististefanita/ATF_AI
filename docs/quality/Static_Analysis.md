@@ -154,7 +154,7 @@ flowchart LR
 </details>
 
 - **Git reaches its deadline with output still open.** XML case `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirms descendant termination and output release.
-- **Git exits with code 17 and deletion fails.** XML case `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) preserves the Git exit as the primary failure.
+- **Git exits with code 17 and deletion fails.** XML case `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L300) preserves the Git exit as the primary failure.
 
 <a id="missing-fresh-analyzer-report"></a>
 

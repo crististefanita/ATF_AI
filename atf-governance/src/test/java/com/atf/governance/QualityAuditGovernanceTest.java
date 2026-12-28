@@ -279,7 +279,10 @@ public class QualityAuditGovernanceTest {
                     () -> QualityAuditInputs.git(gitWitness("launcher"), Duration.ofSeconds(30)));
             Assert.assertTrue(failed.getMessage().contains("QUALITY-GIT"), failed.toString());
             Assert.assertTrue(failed.getMessage().contains("Restore responsive local Git access"), failed.toString());
-            Assert.assertEquals(failed.getSuppressed().length, 0, "Termination and output cleanup must complete");
+            Throwable[] suppressed = failed.getSuppressed();
+            Assert.assertEquals(suppressed.length, 0,
+                    "Termination and output cleanup must complete. Suppressed exceptions "
+                            + Stream.of(suppressed).map(error -> error.getClass().getName() + ": " + error.getMessage()).toList());
             Assert.assertTrue(Files.isRegularFile(owner), "The launcher was started");
             Assert.assertTrue(Files.isRegularFile(descendant), "The descendant opened the inherited output");
             Assert.assertFalse(witnessAlive(owner), "The launcher must have exited");

@@ -472,6 +472,22 @@ testChanges:
     paths:
       - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
       - atf-governance/src/test/resources/governance/test-method-inventory.txt
+  - id: AI-QUALITY-GIT-SECONDARY-DIAGNOSTIC-EN
+    status: ACTIVE
+    base: 651d4a95320cbce500d02098072d4163e7a1ac00
+    expires: 2027-01-10
+    reason: Show the type and message of any secondary Git timeout failure while retaining the zero-exception oracle.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
+  - id: AI-QUALITY-GIT-SECONDARY-DIAGNOSTIC-RO
+    status: ACTIVE
+    base: a2139234ae7e38ec6d9ae6523d937797566fb04b
+    expires: 2027-01-10
+    reason: Afișează tipul și mesajul oricărei excepții secundare la expirarea Git și păstrează aserțiunea care cere zero excepții.
+    proof: 'mvn -B -ntp -pl atf-governance -am -Dtest=TestChangeGovernanceTest,QualityAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java
 ```
 
 </details>
