@@ -17,7 +17,7 @@ Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează țint
 | Pregătești un browser real pentru fixture-urile locale | [Pregătirea browserelor](#browser-preparation-and-checks) |
 | Consulți sau publici dovezile Extent | [Acceptanța raportării](#reporting-acceptance) |
 | Califici ambele ediții ale documentației | [Calificarea perechii EN/RO](../../governance/Readme_Editions.md#paired-edition-qualification) |
-| Verifici pachetul unei rulări existente | [Execuție independentă](#standalone-execution) |
+| Verifici pachetul unei rulări existente | [Verifică dovezile rulării](#verify-run-evidence) |
 | Măsori acoperirea execuției Java | [Acoperire](#coverage-audit) |
 
 <a id="standalone-execution"></a>
@@ -112,7 +112,7 @@ node tools/testing/run.mjs --verify $runId
 </details>
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
-la nivelul respectiv din [inventarul revizuit](../Testing.md#local-test-classification).
+la nivelul respectiv din [inventarul revizuit](../ATF_TestingStrategy.md#local-test-classification).
 Testele pe pagini locale în browser și scenariile aplicației au puncte de intrare separate.
 
 Planul `all` rulează `coverage`, `node`, `quality-bootstrap`, `quality` și
