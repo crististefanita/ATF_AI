@@ -3,7 +3,7 @@
 
 Choose the evidence that matches the claim. Start with the narrowest observable behavior, then add browser or application proof when the claim crosses that boundary.
 
-Use the [Testing Guide](ATF_TestingGuide.md#test-matrix) to find the runnable selection and evidence for the proof you need.
+Use the [test matrix](#test-matrix) to find a selection, [run the checks](#run-the-checks) and [read the native evidence](#native-test-evidence).
 
 [Commands](execution/Testing_Commands.md) select execution. [Test design](../governance/guides/practices/Test_Design_Best_Practices.md) explains fixtures, actions and independent assertions.
 
@@ -47,6 +47,19 @@ flowchart LR
 
 TestNG XML selects classes. [Module test ownership](Module_Test_Ownership.md) identifies the test owner and shared fixtures.
 
+<a id="test-matrix"></a>
+
+## Test matrix
+
+| Scope | Levels | Selection | Evidence |
+| --- | --- | --- | --- |
+| `atf-core` | Unit and component | `local`, or `unit` for direct rules | Native assertions for policy, configuration and lifecycle |
+| `atf-governance` | Governance | Maven module selection below | Rule diagnostics for architecture, source and documentation |
+| `atf-tests`, `atf-api` | Component | `component`, or native TestNG suite | Fixture-backed behavior and expected failures |
+| `atf-playwright`, `atf-selenium` | Component and browser integration | `component` or `browser` | Controlled adapter contracts or native browser observations |
+| `atf-reporting` | Component and integration | Native Extent selection below | TestNG results, receipt and HTML steps |
+| Configured application | E2E acceptance | [Application journeys](execution/Testing_Commands.md#application-journeys) | Business assertions in the configured API or UI |
+
 <a id="test-design-contracts"></a>
 ## Three lanes, explicit proof
 
@@ -80,7 +93,7 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Standalone selection and receipts
 
-Start with the [local classification](#local-test-classification). Use the [standalone entry point](execution/Testing_Commands.md#standalone-execution) to run the selected profile from a committed checkout.
+Start with the [local classification](#local-test-classification) to choose the profile.
 
 - **Unit or component** · Verify the changed contract at its smallest observable boundary.
 - **All** · Run the default Java tests with JaCoCo, Node checks, quality audit and the native Extent aggregate.
@@ -88,10 +101,37 @@ Start with the [local classification](#local-test-classification). Use the [stan
 
 Read the step verdict and preserve the original result. A failed, incomplete, blocked or skipped step gives no passing proof.
 
+<a id="run-the-checks"></a>
+
+### Run the checks
+
+Preview the selected commands from the repository root. Run the standalone selection from a clean Git checkout containing the intended commit. Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools.
+
+<details>
+<summary>Local selection and run verification</summary>
+
+```powershell
+node tools/testing/run.mjs local --plan
+node tools/testing/run.mjs local
+node tools/testing/run.mjs component
+node tools/testing/run.mjs --verify $runId
+```
+
+</details>
+
+Set `$runId` to the identifier printed by the run before verifying its evidence. For an isolated change, use the [governance recipe](execution/Testing_Commands.md#selective-checks) or the [native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a validation copy.
+
+Prepare the selected browser and pin its runtime before `node tools/testing/run.mjs browser`. Use the [command cookbook](execution/Testing_Commands.md) for native API and UI selections, browser prerequisites and application acceptance.
+
+<a id="read-the-evidence"></a>
 <a id="native-test-evidence"></a>
 ### Native test evidence
 
 [Read native test results](../quality/Review_Evidence.md#native-test-evidence) for reconciliation. The [artifact contract](../../artifacts/README.md#governed-test-runs) owns retention.
+
+- Check the run ID, scope and assertions in the native result. Read the [artifact contract](../../artifacts/README.md) before opening the HTML report.
+- Local browser fixtures prove provider behavior. Application acceptance requires the business selection and its own native result.
+- Mark unexecuted selections `NOT RUN` and record the missing prerequisite. The [published reports](../../artifacts/reports/README.md) record scope and provenance.
 
 ## Local baseline
 
