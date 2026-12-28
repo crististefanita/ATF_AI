@@ -142,7 +142,7 @@ identitatea claselor de pornire față de compilarea copiei după fiecare fază.
 <a id="audit-process-and-report-failures"></a>
 ### Erori de proces și de raport în audit
 
-Consultă cazurile Git când auditul emite `QUALITY-GIT`. [Lansatorul Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L135) stabilește un buget de execuție de 30 de secunde. După expirare, acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de curățarea ieșirii temporare.
+Consultă cazurile Git când auditul emite `QUALITY-GIT`. [Invocarea Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L129) stabilește un buget de execuție de 30 de secunde. După expirare, acordă până la cinci secunde pentru a confirma oprirea lansatorului și a descendenților observați înainte de curățarea ieșirii temporare.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -161,8 +161,10 @@ flowchart LR
 
 </details>
 
-- **Comanda Git expiră cu ieșirea încă deschisă.** Caz XML `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirmă oprirea descendentului și eliberarea ieșirii. La eșec, martorul raportează `UTC`, `launcher.pid` și `descendant.pid` pentru a deosebi procesele în trasarea Windows a fișierului.
+- **Comanda Git expiră cu ieșirea încă deschisă.** Caz XML `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) verifică oprirea descendentului și eliberarea ieșirii. La eșec, XML-ul păstrează `UTC`, `launcher.pid` și `descendant.pid`.
 - **Git se încheie cu codul 17 și ștergerea eșuează.** Caz XML `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L302) păstrează ieșirea Git drept cauză principală.
+
+Când Windows refuză ștergerea din cauza partajării, confruntă calea exactă din XML cu operația respinsă din captura `ETW` a aceleiași rulări. Urmărește obiectul de fișier deschis fără partajarea ștergerii până la evenimentul `Cleanup`. PID-ul evenimentului identifică procesul care a închis ultimul handle al obiectului.
 
 <a id="missing-fresh-analyzer-report"></a>
 
