@@ -162,7 +162,7 @@ flowchart LR
 </details>
 
 - **Comanda Git expiră cu ieșirea încă deschisă.** Caz XML `gitTimeoutStopsDescendantBeforeDeletingRedirectedOutput`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L274) confirmă oprirea descendentului și eliberarea ieșirii.
-- **Git se încheie cu codul 17 și ștergerea eșuează.** Caz XML `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L297) păstrează ieșirea Git drept cauză principală.
+- **Git se încheie cu codul 17 și ștergerea eșuează.** Caz XML `gitExitRemainsPrimaryWhenDeletingOutputFails`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L300) păstrează ieșirea Git drept cauză principală.
 
 <a id="missing-fresh-analyzer-report"></a>
 
