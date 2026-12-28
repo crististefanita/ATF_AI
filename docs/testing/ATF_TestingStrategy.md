@@ -108,13 +108,12 @@ Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată
 
 ### Rularea verificărilor
 
-Previzualizează comenzile din rădăcina proiectului. Pentru rularea independentă folosește un checkout Git curat, cu modificările înregistrate. Pregătește utilitarele conform [ghidului comenzilor](execution/Testing_Commands.md#standalone-execution).
+Din rădăcina proiectului, [previzualizează planul testelor locale](execution/Testing_Commands.md#preview-local-plan). Pentru rularea independentă folosește un checkout Git curat, cu modificările înregistrate. Pregătește utilitarele conform [ghidului comenzilor](execution/Testing_Commands.md#standalone-execution).
 
 <details>
 <summary>Selecția locală și verificarea rulării</summary>
 
 ```powershell
-node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
 node tools/testing/run.mjs component
 node tools/testing/run.mjs --verify $runId

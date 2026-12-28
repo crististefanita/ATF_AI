@@ -64,6 +64,8 @@ execuției. Planul și manifestul consemnează limita fiecărei etape.
 | browser | Fixture-uri locale menținute pentru browser, selectate explicit | Browsere reale pregătite, pe pagini locale controlate |
 | all | Suitele Java implicite cu JaCoCo, Node, calitate și Extent | Dovezile locale menținute într-un singur pachet |
 
+<a id="preview-local-plan"></a>
+
 <details>
 <summary><strong>Inspectează un plan de încredere și execută un profil menținut</strong></summary>
 
