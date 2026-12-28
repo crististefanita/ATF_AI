@@ -4,7 +4,7 @@
 
 Alege dovada potrivită afirmației. Pornește de la cel mai restrâns comportament observabil și adaugă dovezi de browser sau de aplicație când afirmația depășește acea limită.
 
-Consultă [ghidul de testare](ATF_TestingGuide.md#test-matrix) pentru selecția de rulat și dovezile corespunzătoare nivelului ales.
+Consultă [matricea testelor](#test-matrix), apoi [rulează verificările](#run-the-checks) și [citește dovezile native](#native-test-evidence).
 
 [Comenzile](execution/Testing_Commands.md) aleg execuția. [Proiectarea testelor](../governance/guides/practices/Test_Design_Best_Practices.md) explică fixture-urile, acțiunile și aserțiunile independente.
 
@@ -48,6 +48,19 @@ flowchart LR
 
 XML-ul TestNG selectează clasele. [Responsabilitatea testelor](Module_Test_Ownership.md) indică modulul responsabil și fixture-urile comune.
 
+<a id="test-matrix"></a>
+
+## Matricea testelor
+
+| Perimetru | Niveluri | Selecție | Dovezi |
+| --- | --- | --- | --- |
+| `atf-core` | Unitar și componentă | `local` sau `unit` pentru reguli directe | Aserțiuni native pentru politici, configurare și ciclu de viață |
+| `atf-governance` | Guvernanță | Selecția Maven de mai jos | Diagnosticul regulilor de arhitectură, sursă și documentație |
+| `atf-tests`, `atf-api` | Componentă | `component` sau suita nativă TestNG | Comportament pe date controlate și erori așteptate |
+| `atf-playwright`, `atf-selenium` | Componentă și integrare în browser | `component` sau `browser` | Contracte ale adaptoarelor sau observații native în browser |
+| `atf-reporting` | Componentă și integrare | Selecția Extent nativă de mai jos | Rezultate TestNG, recepție și pași HTML |
+| Aplicație configurată | Acceptanță E2E | [Scenarii de aplicație](execution/Testing_Commands.md#application-journeys) | Aserțiuni de business prin API-ul sau interfața configurată |
+
 <a id="test-design-contracts"></a>
 <a id="three-lanes-explicit-proof"></a>
 ## Trei direcții, dovezi explicite
@@ -83,7 +96,7 @@ flowchart LR
 <a id="governed-test-runs"></a>
 ## Selecție independentă și înregistrări ale rulărilor
 
-Pornește de la [clasificarea locală](#local-test-classification). Folosește [punctul de intrare independent](execution/Testing_Commands.md#standalone-execution) pentru profilul ales, dintr-o copie cu modificările înregistrate în Git.
+Pornește de la [clasificarea locală](#local-test-classification) pentru a alege profilul.
 
 - **Unitar sau componentă** · Verifică schimbarea la cea mai restrânsă limită observabilă.
 - **All** · Rulează testele Java implicite cu JaCoCo, controalele Node, analiza de calitate și agregatul Extent nativ.
@@ -91,10 +104,37 @@ Pornește de la [clasificarea locală](#local-test-classification). Folosește [
 
 Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată, incompletă, blocată sau omisă nu oferă dovadă de trecere.
 
+<a id="run-the-checks"></a>
+
+### Rularea verificărilor
+
+Previzualizează comenzile din rădăcina proiectului. Pentru rularea independentă folosește un checkout Git curat, cu modificările înregistrate. Pregătește utilitarele conform [ghidului comenzilor](execution/Testing_Commands.md#standalone-execution).
+
+<details>
+<summary>Selecția locală și verificarea rulării</summary>
+
+```powershell
+node tools/testing/run.mjs local --plan
+node tools/testing/run.mjs local
+node tools/testing/run.mjs component
+node tools/testing/run.mjs --verify $runId
+```
+
+</details>
+
+Atribuie lui `$runId` identificatorul afișat la rulare înainte de a verifica dovezile. Pentru o schimbare izolată, folosește [rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau [rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei copii de validare.
+
+Pregătește browserul selectat și fixează versiunea runtime-ului înainte de `node tools/testing/run.mjs browser`. [Ghidul comenzilor](execution/Testing_Commands.md) descrie selecțiile native API și UI, precondițiile browserelor și acceptanța aplicației.
+
+<a id="read-the-evidence"></a>
 <a id="native-test-evidence"></a>
 ### Dovezi native ale testelor
 
 Vezi [interpretarea rezultatelor native](../quality/Review_Evidence.md#native-test-evidence) pentru reconciliere. [Contractul artefactelor](../../artifacts/README.md#governed-test-runs) stabilește ce se păstrează.
+
+- Verifică în rezultatul nativ ID-ul, perimetrul și aserțiunile. Consultă [contractul artefactelor](../../artifacts/README.md) înainte de a citi HTML-ul.
+- Datele controlate din browser dovedesc comportamentul furnizorului. Acceptanța aplicației cere selecția de business și rezultatul ei nativ.
+- Marchează `NOT RUN` și notează precondiția lipsă. [Rapoartele publicate](../../artifacts/reports/README.md) indică perimetrul și proveniența.
 
 <a id="local-baseline"></a>
 ## Verificarea locală de bază
