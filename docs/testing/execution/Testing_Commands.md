@@ -63,6 +63,8 @@ the limit of each step.
 | browser | Maintained local browser fixtures, explicitly selected | Real prepared browsers against controlled local pages |
 | all | Default Java suites with JaCoCo, Node, quality and Extent | Maintained local proof in one run bundle |
 
+<a id="preview-local-plan"></a>
+
 <details>
 <summary><strong>Inspect a trusted plan and execute a maintained profile</strong></summary>
 

@@ -105,13 +105,12 @@ Read the step verdict and preserve the original result. A failed, incomplete, bl
 
 ### Run the checks
 
-Preview the selected commands from the repository root. Run the standalone selection from a clean Git checkout containing the intended commit. Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools.
+From the repository root, [preview the local test plan](execution/Testing_Commands.md#preview-local-plan). Run the standalone selection from a clean Git checkout containing the intended commit. Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools.
 
 <details>
 <summary>Local selection and run verification</summary>
 
 ```powershell
-node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
 node tools/testing/run.mjs component
 node tools/testing/run.mjs --verify $runId
