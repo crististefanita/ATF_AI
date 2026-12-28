@@ -16,7 +16,7 @@ Verification uses a full JDK 21. Application modules retain their Java 11 target
 | Prepare a real browser for local fixtures | [Browser preparation](#browser-preparation-and-checks) |
 | Inspect or publish Extent evidence | [Reporting acceptance](#reporting-acceptance) |
 | Qualify both documentation editions | [Paired edition qualification](../../governance/Readme_Editions.md#paired-edition-qualification) |
-| Verify an existing run bundle | [Standalone execution](#standalone-execution) |
+| Verify an existing run bundle | [Verify run evidence](#verify-run-evidence) |
 | Measure Java execution coverage | [Coverage](#coverage-audit) |
 
 <a id="standalone-execution"></a>
@@ -111,7 +111,7 @@ node tools/testing/run.mjs --verify $runId
 </details>
 
 The `unit` and `component` commands select every class at that level in the
-[reviewed inventory](../Testing.md#local-test-classification) by its fully qualified
+[reviewed inventory](../ATF_TestingStrategy.md#local-test-classification) by its fully qualified
 name. Browser fixtures and application journeys use separate entry points.
 
 The `all` plan runs `coverage`, `node`, `quality-bootstrap`, `quality` and

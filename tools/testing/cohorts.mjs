@@ -4,7 +4,7 @@ const proofLevels = new Set(['unit', 'component']);
 
 function invalid(detail) {
   throw new Error('ATF-LOCAL-CLASSIFICATION · ' + detail
-    + ' · Review the suite, its owner and the executed collaborators. Owner: docs/testing/Testing.md#local-test-classification');
+    + ' · Review the suite, its owner and the executed collaborators. Owner: docs/testing/ATF_TestingStrategy.md#local-test-classification');
 }
 
 export function declaredLocalClasses(xml, source) {

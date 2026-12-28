@@ -205,7 +205,7 @@ async function runStep({root, temporary, revision, output, step, record, environ
   } finally {
     if (!successful.has(record.status)) {
       record.hint = 'Check the original tool log and native evidence before retrying with a new run. '
-        + 'Owner: docs/testing/Testing.md#governed-test-runs';
+        + 'Owner: docs/testing/ATF_TestingStrategy.md#governed-test-runs';
     }
     record.files = await evidenceFiles(target);
     if (record.files.some(file => file.path === 'tool.log')) record.log = record.directory + '/tool.log';
