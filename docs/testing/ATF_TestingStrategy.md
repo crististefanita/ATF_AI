@@ -4,6 +4,8 @@
 
 Alege dovada potrivită afirmației. Pornește de la cel mai restrâns comportament observabil și adaugă dovezi de browser sau de aplicație când afirmația depășește acea limită.
 
+Consultă [ghidul de testare](ATF_TestingGuide.md#test-matrix) pentru selecția de rulat și dovezile corespunzătoare nivelului ales.
+
 [Comenzile](execution/Testing_Commands.md) aleg execuția. [Proiectarea testelor](../governance/guides/practices/Test_Design_Best_Practices.md) explică fixture-urile, acțiunile și aserțiunile independente.
 
 Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează ținta Java 11; [granița bibliotecii de guvernanță](../governance/shared/README.md) necesită Java 21 numai în guvernanță.
@@ -183,7 +185,6 @@ pentru verificările selectate ale integrării și raportului.
 
 | Decizie | Ghid responsabil |
 |---|---|
-| Leagă nivelurile de selecții executabile și dovezi | [Ghid de rulare](ATF_TestingGuide.md) |
 | Pregătiți browsere, configurați o rulare sau selectați comenzi | [Ghidul comenzilor](execution/Testing_Commands.md) |
 | Structurați fixture-uri, servicii, fluxuri și validări | [Proiectarea lizibilă a testelor](../governance/guides/practices/Test_Design_Best_Practices.md) |
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](Module_Test_Ownership.md) |
