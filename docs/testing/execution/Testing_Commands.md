@@ -66,19 +66,39 @@ the limit of each step.
 <a id="preview-local-plan"></a>
 
 <details>
-<summary><strong>Inspect a trusted plan and execute a maintained profile</strong></summary>
+<summary><strong>Preview and run the local profile</strong></summary>
 
 ```powershell
 node tools/testing/run.mjs local --plan
 node tools/testing/run.mjs local
+```
+
+</details>
+
+<a id="run-component-profile"></a>
+
+<details>
+<summary><strong>Run the unit or component profile</strong></summary>
+
+```powershell
 node tools/testing/run.mjs unit
 node tools/testing/run.mjs component
+```
+
+</details>
+
+<details>
+<summary><strong>Complete profile and browser checks</strong></summary>
+
+```powershell
 node tools/testing/run.mjs all --plan
 node tools/testing/run.mjs all
 node tools/testing/run.mjs browser
 ```
 
 </details>
+
+<a id="verify-run-evidence"></a>
 
 <details>
 <summary><strong>Verify the evidence for an existing run</strong></summary>

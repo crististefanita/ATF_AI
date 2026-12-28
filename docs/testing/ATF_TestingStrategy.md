@@ -105,20 +105,11 @@ Read the step verdict and preserve the original result. A failed, incomplete, bl
 
 ### Run the checks
 
-From the repository root, [preview the local test plan](execution/Testing_Commands.md#preview-local-plan). Run the standalone selection from a clean Git checkout containing the intended commit. Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools.
+Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools. Work from the repository root of a clean Git checkout containing the intended commit.
 
-<details>
-<summary>Local selection and run verification</summary>
+[Preview or run the local profile](execution/Testing_Commands.md#preview-local-plan) for the local baseline. Use the [component recipe](execution/Testing_Commands.md#run-component-profile) for component contracts. [Verify the evidence](execution/Testing_Commands.md#verify-run-evidence) with the run ID printed at execution.
 
-```powershell
-node tools/testing/run.mjs local
-node tools/testing/run.mjs component
-node tools/testing/run.mjs --verify $runId
-```
-
-</details>
-
-Set `$runId` to the identifier printed by the run before verifying its evidence. For an isolated change, use the [governance recipe](execution/Testing_Commands.md#selective-checks) or the [native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a validation copy.
+For an isolated change, use the [governance recipe](execution/Testing_Commands.md#selective-checks) or the [native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a validation copy.
 
 Prepare the selected browser and pin its runtime before `node tools/testing/run.mjs browser`. Use the [command cookbook](execution/Testing_Commands.md) for native API and UI selections, browser prerequisites and application acceptance.
 
