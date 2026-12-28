@@ -280,9 +280,11 @@ public class QualityAuditGovernanceTest {
             Assert.assertTrue(failed.getMessage().contains("QUALITY-GIT"), failed.toString());
             Assert.assertTrue(failed.getMessage().contains("Restore responsive local Git access"), failed.toString());
             Throwable[] suppressed = failed.getSuppressed();
+            String witness = suppressed.length == 0 ? "" : gitWitnessContext(owner, descendant);
             Assert.assertEquals(suppressed.length, 0,
                     "Termination and output cleanup must complete. Suppressed exceptions "
-                            + Stream.of(suppressed).map(error -> error.getClass().getName() + ": " + error.getMessage()).toList());
+                            + Stream.of(suppressed).map(error -> error.getClass().getName() + ": " + error.getMessage()).toList()
+                            + witness);
             Assert.assertTrue(Files.isRegularFile(owner), "The launcher was started");
             Assert.assertTrue(Files.isRegularFile(descendant), "The descendant opened the inherited output");
             Assert.assertFalse(witnessAlive(owner), "The launcher must have exited");
@@ -309,6 +311,18 @@ public class QualityAuditGovernanceTest {
 
     private ProcessBuilder gitWitness(String mode) throws Exception {
         return new ProcessBuilder(GitWitness.command(fixture.base, mode)).directory(fixture.project.toFile());
+    }
+
+    private static String gitWitnessContext(Path launcher, Path descendant) {
+        var observedAt = java.time.Instant.now();
+        var markers = Stream.of(launcher, descendant).map(marker -> {
+            try {
+                return marker.getFileName() + "=" + Files.readString(marker).strip();
+            } catch (IOException unavailable) {
+                return marker.getFileName() + "=unavailable (" + unavailable.getClass().getSimpleName() + ")";
+            }
+        }).toList();
+        return " Observed UTC " + observedAt + " with witness markers " + markers + ".";
     }
 
     private static boolean witnessAlive(Path marker) throws IOException {
