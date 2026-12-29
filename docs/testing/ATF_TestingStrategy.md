@@ -107,7 +107,7 @@ Read the step verdict and preserve the original result. A failed, incomplete, bl
 
 Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools. Work from the repository root of a clean Git checkout containing the intended commit.
 
-[Preview or run the local profile](execution/Testing_Commands.md#preview-local-plan) for the local baseline. Use the [component recipe](execution/Testing_Commands.md#run-component-profile) for component contracts. [Verify the evidence](execution/Testing_Commands.md#verify-run-evidence) with the run ID, expected profile and full source commit.
+[Preview or run the local profile](execution/Testing_Commands.md#preview-local-plan) for the local baseline. Use the [component recipe](execution/Testing_Commands.md#run-component-profile) for component contracts. [Verify the evidence](execution/Testing_Commands.md#verify-run-evidence) against the intended profile, commit and exact selection.
 
 For an isolated change, use the [governance recipe](execution/Testing_Commands.md#selective-checks) or the [native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a validation copy.
 

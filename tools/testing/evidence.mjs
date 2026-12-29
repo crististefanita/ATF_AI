@@ -208,12 +208,27 @@ export function nodeStepStatus(result, tap) {
   return tap.tests > 0 && tap.passed === tap.tests ? 'PASSED' : 'INCOMPLETE';
 }
 
+export function requestedStep({id, kind, command, args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes}) {
+  return {id, kind, command, requestedArgs: args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes};
+}
+
+export function selectionFingerprint(steps) {
+  if (!steps.length || !steps.every(step => Array.isArray(step.requestedArgs)
+    && step.requestedArgs.every(arg => typeof arg === 'string') && Array.isArray(step.modules)
+    && Array.isArray(step.sources) && step.sources.length > 0 && Number.isSafeInteger(step.timeoutMinutes))) return undefined;
+  const selection = steps.map(step => requestedStep({...step, args: step.requestedArgs}));
+  return createHash('sha256').update(JSON.stringify(selection)).digest('hex');
+}
+
 export async function verifyRunBundle(root, expectedScope) {
   const fail = message => { throw new Error('ATF-RUN-EVIDENCE · ' + message + '. Inspect the run and its original files. Owner: artifacts/README.md#governed-test-runs'); };
-  const {profile, revision} = expectedScope ?? {};
+  const {profile, revision, selection} = expectedScope ?? {};
   if (expectedScope !== undefined && (typeof profile !== 'string' || !/^[a-z][a-z0-9-]*$/.test(profile)
     || typeof revision !== 'string' || !/^[a-f0-9]{40}$/.test(revision))) {
     fail('Supply an expected profile and a full 40-character commit ID');
+  }
+  if (selection !== undefined && (typeof selection !== 'string' || !/^[a-f0-9]{64}$/.test(selection))) {
+    fail('Supply the expected 64-character selection fingerprint from the plan');
   }
   if (!(await lstat(root)).isDirectory()) fail('Run bundle must be an ordinary directory');
   for (const name of ['run.json', 'README.md']) {
@@ -225,6 +240,11 @@ export async function verifyRunBundle(root, expectedScope) {
     || !['COMPLETE', 'INCOMPLETE'].includes(run.status) || !index.includes('](run.json)')) fail('Invalid or unfinished run receipt');
   if (expectedScope && run.profile !== profile) fail('Run profile differs from expected ' + profile);
   if (expectedScope && run.revision !== revision) fail('Run commit differs from expected ' + revision);
+  if (selection !== undefined) {
+    const recorded = selectionFingerprint(run.steps);
+    if (recorded === undefined) fail('Run receipt lacks the recorded selection');
+    if (recorded !== selection) fail('Run selection differs from expected ' + selection);
+  }
   const expected = new Map();
   const allowedStates = ['PASSED', 'ANALYZED', 'PREPARED', 'FAILED', 'INCOMPLETE', 'BLOCKED'];
   const positive = ['PASSED', 'ANALYZED', 'PREPARED'];
@@ -277,5 +297,6 @@ export async function verifyRunBundle(root, expectedScope) {
     }
   }
   const verdict = {id: run.id, status: run.status, steps: run.steps.length, files: observed.length};
+  if (selection !== undefined) return {...verdict, profile, revision, selection};
   return expectedScope ? {...verdict, profile: run.profile, revision: run.revision} : verdict;
 }

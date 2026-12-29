@@ -107,12 +107,15 @@ node tools/testing/run.mjs browser
 $runId = Read-Host 'Run ID'
 $profile = Read-Host 'Expected profile'
 $commit = Read-Host 'Expected full source commit'
-node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit
+$selection = Read-Host 'Expected selection fingerprint'
+node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit --selection $selection
 ```
 
 </details>
 
-Use the expected profile and full commit from the intended selection. With the run ID alone, verification checks the registered bundle for integrity.
+Take `selection` from the saved `--plan` output for the intended profile and committed source. It identifies the ordered steps, requested arguments, test scope and source hashes. Supply it with the expected profile and full commit to verify the exact selection.
+
+The run ID alone checks bundle integrity. Adding the expected profile and commit also checks those two fields, including for historical receipts.
 
 The `unit` and `component` commands select every class at that level in the
 [reviewed inventory](../ATF_TestingStrategy.md#local-test-classification) by its fully qualified
@@ -127,7 +130,7 @@ reporting aggregate in its own scope.
 |---|---|---|
 | Plan | JSON on standard output | Preview the selected commands and limits |
 | Execute | `artifacts/runs/<unique-id>/` with `README.md` and run.json | Open the index for native results, logs and registered hashes |
-| Verify an existing run | Checked targets and hashes | Establish integrity for the recorded evidence |
+| Verify an existing run | Checked targets, hashes and requested scope | Verify the recorded evidence against the expected selection |
 
 The standalone run directory is ignored by Git. Read the verdict of each gate and its original failures before using the result.
 
