@@ -5,12 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
-import {resolvePlan, sourceDigest} from './catalog.mjs';
+import {invocationArgs, qualityConfigPath, resolvePlan, sourceDigest} from './catalog.mjs';
 import {qualifyEditions, readEditionReceiptEntry, verifyEditionQualification} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, nodeStepStatus, requestedStep, selectionFingerprint, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
-const qualityConfig = 'atf-governance/target/atf-test-quality.properties';
 const minuteMs = 60_000;
 const maxTimerMs = 2_147_483_647;
 const windows = process.platform === 'win32';
@@ -79,14 +78,6 @@ function spawnTool(command, args, cwd, environment, logfile, timeoutMinutes) {
       resolve({exitCode, signal, timedOut});
     });
   });
-}
-
-function argsFor(step, environment) {
-  if (step.command === 'mvn') {
-    const repository = environment.ATF_MAVEN_REPO;
-    return [...(repository ? ['-Dmaven.repo.local=' + path.resolve(repository)] : []), '-V', ...step.args];
-  }
-  return step.outputArgument ? [...step.args, '--config', qualityConfig] : [...step.args];
 }
 
 const interrupted = result => result.timedOut || result.signal || result.exitCode === null;
@@ -188,10 +179,11 @@ async function runStep({root, temporary, revision, output, step, record, environ
         if (/[\r\n]/.test(value)) throw new Error('Quality audit paths must fit on one configuration line');
         return key + '=' + value.split(path.sep).join('/');
       }).join('\n') + '\n';
-      await writeFile(path.join(workspace, qualityConfig), config, {flag: 'wx'});
+      await writeFile(path.join(workspace, qualityConfigPath), config, {flag: 'wx'});
       record.qualityConfig = values;
     }
-    record.args = argsFor(step, environment);
+    const repository = step.command === 'mvn' && environment.ATF_MAVEN_REPO;
+    record.args = invocationArgs(step, step.args, repository && path.resolve(repository));
     record.executable = executable(step.command, environment);
     record.result = await spawnTool(step.command, record.args, workspace, environment, logfile, step.timeoutMinutes);
     const nodeLog = step.command === 'node' && !interrupted(record.result) ? logfile : undefined;
