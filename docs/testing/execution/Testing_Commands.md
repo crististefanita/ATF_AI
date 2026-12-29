@@ -124,7 +124,7 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-Verificarea exactă confruntă și argumentele consemnate pentru fiecare etapă lansată cu planul.
+La verificarea exactă cu profilul, commitul și selecția așteptate din planul aprobat, `COMPLETE` confirmă acea selecție, inclusiv invocarea consemnată a fiecărei etape lansate.
 [Politica lansatorului](../../../tools/testing/catalog.mjs) permite `-V` și cache-ul opțional pentru Maven, plus configurația fixă a auditului Java.
 [Martorul pentru etapa a doua](../../../tools/testing/run.test.mjs) verifică refuzul când diferă doar acea invocare.
 
@@ -141,7 +141,7 @@ execută agregatul raportării în domeniul propriu.
 |---|---|---|
 | Planificare | JSON la ieșirea standard | Vezi comenzile selectate și limitele |
 | Execuție | `artifacts/runs/<unique-id>/` cu `README.md` și run.json | Deschide indexul pentru rezultate native, loguri și hash-uri înregistrate |
-| Verificarea unei rulări existente | Căi, amprente și domeniul cerut verificate | Confirmă dovezile înregistrate pentru selecția așteptată |
+| Verificarea unei rulări existente | Căi, amprente și domeniul cerut verificate | Citește verdictul în limitele verificării cerute de comandă |
 
 Directorul rulării independente este ignorat de Git. Citește verdictul fiecărui control și erorile sale originale înainte de a folosi rezultatul.
 
