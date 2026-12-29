@@ -105,6 +105,11 @@ node tools/testing/run.mjs browser
 
 <a id="verify-run-evidence"></a>
 
+The run ID alone checks bundle integrity. Adding the expected profile and commit also checks those two fields, including for historical receipts.
+
+Take `selection` from the saved `--plan` output for the intended profile and committed source. It identifies the ordered steps, requested arguments, test scope and source hashes. Supply it with the expected profile and full commit to verify the exact selection.
+If the approved plan and its expected fingerprint are unavailable, report only the checks supported by the inputs you have.
+
 <details>
 <summary><strong>Verify the evidence for an existing run</strong></summary>
 
@@ -118,13 +123,9 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-Take `selection` from the saved `--plan` output for the intended profile and committed source. It identifies the ordered steps, requested arguments, test scope and source hashes. Supply it with the expected profile and full commit to verify the exact selection.
-
 Exact verification also compares the recorded invocation for each launched step with the plan.
 The [launcher policy](../../../tools/testing/catalog.mjs) allows Maven's `-V` and optional cache, and the fixed Java audit configuration.
 The [second-step control](../../../tools/testing/run.test.mjs) verifies refusal when only that invocation differs.
-
-The run ID alone checks bundle integrity. Adding the expected profile and commit also checks those two fields, including for historical receipts.
 
 The `unit` and `component` commands select every class at that level in the
 [reviewed inventory](../ATF_TestingStrategy.md#local-test-classification) by its fully qualified

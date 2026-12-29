@@ -108,6 +108,7 @@ Default runs native module checks and existing framework/governance regressions.
 
 - Browser selects local fixtures and requires prepared binaries; aggregate also publishes Extent.
 - [Testing](docs/testing/ATF_TestingStrategy.md) selects proof boundaries and links to execution recipes.
+- [Verify a run receipt](docs/testing/execution/Testing_Commands.md#verify-run-evidence) for integrity or exact selection.
 - Existing product journeys remain opt-in; this guide adds none.
 
 <a id="configuration"></a>
