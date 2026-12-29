@@ -315,12 +315,21 @@ async function main(args) {
     }
   }
   if (profile === '--verify') {
-    if (args.length !== 2 || !/^\d{8}T\d{9}Z-[a-z]+-[a-z0-9]{6}$/i.test(mode)) throw new Error('Supply a generated run ID to --verify');
+    if (!/^\d{8}T\d{9}Z-[a-z]+-[a-z0-9]{6}$/i.test(mode)) throw new Error('Supply a generated run ID to --verify');
+    let expected;
+    if (args.length > 2) {
+      const [, , firstFlag, firstValue, secondFlag, secondValue] = args;
+      const flags = new Map([[firstFlag, firstValue], [secondFlag, secondValue]]);
+      if (args.length !== 6 || !flags.has('--profile') || !flags.has('--commit')) {
+        throw new Error('Supply --profile <expected-profile> and --commit <full-commit> together after the run ID');
+      }
+      expected = {profile: flags.get('--profile'), revision: flags.get('--commit').toLowerCase()};
+    }
     const runs = path.join(projectRoot, 'artifacts/runs');
     for (const parent of [path.dirname(runs), runs]) {
       if (!(await lstat(parent)).isDirectory()) throw new Error('Run evidence must be inside an ordinary artifacts/runs directory');
     }
-    console.log(JSON.stringify(await verifyRunBundle(path.join(runs, mode)), null, 2));
+    console.log(JSON.stringify(await verifyRunBundle(path.join(runs, mode), expected), null, 2));
     return 0;
   }
   if (!profile || args.length > 2 || (mode !== undefined && mode !== '--plan')) {

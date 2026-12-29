@@ -73,16 +73,7 @@ node --test tools/publication/extent-publication.test.mjs
 
 </details>
 
-<details>
-<summary><strong>Verify the registered paths and hashes of a run</strong></summary>
-
-Replace `recorded-run-id` with the captured run folder name.
-
-```powershell
-node tools/testing/run.mjs --verify 'recorded-run-id'
-```
-
-</details>
+Use the [run verification recipe](../docs/testing/execution/Testing_Commands.md#verify-run-evidence) to check the scope, registered paths and hashes for a recorded run.
 
 Read the original verdicts and proof limits in the [report contract](reports/README.md).
 

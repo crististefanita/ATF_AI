@@ -170,6 +170,7 @@ test('run verification accepts failed evidence and detects later damage', async 
     await writeFile(path.join(bundle, 'run.json'), JSON.stringify(run));
     await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](unit/tool.log)');
     assert.deepEqual(await verifyRunBundle(bundle), {id: run.id, status: 'INCOMPLETE', steps: 1, files: 1});
+    await assert.rejects(verifyRunBundle(bundle, {profile: 'unit', revision: 'a'.repeat(40)}), /Run profile differs from expected unit/);
     await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json)');
     await assert.rejects(verifyRunBundle(bundle), /missing evidence link/i);
     await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](unit/tool.log)');
@@ -189,12 +190,13 @@ test('bundle verification requires native points even when the file inventory ma
   await mkdir(directory);
   await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](governance/tool.log)');
   const footer = '# tests 1\n# pass 1\n# fail 0\n# skipped 0\n# todo 0\n# cancelled 0\n';
+  const expected = {profile: 'governance', revision: 'a'.repeat(40)};
   const register = async (log, native) => {
     await writeFile(path.join(directory, 'tool.log'), log);
     const step = {id: 'node', kind: 'governance', directory: 'governance', status: 'PASSED',
       result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
     await writeFile(path.join(bundle, 'run.json'), JSON.stringify({
-      schemaVersion: 1, id: path.basename(bundle), status: 'COMPLETE', steps: [step]
+      schemaVersion: 1, id: path.basename(bundle), ...expected, status: 'COMPLETE', steps: [step]
     }));
   };
   await register(footer);
@@ -204,7 +206,12 @@ test('bundle verification requires native points even when the file inventory ma
   await register(original, {tap: {...counters, passed: 2}});
   await assert.rejects(verifyRunBundle(bundle), /Saved Node counters differ from original TAP evidence/);
   await register(original, {tap: counters});
-  assert.equal((await verifyRunBundle(bundle)).status, 'COMPLETE');
+  const verdict = await verifyRunBundle(bundle);
+  assert.equal(verdict.status, 'COMPLETE');
+  assert.deepEqual(await verifyRunBundle(bundle, expected), {...verdict, ...expected});
+  await assert.rejects(verifyRunBundle(bundle, {...expected, profile: 'component'}), /Run profile differs from expected component/);
+  await assert.rejects(verifyRunBundle(bundle, {...expected, revision: 'b'.repeat(40)}), /Run commit differs from expected/);
+  await assert.rejects(verifyRunBundle(bundle, {profile: 'governance'}), /Supply an expected profile and a full 40-character commit ID/);
 });
 
 

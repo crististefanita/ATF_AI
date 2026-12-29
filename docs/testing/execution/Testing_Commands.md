@@ -105,10 +105,14 @@ node tools/testing/run.mjs browser
 
 ```powershell
 $runId = Read-Host 'Run ID'
-node tools/testing/run.mjs --verify $runId
+$profile = Read-Host 'Expected profile'
+$commit = Read-Host 'Expected full source commit'
+node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit
 ```
 
 </details>
+
+Use the expected profile and full commit from the intended selection. With the run ID alone, verification checks the registered bundle for integrity.
 
 The `unit` and `component` commands select every class at that level in the
 [reviewed inventory](../ATF_TestingStrategy.md#local-test-classification) by its fully qualified
