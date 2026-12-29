@@ -1,7 +1,7 @@
 <a id="framework-testing-command-cookbook"></a>
 # Colecția comenzilor de testare a framework-ului
 
-Alege limitele dovezii în [Testare](../Testing.md) înaintea unei rețete.
+Alege [limita dovezii în strategia de testare](../ATF_TestingStrategy.md#choose-the-proof-boundary) înaintea unei rețete.
 Fiecare rețetă de mai jos este pliată implicit. Extinde numai comenzile relevante
 pentru contractul schimbat; o comandă afișată aici nu este o dovadă de execuție.
 
@@ -30,10 +30,13 @@ Consultă planul JSON înainte de rulare. După execuție, verifică pachetul ex
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Profile["Profil"] -->|inspectează| Plan["Plan JSON"]
+    Profile["Profil"]
     Profile -->|execută| Run["Rulare în copie"]
     Run -->|produce| Bundle["Pachet rulare"]
     Bundle -->|verifică| Integrity["Integritate"]
+    Bundle -->|furnizează dovezi| Verify["--verify exact"]
+    Profile -->|inspectează| Plan["Plan JSON"]
+    Plan -->|selecția aprobată| Verify
 ```
 
 <details>
@@ -41,6 +44,8 @@ flowchart LR
 
 - Planificarea rezolvă comenzile aprobate, amprentele surselor și limitele de timp. Execuția are propriul mod.
 - Verificarea controlează căile și amprentele înregistrate. Consultă rezultatele native pentru a stabili ce controale au trecut.
+- Pentru verificarea exactă, preia `selection` din planul aprobat și furnizează
+  profilul și commitul așteptate. [Rețeta de verificare](#verify-run-evidence)
 
 </details>
 
