@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
+import {invocationArgs, invocationMismatch, qualityConfigPath} from './catalog.mjs';
 import {collectEditionResult, compareEditionInvocations, editionArguments, verifyEditionQualification} from './edition-qualification.mjs';
 import {collectEvidence, evidenceFiles, hasExtentView, requestedStep, selectionFingerprint, verifyRunBundle} from './evidence.mjs';
 
@@ -194,7 +195,7 @@ test('bundle verification requires native points even when the file inventory ma
   const register = async (log, native, requested) => {
     await writeFile(path.join(directory, 'tool.log'), log);
     const step = {id: 'node', kind: 'governance', directory: 'governance', status: 'PASSED',
-      ...requested, result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
+      ...requested, args: requested?.requestedArgs, result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
     await writeFile(path.join(bundle, 'run.json'), JSON.stringify({
       schemaVersion: 1, id: path.basename(bundle), ...expected, status: 'COMPLETE', steps: [step]
     }));
@@ -227,6 +228,60 @@ test('bundle verification requires native points even when the file inventory ma
   assert.equal((await verifyRunBundle(bundle, {...expected, selection: selectionFingerprint([other])})).status, 'COMPLETE');
   await register(original, {tap: counters}, intended);
   assert.deepEqual(await verifyRunBundle(bundle, exact), {...verdict, ...exact});
+});
+
+test('exact verification refuses a change confined to the second executed step', async t => {
+  const bundle = await mkdtemp(path.join(os.tmpdir(), 'atf-invocation-proof-'));
+  t.after(() => rm(bundle, {recursive: true, force: true}));
+  const plan = [
+    {id: 'unit', kind: 'unit', command: 'mvn', args: ['-B', '-Dtest=OneTest', 'test']},
+    {id: 'node', kind: 'governance', command: 'node', args: ['--test', '--test-reporter=tap', 'tools/testing/catalog.test.mjs']},
+  ].map(step => ({...step, modules: [], timeoutMinutes: 60, sources: [{path: 'pom.xml', sha256: 'c'.repeat(64)}]}));
+  const requested = plan.map(requestedStep);
+  const scope = {profile: 'governance', revision: 'a'.repeat(40)};
+  const expected = {...scope, selection: selectionFingerprint(requested)};
+  const tap = 'TAP version 13\nok 1 - original\n1..1\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
+  const steps = [];
+  for (const [index, step] of requested.entries()) {
+    const directory = path.join(bundle, step.kind);
+    await mkdir(directory);
+    await writeFile(path.join(directory, 'tool.log'), index === 0 ? 'Original unit evidence' : tap);
+    steps.push({...step, directory: step.kind, status: 'PASSED', result: success,
+      args: invocationArgs(step, step.requestedArgs, path.resolve(os.tmpdir(), 'atf cache')), log: step.kind + '/tool.log',
+      files: await evidenceFiles(directory)});
+  }
+  await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Unit](unit/tool.log) · [Node](governance/tool.log)');
+  const receipt = {schemaVersion: 1, id: path.basename(bundle), ...scope, status: 'COMPLETE', steps};
+  const save = () => writeFile(path.join(bundle, 'run.json'), JSON.stringify(receipt));
+  await save();
+  assert.equal((await verifyRunBundle(bundle, expected)).status, 'COMPLETE');
+  steps[1].args[2] = 'tools/testing/run.test.mjs';
+  await save();
+  assert.equal((await verifyRunBundle(bundle, scope)).status, 'COMPLETE');
+  await assert.rejects(verifyRunBundle(bundle, expected), /step 2 \(node\), argument 3/);
+  delete steps[1].args;
+  await save();
+  await assert.rejects(verifyRunBundle(bundle, expected), /step 2 \(node\), argument 1/);
+  delete steps[1].result;
+  steps[1].status = 'INCOMPLETE';
+  receipt.status = 'INCOMPLETE';
+  await save();
+  assert.equal((await verifyRunBundle(bundle, expected)).status, 'INCOMPLETE');
+});
+
+test('invocation checks preserve only the launcher additions', () => {
+  const maven = {id: 'unit', command: 'mvn', requestedArgs: ['-B', 'test']};
+  assert.deepEqual(invocationArgs(maven, maven.requestedArgs), ['-V', '-B', 'test']);
+  for (const cache of [path.resolve(os.tmpdir(), 'atf cache'), path.posix.join(path.posix.sep, 'atf cache')]) {
+    assert.equal(invocationMismatch({...maven, args: ['-Dmaven.repo.local=' + cache, '-V', '-B', 'test']}), undefined);
+  }
+  assert.equal(invocationMismatch({...maven, args: ['-Dmaven.repo.local=relative', '-V', '-B', 'test']}), 1);
+  assert.equal(invocationMismatch({...maven, args: ['-B', 'test']}), 1);
+  assert.equal(invocationMismatch({...maven, args: ['-V', '-B', 'test', '-DskipTests']}), 4);
+  const java = {id: 'quality', command: 'java', requestedArgs: ['-cp', 'classes', 'com.atf.governance.QualityAudit']};
+  assert.equal(invocationMismatch({...java, args: [...java.requestedArgs, '--config', qualityConfigPath]}), undefined);
+  assert.equal(invocationMismatch({...java, args: [...java.requestedArgs, '--config', 'other.properties']}), 5);
+  assert.equal(invocationMismatch({...java, args: [...java.requestedArgs, '--config', qualityConfigPath, '--skip']}), 6);
 });
 
 

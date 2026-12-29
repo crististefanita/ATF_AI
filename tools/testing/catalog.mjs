@@ -22,6 +22,8 @@ const nativeEvidenceSources = [
   'tools/governance/common-tools.mjs', libraryDescriptor,
 ];
 const catalogSource = 'tools/testing/catalog.mjs';
+const mavenRepositoryPrefix = '-Dmaven.repo.local=';
+export const qualityConfigPath = 'atf-governance/target/atf-test-quality.properties';
 export const standardTimeoutMinutes = 60;
 const qualityTimeoutMinutes = 130;
 const suite = (module, selection) => `${module}/src/test/resources/suites/framework-${selection}.xml`;
@@ -43,6 +45,26 @@ const profiles = Object.freeze({
 });
 
 export const testingProfiles = Object.freeze(Object.keys(profiles));
+
+export function invocationArgs({command, id}, plannedArgs, repository) {
+  if (command === 'mvn') {
+    return [...(repository ? [mavenRepositoryPrefix + repository] : []), '-V', ...plannedArgs];
+  }
+  if (command === 'java' && id === 'quality') return [...plannedArgs, '--config', qualityConfigPath];
+  return [...plannedArgs];
+}
+
+export function invocationMismatch({command, id, requestedArgs, args}) {
+  if (!Array.isArray(args)) return 1;
+  const first = args[0];
+  const repository = command === 'mvn' && typeof first === 'string' && first.startsWith(mavenRepositoryPrefix)
+    ? first.slice(mavenRepositoryPrefix.length) : undefined;
+  if (repository !== undefined && !path.posix.isAbsolute(repository) && !path.win32.isAbsolute(repository)) return 1;
+  const expected = invocationArgs({command, id}, requestedArgs, repository);
+  const difference = expected.findIndex((arg, index) => arg !== args[index]);
+  if (difference >= 0) return difference + 1;
+  return args.length > expected.length ? expected.length + 1 : undefined;
+}
 
 const pom = module => `${module}/pom.xml`;
 const commonEvidence = stepModules => [catalogSource, 'pom.xml', testingStrategy, commandCookbook, ...stepModules.map(pom)];

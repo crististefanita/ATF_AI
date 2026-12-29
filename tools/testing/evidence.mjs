@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, lstat, mkdir, readFile, readdir, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {readNodeTap, readSurefireXml} from '../evidence/native-test-reports.mjs';
+import {invocationMismatch} from './catalog.mjs';
 import {summarizeCohorts} from './cohorts.mjs';
 
 const slash = value => value.split(path.sep).join('/');
@@ -250,10 +251,18 @@ export async function verifyRunBundle(root, expectedScope) {
   const positive = ['PASSED', 'ANALYZED', 'PREPARED'];
   if (run.steps.every(step => positive.includes(step.status)) !== (run.status === 'COMPLETE')) fail('Run and step statuses disagree');
   const ids = new Set();
-  for (const step of run.steps) {
+  for (const [stepIndex, step] of run.steps.entries()) {
     if (!/^[a-z][a-z0-9-]+$/.test(step.id) || !/^[a-z][a-z0-9-]+$/.test(step.kind)
       || ids.has(step.id) || !allowedStates.includes(step.status)) fail('Invalid step identity or status');
     ids.add(step.id);
+    const beforeLaunch = (step.status === 'BLOCKED' || step.status === 'INCOMPLETE')
+      && step.args === undefined && step.result === undefined;
+    if (selection !== undefined && !beforeLaunch) {
+      const difference = invocationMismatch(step);
+      if (difference !== undefined) {
+        fail(`Executed arguments differ from the plan at step ${stepIndex + 1} (${step.id}), argument ${difference}`);
+      }
+    }
     const directory = run.steps.filter(peer => peer.kind === step.kind).length === 1 ? step.kind : step.kind + '/' + step.id;
     if (step.directory !== directory) fail('Step directory differs from its owned location');
     if (!Array.isArray(step.files) && step.status !== 'BLOCKED') fail('Missing file inventory for ' + step.id);
