@@ -208,8 +208,13 @@ export function nodeStepStatus(result, tap) {
   return tap.tests > 0 && tap.passed === tap.tests ? 'PASSED' : 'INCOMPLETE';
 }
 
-export async function verifyRunBundle(root) {
+export async function verifyRunBundle(root, expectedScope) {
   const fail = message => { throw new Error('ATF-RUN-EVIDENCE · ' + message + '. Inspect the run and its original files. Owner: artifacts/README.md#governed-test-runs'); };
+  const {profile, revision} = expectedScope ?? {};
+  if (expectedScope !== undefined && (typeof profile !== 'string' || !/^[a-z][a-z0-9-]*$/.test(profile)
+    || typeof revision !== 'string' || !/^[a-f0-9]{40}$/.test(revision))) {
+    fail('Supply an expected profile and a full 40-character commit ID');
+  }
   if (!(await lstat(root)).isDirectory()) fail('Run bundle must be an ordinary directory');
   for (const name of ['run.json', 'README.md']) {
     if (!(await lstat(path.join(root, name))).isFile()) fail(name + ' must be a regular file');
@@ -218,6 +223,8 @@ export async function verifyRunBundle(root) {
   const index = await readFile(path.join(root, 'README.md'), 'utf8');
   if (run.schemaVersion !== 1 || run.id !== path.basename(root) || !Array.isArray(run.steps) || !run.steps.length
     || !['COMPLETE', 'INCOMPLETE'].includes(run.status) || !index.includes('](run.json)')) fail('Invalid or unfinished run receipt');
+  if (expectedScope && run.profile !== profile) fail('Run profile differs from expected ' + profile);
+  if (expectedScope && run.revision !== revision) fail('Run commit differs from expected ' + revision);
   const expected = new Map();
   const allowedStates = ['PASSED', 'ANALYZED', 'PREPARED', 'FAILED', 'INCOMPLETE', 'BLOCKED'];
   const positive = ['PASSED', 'ANALYZED', 'PREPARED'];
@@ -269,5 +276,6 @@ export async function verifyRunBundle(root) {
       fail('Saved Node counters differ from original TAP evidence');
     }
   }
-  return {id: run.id, status: run.status, steps: run.steps.length, files: observed.length};
+  const verdict = {id: run.id, status: run.status, steps: run.steps.length, files: observed.length};
+  return expectedScope ? {...verdict, profile: run.profile, revision: run.revision} : verdict;
 }

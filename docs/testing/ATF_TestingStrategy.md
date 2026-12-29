@@ -110,7 +110,7 @@ Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată
 
 Pregătește utilitarele conform [precondițiilor rulării independente](execution/Testing_Commands.md#standalone-execution). Lucrează din rădăcina unui checkout Git curat, cu modificările înregistrate.
 
-[Previzualizează sau rulează profilul local](execution/Testing_Commands.md#preview-local-plan) pentru verificarea de bază. Folosește [rețeta pentru componente](execution/Testing_Commands.md#run-component-profile) pentru contractele la acest nivel. [Verifică dovezile rulării](execution/Testing_Commands.md#verify-run-evidence) cu identificatorul afișat la execuție.
+[Previzualizează sau rulează profilul local](execution/Testing_Commands.md#preview-local-plan) pentru verificarea de bază. Folosește [rețeta pentru componente](execution/Testing_Commands.md#run-component-profile) pentru contractele la acest nivel. [Verifică dovezile rulării](execution/Testing_Commands.md#verify-run-evidence) cu identificatorul rulării, profilul așteptat și commitul complet al sursei.
 
 Pentru o schimbare izolată, folosește [rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau [rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei copii de validare.
 

@@ -74,16 +74,7 @@ node --test tools/publication/extent-publication.test.mjs
 
 </details>
 
-<details>
-<summary><strong>Verifică rutele și amprentele înregistrate ale unei rulări</strong></summary>
-
-Înlocuiește `recorded-run-id` cu numele directorului rulării capturate.
-
-```powershell
-node tools/testing/run.mjs --verify 'recorded-run-id'
-```
-
-</details>
+Folosește [rețeta de verificare a rulării](../docs/testing/execution/Testing_Commands.md#verify-run-evidence) pentru a verifica perimetrul, căile înregistrate și amprentele unei rulări.
 
 Consultă verdictele originale și limitele dovezii în [contractul rapoartelor](reports/README.md).
 

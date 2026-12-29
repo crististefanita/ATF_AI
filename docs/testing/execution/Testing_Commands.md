@@ -106,10 +106,14 @@ node tools/testing/run.mjs browser
 
 ```powershell
 $runId = Read-Host 'Run ID'
-node tools/testing/run.mjs --verify $runId
+$profile = Read-Host 'Expected profile'
+$commit = Read-Host 'Expected full source commit'
+node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit
 ```
 
 </details>
+
+Folosește profilul așteptat și commitul complet al selecției vizate. Cu identificatorul rulării, verificarea confirmă integritatea pachetului înregistrat.
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
 la nivelul respectiv din [inventarul revizuit](../ATF_TestingStrategy.md#local-test-classification).
