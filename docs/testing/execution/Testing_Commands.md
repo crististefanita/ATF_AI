@@ -108,12 +108,15 @@ node tools/testing/run.mjs browser
 $runId = Read-Host 'Run ID'
 $profile = Read-Host 'Expected profile'
 $commit = Read-Host 'Expected full source commit'
-node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit
+$selection = Read-Host 'Expected selection fingerprint'
+node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit --selection $selection
 ```
 
 </details>
 
-Folosește profilul așteptat și commitul complet al selecției vizate. Cu identificatorul rulării, verificarea confirmă integritatea pachetului înregistrat.
+Preia câmpul `selection` din rezultatul `--plan` salvat pentru profilul și commitul vizate. Amprenta identifică ordinea etapelor, argumentele cerute, domeniul testelor și amprentele surselor. Furnizeaz-o împreună cu profilul așteptat și commitul complet pentru a verifica selecția exactă.
+
+Identificatorul rulării verifică integritatea pachetului. Adăugarea profilului și a commitului așteptate verifică și aceste două câmpuri, inclusiv pentru recipisele istorice.
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
 la nivelul respectiv din [inventarul revizuit](../ATF_TestingStrategy.md#local-test-classification).
@@ -128,7 +131,7 @@ execută agregatul raportării în domeniul propriu.
 |---|---|---|
 | Planificare | JSON la ieșirea standard | Vezi comenzile selectate și limitele |
 | Execuție | `artifacts/runs/<unique-id>/` cu `README.md` și run.json | Deschide indexul pentru rezultate native, loguri și hash-uri înregistrate |
-| Verificarea unei rulări existente | Căi și hash-uri verificate | Confirmă integritatea dovezilor înregistrate |
+| Verificarea unei rulări existente | Căi, amprente și domeniul cerut verificate | Confirmă dovezile înregistrate pentru selecția așteptată |
 
 Directorul rulării independente este ignorat de Git. Citește verdictul fiecărui control și erorile sale originale înainte de a folosi rezultatul.
 

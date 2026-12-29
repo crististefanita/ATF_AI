@@ -7,7 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {classifyStep} from './run.mjs';
 import {collectEditionResult, compareEditionInvocations, editionArguments, verifyEditionQualification} from './edition-qualification.mjs';
-import {collectEvidence, evidenceFiles, hasExtentView, verifyRunBundle} from './evidence.mjs';
+import {collectEvidence, evidenceFiles, hasExtentView, requestedStep, selectionFingerprint, verifyRunBundle} from './evidence.mjs';
 
 const native = {results: [{tests: 2, failures: 0, errors: 0, skipped: 0}], missing: [], classMismatches: [], readers: []};
 const success = {exitCode: 0};
@@ -191,10 +191,10 @@ test('bundle verification requires native points even when the file inventory ma
   await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](governance/tool.log)');
   const footer = '# tests 1\n# pass 1\n# fail 0\n# skipped 0\n# todo 0\n# cancelled 0\n';
   const expected = {profile: 'governance', revision: 'a'.repeat(40)};
-  const register = async (log, native) => {
+  const register = async (log, native, requested) => {
     await writeFile(path.join(directory, 'tool.log'), log);
     const step = {id: 'node', kind: 'governance', directory: 'governance', status: 'PASSED',
-      result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
+      ...requested, result: success, native, log: 'governance/tool.log', files: await evidenceFiles(directory)};
     await writeFile(path.join(bundle, 'run.json'), JSON.stringify({
       schemaVersion: 1, id: path.basename(bundle), ...expected, status: 'COMPLETE', steps: [step]
     }));
@@ -212,6 +212,21 @@ test('bundle verification requires native points even when the file inventory ma
   await assert.rejects(verifyRunBundle(bundle, {...expected, profile: 'component'}), /Run profile differs from expected component/);
   await assert.rejects(verifyRunBundle(bundle, {...expected, revision: 'b'.repeat(40)}), /Run commit differs from expected/);
   await assert.rejects(verifyRunBundle(bundle, {profile: 'governance'}), /Supply an expected profile and a full 40-character commit ID/);
+
+  const select = file => requestedStep({id: 'node', kind: 'governance', command: 'node',
+    args: ['--test', '--test-reporter=tap', file], modules: [], timeoutMinutes: 60,
+    sources: [{path: file, sha256: 'c'.repeat(64)}]});
+  const intended = select('tools/testing/catalog.test.mjs');
+  const other = select('tools/testing/run.test.mjs');
+  const exact = {...expected, selection: selectionFingerprint([intended])};
+  assert.match(exact.selection, /^[a-f0-9]{64}$/);
+  await assert.rejects(verifyRunBundle(bundle, exact), /Run receipt lacks the recorded selection/);
+  await register(original, {tap: counters}, other);
+  assert.deepEqual(await verifyRunBundle(bundle, expected), {...verdict, ...expected});
+  await assert.rejects(verifyRunBundle(bundle, exact), /Run selection differs from expected/);
+  assert.equal((await verifyRunBundle(bundle, {...expected, selection: selectionFingerprint([other])})).status, 'COMPLETE');
+  await register(original, {tap: counters}, intended);
+  assert.deepEqual(await verifyRunBundle(bundle, exact), {...verdict, ...exact});
 });
 
 

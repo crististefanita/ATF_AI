@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {resolvePlan, sourceDigest} from './catalog.mjs';
 import {qualifyEditions, readEditionReceiptEntry, verifyEditionQualification} from './edition-qualification.mjs';
-import {collectEvidence, evidenceFiles, nodeStepStatus, verifyRunBundle} from './evidence.mjs';
+import {collectEvidence, evidenceFiles, nodeStepStatus, requestedStep, selectionFingerprint, verifyRunBundle} from './evidence.mjs';
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
 const qualityConfig = 'atf-governance/target/atf-test-quality.properties';
@@ -248,9 +248,10 @@ async function execute(root, plan) {
   const temporary = await mkdtemp(path.join(scratch, 'atf-test-'));
   const run = {schemaVersion: 1, id: path.basename(output), profile: plan.profile, edition, revision,
     started: new Date().toISOString(), status: 'RUNNING', node: process.version, git: git(root, '--version'),
-    steps: plan.steps.map(({id, kind, command, args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes}) => ({
-      id, kind, command, requestedArgs: args, sources, modules, expectedClasses, fixtureOwners, requiresStep, timeoutMinutes,
-      directory: kinds.filter(axis => axis === kind).length === 1 ? kind : kind + '/' + id, status: 'PENDING'}))};
+    steps: plan.steps.map(step => ({
+      ...requestedStep(step),
+      directory: kinds.filter(axis => axis === step.kind).length === 1 ? step.kind : step.kind + '/' + step.id,
+      status: 'PENDING'}))};
   console.log('Run evidence: ' + output);
   try {
     await writeReceipt(output, run);
@@ -318,12 +319,15 @@ async function main(args) {
     if (!/^\d{8}T\d{9}Z-[a-z]+-[a-z0-9]{6}$/i.test(mode)) throw new Error('Supply a generated run ID to --verify');
     let expected;
     if (args.length > 2) {
-      const [, , firstFlag, firstValue, secondFlag, secondValue] = args;
-      const flags = new Map([[firstFlag, firstValue], [secondFlag, secondValue]]);
-      if (args.length !== 6 || !flags.has('--profile') || !flags.has('--commit')) {
-        throw new Error('Supply --profile <expected-profile> and --commit <full-commit> together after the run ID');
+      const flags = new Map();
+      for (let index = 2; index < args.length; index += 2) flags.set(args[index], args[index + 1]);
+      if (args.length !== 2 + 2 * flags.size || !flags.has('--profile') || !flags.has('--commit')
+        || flags.size !== (flags.has('--selection') ? 3 : 2)) {
+        throw new Error('Supply --profile <expected-profile> and --commit <full-commit> together after the run ID'
+          + ', with optional --selection <plan-fingerprint>');
       }
       expected = {profile: flags.get('--profile'), revision: flags.get('--commit').toLowerCase()};
+      if (flags.has('--selection')) expected.selection = flags.get('--selection').toLowerCase();
     }
     const runs = path.join(projectRoot, 'artifacts/runs');
     for (const parent of [path.dirname(runs), runs]) {
@@ -338,7 +342,8 @@ async function main(args) {
   const root = path.resolve(projectRoot);
   const plan = await resolvePlan(root, profile);
   if (mode === '--plan') {
-    console.log(JSON.stringify(plan, null, 2));
+    const selection = selectionFingerprint(plan.steps.map(requestedStep));
+    console.log(JSON.stringify({...plan, selection}, null, 2));
     return 0;
   }
   return execute(root, plan);
