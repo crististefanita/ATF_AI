@@ -123,7 +123,7 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-Exact verification also compares the recorded invocation for each launched step with the plan.
+For exact verification with the expected profile, commit and selection from the approved plan, `COMPLETE` confirms that selection, including the recorded invocation of every launched step.
 The [launcher policy](../../../tools/testing/catalog.mjs) allows Maven's `-V` and optional cache, and the fixed Java audit configuration.
 The [second-step control](../../../tools/testing/run.test.mjs) verifies refusal when only that invocation differs.
 
@@ -140,7 +140,7 @@ reporting aggregate in its own scope.
 |---|---|---|
 | Plan | JSON on standard output | Preview the selected commands and limits |
 | Execute | `artifacts/runs/<unique-id>/` with `README.md` and run.json | Open the index for native results, logs and registered hashes |
-| Verify an existing run | Checked targets, hashes and requested scope | Verify the recorded evidence against the expected selection |
+| Verify an existing run | Checked targets, hashes and requested scope | Read the verdict at the scope requested by the invocation |
 
 The standalone run directory is ignored by Git. Read the verdict of each gate and its original failures before using the result.
 
