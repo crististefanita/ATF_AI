@@ -55,7 +55,8 @@ public final class DocumentationPresentationRules {
     private static final String PORTABLE_EXECUTION = "portable-review-execution";
     private static final List<String> PORTABLE_STATUSES = List.of("NO_CANDIDATES", "REVIEW_REQUIRED", "INCOMPLETE");
     private static final Set<String> COOKBOOK_EDGES = Set.of(
-            "Profile->Plan", "Profile->Run", "Run->Bundle", "Bundle->Integrity");
+            "Profile->Plan", "Profile->Run", "Run->Bundle", "Bundle->Integrity",
+            "Bundle->Verify", "Plan->Verify");
     private static final Set<String> DEVELOPMENT_EDGES = Set.of(
             "Edit->Stage", "Stage->Verify", "Verify->Sync", "Verify->Edit", "Sync->Stage");
     private static final Set<String> EVIDENCE_EDGES = Set.of(

@@ -1,6 +1,6 @@
 # Framework testing command cookbook
 
-Choose the proof boundary in [Testing](../Testing.md) before selecting a recipe.
+Choose the [proof boundary in the testing strategy](../ATF_TestingStrategy.md#choose-the-proof-boundary) before selecting a recipe.
 Each recipe below is collapsed by default. Expand only the commands relevant
 to the changed contract; a command printed here is not an execution receipt.
 
@@ -29,10 +29,13 @@ Read plan JSON before running. After execution, use the generated run ID to chec
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Profile["Profile"] -->|inspect| Plan["Plan JSON"]
+    Profile["Profile"]
     Profile -->|execute| Run["Run in copy"]
     Run -->|records| Bundle["Run bundle"]
     Bundle -->|verify| Integrity["Integrity"]
+    Bundle -->|supplies evidence| Verify["Exact --verify"]
+    Profile -->|inspect| Plan["Plan JSON"]
+    Plan -->|approved selection| Verify
 ```
 
 <details>
@@ -40,6 +43,8 @@ flowchart LR
 
 - Plan mode resolves the approved commands, source hashes and time limits. It leaves execution to the run mode.
 - Verification checks the existing bundle’s registered paths and hashes. Read native outcomes to establish which checks passed.
+- For exact verification, take `selection` from the approved plan and provide the
+  expected profile and commit. [Verification recipe](#verify-run-evidence)
 
 </details>
 
