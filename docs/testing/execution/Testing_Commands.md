@@ -106,6 +106,11 @@ node tools/testing/run.mjs browser
 
 <a id="verify-run-evidence"></a>
 
+Identificatorul rulării verifică integritatea pachetului. Adăugarea profilului și a commitului așteptate verifică și aceste două câmpuri, inclusiv pentru recipisele istorice.
+
+Preia câmpul `selection` din rezultatul `--plan` salvat pentru profilul și commitul vizate. Amprenta identifică ordinea etapelor, argumentele cerute, domeniul testelor și amprentele surselor. Furnizeaz-o împreună cu profilul așteptat și commitul complet pentru a verifica selecția exactă.
+Când planul aprobat și amprenta așteptată lipsesc, consemnează doar verificările susținute de datele disponibile.
+
 <details>
 <summary><strong>Verifică dovezile unei rulări existente</strong></summary>
 
@@ -119,13 +124,9 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-Preia câmpul `selection` din rezultatul `--plan` salvat pentru profilul și commitul vizate. Amprenta identifică ordinea etapelor, argumentele cerute, domeniul testelor și amprentele surselor. Furnizeaz-o împreună cu profilul așteptat și commitul complet pentru a verifica selecția exactă.
-
 Verificarea exactă confruntă și argumentele consemnate pentru fiecare etapă lansată cu planul.
 [Politica lansatorului](../../../tools/testing/catalog.mjs) permite `-V` și cache-ul opțional pentru Maven, plus configurația fixă a auditului Java.
 [Martorul pentru etapa a doua](../../../tools/testing/run.test.mjs) verifică refuzul când diferă doar acea invocare.
-
-Identificatorul rulării verifică integritatea pachetului. Adăugarea profilului și a commitului așteptate verifică și aceste două câmpuri, inclusiv pentru recipisele istorice.
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
 la nivelul respectiv din [inventarul revizuit](../ATF_TestingStrategy.md#local-test-classification).

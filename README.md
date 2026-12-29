@@ -111,6 +111,7 @@ Selecția implicită rulează verificări native ale modulelor și regresiile ex
 
 - Profilul browser selectează fixture-uri locale și necesită binare pregătite; profilul aggregate publică și dovezi Extent.
 - [Testare](docs/testing/ATF_TestingStrategy.md) selectează limitele dovezilor și trimite către rețetele de execuție.
+- [Verifică recipisa unei rulări](docs/testing/execution/Testing_Commands.md#verify-run-evidence) pentru integritate sau selecția exactă.
 - Scenariile existente ale produsului rămân opționale; acest ghid nu adaugă scenarii.
 
 <a id="configuration"></a>
