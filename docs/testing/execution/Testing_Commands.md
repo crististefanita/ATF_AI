@@ -106,10 +106,13 @@ node tools/testing/run.mjs browser
 
 <a id="verify-run-evidence"></a>
 
-Identificatorul rulării verifică integritatea pachetului. Adăugarea profilului și a commitului așteptate verifică și aceste două câmpuri, inclusiv pentru recipisele istorice.
+Folosește ID-ul rulării pentru a verifica integritatea pachetului. Adaugă profilul și commitul așteptate
+pentru a verifica și aceste câmpuri, inclusiv în fișele rulărilor istorice.
 
-Preia câmpul `selection` din rezultatul `--plan` salvat pentru profilul și commitul vizate. Amprenta identifică ordinea etapelor, argumentele cerute, domeniul testelor și amprentele surselor. Furnizeaz-o împreună cu profilul așteptat și commitul complet pentru a verifica selecția exactă.
-Când planul aprobat și amprenta așteptată lipsesc, consemnează doar verificările susținute de datele disponibile.
+Pentru selecția exactă, preia `selection` din rezultatul `--plan` salvat pentru profilul și revizia
+vizate. Amprenta identifică ordinea etapelor, argumentele, domeniul testelor și hash-urile surselor.
+Furnizeaz-o împreună cu profilul așteptat și commitul complet. Dacă planul aprobat și amprenta lipsesc,
+consemnează doar verificările susținute de datele disponibile.
 
 <details>
 <summary><strong>Verifică dovezile unei rulări existente</strong></summary>
@@ -285,8 +288,8 @@ $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '1'
 
 </details>
 
-Comanda de pregătire omite execuția și nu este dovadă de acceptanță.
-Opțiunea de omitere Playwright afectează descărcările inițiale, nu acțiunile browserului.
+Instalarea omite testele. Opțiunea Playwright controlează descărcările inițiale. Acțiunile din browser
+folosesc în continuare mediul pregătit.
 
 <a id="selenium-pinned-manager-route"></a>
 ### Calea Selenium Manager cu versiuni fixate
@@ -300,19 +303,18 @@ Folosește versiunile selectate de [POM-ul părinte](../../../pom.xml) și contr
 | ChromeDriver | 158.0.8127.88 |
 | CDP tipizat obligatoriu | 158 |
 
-[Versiunea Selenium](https://www.selenium.dev/downloads/) oferă SDK-ul Java;
-[manifestul Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/158.0.8127.88.json)
-oferă descărcările browserului/driverului pentru fiecare platformă. Obține binarul
-Chrome exact pentru sistemul gazdă și setează ATF_CHROME_BINARY oferit de apelant
-către acel executabil existent. Pregătirea următoare rezolvă intrarea fără să
-presupună o cale de stație de lucru sau o structură de cache a sistemului de operare.
-
-Fabrica existentă acordă prioritate unui webdriver.chrome.driver explicit sau
-unui driver din cache-ul ATF față de Selenium Manager. Lasă proprietatea JVM
-nesetată, inclusiv în opțiunile JVM moștenite, și folosește un cache alternativ
-ATF gol sau inexistent. Cache-ul separat Selenium Manager ține resursele descărcate.
-Configurația lui trebuie să respecte versiunile fixate; un se-config.toml conflictual
-poate suprascrie setările de mediu, conform [configurației Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/#configuration).
+- **Alege browserul.** [Versiunea Selenium](https://www.selenium.dev/downloads/) oferă SDK-ul Java.
+  [Manifestul Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/158.0.8127.88.json)
+  listează descărcările de browser și driver pe platforme. Setează `ATF_CHROME_BINARY` la executabilul
+  Chrome exact pentru sistemul gazdă. Rețeta rezolvă calea fără să depindă de stația de lucru sau de
+  structura cache-ului de sistem.
+- **Lasă Selenium Manager să aleagă driverul.** Fabrica încearcă mai întâi un driver indicat prin
+  `webdriver.chrome.driver` sau găsit în cache-ul ATF. Lasă proprietatea JVM nesetată, inclusiv în
+  opțiunile moștenite. Alege un cache alternativ ATF gol sau inexistent.
+- **Pregătește cache-ul Manager.** Folosește un cache separat pentru resursele descărcate de Selenium
+  Manager. Un `se-config.toml` conflictual poate suprascrie variabilele de mediu, așa că verifică în
+  [configurația Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/#configuration)
+  că versiunile coincid cu cele fixate.
 
 <details>
 <summary><strong>Pregătește Selenium Manager și rulează clasa existentă de paritate locatori/rețea</strong></summary>
@@ -337,10 +339,12 @@ mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-selenium -am "-Datf.seleniu
 
 </details>
 
-Clasa selectată execută numai Selenium. Rulează separat PlaywrightBrowserContractTest
-în atf-playwright; selectorii produsului apar în InvoiceSelectorContractTest, în
-atf-tests. Păstrează browser-ul, driverul, binarul selectat și CDP-ul reale.
-Aceste componente locale nu certifică scenarii de produs.
+`SeleniumBrowserContractTest` verifică Selenium. Rulează separat `PlaywrightBrowserContractTest` în
+`atf-playwright`. Testul `InvoiceSelectorContractTest` din `atf-tests` verifică selectorii produsului.
+
+Păstrează dovezile pentru browserul, driverul, binarul selectat și CDP-ul folosite efectiv. Aceste
+verificări locale susțin contractele adaptorului și ale selectorilor în limitele fixture-urilor. Pentru
+acceptanța produsului, rulează scenariile aplicației.
 
 <a id="complete-browser-selection"></a>
 ### Selecția completă de browser
@@ -358,23 +362,28 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 </details>
 
-SE_OFFLINE controlează accesul la rețea al Selenium Manager; `-o` Maven controlează
-rezolvarea artefactelor Maven. Activează-le numai după punerea în cache a resurselor
-necesare. Profilul browser selectează [suita browser reporting](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
-și [suita Selenium](../../../atf-selenium/src/test/resources/suites/framework-browser.xml),
-[suita Playwright](../../../atf-playwright/src/test/resources/suites/framework-browser.xml) și
-[suita selectorilor aplicației](../../../atf-tests/src/test/resources/suites/framework-browser.xml).
-Ceilalți proprietari păstrează selecțiile locale în reactor. Suita folosește pagini locale pentru paritatea motoarelor, capturi,
-comportamentul ferestrei/zoomului și interacțiunile raportării.
+Pune în cache resursele necesare înainte de a activa oricare dintre opțiunile offline. `SE_OFFLINE`
+controlează accesul la rețea pentru Selenium Manager. Opțiunea Maven `-o` controlează rezolvarea
+artefactelor Maven.
 
-Păstrează capturile complete când inspectezi dovezile browserului. O schimbare de
-versiune necesită o nouă verificare a matricei și o rulare de browser, cu rezultate
-consemnate în feedback.
+Profilul `browser` trece patru module la selecțiile lor de browser:
+
+- [Suita de browser pentru raportare](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
+- [Suita Selenium](../../../atf-selenium/src/test/resources/suites/framework-browser.xml)
+- [Suita Playwright](../../../atf-playwright/src/test/resources/suites/framework-browser.xml)
+- [Suita selectorilor aplicației](../../../atf-tests/src/test/resources/suites/framework-browser.xml)
+
+Celelalte module păstrează selecțiile locale. Suitele de browser folosesc pagini locale pentru paritatea
+motoarelor, capturi, comportamentul ferestrei și al zoomului și interacțiunile cu raportul.
+
+Păstrează capturile complete când inspectezi dovezile. După o schimbare de versiune, reverifică matricea,
+rulează selecția de browser și consemnează rezultatele în feedback.
 
 <a id="reporting-acceptance"></a>
 ## Acceptanța raportării
 
-Contractele Extent menținute și publicarea agregată sunt explicite:
+Rulează suita de integrare a raportării pentru a verifica Extent sau agregatul raportării pentru a
+colecta rezultatele testelor și a publica dovezile Extent.
 
 <details>
 <summary><strong>Rulează verificările Extent și acceptanța raportării agregate</strong></summary>
@@ -386,12 +395,13 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-[Suita raportării](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
-verifică integrarea Extent.
-[Suita agregată](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
-colectează cazuri executate și publică dovezi Extent. Inspectează
-artefactele generate împreună cu rezultatul TestNG: verifică numărătorile, stările,
-temporizarea, atașamentele și căile declarate ale rezultatelor.
+Folosește [suita raportării](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
+pentru integrare și
+[suita agregată](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml) pentru
+colectare și publicare.
+
+Compară artefactele generate cu rezultatul TestNG. Verifică numărul de cazuri, stările, duratele,
+atașamentele și căile declarate pentru rezultate.
 
 <a id="publish-the-local-extent-reader"></a>
 ### Publică raportul Extent local
@@ -439,12 +449,14 @@ browser. Nicio suită menținută de framework nu selectează tacit aplicația p
 | [AccountAuthenticatedAreaTests](../../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Navigare autentificată în cont, profil, favorite, facturi și mesaje |
 | [ProfileContactAddressMemoryTests](../../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Valorile înregistrate de contact și adresă rămân observabile în profil |
 
-Folosește o copie temporară de validare și un istoric separat pentru fiecare
-comandă. Pregătește binarele browserelor conform secțiunilor de mai sus. URL-ul
-explicit de mai jos este demo-ul de testare configurat; înlocuiește-l cu ținta dorită
-când este cazul. Metodele păstrate creează clienți sintetici. Nu creează facturi,
-nu schimbă comenzile admin și nu șterg acești clienți. Închiderea browserului
-închide sesiunile; nu curăță datele aplicației.
+Pregătește rularea pentru fiecare furnizor:
+
+- Folosește o copie temporară de validare și un istoric al rezultatelor separat pentru fiecare comandă.
+  Pregătește binarele browserelor conform secțiunilor anterioare.
+- URL-ul indică mediul demo de testare. Înlocuiește-l cu adresa mediului vizat când este cazul.
+- Metodele creează clienți sintetici și îi lasă în aplicație. Metodele nu creează facturi și nu schimbă
+  comenzile din zona de administrare. Închiderea browserului eliberează sesiunea. Curățarea datelor
+  aplicației este un pas separat.
 
 <details>
 <summary><strong>Rulează aceleași metode UI de produs păstrate prin fiecare furnizor de browser</strong></summary>
@@ -456,18 +468,23 @@ mvn -B -ntp -pl atf-tests -am "-Dtest=RegistrationTests,AccountAuthenticatedArea
 
 </details>
 
-Pentru fiecare motor, păstrează XML-ul Surefire original, hash-urile sursei, comanda,
-URL-ul, identitatea browserului și ExtentReport.html. Reconciliază subiecții exacți
-clasă/metodă și stările cu nodurile raportului. PASS al acțiunii stabilește finalizarea
-acțiunii; pasul separat al validării trebuie să declare observații așteptate/reale
-înainte de PASS de afaceri. Păstrează FAIL și SKIP și distinge validarea absentă sau
-neatinsă de un scenariu negativ reușit.
+Citește rezultatele pentru fiecare motor:
 
-[Principiile vii](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
-definesc responsabilitățile sursei.
+1. Păstrează XML-ul Surefire original, hash-urile sursei, comanda exactă, URL-ul, identitatea browserului
+   și `ExtentReport.html`.
+2. Identifică nodul din raport pentru fiecare pereche exactă clasă/metodă și verifică starea consemnată.
+3. La o acțiune, `PASS` confirmă finalizarea ei. Un `PASS` pentru comportamentul produsului cere un pas
+   separat de validare, care consemnează rezultatul așteptat și cel observat.
+4. Păstrează stările originale `FAIL` și `SKIP`. Un caz negativ reușit arată respingerea așteptată.
+   Consemnează dacă validarea lipsește sau dacă testul nu a ajuns la ea.
+
+[Principiile de arhitectură](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) definesc
+responsabilitățile codului.
 [Contractul publicării rapoartelor](../../../artifacts/reports/README.md#retained-ui-report-publication)
-definește cititorul fiecărui motor și limitele dovezii. Consistența auditului nu
-stabilește execuția unui test, curățarea datelor aplicației sau acoperire exhaustivă.
+explică ce raport se publică pentru fiecare motor și ce dovedește.
+
+Verdictul de consistență privește dovezile păstrate. Execuția testului, curățarea datelor aplicației și
+acoperirea exhaustivă cer fiecare dovezi proprii.
 
 <details>
 <summary><strong>Rulează controalele de mentenanță ale auditului UI păstrat</strong></summary>
@@ -478,9 +495,9 @@ node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
 
 </details>
 
-Comanda de mai sus execută controalele de mentenanță. Pentru reverificarea unui
-cititor nativ deja publicat fără lansarea browserelor sau schimbarea dovezilor,
-setează ATF_UI_AUDIT_ROOT la directorul extern păstrat cu cele patru fișiere ale motorului:
+Comanda de mai sus rulează verificările de mentenanță. Pentru reverificarea unui raport nativ publicat,
+setează `ATF_UI_AUDIT_ROOT` la directorul extern cu cele patru fișiere originale ale motorului.
+Verificatorul citește fișierele păstrate și poate rula fără sesiune de browser.
 
 <details>
 <summary><strong>Reverifică un cititor UI nativ deja publicat fără lansarea browserului</strong></summary>
@@ -493,12 +510,13 @@ node tools/verify-ui-e2e-audit.mjs --source "$auditRoot/source.json" --xml "$aud
 
 </details>
 
-Selectează celălalt motor prin propriul pachet extern. Doar cititorul Extent
-este publicat în artefactele proiectului; intrările native ale auditului rămân externe. audit.json este captura
-DOM nativă păstrată, nu rezultatul consistenței afișat de această comandă.
-Verificatorul citește fișierele originale și scrie verdictul la ieșirea standard;
-păstrează o înregistrare nouă în afara sursei când consemnezi reverificarea.
-Un rezultat de consistență PASSED păstrează rezultatele native originale PASS, FAIL și SKIP.
+Pentru celălalt motor, folosește pachetul său extern. În artefactele proiectului se publică doar raportul
+Extent. Intrările originale ale auditului rămân în afara depozitului, inclusiv `audit.json`, captura DOM
+păstrată din browser.
+
+Verificatorul citește aceste fișiere și afișează verdictul de consistență la ieșirea standard. Păstrează
+verdictul într-o fișă nouă, în afara copiei surselor. Un rezultat de consistență `PASSED` păstrează
+stările originale ale testelor, `PASS`, `FAIL` și `SKIP`.
 
 <a id="coverage-audit"></a>
 <a id="java-execution-coverage"></a>
@@ -564,10 +582,10 @@ presupunerea că fiecare proces separat de test are același director curent.
 integritatea copiilor și verificările explicite ale instrumentelor de mentenanță.
 Rulează selecția sa Node când schimbi colectorul; guvernanța Java nu execută acel CLI.
 
-Suprascrierea `atf.build.directory` mută rezultatele compilării Maven numai pentru
-atf-tests. `surefire.reportsDirectory` selectează rezultatele execuției acelui modul.
-Directoarele target ale bibliotecilor din amonte și destinațiile rapoartelor de
-execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefact al reactorului.
+În `atf-tests`, `atf.build.directory` schimbă directorul de compilare Maven, iar
+`surefire.reportsDirectory` stabilește calea rezultatelor native ale testelor. Bibliotecile din amonte
+își păstrează propriile directoare `target`. Destinațiile rapoartelor de execuție se configurează
+separat.
 
 În configurația implicită, căile sunt relative la copia de validare:
 
@@ -592,9 +610,9 @@ execuție sunt configurate separat; aceste proprietăți nu mută fiecare artefa
 Proprietățile de execuție pot redirecționa rapoartele. Păstrează o copie nouă sau directoare unice de rezultate
 pentru fiecare rulare de acceptanță, ca o rerulare focalizată să nu suprascrie XML-ul anterior.
 
-Consemnează în feedback punctul sursei, comanda exactă, suita selectată, numărătorile
-și căile externe ale artefactelor. Distinge dovezile bazei istorice, verificările
-nou executate, cazurile omise și verificările neexecutate. Un raport copiat sau un
-director redenumit nu reprezintă o rulare nouă.
+Consemnează în feedback revizia sursei, comanda exactă, suita aleasă, numărul de cazuri și căile externe
+ale artefactelor. Indică pentru fiecare rezultat dacă provine dintr-o rulare de referință sau dintr-una
+nouă. Marchează separat cazurile omise și selecțiile care nu au fost rulate. Copierea unui raport sau
+redenumirea directorului său păstrează sursa și istoricul acelei execuții.
 
 Proprietarii curenți și clasificatorul de fixture-uri sunt explicați în [responsabilitatea testelor](../Module_Test_Ownership.md). Subsetul API folosește atf.api.suite, iar reporting folosește atf.reporting.suite; profilul aggregate publică doar selecția modulului reporting.

@@ -44,28 +44,18 @@ O regulă importată nu devine automat contract al proiectului.
 <a id="module-technology-and-boundary-guides"></a>
 ## Tehnologiile și granițele din ghidurile modulelor
 
-Cerința DOC-MODULE-ORIENTATION-001: ghidul fiecărui modul Maven începe cu scopul
-concis și relația cu consumatorul, apoi Pe scurt ca prim H2 vizibil (At a glance
-în engleză). Păstrează țintele overview și at-a-glance. Un tabel compact cu două
-coloane Decizie/Contract numește rezultatul, limita integrării și selecția locală
-de verificare cu link, înaintea tabelului colapsabil de tehnologii. Prima hartă
-de responsabilități rămâne vizibilă, cu săgețile explicate în legenda închisă.
-Controalele sursei și randării completează revizia contractelor reale.
+Cerința DOC-MODULE-ORIENTATION-001 stabilește ordinea de lectură în README-ul fiecărui modul Maven.
 
-Cerința DOC-MODULE-TECHNOLOGY-001: fiecare README de modul începe cu scopul și
-relația sa cu consumatorii. Un tabel tehnologic colapsat, cu trei coloane, urmează
-prezentării generale: tehnologie, rol concis și scop Maven exact. Include toate
-dependențele directe active din POM, inclusiv fixture-urile Core private; nu
-confunda dependențele tranzitive, gestionate sau din profiluri inactive cu declarații directe.
+1. Începe cu scopul modulului și relația cu utilizatorii săi. Păstrează Pe scurt ca prim H2 vizibil (At a glance în engleză) și menține țintele overview și at-a-glance.
+2. Înaintea catalogului de tehnologii, închis implicit, folosește un tabel compact cu două coloane, Decizie și Contract. Precizează rezultatul modulului, limita integrării și legătura către selecția locală de verificare.
+3. Lasă prima hartă a responsabilităților vizibilă, cu legenda închisă. Săgețile disting utilizarea unui contract de implementarea lui.
 
-- Diagrama responsabilităților rămâne deschisă, cu legendă colapsată și săgeți
-  care disting utilizarea de implementarea unui contract.
-- Tabelele mici numesc responsabilul real; versiunile precise rămân în POM-uri.
-- Exemplele complete și comenzile de execuție stau în zone colapsate implicit;
-  alegerea furnizorului, premisele și limita dovezii rămân vizibile.
-- Guvernanța verifică rânduri reale, scopuri, clasificatori și legături către
-  responsabili. Controalele resping deriva și verifică repararea reală. Sensul
-  rolurilor și lizibilitatea diagramelor cer în continuare revizuire umană.
+Cerința DOC-MODULE-TECHNOLOGY-001 definește catalogul închis implicit după prezentarea generală. Folosește trei coloane pentru tehnologie, rolul ei pe scurt și scopul Maven exact.
+
+- Include toate dependențele directe active din POM, inclusiv fixture-urile Core private. Lasă în afara catalogului dependențele tranzitive, cele doar gestionate și cele din profiluri inactive.
+- Numește responsabilul în fiecare tabel scurt și păstrează versiunile exacte în POM-uri.
+- Lasă vizibile alegerea furnizorului, premisele și limita dovezii. Păstrează exemplele complete și comenzile de execuție într-o secțiune închisă implicit.
+- Verificările de sursă controlează rândurile reale, scopurile, clasificatorii și legăturile către responsabili. Un caz respins și remedierea lui probează aceste verificări. Revizuiește rolurile reale și diagramele randate consultând sursa.
 
 Vezi [ghidul API](../../../atf-api/README.md#module-technologies),
 [proprietarii testelor](../../testing/Module_Test_Ownership.md) și
@@ -75,39 +65,28 @@ Vezi [ghidul API](../../../atf-api/README.md#module-technologies),
 <a id="module-diagrams-and-rendering-review"></a>
 ## Diagramele modulelor și verificarea randării
 
-Cerința DOC-MODULE-DIAGRAM-001: harta principală rămâne deschisă în prezentarea
-generală, înaintea detaliilor despre responsabili și configurare. Fiecare diagramă
-de modul folosește 4–8 responsabilități etichetate explicit; eticheta are cel mult
-două linii ne-goale, fiecare de maximum 24 de caractere. Contractele și relațiile
-din cod decid sensul săgeților; limita de dimensiune nu justifică relații inventate.
+Cerința DOC-MODULE-DIAGRAM-001 păstrează prima hartă vizibilă în prezentarea generală, înaintea detaliilor despre responsabili și configurare.
 
-- Folosește flux orizontal și legendă colapsată imediat după diagramă. Mută
-  inventarul claselor în tabelul responsabililor, fără să dublezi harta.
-- Verifică ambele ediții în Chromium desktop real la 1000 și 1440, cu detaliile
-  închise și deschise. La aceste dimensiuni, urmărește etichete de minimum 13 px,
-  fără tăieri sau depășire orizontală a paginii și tabelelor.
-- Păstrează sursa exactă, versiunile rendererului, capturile și geometria măsurată.
-  Verifică separat că un defect introdus controlat este detectat și repararea trece.
-- Limitele sursei și măsurătorile de browser completează revizuirea umană; nu
-  certifică sensul fiecărei fraze sau orice renderer, font ori ecran.
+- **Sursă.** Arată 4–8 responsabilități cu etichete explicite. Folosește cel mult două rânduri cu text, de până la 24 de caractere fiecare. Desenează relațiile reale pe orizontală, explică-le în legenda alăturată, închisă implicit, și pune inventarul claselor în tabelul responsabililor.
+- **Browser.** Inspectează ambele ediții în Chromium desktop real, la lățimi de 1000 și 1440, cu detaliile închise și deschise. Etichetele afișate trebuie să aibă cel puțin 13 px și să fie vizibile integral. Verifică dacă pagina și tabelele au conținut tăiat sau depășiri pe orizontală.
+- **Dovezi.** Păstrează sursa exactă, versiunile motorului de randare, capturile și geometria măsurată. Verifică independent respingerea unui defect controlat și acceptarea unei remedieri reale.
+
+Măsoară sursa și rezultatul afișat, apoi verifică sensul. Rezultatul consemnat se aplică vederilor, motorului de randare, fonturilor și dimensiunilor de ecran inspectate.
 
 Vezi [harta Core](../../../atf-core/README.md#module-boundary) și
 [strategia de verificare](../../testing/Testing.md).
 
 Păstrează vizibile harta dependențelor și fluxul de execuție din README-ul principal. Pliază fiecare legendă separat.
 
-**DOC-README-LEGEND-BRIEF** — În README-ul principal și în ghidurile modulelor, scrie două până la patru puncte directe per legendă. Fiecare are 3–25 de cuvinte vizibile. Explică sensul săgeților, responsabilitatea și limitele dovezii. Trimite detaliile de implementare la ghidul responsabil.
+**DOC-README-LEGEND-BRIEF** cere două până la patru puncte directe per legendă în README-ul principal și în ghidurile modulelor. Folosește 3–25 de cuvinte vizibile per punct pentru a explica săgețile, responsabilitatea și limitele dovezii. Trimite cititorul la ghidul responsabil pentru detaliile de implementare.
 
-Cerința DOC-RENDER-IDENTITY-002: acceptanța curentă cere schema 2 pentru manifest
-și captură. Leagă fiecare vedere de SHA-256 al fișierelor Markdown/HTML, de sursa
-încărcată efectiv în DOM și de rendererul fixat; leagă captura de manifestul exact.
-Etichetele identice nu dovedesc relații sau trasee identice. Nu rescrie metadatele
-unui rezultat istoric pentru a-l prezenta drept o captură nouă.
+Cerința DOC-RENDER-IDENTITY-002 cere schema 2 pentru manifestul de intrare și pentru captură.
 
-Diagnosticele numesc vederea, diagrama, eticheta sau celula, cu valorile efective
-și responsabilul reparării. CLI-ul respinge JSON invalid, surse/asset-uri schimbate,
-argumente ambigue și suprascrierea unui rezultat existent. Verificările numerice
-completează inspecția vizuală și compararea sensului cu sursa.
+- **Identifică fiecare vedere.** Înregistrează SHA-256 al fișierelor Markdown/HTML, sursa încărcată efectiv în DOM și identitatea motorului de randare fixat.
+- **Identifică sursa capturii.** Leagă captura de manifestul de intrare exact. Compară relațiile și traseele săgeților și când etichetele coincid. Păstrează metadatele capturilor istorice și consemnează dovezile noi într-o captură nouă.
+- **Interpretează diagnosticul.** Diagnosticul identifică vederea, diagrama, eticheta sau celula, valorile efective și responsabilul remedierii. CLI-ul respinge JSON-ul invalid, sursele sau resursele schimbate, argumentele ambigue și încercarea de a suprascrie rezultate existente.
+
+Folosește măsurătorile împreună cu inspecția vizuală și compararea sensului cu sursa.
 
 <a id="documentation-rule-owners"></a>
 ## Responsabilitățile regulilor de documentație

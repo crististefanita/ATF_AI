@@ -70,8 +70,11 @@ JAR-ul API nu conține servicii de produs sau implementări Selenium, Playwright
 <a id="consumer-integration"></a>
 ## Integrarea consumatorului
 
-Asigură artefactele calificate pentru părinte, Core și API în depozitul Maven al consumatorului. Adaugă această dependență altui framework Java de testare; Maven include Core tranzitiv.
-Alege separat `atf-reporting` când este necesară raportarea HTML.
+Asigură artefactele calificate pentru părinte, Core și API în depozitul Maven
+al consumatorului. Adaugă dependența de mai jos frameworkului Java de testare
+al consumatorului. Maven rezolvă tranzitiv Core.
+
+Adaugă `atf-reporting` pentru raportare HTML.
 
 <details>
 <summary><strong>Coordonatele dependenței</strong></summary>
@@ -86,25 +89,28 @@ Alege separat `atf-reporting` când este necesară raportarea HTML.
 
 </details>
 
-Configurarea folosește în continuare [responsabilul comun](../atf-core/README.md#configuration).
-Endpoint-urile și datele aparțin consumatorului; exemplele depozitului sunt în
-[sursele main atf-tests](../atf-tests/src/main/java/com/api/support).
-O cerere finalizată oferă o observație; aserțiunile răspunsului decid acceptanța.
+Folosește [configurația comună](../atf-core/README.md#configuration) cu
+propriile endpoint-uri și date. Găsești exemple în
+[sursele main din atf-tests](../atf-tests/src/main/java/com/api/support).
+Trimite răspunsul final către validatori pentru a decide acceptanța de business.
 
-Pentru un alt motor de testare, reutilizează clientul și validatorii cu un ciclu de viață definit de consumator. BaseTestAPI păstrează hook-urile TestNG existente.
+Pentru TestNG, BaseTestAPI oferă hook-urile existente pentru ciclul de viață.
+În alt mediu de testare, reutilizează clientul și validatorii și gestionează
+acolo ciclul lor de viață.
 
-ApiActions deține pasul de raportare al unui apel complet și înregistrează
-încheierea transportului; validatorii răspunsului decid acceptanța. Folosirea
-directă a ApiRequestExecutor cere un pas activ deținut de apelant: deschide-l
-prin ApiExecutionReporter, apoi încheie-l sau marchează-l eșuat păstrând excepția
-originală. Acest contract de nivel inferior nu cere execuție TestNG.
+- Folosește ApiActions pentru un apel HTTP complet, cu pas de raportare.
+  Acesta consemnează încheierea transportului. Validatorii răspunsului decid
+  acceptanța.
+- Pentru a folosi direct ApiRequestExecutor, deschide un pas activ prin
+  ApiExecutionReporter. Marchează pasul ca reușit sau eșuat și păstrează
+  excepția originală în caz de eșec. Executorul poate rula și în afara TestNG.
 
 <a id="request-target-isolation"></a>
 ## Izolarea țintei cererii
 
-ApiClient.init validează base.url.api fără să modifice RestAssured.baseURI.
-Fiecare cerere citește ținta configurată actuală în propria specificație;
-o specificație anterioară își păstrează ținta după o modificare a configurării.
+ApiClient.init validează base.url.api și lasă RestAssured.baseURI intact.
+Fiecare specificație nouă de cerere citește ținta configurată la acel moment.
+O specificație existentă păstrează ținta cu care a fost creată.
 
 | Stare | Proprietar și limită |
 |---|---|
@@ -112,10 +118,13 @@ o specificație anterioară își păstrează ținta după o modificare a config
 | Configurare și token | Configurare Core comună; coordonează modificările concurente |
 | Alte valori implicite REST Assured | Moștenite în continuare de la consumator, inclusiv calea de bază și autentificarea implicită |
 
-requestWithoutAuth omite token-ul bearer configurat în ATF. Nu elimină
-autentificarea sau antetele furnizate prin valorile implicite REST Assured ale consumatorului.
-Construiește cererile după modificări deliberate ale configurării; această limită
-nu oferă configurare izolată pe fir de execuție.
+Construiește specificații noi după o modificare deliberată a configurației.
+Configurația este comună firelor de execuție, așa că coordonează
+actualizările.
+
+Metoda requestWithoutAuth omite tokenul bearer al ATF.
+Autentificarea și antetele implicite REST Assured ale consumatorului se aplică
+în continuare.
 
 <a id="api-settings-and-wait-boundaries"></a>
 ## Setări API și limitele așteptării
@@ -167,17 +176,20 @@ booleene acceptă true/false indiferent de majuscule; valorile greșite eșueaz�
 <a id="retry-delay-contract"></a>
 ## Contractul întârzierii de reîncercare
 
-[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java) păstrează contractul numeric existent. Primul antet acceptat
-nevid este autoritar; o valoare greșită folosește întârzierea implicită, fără
-alegerea unui alias ulterior.
+[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java)
+folosește primul antet acceptat cu o valoare care conține text. O valoare
+invalidă în acel antet activează întârzierea de rezervă configurată și
+încheie selecția.
 
-Secundele întregi pozitive sunt plafonate prin
-maxRateLimitDelay. Valorile absente, nepozitive, prea mari numeric sau HTTP-date
-folosesc defaultRateLimitDelay neschimbat, chiar dacă depășește plafonul antetului pozitiv.
+- Pentru secunde întregi pozitive, limitează întârzierea la maxRateLimitDelay.
+- Pentru o valoare absentă, nepozitivă, peste limita numerică sau în format
+  HTTP-date, folosește defaultRateLimitDelay fără ajustare. Întârzierea de
+  rezervă poate depăși plafonul aplicat valorii pozitive din antet.
 
-Bugetul numără reîncercările după apelul inițial. Bugetul zero execută totuși
-o dată. Expirarea sau încheierea transportului nu reprezintă o aserțiune business;
-validatorii răspunsului decid dacă observația respectă contractul așteptat.
+Bugetul numără reîncercările după apelul inițial. La buget zero, apelul
+rulează o dată. Folosește validatorii răspunsului pentru a stabili dacă
+observația îndeplinește așteptarea de business la încheierea
+transportului sau la expirarea bugetului.
 
 <a id="collection-validation"></a>
 ## Validarea colecțiilor
@@ -243,7 +255,10 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 <a id="verification"></a>
 ## Verificare
 
-[Subsetul API existent](src/test/resources/suites/framework-api.xml) și contractele API locale implicite rulează în acest modul. Scenariile API ale aplicației rămân în atf-tests; [atf-governance](../atf-governance/README.md) verifică responsabilitatea surselor.
+Folosește prima comandă pentru a împacheta modulul fără a rula teste.
+Folosește-o pe a doua pentru a rula
+[subsetul API existent](src/test/resources/suites/framework-api.xml).
+Selecția implicită de testare a modulului rulează și contractele API locale.
 
 <details>
 <summary><strong>Rulează împachetarea modulului și verificările API locale existente</strong></summary>
@@ -255,7 +270,15 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 
 </details>
 
-Contractele locale nu stabilesc autorizarea API la distanță sau scrierea în aplicație.
-Vezi [Testare](../docs/testing/Testing.md) pentru selecție și limitele dovezilor.
+Folosește contractele locale pentru a verifica biblioteca. Scenariile API
+ale aplicației aparțin modulului atf-tests. Verifică autorizarea la distanță
+și scrierile în aplicație în afara contractelor frameworkului.
 
-Numele complet calificate se schimbă: actualizează importurile și recompilează consumatorul conform [migrării](../docs/testing/Module_Test_Ownership.md#java-package-migration). Construiește Core/API din același checkpoint validat; vezi [coerența artefactelor](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).
+[atf-governance](../atf-governance/README.md) verifică modulul responsabil
+pentru fiecare sursă. Consultă [testarea](../docs/testing/Testing.md) pentru
+selecție și limitele dovezilor.
+
+Actualizează importurile la noile nume complet calificate și recompilează
+consumatorul după [ghidul de migrare](../docs/testing/Module_Test_Ownership.md#java-package-migration).
+Construiește Core și API din aceeași revizie calificată. Vezi
+[coerența artefactelor](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).

@@ -121,6 +121,12 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 <a id="execution"></a>
 ## Execuție
 
+Folosește prima comandă pentru guvernanță și modulele necesare din reactor.
+Ruleaz-o pe a doua pentru verificarea completă a reactorului.
+
+Testele bibliotecilor rulează în modulele responsabile înaintea guvernanței.
+Profilurile pentru browser și agregare păstrează selecții independente.
+
 <details>
 <summary><strong>Rulează verificarea proprie sau întregul reactor</strong></summary>
 
@@ -131,22 +137,23 @@ mvn -B -ntp verify
 
 </details>
 
-Testele bibliotecilor rulează la proprietar înaintea guvernanței. Profilele browser
-și aggregate păstrează selecții independente. Un rezultat focalizat furnizează
-dovada sa și nu înlocuiește validarea completă a reactorului.
-
-Folosește [politica](../docs/governance/Code_And_Documentation_Policy.md),
+Consultă [politica](../docs/governance/Code_And_Documentation_Policy.md),
 [responsabilitatea modulelor](../docs/testing/Module_Test_Ownership.md) și
-[fluxul de diagnostic](../docs/governance/guides/Failure_Diagnostics.md) pentru a inspecta
-un eșec. Păstrează rezultatele originale, verifică repararea și explică limita dovezii.
+[fluxul de diagnostic](../docs/governance/guides/Failure_Diagnostics.md)
+pentru a analiza un eșec. Păstrează rezultatul original, verifică remedierea
+și notează ce afirmație susține reverificarea țintită.
 
 <a id="rendered-documentation-review"></a>
 ## Verificarea documentației randate
 
-[Componenta de verificare](tools/readme-rendering.mjs) compară capturile locale
-cu etichetele sursei și verifică dimensiunea textului, tăierile, tabelele și
-matricea EN/RO de lățimi desktop. Aceste unelte opționale cer Node.js `>=24.22.3 <25`,
-conform descriptorului uneltelor. Node nu este o dependență Maven de execuție.
+[Componenta de verificare](tools/readme-rendering.mjs) compară capturile
+locale cu etichetele din sursă. Verifică dimensiunea efectivă a textului,
+elementele tăiate și tabelele la lățimile desktop stabilite pentru cele două ediții.
+
+Descriptorul fixează Node.js `>=24.22.3 <25` pentru aceste unelte opționale.
+Execuția Maven este independentă de Node.
+
+Rulează testul componentei pentru a verifica regulile de randare pe cazuri controlate.
 
 <details>
 <summary><strong>Rulează controalele componentei de randare</strong></summary>
@@ -155,10 +162,10 @@ conform descriptorului uneltelor. Node nu este o dependență Maven de execuție
 node --test atf-governance/tools/readme-rendering.test.mjs
 ```
 
-Acceptanța folosește schema 2. Captura păstrează identitatea manifestului, a
-rendererului și, pentru fiecare vedere, a fișierelor Markdown/HTML și a sursei
-încărcate în DOM. O schimbare de relație cere captură nouă chiar dacă etichetele
-rămân identice.
+Pentru a accepta randarea, folosește o captură conform schemei 2, cu
+identitatea manifestului și a randorului, amprentele fișierelor Markdown și
+HTML pentru fiecare vedere și sursa încărcată în DOM. Refă captura când se
+schimbă o relație, chiar dacă etichetele rămân identice.
 
 | Dovadă | Comparație | Dacă nu corespunde |
 |---|---|---|
@@ -166,10 +173,11 @@ rămân identice.
 | Renderer | Asset-urile fixate și folosite de captură | Reîncarcă versiunile exacte |
 | Geometrie | Eticheta/celula identificată și valoarea măsurată | Corectează conținutul și verifică vizual |
 
-CLI-ul verifică fișierele păstrate lângă inputs.json. Folosește --inputs,
---capture și un --out nou; erorile oferă valoarea observată, explicația, indiciul
-de reparare și responsabilul. Rezultatele existente nu sunt suprascrise.
-Capturile istorice rămân legate de reviziile lor, cu [limitele politicii](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+Păstrează fișierele lângă inputs.json. Rulează verificatorul cu `--inputs`,
+`--capture` și un `--out` nou. Constatările indică valoarea observată,
+semnificația, îndrumarea pentru remediere și responsabilul. Folosește o
+destinație nouă pentru a păstra rezultatele existente. Capturile istorice
+rămân legate de reviziile lor, în [limitele politicii](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>
 
@@ -180,14 +188,22 @@ adaptor; vezi [proprietarii testelor](../docs/testing/Module_Test_Ownership.md).
 <a id="shared-implementation-and-local-acceptance"></a>
 ## Implementare comună și acceptanță locală
 
-[Dovada producătorului și acceptanța consumatorului](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) leagă mecanismele comune, fațadele subțiri și cazurile TestNG native de probele lor. ATF_AI păstrează autoritatea asupra acceptanței proiectului.
+Consultă [dovada producătorului și acceptanța consumatorului](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance)
+pentru dovezile mecanismelor comune, fațadelor subțiri și cazurilor TestNG
+native. ATF_AI răspunde de acceptanța propriului proiect.
+[Ghidul uneltelor comune](../tools/README.md) documentează încărcătorul cu
+versiune fixată, profilurile proiectului și arhiva binară a uneltelor.
 
-[Uneltele comune de mentenanță](../tools/README.md) documentează încărcătorul fixat, profilurile proiectului și arhiva binară a uneltelor.
+- Legendele diagramelor, limitele de cuvinte și verificările statice Living
+  HTML folosesc aceeași proiecție comună a elementelor de listă.
+  [Profilurile locale](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java)
+  definesc numele modulelor, rândurile prezentării și rutele suitelor.
+  [Politica legendelor](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java)
+  stabilește etichetele și limitele calibrate.
+- [Politica locală a directoarelor](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
+  selectează directoarele cu surse scrise manual și aplică numărarea comună
+  cu limita de opt.
+- Politica locală de feedback definește două scoruri independente și stările ciclului de viață.
 
-Structura legendelor, limitele de cuvinte și verificările Living HTML folosesc aceeași proiecție comună a bullet-urilor. [Profilurile locale](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) păstrează modulele, rândurile prezentării și rutele suitelor; [politica legendelor](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) păstrează etichetele și limitele calibrate.
-
-[Politica locală a directoarelor](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
-selectează directoarele cu surse scrise manual și aplică numărarea comună cu limita de opt.
-Politica locală de feedback definește cele două scoruri independente și stările ciclului de viață.
-
-Verificările native protejează fiecare regulă locală. Randarea și sensul relațiilor se verifică separat.
+Folosește verificările native pentru fiecare regulă locală. Revizuiește
+separat randarea și sensul relațiilor.

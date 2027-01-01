@@ -110,21 +110,36 @@ Citește verdictul etapei și păstrează rezultatul original. O etapă eșuată
 
 Pregătește utilitarele conform [precondițiilor rulării independente](execution/Testing_Commands.md#standalone-execution). Lucrează din rădăcina unui checkout Git curat, cu modificările înregistrate.
 
-[Previzualizează sau rulează profilul local](execution/Testing_Commands.md#preview-local-plan) pentru verificarea de bază. Folosește [rețeta pentru componente](execution/Testing_Commands.md#run-component-profile) pentru contractele la acest nivel. [Verifică dovezile rulării](execution/Testing_Commands.md#verify-run-evidence) față de profilul, commitul și selecția exactă vizate.
+- **Verificare locală de bază.**
+  [Previzualizează sau rulează profilul local](execution/Testing_Commands.md#preview-local-plan).
+- **Contract de componentă.** Folosește
+  [rețeta pentru componente](execution/Testing_Commands.md#run-component-profile).
+- **Fișa rulării.** [Verifică dovezile rulării](execution/Testing_Commands.md#verify-run-evidence) față
+  de profilul, commitul și selecția exactă vizate.
 
-Pentru o schimbare izolată, folosește [rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau [rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei copii de validare.
+Pentru o schimbare izolată, rulează
+[rețeta de guvernanță](execution/Testing_Commands.md#selective-checks) sau
+[rețeta Extent nativă](execution/Testing_Commands.md#reporting-acceptance) din rădăcina reactorului unei
+copii de validare.
 
-Pregătește browserul selectat și fixează versiunea runtime-ului înainte de `node tools/testing/run.mjs browser`. [Ghidul comenzilor](execution/Testing_Commands.md) descrie selecțiile native API și UI, precondițiile browserelor și acceptanța aplicației.
+Pregătește browserul selectat și fixează versiunea mediului său de execuție înainte de
+`node tools/testing/run.mjs browser`. [Ghidul comenzilor](execution/Testing_Commands.md) descrie
+condițiile de rulare în browser, selecțiile native API și UI și acceptanța aplicației.
 
 <a id="read-the-evidence"></a>
 <a id="native-test-evidence"></a>
 ### Dovezi native ale testelor
 
-Vezi [interpretarea rezultatelor native](../quality/Review_Evidence.md#native-test-evidence) pentru reconciliere. [Contractul artefactelor](../../artifacts/README.md#governed-test-runs) stabilește ce se păstrează.
+Pentru a compara rapoartele cu rezultatele originale, folosește
+[ghidul rezultatelor native](../quality/Review_Evidence.md#native-test-evidence).
+[Contractul artefactelor](../../artifacts/README.md#governed-test-runs) stabilește ce se păstrează.
 
-- Verifică în rezultatul nativ ID-ul, perimetrul și aserțiunile. Consultă [contractul artefactelor](../../artifacts/README.md) înainte de a citi HTML-ul.
-- Datele controlate din browser dovedesc comportamentul furnizorului. Acceptanța aplicației cere selecția de business și rezultatul ei nativ.
-- Marchează `NOT RUN` și notează precondiția lipsă. [Rapoartele publicate](../../artifacts/reports/README.md) indică perimetrul și proveniența.
+- Verifică ID-ul rulării, domeniul și aserțiunile în rezultatul original. Consultă
+  [contractul artefactelor](../../artifacts/README.md) înainte de a citi raportul HTML.
+- Folosește fixture-urile locale de browser pentru a verifica adaptorul. Pentru acceptanța aplicației,
+  folosește selecția de produs și rezultatul nativ al acesteia.
+- Marchează cu `NOT RUN` selecțiile neexecutate și notează condiția care a lipsit.
+  [Rapoartele publicate](../../artifacts/reports/README.md) indică domeniul și proveniența.
 
 <a id="local-baseline"></a>
 ## Verificarea locală de bază
@@ -142,10 +157,10 @@ independentă și [suita locală a aplicației](../../atf-tests/src/test/resourc
 <a id="class-ownership-and-proof-levels"></a>
 ### Responsabilitatea claselor și nivelul dovezii
 
-[Inventarul din repo](../../tools/testing/local-test-classification.json) acoperă
-toate cele 71 de clase selectate de cele șase suite implicite `framework-local.xml`.
-Inventarul consemnează modulul responsabil, numele complet al clasei și motivul
-încadrării. Generarea planului se oprește dacă inventarul diferă de suitele implicite.
+[Inventarul din depozit](../../tools/testing/local-test-classification.json) acoperă toate cele 71 de
+clase selectate de cele șase suite implicite `framework-local.xml`. Pentru fiecare clasă, indică modulul
+responsabil, numele complet și motivul încadrării. Pregătirea planului se oprește dacă inventarul diferă
+de selecția din suite.
 
 | Axă | Selecție revizuită | Ce urmărim |
 |---|---|---|
@@ -153,25 +168,29 @@ Inventarul consemnează modulul responsabil, numele complet al clasei și motivu
 | Componentă | 58 de clase | Colaborare controlată sau un contract structural |
 | Guvernanță | Suită proprie în `atf-governance` | Reguli de arhitectură, sursă și documentație |
 
-- Revizuiește oracolul și colaboratorii pentru a stabili nivelul. Încadrează la componentă clasele care acoperă ambele niveluri.
-- Contractele structurale verifică proprietăți ale sursei sau configurației. Comportamentul aplicației cere observații proprii.
-- `coverage/cohorts.json` alocă fiecare invocare de test din Surefire unei singure axe, după modulul responsabil și clasă.
-- `FailureAttachmentRegistryTest` are în responsabilitate două fixture-uri TestNG
-  imbricate, înregistrate explicit. Evidența cohortelor păstrează numele claselor
-  native și atribuie ambele invocări clasei responsabile din axa de componentă.
-  Fiecare fixture imbricat trebuie înregistrat explicit în inventar.
+- **Încadrează testul.** Verifică oracolul și colaboratorii. Încadrează la componentă clasele care
+  acoperă și comportament unitar, și comportament de componentă.
+- **Stabilește ce dovedește.** Contractele structurale verifică proprietăți ale sursei sau configurației.
+  Pentru comportamentul aplicației sunt necesare verificări care îl observă direct.
+- **Atribuie fiecare invocare.** `coverage/cohorts.json` alocă fiecare invocare Surefire unei singure
+  axe, după modulul responsabil și clasă.
+- **Înregistrează explicit fixture-urile imbricate.** Clasa `FailureAttachmentRegistryTest` are două
+  fixture-uri TestNG imbricate. Fișierul cohortelor păstrează numele claselor raportate de TestNG și
+  atribuie ambele invocări clasei responsabile din axa de componentă. Fiecare fixture are nevoie de
+  propria intrare în inventar.
 
-Începeți cu verificările responsabilului schimbat, apoi rulați selecția completă
-relevantă. Separați rezultatele focalizate de calificarea completă;
-[rețetele](execution/Testing_Commands.md#selective-checks) și [politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc limitele operaționale.
+Pornește de la verificările modulului modificat, apoi rulează selecția completă relevantă.
+[Rețetele](execution/Testing_Commands.md#selective-checks) și
+[politica inventarului](../governance/Code_And_Documentation_Policy.md#existing-test-quality) definesc
+dovezile pentru verificările țintite și pentru calificarea completă.
 
 <a id="coverage-supports-review"></a>
 ## Acoperirea susține revizia
 
-[Acoperirea Java](../quality/Test_Coverage.md) arată ce linii și ramuri a executat
-selecția Java. Evidența cohortelor numără invocările reale după nivelul dovezii.
-Verifică contractul, oracolul independent și colaboratorii înainte de a transforma
-un contor într-un ToDo.
+[Acoperirea Java](../quality/Test_Coverage.md) arată ce linii și ramuri a executat selecția Java.
+Fișierul cohortelor numără invocările reale pentru fiecare nivel de verificare. Orientează revizia după
+aceste măsurători, apoi verifică contractul, oracolul independent și colaboratorii înainte de a deschide
+un ToDo.
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -194,13 +213,17 @@ Scenariile existente ale aplicației rulează doar cu configurarea explicită a 
 <a id="reporting-acceptance"></a>
 ## Acceptanța raportării
 
-PASS la acțiune înregistrează finalizarea tehnică. PASS business cere o comparație
-independentă așteptat/observat; un caz negativ trece când respingerea intenționată este observată.
+La o acțiune, `PASS` consemnează finalizarea tehnică. Pentru comportamentul produsului, `PASS` cere o
+comparație independentă între rezultatul așteptat și cel observat. Un caz negativ trece atunci când
+observă respingerea așteptată.
 
-- Reconciliați stările native, subiecții, numerele și atașamentele cu raportul Extent generat.
-- Păstrați erorile originale și identitățile surselor; compilarea, o selecție goală sau SKIP nu dovedesc execuția.
-- Agregatul raportării acoperă selecția proprie de componente; celelalte module își păstrează rezultatele Surefire.
-- Raportul descrie domeniul executat; intrările controlate pentru prezentare nu dovedesc comportamentul aplicației.
+- Compară stările native, identificatorii, numărul de cazuri și atașamentele cu raportul Extent.
+- Păstrează erorile originale și identitatea surselor. Folosește ca dovadă rezultatele efective ale
+  rulării. Compilarea, o selecție goală și `SKIP` nu dovedesc execuția.
+- Folosește agregatul de raportare pentru selecția proprie de componente și rezultatele Surefire pentru
+  verdictul nativ al fiecărui alt modul.
+- Citește raportul în limitele selecției rulate. Datele controlate pentru prezentare susțin doar
+  concluzii despre prezentare.
 
 [Rețeta de publicare locală](execution/Testing_Commands.md#publish-the-local-extent-reader)
 publică agregatul raportării dintr-o singură rulare `all` cu starea `COMPLETE`.
@@ -220,9 +243,10 @@ pentru verificările selectate ale integrării și raportului.
 | Localizați sursele, testele și helper-ele comune | [Responsabilitatea modulelor](Module_Test_Ownership.md) |
 | Pregătiți o copie izolată de validare și păstrați dovezile | [Dezvoltare](execution/Development.md) |
 
-Invocă punctul de intrare independent din checkout-ul cu sursa comisă și rulează
-rețetele native manuale din rădăcina reactorului unei copii de validare. Păstrează
-compilările și cache-urile izolate, iar înregistrările colectate în
-`artifacts/runs/<unique-id>/`, conform [contractului artefactelor](../../artifacts/README.md).
-Păstrează [principiile de arhitectură](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
-la revizia ciclului de viață, pașilor auditabili și validărilor business.
+Rulează profilurile independente dintr-un checkout curat la revizia vizată. Pentru comenzile native
+rulate manual, folosește rădăcina reactorului din copia de validare.
+
+Păstrează compilările și cache-urile izolate. Păstrează fișele rulărilor în
+`artifacts/runs/<unique-id>/`, conform [contractului artefactelor](../../artifacts/README.md). Consultă
+[principiile de arhitectură](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) când
+revizuiești ciclul de viață, pașii auditabili și validările comportamentului de produs.

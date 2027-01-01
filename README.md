@@ -94,7 +94,15 @@ Core furnizează configurația, contractele UI și interfețele de raportare. Ad
 <a id="build-and-verify"></a>
 ## Construiește și verifică
 
-Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11; guvernanța țintește Java 21. Pregătește o copie izolată de validare conform [Dezvoltării](docs/testing/execution/Development.md), apoi rulează din rădăcina reactorului.
+Folosește un JDK 21 complet și Maven. Modulele aplicației țintesc Java 11,
+iar guvernanța țintește Java 21. Pregătește o copie izolată de validare
+conform ghidului de [dezvoltare](docs/testing/execution/Development.md) și
+rulează din rădăcina reactorului.
+
+- **Implicit** rulează verificările native ale modulelor și regresiile existente
+  ale frameworkului și ale guvernanței.
+- **Browser** rulează fixture-urile locale cu binarele de browser pregătite.
+- **Agregat** generează raportul Extent HTML pentru selecția locală de raportare.
 
 <details>
 <summary><strong>Rulează selecțiile implicite, browser și agregare</strong></summary>
@@ -107,24 +115,38 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-Selecția implicită rulează verificări native ale modulelor și regresiile existente de framework și guvernanță.
-
-- Profilul browser selectează fixture-uri locale și necesită binare pregătite; profilul aggregate publică și dovezi Extent.
-- [Testare](docs/testing/ATF_TestingStrategy.md) selectează limitele dovezilor și trimite către rețetele de execuție.
-- [Verifică recipisa unei rulări](docs/testing/execution/Testing_Commands.md#verify-run-evidence) pentru integritate sau selecția exactă.
-- Scenariile existente ale produsului rămân opționale; acest ghid nu adaugă scenarii.
+Consultă [strategia de testare](docs/testing/ATF_TestingStrategy.md) pentru
+limita dovezii și rețeta de execuție.
+[Verifică recipisa rulării](docs/testing/execution/Testing_Commands.md#verify-run-evidence)
+pentru a confirma integritatea și selecția exactă. Scenariile existente ale
+produsului cer selectare explicită.
 
 <a id="configuration"></a>
 <a id="consumer-migration"></a>
 <a id="configure-and-migrate"></a>
 ## Configurează și migrează
 
-[framework.properties](atf-core/src/main/resources/framework.properties) furnizează valorile implicite din classpath; proprietățile JVM le suprascriu individual. Proprietatea JVM `framework.properties` poate indica un fișier existent, deținut de consumator. Setează `ui.engine` și `reporting.engine`; [configurația Core](atf-core/README.md#configuration) enumeră opțiunile.
+[framework.properties](atf-core/src/main/resources/framework.properties)
+oferă valorile implicite din classpath. Indică un fișier existent prin
+proprietatea JVM `framework.properties` pentru a folosi valorile implicite
+ale consumatorului. Proprietățile JVM individuale suprascriu valorile
+implicite.
 
-Înlocuiește vechiul `com.ai:test-framework` cu `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` pentru REST, adaptorul de browser necesar și opțional `com.ai:atf-reporting:1.0.0`. Fluxurile API nu au nevoie de browser sau modul de raportare. `atf-tests` conține verificările depozitului și fixture-urile produsului; nu este un API runtime pentru consumatori.
+Alege `ui.engine` și `reporting.engine` conform
+[configurației Core](atf-core/README.md#configuration).
 
+Înlocuiește vechiul `com.ai:test-framework` cu `com.ai:atf-core:1.0.0`.
+Pentru REST, folosește `com.ai:atf-api:1.0.0` împreună cu Core. Adaugă un
+adaptor de browser pentru UI și, opțional, `com.ai:atf-reporting:1.0.0`
+pentru Extent.
 
-Pachetele Java folosesc acum com.api, com.ui, com.reporting, com.support și com.atf. Vezi [migrarea și responsabilitatea testelor](docs/testing/Module_Test_Ownership.md) pentru importuri, proprietari și limitele JAR-urilor.
+Fluxurile API pot rula doar cu artefactele Core și API.
+`atf-tests` conține verificările depozitului și fixture-urile produsului
+pentru verificarea internă.
+
+Actualizează importurile, după caz, la com.api, com.ui, com.reporting,
+com.support și com.atf. Consultă [migrarea și responsabilitatea testelor](docs/testing/Module_Test_Ownership.md)
+pentru importuri, responsabili și limitele JAR-urilor.
 
 <a id="maintenance-and-feedback"></a>
 ## Mentenanță și feedback

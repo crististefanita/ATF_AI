@@ -13,17 +13,20 @@ Verificarea folosește un JDK 21 complet. Modulele aplicației păstrează țint
 | Rădăcină de lucru externă | Copii temporare de validare, cache-uri comune și dovezi păstrate ale rulărilor |
 | Ramura main_mcp | Implementarea originală păstrată |
 
-Nu compila în checkout-ul de dezvoltare sau live. Copiază punctul de control dorit
-al sursei într-un director separat de validare și rulează Maven acolo. Folosește
-o copie nouă de validare sau o locație unică a dovezilor pentru fiecare rulare de acceptanță.
+Compilează într-o copie temporară a reviziei pe care o verifici. Pentru fiecare
+rulare de acceptanță, folosește o copie nouă de validare sau un director unic
+pentru dovezi.
 
-Pentru profilurile guvernate, apelează [orchestratorul](../Testing.md#governed-test-runs)
-din checkout-ul curat. El pregătește copii temporare și păstrează rezultatele
-indexate în directorul ignorat artifacts/runs al apelantului.
+- **Profil guvernat.** Pornește [instrumentul de rulare a testelor](../Testing.md#governed-test-runs)
+  din checkout-ul curat. Acesta pregătește copiile de validare și indexează
+  rezultatele în directorul ignorat artifacts/runs al apelantului.
+- **Rulare manuală Maven.** Rezolvă căile externe din rădăcina reactorului de
+  dezvoltare înainte de a crea directoarele. Pregătește o copie unică de
+  validare și rulează Maven din rădăcina reactorului din acea copie.
 
-Pentru o rulare manuală, pornește din rădăcina reactorului de dezvoltare. Rezolvă căile externe înainte de a crea directoare. Alege o copie de validare unică și intră în rădăcina reactorului ei pentru Maven.
-
-Folosește `ATF_WORK_ROOT` sau directorul vecin `.atf-work`. Păstrează-l în afara ambelor checkout-uri sursă. Variabilele de mai jos pregătesc shell-ul pentru lucrul manual.
+Pentru rularea manuală, folosește `ATF_WORK_ROOT` sau directorul vecin
+`.atf-work`, în afara ambelor checkout-uri sursă. Rezolvă căile cu secvența
+de mai jos.
 
 <details>
 <summary><strong>Rezolvă căile externe pentru validare</strong></summary>
@@ -78,26 +81,28 @@ flowchart LR
    de browser/raportare potrivită. [Ghidul comenzilor](Testing_Commands.md) deține rețetele de execuție.
 5. Păstrează observațiile eșuate și inspectează artefactele. Revizuiește diferențele
    de sursă și documentație, apoi înregistrează punctul de control verificat pe main.
-6. Reconciliază și validează ediția română a documentației față de punctul main ales,
-   folosind [fluxul edițiilor](../../governance/Readme_Editions.md#synchronization-and-review).
-   Reverifică ambele ramuri sursă, referințele remote și live pentru schimbări concurente.
-   Publică punctele verificate main și main_RO prin push-uri normale fast-forward.
-   Oprește publicarea la divergență și reconciliază fără a elimina altă schimbare.
-7. În fiecare checkout de sincronizare, preia referința publicată și integrează ramura
-   origin corespunzătoare cu `--ff-only`. Compară identitățile commit-urilor din
-   dezvoltare, live și remote pentru acea ramură. Un push reușit nu actualizează
-   singur un checkout live separat.
+6. Reconciliază și validează ediția română față de revizia aleasă din main,
+   folosind
+   [fluxul edițiilor](../../governance/Readme_Editions.md#synchronization-and-review).
+   Reverifică ambele ramuri sursă, referințele lor remote și checkout-ul live
+   pentru modificări concurente. Dacă au apărut divergențe, păstrează acele
+   modificări și verifică din nou perechea reconciliată. Publică reviziile
+   verificate main și main_RO prin push-uri normale fast-forward.
+7. Actualizează fiecare checkout live după publicare. Preia referința
+   publicată și integrează ramura origin corespunzătoare cu `--ff-only`.
+   Pentru acea ramură, compară commit-ul exact din dezvoltare, live și remote.
 
 Sincronizarea Git aduce în live sursele urmărite și documentația menținută.
-Păstrează separat rolurile rezultatelor:
+Folosește următoarele locații pentru rezultate.
 
-- Rezultatele compilării, binarele descărcate de browser, cache-urile și jurnalele
-  intermediare rămân în directoarele externe de validare/dovezi.
-- La selecția explicită a responsabilului, publică un set minim de dovezi selectate,
-  un cititor Extent auditat al UI-ului păstrat pentru fiecare motor și un HTML Atlas
-  pentru fiecare proiect în arborii ignorați artifacts/reports/current și
-  ${ATF_EVIDENCE_ROOT}/atlas/current din live. Respectă [contractul publicării artefactelor](../../../artifacts/README.md);
-  aceste copii rămân date locale, separate de sincronizarea Git și execuția compilării.
+- Păstrează rezultatele compilării, binarele de browser descărcate, cache-urile
+  și jurnalele intermediare în directoarele externe de validare și dovezi.
+- Când responsabilul selectează explicit dovezile, publică doar setul minim.
+  Copiază câte un vizualizator Extent auditat pentru UI-ul păstrat al fiecărui
+  motor în artifacts/reports/current din live și câte un HTML Atlas pentru
+  fiecare proiect în ${ATF_EVIDENCE_ROOT}/atlas/current.
+  [Contractul publicării artefactelor](../../../artifacts/README.md) reglementează
+  aceste destinații locale ignorate, separat de Git și de compilare.
 - Păstrează dosarele rulărilor guvernate în directorul ignorat artifacts/runs al apelantului.
   Păstrează în istoricul extern punctele de control selectate pentru retenție îndelungată.
 - Păstrează în istoricul extern controalele temporare de randare și capturile Atlas anterioare.
@@ -126,9 +131,10 @@ slăbirea unei limite.
 <a id="feedback-and-closure"></a>
 ## Feedback și închidere
 
-Fiecare element de feedback necesită comportamentele observat și așteptat, un responsabil,
-un reproducer și dovezi de închidere. Închide-l numai după ce verificările declarate trec.
-Consemnează punctul sursei, comanda exactă și artefactele externe păstrate.
+Consemnează ce s-a întâmplat, ce așteptai, cine răspunde de problemă și cum
+o poți reproduce. Închide observația după ce trec verificările declarate.
+Înregistrează ca dovezi de închidere revizia sursei, comanda exactă și
+artefactele externe păstrate.
 
 Păstrează dovezile istorice la limitele lor originale. Mută regulile durabile în
 documentul responsabil și menține vizibilă activitatea deschisă în

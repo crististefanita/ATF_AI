@@ -76,11 +76,20 @@ Core definește contractele neutre `ReportLogger`, `TestStatus` și pașii. Aser
 <a id="evidence-ownership-and-limits"></a>
 ## Proprietatea dovezilor și limitele lor
 
-- **Context** · Fiecare invocare deține propriii pași. Controalele locale verifică suprapunerea limitată, curățarea stării vechi și o captură eligibilă pentru fiecare context UI.
-- **Eșec** · Hook-urile de atașare la eșec diagnostichează erorile apelurilor și continuă către handler-ele funcționale. Hook-urile de succes apelează direct handler-ele înregistrate.
-- **Dovadă** · Folosește [contractele pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) pentru eligibilitate și responsabilitate. Captura în browser real și fiecare eroare de planificare sau de callback cer dovezi proprii.
+Fiecare invocare deține propriii pași de raportare. Verificările locale
+acoperă suprapunerea limitată, curățarea stării vechi și o captură eligibilă
+pentru fiecare context UI.
 
-[Registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment) gestionează apelarea hook-urilor. Inspectează raportul împreună cu rezultatul nativ.
+Folosește [contractele pentru capturi](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java)
+pentru eligibilitate și responsabilitate. Capturile în
+browser real și fiecare eroare de planificare sau de callback cer dovezi proprii.
+
+[Registrele de atașare Core](../atf-core/src/main/java/com/reporting/attachment)
+apelează hook-urile. La eșec, hook-urile de atașare diagnostichează erorile
+de callback și continuă cu handler-ele funcționale. La succes, hook-urile
+apelează direct handler-ele înregistrate.
+
+Verifică raportul emis împreună cu rezultatul nativ.
 
 <a id="verification-packages"></a>
 <details>
@@ -95,12 +104,17 @@ Vezi [harta pachetelor de verificare](../docs/testing/Module_Test_Ownership.md#v
 <a id="verification"></a>
 ## Verificare
 
-Începe cu [suita locală](src/test/resources/suites/framework-local.xml) pentru contractele backend-ului, ascultătorului și HTML-ului. Folosește [strategia de testare](../docs/testing/Testing.md) pentru dovezi agregate sau de browser real.
+Rulează dintr-o copie izolată a reactorului. Alege comanda după dovada
+de care ai nevoie.
+
+- Folosește [suita locală](src/test/resources/suites/framework-local.xml)
+  implicită pentru descoperirea backendului și contractele ascultătorului
+  și ale raportului HTML.
+- Selectează suita de raportare pentru contractele de raportare.
+- Profilul de agregare generează raportul Extent HTML pentru selecția locală de raportare.
 
 <details>
 <summary><strong>Rulează verificările de raportare și agregare</strong></summary>
-
-Rulează dintr-o copie izolată a reactorului.
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
@@ -110,6 +124,8 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-Corelează raportul cu suita selectată și rezultatele sale native.
-
-Raportul agregat acoperă selecția locală de raportare. Celelalte module își păstrează propriile rezultate. Vezi [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md).
+Corelează raportul cu suita selectată și rezultatele sale native. Celelalte
+module își păstrează propriile rezultate. Consultă
+[strategia de testare](../docs/testing/Testing.md) pentru dovezi agregate sau
+din browser real și [responsabilitatea testelor](../docs/testing/Module_Test_Ownership.md)
+pentru limitele modulelor.

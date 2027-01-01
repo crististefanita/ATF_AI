@@ -109,22 +109,13 @@ node tools/testing/run.mjs quality
 
 </details>
 
-Înregistrarea independentă din `artifacts/runs/<unique-id>/` trimite la compilarea
-inițială și audit ca pași cu scop independent. Înregistrarea auditului nativ rămâne
-la quality/quality/audit/run.json în acel pachet, alături de logurile originale,
-rapoarte și hash-urile artefactelor.
+Consultă cele două înregistrări în funcție de decizie.
 
-Cititoarele analizoarelor își păstrează tipul
-nativ, iar extent/ este rezervat HTML-ului Extent nativ. Compilarea inițială pregătită
-înregistrează disponibilitatea pentru compilare, iar un rezultat analizat cere revizuirea constatărilor.
+- **Rulare independentă.** Înregistrarea din `artifacts/runs/<unique-id>/` trimite la pregătire și la audit ca pași cu scop propriu. Pasul de pregătire confirmă că sursa poate fi compilată. Revizuiește constatările pasului de analiză.
+- **Audit nativ.** Deschide quality/quality/audit/run.json din același pachet pentru jurnalele originale, rapoarte și amprente. Interpretează rezultatul acestui producător după stările native QualityAudit de mai jos. Starea finală a rulării independente și rezultatele controalelor celorlalte profiluri au fiecare propriul scop.
+- **Vizualizatoare de rapoarte.** Vizualizatoarele analizoarelor își păstrează tipul nativ. Directorul extent/ este rezervat rapoartelor HTML Extent native.
 
-Stările QualityAudit native de mai jos descriu acel producător, separat de starea
-terminală a rulării independente și rezultatele controalelor celorlalte profiluri.
-
-Folosește [punctul de intrare QualityAudit](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java),
-dintr-o copie izolată și curată. Comanda rulează metodele fixate de
-guvernanță, apoi SpotBugs, PMD/CPD și Checkstyle, secvențial. Verify păstrează suita
-de guvernanță; selectarea profilului quality-audit singur nu execută analizoarele.
+Folosește [punctul de intrare QualityAudit](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java) dintr-o copie izolată și curată. Rulează mai întâi metodele de guvernanță fixate, apoi SpotBugs, PMD/CPD și Checkstyle, în această ordine. Comanda obișnuită verify păstrează suita de guvernanță. Profilul Maven quality-audit configurează analizoarele. Pentru a le rula, invocă obiectivele Maven ale fiecărui analizor.
 
 | Responsabilitate | Proprietar menținut | Decizie |
 |---|---|---|
@@ -133,16 +124,15 @@ de guvernanță; selectarea profilului quality-audit singur nu execută analizoa
 | Cerință specifică ATF | Guvernanță cu intrări invalide/reparate | Protejează invarianta stabilă |
 | Lucrare acceptată | Feedback cu responsabil | Închide pe baza dovezilor observate |
 
-Comanda fixează sursele urmărite și verifică identitatea Git și hash-urile după
-fiecare producător. Păstrează XML-ul nativ anterior în preexisting înaintea
-producătorului; un proces reușit nu poate reutiliza un raport vechi. Verifică și
-identitatea claselor de pornire față de compilarea copiei după fiecare fază.
+Comanda fixează sursele urmărite înaintea auditului. După fiecare producător verifică identitatea Git și amprentele fișierelor. După fiecare fază, compară și clasele de pornire cu cele compilate din copia de lucru.
+
+Înainte de a porni un producător, mută XML-ul nativ anterior în preexisting. Un proces încheiat cu succes trebuie să producă un raport nou.
 
 <a id="git-audit-process-failures"></a>
 <a id="audit-process-and-report-failures"></a>
 ### Erori de proces și de raport în audit
 
-Consultă cazurile Git când auditul emite `QUALITY-GIT`. [Invocarea Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L134) stabilește un buget de execuție de 30 de secunde. După expirare, oprirea lansatorului și a descendenților observați și eliberarea ieșirii temporare împart un buget de curățare de cinci secunde.
+Consultă cazurile Git pentru `QUALITY-GIT`. [Invocarea Git](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L134) are 30 de secunde la dispoziție. După expirare, auditul are cinci secunde pentru a opri lansatorul și descendenții observați și pentru a elibera ieșirea temporară.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -172,7 +162,14 @@ Când Windows refuză ștergerea din cauza partajării, confruntă calea exactă
 
 **Auditul nu primește un raport nou (`QUALITY-REPORT`).** Caz XML `missingNativeOutputsCannotReuseArchivedReports`. [Sursă Java](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuză reutilizarea raportului arhivat.
 
-Folosește `read-edition-receipt` pentru intrarea din `qualification.json` a ramurii `main` (EN) sau `main_RO` (RO). Deschide imediat XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`, cu numele cazului XML de mai sus drept selector. Inspectează XML-ul oferit cu același selector. Apoi deschide sursa Java la linia din legătură pentru a confirma clasa, aserțiunile și diagnosticul. Refuză XML-ul oferit dacă amprenta lui diferă de SHA-256 înscrisă pentru acel fișier, chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții. Pentru admiterea dosarului, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
+Verifică dacă dovada oferită provine din calificarea ediției.
+
+1. Folosește `read-edition-receipt` pentru a găsi intrarea din `qualification.json` pentru `main` (EN) sau `main_RO` (RO).
+2. Deschide XML-ul original al suitei complete, `native/atf-governance/TEST-TestSuite.xml`. Folosește numele de mai sus pentru a găsi același caz în original și în XML-ul oferit.
+3. Urmează legătura spre sursa Java a cazului pentru a confirma clasa, aserțiunile și diagnosticul.
+4. Compară SHA-256 al XML-ului oferit cu amprenta înregistrată pentru acel fișier. Refuză nepotrivirea chiar dacă testul a trecut. Un rezultat focalizat aparține acelei execuții.
+
+Pentru a admite dosarul, [auditează calificarea completă](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 <a id="native-audit-outcomes"></a>
 ### Stările auditului nativ
