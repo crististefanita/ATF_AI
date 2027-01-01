@@ -91,7 +91,14 @@ Core supplies configuration, UI contracts and reporting interfaces. The browser 
 <a id="start"></a>
 ## Build and verify
 
-Use a full JDK 21 and Maven. Application modules target Java 11; governance targets Java 21. Prepare an isolated validation copy with [Development](docs/testing/execution/Development.md), then run from its reactor root.
+Use a full JDK 21 and Maven. The application modules target Java 11 and
+governance targets Java 21. Prepare an isolated validation copy with
+[Development](docs/testing/execution/Development.md) and run from its reactor root.
+
+- **Default** runs native module checks and the existing framework
+  and governance regressions.
+- **Browser** runs local fixtures with prepared browser binaries.
+- **Aggregate** writes Extent HTML for the local reporting selection.
 
 <details>
 <summary><strong>Run the default, browser and aggregate selections</strong></summary>
@@ -104,23 +111,33 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-Default runs native module checks and existing framework/governance regressions.
-
-- Browser selects local fixtures and requires prepared binaries; aggregate also publishes Extent.
-- [Testing](docs/testing/ATF_TestingStrategy.md) selects proof boundaries and links to execution recipes.
-- [Verify a run receipt](docs/testing/execution/Testing_Commands.md#verify-run-evidence) for integrity or exact selection.
-- Existing product journeys remain opt-in; this guide adds none.
+Use [Testing](docs/testing/ATF_TestingStrategy.md) to choose the proof boundary
+and find the execution recipe. [Verify the run receipt](docs/testing/execution/Testing_Commands.md#verify-run-evidence)
+to confirm its integrity and exact selection. Existing product journeys require explicit selection.
 
 <a id="configuration"></a>
 <a id="consumer-migration"></a>
 ## Configure and migrate
 
-[framework.properties](atf-core/src/main/resources/framework.properties) supplies classpath defaults; individual JVM properties override them. The JVM property `framework.properties` can point to an existing consumer-owned file. Set `ui.engine` and `reporting.engine`; [Core configuration](atf-core/README.md#configuration) lists the options.
+[framework.properties](atf-core/src/main/resources/framework.properties)
+provides the classpath defaults. Point the JVM property `framework.properties`
+at an existing file to use consumer-owned defaults. Individual JVM properties
+override the defaults.
 
-Replace historical `com.ai:test-framework` with `com.ai:atf-core:1.0.0`, `com.ai:atf-api:1.0.0` for REST, any required browser adapter and optional `com.ai:atf-reporting:1.0.0`. API flows need no browser or reporting module. `atf-tests` holds repository checks and product fixtures; it is not a consumer runtime API.
+Choose `ui.engine` and `reporting.engine` in
+[Core configuration](atf-core/README.md#configuration).
 
+Replace historical `com.ai:test-framework` with `com.ai:atf-core:1.0.0`.
+For REST, use `com.ai:atf-api:1.0.0` with Core. Add a browser adapter for UI
+and optional `com.ai:atf-reporting:1.0.0` for Extent.
 
-Java packages now use com.api, com.ui, com.reporting, com.support and com.atf. See [migration and test ownership](docs/testing/Module_Test_Ownership.md) for imports, owners and JAR boundaries.
+API flows can run with the Core and API artifacts alone.
+`atf-tests` holds repository checks and
+product fixtures for internal verification.
+
+Update imports to com.api, com.ui, com.reporting, com.support and com.atf
+as appropriate. See [migration and test ownership](docs/testing/Module_Test_Ownership.md)
+for imports, owners and JAR boundaries.
 
 <a id="maintenance-and-feedback"></a>
 ## Maintenance and feedback

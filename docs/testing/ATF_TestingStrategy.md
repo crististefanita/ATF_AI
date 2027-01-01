@@ -107,21 +107,34 @@ Read the step verdict and preserve the original result. A failed, incomplete, bl
 
 Use the [standalone prerequisites](execution/Testing_Commands.md#standalone-execution) to prepare the tools. Work from the repository root of a clean Git checkout containing the intended commit.
 
-[Preview or run the local profile](execution/Testing_Commands.md#preview-local-plan) for the local baseline. Use the [component recipe](execution/Testing_Commands.md#run-component-profile) for component contracts. [Verify the evidence](execution/Testing_Commands.md#verify-run-evidence) against the intended profile, commit and exact selection.
+- **Local baseline.**
+  [Preview or run the local profile](execution/Testing_Commands.md#preview-local-plan).
+- **Component contract.** Use the
+  [component recipe](execution/Testing_Commands.md#run-component-profile).
+- **Receipt.** [Verify the evidence](execution/Testing_Commands.md#verify-run-evidence) against the
+  intended profile, commit and exact selection.
 
-For an isolated change, use the [governance recipe](execution/Testing_Commands.md#selective-checks) or the [native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a validation copy.
+For an isolated change, run the [governance recipe](execution/Testing_Commands.md#selective-checks) or
+[native Extent recipe](execution/Testing_Commands.md#reporting-acceptance) from the reactor root of a
+validation copy.
 
-Prepare the selected browser and pin its runtime before `node tools/testing/run.mjs browser`. Use the [command cookbook](execution/Testing_Commands.md) for native API and UI selections, browser prerequisites and application acceptance.
+Prepare the selected browser and pin its runtime before `node tools/testing/run.mjs browser`. The
+[command cookbook](execution/Testing_Commands.md) covers browser prerequisites, native API and UI
+selections, and application acceptance.
 
 <a id="read-the-evidence"></a>
 <a id="native-test-evidence"></a>
 ### Native test evidence
 
-[Read native test results](../quality/Review_Evidence.md#native-test-evidence) for reconciliation. The [artifact contract](../../artifacts/README.md#governed-test-runs) owns retention.
+Use the [native results guide](../quality/Review_Evidence.md#native-test-evidence) to reconcile the
+evidence. The [artifact contract](../../artifacts/README.md#governed-test-runs) defines retention.
 
-- Check the run ID, scope and assertions in the native result. Read the [artifact contract](../../artifacts/README.md) before opening the HTML report.
-- Local browser fixtures prove provider behavior. Application acceptance requires the business selection and its own native result.
-- Mark unexecuted selections `NOT RUN` and record the missing prerequisite. The [published reports](../../artifacts/reports/README.md) record scope and provenance.
+- Check the run ID, scope and assertions in the original result. Follow the
+  [artifact contract](../../artifacts/README.md) before opening the HTML report.
+- Use local browser fixtures to verify the provider's behavior. For application acceptance, use the
+  business selection and its own native result.
+- Mark an unexecuted selection `NOT RUN` and record the missing prerequisite. The
+  [published reports](../../artifacts/reports/README.md) record scope and provenance.
 
 ## Local baseline
 
@@ -137,10 +150,10 @@ and the [application local suite](../../atf-tests/src/test/resources/suites/fram
 <a id="local-test-classification"></a>
 ### Class ownership and proof levels
 
-The [source inventory](../../tools/testing/local-test-classification.json) covers
-all 71 classes selected by the six default `framework-local.xml` suites. It
-records each owning module, fully qualified class name and reason for its level.
-Plan retrieval stops if the inventory and the default suites disagree.
+The [source inventory](../../tools/testing/local-test-classification.json) covers all 71 classes selected
+by the six default `framework-local.xml` suites. It records each class's owning module, fully qualified
+name and reason for its classification. Plan retrieval stops if the inventory and the default suites
+disagree.
 
 | Axis | Reviewed selection | What to look for |
 |---|---|---|
@@ -148,23 +161,26 @@ Plan retrieval stops if the inventory and the default suites disagree.
 | Component | 58 classes | Controlled collaboration or a structural contract |
 | Governance | Own suite in `atf-governance` | Architecture, source and documentation rules |
 
-- Review the oracle and collaborators to assign a level. Keep classes that span both levels in the component axis.
-- Structural contracts establish properties of source or configuration. Application behavior requires its own observations.
-- `coverage/cohorts.json` assigns each Surefire test invocation to one axis using its owning module and class.
-- `FailureAttachmentRegistryTest` explicitly owns two nested TestNG fixtures.
-  The cohort record preserves the native class names and attributes both invocations
-  to the owning component class. Each nested fixture needs an explicit inventory registration.
+- **Classify the test.** Check its oracle and collaborators. Put classes that cover both unit and
+  component behavior in the component axis.
+- **Scope the claim.** Structural contracts establish properties of source or configuration. Observe
+  application behavior through its own checks.
+- **Attribute each invocation.** `coverage/cohorts.json` assigns each Surefire test invocation to one
+  axis using its owning module and class.
+- **Register nested fixtures explicitly.** `FailureAttachmentRegistryTest` owns two nested TestNG
+  fixtures. The cohort record keeps their native class names and attributes both invocations to the
+  owning component class. Each fixture needs its own inventory entry.
 
-Start with the changed owner's checks, then run the relevant complete selection.
-Keep focused outcomes distinct from full qualification; [recipes](execution/Testing_Commands.md#selective-checks)
-and the [inventory policy](../governance/Code_And_Documentation_Policy.md#existing-test-quality) define their operational boundaries.
+Start with checks for the changed owner, then run the relevant complete selection. The
+[recipes](execution/Testing_Commands.md#selective-checks) and
+[inventory policy](../governance/Code_And_Documentation_Policy.md#existing-test-quality) define the
+evidence for focused checks and full qualification.
 
 ## Coverage supports review
 
-[Java coverage](../quality/Test_Coverage.md) identifies lines and branches executed
-by the Java selection. The cohort record counts actual test invocations by proof
-level. Review the contract, independent oracle and collaborators before turning a
-counter into a ToDo.
+[Java coverage](../quality/Test_Coverage.md) shows which lines and branches the Java selection executed.
+The cohort record counts actual invocations at each proof level. Use those measurements to direct the
+review, then examine the contract, independent oracle and collaborators before opening a ToDo.
 
 <a id="existing-product-e2e-audit"></a>
 <a id="retained-product-ui-audit"></a>
@@ -185,13 +201,16 @@ the [retained UI selection](execution/Testing_Commands.md#retained-product-ui-au
 
 ## Reporting acceptance
 
-Action PASS records technical completion. Business PASS requires an independent
-expected/actual comparison; a negative case passes when its intended rejection is observed.
+An action `PASS` records technical completion. A business `PASS` requires an independent comparison of
+the expected and observed result. A negative case passes when it shows the expected rejection.
 
-- Reconcile native statuses, subjects, counts and attachments with the generated Extent reader.
-- Preserve original failures and source identities; compilation, an empty selection or SKIP supplies no execution proof.
-- The reporting aggregate covers its owned component selection; other modules retain their own Surefire results.
-- A report describes the executed scope; controlled presentation inputs do not establish application behavior.
+- Match native statuses, subjects, counts and attachments to the generated Extent reader.
+- Preserve the original failures and source identities. Use actual execution results as evidence.
+  Compilation, an empty selection and `SKIP` provide no execution proof.
+- Use the reporting aggregate for its owned component selection and each other module's Surefire results
+  for its native outcomes.
+- Read the report within the executed scope. Controlled presentation inputs support claims about
+  presentation only.
 
 The [local publication recipe](execution/Testing_Commands.md#publish-the-local-extent-reader)
 curates the reporting aggregate from one `all` run with status `COMPLETE`. Its
@@ -210,8 +229,10 @@ for the selected integration and reader checks.
 | Locate source, tests and shared helpers | [Module ownership](Module_Test_Ownership.md) |
 | Prepare an isolated validation copy and retain evidence | [Development](execution/Development.md) |
 
-Invoke the standalone entry point from the committed checkout and run manual native
-recipes from the reactor root of a validation copy. Keep builds and caches in
-isolation and retain collected receipts in `artifacts/runs/<unique-id>/`, following
-the [artifact contract](../../artifacts/README.md). Retain the [living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
-when reviewing lifecycle, audit steps and business validations.
+Run standalone profiles from the clean checkout of the intended commit. Run manual native recipes from
+the reactor root of a validation copy.
+
+Keep builds and caches isolated. Keep collected receipts in `artifacts/runs/<unique-id>/` as specified by
+the [artifact contract](../../artifacts/README.md). Consult the
+[living principles](../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) when reviewing
+lifecycle, audit steps and business validations.

@@ -76,11 +76,20 @@ Core defines neutral `ReportLogger`, `TestStatus` and step contracts. Test asser
 <a id="evidence-ownership-and-limits"></a>
 ## Evidence ownership and limits
 
-- **Context** · Each invocation owns its steps. Local checks exercise bounded overlap, stale-state cleanup and one eligible capture per UI context.
-- **Failure** · Failure attachment hooks diagnose callback errors and continue to healthy handlers. Success-state hooks dispatch directly to registered handlers.
-- **Proof** · Use the existing [screenshot contracts](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java) for eligibility and ownership. Real-browser capture and every scheduling or callback failure require their own evidence.
+Each invocation owns its report steps. Local checks exercise bounded overlap,
+cleanup of stale state and one eligible capture per UI context.
 
-The [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment) own hook dispatch. Inspect the emitted report alongside the native result.
+Use the
+[screenshot contracts](src/test/java/com/reporting/contract/screenshot/FinalUiScreenshotContractTest.java)
+for capture eligibility and ownership. Capture in a real browser and individual
+scheduling or callback failures require their own evidence.
+
+The [Core attachment registries](../atf-core/src/main/java/com/reporting/attachment)
+dispatch the hooks. On failure, attachment hooks diagnose callback errors
+and continue to healthy handlers. Success hooks call registered handlers
+directly.
+
+Inspect the emitted report alongside the native result.
 
 <a id="verification-packages"></a>
 <details>
@@ -95,12 +104,16 @@ See the [verification package map](../docs/testing/Module_Test_Ownership.md#veri
 <a id="verification"></a>
 ## Verification
 
-Start with the [local suite](src/test/resources/suites/framework-local.xml) for backend, listener and HTML contracts. Use the [testing strategy](../docs/testing/Testing.md) to choose aggregate or real-browser evidence.
+Run from an isolated reactor copy. Choose the command for the evidence
+you need.
+
+- Use the default [local suite](src/test/resources/suites/framework-local.xml)
+  for backend discovery, listener and HTML contracts.
+- Select the reporting suite for the reporting contracts alone.
+- Use the aggregate profile to write Extent for the local reporting selection.
 
 <details>
 <summary><strong>Run the reporting and aggregate checks</strong></summary>
-
-Run from an isolated reactor copy.
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
@@ -110,6 +123,7 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-Match the reader to the selected suite and its native outcomes.
-
-The aggregate reader covers the local reporting selection. Other modules retain their own execution results. See [test ownership](../docs/testing/Module_Test_Ownership.md).
+Match the report to the selected suite and its native outcomes. Other modules
+retain their own execution results. See the [testing strategy](../docs/testing/Testing.md)
+for aggregate or real-browser evidence and [test ownership](../docs/testing/Module_Test_Ownership.md)
+for module boundaries.

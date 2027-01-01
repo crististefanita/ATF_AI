@@ -11,17 +11,18 @@ Verification uses a full JDK 21. Application modules retain their Java 11 target
 | External work root | Disposable validation copies, shared caches and preserved run evidence |
 | main_mcp branch | Preserved original implementation |
 
-Do not build in the development or live checkout. Copy the intended source
-checkpoint into a separate validation directory and run Maven there. Use a
-fresh validation copy or unique evidence location for each acceptance run.
+Build in a disposable copy of the intended source checkpoint. Use a fresh
+validation copy or a unique evidence location for each acceptance run.
 
-For governed profiles, invoke the [test runner](../Testing.md#governed-test-runs)
-from the clean checkout. It prepares disposable copies and keeps the indexed
-results under the caller’s ignored artifacts/runs directory.
+- **Governed profile.** Start the [test runner](../Testing.md#governed-test-runs)
+  from the clean checkout. It prepares the validation copies and indexes the
+  results in the caller's ignored artifacts/runs directory.
+- **Manual Maven run.** Resolve the external paths from the development reactor
+  root before creating directories. Prepare a unique validation copy and run
+  Maven from that copy's reactor root.
 
-For a manual run, start at the development reactor root. Resolve the external paths before creating directories. Choose a unique validation copy and enter its reactor root for Maven.
-
-Use `ATF_WORK_ROOT` or a sibling `.atf-work` directory. Keep it outside both source checkouts. The variables below prepare the shell for manual work.
+For the manual route, use `ATF_WORK_ROOT` or a sibling `.atf-work` directory
+outside both source checkouts. Resolve the paths with the following recipe.
 
 <details>
 <summary><strong>Resolve the external validation paths</strong></summary>
@@ -76,26 +77,27 @@ flowchart LR
    acceptance as appropriate. The [command cookbook](Testing_Commands.md) owns execution recipes.
 5. Preserve failed observations and inspect artifacts. Review the source and
    documentation diff, then commit the verified checkpoint on main.
-6. Reconcile and validate the Romanian documentation edition against the chosen main
-   checkpoint using the [edition workflow](../../governance/Readme_Editions.md#synchronization-and-review).
-   Recheck both source branches, remote refs and live for concurrent changes.
-   Publish the verified main and main_RO checkpoints with normal fast-forward
-   pushes. Stop on drift and reconcile without discarding another change.
-7. In each synchronization checkout, fetch the published ref and merge its
-   matching origin branch using `--ff-only`. Compare development, live and remote
-   commit identities for that branch. A successful push alone does not update
-   a separate live checkout.
+6. Reconcile and qualify the Romanian documentation against the chosen main
+   checkpoint using
+   the [edition workflow](../../governance/Readme_Editions.md#synchronization-and-review).
+   Recheck both source branches, their remote refs and the live checkout for
+   concurrent changes. If they have drifted, preserve those changes and verify
+   the reconciled pair before publishing. Publish the verified main and main_RO
+   checkpoints with normal fast-forward pushes.
+7. Update each live checkout after publication. Fetch the published ref and
+   merge the corresponding origin branch with `--ff-only`. For that branch,
+   compare the exact commit in development, live and on the remote.
 
-Git synchronization returns tracked source and maintained documentation to live.
-Keep each output role separate:
+Git synchronization brings the tracked source and maintained documentation
+into live. Use the following locations for the outputs.
 
-- Build output, downloaded browser binaries, caches and intermediate logs remain
-  in external validation/evidence directories.
-- At the owner's explicit selection, publish a minimal selected proof set,
-  one audited retained-UI Extent reader per engine and one Atlas HTML per project
-  into live's ignored artifacts/reports/current and ${ATF_EVIDENCE_ROOT}/atlas/current trees.
-  Follow the [artifact publication contract](../../../artifacts/README.md); these copies
-  remain local data, separate from Git synchronization and build execution.
+- Keep build output, downloaded browser binaries, caches and intermediate logs
+  in the external validation and evidence directories.
+- When the owner explicitly selects proof, publish only the minimal set.
+  Copy one audited Extent reader for retained UI per engine to
+  artifacts/reports/current in live and one Atlas HTML per project to
+  ${ATF_EVIDENCE_ROOT}/atlas/current. The [artifact publication contract](../../../artifacts/README.md)
+  governs these ignored local destinations independently of Git and builds.
 - Keep governed run bundles under the caller’s ignored artifacts/runs directory.
   Preserve selected checkpoints in external history when they require long-term retention.
 - Keep temporary render controls and prior Atlas captures in external history.
@@ -123,9 +125,10 @@ boundary.
 
 ## Feedback and closure
 
-Each feedback item needs observed and expected behavior, an owner, a reproducer
-and closure evidence. Close it only after the stated checks pass. Record the
-source checkpoint, exact command and preserved external artifacts.
+Record what happened, what you expected, who owns the issue and how to
+reproduce it. Close the feedback item after its stated checks pass. Record the
+source checkpoint, exact command and retained external artifacts as closure
+evidence.
 
 Keep historical evidence at its original scope. Move durable rules into the
 owning document and keep active work visible in the

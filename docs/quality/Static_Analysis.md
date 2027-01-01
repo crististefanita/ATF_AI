@@ -102,22 +102,13 @@ node tools/testing/run.mjs quality
 
 </details>
 
-The standalone receipt in `artifacts/runs/<unique-id>/` links the bootstrap and
-audit as independently scoped steps. The native audit receipt remains at
-quality/quality/audit/run.json within that bundle, with original logs, reports
-and artifact hashes.
+Read the two receipts for different decisions.
 
-Its analyzer readers retain their native kind, and extent/
-is reserved for native Extent report HTML. A prepared bootstrap records build
-readiness, and an analyzed tool result requires findings review.
+- **Standalone run.** The receipt in `artifacts/runs/<unique-id>/` links the bootstrap and audit as independently scoped steps. A prepared bootstrap establishes build readiness. Review findings from the analyzed step.
+- **Native audit.** Open quality/quality/audit/run.json in the same bundle for original logs, reports and artifact hashes. Use the native QualityAudit statuses below to interpret this producer. The standalone run's terminal state and other profiles' gate results have their own scope.
+- **Report viewers.** Analyzer viewers keep their native kind. Reserve extent/ for native Extent report HTML.
 
-The native QualityAudit statuses below describe that producer, separately from
-the standalone run's terminal state and other profiles' gate results.
-
-Use the [QualityAudit entry point](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java)
-from a clean isolated checkout. The command runs pinned governance methods,
-then SpotBugs, PMD/CPD and Checkstyle sequentially. Ordinary verify retains the
-governance suite; selecting quality-audit alone does not execute the analyzers.
+Use the [QualityAudit entry point](../../atf-governance/src/main/java/com/atf/governance/QualityAudit.java) from a clean isolated checkout. It runs the pinned governance methods first, then SpotBugs, PMD/CPD and Checkstyle in sequence. Ordinary verify retains the governance suite. The Maven profile quality-audit configures the analyzers. Invoke their Maven goals to run them.
 
 | Responsibility | Maintained owner | Decision |
 |---|---|---|
@@ -126,15 +117,14 @@ governance suite; selecting quality-audit alone does not execute the analyzers.
 | ATF-specific requirement | Governance with invalid/repaired inputs | Protect the stable invariant |
 | Accepted work | Feedback item with an owner | Close against observed evidence |
 
-The runner freezes tracked source and checks Git identity and file hashes after
-each producer. It preserves earlier native XML under preexisting before starting
-that producer; a successful process cannot reuse an old report. It also checks
-that the bootstrap classes still match the compiled checkout after each phase.
+The runner freezes tracked source before the audit. After each producer it checks Git identity and file hashes. It also checks the bootstrap classes against the compiled checkout after each phase.
+
+Before invoking a producer, it moves earlier native XML into preexisting. A successful process must supply its own fresh report.
 
 <a id="git-audit-process-failures"></a>
 ### Audit process and report failures
 
-Use the Git cases when the audit emits `QUALITY-GIT`. The [Git invocation](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L134) sets a 30-second execution budget. After a timeout, stopping the launcher and its observed descendants and releasing the temporary output share a five-second cleanup budget.
+Use the Git cases for `QUALITY-GIT`. The [Git invocation](../../atf-governance/src/main/java/com/atf/governance/QualityAuditInputs.java#L134) has 30 seconds to run. At the deadline the audit gets five seconds to stop the launcher and its observed descendants and release the temporary output.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
@@ -164,7 +154,14 @@ For a Windows sharing violation, match the exact path in the XML to the rejected
 
 **The audit lacks a fresh analyzer report (`QUALITY-REPORT`).** XML case `missingNativeOutputsCannotReuseArchivedReports`. [Java source](../../atf-governance/src/test/java/com/atf/governance/QualityAuditGovernanceTest.java#L239) refuses reuse of an archived report.
 
-Use `read-edition-receipt` to read the entry in `qualification.json` for branch `main` (EN) or `main_RO` (RO). Open the original full-suite XML next, `native/atf-governance/TEST-TestSuite.xml`, with the XML case name above as the selector. Inspect the offered XML with that same selector. Then open Java at the line in its link to confirm the class, assertions and diagnostic. If the offered XML has a different SHA-256 from the one recorded for that file, reject it even when the case passes. A focused result belongs to its own execution. To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
+Check whether the offered proof belongs to the qualified edition.
+
+1. Use `read-edition-receipt` to find the entry in `qualification.json` for `main` (EN) or `main_RO` (RO).
+2. Open the original full-suite XML, `native/atf-governance/TEST-TestSuite.xml`. Use the case name above to find the same case in the original and the offered XML.
+3. Follow the Java link for that case to confirm its class, assertions and diagnostic.
+4. Compare the offered XML's SHA-256 with the digest recorded for that file. Reject a mismatch even if the case passes. A focused result belongs to its own execution.
+
+To admit the bundle, [audit the complete qualification](../governance/Readme_Editions.md#audit-downloaded-evidence).
 
 ### Native audit outcomes
 

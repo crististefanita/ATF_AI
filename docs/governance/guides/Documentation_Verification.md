@@ -42,28 +42,18 @@ An imported rule does not automatically become this project's contract.
 <a id="module-technology-and-boundary-guides"></a>
 ## Module technology and boundary guides
 
-Requirement DOC-MODULE-ORIENTATION-001: each Maven module guide starts with a
-concise purpose and consumer relationship, then At a glance as its first open
-H2 (Pe scurt in Romanian). Preserve overview and at-a-glance targets. A compact
-two-column Decision/Contract table names the result, consumer boundary and
-linked local verification selection before the closed technology table. Keep
-the first responsibility map visible and explain arrows in its closed legend.
-Source and rendering controls complement review of actual contracts.
+Requirement DOC-MODULE-ORIENTATION-001 defines the reading order of each Maven module README.
 
-Requirement DOC-MODULE-TECHNOLOGY-001: every module README starts with its purpose
-and consumer relationship. One closed three-column technology table follows the
-overview: technology, concise role and exact Maven scope. Include every active
-direct POM dependency, including private Core fixtures; do not confuse transitive,
-managed or inactive-profile dependencies with direct declarations.
+1. Open with a concise purpose and consumer relationship. Use At a glance as the first visible H2 (Pe scurt in Romanian). Preserve the overview and at-a-glance targets.
+2. Before the closed technology catalog, use a compact two-column Decision/Contract table. State the module's result and consumer boundary, and link its local verification selection.
+3. Keep the first responsibility map visible with a closed legend. Use arrows to distinguish using a contract from implementing it.
 
-- Keep the responsibility diagram open, with a closed legend and arrows that
-  distinguish use from implementation of a contract.
-- Small tables name the actual owner; precise versions remain in POMs.
-- Complete examples and execution commands stay collapsed by default; provider
-  choice, prerequisites and proof boundaries remain visible.
-- Governance checks real rows, scopes, classifiers and owner routes. Controls
-  reject drift and verify a real repair. Role meaning and diagram readability
-  still require human review.
+Requirement DOC-MODULE-TECHNOLOGY-001 defines the closed catalog after the overview. Give it three columns for the technology, its concise role and its exact Maven scope.
+
+- Include every active direct POM dependency, including private Core fixtures. Keep transitive, managed-only and inactive-profile dependencies outside the direct catalog.
+- Name the actual owner in each small table. Keep exact versions in the POMs.
+- Keep provider choice, prerequisites and proof boundaries visible. Collapse full examples and execution commands by default.
+- Source guards check actual rows, scopes, classifiers and owner routes. A failing control and its repair exercise those checks. Review the real roles and rendered diagrams with the source in view.
 
 See the [API guide](../../../atf-api/README.md#module-technologies),
 [test owners](../../testing/Module_Test_Ownership.md) and
@@ -73,39 +63,28 @@ See the [API guide](../../../atf-api/README.md#module-technologies),
 <a id="module-diagrams-and-rendering-review"></a>
 ## Module diagrams and rendering review
 
-Requirement DOC-MODULE-DIAGRAM-001: keep the first map open under the overview,
-before detailed ownership and configuration. Each module diagram uses 4–8
-explicitly labelled responsibilities; a label has at most two nonempty lines,
-each no longer than 24 characters. Live contracts and relationships determine
-arrow meaning; a size budget cannot justify invented relationships.
+Requirement DOC-MODULE-DIAGRAM-001 keeps the first map open under the overview, before detailed ownership and configuration.
 
-- Use horizontal flow and an adjacent closed legend. Move the class inventory
-  to the owner table instead of duplicating the map.
-- Review both editions in real desktop Chromium at 1000 and 1440, with details
-  closed and expanded. At these sizes, require effective labels of at least 13 px,
-  without clipping or horizontal overflow of the page and tables.
-- Retain exact source, renderer versions, captures and measured geometry.
-  Independently verify that a controlled defect is rejected and a real repair passes.
-- Source budgets and browser measurements complement human review; they do not
-  certify every sentence or every renderer, font and screen.
+- **Source.** Show 4–8 explicitly labelled responsibilities. Use at most two nonempty lines of up to 24 characters each per label. Draw the real relationships horizontally, explain them in the adjacent closed legend and put the class inventory in the owner table.
+- **Browser.** Inspect both editions in real desktop Chromium at widths of 1000 and 1440, with details closed and expanded. Require unclipped labels of at least 13 px. Check the page and tables for clipping and horizontal overflow.
+- **Evidence.** Keep the exact source, renderer versions, captures and measured geometry. Independently verify that a controlled defect is rejected and a real repair passes.
+
+Measure the source and rendered view, then review their meaning. The recorded result applies to the views, renderer, fonts and screen sizes inspected.
 
 See the [Core map](../../../atf-core/README.md#module-boundary) and
 [verification strategy](../../testing/Testing.md).
 
 Keep the root dependency map and execution flow visible in their own sections. Keep legends collapsed as individual disclosures.
 
-**DOC-README-LEGEND-BRIEF** — In the root and module READMEs, write two to four direct bullets per legend. Each has 3–25 visible words. Use the space for arrow meaning, ownership and proof limits. Link implementation details from the owner guide.
+**DOC-README-LEGEND-BRIEF** requires two to four direct bullets per legend in the root and module READMEs. Use 3–25 visible words per bullet to explain arrow meaning, ownership and proof limits. Link implementation details from the owner guide.
 
-Requirement DOC-RENDER-IDENTITY-002: current acceptance requires schema 2 for inputs
-and capture. Bind each view to Markdown/HTML SHA-256, the source actually loaded
-into the DOM and pinned renderer identity; bind the capture to the exact inputs.
-Identical labels do not prove identical relationships or routing. Do not rewrite
-a historical result's metadata to present it as a fresh capture.
+Requirement DOC-RENDER-IDENTITY-002 requires schema 2 for the input manifest and the capture.
 
-Diagnostics identify the view, diagram, label or cell, with actual values and
-the repair owner. The CLI rejects malformed JSON, changed source/assets, ambiguous
-arguments and overwriting existing results. Numerical checks complement visual
-inspection and comparison of meaning with source.
+- **Bind each view.** Record the Markdown/HTML SHA-256, the source actually loaded into the DOM and the pinned renderer identity.
+- **Bind the capture.** Link it to the exact input manifest. Compare arrow relationships and routing even when the labels match. Preserve historical capture metadata and record new proof in a fresh capture.
+- **Interpret a rejection.** Diagnostics identify the view, diagram, label or cell, actual values and repair owner. The CLI rejects malformed JSON, changed source or assets, ambiguous arguments and an attempt to overwrite existing results.
+
+Use the measurements alongside visual inspection and comparison with the source.
 
 <a id="documentation-rule-owners"></a>
 ## Documentation rule owners

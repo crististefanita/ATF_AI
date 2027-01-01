@@ -68,8 +68,11 @@ The API JAR contains no product services, Selenium, Playwright or Extent impleme
 
 ## Consumer integration
 
-Make the qualified parent, Core and API artifacts available in the consumer Maven repository. Add this dependency to another Java test framework; Maven brings Core transitively.
-Choose `atf-reporting` separately when HTML reporting is required.
+Make the qualified parent, Core and API artifacts available in the consumer's
+Maven repository. Add the dependency below to the consumer's Java test framework.
+Maven resolves Core transitively.
+
+Add `atf-reporting` for HTML reporting.
 
 <details>
 <summary><strong>Dependency coordinates</strong></summary>
@@ -84,24 +87,24 @@ Choose `atf-reporting` separately when HTML reporting is required.
 
 </details>
 
-Configuration still uses the [shared configuration owner](../atf-core/README.md#configuration).
-Use consumer-owned endpoints and data; repository examples live in
-[atf-tests main sources](../atf-tests/src/main/java/com/api/support).
-A completed request supplies an observation; response assertions decide acceptance.
+Use the [shared configuration](../atf-core/README.md#configuration) with your own
+endpoints and data. For examples, see the [atf-tests main sources](../atf-tests/src/main/java/com/api/support).
+Pass the completed response to the validators to decide business acceptance.
 
-For another test runner, reuse the client and validators with a caller-owned lifecycle. BaseTestAPI retains its existing TestNG hooks.
+For TestNG, BaseTestAPI provides the existing lifecycle hooks. In another
+runner, reuse the client and validators and manage their lifecycle there.
 
-ApiActions owns the report step for a complete call and records transport
-completion; response validators still decide acceptance. Direct use of
-ApiRequestExecutor requires an active caller-owned step: start it through
-ApiExecutionReporter, then complete or fail it while preserving the original
-exception. This lower-level contract does not require TestNG execution.
+- Use ApiActions for a complete HTTP call with a reporting step. It records
+  transport completion. Response validators decide acceptance.
+- To use ApiRequestExecutor directly, start an active step through
+  ApiExecutionReporter. Mark that step as passed or failed and preserve the
+  original exception on failure. The executor can run outside TestNG.
 
 ## Request target isolation
 
-ApiClient.init validates base.url.api without changing RestAssured.baseURI.
-Each request reads the current configured target into its own specification;
-an earlier specification keeps its original target after a configuration change.
+ApiClient.init validates base.url.api and leaves RestAssured.baseURI intact.
+Each new request specification reads the current configured target. An
+existing specification keeps the target it was created with.
 
 | State | Owner and boundary |
 |---|---|
@@ -109,10 +112,11 @@ an earlier specification keeps its original target after a configuration change.
 | Configuration and token | Shared Core configuration; coordinate concurrent changes |
 | Other REST Assured defaults | Still inherited from the consumer, including base path and authentication defaults |
 
-requestWithoutAuth omits the configured ATF bearer token. It does not clear
-authentication or headers supplied through the consumer's REST Assured defaults.
-Construct requests after deliberate configuration changes; this boundary does
-not provide per-thread configuration isolation.
+Build new request specifications after a deliberate configuration change.
+Configuration is shared across threads, so coordinate updates.
+
+The requestWithoutAuth method omits the ATF bearer token. Authentication and
+headers from the consumer's REST Assured defaults still apply.
 
 ## API settings and wait boundaries
 
@@ -162,17 +166,18 @@ options accept true/false, ignoring case; malformed values fail explicitly.
 
 ## Retry delay contract
 
-[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java) retains the existing numeric contract. The first nonblank
-supported header is authoritative; a malformed value uses the configured fallback
-rather than selecting a later alias.
+[RetryAfterParser](src/main/java/com/api/client/retry/RetryAfterParser.java)
+uses the first nonblank supported header. A malformed value in that header
+takes the configured fallback and ends header selection.
 
-Positive integer seconds are capped by
-maxRateLimitDelay. Missing, nonpositive, overflowing and HTTP-date values use
-defaultRateLimitDelay unchanged, even when it exceeds the positive-header cap.
+- For positive integer seconds, cap the delay at maxRateLimitDelay.
+- For a missing, nonpositive, overflowing or HTTP-date value, use
+  defaultRateLimitDelay unchanged. The fallback can exceed the cap on
+  a positive header.
 
 The retry budget counts retries after the initial call. A zero budget still
-executes once. Expiry or transport completion is not a business assertion;
-response validators decide whether the observation meets the expected contract.
+executes once. Use response validators to decide whether the observation
+meets the business expectation when transport completes or a budget expires.
 
 <a id="collection-validation"></a>
 ## Collection validation
@@ -237,7 +242,9 @@ See the [verification package map](../docs/testing/Module_Test_Ownership.md#veri
 
 ## Verification
 
-The [existing API subset](src/test/resources/suites/framework-api.xml) and default local API contracts execute in this module. Application-specific API journeys remain in atf-tests. Source ownership is checked by [atf-governance](../atf-governance/README.md).
+Use the first command to package the module without running tests. Use the
+second to run the [existing API subset](src/test/resources/suites/framework-api.xml).
+The default module test selection also runs the local API contracts.
 
 <details>
 <summary><strong>Run module packaging and existing local API checks</strong></summary>
@@ -249,7 +256,15 @@ mvn -B -ntp -pl atf-api -am "-Datf.api.suite=src/test/resources/suites/framework
 
 </details>
 
-These local contracts do not establish remote API authorization or application writes.
-See [Testing](../docs/testing/Testing.md) for selection and evidence boundaries.
+Use local contracts to verify library behavior. Application API journeys
+belong to atf-tests. Verify remote authorization and application writes
+outside the framework contracts.
 
-Fully qualified names change: update imports and recompile the consumer using the [migration guide](../docs/testing/Module_Test_Ownership.md#java-package-migration). Build Core/API from the same qualified checkpoint; see [artifact coherence](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).
+[atf-governance](../atf-governance/README.md) checks
+source ownership. See [Testing](../docs/testing/Testing.md) for selection and
+evidence boundaries.
+
+Update imports for the new fully qualified names and recompile the consumer
+with the [migration guide](../docs/testing/Module_Test_Ownership.md#java-package-migration).
+Build Core and API from the same qualified checkpoint. See
+[artifact coherence](../docs/testing/Module_Test_Ownership.md#coherent-artifact-versions).

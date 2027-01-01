@@ -105,10 +105,13 @@ node tools/testing/run.mjs browser
 
 <a id="verify-run-evidence"></a>
 
-The run ID alone checks bundle integrity. Adding the expected profile and commit also checks those two fields, including for historical receipts.
+Use the run ID to check bundle integrity. Add the expected profile and commit to verify those fields,
+including for historical receipts.
 
-Take `selection` from the saved `--plan` output for the intended profile and committed source. It identifies the ordered steps, requested arguments, test scope and source hashes. Supply it with the expected profile and full commit to verify the exact selection.
-If the approved plan and its expected fingerprint are unavailable, report only the checks supported by the inputs you have.
+To check the exact selection, take `selection` from the saved `--plan` output for the intended profile
+and committed source. This fingerprint binds the ordered steps, arguments, test scope and source hashes.
+Supply it with the expected profile and full commit. If the approved plan and fingerprint are
+unavailable, report only the checks supported by the inputs you have.
 
 <details>
 <summary><strong>Verify the evidence for an existing run</strong></summary>
@@ -281,8 +284,8 @@ $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '1'
 
 </details>
 
-The preparation command skips execution and is not acceptance evidence.
-The Playwright skip flag affects bootstrap downloads, not browser actions.
+The installation skips tests. The Playwright flag controls bootstrap downloads. Browser actions still use
+the prepared runtime.
 
 ### Selenium pinned Manager route
 
@@ -295,19 +298,17 @@ Use the versions selected by the [parent POM](../../../pom.xml) and browser cont
 | ChromeDriver | 158.0.8127.88 |
 | Required typed CDP | 158 |
 
-The [Selenium release](https://www.selenium.dev/downloads/) supplies the Java SDK;
-the [Chrome for Testing manifest](https://googlechromelabs.github.io/chrome-for-testing/158.0.8127.88.json)
-supplies platform-specific browser/driver downloads. Obtain the exact Chrome
-binary for the host OS and set the caller-provided ATF_CHROME_BINARY to that
-existing executable. The following setup resolves that input without assuming
-a workstation path or operating-system cache layout.
-
-The existing factory gives an explicit webdriver.chrome.driver or an ATF-cached
-driver priority over Selenium Manager. Leave that JVM property unset, including
-in inherited JVM options, and use an empty or nonexistent ATF fallback cache.
-The separate Selenium Manager cache holds its downloaded assets. Its configuration
-must agree with these pins; a conflicting se-config.toml can override environment
-settings, as described in [Selenium Manager configuration](https://www.selenium.dev/documentation/selenium_manager/#configuration).
+- **Select the browser.** The [Selenium release](https://www.selenium.dev/downloads/) supplies the Java
+  SDK. The
+  [Chrome for Testing manifest](https://googlechromelabs.github.io/chrome-for-testing/158.0.8127.88.json)
+  lists browser and driver downloads by platform. Set `ATF_CHROME_BINARY` to the exact Chrome executable
+  for the host OS. The recipe resolves it without relying on a workstation path or OS cache layout.
+- **Let Selenium Manager select the driver.** The factory tries an explicit `webdriver.chrome.driver` or
+  an ATF-cached driver first. Leave the JVM property unset, including in inherited JVM options, and
+  choose an empty or nonexistent ATF fallback cache.
+- **Prepare the Manager cache.** Use a separate cache for the assets Selenium Manager downloads. A
+  conflicting `se-config.toml` can override environment settings, so keep its pins consistent with the
+  [Selenium Manager configuration](https://www.selenium.dev/documentation/selenium_manager/#configuration).
 
 <details>
 <summary><strong>Prepare Selenium Manager and run the existing locator/network parity class</strong></summary>
@@ -332,10 +333,12 @@ mvn -B -ntp "-Dmaven.repo.local=$mavenCache" -pl atf-selenium -am "-Datf.seleniu
 
 </details>
 
-The selected class executes only Selenium. Run PlaywrightBrowserContractTest
-separately in atf-playwright; product selectors belong to InvoiceSelectorContractTest
-in atf-tests. Retain the actual browser, driver, selected binary and CDP evidence.
-These local components do not certify product journeys.
+`SeleniumBrowserContractTest` covers Selenium. Run `PlaywrightBrowserContractTest` separately in
+`atf-playwright`. Product selectors are checked by `InvoiceSelectorContractTest` in `atf-tests`.
+
+Retain evidence of the actual browser, driver, selected binary and CDP. These local component checks
+establish adapter and selector contracts within their fixtures. Use the application journey selection for
+product acceptance.
 
 ### Complete browser selection
 
@@ -352,22 +355,26 @@ mvn -B -ntp -o "-Dmaven.repo.local=$mavenCache" "-Datf.selenium.cache.root=$fall
 
 </details>
 
-SE_OFFLINE controls Selenium Manager network access; Maven's `-o` controls Maven
-artifact resolution. Enable them only after the required assets are cached.
-The browser profile selects the existing [reporting browser suite](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
-and [Selenium suite](../../../atf-selenium/src/test/resources/suites/framework-browser.xml),
-[Playwright suite](../../../atf-playwright/src/test/resources/suites/framework-browser.xml) and
-[application selector suite](../../../atf-tests/src/test/resources/suites/framework-browser.xml).
-Other owners retain their local selections in the reactor run.
-The suite uses local pages to cover engine parity, screenshots, window/zoom
-behavior and reporting interactions.
+Cache the required assets before enabling either offline option. `SE_OFFLINE` controls network access for
+Selenium Manager. Maven's `-o` controls Maven artifact resolution.
 
-Preserve complete screenshots when inspecting browser evidence. A version change
-requires a fresh matrix check and browser run, with results recorded in feedback.
+The `browser` profile switches four owners to browser selections:
+
+- [Reporting browser suite](../../../atf-reporting/src/test/resources/suites/framework-browser.xml)
+- [Selenium suite](../../../atf-selenium/src/test/resources/suites/framework-browser.xml)
+- [Playwright suite](../../../atf-playwright/src/test/resources/suites/framework-browser.xml)
+- [Application selector suite](../../../atf-tests/src/test/resources/suites/framework-browser.xml)
+
+Other owners keep their local selections. The browser suites use local pages to check engine parity,
+screenshots, window and zoom behavior, and reporting interactions.
+
+Preserve complete screenshots when inspecting browser evidence. After a version change, recheck the
+matrix, run the browser selection and record the results in feedback.
 
 ## Reporting acceptance
 
-The maintained Extent contracts and aggregate publication are explicit:
+Run the reporting integration suite to check Extent, or run the reporting aggregate to collect results
+and publish Extent evidence.
 
 <details>
 <summary><strong>Run Extent checks and aggregate reporting acceptance</strong></summary>
@@ -379,12 +386,13 @@ mvn -B -ntp -Paggregate test
 
 </details>
 
-The [reporting suite](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml)
-checks Extent integration. The
-[aggregate suite](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml)
-collects executed cases and publishes Extent evidence.
-Inspect the generated artifacts as well as the TestNG outcome: verify counts,
-statuses, timing, attachments and declared output paths.
+Use the [reporting suite](../../../atf-reporting/src/test/resources/suites/framework-reporting.xml) for
+the integration and the
+[aggregate suite](../../../atf-reporting/src/test/resources/suites/framework-aggregate.xml) for
+collection and publication.
+
+Compare the generated artifacts with the TestNG outcome. Check counts, statuses, timing, attachments and
+declared output paths.
 
 ### Publish the local Extent reader
 
@@ -429,12 +437,14 @@ Neither maintained framework suite silently opts into the public application.
 | [AccountAuthenticatedAreaTests](../../../atf-tests/src/test/java/com/ui/tests/AccountAuthenticatedAreaTests.java) | 5 | Authenticated account, profile, favorites, invoices and messages navigation |
 | [ProfileContactAddressMemoryTests](../../../atf-tests/src/test/java/com/ui/tests/ProfileContactAddressMemoryTests.java) | 5 | Registered contact and address values remain observable in the profile |
 
-Use a separate disposable validation copy and output history for each command.
-Prepare browser binaries using the sections above. The explicit URL below is
-the configured testing demo; replace it with the intended deployment when
-appropriate. These retained methods create synthetic customers. They do not
-create invoices or change admin orders, and they do not delete their customers.
-Browser teardown closes sessions; it is not application-data cleanup.
+Prepare the run for each provider:
+
+- Use a separate disposable validation copy and output history for each command. Prepare the browser
+  binaries using the sections above.
+- The explicit URL is the configured test demo. Substitute the intended deployment when appropriate.
+- The methods create synthetic customers and leave them in the application. They create no invoices and
+  make no changes to admin orders. Browser teardown closes the session. Application-data cleanup is a
+  separate step.
 
 <details>
 <summary><strong>Run the same retained product UI methods through each browser provider</strong></summary>
@@ -446,18 +456,23 @@ mvn -B -ntp -pl atf-tests -am "-Dtest=RegistrationTests,AccountAuthenticatedArea
 
 </details>
 
-For each engine, retain original Surefire XML, source hashes, command, URL,
-browser identity and ExtentReport.html. Reconcile the exact class/method subjects
-and statuses with the report nodes. An action PASS establishes action completion;
-the separate validation step must state expected/actual observations before
-business PASS. Preserve FAIL and SKIP outcomes and distinguish missing or
-unreached validation from a successful negative scenario.
+Read the results for each engine:
 
-The [living principles](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles)
-define the source responsibilities. The
+1. Retain the original Surefire XML, source hashes, exact command, URL, browser identity and
+   `ExtentReport.html`.
+2. Match each exact class and method, and its status, to the corresponding report node.
+3. Read action `PASS` as completion of that action. A business `PASS` requires a separate validation step
+   that states what was expected and observed.
+4. Preserve native `FAIL` and `SKIP`. A successful negative case must show the expected rejection. Record
+   absent validation or a validation step the test never reached as such.
+
+The [living principles](../../Living_Architecture_UI_API_doc_v1_0.md#retained-principles) define source
+responsibilities. The
 [report publication contract](../../../artifacts/reports/README.md#retained-ui-report-publication)
-defines the per-engine reader and proof boundary. Audit consistency does not
-establish a test execution, application-data cleanup or exhaustive coverage.
+defines the reader for each engine and the scope of its proof.
+
+A consistency result checks the preserved evidence. Test execution, application-data cleanup and
+exhaustive coverage each require their own evidence.
 
 <details>
 <summary><strong>Run the retained UI audit maintenance controls</strong></summary>
@@ -468,9 +483,9 @@ node --test tools/verify-ui-e2e-audit.test.mjs tools/collect-artifacts.test.mjs
 
 </details>
 
-The command above executes the maintenance controls. To recheck one already
-published native reader without launching browsers or changing its evidence,
-set ATF_UI_AUDIT_ROOT to its preserved external four-file engine directory:
+The command above runs the maintenance controls. To recheck an already-published native reader, point
+`ATF_UI_AUDIT_ROOT` to the external directory with that engine's four original files. The verifier reads
+those files as saved and needs no browser session.
 
 <details>
 <summary><strong>Recheck one already-published native UI reader without launching a browser</strong></summary>
@@ -483,12 +498,13 @@ node tools/verify-ui-e2e-audit.mjs --source "$auditRoot/source.json" --xml "$aud
 
 </details>
 
-Select the other engine by choosing its own external bundle. Only its Extent
-reader is published in project artifacts; native audit inputs stay external. audit.json is the
-preserved native DOM capture, not the consistency result printed by this command.
-The checker reads the original files and writes its verdict to standard output;
-preserve a new receipt outside source when recording that recheck. A PASSED
-consistency result retains the original native PASS, FAIL and SKIP outcomes.
+Use a separate external bundle for the other engine. Only the Extent reader is published in project
+artifacts. The original audit inputs stay external, including `audit.json`, the preserved browser DOM
+capture.
+
+The verifier reads those inputs and prints its consistency verdict to standard output. Keep that verdict
+in a new receipt outside the source checkout. A consistency result of `PASSED` leaves the original test
+outcomes `PASS`, `FAIL` and `SKIP` as recorded.
 
 <a id="coverage-audit"></a>
 ## Java execution coverage
@@ -551,10 +567,9 @@ The [artifact archive](../../../artifacts/reports/README.md) owns report classif
 copy integrity and the explicit maintenance-tool checks. Run its Node selection
 when changing the collector; Java governance checks do not execute that CLI.
 
-The `atf.build.directory` override relocates Maven compile output for atf-tests
-only. `surefire.reportsDirectory` selects that module's execution results.
-Upstream library targets and runtime report destinations are configured
-separately; these properties do not relocate every artifact in the reactor.
+For `atf-tests`, `atf.build.directory` changes the Maven build directory and `surefire.reportsDirectory`
+sets the path for native test results. Upstream libraries keep their own `target` directories, and
+runtime reporting destinations are configured separately.
 
 Under the default configuration, paths are relative to the validation copy:
 
@@ -579,9 +594,9 @@ Under the default configuration, paths are relative to the validation copy:
 Runtime properties can redirect report output. Preserve a fresh copy or unique result directories for
 each acceptance run so a focused rerun cannot overwrite earlier XML.
 
-Record the source checkpoint, exact command, selected suite, counts and external
-artifact paths in feedback. Distinguish historical baseline evidence, newly
-executed checks, skipped cases and unexecuted checks. A copied report or a
-renamed directory is not a new run.
+Record the source revision, exact command, selected suite, counts and external artifact paths in
+feedback. Mark whether each result comes from a historical baseline, a new run, a skipped case or a
+selection that was never run. Copying a report or renaming its directory leaves its source and execution
+history unchanged.
 
 Current owners and the fixture classifier are explained in [test ownership](../Module_Test_Ownership.md). The API subset uses atf.api.suite and reporting uses atf.reporting.suite; aggregate publishes only the reporting module selection.

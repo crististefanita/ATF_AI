@@ -117,6 +117,13 @@ See the [verification package map](../docs/testing/Module_Test_Ownership.md#veri
 
 ## Execution
 
+Use the first command for governance and its reactor prerequisites. Run the
+second for complete reactor verification.
+
+Library-local tests run in their
+owner modules before governance. The browser and aggregate profiles keep
+independent selections.
+
 <details>
 <summary><strong>Run the owned gate or complete reactor</strong></summary>
 
@@ -127,21 +134,22 @@ mvn -B -ntp verify
 
 </details>
 
-Library-local tests execute in their owners before governance. Module browser
-and aggregate profiles retain independent selections. A focused result supplies
-its own evidence and does not replace complete reactor qualification.
-
 Use the [policy](../docs/governance/Code_And_Documentation_Policy.md),
 [module ownership](../docs/testing/Module_Test_Ownership.md) and
-[diagnostic workflow](../docs/governance/guides/Failure_Diagnostics.md) to inspect a failure.
-Preserve original outcomes, verify the repair and keep its proof boundary explicit.
+[diagnostic workflow](../docs/governance/guides/Failure_Diagnostics.md)
+to inspect a failure. Keep the original result, verify the repair and record
+the claim that the focused recheck proves.
 
 ## Rendered documentation review
 
-The [review component](tools/readme-rendering.mjs) compares local captures with
-source labels and checks effective text size, clipping, tables and the paired
-desktop-width matrix. These optional tools require Node.js `>=24.22.3 <25`,
-as pinned by the tools descriptor. Node is not a Maven runtime dependency.
+The [review component](tools/readme-rendering.mjs) compares local captures
+with source labels. It checks effective text size, clipping and tables across
+the paired desktop widths.
+
+The tools descriptor pins Node.js `>=24.22.3 <25` for these optional tools.
+Maven execution is independent of Node.
+
+Run the component test to check the rendering rules on controlled inputs.
 
 <details>
 <summary><strong>Run rendering component controls</strong></summary>
@@ -150,9 +158,10 @@ as pinned by the tools descriptor. Node is not a Maven runtime dependency.
 node --test atf-governance/tools/readme-rendering.test.mjs
 ```
 
-Acceptance uses schema 2. A capture retains manifest and renderer identity and,
-for each view, Markdown/HTML digests and the source loaded into the DOM. A changed
-relationship requires fresh capture even when the labels remain identical.
+For rendered acceptance, use a schema 2 capture, including manifest and
+renderer identity, Markdown and HTML digests for each view, and the source
+loaded into the DOM. Capture again when a relationship changes, even if its
+labels stay the same.
 
 | Evidence | Comparison | On mismatch |
 |---|---|---|
@@ -160,10 +169,11 @@ relationship requires fresh capture even when the labels remain identical.
 | Renderer | Pinned assets actually used by capture | Reload the exact versions |
 | Geometry | Identified label/cell and measured value | Repair content and inspect visually |
 
-The CLI verifies files retained beside inputs.json. Supply --inputs, --capture
-and a new --out; failures include observed values, meaning, repair guidance and
-an owner. Existing results are never overwritten. Historical captures remain
-bound to their revisions, with the [policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
+Keep the files beside inputs.json. Run the verifier with `--inputs`,
+`--capture` and a new `--out`. Findings give the observed value, meaning,
+repair guidance and owner. Use a new destination to retain existing results.
+Historical captures stay tied to their revisions under the
+[policy limits](../docs/governance/Code_And_Documentation_Policy.md#module-diagram-rendering).
 
 </details>
 
@@ -173,14 +183,19 @@ see [test owners](../docs/testing/Module_Test_Ownership.md).
 
 ## Shared implementation and local acceptance
 
-[Producer proof and consumer acceptance](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance) maps the shared mechanisms, thin facades and native TestNG fixtures to their proof. ATF_AI retains authority over project acceptance.
+Use [producer proof and consumer acceptance](../docs/governance/shared/README.md#producer-proof-and-consumer-acceptance)
+to find evidence for the shared mechanisms, thin facades and native TestNG
+fixtures. ATF_AI owns its project acceptance. [Shared maintenance tooling](../tools/README.md)
+documents the pinned loader, project profiles and binary tool archive.
 
-[Shared maintenance tooling](../tools/README.md) documents the pinned loader, project profiles and binary tool archive.
+- Diagram legends, word budgets and static Living HTML checks use the same
+  shared projection of list items. [Local presentation profiles](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java)
+  define module names, overview rows and suite routes.
+  The [legend policy](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java)
+  defines the calibrated labels and budgets.
+- The [local directory policy](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
+  selects authored directories and applies the shared count with a limit of eight.
+- The local feedback policy defines the two independent scores and lifecycle states.
 
-Diagram legend structure, word budgets and static Living HTML checks use the same common bullet projection. [Local presentation profiles](src/main/java/com/atf/governance/documentation/DocumentationPresentationRules.java) retain module names, overview rows and suite routes; [legend policy](src/main/java/com/atf/governance/documentation/diagram/DiagramLegendRules.java) retains calibrated labels and budgets.
-
-The [local directory policy](src/main/java/com/atf/governance/layout/DirectoryLayoutRules.java)
-selects authored directories and applies the shared count with a limit of eight.
-The local feedback policy defines the two independent scores and lifecycle states.
-
-Native controls protect each local rule; rendering and relationship meaning require separate review.
+Use native controls for each local rule. Review the rendered result and the
+meaning of the relationships separately.
