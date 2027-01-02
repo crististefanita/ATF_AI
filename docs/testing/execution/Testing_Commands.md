@@ -109,10 +109,13 @@ node tools/testing/run.mjs browser
 Folosește ID-ul rulării pentru a verifica integritatea pachetului. Adaugă profilul și commitul așteptate
 pentru a verifica și aceste câmpuri, inclusiv în fișele rulărilor istorice.
 
-Pentru selecția exactă, preia `selection` din rezultatul `--plan` salvat pentru profilul și revizia
-vizate. Amprenta identifică ordinea etapelor, argumentele, domeniul testelor și hash-urile surselor.
-Furnizeaz-o împreună cu profilul așteptat și commitul complet. Dacă planul aprobat și amprenta lipsesc,
-consemnează doar verificările susținute de datele disponibile.
+Când generezi planul, rulează `git rev-parse HEAD` în același checkout ca să obții identificatorul
+complet al commitului. La aprobare, păstrează acest identificator alături de fișierul JSON produs de
+`--plan`.
+
+Pentru verificarea exactă, furnizează profilul aprobat, commitul complet și valoarea `selection`
+salvată. Amprenta identifică ordinea etapelor, argumentele, domeniul testelor și amprentele surselor.
+Dacă amprenta selecției lipsește, consemnează doar verificările susținute de datele disponibile.
 
 <details>
 <summary><strong>Verifică dovezile unei rulări existente</strong></summary>
@@ -127,9 +130,15 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-La verificarea exactă cu profilul, commitul și selecția așteptate din planul aprobat, `COMPLETE` confirmă acea selecție, inclusiv invocarea consemnată a fiecărei etape lansate.
+`--verify` se încheie cu codul `0` când pachetul trece verificările cerute. Câmpul `status` din JSON
+indică rezultatul rulării, `COMPLETE` sau `INCOMPLETE`. În modul exact, comanda compară și invocarea
+consemnată a fiecărei etape lansate cu cea aprobată.
+
 [Politica lansatorului](../../../tools/testing/catalog.mjs) permite `-V` și cache-ul opțional pentru Maven, plus configurația fixă a auditului Java.
-[Martorul pentru etapa a doua](../../../tools/testing/run.test.mjs) verifică refuzul când diferă doar acea invocare.
+Testul [`exact verification refuses a change confined to the second executed step`](../../../tools/testing/run.test.mjs) verifică refuzul când diferă doar acea invocare.
+
+Dacă apare `Missing registered file <path>`, recuperează originalul din arhiva aceleiași rulări.
+Pentru `Unexpected file <path>`, verifică o copie intactă din aceeași arhivă.
 
 Comenzile `unit` și `component` selectează după numele complet fiecare clasă de
 la nivelul respectiv din [inventarul revizuit](../ATF_TestingStrategy.md#local-test-classification).

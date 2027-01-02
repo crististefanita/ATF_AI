@@ -284,11 +284,13 @@ export async function verifyRunBundle(root, expectedScope) {
     }
   }
   const observed = (await evidenceFiles(root)).filter(file => !['run.json', 'README.md'].includes(file.path));
-  if (observed.length !== expected.size) fail('Registered and observed file counts differ');
   for (const file of observed) {
     const registered = expected.get(file.path);
-    if (!registered || registered.sha256 !== file.sha256 || registered.bytes !== file.bytes) fail('Unregistered or changed file ' + file.path);
+    if (!registered) fail('Unexpected file ' + file.path);
+    if (registered.sha256 !== file.sha256 || registered.bytes !== file.bytes) fail('Changed registered file ' + file.path);
+    expected.delete(file.path);
   }
+  if (expected.size) fail('Missing registered file ' + expected.keys().next().value);
   for (const step of run.steps) {
     if (step.id !== 'node' || !['PASSED', 'FAILED'].includes(step.status)) continue;
     if (step.log !== step.directory + '/tool.log') fail('Missing original Node test log');
