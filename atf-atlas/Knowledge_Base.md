@@ -61,8 +61,9 @@ flowchart LR
 - Declară revizuirea întregului proiect sau a unui domeniu selectat, cu unitățile
   responsabile reale și toate cele șapte fațete; distinge dovezile inspectate de octeții indexați.
 - Leagă afirmațiile despre comportament și criterii executate de subiecții exacți ai cazurilor păstrate.
-- Încorporează intrările complete ale analizei și dovezile originale declarate fără trunchiere.
-- Livrează exact un HTML specific țintei în directorul său separat de lectură.
+- Păstrează integral intrările analizei și dovezile originale declarate în dosarul
+  de audit, alături de `atlas-audit.json`.
+- Livrează cititorului un singur fișier HTML specific țintei, la `delivery/atlas.html`.
 - Adaptează-te oricărei limbi/sistem de construire și declară absența testelor sau a metadatelor Git.
 - Folosește engleza canonică și CSS-ul controlat în surse, încorporat în HTML-ul final.
 - Păstrează fișierele țintei numai pentru citire și rezultatele în artefactele ignorate alese de apelant.

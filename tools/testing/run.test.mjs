@@ -378,6 +378,15 @@ test('edition audit verifies the pinned pair and refuses changed or substituted 
   await writeFile(report, xml);
   assert.deepEqual(await verifyEditionQualification(root, ...commits), substituted);
 
+  const extraPath = 'control-extra.txt';
+  const extraFile = path.join(root, 'main_RO', extraPath);
+  await writeFile(extraFile, 'unregistered evidence');
+  await assert.rejects(verifyEditionQualification(root, ...commits), {
+    message: 'main_RO · Unexpected file ' + extraPath
+  });
+  await rm(extraFile);
+  assert.deepEqual(await verifyEditionQualification(root, ...commits), substituted);
+
   await writeFile(report, xml.replace('smoke', 'other'));
   await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
   const cli = auditCli();

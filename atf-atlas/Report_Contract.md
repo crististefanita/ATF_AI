@@ -584,7 +584,7 @@ păstrând cerința citată și limitele dovezii.
 <a id="reader-presentation-and-render-review"></a>
 ## Prezentarea pentru cititor și verificarea randării
 
-ATLAS-REPORT-005: publicările noi folosesc renderVersion 4. Prezentarea urmează
+ATLAS-REPORT-005: publicările vizate de acest contract foloseau renderVersion 4. Prezentarea urmează
 aceleași principii de lectură ca documentația menținută. Explică scopul și limitele
 înaintea detaliilor; folosește liste pentru observații paralele, tabele pentru
 comparații și diagrame pentru relații susținute. Nu adăuga diagrame decorative sau cote.
@@ -960,7 +960,7 @@ noi trebuie să păstreze indicii utile de remediere și să demonstreze regula 
 <a id="behavior-cases-and-negative-observations"></a>
 ## Cazuri comportamentale și observații negative
 
-ATLAS-REPORT-004: capturile publice noi folosesc renderVersion 4. Fiecare flux
+ATLAS-REPORT-004: capturile publice vizate de acest contract foloseau renderVersion 4. Fiecare flux
 comportamental declară caseAnalysis schemaVersion 1. Capturile renderVersion 1/2
 anterioare păstrează octeții originali, generatorul fixat și limitele dovezii;
 nu sunt certificate retroactiv sub acest contract al cazurilor.

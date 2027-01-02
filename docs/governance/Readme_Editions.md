@@ -106,8 +106,10 @@ Pe pagina rulării din [fluxul pentru ediții](https://github.com/crististefanit
 | Rezultat | Ce faci |
 |---|---|
 | `VERIFIED` | Verifică din nou directorul extras care conține `qualification.json`. Compară cu auditul salvat folosind comanda de mai jos. |
-| `REJECTED` | Citește commiturile așteptate și diagnosticul din `audit.json`. Consultă jurnalul jobului și XML-urile originale pentru a investiga verificarea eșuată. |
+| `REJECTED` | Citește diagnosticul și commiturile așteptate în `audit.json`. Urmează pașii de recuperare de mai jos. |
 | Lipsește `audit.json` | Deschide `qualification.json` pentru ediție, rezultat și diagnostic. |
+
+Dacă lipsește un fișier XML, recuperează fișierul indicat din arhiva originală a aceleiași calificări. Repetă auditul cu exact acele commituri. Pentru alte eșecuri, consultă jurnalul jobului și XML-urile originale.
 
 Testul [`edition audit verifies the pinned pair and refuses changed or substituted original evidence`](../../tools/testing/run.test.mjs) verifică pachetul original și refuză un XML Surefire modificat cu diagnosticul `Unregistered or changed file`.
 
