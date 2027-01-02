@@ -164,7 +164,9 @@ test('run verification accepts failed evidence and detects later damage', async 
   try {
     const unit = path.join(bundle, 'unit');
     await mkdir(unit);
-    await writeFile(path.join(unit, 'tool.log'), 'original test failure');
+    const log = path.join(unit, 'tool.log');
+    const original = 'original test failure';
+    await writeFile(log, original);
     const run = {schemaVersion: 1, id: path.basename(bundle), status: 'INCOMPLETE', steps: [
       {id: 'unit', kind: 'unit', status: 'FAILED', directory: 'unit', log: 'unit/tool.log', files: await evidenceFiles(unit)},
     ]};
@@ -175,10 +177,17 @@ test('run verification accepts failed evidence and detects later damage', async 
     await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json)');
     await assert.rejects(verifyRunBundle(bundle), /missing evidence link/i);
     await writeFile(path.join(bundle, 'README.md'), '[Manifest](run.json) · [Log](unit/tool.log)');
-    await writeFile(path.join(unit, 'tool.log'), 'stale replacement log');
-    await assert.rejects(verifyRunBundle(bundle), /changed file/);
+    await rm(log);
+    await assert.rejects(verifyRunBundle(bundle), /Missing registered file unit\/tool\.log/);
+    await writeFile(log, original);
+    assert.equal((await verifyRunBundle(bundle)).status, 'INCOMPLETE');
+
+    await writeFile(log, 'original test failurE');
+    await assert.rejects(verifyRunBundle(bundle), /Changed registered file unit\/tool\.log/);
+    await writeFile(log, original);
+
     await writeFile(path.join(unit, 'unregistered.xml'), '<stale/>');
-    await assert.rejects(verifyRunBundle(bundle), /file counts differ/);
+    await assert.rejects(verifyRunBundle(bundle), /Unexpected file unit\/unregistered\.xml/);
   } finally {
     await rm(bundle, {recursive: true, force: true});
   }

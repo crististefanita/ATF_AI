@@ -108,10 +108,12 @@ node tools/testing/run.mjs browser
 Use the run ID to check bundle integrity. Add the expected profile and commit to verify those fields,
 including for historical receipts.
 
-To check the exact selection, take `selection` from the saved `--plan` output for the intended profile
-and committed source. This fingerprint binds the ordered steps, arguments, test scope and source hashes.
-Supply it with the expected profile and full commit. If the approved plan and fingerprint are
-unavailable, report only the checks supported by the inputs you have.
+When generating a plan, run `git rev-parse HEAD` in the same checkout to capture its full commit ID.
+Keep that ID alongside the `--plan` JSON when approving the plan.
+
+To verify the exact selection, supply the approved profile, full commit and saved `selection`. The
+fingerprint binds the ordered steps, arguments, test scope and source hashes. If the fingerprint is
+unavailable, report only the checks supported by the available inputs.
 
 <details>
 <summary><strong>Verify the evidence for an existing run</strong></summary>
@@ -126,9 +128,15 @@ node tools/testing/run.mjs --verify $runId --profile $profile --commit $commit -
 
 </details>
 
-For exact verification with the expected profile, commit and selection from the approved plan, `COMPLETE` confirms that selection, including the recorded invocation of every launched step.
+`--verify` exits with code `0` when the bundle passes the requested checks. The JSON `status` reports
+the run outcome as `COMPLETE` or `INCOMPLETE`. Exact verification also checks the recorded invocation
+of every launched step.
+
 The [launcher policy](../../../tools/testing/catalog.mjs) allows Maven's `-V` and optional cache, and the fixed Java audit configuration.
-The [second-step control](../../../tools/testing/run.test.mjs) verifies refusal when only that invocation differs.
+The test [`exact verification refuses a change confined to the second executed step`](../../../tools/testing/run.test.mjs) covers a mismatch limited to that invocation.
+
+For `Missing registered file <path>`, recover the original from the same run's archive. For
+`Unexpected file <path>`, verify an intact copy from that archive.
 
 The `unit` and `component` commands select every class at that level in the
 [reviewed inventory](../ATF_TestingStrategy.md#local-test-classification) by its fully qualified
