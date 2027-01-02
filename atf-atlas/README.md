@@ -30,7 +30,7 @@ their focused test owners and explains their suite registration.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Atlas["Atlas"] -. traces .-> Tests["Framework tests"]
-    Tests -. verifies .-> Runtime["Four libraries"]
+    Tests -. verifies .-> Runtime["ATF libraries"]
     Providers["Browser and report adapters"] -->|depend on| Core["Core"]
 ```
 
@@ -127,7 +127,7 @@ New renderVersion 5 captures explain existing positive and negative cases with p
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Entry["Entry and trigger"] -->|observes| Positive["Positive observation"]
-    Entry -->|rejects| Negative["Rejection or gap"]
+    Entry -->|rejects| Negative["Rejection"]
     Positive -->|verifies| Oracle["Existing oracle"]
     Negative -->|verifies| Oracle
     Oracle -->|identifies| Case["Case and path witness"]

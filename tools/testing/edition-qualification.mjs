@@ -77,8 +77,13 @@ async function verifyEditionFiles(root, edition) {
   }
   const expected = new Map(edition.files.map(file => [file.path, file]));
   const observed = await evidenceFiles(directory);
-  if (expected.size !== edition.files.length || expected.size !== observed.length) {
+  if (expected.size !== edition.files.length || observed.length > expected.size) {
     throw new Error(edition.branch + ' · Registered and observed file inventories differ');
+  }
+  if (observed.length < expected.size) {
+    const observedPaths = new Set(observed.map(file => file.path));
+    const missing = edition.files.find(file => !observedPaths.has(file.path));
+    throw new Error(edition.branch + ' · Missing registered file ' + missing.path);
   }
   for (const file of observed) {
     if (!isDeepStrictEqual(file, expected.get(file.path))) {
