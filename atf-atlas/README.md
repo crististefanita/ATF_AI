@@ -33,7 +33,7 @@ menținute la responsabilii lor dedicați și explică înregistrarea în suite.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Atlas["Atlas"] -. urmărește .-> Tests["Teste framework"]
-    Tests -. verifică .-> Runtime["Patru biblioteci"]
+    Tests -. verifică .-> Runtime["Biblioteci ATF"]
     Providers["Adaptoare browser și raportare"] -->|depind de| Core["Core"]
 ```
 
@@ -135,7 +135,7 @@ Capturile noi renderVersion 5 explică situațiile pozitive și negative existen
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Entry["Intrare și declanșator"] -->|observă| Positive["Observație pozitivă"]
-    Entry -->|respinge| Negative["Respingere sau lipsă"]
+    Entry -->|respinge| Negative["Respingere"]
     Positive -->|verifică| Oracle["Oracol existent"]
     Negative -->|verifică| Oracle
     Oracle -->|identifică| Case["Caz și traseu demonstrat"]

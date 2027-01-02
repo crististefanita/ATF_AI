@@ -370,7 +370,15 @@ test('edition audit verifies the pinned pair and refuses changed or substituted 
   await save();
 
 
-  await writeFile(path.join(root, 'main_RO', nativePath), xml.replace('smoke', 'other'));
+  const report = path.join(root, 'main_RO', nativePath);
+  await rm(report);
+  await assert.rejects(verifyEditionQualification(root, ...commits), {
+    message: 'main_RO · Missing registered file ' + nativePath
+  });
+  await writeFile(report, xml);
+  assert.deepEqual(await verifyEditionQualification(root, ...commits), substituted);
+
+  await writeFile(report, xml.replace('smoke', 'other'));
   await assert.rejects(verifyEditionQualification(root, ...commits), /Unregistered or changed file/);
   const cli = auditCli();
   assert.equal(cli.status, 1);

@@ -10,7 +10,7 @@
   <document path="atf-atlas/Knowledge_Base.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="321d76307f3bc7ea5a30e9f92e768b1ea9808e6ebf77dce3f2f138faccd7edeb"
     ro-sha256="419780f309d1e10fca48c906c53ad705bb74abaad3697685469280c86037f5fd"/>
-  <document path="atf-atlas/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="6d65da0a2a5f6542d16a9c73504c3f1e736f3f24595d220da62d32c8c25bc692" ro-sha256="bd52531041bdb6a95513fec6907b80acf3adf1104341b8a1f44c153407dc72a8"/>
+  <document path="atf-atlas/README.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures" en-sha256="167acaf5aef4f7659485c60dbe8440ae05914ce52997fa7f3c9c92ee2a068f58" ro-sha256="3aa9e44df4ef312d9392bfab08c53b3bf55df0ad103f6256fa35f9f613e96806"/>
   <document path="atf-atlas/Report_Contract.md" status="REVIEWED" checks="language meaning conditions facts links diagrams disclosures"
     en-sha256="1d7ecd6557067d7f5849e7047d6558485767fa972a45632ad1950de3d47ce4a9"
     ro-sha256="b01eaefe77d5ace0dcab0f4f39f11b64db27c22be5381a8b99ac706e6e65e5b5"/>
