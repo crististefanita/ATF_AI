@@ -560,7 +560,7 @@ explanations while preserving the cited requirement and its proof limits.
 
 ## Reader presentation and render review
 
-ATLAS-REPORT-005: new publications use renderVersion 4. Presentation follows the
+ATLAS-REPORT-005: publications under this contract used renderVersion 4. Presentation follows the
 same reading principles as maintained documentation. Explain purpose and limits
 before detail; use lists for parallel observations, tables for comparisons and
 diagrams for supported relationships. Do not add decorative diagrams or quotas.
@@ -915,7 +915,7 @@ repair hints and prove the intended rule before a feedback item is closed.
 
 ## Behavior cases and negative observations
 
-ATLAS-REPORT-004: new public captures use renderVersion 4. Each behavior flow
+ATLAS-REPORT-004: public captures under this contract used renderVersion 4. Each behavior flow
 declares caseAnalysis schemaVersion 1. Earlier renderVersion 1/2 captures retain
 their original bytes, pinned renderer and proof scope; they are not certified
 retroactively under this case contract.

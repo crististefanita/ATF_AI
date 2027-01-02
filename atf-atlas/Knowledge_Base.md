@@ -57,8 +57,9 @@ flowchart LR
 - Declare whole-project or selected review scope with actual owner units and all
   seven understanding facets; distinguish inspected evidence from indexed bytes.
 - Bind executed behavior and oracle claims to exact retained testcase subjects.
-- Embed complete analysis inputs and original declared evidence without truncation.
-- Deliver exactly one target-specific HTML in its separate reader directory.
+- Keep the full analysis inputs and declared original evidence in the audit dossier
+  beside `atlas-audit.json`.
+- Deliver exactly one target-specific HTML reader at `delivery/atlas.html`.
 - Adapt to any language/build system and disclose absent tests or Git metadata.
 - Use canonical English and source-controlled CSS embedded into the final HTML.
 - Keep target files read only and outputs in caller-selected ignored artifacts.

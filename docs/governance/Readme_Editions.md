@@ -101,8 +101,10 @@ On the [edition workflow](https://github.com/crististefanita/ATF_AI/actions/work
 | Outcome | What to do |
 |---|---|
 | `VERIFIED` | Recheck the extracted directory that contains `qualification.json`. Compare it with the saved audit using the command below. |
-| `REJECTED` | Read the expected commits and diagnostic in `audit.json`. Use the job log and original XML to investigate the failed check. |
+| `REJECTED` | Read the diagnostic and expected commits in `audit.json`. Follow the recovery steps below. |
 | `audit.json` is absent | Open `qualification.json` for the edition, outcome and diagnostic. |
+
+If an XML file is missing, restore the named file from the original archive for that qualification. Rerun the audit with those exact commits. For other failures, consult the job log and original XML.
 
 The test [`edition audit verifies the pinned pair and refuses changed or substituted original evidence`](../../tools/testing/run.test.mjs) verifies the original bundle and rejects a changed Surefire XML with `Unregistered or changed file`.
 
